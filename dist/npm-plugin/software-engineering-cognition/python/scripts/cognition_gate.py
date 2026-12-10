@@ -2187,6 +2187,25 @@ def check_capacity_governance(root):
                    last.get("reclaim_bytes") or 0, last.get("migrate_bytes") or 0)}]
 
 
+def _budget_observe_only():
+    """R212：预算是否已被裁定为「观测面」（RUL-005，单一真相源＝rulings.effective）。
+
+    R180 D-76 / RUL-005 已裁定「纯字节不是缺陷物理量，分发约束由 pack_audit 守，
+    预算降为观测面」；但本 gate 的软线/前置线两处仍按字节报 WARN，形成
+    「裁定表说观测、展示层说缺陷」的两源打架。裁定在先、判据跟上才是一致。
+    读 effective() 而非原始表：它已处理 state/expires/revisit_if，过期或被推翻
+    的裁定不会误当有效。不可读时返回 False（fail-closed：宁可保守报 WARN）。
+    """
+    try:
+        import rulings as _ru
+        eff = _ru.effective()
+        r = eff.get("RUL-005") or {}
+        return (r.get("obj") == "references.capacity.budget"
+                and r.get("decision") == "observe_only")
+    except Exception:
+        return False
+
+
 def check_references_budget(ref_dir):
     """references 总量体检：软线 WARN、硬线 fail-closed（R359 XFAIL 语义）。"""
     errors, warnings = [], []
@@ -2202,18 +2221,26 @@ def check_references_budget(ref_dir):
             "references 总量 {} > 硬线 {}（AI 可读性与检索精度已失效，fail-closed）".format(
                 total, REF_HARD_BYTES)
         )
-    elif total > REF_WARN_BYTES:
+    observe = _budget_observe_only()
+    soft_exceeded = total > REF_WARN_BYTES
+    if soft_exceeded and not observe:
         warnings.append(
             "references 总量 {} > 软线 {}：须在 growth-ledger 登记 REF-G<n> 治理项"
             "（外置/归档，回落软线以下）。只告警不阻断，归档属 R2 裁定".format(
                 total, REF_WARN_BYTES)
         )
+    # R212：裁定 observe_only 时字节超线降为观测行而非 WARN——
+    # 裁定在前（RUL-005 active）、判据跟上，避免"裁定表说观测/展示层说缺陷"两源打架。
+    # 可见性不丢：超线量与裁定来源都写进 note（M6：可见不消失）。
     row = {
         "item": "REF",
         "level": "体检位",
         "doc": "通过" if not errors else "硬线越界",
-        "guard": "软线 WARN / 硬线阻断",
-        "note": "总量 {} B（软线 {} / 硬线 {}）".format(total, REF_WARN_BYTES, REF_HARD_BYTES),
+        "guard": "软线 WARN（未裁定观测时）/ 硬线阻断",
+        "note": "总量 {} B（软线 {} / 硬线 {}）{}".format(
+            total, REF_WARN_BYTES, REF_HARD_BYTES,
+            "；软线越线但 RUL-005=observe_only，降观测不报缺陷（revisit_if: 连续3轮余量为负且 pack_audit 红）"
+            if soft_exceeded and observe else ""),
     }
     return errors, warnings, [row]
 
@@ -2628,6 +2655,14 @@ def check_silence_and_fail_open(root):
         return errors, warnings, [{"item": "NV", "level": "体检位", "doc": "不可执行",
                                    "guard": "WARN", "note": str(e)[:80]}]
     silent, failopen, swallow, cleanup_silent, expected_false = [], [], [], [], []
+    # R212：另三类「吞了异常但不构成缺陷」必须单独报数，不得静默排除——
+    # 排除而不报数，就是用缩小射程换全绿（本判据注释 R154 的纪律）。
+    # ①fail-closed：强度函数异常时返真值＝门禁更严，安全方向；
+    # ②确定可预期态：精确类型（绝不含 Exception/BaseException/裸 except），
+    #   依赖未装/文件未就绪是环境态而非缺陷，与 N2 的 FileNotFoundError 同族。
+    fail_closed_silent, expected_silent = [], []
+    EXPECTED_EXC_TYPES = {"FileNotFoundError", "ImportError", "OSError",
+                          "ValueError", "UnicodeError", "AttributeError"}
     for fn in [n for n in _ast.walk(tree) if isinstance(n, _ast.FunctionDef)]:
         strength_fn = bool(re.search(r"(hard|enabled|gate)", fn.name, re.I))
         is_check = fn.name.startswith("check_")
@@ -2653,15 +2688,38 @@ def check_silence_and_fail_open(root):
             # 去掉 "except X:" 头部，只留分支体，否则 ^return 永远匹配不到
             body = body.split(":", 1)[1] if ":" in body else body
             body = body.strip()
-            # 有痕的三种形态：上报调用 / 抛出 / 产出可读错误信息（字符串常量 ≥6 字）。
-            # 只判"有没有 append"会把 `return (None, '无法读取文件…')` 误报成静默——
-            # 那是有痕的，判据量必须对齐"是否留下可读信息"这个缺陷量。
-            reports = bool(re.search(r"append|extend|warn|error|raise|print|_unproven",
-                                     body)) or bool(
-                re.search(r"[\"'][^\"']{6,}[\"']", body))
+            # 有痕的三种形态：上报调用 / 抛出 / 产出可读错误信息。
+            # R212：中文单字也承载可读信息（"检索异常："仅 5 字符却完全可读），
+            # 旧正则 `{6,}` 是按英文字符数拍的阈值，中文被系统性误报——
+            # 判据量必须对齐"是否留下可读信息"，不是"ASCII 字符数 ≥6"。
+            reports = bool(re.search(r"append|extend|warn|error|raise|print|_unproven|trace|detail|diag|log",
+                                     body, re.I)) or bool(
+                re.search(r"[\"'][^\"']{6,}[\"']", body)) or bool(
+                re.search(r"[\"'][\u4e00-\u9fff]{2,}[\"']", body))
+            etype = _ast.unparse(h.type).strip() if h.type else ""
+            # R212-b：精确类型的可预期态。元组形态 except (OSError, ValueError)
+            # 必须逐元素判——把整串 "(OSError, ValueError)" 拿去集合匹配会漏报，
+            # 等于用语法形式（单类型 vs 元组）冒充语义形式（是否为可预期态）。
+            # 红线不变：元组里只要混入 Exception/BaseException 就绝不豁免。
+            ex_names = set()
+            if h.type:
+                nodes = list(h.type.elts) if isinstance(h.type, _ast.Tuple) else [h.type]
+                for n in nodes:
+                    ex_names.add(getattr(n, "id", None) or getattr(n, "attr", None)
+                                 or _ast.unparse(n).strip())
+            expected_kind = (bool(ex_names) and ex_names.issubset(EXPECTED_EXC_TYPES))
             if not reports:
                 if id(h) in cleanup_ids:
                     cleanup_silent.append((fn.name, h.lineno))
+                # R212-a：强度函数 except→return True 是 fail-closed（异常时门禁更严），
+                # 不是静默降级；旧判据把它与 `return False` 同报，量纲错配。
+                elif strength_fn and re.match(
+                        r"^return\s+(True|1)$", body.replace("\n", " ").strip()):
+                    fail_closed_silent.append((fn.name, h.lineno, etype))
+                # R212-b：精确类型的可预期态（依赖未装/文件未就绪/数值边界），
+                # 与 N2 的 FileNotFoundError 同族；裸 except 与 Exception 绝不豁免。
+                elif expected_kind:
+                    expected_silent.append((fn.name, h.lineno, etype))
                 else:
                     silent.append((fn.name, h.lineno, body.replace("\n", " ")[:60]))
             # N2：门禁强度函数在**未知异常**下返回假值 = 静默降级。
@@ -2699,10 +2757,14 @@ def check_silence_and_fail_open(root):
                         "fail-open %d / 吞通过 %d" % (len(failopen), len(swallow)),
                  "guard": "ERROR(N2/N3)/WARN(N1)",
                  "note": "N1 静默 %d 处 / N2 fail-open %d 处 / N3 吞通过 %d 处"
-                         "；另排除清理位 %d 处（清理异常不承载缺陷信息）与'未配置返默认'%d 处"
-                         "（FileNotFoundError=策略未配置，返假即设计语义；两类排除均单独报数，不静默缩小射程）"
+                         "；另排除清理位 %d 处、'未配置返默认'%d 处（FileNotFoundError）"
+                         "、fail-closed 返真 %d 处（异常时门禁更严非降级）"
+                         "、可预期态 %d 处（精确类型%s，裸 except/Exception 不豁免）"
+                         "——四类排除均单独报数，不静默缩小射程（R212）"
                          % (len(silent), len(failopen), len(swallow),
-                            len(cleanup_silent), len(expected_false))})
+                            len(cleanup_silent), len(expected_false),
+                            len(fail_closed_silent), len(expected_silent),
+                            "/".join(sorted(EXPECTED_EXC_TYPES)))})
     return errors, warnings, rows
 
 
@@ -4382,7 +4444,10 @@ def main():
     }
     # 前置预算软告警：H<20%（>160K）即提示轮转，不等 200K WARN。
     # 不硬阻断：迁哪些/保留几轮/阈值变更属 R2 裁定（七要素·裁定边界）。
-    if cap["rotate_due"]:
+    if cap["rotate_due"] and not _budget_observe_only():
+        # R212：RUL-005=observe_only 时前置线只作触发观测，不报缺陷 WARN——
+        # 裁定已明确"预算降观测面、容量压力在写入层治理"，判据展示层同步。
+        # 读 row 保留可见性（由 check_budget_action 的 BAC 体检位承接逐条对账）。
         warnings.append(
             "前置预算：REF {} B > {} B（余量 {}% < {}%）→ 应触发轮转执行器；"
             "不等 {} B 软线 WARN。按七要素裁定边界，机器只迁不判，保留轮数与阈值由 R2 裁定。".format(

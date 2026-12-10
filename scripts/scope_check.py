@@ -536,7 +536,16 @@ def check(root, emit=False):
                 refs = [x["expr"][len("delegate:"):] for x in ss
                         if x["kind"] == "delegated" and x["expr"].startswith("delegate:")
                         and "#" in x["expr"]]
-                if refs:
+                # R212 第一性修正：R3b 要回答的是「universe 是否只靠声明」。
+                # 若判据体内**同时**有 derived 枚举站点（自己读源产生全集，如
+                # check_specimens 读 .specimens.json），则 universe 由自枚举担保，
+                # 辅助委托（如 specimens.src_hash 只返回标量哈希）不产生集合是
+                # 合法消费，**不是**覆盖落空。旧实现用 basis_of 的 delegated 优先级
+                # 把辅助委托顶成主 basis，再拿它判 universe —— 量纲错配：
+                # 「委托是否枚举」这个量被拿去回答「全集由谁担保」这个问题。
+                # 红线不变：无任何 derived 站点、全集完全依赖委托时，R3b 照报。
+                self_enumerates = any(x["kind"] == "derived" for x in ss)
+                if refs and not self_enumerates:
                     bad = [r for r in refs if not _delegate_enumerates(root, r)]
                     if bad:
                         put(name, role, basis, "WARN",

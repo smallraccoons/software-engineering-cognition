@@ -1288,10 +1288,11 @@
    "value": "tuple2",
    "derived_by": "manual:R210",
    "universe": {
-    "kind": "derived",
+    "kind": "delegated",
     "role": "universe",
     "derived_by": "scope_check:R210 实测（由 origin/evidence 派生）",
-    "kind_by": "measured:scope_check:R210"
+    "kind_by": "measured:scope_check:R212-corrected",
+    "why": "R212：判据体 import reflow 后委托 reflow.audit() 执行，AST 实测 kind=delegated；role 保留 universe（人裁定覆盖声明，代码内不可区分）；原 derived 声明与实现不符"
    },
    "quantum": "consume",
    "quantum_by": "machine:R210:外源条目须双向可解析",
@@ -1299,7 +1300,43 @@
     ".cross-project-receipts.json"
    ],
    "consumes_by": "body:常量",
-   "universe_history": [],
+   "universe_history": [
+    {
+     "at": "2026-12-10 16:42:49",
+     "by": "measured:scope_check:R212",
+     "from": {
+      "kind": "derived",
+      "role": "universe",
+      "derived_by": "scope_check:R210 实测（由 origin/evidence 派生）",
+      "kind_by": "measured:scope_check:R210"
+     },
+     "to": {
+      "kind": "delegated",
+      "role": "param",
+      "derived_by": "scope_check:R210 实测（由 origin/evidence 派生）",
+      "kind_by": "measured:scope_check:R212",
+      "why": "R212：判据体 import reflow 后委托 reflow.audit() 执行，实测 AST 扫描位为 delegated,param；原 derived 声明与实现不符"
+     }
+    },
+    {
+     "at": "2026-12-10 16:42:59",
+     "by": "measured:scope_check:R212-corrected",
+     "from": {
+      "kind": "delegated",
+      "role": "param",
+      "derived_by": "scope_check:R210 实测（由 origin/evidence 派生）",
+      "kind_by": "measured:scope_check:R212",
+      "why": "R212：判据体 import reflow 后委托 reflow.audit() 执行，实测 AST 扫描位为 delegated,param；原 derived 声明与实现不符"
+     },
+     "to": {
+      "kind": "delegated",
+      "role": "universe",
+      "derived_by": "scope_check:R210 实测（由 origin/evidence 派生）",
+      "kind_by": "measured:scope_check:R212-corrected",
+      "why": "R212：判据体 import reflow 后委托 reflow.audit() 执行，AST 实测 kind=delegated；role 保留 universe（人裁定覆盖声明，代码内不可区分）；原 derived 声明与实现不符"
+     }
+    }
+   ],
    "born_from": "R210",
    "born_from_by": "docstring:index_audit",
    "guard": "unknown:独立执行器（由 gate 汇总调用）",

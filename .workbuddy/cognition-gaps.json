@@ -1,9 +1,9 @@
 {
   "schema": "cognition-gaps-v1",
-  "at": "2026-12-10 16:26:51",
+  "at": "2026-12-10 16:37:22",
   "turns": 1,
   "ledger_titles": {
-    "L": 210,
+    "L": 211,
     "A": 103,
     "JR": 77
   },
@@ -11,7 +11,7 @@
     {
       "id": "G5_CORRECTION_TREND",
       "severity": "medium",
-      "evidence": "AΩ 同类纠正未下降（等长窗口 W=15：recent=7 ≥ prior=4，区间 [196, 210] vs [181, 195]；累计 recent=82/prior=7 仅观测）",
+      "evidence": "AΩ 同类纠正未下降（等长窗口 W=15：recent=8 ≥ prior=4，区间 [197, 211] vs [182, 196]；累计 recent=83/prior=7 仅观测）",
       "action": "定位复发母题，做机制修复而非再纠正一次"
     }
   ],

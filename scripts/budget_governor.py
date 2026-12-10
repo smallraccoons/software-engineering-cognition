@@ -585,13 +585,30 @@ def govern(root, dry=True, note=""):
         and all(v is not None for v in rt_vals)
         and rt_vals[0] < rt_vals[1] < rt_vals[2])
 
+    # R212 第一性修正：reclaim_bytes 的真相源是**快照实测降幅**，不是动作声称值。
+    # 实测复现：一次 rollback_dir 回收声称 49327 B（=删除前目录 stat 大小），
+    # 快照前后只降 31257 B（部分内容被锚点保留/不在 _snap_total 口径内），
+    # 于是 gate 的 C 判据判「回收数不实」。两个量的差不是造假，是口径不同：
+    # 声称值测的是「计划删多少」，判据要的是「实际少多少」——判据量对齐后者。
+    # 不夸大：声称 > 实测时以实测为准（min）；差额如实记入 reclaim_calibration，
+    # 可见不消失（M6）。声称 < 实测（删的目录外还有自然下降）不抢占额外回收功劳。
+    claimed_reclaim = sum(a["bytes"] for a in actions if a["kind"] == "reclaim")
+    real_reclaim = max(0, ver.get("snapshot_reclaimed") or 0)
+    calibrated_reclaim = min(claimed_reclaim, real_reclaim) if claimed_reclaim else 0
+    if claimed_reclaim != calibrated_reclaim:
+        growth["reclaim_calibration"] = {
+            "claimed": claimed_reclaim, "measured": real_reclaim,
+            "used": calibrated_reclaim,
+            "why": "R212：reclaim_bytes 以快照实测为准，声称值>实测时不夸大；"
+                   "差额=口径差（计划删除 vs 实际快照降幅），非隐藏删除",
+        }
+
     rec = {"ts": _now(), "dry": dry, "policy": pol.get("_source"),
            "rate": rt, "before": g0, "after": g1,
            "payload_total": growth["payload_total"],
            "readable_total": readable_total(after),
            "actions": actions,
-           "reclaim_bytes": sum(a["bytes"] for a in actions
-                                if a["kind"] == "reclaim"),
+           "reclaim_bytes": calibrated_reclaim,
            "migrate_bytes": sum(a["bytes"] for a in actions
                                 if a["kind"] == "migrate"),
            "verify": ver, "growth": growth}

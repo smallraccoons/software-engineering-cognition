@@ -67,24 +67,44 @@ def _read(p):
 
 
 def sink_targets(root):
-    """下沉目标（只认台账声明，不按 `44-*` 这种名字猜——名字不是身份）。"""
+    """下沉目标（只认台账声明或 SKILL 自身指针行，不按 `44-*` 这种名字猜）。
+
+    R212 第一性修正——同一物理量的两种合法载体：
+      ① 作者仓：台账 `.sink-ledger.json` 的 sinks[].dest（完整历史，权威）；
+      ② 分发包：bootstrap 重建的空台账（"尚未下沉"是正确态），但 SKILL.md
+         内**已带指针行** `完整内容见 <dest>#锚`（R165 定义的机检指针链，
+         只允许一跳）。此时若只读台账，payload 退化为 SKILL.md 原文，
+         而 SKILL 已载荷下沉 ⇒ 内容判据（机制图指针/M1-M7/锚点）全失效，
+         PKA K1 报「SKILL.md 无机制等价表指针」——不是包缺内容，是
+         `pointers()` 这个已存在的载体没接进消费边（建载体不建消费边）。
+    两路都只认"dest 存在"，都不放宽为"任意 references 都算载荷"。
+    台账非空时以台账为准（作者仓历史精确）；空/缺失时回落指针行（分发能力投影）。
+    """
     root = Path(root)
-    led = root / LEDGER_NAME
-    if not led.exists():
-        return []
-    try:
-        d = json.loads(_read(led) or "{}")
-    except ValueError:
-        return []
     out, seen = [], set()
-    for s in d.get("sinks") or []:
-        rel = s.get("dest")
+
+    def _add(rel):
         if not rel or rel in seen:
-            continue
+            return
         seen.add(rel)
         p = _P.eng(*rel.split("/"))
         if p.exists():
             out.append(p)
+
+    led = root / LEDGER_NAME
+    declared = []
+    if led.exists():
+        try:
+            d = json.loads(_read(led) or "{}")
+            declared = [s.get("dest") for s in (d.get("sinks") or [])]
+        except ValueError:
+            declared = []
+    for rel in declared:
+        _add(rel)
+    # 空台账/缺失时回落 SKILL.md 自身指针行（一跳、dest 须存在，不放水）。
+    if not declared:
+        for rel in pointers(_read(skill_path())):
+            _add(rel)
     return out
 
 

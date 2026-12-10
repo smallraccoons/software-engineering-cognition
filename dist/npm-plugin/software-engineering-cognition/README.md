@@ -2,7 +2,7 @@
 
 工程产物闭环审计与多智能体协作纠偏，作为 DeepSeek Harness plugin 暴露 5 个 MCP 工具。
 
-> 状态：**0.1.2 已构建并通过打包自证**（R211：H1 存量三态分档 + G5 等长窗口判定，两处长期存量机制欠账的判据形态修复）；0.1.0 已在 npm 官方源，0.1.1/0.1.2 待 publish。尚未在无 dsh CLI 的本机环境真装实测，未上架 dsh-market。详见文末诚实边界。
+> 状态：**0.1.3 已构建并通过打包自证**（R212：WARN 96→71 的同根非实例修复——N1 静默判据量错配、回执写入器声明消费边、R3b 委托口径、裁定/展示两源、PKA 载荷 fallback、reclaim 声称值以快照实测为准；26 样本回归全通过）；0.1.0 已在 npm 官方源，0.1.1/0.1.2/0.1.3 待 publish。尚未在无 dsh CLI 的本机环境真装实测，未上架 dsh-market。详见文末诚实边界。
 
 ## 它做什么
 
@@ -60,9 +60,9 @@ python audit_tarball.py <tgz>    # 解包审计：文件齐 / 私存零泄漏 / 
 
 - **未真装 DSH 实测**：本机 dsh CLI 不在 PATH（GUI 应用），cordis/dsh-tools peer 包不在 profile 顶层。已实测的是 tsc 编译、npm pack / 解包审计、bridge→mcp_server 协议链、tools/list/call 协议面——不是 DSH 内的加载与模型触发。TypeScript 已按用户要求本地安装（tsc 5.9.3 + @types/node 22），严格模式编译零错误。
 - **私存零泄漏**：引擎子目录继承 pack.py 脱敏（alias 表、迁移映射不进包），`build_plugin.py --check` 机检。
-- **仓库认知仍挂账**：全量门禁 0 ERR / 95 WARN、H1=128 未落位、5 族提级欠账如实存在，不因打包而清零；MANUAL/META 项不自评已守。
+- **仓库认知仍挂账**：全量门禁 0 ERR / 71 WARN（R211 基线 95 → R212 71，净减 24，均为同根判据形态/声明/缓存修复，非阈值造假）；真静默 10 条、H1=128 外域存量、G5 等长窗口仍 NOT_DOWN 如实存在，不因打包而清零；MANUAL/META 项不自评已守。
 - **AΩ 机制开关**：`mechanism_enabled=false` 时不产生自主候选，S3 跨源判据为 false；是否授权启用属人裁定，包内不自置 true。
-- **上架**：dsh-market 是抓取型 catalog，非上传投稿。0.1.0 已 publish 到 npm 官方源；0.1.1/0.1.2 待 publish；catalog 条目 PR 与 DSH 真装均未完成，不宣称市场可见。
+- **上架**：dsh-market 是抓取型 catalog，非上传投稿。0.1.0 已 publish 到 npm 官方源；0.1.1/0.1.2/0.1.3 待 publish（本会话 token 未持久化）；catalog 条目 PR 与 DSH 真装均未完成，不宣称市场可见。
 - **R211 修复边界**：H1 的 128 条外域存量认知改为带期限的可观测存量（新增/到期才判红），G5 纠正趋势改等长窗口 W=15 判定；两者都是判据形态修复，**存量未清零、G5 实测仍 NOT_DOWN**，如实保留交人工归纳，不伪造达标。
 
 MIT · 承袭 `software-engineering-cognition` 认知底座契约 E1–E5。

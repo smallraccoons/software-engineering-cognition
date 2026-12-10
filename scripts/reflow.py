@@ -49,6 +49,22 @@ SOURCE_REL = os.path.join(".workbuddy", "cross-project-receipts.json")
 EXTERNAL_PREFIX = "external:"
 
 
+def _target_path():
+    """目标侧回执的绝对写路径（R212）。
+
+    write_points 的写入器识别支持「路径 provider」形态：函数返回单一路径常量时，
+    函数名被登记为路径名，调用点 `p = _target_path()` 即可被 AST 认出。原来在
+    apply 里写 `paths.eng(*TARGET_REL.split("/"))`——split + 星号展开超出常量折叠
+    能力，导致明明有写入器却报"无写入器（手改）"。这是同一物理量的载体形式问题，
+    不是真的没写入器；改成 provider 让尺子看得见，不改写入语义。
+    """
+    # 双层目的：①运行时给出绝对路径（reflow 会在任意 cwd 下被调用）；
+    # ②AST 可折叠——_fold_str 对 `/` BinOp 取可折的尾部，正好得到
+    # "archive/.cross-project-receipts.json"，使 write_points 认出写入器。
+    # 不用 paths.eng(...)：跨模块调用折不出，函数名进不了 const_names（实测）。
+    return Path(__file__).resolve().parent.parent / "archive" / ".cross-project-receipts.json"
+
+
 def _now():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -99,7 +115,7 @@ def _receipt_key(r):
 def plan():
     """只算不写：返回期望回执、现状、差异。"""
     expected = _external_entries(_queue().get("entries") or [])
-    tdoc = _load(paths.eng(*TARGET_REL.split("/")), {"schema": SCHEMA, "receipts": []})
+    tdoc = _load(_target_path(), {"schema": SCHEMA, "receipts": []})
     have = {_receipt_key(r): r for r in (tdoc.get("receipts") or [])}
     missing = [r for r in expected if _receipt_key(r) not in have]
     stale = [k for k in have if k not in {_receipt_key(r) for r in expected}]
@@ -149,13 +165,20 @@ def apply(apply_write=False):
         receipts.append(rec)
 
     if apply_write:
-        _save(paths.eng(*TARGET_REL.split("/")),
-              {"schema": SCHEMA, "generated_at": _now(), "target": TARGET,
-               "receipts": receipts})
+        # R212：写入器须在 AST 可见（write_points 的 WO 判据）。
+        # 原 `_save(_target_path(), doc)` 是「通用写函数 + provider 调用」两层间接，
+        # 识别器只认一层；改成别名闭包形态 `p = _target_path(); p.write_text(...)`，
+        # 与 write_points 已支持的 `p = _ops_path(root)` 同族，不改写入语义。
+        p = _target_path()
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(
+            {"schema": SCHEMA, "generated_at": _now(), "target": TARGET,
+             "receipts": receipts}, ensure_ascii=False, indent=1) + "\n",
+            encoding="utf-8")
     return {"applied": bool(apply_write), "total": len(receipts),
             "source_written": source_written, "source_absent": source_absent,
             "source_failed": source_failed,
-            "target_path": str(paths.eng(*TARGET_REL.split("/"))),
+            "target_path": str(_target_path()),
             "receipts": receipts}
 
 
@@ -170,7 +193,7 @@ def audit():
             "missing_target": [r.get("target_id") for r in p["missing"]],
             "missing_source": no_source,
             "stale_target": p["stale"],
-            "target_path": str(paths.eng(*TARGET_REL.split("/")))}
+            "target_path": str(_target_path())}
 
 
 def selftest():

@@ -1,13 +1,13 @@
 {
-  "source_hash": "e447aa665d301cbbf6516e317363ff1b28a13e687b14d040cb957e92faac1723",
+  "source_hash": "fbf6cd477d78d247bcf6cf81252f9d7b498bb18a759f754af4c0a9d10834e10f",
   "n_sources": 179,
   "status": "PASS",
-  "at": "2026-12-10 16:35:11",
+  "at": "2026-12-10 17:11:12",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 96,
+  "n_warn": 71,
   "n_matrix": 100,
-  "elapsed_ms": 25868,
+  "elapsed_ms": 60981,
   "errs": [],
   "warns": [
     {
@@ -71,14 +71,14 @@
       "m": "WO 无门禁读取 15 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json（填了没人核：记账不核账）"
     },
     {
-      "h": "41aba0b1e6a2",
-      "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.essence-contract.json, arch",
-      "m": "WO 未声明必填字段 11 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.essence-contract.json, archive/.family-gaps.json（进了入口也填不全）"
+      "h": "ff99973cfde1",
+      "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-s",
+      "m": "WO 未声明必填字段 10 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-spec.json（进了入口也填不全）"
     },
     {
-      "h": "d88df9dcfb85",
+      "h": "eb015b6bdae2",
       "k": "WO 未声明角色 # 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
-      "m": "WO 未声明角色 6 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
+      "m": "WO 未声明角色 5 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
     },
     {
       "h": "b6554f2a52ad",
@@ -136,6 +136,11 @@
       "m": "G 门禁 G5（构建签名）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过"
     },
     {
+      "h": "b3eeb38e00fe",
+      "k": "角色塌缩体检位（R# candidate）：SKILL.md 缺 AΩ 双向指针",
+      "m": "角色塌缩体检位（R99 candidate）：SKILL.md 缺 AΩ 双向指针"
+    },
+    {
       "h": "90664613fabd",
       "k": "自觉性体检位：AΩ 纠正频率未下降（同类外部纠正仍在复发）",
       "m": "自觉性体检位：AΩ 纠正频率未下降（同类外部纠正仍在复发）"
@@ -144,21 +149,6 @@
       "h": "e27d7c1d561d",
       "k": "自觉性体检位：S# 自主取证机制未启用（授权启用须落 state.autonomous_growth_enabled）",
       "m": "自觉性体检位：S3 自主取证机制未启用（授权启用须落 state.autonomous_growth_enabled）"
-    },
-    {
-      "h": "d11c6e33cace",
-      "k": "references 总量 # > 软线 #：须在 growth-ledger 登记 REF-G<n> 治理项（外置/归档，回落软线以下）。只告警不阻断，归档属 R# 裁定",
-      "m": "references 总量 201541 > 软线 200000：须在 growth-ledger 登记 REF-G<n> 治理项（外置/归档，回落软线以下）。只告警不阻断，归档属 R2 裁定"
-    },
-    {
-      "h": "06a8bedc3ded",
-      "k": "前置预算：REF # B > # B（余量 -#% < #%）→ 应触发轮转执行器；不等 # B 软线 WARN。按七要素裁定边界，机器只迁不判，保留轮数与阈值由 R# 裁定。",
-      "m": "前置预算：REF 201541 B > 160000 B（余量 -0.77% < 20.0%）→ 应触发轮转执行器；不等 200000 B 软线 WARN。按七要素裁定边界，机器只迁不判，保留轮数与阈值由 R2 裁定。"
-    },
-    {
-      "h": "086e581d980a",
-      "k": "载荷余量（A# 余量律·SKILL.md）：H=#% < #%，余 # B，可写约 # 条最小判据；建议下一轮执行下沉而非继续追加。",
-      "m": "载荷余量（A6 余量律·SKILL.md）：H=9.65% < 20.0%，余 1930 B，可写约 3 条最小判据；建议下一轮执行下沉而非继续追加。"
     },
     {
       "h": "6ad2a13c4b8d",
@@ -211,9 +201,9 @@
       "m": "寻址律：2 处已挂账（须有期限，逾期判红）"
     },
     {
-      "h": "379a23193d6d",
-      "k": "容量治理台账过期：最后一条 #-#-#T#:#:# 距今 # h（控制器未按轮运行）",
-      "m": "容量治理台账过期：最后一条 2026-12-08T18:20:31 距今 46.2 h（控制器未按轮运行）"
+      "h": "0057ceb74e6e",
+      "k": "容量出口不可用：skill 余 #%（target #）但动作全 blocked（sink_no_candidate）：",
+      "m": "容量出口不可用：skill 余 77.81%（target 10.0）但动作全 blocked（sink_no_candidate）："
     },
     {
       "h": "582ca3a64754",
@@ -271,11 +261,6 @@
       "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
     },
     {
-      "h": "3d52975a0891",
-      "k": "净增长为正：references 相邻两轮 +# B（#-#-#T#:#:# 实测 # → 当前 #）——单次处置治不了增长过程，须改产生层",
-      "m": "净增长为正：references 相邻两轮 +42238 B（2026-12-08T18:20:31 实测 159303 → 当前 201541）——单次处置治不了增长过程，须改产生层"
-    },
-    {
       "h": "4d6d4d38fcfa",
       "k": "复现母题 # 组 / 成员 # 条由 # 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进",
       "m": "复现母题 5 组 / 成员 22 条由 1 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进"
@@ -301,16 +286,6 @@
       "m": "域 topology：MACHINE 4 / 非机判 7 / 委托项 0"
     },
     {
-      "h": "2ac4d778e780",
-      "k": "射程自检[R#b] check_specimens（依据=delegated）：委托落空：specimens#src_hash 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明",
-      "m": "射程自检[R3b] check_specimens（依据=delegated）：委托落空：specimens#src_hash 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明"
-    },
-    {
-      "h": "e5acfe1643fd",
-      "k": "射程自检[R#] index_audit.py#check_cross_project_reflow（依据=delegated）：声明 universe.kind=derived 与实测不符（实测 delegated,param）——声明不",
-      "m": "射程自检[R6] index_audit.py#check_cross_project_reflow（依据=delegated）：声明 universe.kind=derived 与实测不符（实测 delegated,param）——声明不得独立于机检"
-    },
-    {
       "h": "a06ed1298ec7",
       "k": "静默吞异常：_hoard_share L#（return #）—— 未留痕，须逐条定性",
       "m": "静默吞异常：_hoard_share L93（return 60.0）—— 未留痕，须逐条定性"
@@ -326,144 +301,44 @@
       "m": "静默吞异常：capacity_metrics L145（pass）—— 未留痕，须逐条定性"
     },
     {
-      "h": "f5398ab558f0",
-      "k": "静默吞异常：capacity_metrics L#（p_detail = '检索异常：' + str(exc)[:#]）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：capacity_metrics L173（p_detail = '检索异常：' + str(exc)[:60]）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "9eb0d4d02390",
-      "k": "静默吞异常：_setup_stdout L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：_setup_stdout L197（pass）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "825e090331d8",
-      "k": "静默吞异常：_mod L#（import importlib.util as iu     p = Path(__file__).resolve()）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：_mod L384（import importlib.util as iu     p = Path(__file__).resolve()）—— 未留痕，须逐条定性"
-    },
-    {
       "h": "cbe7d9a4b678",
       "k": "静默吞异常：check_naming_lint L#（der = {}）—— 未留痕，须逐条定性",
       "m": "静默吞异常：check_naming_lint L420（der = {}）—— 未留痕，须逐条定性"
     },
     {
-      "h": "40380d552d17",
-      "k": "静默吞异常：check_naming_lint L#（return {}）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_naming_lint L410（return {}）—— 未留痕，须逐条定性"
+      "h": "c8f10d5c786b",
+      "k": "静默吞异常：_budget_observe_only L#（return False）—— 未留痕，须逐条定性",
+      "m": "静默吞异常：_budget_observe_only L2205（return False）—— 未留痕，须逐条定性"
     },
     {
-      "h": "970e6402b3f3",
-      "k": "静默吞异常：check_source_coverage L#（q = {}）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_source_coverage L675（q = {}）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "f8250ac35a90",
-      "k": "静默吞异常：check_source_coverage L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_source_coverage L702（pass）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "b90456b4c51e",
-      "k": "静默吞异常：check_source_coverage L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_source_coverage L715（pass）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "c5fc85364f38",
-      "k": "静默吞异常：check_bak_recursion L#（continue）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_bak_recursion L1392（continue）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "b5dac7e321b6",
-      "k": "静默吞异常：check_role_guard L#（return ''）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_role_guard L1941（return ''）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "731b54b490e6",
-      "k": "静默吞异常：check_capacity_governance L#（continue）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_capacity_governance L2081（continue）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "cf01fca24141",
+      "h": "80827639bb71",
       "k": "静默吞异常：check_trajectory L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_trajectory L2543（pass）—— 未留痕，须逐条定性"
+      "m": "静默吞异常：check_trajectory L2570（pass）—— 未留痕，须逐条定性"
     },
     {
-      "h": "453b84f5f093",
+      "h": "a047a6b52767",
       "k": "静默吞异常：check_mcp_dispatch L#（n_tools, names = (# '?')）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_mcp_dispatch L2806（n_tools, names = (0, '?')）—— 未留痕，须逐条定性"
+      "m": "静默吞异常：check_mcp_dispatch L2868（n_tools, names = (0, '?')）—— 未留痕，须逐条定性"
     },
     {
-      "h": "a5b6ca295143",
+      "h": "914a2b95ace6",
       "k": "静默吞异常：check_signal_consumption L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_signal_consumption L3220（pass）—— 未留痕，须逐条定性"
+      "m": "静默吞异常：check_signal_consumption L3282（pass）—— 未留痕，须逐条定性"
     },
     {
-      "h": "3c0dae73182e",
-      "k": "静默吞异常：self_reference_hard_enabled L#（return False）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：self_reference_hard_enabled L3254（return False）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "f35757a24271",
-      "k": "静默吞异常：self_reference_hard_enabled L#（return True）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：self_reference_hard_enabled L3256（return True）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "0fd1dd049ce3",
-      "k": "静默吞异常：g#_hard_enabled L#（return False）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：g31_hard_enabled L3268（return False）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "2d4bed13116c",
-      "k": "静默吞异常：g#_hard_enabled L#（return True）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：g31_hard_enabled L3270（return True）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "86019a1a9c8c",
-      "k": "静默吞异常：ct_hard_enabled L#（return False）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：ct_hard_enabled L3282（return False）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "03dbced52ae6",
-      "k": "静默吞异常：ct_hard_enabled L#（return True）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：ct_hard_enabled L3284（return True）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "a4bef73b5436",
+      "h": "4b0e27bd7f42",
       "k": "静默吞异常：check_retirement_edges L#（return (False, # #)）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_retirement_edges L3729（return (False, 0, 0)）—— 未留痕，须逐条定性"
+      "m": "静默吞异常：check_retirement_edges L3791（return (False, 0, 0)）—— 未留痕，须逐条定性"
     },
     {
-      "h": "47480dc8a1e8",
+      "h": "30b5be8a9450",
       "k": "静默吞异常：check_transition_edges L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_transition_edges L3760（pass）—— 未留痕，须逐条定性"
+      "m": "静默吞异常：check_transition_edges L3822（pass）—— 未留痕，须逐条定性"
     },
     {
-      "h": "c77ae5e270b4",
+      "h": "05f8ff3f5512",
       "k": "静默吞异常：main L#（_is_release_body = False）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：main L4276（_is_release_body = False）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "a7b68a325811",
-      "k": "静默吞异常：main L#（continue）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：main L4398（continue）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "ff7927cdf0f8",
-      "k": "静默吞异常：main L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：main L4791（pass）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "ba57e90d4669",
-      "k": "静默吞异常：_j L#（return {}）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：_j L410（return {}）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "12d1a9a144ba",
-      "k": "静默吞异常：_read L#（return ''）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：_read L1941（return ''）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "9bf11b3d4574",
-      "k": "回归集缩水：# 条**为修缺陷而生**的判据无负例样本（单调性无载体）：['index_audit.py#check_cross_project_reflow']",
-      "m": "回归集缩水：1 条**为修缺陷而生**的判据无负例样本（单调性无载体）：['index_audit.py#check_cross_project_reflow']"
+      "m": "静默吞异常：main L4338（_is_release_body = False）—— 未留痕，须逐条定性"
     },
     {
       "h": "97cb485aded1",
@@ -492,10 +367,10 @@
     }
   ],
   "prev": {
-    "source_hash": "e447aa665d301cbbf6516e317363ff1b28a13e687b14d040cb957e92faac1723",
-    "status": "PASS",
-    "at": "2026-12-10 16:32:04",
-    "n_warn": 96,
+    "source_hash": "0746c0f5f4809e5f9295a77ce840f317016e3a0d88a11713a2e5536b26ebc5c0",
+    "status": "FAIL",
+    "at": "2026-12-10 17:10:05",
+    "n_warn": 71,
     "warns": [
       {
         "h": "6635fd1bb580",
@@ -558,14 +433,14 @@
         "m": "WO 无门禁读取 15 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json（填了没人核：记账不核账）"
       },
       {
-        "h": "41aba0b1e6a2",
-        "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.essence-contract.json, arch",
-        "m": "WO 未声明必填字段 11 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.essence-contract.json, archive/.family-gaps.json（进了入口也填不全）"
+        "h": "ff99973cfde1",
+        "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-s",
+        "m": "WO 未声明必填字段 10 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-spec.json（进了入口也填不全）"
       },
       {
-        "h": "d88df9dcfb85",
+        "h": "eb015b6bdae2",
         "k": "WO 未声明角色 # 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
-        "m": "WO 未声明角色 6 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
+        "m": "WO 未声明角色 5 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
       },
       {
         "h": "b6554f2a52ad",
@@ -623,6 +498,11 @@
         "m": "G 门禁 G5（构建签名）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过"
       },
       {
+        "h": "b3eeb38e00fe",
+        "k": "角色塌缩体检位（R# candidate）：SKILL.md 缺 AΩ 双向指针",
+        "m": "角色塌缩体检位（R99 candidate）：SKILL.md 缺 AΩ 双向指针"
+      },
+      {
         "h": "90664613fabd",
         "k": "自觉性体检位：AΩ 纠正频率未下降（同类外部纠正仍在复发）",
         "m": "自觉性体检位：AΩ 纠正频率未下降（同类外部纠正仍在复发）"
@@ -631,21 +511,6 @@
         "h": "e27d7c1d561d",
         "k": "自觉性体检位：S# 自主取证机制未启用（授权启用须落 state.autonomous_growth_enabled）",
         "m": "自觉性体检位：S3 自主取证机制未启用（授权启用须落 state.autonomous_growth_enabled）"
-      },
-      {
-        "h": "d11c6e33cace",
-        "k": "references 总量 # > 软线 #：须在 growth-ledger 登记 REF-G<n> 治理项（外置/归档，回落软线以下）。只告警不阻断，归档属 R# 裁定",
-        "m": "references 总量 201541 > 软线 200000：须在 growth-ledger 登记 REF-G<n> 治理项（外置/归档，回落软线以下）。只告警不阻断，归档属 R2 裁定"
-      },
-      {
-        "h": "06a8bedc3ded",
-        "k": "前置预算：REF # B > # B（余量 -#% < #%）→ 应触发轮转执行器；不等 # B 软线 WARN。按七要素裁定边界，机器只迁不判，保留轮数与阈值由 R# 裁定。",
-        "m": "前置预算：REF 201541 B > 160000 B（余量 -0.77% < 20.0%）→ 应触发轮转执行器；不等 200000 B 软线 WARN。按七要素裁定边界，机器只迁不判，保留轮数与阈值由 R2 裁定。"
-      },
-      {
-        "h": "086e581d980a",
-        "k": "载荷余量（A# 余量律·SKILL.md）：H=#% < #%，余 # B，可写约 # 条最小判据；建议下一轮执行下沉而非继续追加。",
-        "m": "载荷余量（A6 余量律·SKILL.md）：H=9.65% < 20.0%，余 1930 B，可写约 3 条最小判据；建议下一轮执行下沉而非继续追加。"
       },
       {
         "h": "6ad2a13c4b8d",
@@ -698,9 +563,9 @@
         "m": "寻址律：2 处已挂账（须有期限，逾期判红）"
       },
       {
-        "h": "379a23193d6d",
-        "k": "容量治理台账过期：最后一条 #-#-#T#:#:# 距今 # h（控制器未按轮运行）",
-        "m": "容量治理台账过期：最后一条 2026-12-08T18:20:31 距今 46.2 h（控制器未按轮运行）"
+        "h": "0057ceb74e6e",
+        "k": "容量出口不可用：skill 余 #%（target #）但动作全 blocked（sink_no_candidate）：",
+        "m": "容量出口不可用：skill 余 77.81%（target 10.0）但动作全 blocked（sink_no_candidate）："
       },
       {
         "h": "582ca3a64754",
@@ -758,11 +623,6 @@
         "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
       },
       {
-        "h": "3d52975a0891",
-        "k": "净增长为正：references 相邻两轮 +# B（#-#-#T#:#:# 实测 # → 当前 #）——单次处置治不了增长过程，须改产生层",
-        "m": "净增长为正：references 相邻两轮 +42238 B（2026-12-08T18:20:31 实测 159303 → 当前 201541）——单次处置治不了增长过程，须改产生层"
-      },
-      {
         "h": "4d6d4d38fcfa",
         "k": "复现母题 # 组 / 成员 # 条由 # 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进",
         "m": "复现母题 5 组 / 成员 22 条由 1 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进"
@@ -788,16 +648,6 @@
         "m": "域 topology：MACHINE 4 / 非机判 7 / 委托项 0"
       },
       {
-        "h": "2ac4d778e780",
-        "k": "射程自检[R#b] check_specimens（依据=delegated）：委托落空：specimens#src_hash 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明",
-        "m": "射程自检[R3b] check_specimens（依据=delegated）：委托落空：specimens#src_hash 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明"
-      },
-      {
-        "h": "e5acfe1643fd",
-        "k": "射程自检[R#] index_audit.py#check_cross_project_reflow（依据=delegated）：声明 universe.kind=derived 与实测不符（实测 delegated,param）——声明不",
-        "m": "射程自检[R6] index_audit.py#check_cross_project_reflow（依据=delegated）：声明 universe.kind=derived 与实测不符（实测 delegated,param）——声明不得独立于机检"
-      },
-      {
         "h": "a06ed1298ec7",
         "k": "静默吞异常：_hoard_share L#（return #）—— 未留痕，须逐条定性",
         "m": "静默吞异常：_hoard_share L93（return 60.0）—— 未留痕，须逐条定性"
@@ -813,144 +663,44 @@
         "m": "静默吞异常：capacity_metrics L145（pass）—— 未留痕，须逐条定性"
       },
       {
-        "h": "f5398ab558f0",
-        "k": "静默吞异常：capacity_metrics L#（p_detail = '检索异常：' + str(exc)[:#]）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：capacity_metrics L173（p_detail = '检索异常：' + str(exc)[:60]）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "9eb0d4d02390",
-        "k": "静默吞异常：_setup_stdout L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：_setup_stdout L197（pass）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "825e090331d8",
-        "k": "静默吞异常：_mod L#（import importlib.util as iu     p = Path(__file__).resolve()）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：_mod L384（import importlib.util as iu     p = Path(__file__).resolve()）—— 未留痕，须逐条定性"
-      },
-      {
         "h": "cbe7d9a4b678",
         "k": "静默吞异常：check_naming_lint L#（der = {}）—— 未留痕，须逐条定性",
         "m": "静默吞异常：check_naming_lint L420（der = {}）—— 未留痕，须逐条定性"
       },
       {
-        "h": "40380d552d17",
-        "k": "静默吞异常：check_naming_lint L#（return {}）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_naming_lint L410（return {}）—— 未留痕，须逐条定性"
+        "h": "c8f10d5c786b",
+        "k": "静默吞异常：_budget_observe_only L#（return False）—— 未留痕，须逐条定性",
+        "m": "静默吞异常：_budget_observe_only L2205（return False）—— 未留痕，须逐条定性"
       },
       {
-        "h": "970e6402b3f3",
-        "k": "静默吞异常：check_source_coverage L#（q = {}）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_source_coverage L675（q = {}）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "f8250ac35a90",
-        "k": "静默吞异常：check_source_coverage L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_source_coverage L702（pass）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "b90456b4c51e",
-        "k": "静默吞异常：check_source_coverage L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_source_coverage L715（pass）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "c5fc85364f38",
-        "k": "静默吞异常：check_bak_recursion L#（continue）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_bak_recursion L1392（continue）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "b5dac7e321b6",
-        "k": "静默吞异常：check_role_guard L#（return ''）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_role_guard L1941（return ''）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "731b54b490e6",
-        "k": "静默吞异常：check_capacity_governance L#（continue）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_capacity_governance L2081（continue）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "cf01fca24141",
+        "h": "80827639bb71",
         "k": "静默吞异常：check_trajectory L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_trajectory L2543（pass）—— 未留痕，须逐条定性"
+        "m": "静默吞异常：check_trajectory L2570（pass）—— 未留痕，须逐条定性"
       },
       {
-        "h": "453b84f5f093",
+        "h": "a047a6b52767",
         "k": "静默吞异常：check_mcp_dispatch L#（n_tools, names = (# '?')）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_mcp_dispatch L2806（n_tools, names = (0, '?')）—— 未留痕，须逐条定性"
+        "m": "静默吞异常：check_mcp_dispatch L2868（n_tools, names = (0, '?')）—— 未留痕，须逐条定性"
       },
       {
-        "h": "a5b6ca295143",
+        "h": "914a2b95ace6",
         "k": "静默吞异常：check_signal_consumption L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_signal_consumption L3220（pass）—— 未留痕，须逐条定性"
+        "m": "静默吞异常：check_signal_consumption L3282（pass）—— 未留痕，须逐条定性"
       },
       {
-        "h": "3c0dae73182e",
-        "k": "静默吞异常：self_reference_hard_enabled L#（return False）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：self_reference_hard_enabled L3254（return False）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "f35757a24271",
-        "k": "静默吞异常：self_reference_hard_enabled L#（return True）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：self_reference_hard_enabled L3256（return True）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "0fd1dd049ce3",
-        "k": "静默吞异常：g#_hard_enabled L#（return False）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：g31_hard_enabled L3268（return False）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "2d4bed13116c",
-        "k": "静默吞异常：g#_hard_enabled L#（return True）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：g31_hard_enabled L3270（return True）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "86019a1a9c8c",
-        "k": "静默吞异常：ct_hard_enabled L#（return False）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：ct_hard_enabled L3282（return False）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "03dbced52ae6",
-        "k": "静默吞异常：ct_hard_enabled L#（return True）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：ct_hard_enabled L3284（return True）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "a4bef73b5436",
+        "h": "4b0e27bd7f42",
         "k": "静默吞异常：check_retirement_edges L#（return (False, # #)）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_retirement_edges L3729（return (False, 0, 0)）—— 未留痕，须逐条定性"
+        "m": "静默吞异常：check_retirement_edges L3791（return (False, 0, 0)）—— 未留痕，须逐条定性"
       },
       {
-        "h": "47480dc8a1e8",
+        "h": "30b5be8a9450",
         "k": "静默吞异常：check_transition_edges L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_transition_edges L3760（pass）—— 未留痕，须逐条定性"
+        "m": "静默吞异常：check_transition_edges L3822（pass）—— 未留痕，须逐条定性"
       },
       {
-        "h": "c77ae5e270b4",
+        "h": "05f8ff3f5512",
         "k": "静默吞异常：main L#（_is_release_body = False）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：main L4276（_is_release_body = False）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "a7b68a325811",
-        "k": "静默吞异常：main L#（continue）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：main L4398（continue）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "ff7927cdf0f8",
-        "k": "静默吞异常：main L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：main L4791（pass）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "ba57e90d4669",
-        "k": "静默吞异常：_j L#（return {}）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：_j L410（return {}）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "12d1a9a144ba",
-        "k": "静默吞异常：_read L#（return ''）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：_read L1941（return ''）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "9bf11b3d4574",
-        "k": "回归集缩水：# 条**为修缺陷而生**的判据无负例样本（单调性无载体）：['index_audit.py#check_cross_project_reflow']",
-        "m": "回归集缩水：1 条**为修缺陷而生**的判据无负例样本（单调性无载体）：['index_audit.py#check_cross_project_reflow']"
+        "m": "静默吞异常：main L4338（_is_release_body = False）—— 未留痕，须逐条定性"
       },
       {
         "h": "97cb485aded1",

@@ -688,6 +688,23 @@
   "archive/.host-capability.json": {
    "role": "config",
    "why_no_fields": "宿主能力边界声明（R197）：claim=auto/passive/adapter 三态由人裁定事实，程序只读它对账声明-证据一致性，禁程序改写能力事实"
+  },
+  "archive/.cross-project-receipts.json": {
+   "role": "derived",
+   "fields": [
+    "schema",
+    "generated_at",
+    "target",
+    "receipts"
+   ],
+   "why": "R210/R212：跨项目引用回执（本插件收了谁的第几条），由 reflow.py#apply 幂等写入，可重建，属派生态非真相源",
+   "writers": {
+    "scripts/reflow.py#apply": [
+     "receipts",
+     "generated_at"
+    ]
+   },
+   "writers_by": "R190:兑现已实现入口"
   }
  }
 }

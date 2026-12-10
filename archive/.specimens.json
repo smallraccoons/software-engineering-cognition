@@ -520,6 +520,21 @@
     "guard": "ERROR",
     "pattern": "委托组目标不存在"
    }
+  },
+  {
+   "id": "SP-RF-NO-RECEIPT",
+   "criterion": "index_audit.py#check_cross_project_reflow",
+   "from": "R212：为修缺陷而生的判据（derived_by=manual:R210）须有负例样本；实测缺载",
+   "inject": [
+    {
+     "kind": "delete",
+     "file": "archive/.cross-project-receipts.json"
+    }
+   ],
+   "expect": {
+    "guard": "WARN",
+    "pattern": "跨项目回执 RF：目标侧缺"
+   }
   }
  ]
 }
