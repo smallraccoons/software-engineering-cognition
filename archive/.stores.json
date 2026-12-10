@@ -70,6 +70,14 @@
      ],
      "why": "R166：判据不得自写结论。emit 改输出建议，写入归 registry.sync_universe",
      "by": "R161"
+    },
+    {
+     "writer": "scripts/criteria_meta.py#repair",
+     "fields": [
+      "criteria"
+     ],
+     "why": "R213：repair 是 consumes 的清理器（回收 render 派生的非法值），非独立写入器；按 R161「清理器不作为独立写入器」撤回申报，由 audit 的清理器豁免识别",
+     "by": "R161"
     }
    ],
    "baseline": true,
@@ -271,17 +279,27 @@
   },
   "archive/.gate-spec.json": {
    "role": "config",
-   "why_no_fields": "配置层：门禁规格由人设计，程序只读；有写入器才是缺陷",
+   "why_no_fields": "R213：门禁规格配置",
    "added_at": "legacy",
    "baseline": true,
-   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线",
+   "fields": [
+    "schema",
+    "process_gates",
+    "status_axis"
+   ]
   },
   "scripts/.budget-policy.json": {
    "role": "config",
-   "why_no_fields": "容量政策：阈值属人保留否决项，机器只读",
+   "why_no_fields": "R213：容量治理策略配置",
    "added_at": "legacy",
    "baseline": true,
-   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线",
+   "fields": [
+    "version",
+    "segments",
+    "rate"
+   ]
   },
   "archive/.rho-ledger.jsonl": {
    "role": "manual",
@@ -402,12 +420,12 @@
    "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
   },
   "scripts/.gate-status.json": {
-   "role": "state",
+   "role": "retired",
    "fields": [
     "status",
     "at"
    ],
-   "why": "门禁运行态",
+   "why": "R213：僵尸 state 退役——无真实写入者（write_points 实测 no_writer_new）、无真实消费者（gate 读 hook-state.gate_status 而非本文件）、实际裁定收据为 .gate-verdict.json；mtime 停于 2026-12-08。退役非补假写入器",
    "added_at": "legacy",
    "baseline": true,
    "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
@@ -591,7 +609,16 @@
      "at"
     ]
    },
-   "writers_by": "R190:兑现已实现入口"
+   "writers_by": "R190:兑现已实现入口",
+   "role": "derived",
+   "fields": [
+    "methods",
+    "schema",
+    "updated_at"
+   ],
+   "why": "R213：方法索引派生态",
+   "baseline": true,
+   "baseline_by": "R213：存量派生态，真实写入者为 method_index.py/motif_mine.py（间接路径 os.path.join+provider，write_points AST 识别器不覆盖，非无写入器）；反向登记基线，非新增源"
   },
   "archive/.method-baseline.json": {
    "engine_asset": true,
@@ -608,7 +635,17 @@
      "at"
     ]
    },
-   "writers_by": "R190:兑现已实现入口"
+   "writers_by": "R190:兑现已实现入口",
+   "role": "derived",
+   "fields": [
+    "at",
+    "bounded",
+    "levels",
+    "total"
+   ],
+   "why": "R213：方法论可验证性基线派生读数",
+   "baseline": true,
+   "baseline_by": "R213：存量派生态，真实写入者为 method_index.py/motif_mine.py（间接路径 os.path.join+provider，write_points AST 识别器不覆盖，非无写入器）；反向登记基线，非新增源"
   },
   "archive/.gate-verdict.json": {
    "role": "derived",
@@ -670,24 +707,64 @@
   },
   "archive/.closure-domains.json": {
    "role": "config",
-   "why_no_fields": "四域全集规格是引擎配置：禁程序写入，改规格＝人做本体裁定；缺它引擎无全集"
+   "why_no_fields": "R213：域边界配置，必填 schema+domains",
+   "fields": [
+    "schema",
+    "domains"
+   ]
   },
   "archive/.essence-contract.json": {
    "role": "config",
-   "why_no_fields": "底座契约 E1–E5：机制本体由人显式声明，程序只读不改；E 定义/映射/身份分层改一次即本体裁定，禁各脚本各写一份"
+   "why_no_fields": "R213：本质契约配置",
+   "fields": [
+    "schema",
+    "id",
+    "role",
+    "status"
+   ]
   },
   "archive/.family-gaps.json": {
-   "writers_by": "R190:兑现已实现入口"
+   "writers_by": "R190:兑现已实现入口",
+   "role": "derived",
+   "fields": [
+    "_derived",
+    "src_hash",
+    "why",
+    "cells"
+   ],
+   "why": "R213：族-格缺口投影，src_hash 可重建，派生态"
   },
   "archive/.motifs.json": {
-   "writers_by": "R190:兑现已实现入口"
+   "writers_by": "R190:兑现已实现入口",
+   "role": "derived",
+   "fields": [
+    "src_hash",
+    "motifs",
+    "n_dup",
+    "n_carried"
+   ],
+   "why": "R213：复现母题派生投影",
+   "baseline": true,
+   "baseline_by": "R213：存量派生态，真实写入者为 method_index.py/motif_mine.py（间接路径 os.path.join+provider，write_points AST 识别器不覆盖，非无写入器）；反向登记基线，非新增源"
   },
   "archive/.neg-forms.json": {
-   "writers_by": "R190:兑现已实现入口"
+   "writers_by": "R190:兑现已实现入口",
+   "role": "derived",
+   "fields": [
+    "_derived",
+    "src_hash",
+    "n_forms",
+    "criteria"
+   ],
+   "why": "R213：负形态派生清单"
   },
   "archive/.host-capability.json": {
    "role": "config",
-   "why_no_fields": "宿主能力边界声明（R197）：claim=auto/passive/adapter 三态由人裁定事实，程序只读它对账声明-证据一致性，禁程序改写能力事实"
+   "why_no_fields": "R213：宿主能力真相源",
+   "fields": [
+    "schema",
+    "hosts"
+   ]
   },
   "archive/.cross-project-receipts.json": {
    "role": "derived",

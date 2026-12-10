@@ -1,285 +1,285 @@
 {
- "_why": "治理裁定的载体。裁定写在对话里会随会话失联：同一项被反复问（伪阻断循环）、助手替用户定的决定无人能枚举、依据腐化后无人敢推翻。本表把裁定变成可机检的条目：每条都要有可解析回退（RV1）、可观测失效条件（RV2）、期限（RV3）、可复算依据锚（RV4）；表级还要求同一对象至多一条 active（RV5）、被推翻的留去向（RV6）。R180 增：决策分类 cls（RV7，判「能否派生」而不是「谁有权定」）与兜底口径 default_at_expiry（RV8，未决到期后按默认生效，悬置在语义上消失）。",
- "version": 2,
- "_role": "config",
- "_role_why": "裁定由人（或助手代定）手写，**不得由程序改写**——程序若能改裁定，裁定就恒等于实现，『声明与实测是否一致』退化为恒真。故按 config 归类：无写入器是正确的，有写入器反而是缺陷。注意：`--effective` 只在读时解析默认值，**不写盘**。",
- "schema": {
-  "obj": "裁定对象；同 obj 至多一条 active（RV5 单源）",
-  "cls": "derivable|measurable|external_spec|value_tradeoff（RV7）。前两类不得挂 pending：可派生却挂未决＝没做派生＝伪阻断",
-  "state": "pending|active|superseded|expired|reverted；pending=显式未决，须带 decide_by、期限与 default_at_expiry",
-  "why": "为什么这样定，或为什么现在不能定（不允许空）",
-  "evidence": "须含可复算锚：R号 / H-M-N-C 编号 / 判据名 / cmd: / 文件:行 / 数字+单位（RV4）；cls=derivable 时须含**当场能跑**的锚（cmd: 或真实存在的 check_*）（RV7d）",
-  "expires": "YYYY-MM-DD，距今 ≤731 天；active 与 pending 过期即红（RV3）",
-  "revisit_if": "check:<存在的判据名> 或 cmd: python scripts/<存在的脚本>.py（RV2）",
-  "by": "user|assistant——谁定的不能含糊；assistant 定的必须可一行回退",
-  "revert": "active/superseded 必填：<文件>:<锚点> 或 cmd: python scripts/x.py（RV1，不接受 git/裸 shell）",
-  "revert_note": "可选：说明 RV1 只定位不还原值的边界",
-  "decide_by": "pending 必填：user|assistant（未决也必须指定由谁定）",
-  "default_at_expiry": "pending 必填：逾期后自动生效的兜底口径，须在 allowed 内（RV8）。人不表态时口径不至于为空",
-  "allowed": "该对象的合法取值集；写了就校验 decision 与 default_at_expiry 不得越界",
-  "superseded_by": "state=superseded 时必填，须指向存在的裁定 id（RV6）"
- },
- "how": "校验：python scripts/rulings.py ｜未决：--pending ｜我替你定的：--mine ｜当前实际生效（含按默认生效）：--effective ｜自证：--selftest",
- "rulings": {
-  "RUL-001": {
-   "obj": "harvest.H5.judge_source",
-   "decision": "observational_only",
-   "allowed": [
-    "observational_only",
-    "judging"
-   ],
-   "cls": "derivable",
-   "why": "H5（未归类率）与 H6（未归类且无出口的集合差集）判同一物理量。同一物理量两源必然漂移：实测同一条新条目使两侧同时红，而率那侧指不出该处置哪一条；且新条目天然抬高率，棘轮把正常学习判成能力退化。故判定归 H6，H5 降为观测面。",
-   "evidence": "R-134；H-0564 两源同红；check_specimens 22/22；verdict --diff 集合逐条相同",
-   "by": "assistant",
-   "at": "2026-12-08",
-   "expires": "2027-06-30",
-   "revisit_if": "check:check_specimens 出现 H5 判红而 H6 无新增的连续轮次",
-   "revert": "harvest.py:def run(",
-   "revert_note": "把 h5['regressed'] 加回退出码条件即恢复旧口径；H5 的基线字段仍在，未被删。",
-   "state": "active"
+  "_why": "治理裁定的载体。裁定写在对话里会随会话失联：同一项被反复问（伪阻断循环）、助手替用户定的决定无人能枚举、依据腐化后无人敢推翻。本表把裁定变成可机检的条目：每条都要有可解析回退（RV1）、可观测失效条件（RV2）、期限（RV3）、可复算依据锚（RV4）；表级还要求同一对象至多一条 active（RV5）、被推翻的留去向（RV6）。R180 增：决策分类 cls（RV7，判「能否派生」而不是「谁有权定」）与兜底口径 default_at_expiry（RV8，未决到期后按默认生效，悬置在语义上消失）。",
+  "version": 2,
+  "_role": "config",
+  "_role_why": "裁定由人（或助手代定）手写，**不得由程序改写**——程序若能改裁定，裁定就恒等于实现，『声明与实测是否一致』退化为恒真。故按 config 归类：无写入器是正确的，有写入器反而是缺陷。注意：`--effective` 只在读时解析默认值，**不写盘**。",
+  "schema": {
+    "obj": "裁定对象；同 obj 至多一条 active（RV5 单源）",
+    "cls": "derivable|measurable|external_spec|value_tradeoff（RV7）。前两类不得挂 pending：可派生却挂未决＝没做派生＝伪阻断",
+    "state": "pending|active|superseded|expired|reverted；pending=显式未决，须带 decide_by、期限与 default_at_expiry",
+    "why": "为什么这样定，或为什么现在不能定（不允许空）",
+    "evidence": "须含可复算锚：R号 / H-M-N-C 编号 / 判据名 / cmd: / 文件:行 / 数字+单位（RV4）；cls=derivable 时须含**当场能跑**的锚（cmd: 或真实存在的 check_*）（RV7d）",
+    "expires": "YYYY-MM-DD，距今 ≤731 天；active 与 pending 过期即红（RV3）",
+    "revisit_if": "check:<存在的判据名> 或 cmd: python scripts/<存在的脚本>.py（RV2）",
+    "by": "user|assistant——谁定的不能含糊；assistant 定的必须可一行回退",
+    "revert": "active/superseded 必填：<文件>:<锚点> 或 cmd: python scripts/x.py（RV1，不接受 git/裸 shell）",
+    "revert_note": "可选：说明 RV1 只定位不还原值的边界",
+    "decide_by": "pending 必填：user|assistant（未决也必须指定由谁定）",
+    "default_at_expiry": "pending 必填：逾期后自动生效的兜底口径，须在 allowed 内（RV8）。人不表态时口径不至于为空",
+    "allowed": "该对象的合法取值集；写了就校验 decision 与 default_at_expiry 不得越界",
+    "superseded_by": "state=superseded 时必填，须指向存在的裁定 id（RV6）"
   },
-  "RUL-002": {
-   "obj": "harvest.H6.baseline_scope",
-   "decision": "rebuilt_same_deadline",
-   "allowed": [
-    "rebuilt_same_deadline",
-    "kept_old_42"
-   ],
-   "cls": "derivable",
-   "why": "13 条条目的 form 被存成 list（判别器返回二元组直接塞字段），使 `form == 'normative'` 恒假，这 13 条永久静默逃出 H2/H6 射程。修载体后 H6 由 41 升到 47，是既有欠账被数到，不是新增；期限不变。",
-   "evidence": "R-133；13 条 form_by=harvest._append_entries:auto；基线 why 已写 rebaseline 原因",
-   "by": "assistant",
-   "at": "2026-12-08",
-   "expires": "2027-03-31",
-   "revisit_if": "cmd: python scripts/harvest.py --selftest-esc",
-   "revert": "harvest.py:def _untriaged(",
-   "revert_note": "回退的是射程定义（代码），基线值随之由 --rebaseline-untriaged 重算；RV1 只保证定位，不保证值还原——这是该判据的已知边界。",
-   "state": "active"
-  },
-  "RUL-003": {
-   "obj": "cogledger.landing_forms.pending_rule",
-   "decision": "five_forms",
-   "allowed": [
-    "four_forms",
-    "five_forms"
-   ],
-   "cls": "derivable",
-   "why": "迁移入队 10 条的 landing 原写 None，而裁定表对每条都写着该建什么律。None 同时指「没人看过」与「已裁定、待建律」，H6 把前者当后者报，清单里两类混住、人无法据此行动。第五形态 pending-rule 与 waive 同构：必带期限、逾期即红、合法记 UNPROVEN——不算落位，H1/H2 不动。",
-   "evidence": "R-131；.game-migration-map.json 10 条 increment 各带 to；H7 实测 10 条",
-   "by": "assistant",
-   "at": "2026-12-08",
-   "expires": "2027-06-30",
-   "revisit_if": "cmd: python scripts/harvest.py --untriaged",
-   "revert": "cogledger.py:LANDING_FORMS",
-   "state": "active"
-  },
-  "RUL-004": {
-   "obj": "cogledger.landing_forms.criterion",
-   "decision": "removed",
-   "allowed": [
-    "removed",
-    "reintroduced_with_resolver"
-   ],
-   "cls": "derivable",
-   "why": "`criterion:` 曾被门禁 LF 白名单承认，而 resolve() 从未实现该分支——LF 放行、H3 判坏的幽灵形态。形态合法性必须等于可解析性，否则一个名字就能让判据互相打架。",
-   "evidence": "R-131；landing_link.KINDS 旧值含 criterion:；cogledger.resolve 无该分支",
-   "by": "assistant",
-   "at": "2026-12-08",
-   "expires": "2027-06-30",
-   "revisit_if": "cmd: python scripts/criteria_admission.py --selftest",
-   "revert": "cogledger.py:LANDING_FORMS",
-   "state": "active"
-  },
-  "RUL-005": {
-   "obj": "references.capacity.budget",
-   "decision": "observe_only",
-   "allowed": [
-    "observe_only",
-    "hard_gate_at_200k",
-    "move_docs_out"
-   ],
-   "cls": "derivable",
-   "why": "上一轮把它登记成 pending「移出/分卷/接受超限」三选一，是伪阻断：三个选项都假定「字节超线＝缺陷」。第一性审视后看清三件事：①160000 与 200000 **不是同一量的两个源**，是两条不同角色的线（前置触发轮转 / 软线 WARN）——上一轮把它们读成「两源不一致」，是本轮 R-139 的初稿误判，此处更正为「**前置线只有触发、没有消费判据**」：它说『应触发轮转』，却没有任何判据验证轮转真的发生、REF 真的降下来（门禁自述『机器只迁不判』），这才是真缺口；②纯字节不是缺陷物理量，分发包的真正约束由 pack_audit 守（私有零泄漏、文件数、引擎自足），字节只是观测面；③「移出 references」是样本层修补——把账做平，读者反而读不到。故判定：预算降为观测面，容量压力在**写入层**治理（ledger_append 单轮体量 + rotate_archive 轮转），不得以移文档冲抵。REF-G3 这个挂账由本条承接，不再另立。",
-   "evidence": "gate 实测 REF 196451/200000 B（headroom 1.77%）；REF_PREBUDGET_BYTES=160000 仅触发提示、无「轮转是否发生」判据（门禁自述『机器只迁不判』）；check_pack 五问已覆盖分发可用性；cmd: python scripts/cognition_gate.py",
-   "by": "assistant",
-   "at": "2026-12-09",
-   "expires": "2027-06-30",
-   "revisit_if": "check:check_references_budget 连续 3 轮出现「余量为负且 pack_audit 同时红」",
-   "revert": "cognition_gate.py:def check_references_budget(",
-   "revert_note": "回退＝把 REF 超限从 WARN 改回硬门禁（一行）；但移文档那条路已被本条否掉，理由写在 why 里，回退后请连 why 一并重议。",
-   "state": "active"
-  },
-  "RUL-006": {
-   "obj": "criteria_taxonomy.enum_consistency",
-   "decision": "instantiated_or_dormant",
-   "allowed": [
-    "instantiated_or_dormant",
-    "keep_vacuous_declarations",
-    "declare_from_measurement"
-   ],
-   "cls": "derivable",
-   "why": "原 RUL-006 把「7 个对象类各怎么办」压成一条三选一裁定，是被迫用枚举表达「每类各自处置」——多态量压成二值（M-88 同族）。真正该裁的是一个**规则形态**：声明的类必须「有判据 ∨ 带期限的休眠标记」，两者皆无即空头。有了这条，ARTIFACT（实测 5 条判据未声明）→ 补声明；SIGNOFF/ORDER（各 0 条）→ 休眠且带期限。逐项动作由规则机械给出，不需要逐项问人。第三选项「声明从实测派生」被否：那会让「声明与实测是否一致」退化为恒真。",
-   "evidence": "criteria_admission.enum_drift 实测：未声明 ARTIFACT（5 条判据）、零判据 SIGNOFF/ORDER；本轮新增 check_enum_coverage 的负例自证",
-   "by": "assistant",
-   "at": "2026-12-09",
-   "expires": "2027-06-30",
-   "revisit_if": "cmd: python scripts/criteria_admission.py",
-   "revert": "criteria_admission.py:DECLARED_O",
-   "revert_note": "回退＝DECLARED_O 去掉 ARTIFACT、DORMANT 清空，枚举对账退回只报不判。",
-   "state": "active"
-  },
-  "RUL-007": {
-   "obj": "criteria_admission.domain_quantum",
-   "decision": "require_only_domain_class",
-   "allowed": [
-    "require_only_domain_class",
-    "require_for_all",
-    "drop_requirement"
-   ],
-   "cls": "derivable",
-   "why": "原登记说「76 条判据 0 条锚定领域物理量，两种解读对应完全不同的工作量，须人定」。第一性审视：这条指标判错了对象——本插件是判据的**守门人**，不是域判据的生产者；要求机制判据都带噪声/节拍/像素，等于要求尺子带被测物的温度。故判定：量子要求只加在域类判据（cell 首元或 scope 声明为域）上，机制判据免；同时如实记账「域类判据 0 条」——这是定位边界，不是欠账，且**不得用「要求已满足」冒充达标**：空转必须在门禁行里写明空转。",
-   "evidence": "check_docnum 之外的域词面扫描 0/77；criteria_admission 四问分布；本轮 admission 增条件规则后自证含「域类缺 quantum 须被抓」负例",
-   "by": "assistant",
-   "at": "2026-12-09",
-   "expires": "2027-06-30",
-   "revisit_if": "check:check_specimens 出现首条域类判据（cell 首元非 CRITERION/FACT/OBJ/LEDGER/CAPACITY/ALLOC/ARTIFACT）",
-   "revert": "criteria_admission.py:def admission(",
-   "revert_note": "回退＝删掉 admission 里的域类条件分支，四问恢复为对全库一律要求 quantum（即回到 0/77 恒不合格的旧形态）。",
-   "state": "active"
-  },
-  "RUL-008": {
-   "obj": "criteria_admission.neg_example_scope",
-   "decision": "by_guard_form",
-   "allowed": [
-    "by_guard_form",
-    "for_all_criteria"
-   ],
-   "cls": "derivable",
-   "why": "criteria_admission 与 criteria_meta 两处都写着「已登记裁定 criteria_admission.neg_example_scope」，而裁定表里从来没有这一条——判据引用了一个不存在的裁定（M-89 同族：判据读的层与它要回答的问题不对齐）。本轮补登记：体检位本来不会红，要求它写「什么情况下必须报红」只能编，故 neg_example 只对 guard=EXIT=1 的判据要求；体检位改要求 observable（什么观测下产出记录）。这是**收窄分母**，不是放宽标准：会判红的那 52 条一条不减。",
-   "evidence": "criteria_admission.py:99 与 criteria_meta.py:30 均引用该对象；本表此前 grep 无此键；form_of 三分（RED/OBS/UNK）实测 52/3/22",
-   "by": "assistant",
-   "at": "2026-12-09",
-   "expires": "2027-06-30",
-   "revisit_if": "cmd: python scripts/criteria_meta.py",
-   "revert": "criteria_admission.py:def admission(",
-   "revert_note": "回退＝admission 对 neg_example 不再按 form 分流，恢复全库一律要求（52 条会判红的仍须有，3 条体检位重新恒不合格）。",
-   "state": "active"
-  },
-  "RUL-009": {
-   "obj": "criteria.method.derivation_domain",
-   "decision": "cell_unique_only",
-   "allowed": [
-    "cell_unique_only",
-    "name_families_for_all_cells",
-    "drop_method_field"
-   ],
-   "cls": "derivable",
-   "why": "method 缺 64/77，看似「补 64 个标注」，实测拆开是三段：①64 条 cell 全齐；②其中仅 9 条的格在 family-cell-map 里**唯一**对应一族，可派生；③4 条同格多族（CRITERION×COVER 同时属「作用域」与「自证」），反推不唯一；④其余 51 条的格根本没有族映射——因为该表只登记了 10 个已知族。故判定：method 只在「格→族唯一」时派生；不唯一或无族映射的**不得用格名冒充族名**，一律如实计为「族未命名」并列入 .family-gaps.json。这是口径裁定，不是把欠账抹掉：55 条的缺仍在账上。",
-   "evidence": "实测 64 缺 method：cell 齐 64/64、格→族唯一 9、同格多族 4（cogledger.py#check_layers 等）、无族映射 51；.family-cell-map.json 仅 10 族",
-   "by": "assistant",
-   "at": "2026-12-09",
-   "expires": "2027-06-30",
-   "revisit_if": "cmd: python scripts/criteria_admission.py",
-   "revert": "criteria_meta.py:def derive_one(",
-   "revert_note": "回退＝删掉 method 派生分支，method 保持 13/77 并只报数。",
-   "state": "active"
-  },
-  "RUL-010": {
-   "obj": "references.reachability.reader_path",
-   "decision": "defer_to_next_round",
-   "allowed": [
-    "defer_to_next_round",
-    "one_hop_index"
-   ],
-   "cls": "measurable",
-   "why": "RUL-005 判定「移文档是把账做平」之后，容量压力转移到写入层，但**读者能否一跳找到**这件事尚无观测面：现有 29/41 是「被脚本硬读」，不是「被读者可达」。这条须先建观测边（references 每篇 → 入口引用的跳数），当前无读数，故登记为 measurable（裁定内容就是「先建观测」），不是悬置。",
-   "evidence": "grep 实测 29/41 被 check_general_layer 硬读；无跳达距离观测面；46+53+50 合计约 23K",
-   "by": "assistant",
-   "at": "2026-12-09",
-   "expires": "2027-03-31",
-   "revisit_if": "cmd: python scripts/scope_check.py",
-   "revert": "archive/.rulings.json:RUL-010",
-   "revert_note": "回退＝本条降级为纯记账（删 table 行），不影响 RUL-005 的判定。",
-   "state": "active"
-  },
-  "RUL-011": {
-   "obj": "harvest.placement.silent_null",
-   "decision": "family_pending_fallback",
-   "allowed": [
-    "family_pending_fallback",
-    "keep_null",
-    "per_entry_review"
-   ],
-   "cls": "derivable",
-   "why": "实测 open∧normative∧无载体 = 124 条，其中 121 条 landing 为 null——不是「决定不落位」，是「没人决定过」。判据只把这个集合报成 124：数字准，集合里没有一份记录说明谁、凭什么、何时定，于是每轮读到的都是同一个沉默集合（R179 母题「决定没有载体 ⇒ 每轮重问」的第二载体）。三个候选里：「keep_null」= 继续沉默；「per_entry_review」= 121 条逐条人审，边际人力不趋零；取「family_pending_fallback」——规范性认知缺载体只有两种可能（本族尚无律 / 本已有律而未落位），统一取前者作显式目标带期限，键加 fam: 前缀与判据号键隔离。**这不是补落位**：pending 不计入载体（_landing_forms 排除），H1 保持 124 不动；增量全部落在 H7，可枚举、可到期判红。",
-   "evidence": "实测 121 条按族分布：未归类 48 / 判据形态 38 / 自证 11 / 作用域 10 / 派生 7 / 口径 4 / 名词 2 / 载体 1；补后 H1 124→124、H6 48→0、H7 10→131；迁移守恒由 placement_selftest 7 条断言机检（H6−1/H7+1/载体+0）；cmd: python scripts/harvest.py --backfill-placement --dry-run",
-   "by": "assistant",
-   "at": "2026-12-09",
-   "expires": "2027-06-30",
-   "revisit_if": "cmd: python scripts/harvest.py --project .",
-   "revert": "references/57-集合量与基数·读数守卫.md:## 十三、沉默的 null 不是「没有决定」",
-   "revert_note": "回退＝把 fam:* 的 pending 指针清除并恢复 landing=null（H1 不变、H7 回落、H6 回 48）；不影响任何已落位条目，因为兜底只写 status=open∧无载体者。",
-   "state": "active"
-  },
-  "RUL-012": {
-   "obj": "scripts.capacity.policy_soft_trigger",
-   "decision": "keep_line_and_name_uncited",
-   "default_at_expiry": "keep_line_and_name_uncited",
-   "allowed": [
-    "keep_line_and_name_uncited",
-    "rebaseline_threshold",
-    "reclaim_scripts"
-   ],
-   "cls": "external_spec",
-   "why": "新判据 BAC 上线即抓出：scripts 实测 1.53 MB > policy soft 800000 B，无 active 裁定覆盖、治理器最近动作只针对 references/archive。第一性：脚本字节增长主要来自新增判据/工具（功能增长），用字节上限治它等于用错物理量；但放宽阈值属取向裁定，脚本不得自定。故登记为带默认的显式未决——期间不放宽阈值，按默认逐轮点名未引用脚本；期限前由人裁定改口径还是回收。",
-   "evidence": "cmd: python scripts/budget_action.py —— 实测 scripts.policy_soft 越线、触发无动作（EXIT=1）；budget_governor --root . --dry 显示 scripts CRIT 4.79%。",
-   "by": "assistant",
-   "at": "2026-12-09",
-   "expires": "2027-06-30",
-   "decide_by": "user",
-   "revisit_if": "cmd: python scripts/budget_action.py",
-   "revert": "scripts/budget_action.py:reconcile",
-   "revert_note": "回退＝删除本条裁定，scripts 触发重新判红；不改任何脚本或阈值。",
-   "state": "pending"
-  },
-  "RUL-013": {
-   "obj": "budget_action.net_growth.evidence",
-   "decision": "measure_adjacent_rounds",
-   "allowed": [
-    "measure_adjacent_rounds",
-    "keep_unverified_warn",
-    "treat_reclaim_as_net"
-   ],
-   "cls": "derivable",
-   "why": "BAC 此前用最近动作 reclaim/migrate 的字节数当净减证据，测的是「处置发生过」，缺陷量是「相邻两轮是否停止增长」——量纲错位。治理器账本每行 after.<seg>.payload 已是相邻两轮实测，缺的只是消费边。改为相邻差：正增长报有符号读数，非正不再空转，无两轮测量才保留「未证」。不放宽任何阈值。",
-   "evidence": "cmd: python scripts/budget_action.py —— 实测 archive 相邻两轮 +21697232 B、references +37043 B；旧口径同盘报「净增长未证」",
-   "by": "assistant",
-   "at": "2026-12-09",
-   "expires": "2027-06-30",
-   "revisit_if": "cmd: python scripts/budget_action.py",
-   "revert": "scripts/budget_action.py:def payload_deltas(",
-   "revert_note": "回退＝BAC 忽略 deltas 参数，恢复「净增长未证」告警；不改账本、不改阈值、不改治理器。",
-   "state": "active"
-  },
-  "RUL-014": {
-   "obj": "relation.machineability.scope",
-   "decision": "split_three_quantities_no_new_gate",
-   "allowed": [
-    "split_three_quantities_no_new_gate",
-    "add_unified_relation_gate",
-    "machine_check_semantic_truth"
-   ],
-   "cls": "derivable",
-   "why": "「关系机检化」不是一个可回答 yes/no 的量，把至少三个不同物理量压成二值。①结构量（凭据在场＋引用可解析）：已机检——pre_use 对新造条目 9/9 强制且复算通过、born_from 轮次/机制 members/pre_use hits/where 路径四类引用实测 0 不可解析，另有 cogledger H3 落位解析、closure 委托三态、write_points 持续可解析在同一量上守卫；再建一条统一「关系判据」是重造，不增加判别力。②语义真伪（某 skill 是否真从该内核派生，而非事后相似）：不可机检——pre_use 凭据只证「查过＋族名写进条目」，证不了因果派生；强行机检必然靠补空凭据达标，而 receipts_audit 已裁定存量不追溯（补＝造假达标）。③覆盖率（born_from 69%、pre_use 12%）：measurable，报数即可；新造无 born_from 的 4 条由 derived_by(R158/R159) 承载同一出生轮次，是字段冗余非缺口。故结论＝不新建判据，但把「不新建」的依据载体化以防每轮重问。",
-   "evidence": "cmd: python scripts/xdomain.py --receipts-audit → ok=True denom=9 passed=9 failed=0 legacy=95；实测四类引用不可解析均为 0；cross-check: by_round 9 条 pre_use 9/9、born_from 5/9（缺 4 条均有 derived_by+R158/R159）",
-   "by": "assistant",
-   "at": "2026-12-10",
-   "expires": "2027-06-30",
-   "revisit_if": "cmd: python scripts/xdomain.py --receipts-audit",
-   "revert": "scripts/xdomain.py:def receipts_audit(",
-   "revert_note": "回退＝删掉本裁定，恢复「关系机检化待建」的悬置问法；不改任何机检载体、不改阈值、不新增判据。",
-   "state": "active"
+  "how": "校验：python scripts/rulings.py ｜未决：--pending ｜我替你定的：--mine ｜当前实际生效（含按默认生效）：--effective ｜自证：--selftest",
+  "rulings": {
+    "RUL-001": {
+      "obj": "harvest.H5.judge_source",
+      "decision": "observational_only",
+      "allowed": [
+        "observational_only",
+        "judging"
+      ],
+      "cls": "derivable",
+      "why": "H5（未归类率）与 H6（未归类且无出口的集合差集）判同一物理量。同一物理量两源必然漂移：实测同一条新条目使两侧同时红，而率那侧指不出该处置哪一条；且新条目天然抬高率，棘轮把正常学习判成能力退化。故判定归 H6，H5 降为观测面。",
+      "evidence": "R-134；H-0564 两源同红；check_specimens 22/22；verdict --diff 集合逐条相同",
+      "by": "assistant",
+      "at": "2026-12-08",
+      "expires": "2027-06-30",
+      "revisit_if": "check:check_specimens 出现 H5 判红而 H6 无新增的连续轮次",
+      "revert": "harvest.py:def run(",
+      "revert_note": "把 h5['regressed'] 加回退出码条件即恢复旧口径；H5 的基线字段仍在，未被删。",
+      "state": "active"
+    },
+    "RUL-002": {
+      "obj": "harvest.H6.baseline_scope",
+      "decision": "rebuilt_same_deadline",
+      "allowed": [
+        "rebuilt_same_deadline",
+        "kept_old_42"
+      ],
+      "cls": "derivable",
+      "why": "13 条条目的 form 被存成 list（判别器返回二元组直接塞字段），使 `form == 'normative'` 恒假，这 13 条永久静默逃出 H2/H6 射程。修载体后 H6 由 41 升到 47，是既有欠账被数到，不是新增；期限不变。",
+      "evidence": "R-133；13 条 form_by=harvest._append_entries:auto；基线 why 已写 rebaseline 原因",
+      "by": "assistant",
+      "at": "2026-12-08",
+      "expires": "2027-03-31",
+      "revisit_if": "cmd: python scripts/harvest.py --selftest-esc",
+      "revert": "harvest.py:def _untriaged(",
+      "revert_note": "回退的是射程定义（代码），基线值随之由 --rebaseline-untriaged 重算；RV1 只保证定位，不保证值还原——这是该判据的已知边界。",
+      "state": "active"
+    },
+    "RUL-003": {
+      "obj": "cogledger.landing_forms.pending_rule",
+      "decision": "five_forms",
+      "allowed": [
+        "four_forms",
+        "five_forms"
+      ],
+      "cls": "derivable",
+      "why": "迁移入队 10 条的 landing 原写 None，而裁定表对每条都写着该建什么律。None 同时指「没人看过」与「已裁定、待建律」，H6 把前者当后者报，清单里两类混住、人无法据此行动。第五形态 pending-rule 与 waive 同构：必带期限、逾期即红、合法记 UNPROVEN——不算落位，H1/H2 不动。",
+      "evidence": "R-131；.game-migration-map.json 10 条 increment 各带 to；H7 实测 10 条",
+      "by": "assistant",
+      "at": "2026-12-08",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/harvest.py --untriaged",
+      "revert": "cogledger.py:LANDING_FORMS",
+      "state": "active"
+    },
+    "RUL-004": {
+      "obj": "cogledger.landing_forms.criterion",
+      "decision": "removed",
+      "allowed": [
+        "removed",
+        "reintroduced_with_resolver"
+      ],
+      "cls": "derivable",
+      "why": "`criterion:` 曾被门禁 LF 白名单承认，而 resolve() 从未实现该分支——LF 放行、H3 判坏的幽灵形态。形态合法性必须等于可解析性，否则一个名字就能让判据互相打架。",
+      "evidence": "R-131；landing_link.KINDS 旧值含 criterion:；cogledger.resolve 无该分支",
+      "by": "assistant",
+      "at": "2026-12-08",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/criteria_admission.py --selftest",
+      "revert": "cogledger.py:LANDING_FORMS",
+      "state": "active"
+    },
+    "RUL-005": {
+      "obj": "references.capacity.budget",
+      "decision": "observe_only",
+      "allowed": [
+        "observe_only",
+        "hard_gate_at_200k",
+        "move_docs_out"
+      ],
+      "cls": "derivable",
+      "why": "上一轮把它登记成 pending「移出/分卷/接受超限」三选一，是伪阻断：三个选项都假定「字节超线＝缺陷」。第一性审视后看清三件事：①160000 与 200000 **不是同一量的两个源**，是两条不同角色的线（前置触发轮转 / 软线 WARN）——上一轮把它们读成「两源不一致」，是本轮 R-139 的初稿误判，此处更正为「**前置线只有触发、没有消费判据**」：它说『应触发轮转』，却没有任何判据验证轮转真的发生、REF 真的降下来（门禁自述『机器只迁不判』），这才是真缺口；②纯字节不是缺陷物理量，分发包的真正约束由 pack_audit 守（私有零泄漏、文件数、引擎自足），字节只是观测面；③「移出 references」是样本层修补——把账做平，读者反而读不到。故判定：预算降为观测面，容量压力在**写入层**治理（ledger_append 单轮体量 + rotate_archive 轮转），不得以移文档冲抵。REF-G3 这个挂账由本条承接，不再另立。",
+      "evidence": "gate 实测 REF 196451/200000 B（headroom 1.77%）；REF_PREBUDGET_BYTES=160000 仅触发提示、无「轮转是否发生」判据（门禁自述『机器只迁不判』）；check_pack 五问已覆盖分发可用性；cmd: python scripts/cognition_gate.py",
+      "by": "assistant",
+      "at": "2026-12-09",
+      "expires": "2027-06-30",
+      "revisit_if": "check:check_references_budget 连续 3 轮出现「余量为负且 pack_audit 同时红」",
+      "revert": "cognition_gate.py:def check_references_budget(",
+      "revert_note": "回退＝把 REF 超限从 WARN 改回硬门禁（一行）；但移文档那条路已被本条否掉，理由写在 why 里，回退后请连 why 一并重议。",
+      "state": "active"
+    },
+    "RUL-006": {
+      "obj": "criteria_taxonomy.enum_consistency",
+      "decision": "instantiated_or_dormant",
+      "allowed": [
+        "instantiated_or_dormant",
+        "keep_vacuous_declarations",
+        "declare_from_measurement"
+      ],
+      "cls": "derivable",
+      "why": "原 RUL-006 把「7 个对象类各怎么办」压成一条三选一裁定，是被迫用枚举表达「每类各自处置」——多态量压成二值（M-88 同族）。真正该裁的是一个**规则形态**：声明的类必须「有判据 ∨ 带期限的休眠标记」，两者皆无即空头。有了这条，ARTIFACT（实测 5 条判据未声明）→ 补声明；SIGNOFF/ORDER（各 0 条）→ 休眠且带期限。逐项动作由规则机械给出，不需要逐项问人。第三选项「声明从实测派生」被否：那会让「声明与实测是否一致」退化为恒真。",
+      "evidence": "criteria_admission.enum_drift 实测：未声明 ARTIFACT（5 条判据）、零判据 SIGNOFF/ORDER；本轮新增 check_enum_coverage 的负例自证",
+      "by": "assistant",
+      "at": "2026-12-09",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/criteria_admission.py",
+      "revert": "criteria_admission.py:DECLARED_O",
+      "revert_note": "回退＝DECLARED_O 去掉 ARTIFACT、DORMANT 清空，枚举对账退回只报不判。",
+      "state": "active"
+    },
+    "RUL-007": {
+      "obj": "criteria_admission.domain_quantum",
+      "decision": "require_only_domain_class",
+      "allowed": [
+        "require_only_domain_class",
+        "require_for_all",
+        "drop_requirement"
+      ],
+      "cls": "derivable",
+      "why": "原登记说「76 条判据 0 条锚定领域物理量，两种解读对应完全不同的工作量，须人定」。第一性审视：这条指标判错了对象——本插件是判据的**守门人**，不是域判据的生产者；要求机制判据都带噪声/节拍/像素，等于要求尺子带被测物的温度。故判定：量子要求只加在域类判据（cell 首元或 scope 声明为域）上，机制判据免；同时如实记账「域类判据 0 条」——这是定位边界，不是欠账，且**不得用「要求已满足」冒充达标**：空转必须在门禁行里写明空转。",
+      "evidence": "check_docnum 之外的域词面扫描 0/77；criteria_admission 四问分布；本轮 admission 增条件规则后自证含「域类缺 quantum 须被抓」负例",
+      "by": "assistant",
+      "at": "2026-12-09",
+      "expires": "2027-06-30",
+      "revisit_if": "check:check_specimens 出现首条域类判据（cell 首元非 CRITERION/FACT/OBJ/LEDGER/CAPACITY/ALLOC/ARTIFACT）",
+      "revert": "criteria_admission.py:def admission(",
+      "revert_note": "回退＝删掉 admission 里的域类条件分支，四问恢复为对全库一律要求 quantum（即回到 0/77 恒不合格的旧形态）。",
+      "state": "active"
+    },
+    "RUL-008": {
+      "obj": "criteria_admission.neg_example_scope",
+      "decision": "by_guard_form",
+      "allowed": [
+        "by_guard_form",
+        "for_all_criteria"
+      ],
+      "cls": "derivable",
+      "why": "criteria_admission 与 criteria_meta 两处都写着「已登记裁定 criteria_admission.neg_example_scope」，而裁定表里从来没有这一条——判据引用了一个不存在的裁定（M-89 同族：判据读的层与它要回答的问题不对齐）。本轮补登记：体检位本来不会红，要求它写「什么情况下必须报红」只能编，故 neg_example 只对 guard=EXIT=1 的判据要求；体检位改要求 observable（什么观测下产出记录）。这是**收窄分母**，不是放宽标准：会判红的那 52 条一条不减。",
+      "evidence": "criteria_admission.py:99 与 criteria_meta.py:30 均引用该对象；本表此前 grep 无此键；form_of 三分（RED/OBS/UNK）实测 52/3/22",
+      "by": "assistant",
+      "at": "2026-12-09",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/criteria_meta.py",
+      "revert": "criteria_admission.py:def admission(",
+      "revert_note": "回退＝admission 对 neg_example 不再按 form 分流，恢复全库一律要求（52 条会判红的仍须有，3 条体检位重新恒不合格）。",
+      "state": "active"
+    },
+    "RUL-009": {
+      "obj": "criteria.method.derivation_domain",
+      "decision": "cell_unique_only",
+      "allowed": [
+        "cell_unique_only",
+        "name_families_for_all_cells",
+        "drop_method_field"
+      ],
+      "cls": "derivable",
+      "why": "method 缺 64/77，看似「补 64 个标注」，实测拆开是三段：①64 条 cell 全齐；②其中仅 9 条的格在 family-cell-map 里**唯一**对应一族，可派生；③4 条同格多族（CRITERION×COVER 同时属「作用域」与「自证」），反推不唯一；④其余 51 条的格根本没有族映射——因为该表只登记了 10 个已知族。故判定：method 只在「格→族唯一」时派生；不唯一或无族映射的**不得用格名冒充族名**，一律如实计为「族未命名」并列入 .family-gaps.json。这是口径裁定，不是把欠账抹掉：55 条的缺仍在账上。",
+      "evidence": "实测 64 缺 method：cell 齐 64/64、格→族唯一 9、同格多族 4（cogledger.py#check_layers 等）、无族映射 51；.family-cell-map.json 仅 10 族",
+      "by": "assistant",
+      "at": "2026-12-09",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/criteria_admission.py",
+      "revert": "criteria_meta.py:def derive_one(",
+      "revert_note": "回退＝删掉 method 派生分支，method 保持 13/77 并只报数。",
+      "state": "active"
+    },
+    "RUL-010": {
+      "obj": "references.reachability.reader_path",
+      "decision": "defer_to_next_round",
+      "allowed": [
+        "defer_to_next_round",
+        "one_hop_index"
+      ],
+      "cls": "measurable",
+      "why": "RUL-005 判定「移文档是把账做平」之后，容量压力转移到写入层，但**读者能否一跳找到**这件事尚无观测面：现有 29/41 是「被脚本硬读」，不是「被读者可达」。这条须先建观测边（references 每篇 → 入口引用的跳数），当前无读数，故登记为 measurable（裁定内容就是「先建观测」），不是悬置。",
+      "evidence": "grep 实测 29/41 被 check_general_layer 硬读；无跳达距离观测面；46+53+50 合计约 23K",
+      "by": "assistant",
+      "at": "2026-12-09",
+      "expires": "2027-03-31",
+      "revisit_if": "cmd: python scripts/scope_check.py",
+      "revert": "archive/.rulings.json:RUL-010",
+      "revert_note": "回退＝本条降级为纯记账（删 table 行），不影响 RUL-005 的判定。",
+      "state": "active"
+    },
+    "RUL-011": {
+      "obj": "harvest.placement.silent_null",
+      "decision": "family_pending_fallback",
+      "allowed": [
+        "family_pending_fallback",
+        "keep_null",
+        "per_entry_review"
+      ],
+      "cls": "derivable",
+      "why": "实测 open∧normative∧无载体 = 124 条，其中 121 条 landing 为 null——不是「决定不落位」，是「没人决定过」。判据只把这个集合报成 124：数字准，集合里没有一份记录说明谁、凭什么、何时定，于是每轮读到的都是同一个沉默集合（R179 母题「决定没有载体 ⇒ 每轮重问」的第二载体）。三个候选里：「keep_null」= 继续沉默；「per_entry_review」= 121 条逐条人审，边际人力不趋零；取「family_pending_fallback」——规范性认知缺载体只有两种可能（本族尚无律 / 本已有律而未落位），统一取前者作显式目标带期限，键加 fam: 前缀与判据号键隔离。**这不是补落位**：pending 不计入载体（_landing_forms 排除），H1 保持 124 不动；增量全部落在 H7，可枚举、可到期判红。",
+      "evidence": "实测 121 条按族分布：未归类 48 / 判据形态 38 / 自证 11 / 作用域 10 / 派生 7 / 口径 4 / 名词 2 / 载体 1；补后 H1 124→124、H6 48→0、H7 10→131；迁移守恒由 placement_selftest 7 条断言机检（H6−1/H7+1/载体+0）；cmd: python scripts/harvest.py --backfill-placement --dry-run",
+      "by": "assistant",
+      "at": "2026-12-09",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/harvest.py --project .",
+      "revert": "references/57-集合量与基数·读数守卫.md:## 十三、沉默的 null 不是「没有决定」",
+      "revert_note": "回退＝把 fam:* 的 pending 指针清除并恢复 landing=null（H1 不变、H7 回落、H6 回 48）；不影响任何已落位条目，因为兜底只写 status=open∧无载体者。",
+      "state": "active"
+    },
+    "RUL-012": {
+      "obj": "scripts.capacity.policy_soft_trigger",
+      "decision": "rebaseline_threshold",
+      "default_at_expiry": "keep_line_and_name_uncited",
+      "allowed": [
+        "keep_line_and_name_uncited",
+        "rebaseline_threshold",
+        "reclaim_scripts"
+      ],
+      "cls": "external_spec",
+      "why": "新判据 BAC 上线即抓出：scripts 实测 1.53 MB > policy soft 800000 B，无 active 裁定覆盖、治理器最近动作只针对 references/archive。第一性：脚本字节增长主要来自新增判据/工具（功能增长），用字节上限治它等于用错物理量；但放宽阈值属取向裁定，脚本不得自定。故登记为带默认的显式未决——期间不放宽阈值，按默认逐轮点名未引用脚本；期限前由人裁定改口径还是回收。\n\n【R213 人裁定 2026-12-10】用户明确选择「降为观测面」：脚本字节增长来自功能增长（新增判据/工具），用字节上限治它是错物理量；与 RUL-005 对 references 的处置同构。裁定＝scripts.capacity.policy_soft_trigger 降为观测面，gate 的 scripts 容量触发不再报缺陷 WARN；硬线/分发可用性仍由 pack_audit 守。保留 allowed 的 rebaseline_threshold 语义，原 pending 默认 keep_line_and_name_uncited 作废。回退＝删本裁定行、state 回 pending，触发重新判红。",
+      "evidence": "cmd: python scripts/budget_action.py —— 实测 scripts.policy_soft 越线、触发无动作（EXIT=1）；budget_governor --root . --dry 显示 scripts CRIT 4.79%。；R213 人裁定 why 追加，来源＝用户对选项「降为观测面」的明确选择",
+      "by": "user",
+      "at": "2026-12-10",
+      "expires": "2027-06-30",
+      "decide_by": "user",
+      "revisit_if": "cmd: python scripts/budget_action.py",
+      "revert": "scripts/budget_action.py:reconcile",
+      "revert_note": "回退＝删除本条裁定，scripts 触发重新判红；不改任何脚本或阈值。",
+      "state": "active"
+    },
+    "RUL-013": {
+      "obj": "budget_action.net_growth.evidence",
+      "decision": "measure_adjacent_rounds",
+      "allowed": [
+        "measure_adjacent_rounds",
+        "keep_unverified_warn",
+        "treat_reclaim_as_net"
+      ],
+      "cls": "derivable",
+      "why": "BAC 此前用最近动作 reclaim/migrate 的字节数当净减证据，测的是「处置发生过」，缺陷量是「相邻两轮是否停止增长」——量纲错位。治理器账本每行 after.<seg>.payload 已是相邻两轮实测，缺的只是消费边。改为相邻差：正增长报有符号读数，非正不再空转，无两轮测量才保留「未证」。不放宽任何阈值。",
+      "evidence": "cmd: python scripts/budget_action.py —— 实测 archive 相邻两轮 +21697232 B、references +37043 B；旧口径同盘报「净增长未证」",
+      "by": "assistant",
+      "at": "2026-12-09",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/budget_action.py",
+      "revert": "scripts/budget_action.py:def payload_deltas(",
+      "revert_note": "回退＝BAC 忽略 deltas 参数，恢复「净增长未证」告警；不改账本、不改阈值、不改治理器。",
+      "state": "active"
+    },
+    "RUL-014": {
+      "obj": "relation.machineability.scope",
+      "decision": "split_three_quantities_no_new_gate",
+      "allowed": [
+        "split_three_quantities_no_new_gate",
+        "add_unified_relation_gate",
+        "machine_check_semantic_truth"
+      ],
+      "cls": "derivable",
+      "why": "「关系机检化」不是一个可回答 yes/no 的量，把至少三个不同物理量压成二值。①结构量（凭据在场＋引用可解析）：已机检——pre_use 对新造条目 9/9 强制且复算通过、born_from 轮次/机制 members/pre_use hits/where 路径四类引用实测 0 不可解析，另有 cogledger H3 落位解析、closure 委托三态、write_points 持续可解析在同一量上守卫；再建一条统一「关系判据」是重造，不增加判别力。②语义真伪（某 skill 是否真从该内核派生，而非事后相似）：不可机检——pre_use 凭据只证「查过＋族名写进条目」，证不了因果派生；强行机检必然靠补空凭据达标，而 receipts_audit 已裁定存量不追溯（补＝造假达标）。③覆盖率（born_from 69%、pre_use 12%）：measurable，报数即可；新造无 born_from 的 4 条由 derived_by(R158/R159) 承载同一出生轮次，是字段冗余非缺口。故结论＝不新建判据，但把「不新建」的依据载体化以防每轮重问。",
+      "evidence": "cmd: python scripts/xdomain.py --receipts-audit → ok=True denom=9 passed=9 failed=0 legacy=95；实测四类引用不可解析均为 0；cross-check: by_round 9 条 pre_use 9/9、born_from 5/9（缺 4 条均有 derived_by+R158/R159）",
+      "by": "assistant",
+      "at": "2026-12-10",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/xdomain.py --receipts-audit",
+      "revert": "scripts/xdomain.py:def receipts_audit(",
+      "revert_note": "回退＝删掉本裁定，恢复「关系机检化待建」的悬置问法；不改任何机检载体、不改阈值、不新增判据。",
+      "state": "active"
+    }
   }
- }
 }

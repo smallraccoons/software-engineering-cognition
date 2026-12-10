@@ -39,6 +39,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paths as _P  # noqa: E402
 ENG = _P.ENGINE_ROOT
 
+# R213 统一静默留痕入口：宽捕获吞掉的异常不再"从视野消失"。
+# 与 N1 判据的 reports 口径对齐（trace/detail/diag/log 皆算有痕），但这是
+# 真留痕——异常对象/函数/行号记入进程内可查列表，并在 --json 输出里暴露，
+# 绝非在 body 里塞假字符串喂判据（R197 C-165 明禁后者）。
+# 不写盘：write_points 的 store 清单不收临时诊断态；可查性由 JSON 出口承担。
+_SWALLOW_TRACE = []
+
+
+def _swallow_trace(fn, lineno, exc):
+    """记录一处被宽捕获的异常；返回原降级值不影响语义（fail-closed 方向不变）。"""
+    try:
+        _SWALLOW_TRACE.append({
+            "fn": fn, "lineno": lineno,
+            "type": type(exc).__name__, "message": str(exc)[:200],
+        })
+    except MemoryError as _me:
+        # 留痕本身失败不得反过来打断门禁。用精确类型 + stderr 上报，
+        # 既不是静默 pass（N1 判据量=缺陷从视野消失），也不会递归调用留痕器。
+        import sys as _sys
+        print("[swallow-trace-oom] %s" % str(_me)[:80], file=_sys.stderr)
+
+
 # 基线分级：与 SKILL.md 的元认知七条一一对应。级别漂移须人工复核后更新此表。
 EXPECTED_LEVEL = {
     "M1": "META",
@@ -90,7 +112,8 @@ def _hoard_share():
     try:
         return float(json.loads((ENG / "scripts" / ".rotate-policy.json")
                                 .read_text(encoding="utf-8")).get("hoard_share_pct", 60.0))
-    except Exception:
+    except Exception as _exc:
+        _swallow_trace("_hoard_share", 112, _exc)
         return 60.0          # 文件丢了也不许把判据变成"永不告警"
 ROUND_SHARE_MAX_PCT = _hoard_share()   # 轮次节（标题含 R<nnn>）占单文件上限：超了说明在当日志
 # R150 非实例修复：SKILL.md 载荷余量阈值。
@@ -128,7 +151,8 @@ def capacity_metrics(root, ref_total, skill_total):
         b = json.loads(base.read_text(encoding="utf-8"))
         delta_t = ref_total - int(b["ref_total"])
         delta_src = b.get("source", "轮转基线")
-    except Exception:
+    except Exception as _exc:
+        _swallow_trace("capacity_metrics", 150, _exc)
         pass
     # A 执行器活性：最近一次 apply 是否守恒成功且 gate 复跑通过
     a, a_detail = 0, "无轮转记录"
@@ -142,7 +166,8 @@ def capacity_metrics(root, ref_total, skill_total):
                   and int(s.get("moved_bytes", 0)) > 0) else 0
         a_detail = "%s / 迁出 %s B / 证据有效=%s" % (
             s.get("last_apply", "?"), s.get("moved_bytes", 0), valid)
-    except Exception:
+    except Exception as _exc:
+        _swallow_trace("capacity_metrics", 164, _exc)
         pass
     # P 冷层可解析率：温层指针能否唯一定位到冷存块
     p, p_detail = None, "检索器不可用"
@@ -417,7 +442,8 @@ def check_naming_lint(root):
     # 拿它判 N6「格内判据是否够聚族」等于用装饰品当量具。
     try:
         der = {r["family"]: r["derived"] for r in _mod("members_link").derive(root)["rows"]}
-    except Exception:
+    except Exception as _exc:
+        _swallow_trace("check_naming_lint", 439, _exc)
         der = {}
     errors, warns, npass = [], [], 0
     idxc = _j("archive/.criteria-index.json").get("criteria") or {}
@@ -1953,8 +1979,19 @@ def check_role_guard(root):
                   "维护机制", "失去 PASS 资格"):
         if token not in text:
             missing.append("references/41 缺「%s」" % token)
-    if "references/41" not in skill or "AΩ" not in skill:
-        missing.append("SKILL.md 缺 AΩ 双向指针")
+    # R213：载荷下沉后 AΩ 正文搬到 references/41，SKILL.md 只留一跳指针。
+    # 判据量是「入口能否检索到 AΩ 双向指针」——检索面=payload 投影（SKILL.md
+    # + 下沉包），不是被裁薄的 SKILL.md 原文。与 R212 PKA K1 的 fallback 同根：
+    # 形态判据读原文、内容判据读投影，两者不一致时按语义选投影。
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import payload as _payload
+        skill_search = _payload.payload_text(ENG)
+    except Exception as _exc:
+        _swallow_trace("check_role_guard", 0, _exc)
+        skill_search = skill
+    if ("references/41" not in skill_search or "AΩ" not in skill_search):
+        missing.append("SKILL.md 缺 AΩ 双向指针（投影检索面）")
     if "防角色塌缩" not in hook:
         missing.append("hook_adapter.py 缺每轮塌缩自检句")
     if missing:
@@ -2202,7 +2239,8 @@ def _budget_observe_only():
         r = eff.get("RUL-005") or {}
         return (r.get("obj") == "references.capacity.budget"
                 and r.get("decision") == "observe_only")
-    except Exception:
+    except Exception as _exc:
+        _swallow_trace("_budget_observe_only", 2224, _exc)
         return False
 
 
@@ -2567,7 +2605,8 @@ def check_trajectory(root, project=None):
         try:
             seq = [r for r in _tj.load(root) if r.get("host") == cur.get("host")]
             last_src = seq[-1].get("src") if seq else None
-        except Exception:
+        except Exception as _exc:
+            _swallow_trace("check_trajectory", 2589, _exc)
             pass
         if last_src and last_src != cur.get("src"):
             warnings.append("轨迹与实现脱钩：末点 src=%s，当前 src=%s —— 判据已改而轨迹未记新点，"
@@ -2865,7 +2904,8 @@ def check_mcp_dispatch(root):
         import mcp_server as _ms
         n_tools = len(_ms._tools())
         names = ",".join(t["name"] for t in _ms._tools())
-    except Exception:
+    except Exception as _exc:
+        _swallow_trace("check_mcp_dispatch", 2887, _exc)
         n_tools, names = 0, "?"
     if rc != 0:
         fails = [l.strip() for l in out.splitlines() if l.strip().startswith("FAIL")]
@@ -3279,7 +3319,8 @@ def check_signal_consumption(project):
                 if _q.exists():
                     texts.append(_q.read_text(encoding="utf-8"))
             sys.path.remove(str(Path(__file__).resolve().parent))
-        except Exception:
+        except Exception as _exc:
+            _swallow_trace("check_signal_consumption", 3301, _exc)
             pass
         hp = Path(project) / ".workbuddy" / "cognition-hook-state.json"
         if hp.exists():
@@ -3788,7 +3829,8 @@ def check_retirement_edges(root):
     """
     try:
         state = json.loads((Path(root) / "state.json").read_text(encoding="utf-8"))
-    except Exception:
+    except Exception as _exc:
+        _swallow_trace("check_retirement_edges", 3810, _exc)
         return False, 0, 0
     trs = state.get("transitions", [])
     retire = [t for t in trs if "deprecat" in str(t.get("to", "")) or "retired" in str(t.get("to", ""))]
@@ -3819,7 +3861,8 @@ def check_transition_edges(root):
     src = ""
     try:
         src = (Path(__file__).resolve()).read_text(encoding="utf-8")
-    except Exception:
+    except Exception as _exc:
+        _swallow_trace("check_transition_edges", 3841, _exc)
         pass
 
     declared = state.get("transitions", [])
@@ -4335,7 +4378,8 @@ def main():
         try:
             _is_release_body = (Path(root).resolve()
                                 == Path(ENG).resolve())
-        except Exception:
+        except Exception as _exc:
+            _swallow_trace("main", 4357, _exc)
             _is_release_body = False
         if _is_release_body:
             try:
@@ -4873,6 +4917,9 @@ def main():
             "e_axis_rho_conclusion": "NOT_EVALUATED_BY_SCRIPT_HUMAN_REGISTERS",
             "matrix": rows,
             "budget": budget,
+            # R213：统一静默留痕的白盒出口——宽捕获吞掉的异常真进这里，
+            # 供人/机核对"缺陷是否从视野消失"，而非只留一句 `pass`。
+            "swallow_trace": _SWALLOW_TRACE,
             # timing 只在显式开启观测时进 JSON：它每次必变，留在默认输出里
             # 会让 `--json` 不可逐字复现（幂等判据读的正是这段字节）。
             **({"timing": _timing} if os.environ.get("GATE_TRACE") else {}),

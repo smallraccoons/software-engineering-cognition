@@ -1,7 +1,11 @@
 {
- "turns": 1,
- "last_prompt": "2026-11-26 13:25:52",
- "scope": "skill",
- "generated": "2026-12-01",
- "note": "skill 作用域的 hook 状态。turns=1 是 hook 在 skill 目录下被触发的次数，与 project 作用域 turns 不是同一个计数器——二者永不相等，故不得用\"相等\"判一致性。R133：判据改为要求声明 scope + generated（派生指针），不再比 turns。"
+  "turns": 1,
+  "last_prompt": "2026-11-26 13:25:52",
+  "scope": "skill",
+  "generated": "2026-12-01",
+  "note": "skill 作用域的 hook 状态。turns=1 是 hook 在 skill 目录下被触发的次数，与 project 作用域 turns 不是同一个计数器——二者永不相等，故不得用\"相等\"判一致性。R133：判据改为要求声明 scope + generated（派生指针），不再比 turns。",
+  "autonomous_growth_enabled": true,
+  "autonomous_growth_authorized_at": "2026-12-10 17:32:00",
+  "autonomous_growth_authorized_by": "user:R213-explicit-authorization",
+  "autonomous_growth_note": "用户明确授权启用机制（R213）；启用≠宣告达S3，仍须三源齐（候选事件+账本标记+trend=DOWN）方判自主档，R99纪律不变"
 }

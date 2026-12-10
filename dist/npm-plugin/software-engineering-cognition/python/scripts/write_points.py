@@ -188,6 +188,16 @@ def _fold_str(node, m, depth=3):
             parts = [_fold_str(a, m, depth - 1) for a in node.args]
             if parts and all(p is not None for p in parts):
                 return "/".join(parts).replace("//", "/")
+        # R213：`paths.eng("archive", ".x.json")` / `_P.eng(...)` 是引擎根的
+        # 路径构造器——与 os.path.join 同族，只是挂在属性上。不认它，
+        # `spec_path(): return _P.eng(SPEC_REL)` 就折不出路径，12 个有真实
+        # 消费者的源被误报"填了没人核"（载体形态多于尺子，第 N 次复现）。
+        # 只认纯字符串/常量实参；含运行时变量仍折不出，不假装看见。
+        if fname in ("eng", "engine_rel") and node.args:
+            parts = [_fold_str(a, m, depth - 1) for a in node.args]
+            if parts and all(p is not None for p in parts):
+                return "/".join(str(p).replace("\\", "/").strip("/")
+                                for p in parts).replace("//", "/")
     return None
 
 
@@ -448,7 +458,31 @@ def _alias_from(edges, pos, const_names):
     return alias
 
 
-def _func_of_all(tree, src_names, consts=None, funcs=None):
+def _path_providers(funcs, consts):
+    """{src_rel: {返回该路径的 provider 函数名}}（R213）。
+
+    动因：`spec_path(): return _P.eng(SPEC_REL)` 把路径**返回**给调用方，
+    真正 `read_text()` 的调用点只见 `spec_path()` 这个函数名、不见路径字符串。
+    原实现只扫"读写调用节点的直接指纹"，于是 12 个有真实消费者的源被判
+    "填了没人核"——又是"载体形态多于尺子"（与 R212 写入 provider 同根，
+    但这次在**读者**侧）。路径常量折叠已经能折 `SPEC_REL`，缺的只是沿
+    "谁返回了这个路径"这条边把身份传到调用方。
+
+    约束：只认**返回单一路径常量**的函数（Return 节点的值可折到某 src），
+    不把"碰巧提到路径字符串"的函数都算 provider——那会用射程放宽换全绿。
+    """
+    providers = {}
+    for ch, _edges, _calls in funcs:
+        for node in ast.walk(ch):
+            if not isinstance(node, ast.Return) or node.value is None:
+                continue
+            folded = _fold_str(node.value, consts)
+            if folded:
+                providers.setdefault(folded, set()).add(ch.name)
+    return providers
+
+
+def _func_of_all(tree, src_names, consts=None, funcs=None, call_index=None):
     """{src: [(func, mode)]} —— 一次遍历服务全部源（R162 结构性提速）。"""
     if consts is None:
         consts = _const_map(tree)
@@ -456,14 +490,32 @@ def _func_of_all(tree, src_names, consts=None, funcs=None):
     const_names = {s: {n for n, v in consts.items()
                        if v.endswith(s) or s in v} for s in uniq}
     if funcs is None:
-        funcs = _collect_funcs(tree)[0]
+        funcs, call_index = _collect_funcs(tree)
+    # R213：provider 传播——谁返回路径，就把这个路径身份记在谁名下，
+    # 供下面"调用者持有该路径"判定使用（只传播身份，不新增读写语义）。
+    prov_by_src = {}
+    _prov_all = set()
+    for p, names in _path_providers(funcs, consts).items():
+        _prov_all.update(names)
+        for s in uniq:
+            if s in p or p.endswith(s):
+                prov_by_src.setdefault(s, set()).update(names)
     out = {s: [] for s in uniq}
     for ch, edges, calls in funcs:
+        # 本函数调用了哪些 provider（'spec_path' 等）
+        called_providers = set()
+        if call_index:
+            for callee, owners in call_index.items():
+                for owner, _sub in owners:
+                    if owner is ch and callee in _prov_all:
+                        called_providers.add(callee)
         for s in uniq:
             alias = _alias_from(edges, s, const_names[s])
             w = r = False
             for kind, texts, names in calls:
-                if not (any(s in t for t in texts) or any(n in alias for n in names)):
+                hit = (any(s in t for t in texts) or any(n in alias for n in names)
+                       or bool(called_providers & prov_by_src.get(s, set())))
+                if not hit:
                     continue
                 if kind == "write":
                     w = True
@@ -621,7 +673,7 @@ def _scan(root):
         consts = _const_map(tree)          # R162：每文件一次，循环内复用
         al_cache = {}                      # R166：alias 同样每文件一次，跨 generic 复用
         funcs, call_index = _collect_funcs(tree)
-        allhits = _func_of_all(tree, [Path(s).name for s in srcs], consts, funcs)
+        allhits = _func_of_all(tree, [Path(s).name for s in srcs], consts, funcs, call_index)
         for s in srcs:
             name = Path(s).name
             for func, mode in allhits.get(name, []):
@@ -793,7 +845,16 @@ def audit(root):
         # 通用写函数的调用点记作 `func>_dump`：真正的入口是外层函数，
         # 归一化后与声明表比对，否则同一入口因表示法不同永远"未申报"。
         actual_funcs = {w["file"] + "#" + w["func"].split(">")[0] for w in writers}
-        undeclared = sorted(actual_funcs - declared_funcs)
+        # R213 清理器豁免：退役记录里标了「清理器」的写入口不算绕过——
+        # 它只回收本派生器的垃圾（repair 删非法 consumes），不是独立写入源。
+        # 按 R161「清理器不作为独立写入器」，识别层必须按同一规则处理：
+        # 已正规退役且 why 含「清理器」的函数，从未申报集合剔除。
+        # 未退役的真写入器仍照报，射程不静默缩小。
+        cleaner_retired = set()
+        for rec in (st.get("writers_retired") or []):
+            if "清理器" in str(rec.get("why", "")):
+                cleaner_retired.add(rec.get("writer"))
+        undeclared = sorted(actual_funcs - declared_funcs - cleaner_retired)
         fld = {}
         for k, v in decl.items():
             for f in (v or []):

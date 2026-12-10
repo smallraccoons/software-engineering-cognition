@@ -50,27 +50,50 @@ def _now():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
+def _env_error(msg, project):
+    """环境错误分支须返回与正常分支**同构**的契约（R213）。
+
+    旧实现只返 {environment_error, errors, warnings}，main 的 print 读
+    result['signal_count']/['carrier']/['by_kind'] 直接 KeyError——判据自己
+    的错误路径比正常路径少一截字段，等于"出错时反而不可观测"。契约形态
+    必须与 evaluate() 的正常 result 一致，只是各计数为 0、admitted=False。
+    """
+    return {
+        "environment_error": msg, "errors": [], "warnings": [],
+        "at": _now(), "project": str(project), "kinds": list(KINDS),
+        "signal_count": 0, "by_kind": {k: 0 for k in KINDS},
+        "signals": [], "admitted": False, "reasons": [msg],
+        "unconsumed": False, "carrier": str(
+            Path(project) / ".workbuddy" / "cognition-signals.json"),
+        "capacity_domain": "COLD_ONLY",
+        "hard_guards": ["不入 references/", "不写三本台账", "不取号",
+                        "AUTO→formal 需 R2"],
+        "next_action": "环境错误：判据不可执行，不代判",
+    }
+
+
 def _run_gate(project, gate=GATE):
     """跑 gate --json，只取 errors/warnings 真值；不解释、不代判。
 
     R51 自证修正：gate 路径由参数注入，不再写死模块常量——
     旧版副本负例删 gate 后仍跑真实插件，环境错误判红失效（R49 同构缺陷）。
+    R213：超时阈值 30→120——门禁实测 42s（含 PKA 隔离副本），30s 会
+    environment_error 掉整条链且返回体缺字段；阈值须随被调方实测耗时演进。
     """
     if not Path(gate).exists():
-        return {"environment_error": "gate 不存在：" + str(gate), "errors": [], "warnings": []}
+        return _env_error("gate 不存在：" + str(gate), project)
     try:
         py = sys.executable
         out = subprocess.run(
             [py, str(gate), "--project", str(project), "--json"],
-            capture_output=True, text=True, timeout=30,
+            capture_output=True, text=True, timeout=120,
         )
         if out.returncode not in (0, 1, 2) or not out.stdout.strip().startswith("{"):
-            return {"environment_error": "gate 输出非法 JSON (exit=%d)" % out.returncode,
-                    "errors": [], "warnings": []}
+            return _env_error("gate 输出非法 JSON (exit=%d)" % out.returncode, project)
         data = json.loads(out.stdout)
         return data
     except Exception as e:
-        return {"environment_error": str(e), "errors": [], "warnings": []}
+        return _env_error(str(e), project)
 
 
 def _run_taxonomy():

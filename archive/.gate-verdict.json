@@ -1,13 +1,13 @@
 {
-  "source_hash": "1df290355210d9a4d4bd6545e46fe7095004cdc5d51971d7a58048f10a66a199",
-  "n_sources": 179,
+  "source_hash": "433fa3645636e733635972cdbdd1f5bfb9e47c6732f2f33d943d7960ebdf3746",
+  "n_sources": 180,
   "status": "PASS",
-  "at": "2026-12-10 17:14:58",
+  "at": "2026-12-10 17:58:23",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 71,
+  "n_warn": 57,
   "n_matrix": 100,
-  "elapsed_ms": 56459,
+  "elapsed_ms": 67316,
   "errs": [],
   "warns": [
     {
@@ -61,24 +61,14 @@
       "m": "NL 族名 生成器派生：N6 本族成员仅 1 条（需 ≥2）：单判据成不了可迁移机制（为填格造族＝造假）"
     },
     {
-      "h": "1c917c5dfbc8",
-      "k": "WO 存量真相源无写入器 # 个：scripts/.gate-status.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定",
-      "m": "WO 存量真相源无写入器 1 个：scripts/.gate-status.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定"
+      "h": "95be9de56bb5",
+      "k": "WO 存量真相源无写入器 # 个：archive/.method-baseline.json, archive/.method-index.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定",
+      "m": "WO 存量真相源无写入器 2 个：archive/.method-baseline.json, archive/.method-index.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定"
     },
     {
-      "h": "30a7b08f5c3e",
-      "k": "WO 无门禁读取 # 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.fa",
-      "m": "WO 无门禁读取 15 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json（填了没人核：记账不核账）"
-    },
-    {
-      "h": "ff99973cfde1",
-      "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-s",
-      "m": "WO 未声明必填字段 10 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-spec.json（进了入口也填不全）"
-    },
-    {
-      "h": "eb015b6bdae2",
-      "k": "WO 未声明角色 # 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
-      "m": "WO 未声明角色 5 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
+      "h": "f80f34fea17e",
+      "k": "WO 无门禁读取 # 源：archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.",
+      "m": "WO 无门禁读取 11 源：archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.game-migration-map.json（填了没人核：记账不核账）"
     },
     {
       "h": "b6554f2a52ad",
@@ -136,19 +126,14 @@
       "m": "G 门禁 G5（构建签名）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过"
     },
     {
-      "h": "b3eeb38e00fe",
-      "k": "角色塌缩体检位（R# candidate）：SKILL.md 缺 AΩ 双向指针",
-      "m": "角色塌缩体检位（R99 candidate）：SKILL.md 缺 AΩ 双向指针"
-    },
-    {
       "h": "90664613fabd",
       "k": "自觉性体检位：AΩ 纠正频率未下降（同类外部纠正仍在复发）",
       "m": "自觉性体检位：AΩ 纠正频率未下降（同类外部纠正仍在复发）"
     },
     {
-      "h": "e27d7c1d561d",
-      "k": "自觉性体检位：S# 自主取证机制未启用（授权启用须落 state.autonomous_growth_enabled）",
-      "m": "自觉性体检位：S3 自主取证机制未启用（授权启用须落 state.autonomous_growth_enabled）"
+      "h": "e1925cc34696",
+      "k": "自觉性体检位：S# 三源未齐（trace候选=#/台账标记=#/频率=NOT_DOWN）——授权≠达标",
+      "m": "自觉性体检位：S3 三源未齐（trace候选=0/台账标记=0/频率=NOT_DOWN）——授权≠达标"
     },
     {
       "h": "6ad2a13c4b8d",
@@ -156,9 +141,9 @@
       "m": "并发同号体检位：2 处同号异主题（append-only 未丢行，但轮次号唯一定位失效；G31 硬门禁待 R2）"
     },
     {
-      "h": "a1c578993edc",
+      "h": "ff69f103f01b",
       "k": "治理账本完整性：链锚覆盖 # B（# 条），genesis 之前 # B 未被链覆盖（UNPROVEN，不冒充已校验）",
-      "m": "治理账本完整性：链锚覆盖 597837 B（48 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
+      "m": "治理账本完整性：链锚覆盖 603143 B（49 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
     },
     {
       "h": "713d6ec60575",
@@ -171,9 +156,14 @@
       "m": "迁移边体检位：8 个候选条件字段未生成（gate 守卫在位，feeder 待接）"
     },
     {
-      "h": "d29010623448",
-      "k": "信号消费体检位：载体 C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\.workbuddy\\cognition-signals.json 未落盘（入口从未 --",
-      "m": "信号消费体检位：载体 C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\.workbuddy\\cognition-signals.json 未落盘（入口从未 --apply，L1 温度计形态）"
+      "h": "04d5a4acb763",
+      "k": "信号消费体检位：# 条信号无一被下游产物援引（L# 消费边缺失）",
+      "m": "信号消费体检位：1 条信号无一被下游产物援引（L3 消费边缺失）"
+    },
+    {
+      "h": "b1ace4585f1d",
+      "k": "信号消费体检位：# 条信号无 decision_diff 指针（L# 证据位缺，真伪仍 R#）",
+      "m": "信号消费体检位：1 条信号无 decision_diff 指针（L4 证据位缺，真伪仍 R2）"
     },
     {
       "h": "292cf1e7bfba",
@@ -236,11 +226,6 @@
       "m": "四元组 A.Omega 部分落地：ledger_append.py#iter_d_entries,check_attribution（射程不全：写入口已强制四要素（缺即拒写）；存量 8/12 条 D 条目为强制前所"
     },
     {
-      "h": "b0543f407c04",
-      "k": "显式未决 # 项（各有分类/裁定人/期限/兜底口径）：RUL-#",
-      "m": "显式未决 1 项（各有分类/裁定人/期限/兜底口径）：RUL-012"
-    },
-    {
       "h": "4f3f2ffd7a16",
       "k": "HC opencode 未实测（如实挂账，不冒充已验）：模型按 name 触发后正确执行脚本——本机未做完整闭环实测",
       "m": "HC opencode 未实测（如实挂账，不冒充已验）：模型按 name 触发后正确执行脚本——本机未做完整闭环实测"
@@ -286,61 +271,6 @@
       "m": "域 topology：MACHINE 4 / 非机判 7 / 委托项 0"
     },
     {
-      "h": "a06ed1298ec7",
-      "k": "静默吞异常：_hoard_share L#（return #）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：_hoard_share L93（return 60.0）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "f476e0dd920e",
-      "k": "静默吞异常：capacity_metrics L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：capacity_metrics L131（pass）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "b9584c39c251",
-      "k": "静默吞异常：capacity_metrics L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：capacity_metrics L145（pass）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "cbe7d9a4b678",
-      "k": "静默吞异常：check_naming_lint L#（der = {}）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_naming_lint L420（der = {}）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "c8f10d5c786b",
-      "k": "静默吞异常：_budget_observe_only L#（return False）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：_budget_observe_only L2205（return False）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "80827639bb71",
-      "k": "静默吞异常：check_trajectory L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_trajectory L2570（pass）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "a047a6b52767",
-      "k": "静默吞异常：check_mcp_dispatch L#（n_tools, names = (# '?')）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_mcp_dispatch L2868（n_tools, names = (0, '?')）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "914a2b95ace6",
-      "k": "静默吞异常：check_signal_consumption L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_signal_consumption L3282（pass）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "4b0e27bd7f42",
-      "k": "静默吞异常：check_retirement_edges L#（return (False, # #)）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_retirement_edges L3791（return (False, 0, 0)）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "30b5be8a9450",
-      "k": "静默吞异常：check_transition_edges L#（pass）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：check_transition_edges L3822（pass）—— 未留痕，须逐条定性"
-    },
-    {
-      "h": "05f8ff3f5512",
-      "k": "静默吞异常：main L#（_is_release_body = False）—— 未留痕，须逐条定性",
-      "m": "静默吞异常：main L4338（_is_release_body = False）—— 未留痕，须逐条定性"
-    },
-    {
       "h": "97cb485aded1",
       "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
       "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
@@ -367,10 +297,10 @@
     }
   ],
   "prev": {
-    "source_hash": "fbf6cd477d78d247bcf6cf81252f9d7b498bb18a759f754af4c0a9d10834e10f",
+    "source_hash": "ae2bd429058f64fdac100a07ec9498b54231b05afec81061581837a7bfb178d5",
     "status": "PASS",
-    "at": "2026-12-10 17:11:12",
-    "n_warn": 71,
+    "at": "2026-12-10 17:57:01",
+    "n_warn": 58,
     "warns": [
       {
         "h": "6635fd1bb580",
@@ -423,24 +353,14 @@
         "m": "NL 族名 生成器派生：N6 本族成员仅 1 条（需 ≥2）：单判据成不了可迁移机制（为填格造族＝造假）"
       },
       {
-        "h": "1c917c5dfbc8",
-        "k": "WO 存量真相源无写入器 # 个：scripts/.gate-status.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定",
-        "m": "WO 存量真相源无写入器 1 个：scripts/.gate-status.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定"
+        "h": "95be9de56bb5",
+        "k": "WO 存量真相源无写入器 # 个：archive/.method-baseline.json, archive/.method-index.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定",
+        "m": "WO 存量真相源无写入器 2 个：archive/.method-baseline.json, archive/.method-index.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定"
       },
       {
-        "h": "30a7b08f5c3e",
-        "k": "WO 无门禁读取 # 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.fa",
-        "m": "WO 无门禁读取 15 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json（填了没人核：记账不核账）"
-      },
-      {
-        "h": "ff99973cfde1",
-        "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-s",
-        "m": "WO 未声明必填字段 10 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-spec.json（进了入口也填不全）"
-      },
-      {
-        "h": "eb015b6bdae2",
-        "k": "WO 未声明角色 # 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
-        "m": "WO 未声明角色 5 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
+        "h": "f80f34fea17e",
+        "k": "WO 无门禁读取 # 源：archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.",
+        "m": "WO 无门禁读取 11 源：archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.game-migration-map.json（填了没人核：记账不核账）"
       },
       {
         "h": "b6554f2a52ad",
@@ -498,19 +418,14 @@
         "m": "G 门禁 G5（构建签名）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过"
       },
       {
-        "h": "b3eeb38e00fe",
-        "k": "角色塌缩体检位（R# candidate）：SKILL.md 缺 AΩ 双向指针",
-        "m": "角色塌缩体检位（R99 candidate）：SKILL.md 缺 AΩ 双向指针"
-      },
-      {
         "h": "90664613fabd",
         "k": "自觉性体检位：AΩ 纠正频率未下降（同类外部纠正仍在复发）",
         "m": "自觉性体检位：AΩ 纠正频率未下降（同类外部纠正仍在复发）"
       },
       {
-        "h": "e27d7c1d561d",
-        "k": "自觉性体检位：S# 自主取证机制未启用（授权启用须落 state.autonomous_growth_enabled）",
-        "m": "自觉性体检位：S3 自主取证机制未启用（授权启用须落 state.autonomous_growth_enabled）"
+        "h": "e1925cc34696",
+        "k": "自觉性体检位：S# 三源未齐（trace候选=#/台账标记=#/频率=NOT_DOWN）——授权≠达标",
+        "m": "自觉性体检位：S3 三源未齐（trace候选=0/台账标记=0/频率=NOT_DOWN）——授权≠达标"
       },
       {
         "h": "6ad2a13c4b8d",
@@ -518,9 +433,9 @@
         "m": "并发同号体检位：2 处同号异主题（append-only 未丢行，但轮次号唯一定位失效；G31 硬门禁待 R2）"
       },
       {
-        "h": "52217b03cc39",
+        "h": "ff69f103f01b",
         "k": "治理账本完整性：链锚覆盖 # B（# 条），genesis 之前 # B 未被链覆盖（UNPROVEN，不冒充已校验）",
-        "m": "治理账本完整性：链锚覆盖 590836 B（47 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
+        "m": "治理账本完整性：链锚覆盖 603143 B（49 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
       },
       {
         "h": "713d6ec60575",
@@ -533,9 +448,14 @@
         "m": "迁移边体检位：8 个候选条件字段未生成（gate 守卫在位，feeder 待接）"
       },
       {
-        "h": "d29010623448",
-        "k": "信号消费体检位：载体 C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\.workbuddy\\cognition-signals.json 未落盘（入口从未 --",
-        "m": "信号消费体检位：载体 C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\.workbuddy\\cognition-signals.json 未落盘（入口从未 --apply，L1 温度计形态）"
+        "h": "04d5a4acb763",
+        "k": "信号消费体检位：# 条信号无一被下游产物援引（L# 消费边缺失）",
+        "m": "信号消费体检位：1 条信号无一被下游产物援引（L3 消费边缺失）"
+      },
+      {
+        "h": "b1ace4585f1d",
+        "k": "信号消费体检位：# 条信号无 decision_diff 指针（L# 证据位缺，真伪仍 R#）",
+        "m": "信号消费体检位：1 条信号无 decision_diff 指针（L4 证据位缺，真伪仍 R2）"
       },
       {
         "h": "292cf1e7bfba",
@@ -598,9 +518,9 @@
         "m": "四元组 A.Omega 部分落地：ledger_append.py#iter_d_entries,check_attribution（射程不全：写入口已强制四要素（缺即拒写）；存量 8/12 条 D 条目为强制前所"
       },
       {
-        "h": "b0543f407c04",
-        "k": "显式未决 # 项（各有分类/裁定人/期限/兜底口径）：RUL-#",
-        "m": "显式未决 1 项（各有分类/裁定人/期限/兜底口径）：RUL-012"
+        "h": "6289c00da9dd",
+        "k": "裁定六问有缺口 # 条、双源 # 处（逐条见 scripts/rulings.py）",
+        "m": "裁定六问有缺口 1 条、双源 0 处（逐条见 scripts/rulings.py）"
       },
       {
         "h": "4f3f2ffd7a16",
@@ -646,61 +566,6 @@
         "h": "96b60ff6579d",
         "k": "域 topology：MACHINE # / 非机判 # / 委托项 #",
         "m": "域 topology：MACHINE 4 / 非机判 7 / 委托项 0"
-      },
-      {
-        "h": "a06ed1298ec7",
-        "k": "静默吞异常：_hoard_share L#（return #）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：_hoard_share L93（return 60.0）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "f476e0dd920e",
-        "k": "静默吞异常：capacity_metrics L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：capacity_metrics L131（pass）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "b9584c39c251",
-        "k": "静默吞异常：capacity_metrics L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：capacity_metrics L145（pass）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "cbe7d9a4b678",
-        "k": "静默吞异常：check_naming_lint L#（der = {}）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_naming_lint L420（der = {}）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "c8f10d5c786b",
-        "k": "静默吞异常：_budget_observe_only L#（return False）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：_budget_observe_only L2205（return False）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "80827639bb71",
-        "k": "静默吞异常：check_trajectory L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_trajectory L2570（pass）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "a047a6b52767",
-        "k": "静默吞异常：check_mcp_dispatch L#（n_tools, names = (# '?')）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_mcp_dispatch L2868（n_tools, names = (0, '?')）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "914a2b95ace6",
-        "k": "静默吞异常：check_signal_consumption L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_signal_consumption L3282（pass）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "4b0e27bd7f42",
-        "k": "静默吞异常：check_retirement_edges L#（return (False, # #)）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_retirement_edges L3791（return (False, 0, 0)）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "30b5be8a9450",
-        "k": "静默吞异常：check_transition_edges L#（pass）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：check_transition_edges L3822（pass）—— 未留痕，须逐条定性"
-      },
-      {
-        "h": "05f8ff3f5512",
-        "k": "静默吞异常：main L#（_is_release_body = False）—— 未留痕，须逐条定性",
-        "m": "静默吞异常：main L4338（_is_release_body = False）—— 未留痕，须逐条定性"
       },
       {
         "h": "97cb485aded1",
