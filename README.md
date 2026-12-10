@@ -97,6 +97,8 @@ python scripts/registry.py --add-writer "archive/x.json|scripts/y.py#fn|field1,f
 
 **诚实边界**：本轮实测到"列得出、字段解析正确"这一层；**"模型实际按 name 触发并正确执行脚本"** 只在 WorkBuddy 有完整闭环证据，opencode/DSH 的模型触发属浅层验证。规范出处见 `agentskills.io/specification`、`opencode.ai/docs/skills`、DSH `docs/subsystems/skills.zh.md`。
 
+**"市场已安装"为什么看不到本插件（R200）**：DSH profile 的已安装列表读 `~/.dsh/profiles/<p>/pnpm-lock.yaml` 的 `importers..dependencies` + `node_modules/@<scope>/` 包。本插件当前只以 **skill 目录投影**位于另一项目的 `.agents/skills/`，由 `dsh_skill_adapter.py` 派生，从不进 lock、也不在 node_modules——所以市场列表看不到是**必然**，不是安装失败。**skill 投影 ≠ npm plugin 安装**：要在市场"已安装"里可见，须走 npm plugin 装载（`npm publish` 后 `dsh plugin --profile web add @scope/name`），当前已备好发布包与 `publish.sh`，待 token 执行。
+
 ## DSH npm plugin（R194 · 目标 B）
 
 除 skill 形态外，另备 npm plugin 包：`dist/npm-plugin/software-engineering-cognition/`。这是与"裸拷 skill"不同的**能力型分发**—— cordis 插件注册 5 个 MCP 工具，物理基底复用 `scripts/mcp_server.py`。

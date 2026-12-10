@@ -4,6 +4,14 @@
   "description": "软件工程认知：工程产物闭环审计与多智能体协作纠偏，作为 DeepSeek Harness plugin 暴露 5 个 MCP 工具",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smallraccoons/software-engineering-cognition.git"
+  },
+  "homepage": "https://github.com/smallraccoons/software-engineering-cognition#readme",
+  "bugs": {
+    "url": "https://github.com/smallraccoons/software-engineering-cognition/issues"
+  },
   "main": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
