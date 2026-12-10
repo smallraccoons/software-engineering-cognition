@@ -113,3 +113,24 @@ python scripts/registry.py --add-writer "archive/x.json|scripts/y.py#fn|field1,f
 - ⚠️ 门禁 PASS 不等于完备：仍有 WARN（负例覆盖、族命名本体创作、容量净增长等），须按 `rulings.py --pending` 逐条处置。
 - ⚠️ MANUAL/META 项不自评已守；是否对外发布属取向决策，由人裁定。
 - 旧能力映射与冻结口径见 `references/55-旧资产迁移与归档.md`。
+
+### 多宿主对账（R198–R199，只读）
+
+`python scripts/host_sync.py --verify-source` 检源侧闭包（可进门禁）；`--verify-hosts --hosts '<json>'` 真机对账三宿主投影，**只读、不自动改写别宿主目录**。claim 分流：auto=self / passive=逐文件哈希 / adapter=委托该宿主派生器。R199 三宿主真机实测：
+
+| 宿主 | claim | 真机状态 | 证据 |
+|---|---|---|---|
+| WorkBuddy | auto | `self` | 即真相源 |
+| opencode | passive | `drifted` | checked=426，drift_n=286（SKILL.md 单哈希同源但知识闭包陈旧） |
+| DeepSeek Harness | adapter | `stale` | 委托 `dsh_skill_adapter --verify-only` rc=2，派生器自报源已前进 4 项 |
+
+STALE（源前进、派生物过期）与 drifted（派生物被手改）是正交量纲，不可互相冒充；对账器 rc=0 只表示"对账完成"，不等于"已同步"。
+
+### 发布到 dsh 市场：路径与缺口（R199，取证非实施）
+
+本机 catalog 实读结论：**市场是抓取型 catalog，不是投稿上传**。链路＝GitHub 源仓（含 `repository` 字段）→ `npm publish` 到 registry → awesome-dsh-plugin 抓 GitHub 元数据生成 catalog 条目（`install: dsh plugin --profile web add <name>`）→ 用户侧 pnpm-lock 钉版本。因此"上架"须两段外部动作：
+
+1. `npm publish` 包（`dist/npm-plugin/software-engineering-cognition/` 已具 publishConfig public + registry.npmjs.org、peerDependencies、cordis patch；本轮 `npm pack --dry-run` 165 文件、私存/运行态零泄漏已复验）。
+2. 在 `github.com/awesome-dsh-plugin/awesome-dsh-plugin` 提条目 PR（catalog `count=15274`、条目标签如 `agi`）。
+
+**当前硬缺**：npm 包 `package.json` 无 `repository` 字段（已上架灵枢有 `git+https://github.com/...`），本地仓有 git 无 remote；且 dsh CLI 不在 PATH，本机无法真机 `dsh plugin add` 装包实测。GitHub scope/公开性、是否真 publish、公开哪些判据属取向裁定，未擅自执行。

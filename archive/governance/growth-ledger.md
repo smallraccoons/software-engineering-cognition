@@ -2000,3 +2000,18 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
   - **C-166 补（认知共享的真实边界）**：共享的**技术载体已具备**——`pack.py` 脱敏投影（私存 alias 表排除、状态归零）、`pack_audit.py` 私存零泄漏审计、npm plugin 包（tarball 4/4 审计）、`dsh_skill_adapter.py` 异构派生。缺的从来不是"技术能不能共享"，而是**取向裁定**（GitHub scope/公开私有、是否 publish、公开哪些判据，JR-116/117 未决）。本轮不擅自建仓/publish——这部分是真外部依赖（账号/授权/暴露面），非伪阻断。
 
 - **收口（R198 执行层）**：全量门禁 PASS（rc=0，0 ERR，91 WARN）——与 R197 基线持平，HSYNC 新体检位零 ERR 零 WARN、无净增欠账。回归链：host_sync 正例闭合 + 3/3 负例、`negderived --scan` 重扫（src_hash e9d82438）、`specimens --run` 复跑 rc=0、PKA 隔离副本 K1 由判红转 PASS（signoffs 口径对齐 pack 投影）。WARN 波动 89→93→91 系判据源变更后样本/清单刷新的时间差，刷新后回落基线，非真实欠账增长。
+
+---
+
+### R199（DSH 真机对账补齐 + dsh 市场发布路径取证）
+
+> **用户裁定**：①把 `--verify-hosts` 接到 DSH 安装点跑真机对账，DSH 侧委托派生器校验、须能报出它自己的漂移状态，补齐三宿主最后一处实测证据；②思考如何发布到 dsh 市场（思考轮，不擅自 publish）。
+
+- **N-185**（R199）：**三宿主最后一处实测证据落位**。DSH 安装点经哈希定位＝`D:/pythonWorkSpace/deepseek-harness/.agents/skills/software-engineering-cognition`（SKILL.md `3162500a`、有 `.dsh-sync.json`）。`host_sync.py --verify-hosts --hosts <三宿主 JSON>` 真机输出：workbuddy=auto→`self`；opencode=passive→`drifted`（checked=426, drift_n=286）；deepseek-harness=adapter→`stale`（note 明记 `dsh_skill_adapter --verify-only rc=2`）。派生器原始输出 `verify STALE（源已前进，派生件过期 4 项）`：harvest-queue.json / cognition_gate.py / mcp_server.py / paths.py，附"重新派生"指引。**委托成立**：adapter 宿主未走逐文件哈希、而是真委托它自己的派生器，并如实报出 STALE（源漂移）而非伪造 PASS——R198 设计里"adapter 委托"这一支首次真机跑通。
+- **M-106**（R199）：**对账器三态的量纲在真机上被证伪/证实**。STALE 与 drifted 是**两个正交量纲**：STALE＝源已前进、派生物过期（知识陈旧但无造假，rc=2）；drifted＝派生物被手改/缺文件（rc=1）；二者不可互相冒充。对账器自身 rc=0 表示"对账动作成功完成"，不等于"三宿主已同步"——与 M6 fail-closed / M7 PASS≠完备同族。三宿主的 `self/passive/adapter` 分流在真机各命中一例，claim 三态声明层（R197）到执行层（R198）的映射闭环。
+- **D-94**（R199）：**发布路径第一性＝catalog 是抓取不是投稿**。本机 catalog-served/v1 实读：`data.source=github.com/awesome-dsh-plugin/awesome-dsh-plugin`、`version/etag/updated=2026-12-09`、`count=15274`；单条目字段 `name/owner/url(GitHub)/page/category/description{en,zh}/npm/version/stars/downloads/capabilities/install/added`，`install` 形如 `dsh plugin --profile web add <name>`。故"上架"＝两段独立外部动作：①`npm publish` 包到 registry（已有 publishConfig public + registry.npmjs.org）；②在 awesome-dsh-plugin 仓提条目 PR（catalog 抓取 GitHub 元数据后.users 侧 pnpm-lock 钉版本）。**不是**往市场直接上传文件。我方包相对已上架灵枢的唯一硬缺＝`repository` 字段（灵枢有 `git+https://github.com/FuRongJun-1999/dsh-memory.git`），本地仓有 git 无 remote。
+- **C-167**（R199）：不擅自建 remote / publish / 改 scope / 提 catalog PR——GitHub scope 与公开性、是否真发布、公开哪些判据属 JR-116/117/119 取向裁定（未决），且 dsh CLI 不在 PATH（本机无法 `dsh plugin add` 真装实测），这两项是**真外部依赖**非伪阻断。发布前须补：repository 字段 + GitHub 公开仓 + scope 授权 + 脱敏终审（本轮 `npm pack --dry-run` 165 文件、私存/运行态零泄漏已复验）。
+- **R-159**（R199）：实做实证（均可复算）：①真机对账 JSON 三行 + 派生器 STALE 原文；②`npm pack --dry-run --json` 进包 165 文件、可疑私存/运行态泄漏 NONE；③catalog/dsh-memory package.json/catalog entry 实读；④`command -v dsh`→不在 PATH、`npx --no-install dsh`→"could not determine executable"；⑤全量门禁 PASS rc=0、91 WARN（与 R198 持平）。**未声称**任何宿主运行时已同步或已上架。
+- **JR-120**（R199 三问 · 3 轮节点）：①需人工裁定？是否建 GitHub 公开仓、scope 名（`@software-engineering-cognition` 是否可用）、是否真 publish、是否提 catalog PR——取向与外部账号裁定，不自定；本轮只补齐对账证据与发布路径取证。②结论回权威源？全部实读本机 DSH 安装点、catalog-served/v1、灵枢已装 package.json、pnpm-lock、我方 npm 包清单与实测命令输出，非凭记忆。③能力边界？adapter 委托分支与 STALE/drifted 量纲分离为真机实测；"抓取非投稿""两段发布"据本机 catalog 结构与已上架样本反推，未向市场运营方求证，标 E2；未建仓、未 publish、未提 PR、未改任一判据数字。
+
+- **收口（R199）**：全量门禁 PASS（rc=0、0 ERR、91 WARN，与 R198 持平）。真机对账三宿主各命中 self/drifted/stale 一态，无 ERR；DSH 侧委托派生器报出自身 STALE 4 项，补齐三宿主最后一处实测。发布路径结论＝抓取型 catalog，须 npm publish + awesome-dsh-plugin PR 两段，repository 为当前唯一硬缺；取向未决，未擅自发布。
