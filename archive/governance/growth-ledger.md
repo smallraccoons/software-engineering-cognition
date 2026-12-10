@@ -458,6 +458,8 @@
 |   |   |   |
 | - | - | - |
 
+|  |  |  |
+| --- | --- | --- |
 - **触发**：用户补充指出巡检表在 docx 里是 markdown 文本形式(`|...|`)、非 Word 表格，需修复。
 - **取证**：Word 正文 markdown 表格行 560(数据483/分隔77)；全册 md 264 表但 docx 仅 187 Word 表，差 77；题注隔空行 77 张涉及 560 行=实测残留，逐字闭合。缺陷物理量=题注与表格间空行，非表格内容。
 - **根因**：md2docx.py `!表` 分支遇空行跳出收集循环，表格退化为普通段落。工具对空行零容忍。
@@ -483,6 +485,7 @@
 - D-57 错位性质判断反向+画像页混入机会[推断]经P14-16实证成立但页码错；
 - C-78 43页唯一基底/应对归结论段收敛/手机+∈③条件展开位/决策人走补数清单；
 - R-67 返工回流——首稿边推演边写致§3-5自相矛盾且客户段页码套工作版，整稿重写只留取证结论+权威表。三证：正=1+6+4+6+19+5+1+1=43恒等、逐页表16版互证；负=契约表与磁盘冲突已取证(按契约回填则专题/中标/运维三页错位)；误伤=39页工作版与44页分支按拍板不采用、P25/P27/P29-P31首句标题属对应竞品页未误删。失败回流：骨架只锁未回填、契约未回改、补数清单无独立页(落P42不新增)均如实挂账。产生层固化点：磁盘逐页提取为页序唯一权威源，契约降级为待修正文档。编号化指引：场景=调整H2页序或竞对页归属→套用=先磁盘逐页提取核对再按四项拍板落位→动作=43页恒等对账+五块闭环核。复用计数：PPT五看漏斗职责边界第1次显式成表，不足3次不转正。
+
 
 ## R93/JR-084 六类登记（需求解析机制与认知间正向关联）：
 
@@ -566,6 +569,7 @@
 - **C 修正**：`injection_decision` 判据量由 `effective_turns>0` 改为 `gaps非空`（判据量对齐缺陷量）；`_user_prompt` 注入内容由硬编码清单改为具体缺口 id/evidence/action；`_session_start`/`_stop` 会话首轮与登记后刷新缺口文件（R33 不每轮子进程）。
 - **R 失败回流**：产生层落点＝N1 gap_probe.py / N2 hook_adapter#injection_decision / N3 hook_adapter#\_user_prompt / N4 hook_adapter#\_session_start+\_stop，均备份 `.bak_r102_gap`。同一样本复证：合法率 5/5=1.0（>50%门槛）；有缺口注入具体项且旧常量清单不在场；无缺口 ctx 空（静默）；缺口探针实测 10 项真实缺口；旧判据 100% 注入 vs 新判据无缺口 0%；gate EXIT=0/errors=0/warnings=6；RC 回归一度判红已修；分类学全空。
 
+
 ## R103 · 缺口注入升硬门禁与 P27 回填实践验证（append-only）
 
 - **N 新增**：`cognition_gate.py#check_gap_injection_hard`（GI 硬门禁，可执行行为判据）；`backfill_vendor_v23_r103.py`（V23 样张整页迁移 + 跨包 rId 重建）；交付 `缺口注入升硬门禁与P27回填实践验证_R103_20261128.md`；P27 回填验证版 PPTX。
@@ -610,6 +614,7 @@
 - **R 失败回流**：产生层＝mutate.py（代理错→六算子+穷举+穿透）、metrics.py（副作用→主流程）、harvest.py（考卷→认知性判据）。复证：变异测试 26 条规则 43 变异体 KILLED 21/SURVIVED 16/ERROR 4/NOTEST 2，**规则级 25/26 有判别力**；consumer 39 节点 107 用例 0 失败；metacheck 规则 26 / E1 24 / M12 26/26 / 孤儿 0；carrier/mutate/harvest 三个 `--selftest` 全 PASS。
 - **诚实边界**：承诺落点无判别力是真裁定非样本弱——量在分子、变异在分母，消费者只比分子，接口缺 `expect_exposure` 断言位（待办）；存活只证明该变异点没改变量，不证明任何变异都改不了；变异等价无法自动判；E2/E3 仍 0；门禁仍未在成稿 docx 上跑。
 - **N-78**（新增）：认知链路三轨合一可行性验证。三轨（原则态/执行体/条目）218 个对象全部可载入同一对象模型，但验证发现四条设计约束：①落位形态分三类（文件锚点/门禁消费点/skill 复制），硬塞成一种会逼人造假；②统一状态机缺 waived→landed 业务边（挂账后升格是合法业务）；③四判据只覆盖旧判据 3/10，合一若取代旧判据即丢判别力，须走「统一语义 + 保留判别力」；④principle 的 gate_consumer 是自报字段而非独立证据，4 条 formal 实测无消费证据（第 27 条样本侧同义反复在原则轨的投影）。**指回** refs/19 §10.8 回流四段、§10.14 载体不变性、refs/32 落位四形态。落点 scripts/cogledger.py（对象模型 + 单一状态机 + 四判据 + --selftest 10/10）。验证期抓到自身假缺陷 1 次（适配器给 principle 按字面名寻址造 4 条 BAD），属第 26 条第 6 次复现。E2。
+
 
 ## R137 实跑登记
 
@@ -695,6 +700,7 @@
 - **R-84（回流·非实例层）**：修正落在"机制组织方式"而非第145条实例登记——拒绝继续往 growth-ledger 堆实例；治混乱须归到命名空间元规则(R45 式)，否则同类符号冲突必复发。
 - JR-099（第9轮节点三问）：①人工裁定项？符号命名空间改动影响面大，请用户 R2 裁定，不自改插件；②结论回权威源？6族机制与符号多义全部从 SKILL.md/references 原文实读；③能力边界？"基本单元"是本次提出的对齐视角，插件原文零命中(grep 实证)，标 E2 分析判读，关联语义正确性为人工判读。
 - G8 处置：253 条未落位为投标/游戏 baseline 历史欠账（本项目零条目），非本轮产生，不伪造 land；同族提级欠账 2 族如实标注。
+
 
 ## R146 实跑登记（最小问题归一 · 未走向有序的根因诊断）
 
@@ -1679,6 +1685,7 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 
 > 段头号 177 由取号器实发。本轮对象=三处「集合被压成基数」，修产生层不修实例。
 
+
 ### N 新增（E1）
 
 - **N-153**（R177）：`harvest.py` 增 H6「未归类且无出口」观测面，并把它做成**基线差集**判据（`当前 ⊄ 基线` ⇒ 红并点名），基线带到期日。同轮把族从"判定"降为"候选"：`family_of` 新增 `family_probe` 返回 `(族, 依据)`，建条时落 `family_by`（`vocab:<词>`/`no-hit`），与 `form_by`/`locus_by` 同构。依据：族真值=「该认知挂在哪个母规则下」，只有落位（`rule:<id>`）后可知，入口给不出真值只能给候选；把候选当真值即代理量当真值。新增处置出口四值 `reword/land/demote/waive`（`--triage <id> --next <x>`）。自证 4 条（`--selftest-esc`），其中一条专抓旧口径漏报：两条同族都落 `doc:` ⇒ 该族欠提级。
@@ -2024,6 +2031,7 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 
 
 
+
 ## R194 · 2026-12-10 · 规划先行（吸收灵枢闭环机制 + 目标 B npm plugin）
 
 > **用户裁定**：①吸收灵枢优秀点让插件更闭环；②最终目标是 B（长）——包成 npm plugin；③先规划再推进，全力推进。本段是**执行前规划**，五类/JR 结果执行后补。
@@ -2169,3 +2177,15 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **JR-125**（R204 三问 · 3 轮节点）：①需人工裁定＝是，建仓/GH_TOKEN/PR/DSH 安装/是否推进机制修复轮均属外部授权或取向，非本仓可判；②结论回权威源＝DSH 回 profile+find+投影点、完备度回门禁+probe+host_sync+WARN 行、发布回 registry+pack+git+env，全程实测非记忆；③能力边界＝registry 上线是平台事实（实装验证），DSH 安装与 GitHub 动作是外部系统，只据响应如实报告，未越界代装/代建仓/代提 PR。
 - **G2/G8/G5 缺口处置**：本轮三个审视动作均落 trace 且显式登记 N-190/M-111/D-99/C-172/R-164 五类，无静默检视。G8（190 已落位 / 122 pending-rule 待建律 / 5 族提级欠账）与 G5（纠正趋势 NOT_DOWN、mechanism enabled=False）均为长期存量机制欠账，本轮审视如实量化，不在审视中途穿插落位或再纠正一次（那会落入"再纠正一次"的反模式），留待专门机制修复轮次。
 - **收口（R204）**：三问结论——①DSH 未安装（3 skill 投影 ≠ plugin 安装）；②完备度 PASS 但认知未落地（G8/G5 欠账量化）；③npm 发布已达标可装，缺 GitHub 仓+GH_TOKEN+catalog PR+DSH 安装动作。未执行任何外部动作。
+
+
+## R205 · 命名分层语义：认知本体 / npm 包名 / 装载 id / 市场检索（2026-12-10）
+
+- **N-191**（R205）：新认知＝「插件名字」是四个正交字段，混淆它们会问错问题：①认知本体/skill id＝`software-engineering-cognition`（SKILL.md name + cordis.patch 的 `id:`，语义身份，装载与检索用）；②npm 分发包名＝`@coco_water/dsh-plugin`（package.json name，registry 唯一坐标，只管"包从哪装"）；③展示名/description＝"软件工程认知 · DSH plugin"（给人看）；④市场条目 name＝`dsh-memory` 式短名（catalog 抓取 GitHub 仓库名生成，非 npm 包名）。`dsh-plugin` 是 DSH 生态对"可安装插件包"的通用后缀约定（灵枢 `@furongjun1999/dsh-memory`、coco-compaction 同构），不是"这个插件是 dsh-plugin 这种东西"——它是载体类型标识，不是内容标识。
+- **M-112**（R205）：方法＝取证四层分离：读 package.json（name/description/keywords）+ cordis.patch.yml（`id:` vs `name:` 并列，直接证明 id 与包名分离）+ SKILL.md frontmatter name + 已上架灵枢 package.json（`@furongjun1999/dsh-memory` 同构命名）+ catalog item 全字段（name/owner/npm/version/category/install/page/description.multilang）。
+- **D-100**（R205）：判别＝"能换名字吗"分三域：①npm 包名＝可改但代价高——npm 无 rename 子命令，`npm i @coco_water/dsh-plugin` 是 registry 唯一坐标，改名＝发新包（新坐标）+ 旧包 deprecate，已发布坐标不可原地改；②装载 id＝`id: software-engineering-cognition` 本就是认知本名，已是"认知插件"语义，无需改；③市场短名＝catalog 从 GitHub 仓库名抓取（item.name=dsh-memory 对应仓库 dsh-memory），要改市场显示名需改仓库名后重新抓取，不是改 npm 包名能解决的。用户问"还是只是标识"→ 答：npm 包名是真实安装坐标（不是纯标签），但相对"认知是什么"只是分发层标识。
+- **C-173**（R205）：约束＝dsh-market 检索机制＝抓取型 catalog（前轮已证 source=awesome-dsh-plugin 仓库），item 含 `npm`/`category`/`description`/`install` 等字段；检索靠 catalog 里 GitHub 仓库被 awesome-dsh-plugin 收录（提条目 PR），非靠 npm 包名含 dsh-plugin。本仓 catalog item 字段实读自灵枢条目，本插件未收录（无条目），故市场搜不到不是名字问题，是未提 catalog PR（R204 Q3 已登记的外部缺口）。
+- **R-161**（R205）：实做实证＝①package.json 四字段实读；②cordis.patch `id:`=`software-engineering-cognition` 与 `name:`=`@coco_water/dsh-plugin` 并存（同一文件两字段直接证分层）；③灵枢包 `@furongjun1999/dsh-memory` + catalog item name=`dsh-memory`/npm=`@furongjun1999/dsh-memory` 对照；④npm 无 rename 子命令（npm help rename 命中 install）；⑤registry 坐标 404/200 查询；全程回显入库。
+- **JR-126**（R205 三问 · 3 轮节点）：①需人工裁定＝是，是否真要改 npm 包名（涉及 deprecate 旧包+新包重发+README 全量改）属用户取向，机器不擅改已发布坐标；②结论回权威源＝四层命名回 package.json/cordis.patch/SKILL.md/灵枢包+catalog item 实读，非凭记忆；③能力边界＝npm 改名与市场收录均属外部系统规则，只据实测字段如实解释，未擅自改名/提 PR。
+- **G2/G8/G5 缺口处置**：本轮命名解释显式登记 N-191/M-112/D-100/C-173/R-165 五类，无静默检视。G8（122 未落位/5 族提级欠账）与 G5（纠正趋势 NOT_DOWN、mechanism enabled=False）为长期存量机制欠账，本轮聚焦命名语义澄清，不在中途穿插落位或再纠正一次，留专门机制修复轮次。
+- **收口（R205）**：dsh-plugin 是 DSH 生态可安装包后缀（载体类型），认知本体本名 software-engineering-cognition 未丢（在 cordis.patch id 与 SKILL.md）；npm 包名是可改但代价高的真实安装坐标（无 rename、需新包+deprecate）；市场检索靠 catalog 收录 GitHub 仓库名，与本插件未提 PR 有关，与命名无关。
