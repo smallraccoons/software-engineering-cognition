@@ -2189,3 +2189,15 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **JR-126**（R205 三问 · 3 轮节点）：①需人工裁定＝是，是否真要改 npm 包名（涉及 deprecate 旧包+新包重发+README 全量改）属用户取向，机器不擅改已发布坐标；②结论回权威源＝四层命名回 package.json/cordis.patch/SKILL.md/灵枢包+catalog item 实读，非凭记忆；③能力边界＝npm 改名与市场收录均属外部系统规则，只据实测字段如实解释，未擅自改名/提 PR。
 - **G2/G8/G5 缺口处置**：本轮命名解释显式登记 N-191/M-112/D-100/C-173/R-165 五类，无静默检视。G8（122 未落位/5 族提级欠账）与 G5（纠正趋势 NOT_DOWN、mechanism enabled=False）为长期存量机制欠账，本轮聚焦命名语义澄清，不在中途穿插落位或再纠正一次，留专门机制修复轮次。
 - **收口（R205）**：dsh-plugin 是 DSH 生态可安装包后缀（载体类型），认知本体本名 software-engineering-cognition 未丢（在 cordis.patch id 与 SKILL.md）；npm 包名是可改但代价高的真实安装坐标（无 rename、需新包+deprecate）；市场检索靠 catalog 收录 GitHub 仓库名，与本插件未提 PR 有关，与命名无关。
+
+
+## R206 · 发布链路前置核查与旧插件替代/跨机可用性审视（2026-12-10）
+
+- **N-192**（R206）：新认知＝「发布链路第一步」的真实判据是 `git ls-remote <target> HEAD` 成功，非"SSH 认证通过"。实测 SSH 认证通（`Hi smallraccoons`）但目标仓 `Repository not found`，对照仓 floating_mirror 返回 HEAD——认证通 ≠ 仓存在。另：四自用插件中只有两个被**显式点名**吸收，另两个（review-pulse/verify-claims）是**机制覆盖但映射未登记**（verify-claims=E4 诚实验证，review-pulse=E5 自我感知+门禁），"没点名"≠"没覆盖"，两种状态的处置不同。
+- **M-113**（R206）：方法＝链路前置走 `ls-remote` 实测 + GH_TOKEN env + gh CLI + catalog grep 四取证；替代范围走 `.claude/skills` 四插件枚举 + 契约 `source`/`a2_extras` 逐条 origin + 新插件 SKILL.md 机制对照；跨机可用性走 npm 包 dependencies/peerDependencies/files + python 引擎 151 文件 + 硬编码路径扫描 + README 安装段。
+- **D-101**（R206）：判别＝①发布链路卡第一步：目标仓不存在 + GH_TOKEN EMPTY + gh 不在 PATH + catalog 零命中 → 后续三步（PR/收录/安装）全未具备前置，不是"缺一个 token"而是整条外部链未启动；②四插件覆盖分两类：cognition-bootstrap/practice-cognition 显式 E1–E5 + 3 机制已登记（契约 source.origin + a2_extras），review-pulse/verify-claims 机制被 E5/E4 覆盖但**未点名登记**（属映射欠账非能力欠账）；③跨机可用性＝包内容自足（零 dependencies、151 文件 python 引擎、无本机绝对路径硬编码），但 peer `@deepseek-ai/cordis`/`dsh-tools` 需目标机 DSH 提供、DSH 内加载从未真机实测（README 诚实边界），故判"可分发但未验证加载"。
+- **C-174**（R206）：约束＝建仓需 GH_TOKEN 或网页手建（SSH 只 push 不建仓）、catalog PR 需浏览器 OAuth、DSH 安装需目标机有 dsh CLI（本机不在 PATH）。跨机 opencode 可用路径＝skill 投影（目录复制），但当前 opencode 投影 drifted(426/286)，须先 host_sync 重新派生才可用；多机器长期一致需 npm 包作为唯一分发源 + 各机 host_sync 对账，非靠手工同步 skill 目录。
+- **R-166**（R206）：实做实证＝①SSH 认证 + 目标仓 ls-remote 失败 + 对照仓 HEAD 成功；②GH_TOKEN EMPTY/gh 缺失/catalog grep 零命中；③四插件枚举 + 契约吸收条目全文（source.origin、a2_extras 三条 origin）；④review-pulse/verify-claims SKILL.md 前 25 行机制读取 + 新插件 E4/E5 对照；⑤npm dependencies=None/peer 两项/files 八项 + python 151 文件 + 硬编码扫描（仅 repository URL 与文档注释中的历史路径，无运行时硬编码）。
+- **JR-127**（R206 三问 · 3 轮节点）：①需人工裁定＝是，是否建仓/公开/提 catalog PR/是否补登 review-pulse/verify-claims 映射属取向与授权，非本仓可判；②结论回权威源＝仓存在回 ls-remote、吸收回契约原文、可用性回包清单与硬编码扫描，全程实测非记忆；③能力边界＝GitHub 建仓/catalog 收录/DSH 真机加载均属外部系统，只据响应如实报告，未代建仓/代提 PR/伪称 DSH 已验证。
+- **G2/G8/G5 缺口处置**：本轮显式登记 N-192/M-113/D-101/C-174/R-166 五类，无静默检视。G8（122 未落位）与 G5（纠正趋势 NOT_DOWN）为长期存量机制欠账，本轮聚焦发布前置与可用性审视，留专门机制修复轮次。
+- **收口（R206）**：发布链路第一步未通过（仓不存在、无 token、catalog 零命中），后续未启动；四插件中两个显式吸收、两个机制覆盖未点名；npm 包跨机内容自足但 peer 依赖与 DSH 加载未真机验证。
