@@ -684,6 +684,10 @@
   },
   "archive/.neg-forms.json": {
    "writers_by": "R190:兑现已实现入口"
+  },
+  "archive/.host-capability.json": {
+   "role": "config",
+   "why_no_fields": "宿主能力边界声明（R197）：claim=auto/passive/adapter 三态由人裁定事实，程序只读它对账声明-证据一致性，禁程序改写能力事实"
   }
  }
 }

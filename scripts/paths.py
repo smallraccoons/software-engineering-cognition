@@ -74,6 +74,10 @@ ENGINE_ARCHIVE_ASSETS = (
     # 8 月两个轻量 skill 里的契约在换宿主/换插件时丢失，现插件有判定引擎却
     # 无显式地基。换成空则"认知插件是什么"无从回答，故属 engine。
     ".essence-contract.json",
+    # R197：宿主能力边界声明。缺了它，新宿主上的 HCAP 体检位读不到 config 源，
+    # 直接 FileNotFoundError（PKA 隔离副本实测抓到）；换成空则"装了 skill 目录
+    # 是否自动生效"又退回靠 README 散文猜——与 .essence-contract 同类，属 engine。
+    ".host-capability.json",
 )
 ENGINE_ARCHIVE = frozenset("archive/" + n for n in ENGINE_ARCHIVE_ASSETS)
 

@@ -1317,6 +1317,29 @@ def check_essence_contract(root):
     return list(r.get("errs") or []), list(r.get("warns") or []), rows
 
 
+def check_host_capability(root):
+    """R197：宿主能力边界声明的自洽体检（claim=auto/passive/adapter）。
+
+    判的是声明-证据**结构一致性**，不判运行时是否真生效（那是 MANUAL）：
+    opencode 谎称 auto（实际无 hook）、adapter 无派生校验命令，都报红。
+    存在 unverified 字段时如实回显为 WARN——诚实的未实测不是缺陷，
+    藏起来才是。源是 config 角色（人写禁程序改），经 registry --store 登记。
+    """
+    try:
+        import host_capability as _hc
+    except Exception as exc:  # noqa: BLE001
+        return (["宿主能力判据未执行（%s）——判据不可用不得默认通过" % str(exc)[:60]],
+                [], [{"item": "HCAP", "level": "体检位", "doc": "未执行",
+                      "guard": "EXIT=1（判据不可用）", "note": "host_capability 不可导入"}])
+    r = _hc.audit()
+    rows = [{"item": "HCAP", "level": "体检位",
+             "doc": "通过" if not r["errors"] else "未通过",
+             "guard": "声明-证据错配判红；unverified 如实报 WARN",
+             "note": "%d 宿主：%s" % (r["n"], ", ".join(
+                 "%s=%s" % (x["host"], x["status"]) for x in r["rows"]))}]
+    return list(r["errors"]), list(r["warns"]), rows
+
+
 def check_bak_recursion(root):
     """R191：备份套娃判据——净增长的物理量是「递归备份」，不是「目录字节数」。
 
@@ -4580,6 +4603,12 @@ def main():
     errors.extend(_ess_err)
     warnings.extend(_ess_warn)
     rows.extend(_ess_rows)
+
+    # R197：宿主能力边界自洽（声明-证据对账；unverified 如实挂账）。
+    _hc_err, _hc_warn, _hc_rows = check_host_capability(root)
+    errors.extend(_hc_err)
+    warnings.extend(_hc_warn)
+    rows.extend(_hc_rows)
 
     # R191：备份套娃判据（嵌套 .bak* 目录＝净增长产生层）。
     _bak_err, _bak_warn, _bak_rows = check_bak_recursion(root)

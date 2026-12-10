@@ -3131,6 +3131,37 @@
     "A7"
    ],
    "method_by": "cell:CRITERION×REFER→族:载体"
+  },
+  "check_host_capability": {
+   "alias": "check_host_capability",
+   "desc": "宿主能力边界判据：claim=auto/passive/adapter 三态声明须与 hook/证据结构自洽（auto 必须 hook=wired+文件+事件；passive 必须 hook=absent+trigger 明示；adapter 必须 verify 指向派生器）；只判声明-证据一致性，运行时真伪属 MANUAL；unverified 如实回显不冒充已验",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "archive/.host-capability.json 的 hosts 三态声明；只判结构自洽，不判宿主是否真生效",
+   "value": "tuple3",
+   "derived_by": "R189",
+   "universe": {
+    "kind": "delegated",
+    "role": "required",
+    "why": "宿主清单由 host_capability.audit 从 config 源派生；无宿主即报缺口，不以零条目判通过",
+    "delegated_by": "host_capability.audit"
+   },
+   "applies_to": [
+    "engine"
+   ],
+   "born_from": "R197",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体"
   }
  },
  "policies": {
