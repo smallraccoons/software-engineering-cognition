@@ -2201,3 +2201,15 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **JR-127**（R206 三问 · 3 轮节点）：①需人工裁定＝是，是否建仓/公开/提 catalog PR/是否补登 review-pulse/verify-claims 映射属取向与授权，非本仓可判；②结论回权威源＝仓存在回 ls-remote、吸收回契约原文、可用性回包清单与硬编码扫描，全程实测非记忆；③能力边界＝GitHub 建仓/catalog 收录/DSH 真机加载均属外部系统，只据响应如实报告，未代建仓/代提 PR/伪称 DSH 已验证。
 - **G2/G8/G5 缺口处置**：本轮显式登记 N-192/M-113/D-101/C-174/R-166 五类，无静默检视。G8（122 未落位）与 G5（纠正趋势 NOT_DOWN）为长期存量机制欠账，本轮聚焦发布前置与可用性审视，留专门机制修复轮次。
 - **收口（R206）**：发布链路第一步未通过（仓不存在、无 token、catalog 零命中），后续未启动；四插件中两个显式吸收、两个机制覆盖未点名；npm 包跨机内容自足但 peer 依赖与 DSH 加载未真机验证。
+
+
+## R208 · SSH key 权限边界与仓库名定名（2026-12-10）
+
+- **N-194**（R208）：新认知＝**SSH key 的"建仓权限"是量纲错配——SSH 认证只证明身份，不授予 API 资源创建能力**。实测 `ssh -T git@github.com` 回 `Hi smallraccoons!`（认证成功），但 SSH 协议只暴露 git-upload-pack/receive-pack（传输层），建仓走 REST API `POST /user/repos` 需 PAT/oauth token；用户密码 Basic Auth 实测 HTTP 401（GitHub 2020 起禁用）。"key 能 push"≠"key 能建仓"，认证通≠授权全。
+- **M-115**（R208）：方法＝权限边界走三层实测：①`ssh -T` 验身份；②`ssh git@github.com help` 看协议暴露命令（Invalid command，证明无 shell/API）；③`curl -X POST -u user:pass api.github.com/user/repos` 得 401；④4 个候选仓库名同时走 `git ls-remote`（SSH）与 GitHub API 匿名 HEAD（404＝可用）双通道探测占用。
+- **D-103**（R208）：判别＝建仓卡点定性为**能力边界而非凭据泄露或网络**：SSH key 权限本身正常（能认证、能 push 现有仓），但它**根本不在 API 建仓链路上**；网页建仓是绕开 API token 的唯一路径，但独立桌面浏览器是全新隔离 profile（无 GitHub 登录态）+ 后台键盘投递 `unverifiable_effect`（HID 事件可能丢弃），代理恢复后仍无法可靠完成登录。用户中途中断该流程，改问 key 权限与定名。
+- **C-176**（R208）：约束＝定名须服务 catalog 抓取链路（market 短名＝GitHub 仓库名）与认知本体一致：`software-engineering-cognition` 与 SKILL.md name、cordis.patch id、认知本体同名，语义自洽且四候选 API 全 404 可用。定名取向仍需用户拍板（是否接受该名/是否公开），不擅建仓。
+- **R-168**（R208）：实做实证＝①SSH `Hi smallraccoons!`；②`ssh git@github.com help` 回 Invalid command（协议仅 git 传输）；③Basic Auth 建仓实测 HTTP 401（前轮）；④四候选名 `ls-remote` 全 `Repository not found` + API 全 404（未占用）；⑤GUI 登录流程因后台键盘投递不可靠中断后按用户要求停止，独立桌面已释放。
+- **JR-129**（R208 三问 · 3 轮节点）：①需人工裁定＝是，仓库名最终取值与建仓授权（PAT/网页手建）属取向与外部授权；②结论回权威源＝key 身份回 ssh -T、能力边界回 SSH 协议响应、名字占用回 API 404/ls-remote，全程实测；③能力边界＝建仓需 GitHub API token 或浏览器登录，两者均无，未伪称可建，未越界。
+- **G2/G8/G5 缺口处置**：本轮显式登记 N-194/M-115/D-103/C-176/R-168 五类，无静默检视。G8/G5 为长期存量机制欠账，本轮聚焦 key 权限与定名，留专门机制修复轮次。
+- **收口（R208）**：SSH key 认证成功但**无建仓能力**（协议层只做 git 传输，建仓走 API/PAT）；四个候选仓库名均未被占用（API 404）；GUI 登录因键盘投递不可靠中断。待用户定名 + 给 PAT/网页建仓后执行建仓与 SSH push。
