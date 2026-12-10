@@ -476,7 +476,7 @@
 - **交付**：`技术方案-全册-20261127.docx` **546页**/501785字符/134图/**274表**；gate red0/score37.6/voice+fmt+meta+tablecheck+rolecheck全PASS；锚点泄漏0/docprops清零。主件被Word占用另存日期版。
 - **收敛判定**：部分收敛——第1章26514字(+5356)、素材池口径固化并核查、真机制缺口补2类；700未达(546)、MANUAL 7/10、ρ5严格✗、G31/索引WARN、条件可用8类素材未系统吸收、主件替换存量未变。不自评满格。
 
-R92/JR-083 六类登记（H2页序骨架全篇/页内两级与权威源校正）：
+## R92/JR-083 六类登记（H2页序骨架全篇/页内两级与权威源校正）：
 
 - N-69 权威源错层——全部16个43页PPTX逐页页序一致，映射契约页码表系统性错（专题P8非P41、中标P39非P40、无第二页中标9条），上轮据错表把'专题在看自己末尾'当错位性质，实为看行业段早出；
 - M-53 全篇两级骨架显式化=漏斗职责(每看唯一问题)→页型信息块序列，竞对页五块闭环+两个接口(⑤供弹给看自己/P42跨家收敛)；
@@ -484,17 +484,38 @@ R92/JR-083 六类登记（H2页序骨架全篇/页内两级与权威源校正）
 - C-78 43页唯一基底/应对归结论段收敛/手机+∈③条件展开位/决策人走补数清单；
 - R-67 返工回流——首稿边推演边写致§3-5自相矛盾且客户段页码套工作版，整稿重写只留取证结论+权威表。三证：正=1+6+4+6+19+5+1+1=43恒等、逐页表16版互证；负=契约表与磁盘冲突已取证(按契约回填则专题/中标/运维三页错位)；误伤=39页工作版与44页分支按拍板不采用、P25/P27/P29-P31首句标题属对应竞品页未误删。失败回流：骨架只锁未回填、契约未回改、补数清单无独立页(落P42不新增)均如实挂账。产生层固化点：磁盘逐页提取为页序唯一权威源，契约降级为待修正文档。编号化指引：场景=调整H2页序或竞对页归属→套用=先磁盘逐页提取核对再按四项拍板落位→动作=43页恒等对账+五块闭环核。复用计数：PPT五看漏斗职责边界第1次显式成表，不足3次不转正。
 
-R93/JR-084 六类登记（需求解析机制与认知间正向关联）：
+## R93/JR-084 六类登记（需求解析机制与认知间正向关联）：
 
 - N-71 缺口物理量从'单认知强/联合审计强'升到'认知间正向关联'——139个CU有conflicts(反向)无derives_from/enables(正向)，composition算子ALL_OF/ANY_OF只合成不生长，导致'这条认知从哪来、下一条到哪去'不可追溯；
 - M-54 抽 demand_parse_contract.py 把四环(parse→plan→map→realize)与正向边显式化，复用 L4-claim-map/五阶闸门/四环叙事/节点级追溯/单一权威源五项既有认知，不另造轮子；
-- D-58 三处真实缺陷当场回流——①正样本暴露 PPT-figure-must-map 只作 enables 目标无出边被判孤儿，补有实证边而非缩 scope 规避；②全量139条判孤儿会制造永远FAIL的假门禁，孤儿判据物理量改对齐'声明参与四环链的scope'；③Git Bash /tmp 与 Python 路径不映射致负样本注入失败，改用工作目录内临时文件；C-79 cognition-units.json 的7个CU补 links.\_base+links.\_derived 双列正向边(幂等)，新增 demand_parse_contract.py + 机制文档；R-68 三证：正=四环齐全样本PASS rc0、负=缺环/倒置CHAIN_INCOMPLETE/CHAIN_UNGUARDED/CHAIN_ORDER rc2+断链EDGE_BROKEN rc2、误伤=scope外孤儿不误报+二次apply written0幂等。失败回流落点：demand_parse_contract.py:apply_edges/audit_edges/audit_chain，同一样本复验证据=\_demand_parse_claims.json(PASS)/\_demand_parse_claims_BAD.json(FAIL)/断链注入(FAIL)。三本台账按token写入并release。编号化指引：场景=新需求要复用既有认知或问'这条认知从哪来'→套用=四环R1-R5+derives_from/enables边(有实证才补)→动作=跑 demand_parse_contract --claims --scope 三证。复用计数：A2触发≠消费律第4次消费(R90/R112/R113/R93，跨域从PPT判据升到认知链)，达3次转正候选；META-执行可追溯第2次。不自评满格：仅1个域实证、139条全量血缘未补、认知自觉性终裁属MANUAL。
+- D-58 三处真实缺陷当场回流——①正样本暴露 PPT-figure-must-map 只作 enables 目标无出边被判孤儿，补有实证边而非缩 scope 规避；②全量139条判孤儿会制造永远FAIL的假门禁，孤儿判据物理量改对齐'声明参与四环链的scope'；③Git Bash /tmp 与 Python 路径不映射致负样本注入失败，改用工作目录内临时文件；
+- C-79 cognition-units.json 的7个CU补 links.\_base+links.\_derived 双列正向边(幂等)，新增 demand_parse_contract.py + 机制文档；R-68 三证：正=四环齐全样本PASS rc0、负=缺环/倒置CHAIN_INCOMPLETE/CHAIN_UNGUARDED/CHAIN_ORDER rc2+断链EDGE_BROKEN rc2、误伤=scope外孤儿不误报+二次apply written0幂等。失败回流落点：demand_parse_contract.py:apply_edges/audit_edges/audit_chain，同一样本复验证据=\_demand_parse_claims.json(PASS)/\_demand_parse_claims_BAD.json(FAIL)/断链注入(FAIL)。三本台账按token写入并release。编号化指引：场景=新需求要复用既有认知或问'这条认知从哪来'→套用=四环R1-R5+derives_from/enables边(有实证才补)→动作=跑 demand_parse_contract --claims --scope 三证。复用计数：A2触发≠消费律第4次消费(R90/R112/R113/R93，跨域从PPT判据升到认知链)，达3次转正候选；META-执行可追溯第2次。不自评满格：仅1个域实证、139条全量血缘未补、认知自觉性终裁属MANUAL。
 
-R94/JR-085 六类登记（认知体系数学抽象审视+世界知识联合审计）：N-72 把'认知闭环'从定性表述升为图论可判据——闭环=四环所在子图存在SCC覆盖+无源无汇+出口守恒+同样本三证；实测R93补边后正向图9节点8边、SCC全size1、source2/sink2，数学上证明是DAG非闭环，非'部分闭环'；M-55 联合审计世界知识(WSaiOS/EOM，证据质量诚实标注为单一源自述无第三方验证，只借形式不认证)，确认用户四环命题有同构(Requirement→Learning→Knowledge↔Capability→Method→Execution→Feedback→Evolution)，并抽出三缺口(无反馈边/无缺口识别Gap/关系无Weight-Context)；D-59 自觉样本——P42改标题时验收断言'所有run必须28pt'致FAIL，取证发现原标题本就前段28pt+后段24pt两级，产物对判据错，是A2触发≠消费律与判据物理量对齐母规则的自我违反；C-80 修复方案落 demand_parse_contract.py(feedback边类型+Gap字段+Weight/Context)与retitle_p42_r93.py(逐run属性比对)；R-69 P42标题已改(跨家收敛-未来发展方向建议)字体保真复验PASS，但正文未逐条挂证据引用按R92五块⑤仍为未达项。三证：正=数学脚本实测DAG(非闭环判定)；负=P42判据错配FAIL复现并修正后PASS；误伤=世界知识只借形式未照搬词表。失败回流落点：retitle_p42_r93.py:EXPECTED_FONTS基线(同一样本复验PASS)。编号化指引：场景=问认知体系是否闭环→套用=图论SCC/无源无汇四判据+世界知识对表→动作=跑图分析脚本+三证。不自评满格：§4修复方案尚未执行(补feedback边成环)、MANUAL认知自觉性未签收、世界知识无第三方验证。
+## R94/JR-085 六类登记（认知体系数学抽象审视+世界知识联合审计）：
 
-R95/JR-086 六类登记（§4反馈边成环修复+世界知识二轮审计+P42证据引用+认知自觉性签收）：N-73 缺口物理量从'拓扑非闭环'升到'闭环≠纠偏正确'——补feedback边后max_scc 1→7、四环同SCC、CYCLE\_*全清，但世界知识(arXiv2508.09460 MetaKGRAG/CN122045429A)指出回路只验存在不验符号/增益时可能是自我确认型正反馈；M-56 demand_parse_contract.py v2：增feedback边类型+Gap字段+weight/context+无源无汇审计(audit_cycle)，幂等键从evidence全文改为边结构签名(derives_from+enables的target集合)——改文本致老边残留是正样本抓出的真实缺陷；D-60 三处缺陷当场回流——①正样本--require-meta FAIL暴露幂等键错(按边集合修不缩判据)；②二次运行PermissionError文件占用不改判据改只读复验；③P42挂证据引用空间自检按行高估算不假设统一字号(沿用R94自觉)；C-81 CU的9个CU补feedback/weight/context/axiom双列字段(备份.bak_r95_feedback)，新增attach_p42_evidence_r95.py(三块应对各挂真实依据P18/P22/P27/P29/P32/P23/P28、原run零改动、幂等、越界自检)，审视文档§7更新修复实测+世界知识二轮+实现缺陷D1-D5+用户签收；R-70 三证：正=合法样本3/3=100%>50%上线门槛+PASS rc0+max_scc7；负=缺环/倒置/GAP_EMPTY/EVIDENCE_REF_MISSING rc2+断链EDGE_BROKEN rc2+幂等written0；误伤=scope外孤儿不误报+世界知识只借形式。失败回流落点：demand_parse_contract.py:apply_edges(幂等键)/audit_cycle，同一样本复验证据=\_r95_good.json(PASS)/\_r95_bad.json(FAIL)/\_r95_broken.json(FAIL)。编号化指引：场景=问认知体系是否闭环或补反馈边→套用=四环SCC判据+feedback边+Gap+weight/context→动作=跑 demand_parse_contract --claims --scope --require-meta 三证。复用计数：A2触发≠消费律第5次消费；SCC=反馈回路判据世界知识对称确认第1次。用户签收：明确指令'签收，推进认知自觉性'——签收四环审视程序与三证机制为认知自觉性载体(严格限定范围，不越界宣告完全闭环)。不自评满格：D1反馈符号/增益校验缺失(当前第一优先缺陷)、D2 gap弱判据、D3 weight静态、D4单域、D5血缘半人工、世界知识无本体系实证、MANUAL签收不覆盖未做事项。
+- N-72 把'认知闭环'从定性表述升为图论可判据——闭环=四环所在子图存在SCC覆盖+无源无汇+出口守恒+同样本三证；实测R93补边后正向图9节点8边、SCC全size1、source2/sink2，数学上证明是DAG非闭环，非'部分闭环'；
+- M-55 联合审计世界知识(WSaiOS/EOM，证据质量诚实标注为单一源自述无第三方验证，只借形式不认证)，确认用户四环命题有同构(Requirement→Learning→Knowledge↔Capability→Method→Execution→Feedback→Evolution)，并抽出三缺口(无反馈边/无缺口识别Gap/关系无Weight-Context)；
+- D-59 自觉样本——P42改标题时验收断言'所有run必须28pt'致FAIL，取证发现原标题本就前段28pt+后段24pt两级，产物对判据错，是A2触发≠消费律与判据物理量对齐母规则的自我违反；
+- C-80 修复方案落 demand_parse_contract.py(feedback边类型+Gap字段+Weight/Context)与retitle_p42_r93.py(逐run属性比对)；
+- R-69 P42标题已改(跨家收敛-未来发展方向建议)字体保真复验PASS，但正文未逐条挂证据引用按R92五块⑤仍为未达项。三证：正=数学脚本实测DAG(非闭环判定)；负=P42判据错配FAIL复现并修正后PASS；误伤=世界知识只借形式未照搬词表。失败回流落点：retitle_p42_r93.py:EXPECTED_FONTS基线(同一样本复验PASS)。编号化指引：场景=问认知体系是否闭环→套用=图论SCC/无源无汇四判据+世界知识对表→动作=跑图分析脚本+三证。不自评满格：§4修复方案尚未执行(补feedback边成环)、MANUAL认知自觉性未签收、世界知识无第三方验证。
 
-R96/JR-087 六类登记（D1反馈符号修复+元认知命题对齐+多视角三审）：N-74 缺口物理量从'拓扑无环'(R94)/'拓扑成环'(R95)升到'成环≠纠偏'——feedback 边只记回流发生、不记消除哪个目标差，自我确认型正反馈会让 SCC 成立却不纠偏(回音室)；M-57 demand_parse_contract.py v3 增 audit_feedback(--require-sign)与 fb 五要素(signal/target_gap/state_delta/loop+method_delta/verifier)，四视角(控制论极性/波普尔可证伪/Argyris双环/Ashby必要多样性)指向同一物理量=反馈边有无可证伪状态变更证据；D-61 三处当场回流——①正样本--require-sign FAIL暴露R95幂等键漏feedback target且命中后break只补第一条致同sig两实例meta不一致，改键纳入feedback+对所有同sig实例补齐不break；②double环缺method_delta被判红，补方法层证据而非缩判据；③元认知辨析确认'PPT是证伪场非目的'并识别feedback若只记回流即正反馈回音室；C-82 CU两条feedback边补结构化fb证据(备份.bak_r96)，审视文档§8新增元认知对齐+多视角三审+D1修复+诚实边界，脚本.bak_r96；R-71 三证：合法样本基线2/2=100%>50%上线门槛、正样本PASS rc0(max_scc7,fb_issues空)、负样本注入5类自我确认缺陷全判红rc2(POSITIVE_UNCOMPENSATED/NO_TARGET_GAP/NO_CHANGE/NO_METHOD_DELTA/NO_VERIFIER)、原claim负样本与断链负样本未回退rc2、幂等written0。失败回流落点：demand_parse_contract.py:apply_edges(幂等键+同sig补齐)/audit_feedback，同一样本复验证据=\_r96_good.json(PASS)/\_r96_badfb.json(FAIL)/\_r96_broken.json(FAIL)。编号化指引：场景=问反馈是否真纠偏或成环≠闭环→套用=feedback五要素+四视角判据→动作=跑 demand_parse_contract --claims --scope --require-meta --require-sign。复用计数：A2触发≠消费律第6次消费；Ashby必要多样性第1次跨域(电路→认知)。不自评满格：D1′ verifier只验非空未验独立性(外部校验单元=用户可补基础设施)、D2-D5仍在、四视角统一框架为分析性归纳非文献现成结论、MANUAL签收不覆盖本轮新判据。
+## R95/JR-086 六类登记（§4反馈边成环修复+世界知识二轮审计+P42证据引用+认知自觉性签收）：
+
+- N-73 缺口物理量从'拓扑非闭环'升到'闭环≠纠偏正确'——补feedback边后max_scc 1→7、四环同SCC、CYCLE\_*全清，但世界知识(arXiv2508.09460 MetaKGRAG/CN122045429A)指出回路只验存在不验符号/增益时可能是自我确认型正反馈；
+- M-56 demand_parse_contract.py v2：增feedback边类型+Gap字段+weight/context+无源无汇审计(audit_cycle)，幂等键从evidence全文改为边结构签名(derives_from+enables的target集合)——改文本致老边残留是正样本抓出的真实缺陷；
+- D-60 三处缺陷当场回流——①正样本--require-meta FAIL暴露幂等键错(按边集合修不缩判据)；②二次运行PermissionError文件占用不改判据改只读复验；③P42挂证据引用空间自检按行高估算不假设统一字号(沿用R94自觉)；
+- C-81 CU的9个CU补feedback/weight/context/axiom双列字段(备份.bak_r95_feedback)，新增attach_p42_evidence_r95.py(三块应对各挂真实依据P18/P22/P27/P29/P32/P23/P28、原run零改动、幂等、越界自检)，审视文档§7更新修复实测+世界知识二轮+实现缺陷D1-D5+用户签收；
+- R-70 三证：正=合法样本3/3=100%>50%上线门槛+PASS rc0+max_scc7；负=缺环/倒置/GAP_EMPTY/EVIDENCE_REF_MISSING rc2+断链EDGE_BROKEN rc2+幂等written0；误伤=scope外孤儿不误报+世界知识只借形式。失败回流落点：demand_parse_contract.py:apply_edges(幂等键)/audit_cycle，同一样本复验证据=\_r95_good.json(PASS)/\_r95_bad.json(FAIL)/\_r95_broken.json(FAIL)。
+- 编号化指引：场景=问认知体系是否闭环或补反馈边→套用=四环SCC判据+feedback边+Gap+weight/context→动作=跑 demand_parse_contract --claims --scope --require-meta 三证。复用计数：A2触发≠消费律第5次消费；SCC=反馈回路判据世界知识对称确认第1次。用户签收：明确指令'签收，推进认知自觉性'——签收四环审视程序与三证机制为认知自觉性载体(严格限定范围，不越界宣告完全闭环)。不自评满格：D1反馈符号/增益校验缺失(当前第一优先缺陷)、D2 gap弱判据、D3 weight静态、D4单域、D5血缘半人工、世界知识无本体系实证、MANUAL签收不覆盖未做事项。
+
+## R96/JR-087 六类登记（D1反馈符号修复+元认知命题对齐+多视角三审）：
+
+- N-74 缺口物理量从'拓扑无环'(R94)/'拓扑成环'(R95)升到'成环≠纠偏'——feedback 边只记回流发生、不记消除哪个目标差，自我确认型正反馈会让 SCC 成立却不纠偏(回音室)；
+- M-57 demand_parse_contract.py v3 增 audit_feedback(--require-sign)与 fb 五要素(signal/target_gap/state_delta/loop+method_delta/verifier)，四视角(控制论极性/波普尔可证伪/Argyris双环/Ashby必要多样性)指向同一物理量=反馈边有无可证伪状态变更证据；
+- D-61 三处当场回流——①正样本--require-sign FAIL暴露R95幂等键漏feedback target且命中后break只补第一条致同sig两实例meta不一致，改键纳入feedback+对所有同sig实例补齐不break；②double环缺method_delta被判红，补方法层证据而非缩判据；③元认知辨析确认'PPT是证伪场非目的'并识别feedback若只记回流即正反馈回音室；
+- C-82 CU两条feedback边补结构化fb证据(备份.bak_r96)，审视文档§8新增元认知对齐+多视角三审+D1修复+诚实边界，脚本.bak_r96；
+- R-71 三证：合法样本基线2/2=100%>50%上线门槛、正样本PASS rc0(max_scc7,fb_issues空)、负样本注入5类自我确认缺陷全判红rc2(POSITIVE_UNCOMPENSATED/NO_TARGET_GAP/NO_CHANGE/NO_METHOD_DELTA/NO_VERIFIER)、原claim负样本与断链负样本未回退rc2、幂等written0。失败回流落点：demand_parse_contract.py:apply_edges(幂等键+同sig补齐)/audit_feedback，同一样本复验证据=\_r96_good.json(PASS)/\_r96_badfb.json(FAIL)/\_r96_broken.json(FAIL)。
+- 编号化指引：场景=问反馈是否真纠偏或成环≠闭环→套用=feedback五要素+四视角判据→动作=跑 demand_parse_contract --claims --scope --require-meta --require-sign。复用计数：A2触发≠消费律第6次消费；Ashby必要多样性第1次跨域(电路→认知)。不自评满格：D1′ verifier只验非空未验独立性(外部校验单元=用户可补基础设施)、D2-D5仍在、四视角统一框架为分析性归纳非文献现成结论、MANUAL签收不覆盖本轮新判据。
 
 ## R97 · RSI 递归自审：功能闭环与稳健性审视（append-only）
 
@@ -2136,3 +2157,15 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **JR-124**（R203 三问 · 3 轮节点）：①需人工裁定＝是，token 轮换、等待 npm review 放行、GH_TOKEN 建仓、catalog PR 均属外部授权/平台流程，非本仓可判；②结论回权威源＝PUT 码回 debug log、上线态回 npmjs 网页、404 回 registry API 三通道，全程实测非推断；③能力边界＝npm 人工审核时长与放行结果不可控，不能催审或伪造放行，只如实报告当前 stage 状态，未越界。
 - **G2/G8 缺口处置**：本轮 R203 非治理产物变更为 npm 包 scope 相关（R202 已产生层修正的延续），已显式登记 N-189/M-110/D-98/C-171/R-163 五类，无静默检视。G8 未落位 122 条（可定域 122）与同族提级欠账 5 族属长期存量欠账，非本轮新增，本轮聚焦发布链路不在发布中途穿插落位，留待后续专门轮次处理，不作静默忽略。
 - **收口（R203）**：带 bypass-2FA 的新 token 真跑 publish 成功（PUT 202、rc=0），但 npm 首次发布触发审核：网页可见 `0.0.0-stage` 占位版 Public，正式版 `0.1.0` awaiting staged release，registry API 暂 404。发布行为已发生且凭据有效，交付完成待 npm 放行。凭据泄露已再次要求轮换；建仓/PR 待 GH_TOKEN 与浏览器 OAuth。
+
+
+## R204 · 三问审视：DSH 安装 / 完备度 / 发布缺口（2026-12-10）
+
+- **N-190**（R204）：新认知＝**"发布成功"与"宿主可用"是两个独立量纲**。npm 正式版 0.1.0 已上线（dist-tags.latest=0.1.0、registry API 200、官方源 pack 165 文件成功），但 DSH profile 内认知插件零命中——发布到 registry 不会自动装进任何宿主。可见性（package 在 registry）≠ 安装（进入 profile lock+node_modules）≠ 投影（skill 目录）——三层各自独立，须分别取证。
+- **M-111**（R204）：方法＝三问均走产生层实读不凭记忆：①DSH 安装读 `profiles/{desktop,web}/pnpm-lock.yaml` importers + `node_modules/@*` + DSH 全盘 find（零命中）+ 三处 skill 投影点；②完备度跑 `cognition_gate.py`（PASS rc=0 / 91 WARN）+ `verdict --probe`（PASS@4d5fda90）+ `host_sync --verify-hosts`（self/drifted/stale 三态）+ 门禁 WARN 中 G8/G5 量化；③发布读 registry API（200 + latest=0.1.0）+ 官方源 pack + git remote（空）+ GH_TOKEN（未设）。
+- **D-99**（R204）：判别＝三问结论分级：①DSH 安装＝**未安装**（profile 零命中，只有 3 处 skill 投影），市场不可见属必然；②完备度＝**文档自洽 PASS 但认知未落地**（落位 190 / pending-rule 132 / 机制位无着落 65 / 散文 17 / 元层判据占比 95%>70% 向内坍缩 / 纠正趋势 NOT_DOWN 且 mechanism enabled=False）；③发布＝**npm 侧已达标**（0.1.0 上线可装），缺的是 GitHub 仓（remote 空 + 无 GH_TOKEN）、catalog PR（浏览器 OAuth）、DSH 侧安装动作（dsh plugin add）。
+- **C-172**（R204）：约束＝三个外部动作仍有真实依赖不可代做：建仓需 GH_TOKEN 或网页手建、catalog PR 需浏览器 OAuth、DSH 安装需用户在本机执行 `dsh plugin add`（且 dsh CLI 不在 PATH）。G5 纠正趋势 NOT_DOWN 是机制级欠账（AΩ 载体在场但未消费），须专门机制修复轮次，不在本审视轮穿插补一次纠正。
+- **R-161**（R204）：实做实证＝本轮实跑 DSH 两 profile lock/node_modules 读取 + 全盘 find（零命中）+ 三投影点校验、全量门禁（PASS 91 WARN）+ 收据 probe + host_sync 三态、registry API 200/latest=0.1.0 + 官方源 pack 成功（165 文件）+ git remote 空 + GH_TOKEN 未设 + harvest 结构（581 entries）+ 门禁 G8/G5 量化行，全部回显入库。
+- **JR-125**（R204 三问 · 3 轮节点）：①需人工裁定＝是，建仓/GH_TOKEN/PR/DSH 安装/是否推进机制修复轮均属外部授权或取向，非本仓可判；②结论回权威源＝DSH 回 profile+find+投影点、完备度回门禁+probe+host_sync+WARN 行、发布回 registry+pack+git+env，全程实测非记忆；③能力边界＝registry 上线是平台事实（实装验证），DSH 安装与 GitHub 动作是外部系统，只据响应如实报告，未越界代装/代建仓/代提 PR。
+- **G2/G8/G5 缺口处置**：本轮三个审视动作均落 trace 且显式登记 N-190/M-111/D-99/C-172/R-164 五类，无静默检视。G8（190 已落位 / 122 pending-rule 待建律 / 5 族提级欠账）与 G5（纠正趋势 NOT_DOWN、mechanism enabled=False）均为长期存量机制欠账，本轮审视如实量化，不在审视中途穿插落位或再纠正一次（那会落入"再纠正一次"的反模式），留待专门机制修复轮次。
+- **收口（R204）**：三问结论——①DSH 未安装（3 skill 投影 ≠ plugin 安装）；②完备度 PASS 但认知未落地（G8/G5 欠账量化）；③npm 发布已达标可装，缺 GitHub 仓+GH_TOKEN+catalog PR+DSH 安装动作。未执行任何外部动作。
