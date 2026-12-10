@@ -1,13 +1,13 @@
 {
-  "source_hash": "433fa3645636e733635972cdbdd1f5bfb9e47c6732f2f33d943d7960ebdf3746",
+  "source_hash": "7e33a0b08d27eacc782e34d893700b4bed66d5f98884244fcf6bb59e976f8be7",
   "n_sources": 180,
   "status": "PASS",
-  "at": "2026-12-10 17:58:23",
+  "at": "2026-12-10 18:01:31",
   "exit_code": 0,
   "n_err": 0,
   "n_warn": 57,
   "n_matrix": 100,
-  "elapsed_ms": 67316,
+  "elapsed_ms": 59119,
   "errs": [],
   "warns": [
     {
@@ -141,9 +141,9 @@
       "m": "并发同号体检位：2 处同号异主题（append-only 未丢行，但轮次号唯一定位失效；G31 硬门禁待 R2）"
     },
     {
-      "h": "ff69f103f01b",
+      "h": "4191995e9375",
       "k": "治理账本完整性：链锚覆盖 # B（# 条），genesis 之前 # B 未被链覆盖（UNPROVEN，不冒充已校验）",
-      "m": "治理账本完整性：链锚覆盖 603143 B（49 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
+      "m": "治理账本完整性：链锚覆盖 607666 B（50 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
     },
     {
       "h": "713d6ec60575",
@@ -297,10 +297,10 @@
     }
   ],
   "prev": {
-    "source_hash": "ae2bd429058f64fdac100a07ec9498b54231b05afec81061581837a7bfb178d5",
+    "source_hash": "433fa3645636e733635972cdbdd1f5bfb9e47c6732f2f33d943d7960ebdf3746",
     "status": "PASS",
-    "at": "2026-12-10 17:57:01",
-    "n_warn": 58,
+    "at": "2026-12-10 17:58:23",
+    "n_warn": 57,
     "warns": [
       {
         "h": "6635fd1bb580",
@@ -516,11 +516,6 @@
         "h": "22c717eb45c6",
         "k": "四元组 A.Omega 部分落地：ledger_append.py#iter_d_entries,check_attribution（射程不全：写入口已强制四要素（缺即拒写）；存量 #/# 条 D 条目为强制前所",
         "m": "四元组 A.Omega 部分落地：ledger_append.py#iter_d_entries,check_attribution（射程不全：写入口已强制四要素（缺即拒写）；存量 8/12 条 D 条目为强制前所"
-      },
-      {
-        "h": "6289c00da9dd",
-        "k": "裁定六问有缺口 # 条、双源 # 处（逐条见 scripts/rulings.py）",
-        "m": "裁定六问有缺口 1 条、双源 0 处（逐条见 scripts/rulings.py）"
       },
       {
         "h": "4f3f2ffd7a16",
