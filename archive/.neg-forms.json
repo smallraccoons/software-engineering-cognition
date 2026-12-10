@@ -1,0 +1,1222 @@
+{
+ "_derived": true,
+ "why": "判据红形态的派生清单。守卫表达式即「什么输入会让它红」的机读形态。本文件不得手改：改判据 → 重扫；清单与源码不同源即失效。",
+ "src_hash": "7664184ce0343a20",
+ "n_criteria": 83,
+ "n_forms": 148,
+ "criteria": {
+  "check_a4_self_audit": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 3086,
+     "guard": "not a4"
+    },
+    {
+     "kind": "cond",
+     "line": 3098,
+     "guard": "a4.get('gate_consumer') != 'check_a4_self_audit'"
+    },
+    {
+     "kind": "cond",
+     "line": 3115,
+     "guard": "not ptr_ok"
+    },
+    {
+     "kind": "cond",
+     "line": 3120,
+     "guard": "neg_n < 3"
+    },
+    {
+     "kind": "cond",
+     "line": 3124,
+     "guard": "a4.get('state', '').startswith('formal') and (not a4.get('r2_signoff'))"
+    }
+   ],
+   "delegated": false
+  },
+  "check_addr_law": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2355,
+     "guard": "r['findings']"
+    }
+   ],
+   "delegated": true
+  },
+  "check_assert_bind": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2320,
+     "guard": "r['gaps']"
+    },
+    {
+     "kind": "cond",
+     "line": 2323,
+     "guard": "not total"
+    }
+   ],
+   "delegated": true
+  },
+  "check_audit_log": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 3296,
+     "guard": "'append-only' not in text"
+    },
+    {
+     "kind": "cond",
+     "line": 3298,
+     "guard": "not re.search('^##\\\\s*R1\\\\b', text, re.M)"
+    },
+    {
+     "kind": "cond",
+     "line": 3303,
+     "guard": "'MANUAL' not in text or '待人工确认' not in text"
+    },
+    {
+     "kind": "cond",
+     "line": 3305,
+     "guard": "'不能自主触发' not in text"
+    },
+    {
+     "kind": "cond",
+     "line": 3307,
+     "guard": "'何时可重新考虑' not in text"
+    },
+    {
+     "kind": "cond",
+     "line": 3309,
+     "guard": "'不自评满格' not in text"
+    },
+    {
+     "kind": "cond",
+     "line": 3312,
+     "guard": "_miss"
+    }
+   ],
+   "delegated": false
+  },
+  "check_bak_recursion": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1355,
+     "guard": "nested"
+    }
+   ],
+   "delegated": false
+  },
+  "check_budget_action": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_capacity_governance": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2070,
+     "guard": "v.get('level') in ('CRIT', 'EXCEEDED')"
+    },
+    {
+     "kind": "cond",
+     "line": 2105,
+     "guard": "not last.get('dry') and (last.get('reclaim_bytes') or 0) > 0"
+    }
+   ],
+   "delegated": false
+  },
+  "check_cases": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "nonempty",
+     "line": 3330,
+     "guard": "for (idx, head) in enumerate(case_heads[:3], 1)"
+    }
+   ],
+   "delegated": false
+  },
+  "check_cell_gap_queue": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1022,
+     "guard": "not r.get('ok') and r.get('why') and isinstance(r['why'], str)"
+    },
+    {
+     "kind": "nonempty",
+     "line": 1024,
+     "guard": "for f in r.get('fake') or []"
+    },
+    {
+     "kind": "nonempty",
+     "line": 1026,
+     "guard": "for w in r.get('open_waive') or []"
+    }
+   ],
+   "delegated": true
+  },
+  "check_closure_domains": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1282,
+     "guard": "not p.get('ok')"
+    }
+   ],
+   "delegated": true
+  },
+  "check_cognition_ledger": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2953,
+     "guard": "r['l1_bad']"
+    },
+    {
+     "kind": "cond",
+     "line": 2956,
+     "guard": "r['l2_term']"
+    },
+    {
+     "kind": "cond",
+     "line": 2959,
+     "guard": "r['l4_cross']"
+    },
+    {
+     "kind": "cond",
+     "line": 2969,
+     "guard": "r.get('l5_orphan')"
+    },
+    {
+     "kind": "cond",
+     "line": 2980,
+     "guard": "r.get('l5_one_sided')"
+    },
+    {
+     "kind": "cond",
+     "line": 2989,
+     "guard": "_sc.get('blind')"
+    },
+    {
+     "kind": "cond",
+     "line": 2994,
+     "guard": "_sc.get('source_bad')"
+    }
+   ],
+   "delegated": true
+  },
+  "check_contradictions": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2187,
+     "guard": "catalog_required"
+    },
+    {
+     "kind": "cond",
+     "line": 2197,
+     "guard": "token not in sec"
+    },
+    {
+     "kind": "cond",
+     "line": 2201,
+     "guard": "am and (not any((cls in am.group(1) for cls in ATTRIBUTION_CLASSES)))"
+    }
+   ],
+   "delegated": false
+  },
+  "check_docnum": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_essence_contract": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_family_members": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "nonempty",
+     "line": 540,
+     "guard": "for d in r.get('dangling') or []"
+    },
+    {
+     "kind": "cond",
+     "line": 550,
+     "guard": "(x.get('n') or 0) >= 2"
+    }
+   ],
+   "delegated": true
+  },
+  "check_gap_injection_hard": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1942,
+     "guard": "not hook_path.is_file()"
+    },
+    {
+     "kind": "cond",
+     "line": 1976,
+     "guard": "level != exp"
+    },
+    {
+     "kind": "cond",
+     "line": 1981,
+     "guard": "'return \"delta\"' in hsrc and 'effective_turns > 0' in hsrc"
+    },
+    {
+     "kind": "cond",
+     "line": 1984,
+     "guard": "'cognition-gaps.json' not in hsrc"
+    },
+    {
+     "kind": "cond",
+     "line": 1986,
+     "guard": "not probe_path.is_file()"
+    }
+   ],
+   "delegated": false
+  },
+  "check_general_layer": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1769,
+     "guard": "sec is None"
+    },
+    {
+     "kind": "cond",
+     "line": 1777,
+     "guard": "not (spec.get(key) or {}).get('name')"
+    },
+    {
+     "kind": "cond",
+     "line": 1780,
+     "guard": "ref28_text is None"
+    },
+    {
+     "kind": "cond",
+     "line": 1791,
+     "guard": "ref29_text is None"
+    }
+   ],
+   "delegated": false
+  },
+  "check_generalized_mechanisms": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 3540,
+     "guard": "unreg"
+    },
+    {
+     "kind": "cond",
+     "line": 3546,
+     "guard": "idup"
+    },
+    {
+     "kind": "cond",
+     "line": 3625,
+     "guard": "_tax['self_ref']"
+    }
+   ],
+   "delegated": false
+  },
+  "check_generated_block": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_growth_escalation": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2253,
+     "guard": "loose"
+    },
+    {
+     "kind": "cond",
+     "line": 2277,
+     "guard": "not ok"
+    }
+   ],
+   "delegated": false
+  },
+  "check_growth_ledger": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 3257,
+     "guard": "def_mark not in text"
+    },
+    {
+     "kind": "cond",
+     "line": 3259,
+     "guard": "sec_mark not in text"
+    },
+    {
+     "kind": "cond",
+     "line": 3263,
+     "guard": "token not in text"
+    },
+    {
+     "kind": "cond",
+     "line": 3267,
+     "guard": "rm"
+    }
+   ],
+   "delegated": false
+  },
+  "check_hardcode": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "nonempty",
+     "line": 2538,
+     "guard": "for h in r.get('H1') or []"
+    }
+   ],
+   "delegated": false
+  },
+  "check_intake_carrier": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2836,
+     "guard": "miss"
+    },
+    {
+     "kind": "cond",
+     "line": 2849,
+     "guard": "new_miss"
+    }
+   ],
+   "delegated": false
+  },
+  "check_joint_reviews": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1670,
+     "guard": "not heads"
+    },
+    {
+     "kind": "cond",
+     "line": 1702,
+     "guard": "token not in sec"
+    },
+    {
+     "kind": "cond",
+     "line": 1721,
+     "guard": "not has_head"
+    },
+    {
+     "kind": "cond",
+     "line": 1723,
+     "guard": "marks < 3"
+    },
+    {
+     "kind": "cond",
+     "line": 1726,
+     "guard": "'未收敛' not in sec"
+    },
+    {
+     "kind": "cond",
+     "line": 1728,
+     "guard": "'已归档，见' in sec"
+    },
+    {
+     "kind": "cond",
+     "line": 1737,
+     "guard": "audit_log_text"
+    }
+   ],
+   "delegated": false
+  },
+  "check_judge_quantum": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 263,
+     "guard": "not dom"
+    },
+    {
+     "kind": "cond",
+     "line": 277,
+     "guard": "miss"
+    }
+   ],
+   "delegated": false
+  },
+  "check_landing_forms": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "nonempty",
+     "line": 589,
+     "guard": "for x in r.get('prose') or []"
+    },
+    {
+     "kind": "nonempty",
+     "line": 591,
+     "guard": "for x in r.get('unresolvable') or []"
+    }
+   ],
+   "delegated": true
+  },
+  "check_landing_link": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 979,
+     "guard": "not r.get('readable')"
+    },
+    {
+     "kind": "nonempty",
+     "line": 984,
+     "guard": "for d in r['dangling']"
+    }
+   ],
+   "delegated": true
+  },
+  "check_layer_ops_hard": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 3764,
+     "guard": "ops.get('rejected', 0) > 0"
+    }
+   ],
+   "delegated": false
+  },
+  "check_legacy_coverage": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2920,
+     "guard": "r['missing']"
+    }
+   ],
+   "delegated": false
+  },
+  "check_mcp_dispatch": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2761,
+     "guard": "rc != 0"
+    },
+    {
+     "kind": "comp",
+     "line": 2762,
+     "guard": "fails = [ … for l in out.splitlines() if l.strip().startswith('FAIL') ]"
+    }
+   ],
+   "delegated": true
+  },
+  "check_mech_attribution": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 827,
+     "guard": "role not in LEGAL"
+    },
+    {
+     "kind": "cond",
+     "line": 833,
+     "guard": "role == 'infra'"
+    }
+   ],
+   "delegated": false
+  },
+  "check_mechanism_map": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 323,
+     "guard": "not rep['ok']"
+    },
+    {
+     "kind": "cond",
+     "line": 333,
+     "guard": "not rc.get('readable', True)"
+    },
+    {
+     "kind": "cond",
+     "line": 365,
+     "guard": "not ptr"
+    }
+   ],
+   "delegated": true
+  },
+  "check_metacognitions": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1392,
+     "guard": "key in found"
+    },
+    {
+     "kind": "cond",
+     "line": 1398,
+     "guard": "key not in found"
+    },
+    {
+     "kind": "comp",
+     "line": 1430,
+     "guard": "extend([ … for e in section_errors ])"
+    }
+   ],
+   "delegated": false
+  },
+  "check_motif_carrier": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1248,
+     "guard": "cached and cached.get('src_hash') != a['src_hash']"
+    }
+   ],
+   "delegated": true
+  },
+  "check_mu_nu": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_naming_lint": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "comp",
+     "line": 437,
+     "guard": "bad = [ … for x in r['rows'] if x['level'] == 'fail' ]"
+    }
+   ],
+   "delegated": true
+  },
+  "check_neg_forms": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1184,
+     "guard": "a['stale']"
+    }
+   ],
+   "delegated": true
+  },
+  "check_origin": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_process_gates": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1515,
+     "guard": "rep['source'] != 'spec'"
+    },
+    {
+     "kind": "cond",
+     "line": 1533,
+     "guard": "not g"
+    }
+   ],
+   "delegated": true
+  },
+  "check_promoted_principles": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1812,
+     "guard": "not m05_l1"
+    },
+    {
+     "kind": "cond",
+     "line": 1814,
+     "guard": "not m05_l2"
+    }
+   ],
+   "delegated": false
+  },
+  "check_reduce_audit": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_references_budget": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2153,
+     "guard": "total > REF_HARD_BYTES"
+    }
+   ],
+   "delegated": false
+  },
+  "check_retirement_edges": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": false
+  },
+  "check_review_carrier": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 3037,
+     "guard": "isinstance(silent, dict)"
+    },
+    {
+     "kind": "cond",
+     "line": 3046,
+     "guard": "has_silent and has_ledger"
+    },
+    {
+     "kind": "cond",
+     "line": 3048,
+     "guard": "not has_silent and (not has_ledger)"
+    }
+   ],
+   "delegated": false
+  },
+  "check_role_guard": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": false
+  },
+  "check_rulings": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "comp",
+     "line": 1130,
+     "guard": "errs = [ … for k in _expired ]"
+    },
+    {
+     "kind": "nonempty",
+     "line": 1141,
+     "guard": "for (rid, _obj, _exp) in _un.get('no_default') or []"
+    }
+   ],
+   "delegated": false
+  },
+  "check_scope": {
+   "file": null,
+   "forms": [],
+   "delegated": false
+  },
+  "check_scope_split": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_self_awareness": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": false
+  },
+  "check_semantic_drift": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1605,
+     "guard": "m5 is None"
+    },
+    {
+     "kind": "cond",
+     "line": 1611,
+     "guard": "m6 is None"
+    }
+   ],
+   "delegated": false
+  },
+  "check_signal_consumption": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": false
+  },
+  "check_silence_and_fail_open": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "nonempty",
+     "line": 2641,
+     "guard": "for (n, ln, b) in failopen"
+    },
+    {
+     "kind": "nonempty",
+     "line": 2644,
+     "guard": "for (n, ln) in swallow"
+    }
+   ],
+   "delegated": false
+  },
+  "check_skill_distribution": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_skill_exit_conservation": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1462,
+     "guard": "not lp.is_file()"
+    },
+    {
+     "kind": "cond",
+     "line": 1490,
+     "guard": "not (cons.get('dest_grew') and cons.get('skill_shrank_eq') and cons.get('count_eq'))"
+    },
+    {
+     "kind": "cond",
+     "line": 1494,
+     "guard": "rec_n is not None and rec_n != n_sections"
+    }
+   ],
+   "delegated": false
+  },
+  "check_source_coverage": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 717,
+     "guard": "not used"
+    }
+   ],
+   "delegated": true
+  },
+  "check_spaces": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": true
+  },
+  "check_specimens": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2417,
+     "guard": "st"
+    }
+   ],
+   "delegated": true
+  },
+  "check_state": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 3362,
+     "guard": "'evaluation' not in valid_states or 'formal_l1' not in valid_states"
+    },
+    {
+     "kind": "cond",
+     "line": 3366,
+     "guard": "not objects"
+    },
+    {
+     "kind": "cond",
+     "line": 3378,
+     "guard": "oid in seen"
+    },
+    {
+     "kind": "cond",
+     "line": 3382,
+     "guard": "st not in valid_states"
+    },
+    {
+     "kind": "cond",
+     "line": 3385,
+     "guard": "st in ('formal_l1', 'formal_l2') and (not obj.get('gate_consumer'))"
+    },
+    {
+     "kind": "cond",
+     "line": 3388,
+     "guard": "st == 'evaluation'"
+    },
+    {
+     "kind": "cond",
+     "line": 3396,
+     "guard": "rel and (not (root / rel).exists())"
+    },
+    {
+     "kind": "cond",
+     "line": 3405,
+     "guard": "m and int(m.group(1)) >= 3"
+    },
+    {
+     "kind": "cond",
+     "line": 3417,
+     "guard": "ap"
+    }
+   ],
+   "delegated": false
+  },
+  "check_status_axis": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 1560,
+     "guard": "len(got) != need"
+    },
+    {
+     "kind": "cond",
+     "line": 1563,
+     "guard": "sa.get('terminal') != 'R2'"
+    },
+    {
+     "kind": "cond",
+     "line": 1565,
+     "guard": "not sa.get('self_grade_forbidden')"
+    },
+    {
+     "kind": "cond",
+     "line": 1570,
+     "guard": "not led"
+    }
+   ],
+   "delegated": false
+  },
+  "check_trajectory": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 2482,
+     "guard": "v == 'DIRTY'"
+    }
+   ],
+   "delegated": false
+  },
+  "check_transition_edges": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": false
+  },
+  "check_trigger_receipt": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "nonempty",
+     "line": 950,
+     "guard": "for f in r.get('failed') or []"
+    }
+   ],
+   "delegated": true
+  },
+  "check_verdict": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 3955,
+     "guard": "_rc == 0"
+    }
+   ],
+   "delegated": false
+  },
+  "check_write_points": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 486,
+     "guard": "_rc_wp != 0"
+    },
+    {
+     "kind": "nonempty",
+     "line": 492,
+     "guard": "for src in r.get('no_writer_new') or []"
+    },
+    {
+     "kind": "nonempty",
+     "line": 500,
+     "guard": "for src in r.get('field_overlap') or []"
+    },
+    {
+     "kind": "nonempty",
+     "line": 503,
+     "guard": "for src in r.get('undeclared_writer') or []"
+    }
+   ],
+   "delegated": true
+  },
+  "cogledger.py#check_consumption": {
+   "file": "cogledger.py",
+   "forms": [],
+   "delegated": false
+  },
+  "cogledger.py#check_cross": {
+   "file": "cogledger.py",
+   "forms": [
+    {
+     "kind": "nonempty",
+     "line": 774,
+     "guard": "for o in tiers['L0']"
+    }
+   ],
+   "delegated": false
+  },
+  "cogledger.py#check_exit": {
+   "file": "cogledger.py",
+   "forms": [],
+   "delegated": false
+  },
+  "cogledger.py#check_layers": {
+   "file": "cogledger.py",
+   "forms": [],
+   "delegated": false
+  },
+  "cogledger.py#check_scope": {
+   "file": "cogledger.py",
+   "forms": [],
+   "delegated": false
+  },
+  "cogledger.py#check_source_scope": {
+   "file": "cogledger.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 971,
+     "guard": "loaded < total"
+    }
+   ],
+   "delegated": false
+  },
+  "cogledger.py#check_term": {
+   "file": "cogledger.py",
+   "forms": [],
+   "delegated": false
+  },
+  "evolution_signal.py#check_no_auto_formal": {
+   "file": "evolution_signal.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 183,
+     "guard": "str(t.get('judge', '')).upper() == 'AUTO' and 'formal' in str(t.get('to', ''))"
+    }
+   ],
+   "delegated": false
+  },
+  "index_audit.py#check_domain_meta_ratio": {
+   "file": "index_audit.py",
+   "forms": [],
+   "delegated": false
+  },
+  "index_audit.py#check_landing_consume": {
+   "file": "index_audit.py",
+   "forms": [],
+   "delegated": false
+  },
+  "index_audit.py#check_operators": {
+   "file": "index_audit.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 270,
+     "guard": "missing"
+    }
+   ],
+   "delegated": false
+  },
+  "ledger_append.py#check_attribution": {
+   "file": "ledger_append.py",
+   "forms": [],
+   "delegated": false
+  },
+  "ledger_append.py#check_numbers": {
+   "file": "ledger_append.py",
+   "forms": [],
+   "delegated": false
+  },
+  "ledger_paths.py#check_ledger_class": {
+   "file": "ledger_paths.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 83,
+     "guard": "rows >= 3"
+    }
+   ],
+   "delegated": false
+  },
+  "method_index.py#check_methods": {
+   "file": "method_index.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 737,
+     "guard": "r['gaps']['bad_evidence']"
+    },
+    {
+     "kind": "cond",
+     "line": 751,
+     "guard": "not ok_inv"
+    },
+    {
+     "kind": "cond",
+     "line": 830,
+     "guard": "fb['dangling']"
+    },
+    {
+     "kind": "cond",
+     "line": 850,
+     "guard": "fb['refuted']"
+    },
+    {
+     "kind": "nonempty",
+     "line": 873,
+     "guard": "for g in ca['new_gap']"
+    }
+   ],
+   "delegated": true
+  },
+  "pack_audit.py#check_pack": {
+   "file": "pack_audit.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 110,
+     "guard": "n_src >= 0 and n_proj != n_src"
+    },
+    {
+     "kind": "cond",
+     "line": 124,
+     "guard": "leaked"
+    },
+    {
+     "kind": "cond",
+     "line": 129,
+     "guard": "pre['rc'] != 2 or pre['err'] != 0"
+    },
+    {
+     "kind": "cond",
+     "line": 134,
+     "guard": "rb.returncode != 0"
+    },
+    {
+     "kind": "cond",
+     "line": 138,
+     "guard": "post['rc'] != 0 or post['err'] != 0"
+    },
+    {
+     "kind": "cond",
+     "line": 144,
+     "guard": "stale['rc'] == 0 or stale['err'] < 1"
+    }
+   ],
+   "delegated": true
+  },
+  "port_audit.py#check_port": {
+   "file": "port_audit.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 277,
+     "guard": "hits"
+    },
+    {
+     "kind": "cond",
+     "line": 293,
+     "guard": "d['rc'] != 0"
+    },
+    {
+     "kind": "cond",
+     "line": 298,
+     "guard": "d['n_criteria_self'] != d['n_criteria_copy']"
+    }
+   ],
+   "delegated": false
+  },
+  "target_audit.py#check_target_contract": {
+   "file": "target_audit.py",
+   "forms": [
+    {
+     "kind": "nonempty",
+     "line": 156,
+     "guard": "for (rel, src) in missing"
+    },
+    {
+     "kind": "nonempty",
+     "line": 160,
+     "guard": "for (rel, src) in empty"
+    }
+   ],
+   "delegated": false
+  },
+  "target_audit.py#check_target_selfproof": {
+   "file": "target_audit.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 274,
+     "guard": "rc != 0 or js.get('errors')"
+    },
+    {
+     "kind": "cond",
+     "line": 282,
+     "guard": "rc != 1 or '声明失效' not in got or '空壳' not in got"
+    },
+    {
+     "kind": "cond",
+     "line": 288,
+     "guard": "rc == 2"
+    },
+    {
+     "kind": "cond",
+     "line": 293,
+     "guard": "not ap or not na"
+    }
+   ],
+   "delegated": true
+  }
+ }
+}

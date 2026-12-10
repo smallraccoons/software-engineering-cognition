@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "note": "旧判据的判别力用例指针。格式 'script.py::identifier'：文件必须在 scripts 下、标识符必须在该文件中出现、该文件必须有自证入口。未在此声明的判据，其判别力记为欠账（有期限），不记为通过。 G1（A4 守卫）不声明：gate_selftest 测的是段头/指回，不测 A4，指过去就是造假覆盖。",
+ "cases": {
+  "H5": "harvest.py::family_selftest",
+  "X1": "escalate.py::selftest",
+  "X2": "escalate.py::selftest",
+  "X3": "escalate.py::selftest",
+  "X4": "escalate.py::selftest",
+  "X5": "escalate.py::selftest"
+ }
+}

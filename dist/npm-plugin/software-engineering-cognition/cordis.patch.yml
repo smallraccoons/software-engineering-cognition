@@ -1,0 +1,5 @@
+# DSH bundle 入口：裸 insert 声明（与灵枢 dsh/cordis.patch.yml、本机 coco-compaction 同构）
+# 安装：dsh plugin --profile web add <package>
+- insert:
+    - id: software-engineering-cognition
+      name: '@software-engineering-cognition/dsh-plugin'

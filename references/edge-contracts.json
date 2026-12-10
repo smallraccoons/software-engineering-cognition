@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "note": "层间边契约真源。可空性、可追溯字段在此声明——不在源码常量里。源码常量可被一次改动放宽，等于判据自授权限；写在这里则必须有 owner + due + 撤销条件，过期判红。fail-closed：本文件无声明的边一律视为不可空。",
+ "edges": {
+  "L0->L1": {
+   "nullable": false,
+   "owner": "架构",
+   "due": null,
+   "evidence": "R139 撤销自授豁免。原写法「规范可来自对话，故不要求支撑」是把「出处未声明」当成「无需出处」——两者不同。改判：每条已成立的规范必须声明 origin（dialog|harvest|observation）。origin=dialog 须带 origin_ref（轮次），origin=harvest|observation 须带 supported_by 且观察侧 supports 回指。域内零实例＝真缺口。",
+   "universe_rule": "L1 中 state != retired 且 origin in (harvest, observation) 的对象"
+  },
+  "L1->L2": {
+   "nullable": false,
+   "owner": "架构",
+   "due": null,
+   "evidence": "",
+   "universe_rule": "L1 中 state in (verified, landed) 的对象——已声称成立者必须有实现承载"
+  },
+  "L2->L0": {
+   "nullable": false,
+   "owner": "架构",
+   "due": null,
+   "evidence": "",
+   "universe_rule": "L2 中 state in (landed, adjudicated) 的对象——已执行者必须回流观察"
+  }
+ },
+ "trace": {
+  "note": "可追溯：边必须双向。甲声称指向乙，乙必须记录甲。单侧声明不算边——那只是甲的愿望。",
+  "keys": {
+   "L0->L1": {"forward": "supported_by", "reverse": "supports", "reverse_side": "L0"},
+   "L1->L2": {"forward": "gate_consumer", "reverse": "realized_by", "reverse_side": "L1"},
+   "L2->L0": {"forward": "yields", "reverse": "from_decision", "reverse_side": "L0"}
+  }
+ }
+}

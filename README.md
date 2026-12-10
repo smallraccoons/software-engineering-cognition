@@ -1,0 +1,108 @@
+# 软件开发认知插件 · 使用说明（R183）
+
+## 这是什么
+
+一个**认知迁移插件**：把「判据物理量须对齐缺陷物理量 / 派生与创作分离 / 反馈回流产生层 / 边际人力趋零」等元认知，变成可复跑的门禁、执行器与判据索引。它回答的是「同类缺陷为什么反复穿透门禁、该改哪一层」，不是替你写业务代码。
+
+**它不替代**：`bid-tech-proposal`（投标文稿交付）、`prd-closure-audit`（PRD 闭环评分）、`delivery-no-pseudoblock`（交付前 D1–D12 终检）。本插件只吸收四者的**认知机制**，交付动作仍归原 skill。
+
+## 30 秒上手
+
+```bash
+# 1) 看当前缺口（只读，不改盘）
+python scripts/cognition_gate.py
+python scripts/harvest.py --project . --dry-run
+
+# 2) 定位「该建哪几条律」
+python scripts/harvest.py --project . --dry-run      # H7 = pending-rule 清单
+
+# 3) 把已复现且已有真实判据实现的母题升成母规则
+python scripts/motif_mine.py --plan
+python scripts/motif_mine.py --materialize MM-01 --rid R-RULE-03   # 演练
+python scripts/motif_mine.py --materialize MM-01 --rid R-RULE-03 --apply
+
+# 4) 复算「有形态」与「试过」不是同一个数
+python scripts/negderived.py
+python scripts/specimens.py --run
+
+# 5) 预算线触发→动作对账（告警不是治理）
+python scripts/budget_action.py
+
+# 6) 我替你定了什么、哪些还悬着
+python scripts/rulings.py --effective
+```
+
+### 新增判据 / 认知实体：走登记入口，不手改 JSON（R189）
+
+`archive/.criteria-index.json` 等是 authoritative 真值源，有 5 个申报写入器。**手工编辑会绕过取号与校验**（R189 实测：手改时写错嵌套层、多留括号，花 4 轮修复）。已声明的唯一入口是 `registry.py`：
+
+```bash
+# 新增一条判据（cell 必须是 objects×relations 取值域内的二元组）
+python scripts/registry.py --add-criterion check_xxx \
+  --cell CRITERION,REFER --desc "它在测什么量" \
+  --scope "扫什么全集" --applies-to engine \
+  --universe '{"kind":"delegated","role":"required","why":"...","delegated_by":"..."}'
+# 登记即派生（R190）：一条命令建骨架 + 自动补可派生字段
+python scripts/registry.py --add-criterion check_xxx --cell CRITERION,REFER \
+  --desc "..." --scope "..." --derive
+# 判据改名（键名即身份，改名走入口，不删了重登）
+python scripts/registry.py --add-criterion check_new --rename-from check_old
+# 登记真相源角色 / 母规则 / 族
+python scripts/registry.py --store archive/x.json --role config --why "..."
+python scripts/registry.py --add-rule R-RULE-NN --name "..." --law "..." --impl check_xxx
+# 登记写入器（须指向真实存在的 脚本.py#函数，否则入口拒绝"申报空气"）
+python scripts/registry.py --add-writer "archive/x.json|scripts/y.py#fn|field1,field2"
+```
+
+**字段不是一类，不压成"缺 N 个"一个数（R190）**：`born_from`/`guard`/`method` 有派生源，由 `criteria_meta.py --backfill` 补（`--derive` 已自动接线）；`consumes`/`consumes_by` 由 `landing_link.py --render` 从落位表反向派生；`pre_use`（造前查凭据）与 `neg_example` 的"有人真试过"层机器造不出来，必须人工给输入——**CLI 不伪造已覆盖**。可手动补派生：`python scripts/criteria_meta.py --backfill`（dry-run 加 `--dry`）。
+
+## 我该在什么场景用它
+
+| 场景 | 先跑哪条 | 它给什么 |
+|---|---|---|
+| 门禁全绿但缺陷还在 | `trace_defect.py --cell 对象,关系` | 反查判据断在哪一环 |
+| 同一组数几轮不变，说不清是不是同一批 | `verdict.py --diff` / `harvest.py --untriaged` / `docnum.py --scan` | 把集合拿回来，不只看计数 |
+| 「请你裁定」又来了 | `rulings.py --mine` / `--pending` / `--effective` | 已定/未定/按默认生效，逐条带期限与回退 |
+| 负例说不清是没写还是没从源码读出 | `negderived.py` | 派生红形态与人给输入、机器实跑三者分列 |
+| 母题第 2 次复现 | `motif_mine.py --materialize ... --apply` | 建一条母规则并整组落位，不逐条补丁 |
+
+完整入口索引见 `references/35-何时使用.md`；外部认知投递契约见 `inbox/README.md`。
+
+## 典型场景的实测提升（2026-12-09，R183）
+
+1. **未落位条目不是只能等逐条人审**：MM-01 有 3 个成员、有真实判据实现，按四个硬条件建 `R-RULE-03` 并整组落位。H1 从 125 降到 122，重跑幂等。（@reading cmd: `python scripts/harvest.py --project . --dry-run`）
+2. **「试过」不是只能用 `neg_example` 字段数**：回归样本定义+执行状态一直是现成载体，此前没有消费边。接上后，会判红的 55 条里，"人写样例"8 条、"机器实跑覆盖"12 条、并集 19 条；仍不宣称 55 条都被试过。（@reading cmd: `python scripts/negderived.py`）
+3. **"净增长未证"不是只能继续挂账**：相邻两轮治理器实测差已接入，告警改为有符号读数（archive +21711019 B、references +38506 B），并明确"单次处置治不了增长过程"。（@reading cmd: `python scripts/budget_action.py`）
+4. **旧插件没被真正替掉**：宿主曾把同名 R151 冻结快照当成现行插件加载；现已改 `name` 并加 `DEPRECATED.md`，现行目录唯一。（@reading file: `_cog_backup_r151/DEPRECATED.md`）
+
+## 跨宿主安装（R192 更新 · WorkBuddy/OpenCode 已实测，DSH 走适配器）
+
+分发包 `dist/cognition-plugin-YYYYMMDD.zip` 解包后是 `cognition/` 目录。把该层剥掉，使 `SKILL.md` 直接落在 `<skill 发现路径>/software-engineering-cognition/` 下。`SKILL.md` frontmatter 只用开放标准字段（`name` 为 kebab-case、与目录名一致，`description` 282 字符），不含 `allowed-tools`/`context:fork` 等非通用字段。
+
+| 宿主 | 放置路径 | 实测状态（R192） |
+|---|---|---|
+| WorkBuddy | `~/.workbuddy/skills/software-engineering-cognition/` | ✅ **实测加载**（当前会话）。 |
+| OpenCode | `~/.agents/skills/software-engineering-cognition/`（配置 `skills.paths`，也认 `~/.claude/skills`、`.opencode/skills`） | ✅ **实测通过**：`opencode api skill.list` 从 8→9 发现本插件，`name`/`description`(282 字符)/`content` 全部正确解析，SKILL.md 路径正确。 |
+| DeepSeek Harness | `<workspace>/.agents/skills/software-engineering-cognition/` | ⚠️ **不可裸拷**：必须走 `dsh_skill_adapter.py` 派生知识闭包。实测旧版漂移 36 项，重派生 114 文件后 `verify PASS`。见下。 |
+| Claude Code | `~/.claude/skills/software-engineering-cognition/` 或项目 `.claude/skills/` | 规范符合（agentskills.io 标准），本机未装 CLI，未实测。 |
+
+**DSH 专用入口**：`python scripts/dsh_skill_adapter.py --target <DSH skill 目录>`。它派生 `SKILL.md` + `references/` 全树 + 脚本 import 闭包，自动补 DSH 特有 frontmatter 字段（`agent_created`/`user-invocable`/`disable-model-invocation`），写 `.dsh-sync.json`（逐文件 sha256）；`--verify-only` 检漂移。**裸分发包缺这些字段、且 references 悬空，不能直接用**。
+
+**诚实边界**：本轮实测到"列得出、字段解析正确"这一层；**"模型实际按 name 触发并正确执行脚本"** 只在 WorkBuddy 有完整闭环证据，opencode/DSH 的模型触发属浅层验证。规范出处见 `agentskills.io/specification`、`opencode.ai/docs/skills`、DSH `docs/subsystems/skills.zh.md`。
+
+## DSH npm plugin（R194 · 目标 B）
+
+除 skill 形态外，另备 npm plugin 包：`dist/npm-plugin/software-engineering-cognition/`。这是与"裸拷 skill"不同的**能力型分发**—— cordis 插件注册 5 个 MCP 工具，物理基底复用 `scripts/mcp_server.py`。
+
+- **结构**：`ts/*.ts`（TS 真源，NodeNext+strict）→ `tsc` → `src/*.js`；`python/` 引擎子目录由 `build_plugin.py` 复用 `pack.py` 清单与脱敏投影构建（150 文件，零重造）。
+- **TS 决策**：DSH 官方 packages 全 TS 优先，本包对齐之；tsc 5.9.3 + @types/node 本机已装，strict 编译零错误。`src/*.js` 是派生、禁手改，`audit_tarball.py# A3` 用 tsc 重编译比对哈希守单一真源。
+- **工具名口径**：逐字同源、禁宿主前缀（吸收灵枢 toolPrefix 事故），`mcp_server.py# S6` + `negatives/mcp_tool_prefix.py` 4/4 负例自证。
+- **实测边界**：包自证 6/6、tarball 解包审计 4/4（含私存零泄漏、JS 可从 TS 复现）；**未真装 DSH**（dsh CLI 不在 PATH、cordis peer 不在 profile 顶层），不宣称已上架或 DSH 内加载成功。详见 `dist/npm-plugin/software-engineering-cognition/README.md`。
+
+## 发布条件（诚实标注，不冒充已可发布）
+
+- ✅ 可复算：门禁、回归样本、自证、包审计均有命令出口。
+- ✅ 分发包不带私存：脱敏别名表、治理台账、个人数据不进包（skill zip 与 npm plugin 双路均机检）。
+- ⚠️ 门禁 PASS 不等于完备：仍有 WARN（负例覆盖、族命名本体创作、容量净增长等），须按 `rulings.py --pending` 逐条处置。
+- ⚠️ MANUAL/META 项不自评已守；是否对外发布属取向决策，由人裁定。
+- 旧能力映射与冻结口径见 `references/55-旧资产迁移与归档.md`。

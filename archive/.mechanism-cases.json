@@ -1,0 +1,94 @@
+{
+ "schema": 1,
+ "_why": "可召回率真值集。判据量＝能召回正确条目的比例，不是表里有多少条。真值来自跨域实际命名（他域/业界/用户原话），不得由本表自拟——自拟别名的召回率是自证，与产生层自报同族缺陷。",
+ "_law": "验证集须与别名集同步增长：只加别名不加 case ＝ 字典自证；失败 case 须登记 known_gap 并报数，不得删。",
+ "cases": [
+  {
+   "q": "编号膨胀",
+   "expect": "MM-01",
+   "src": "floating_mirror v1.2.323"
+  },
+  {
+   "q": "51 条 C 实为 4 条原则",
+   "expect": "MM-01",
+   "src": "floating_mirror v1.2.323"
+  },
+  {
+   "q": "条款爆炸",
+   "expect": "MM-01",
+   "src": "本插件 CT/G2"
+  },
+  {
+   "q": "硬引用",
+   "expect": "MM-03",
+   "src": "UE TSoftObjectPtr"
+  },
+  {
+   "q": "结构耦合",
+   "expect": "MM-03",
+   "src": "本插件 R156"
+  },
+  {
+   "q": "归档轮转",
+   "expect": "MM-05",
+   "src": "本插件 rotate_archive"
+  },
+  {
+   "q": "分卷冷存",
+   "expect": "MM-05",
+   "src": "floating_mirror R17"
+  },
+  {
+   "q": "派生层手改",
+   "expect": "MM-04",
+   "src": "本插件 GEN 判据"
+  },
+  {
+   "q": "数据表生成",
+   "expect": "MM-04",
+   "src": "floating_mirror 配置驱动"
+  },
+  {
+   "q": "射程外通过",
+   "expect": "MM-06",
+   "src": "floating_mirror R102"
+  },
+  {
+   "q": "全绿但交付不合格",
+   "expect": "MM-06",
+   "src": "用户命题(判据物理量对齐)"
+  },
+  {
+   "q": "重复造轮子",
+   "expect": "MM-07",
+   "src": "用户原话"
+  },
+  {
+   "q": "token 超限",
+   "expect": "MM-02",
+   "src": "上下文窗口域命名"
+  },
+  {
+   "q": "draw call 预算",
+   "expect": "MM-02",
+   "src": "游戏域命名"
+  },
+  {
+   "q": "上下文窗口爆了",
+   "expect": "MM-02",
+   "src": "症状词说法",
+   "known_gap": true
+  },
+  {
+   "q": "认知被声明但没有消费点",
+   "expect": "MM-10",
+   "src": "R184 四域替代"
+  },
+  {
+   "q": "声明了认知却没有执行载体",
+   "expect": "MM-10",
+   "src": "R184 四域替代（说法跨度大）",
+   "known_gap": true
+  }
+ ]
+}

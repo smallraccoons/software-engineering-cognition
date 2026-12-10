@@ -1,0 +1,20 @@
+{
+  "moved_at": "2026-12-07 21:17:03",
+  "moved_bytes": 128944,
+  "per_book": {
+    "audit-log.md": 38585,
+    "growth-ledger.md": 35951,
+    "joint-reviews.md": 29472,
+    "contradictions.md": 20262,
+    "cases.md": 4674
+  },
+  "per_book_sha256": {
+    "audit-log.md": "988ac48ee83869b183aed487ea86ca0650d9defb6eea4639dacb0f9283336b70",
+    "growth-ledger.md": "de4a0b9c4933cdca6a24de33940d01a8ac2f51278849735dd7138f780a1d34a8",
+    "joint-reviews.md": "6ce15723dd4e09adc9432ab46272ba7bb79b500842d0e26f3d40e4e679e8b891",
+    "contradictions.md": "8d6eff756df4e2b0ee6677e11fae74ebb7c02f0b5d51f03f8aea87ef8338fe54",
+    "cases.md": "e4ca31774e20a2f33a71807855ec644cec2dffedd9609423911783f6cd45686a"
+  },
+  "rollback_from": "archive\\.rollback\\manual-R50-governance-20261207-211703",
+  "note": "R50 真实外置；暖层仅指针，真值在 archive/governance/（R164 起幂等增量迁移）"
+}

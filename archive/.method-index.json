@@ -1,0 +1,555 @@
+{
+ "methods": {
+  "A1": {
+   "P": {
+    "checkable": true,
+    "kind": "predicate",
+    "neg_example": "`criteria-index` 的校验对象由 `scan_criteria()` 遍历 `scripts/*.py` 的 AST 现算——接受集即全集本身，不存在第二份字面量 ⇒ P 假。同理，从 schema 或注册表动态生成的白名单不在本律定义域（这是 FT 格：前提过强，律可收窄为「静态名单」）。",
+    "predicate": "`x ∈ 定义域 ⟺ 接受集由字面量给出 ∧ 与实际全集不联动`。三问逐条答（任一答否即 ¬P）：① x 中存在一处接受/拒绝判定，其输入是名字、类型或事件标识；② 该判定的接受集是字面量集合（数组 / 正则 / 常量清单 / 前缀匹配），**不是**遍历实际全集（注册表、目录、AST、schema）现算出来的；③ 实际全集在运行时算得出，且它与该字面量集合不一致时**系统不报错**（无对账）。",
+    "text": "一切白名单 / 允许列表 / 枚举校验 / 硬编码脚本清单 / 正则匹配的轮次或事件识别。"
+   },
+   "Q": {
+    "checkable": true,
+    "text": "任何以「枚举名单 / 白名单 / 硬编码清单」实现的守卫，其名单本身必须有独立守卫机制；否则名单外元素穿透判据，而名单内样本测试全绿，形成\"可失败性幻觉\"。判据的物理量必须是「实际全集被名单覆盖」，不是「名单内元素被正确处理」。"
+   },
+   "anchor": "references/28-通用认知律.md#A1",
+   "boundary": {
+    "from": "counter",
+    "pointer": "references/28-通用认知律.md#A1"
+   },
+   "boundary_text": "",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "references/28#A1"
+    },
+    {
+     "cell": "TT",
+     "domain": "game",
+     "pointer": "R359 规模红线——超限文件先入 XFAIL 白名单（不阻断 CI），拆分一项移除一项自动转正为必过 assert；白"
+    },
+    {
+     "cell": "TF",
+     "domain": "software",
+     "pointer": "`check_*` 前缀是隐式名单：`gate_check` 同为判据实现，只是不以 `check_` 开头，就被 taxonomy 静默跳过（R171 改名 `check_methods` 才消融）。名单＝前缀字符串，其自身无任何对账守卫"
+    }
+   ],
+   "evidence": [
+    "E2",
+    "E3-witness"
+   ],
+   "instances": [],
+   "name": "名单守卫律",
+   "note": "",
+   "probes": []
+  },
+  "A2": {
+   "P": {
+    "checkable": true,
+    "kind": "predicate",
+    "neg_example": "同进程内 `f()` 直接 `return` 给调用方、返回值被立即使用，无中间转换层 ⇒ P 假，三层退化为一层，本律不必适用。",
+    "predicate": "`x ∈ 定义域 ⟺ 存在可静默失败的转换层`。三问逐条答（任一答否即 ¬P）：① 事件产生点与消费点在代码上是分离的两处；② 二者之间存在至少一处转换（事件名映射 / payload 解析 / 字段选择 / 序列化 / 条件分支）；③ 该转换失败**不导致产生点报错**（失败被吞、被记为 unknown、返回空值）。",
+    "text": "一切事件钩子、回调、消息队列、CI 通知、告警通道、跨智能体上下文注入、\"全绿\"报告。"
+   },
+   "Q": {
+    "checkable": true,
+    "text": "事件链路分三层——**触发**（事件到达）→ **送达**（上下文/载荷被正确识别并注入）→ **消费**（接收方据此产生实际动作）。三层是正交判据，任一层通过不能替代另一层。用\"触发数\"论证\"消费发生\"是判据量错位（M1 的实例）。"
+   },
+   "anchor": "references/28-通用认知律.md#A2",
+   "boundary": {
+    "from": "counter",
+    "pointer": "references/28-通用认知律.md#A2"
+   },
+   "boundary_text": "同步强一致调用且返回值直接被消费（无中间层）时，三层退化为一层，可简化。",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "references/28#A2"
+    },
+    {
+     "cell": "TT",
+     "domain": "game",
+     "pointer": "- R340：后端字段返回（触发）≠ 前端展示（消费）——必须双端守护，缺一是\"静默功能\"。"
+    },
+    {
+     "cell": "TF",
+     "domain": "software",
+     "pointer": "钩子 trace 中 `PreToolUse=13`，而 `UserPromptSubmit=1`、`state.turns=1`：事件确实到达（触发层已过），但事件名未识别（unknown=5）⇒ 上下文未注入（送达层失败）⇒ 状态未推进"
+    }
+   ],
+   "evidence": [
+    "E2",
+    "E3-witness"
+   ],
+   "instances": [],
+   "name": "触发≠消费律",
+   "note": "；probe 依据：check_trigger_receipt（R169 台账落链：凭据须可复算——重放 intent 后 hits 与凭据对得上才算消费）",
+   "probes": [
+    "check_trigger_receipt"
+   ]
+  },
+  "A3": {
+   "P": {
+    "checkable": true,
+    "kind": "predicate",
+    "neg_example": "`negatives/` 下的脚本由人工逐条编写、无生成器写入，增长不具系统性，规模也不被单独计量 ⇒ P 假。增长非系统性时，缺出口不会形成单调膨胀压力，本律不适用。",
+    "predicate": "`x ∈ 定义域 ⟺ 增长是系统性的`。三问逐条答（任一答否即 ¬P）：① 存在持久化条目集合（文件 / 表 / 注册表），条目可被程序化新增；② 存在**非人工逐条**的新增路径（生成器 / 迁移脚本 / 自动追加）；③ 该集合的条目数或状态分布可被机读（有计数或枚举接口），从而\"只增不减\"可判。注意：**\"有无出口\"属 Q，不得写进 P**——否则 P 真 Q 假这一格不可达，四格退化为两格。",
+    "text": "任何带\"候选原则 / 规则库 / skill 条款 / 判据清单\"的知识系统。"
+   },
+   "Q": {
+    "checkable": true,
+    "text": "只有转正入口（候选复用≥3 次→正式）而无降格/废弃出口的认知系统，是单调膨胀系统，不是完整生命周期。完整生命周期须含**正向出口**（候选→正式化）与**反向出口**（候选→废弃评估→退役/保留观察），且两者都须可复判。判据的物理量是「状态迁移四通」（候选↔正式↔退役的双向可达），不是「新增条目数」。"
+   },
+   "anchor": "references/28-通用认知律.md#A3",
+   "boundary": {
+    "from": "asserted",
+    "pointer": ""
+   },
+   "boundary_text": "外部有强制生命周期管理（如带 TTL 的规则引擎）且定期执行时，本律的出口由外部提供，不必重复建。",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "references/28#A3"
+    }
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "生长出口律",
+   "note": "；probe 依据：check_skill_exit_conservation（criteria-index 该条 desc 显式引用 A3；判 SKILL 载荷出口是否守恒）",
+   "probes": [
+    "check_skill_exit_conservation"
+   ]
+  },
+  "A6": {
+   "P": {
+    "checkable": true,
+    "kind": "predicate",
+    "neg_example": "`hook_adapter` 的 `timeout=6` 由宿主硬杀——越线即中断，没有\"贴边但还活着\"的渐变区间 ⇒ P 假，余量在该结构上无信息量。",
+    "predicate": "`x ∈ 定义域 ⟺ 阈值与失效之间是渐变关系`。三问逐条答（任一答否即 ¬P）：① 存在数值阈值 T 与可计算的当前值 v，判定为 v ≤ T；② v 可被计算并**输出**（不是内部用过即丢）；③ v 与失效之间连续：存在 v < T 却已接近失效的区间，越线不立即中断。",
+    "text": "一切带阈值/预算/上限的系统（上下文窗口、字节载荷、配额、时限、容量闸门）。"
+   },
+   "Q": {
+    "checkable": true,
+    "text": "阈值型通过陈述必须同时报出**余量**（headroom），余量为 0 只能表述为\"未越线\"，不得表述为\"安全/达标有余\"。判据的物理量是\"距失效还有多远\"，不是\"当前是否越过阈值\"——二者非单调：贴边通过可以比中段失败更脆弱。"
+   },
+   "anchor": "references/28-通用认知律.md#A6",
+   "boundary": {
+    "from": "asserted",
+    "pointer": ""
+   },
+   "boundary_text": "阈值本身是硬 fail-closed 且越线立即中断、无渐变失效区间时，余量无信息量，可简化。",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "game",
+     "pointer": "R359 规模红线\"超限先标记、拆完自动转正\"——用治理进度条表达余量耗尽的方向。"
+    }
+   ],
+   "evidence": [
+    "E2",
+    "E3-witness"
+   ],
+   "instances": [],
+   "name": "余量律",
+   "note": "",
+   "probes": []
+  },
+  "A7": {
+   "P": {
+    "checkable": true,
+    "kind": "predicate",
+    "neg_example": "`references/*.md` 由人撰写，无脚本自动追加；治理动作（编辑本文件）不进入任何被测量的计数器 ⇒ P 假，\"越治越涨\"的通路不存在。",
+    "predicate": "`x ∈ 定义域 ⟺ 写入者是自身的读者`。三问逐条答（任一答否即 ¬P）：① 存在容器 C，其写入方包含读取 C 或受 C 影响的组件自身（自指写入）；② C 的规模会被测量并产生告警或阈值判断；③ 治理动作（归档 / 审计 / 记账 / 写收据）本身也写入 C，或写入被 C 测量的对象——即\"越治越涨\"的通路在结构上存在。",
+    "text": "append-only 日志、有限上下文、自记录知识库、任何\"系统写自己\"的结构。"
+   },
+   "Q": {
+    "checkable": true,
+    "text": "自写、有限容量的系统若只有检测器（WARN/阈值）而无执行器（归档/轮转/降载），检测信号无法形成负反馈，系统进入\"越治越涨\"正反馈——治理动作本身写入同一容器，进一步推高被测量。判据物理量是\"净增长率是否可控\"，不是\"是否越线\"。执行器须与检测器分离，且满足：守恒（迁出＝迁入）、可回滚、幂等、gate 复跑通过。"
+   },
+   "anchor": "references/28-通用认知律.md#A7",
+   "boundary": {
+    "from": "counter",
+    "pointer": "references/28-通用认知律.md#A7"
+   },
+   "boundary_text": "外部有强制清理且定期执行（如带 TTL 的对象存储、托管日志轮转）时，执行器由外部提供，不必重复建。",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "game",
+     "pointer": "R193 三层滚动架构（摘要层窗口 / 归档层不删只迁 / 索引层编号唯一）+ R194 归档守恒。"
+    },
+    {
+     "cell": "TF",
+     "domain": "software",
+     "pointer": "45 号文的「换域不变性」长期只有文字检测器（\"签名不变\"），无执行器可判真伪，直到 R171 补 `structure_hash/invariant_holds` 才可判。自记录知识库（P 真）＋只有检测声明无执行器（Q 假），是 A7 "
+    }
+   ],
+   "evidence": [
+    "E2",
+    "E3-witness"
+   ],
+   "instances": [],
+   "name": "反馈执行器律",
+   "note": "",
+   "probes": []
+  },
+  "J": {
+   "P": {
+    "checkable": true,
+    "kind": "predicate",
+    "neg_example": "过程空间（只有动作序列，无判定值）与归因空间（'为什么'无唯一判定）写不出 ⟨S,O,R,V⟩ ⇒ P 假",
+    "predicate": "x 可写为 ⟨S,O,R,V⟩ 四元组且 R/V 可判定",
+    "text": "可判定命题空间（不含过程空间、不含归因）"
+   },
+   "Q": {
+    "checkable": true,
+    "text": "换域只换 O，(S,R,V) 的结构签名不变"
+   },
+   "anchor": "references/45-最小问题基J与六套定义投影表.md#三、坐标变换",
+   "boundary": {
+    "from": "asserted",
+    "pointer": ""
+   },
+   "boundary_text": "过程空间/归因空间不可表达；须同时判状态迁移与内容正确性的，须拆成两条",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "45#四样例1"
+    },
+    {
+     "cell": "TT",
+     "domain": "ledger",
+     "pointer": "45#三投影表"
+    },
+    {
+     "cell": "TT",
+     "domain": "freight",
+     "pointer": "45#三投影表"
+    },
+    {
+     "cell": "TT",
+     "domain": "bid",
+     "pointer": "45#三投影表"
+    }
+   ],
+   "evidence": [
+    "E2",
+    "E3-witness"
+   ],
+   "instances": [],
+   "name": "最小问题基 J（坐标变换）",
+   "note": "四域签名一致性由 method_index.invariant_holds 可机检（R171 补执行器）",
+   "probes": []
+  },
+  "M-05": {
+   "P": {
+    "checkable": false,
+    "kind": "enum",
+    "text": ""
+   },
+   "Q": {
+    "checkable": true,
+    "text": "复述值回权威源最新实测；汇总数对明细求和。"
+   },
+   "anchor": "SKILL.md#M-05",
+   "boundary": {
+    "from": "none",
+    "pointer": ""
+   },
+   "boundary_text": "",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "SKILL.md#M-05"
+    }
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "复述回权威源（R301）",
+   "note": "来源：游戏 R109 核验 + X2/X8 复述漂移族。",
+   "probes": []
+  },
+  "M1": {
+   "P": {
+    "checkable": false,
+    "kind": "enum",
+    "text": ""
+   },
+   "Q": {
+    "checkable": true,
+    "text": "不能用「加严代码覆盖率检查」解决「需求理解错误」，不能用「增加单元测试数量」解决「接口契约字段错位」。判据量（覆盖率 / 测试数）≠ 缺陷量（语义理解 / 契约一致性），缺陷不会收敛，只会转入地下。"
+   },
+   "anchor": "SKILL.md#M1",
+   "boundary": {
+    "from": "none",
+    "pointer": ""
+   },
+   "boundary_text": "",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "SKILL.md#M1"
+    }
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "判据物理量须对齐缺陷物理量",
+   "note": "来源：`collab-topology-audit` 命题三 + `bid-tech-proposal` 判据-缺陷维度对齐表 + 报告 I7（判据只查标书文稿，不查",
+   "probes": []
+  },
+  "M2": {
+   "P": {
+    "checkable": false,
+    "kind": "enum",
+    "text": ""
+   },
+   "Q": {
+    "checkable": true,
+    "text": "生成代码、数据库迁移、API 契约由 schema / IDL / 单一真相源派生，禁止在产物层手改；一切缺陷回流到 schema 层再重新生成。手改生成物的改动会在下次生成时全部丢失。"
+   },
+   "anchor": "SKILL.md#M2",
+   "boundary": {
+    "from": "none",
+    "pointer": ""
+   },
+   "boundary_text": "",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "SKILL.md#M2"
+    }
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "派生与创作显式分离",
+   "note": "来源：拓扑非法边 `D→C` 手改派生层 + `bid-tech-proposal` 单一真相律（templates 是说明不是真相）+ 报告保留项 8「不手改派生文",
+   "probes": []
+  },
+  "M3": {
+   "P": {
+    "checkable": false,
+    "kind": "enum",
+    "text": ""
+   },
+   "Q": {
+    "checkable": true,
+    "text": "生产缺陷、测试失败、评审意见必须回流到需求 / 契约 / 判据层（更新契约版本、禁区卡、门禁规则），不在产物层打补丁；让\"反馈报警、前馈不变\"的回路闭合。"
+   },
+   "anchor": "SKILL.md#M3",
+   "boundary": {
+    "from": "none",
+    "pointer": ""
+   },
+   "boundary_text": "",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "SKILL.md#M3"
+    }
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "反馈回流产生层",
+   "note": "来源：拓扑合法边 `F→O`（反馈先回取向层）+ `prd-closure-audit` 权责闭环（边界→手段→后果）+ 报告 I8（写后判据不更新写前禁区卡版本，反",
+   "probes": []
+  },
+  "M4": {
+   "P": {
+    "checkable": false,
+    "kind": "enum",
+    "text": ""
+   },
+   "Q": {
+    "checkable": true,
+    "text": "判据一次上线，同类缺陷永久拦截；靠门禁而非逐实例人工 review。多智能体作为不可靠元件，其可靠性只能来自控制机制，不能靠\"每个实例都盯一遍\"。"
+   },
+   "anchor": "SKILL.md#M4",
+   "boundary": {
+    "from": "none",
+    "pointer": ""
+   },
+   "boundary_text": "",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "SKILL.md#M4"
+    }
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "边际人力趋零",
+   "note": "来源：`collab-topology-audit` F3（门禁停在标记级）→ Poka-Yoke 控制强度升级（标记→控制）+ 报告 D6「用不可靠元件组成可靠系统",
+   "probes": []
+  },
+  "M5": {
+   "P": {
+    "checkable": false,
+    "kind": "enum",
+    "text": ""
+   },
+   "Q": {
+    "checkable": true,
+    "text": "新判据 / 新门禁上线前，须在合法样本上测基线；合法率 >50% 不得上线。误报比漏报贵——把对的改坏且不可逆。样本前提须先验证（源 `19 §4.4` 第五问）：纯编号清单句等不满足触发条件者不得混入分母。"
+   },
+   "anchor": "SKILL.md#M5",
+   "boundary": {
+    "from": "none",
+    "pointer": ""
+   },
+   "boundary_text": "",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "SKILL.md#M5"
+    }
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "准入门槛",
+   "note": "来源：`bid-tech-proposal/references/23 §9 路径2`（权威定义，L229-234）——全量跑 → 人工判 20 条 → **合法率 ",
+   "probes": []
+  },
+  "M6": {
+   "P": {
+    "checkable": false,
+    "kind": "enum",
+    "text": ""
+   },
+   "Q": {
+    "checkable": true,
+    "text": "CI 检查失败不得标绿；判据执行异常不得降级为「通过 / 待判」；空词表 / 空规则 / 配了不生效的判据不得标为「已启用」。"
+   },
+   "anchor": "SKILL.md#M6",
+   "boundary": {
+    "from": "none",
+    "pointer": ""
+   },
+   "boundary_text": "",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "SKILL.md#M6"
+    }
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "fail-closed 不伪装",
+   "note": "来源：报告 D6 fail-closed 纪律 + `bid-tech-proposal`「不造假达标」+ 报告保留项 5「T6 空转 regex:[]——空词表判据",
+   "probes": []
+  },
+  "M7": {
+   "P": {
+    "checkable": false,
+    "kind": "enum",
+    "text": ""
+   },
+   "Q": {
+    "checkable": true,
+    "text": "门禁 / CI 全绿只证明「已定义判据通过」，不等于可交付；须用户签收 + 待判清零。真正的空格由使用者一句话戳破。签收执行器见仓库 `docs/signoffs/`。"
+   },
+   "anchor": "SKILL.md#M7",
+   "boundary": {
+    "from": "none",
+    "pointer": ""
+   },
+   "boundary_text": "",
+   "cells": [
+    {
+     "cell": "TT",
+     "domain": "software",
+     "pointer": "SKILL.md#M7"
+    }
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "PASS ≠ 完备",
+   "note": "来源：`bid-tech-proposal/references/22 S6`（L45，权威定义）完备性不可自证 + 报告反目标「不用全绿代替判断」。",
+   "probes": []
+  },
+  "loop": {
+   "P": {
+    "checkable": true,
+    "kind": "predicate",
+    "neg_example": "一次性产出且无反馈通道（如只导出一次的报表）：不存在「观测→归因」段，四段不闭合 ⇒ P 假",
+    "predicate": "四段闭合(x) ∧ 归因落在产生层(x) ∧ 至少一段可机判(x)",
+    "text": "x 存在可分离的四段（产出→观测→归因→回流），每段输出是下段输入，归因落在产生层，且至少一段可被机器判定"
+   },
+   "Q": {
+    "checkable": true,
+    "text": "下一轮同一缺陷形态复发次数下降，且产生层有实际修改（非仅记待办）"
+   },
+   "anchor": "references/52-方法论loop与写作逻辑链.md#一、loop（螺旋闭环）",
+   "boundary": {
+    "from": "asserted",
+    "pointer": "references/52#失效条件（三条，无反例实证）"
+   },
+   "boundary_text": "一次性产出且无反馈通道 / 归因不可得 / 回流成本>重写成本（经济上不成立）",
+   "cells": [],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "loop（螺旋闭环）",
+   "note": "R171 新增；与 A2/A7/A3 的关系是收束（同一走法的三段视角），不新增维度",
+   "probes": []
+  },
+  "writing": {
+   "P": {
+    "checkable": true,
+    "kind": "predicate",
+    "neg_example": "纯叙事 / 抒情 / 清单（如「今天下雨了」「三条注意事项」）：不存在可想象的推翻观测 ⇒ P 假",
+    "predicate": "∃观测 o: o ⇒ ¬主张(x)",
+    "text": "x 的文本主张一个可证伪的判断（存在可想象的观测结果会推翻它）"
+   },
+   "Q": {
+    "checkable": true,
+    "text": "读者可复述主张 ∧ 可说出最强证据 ∧ 可说出失效条件"
+   },
+   "anchor": "references/52-方法论loop与写作逻辑链.md#二、写作逻辑链",
+   "boundary": {
+    "from": "asserted",
+    "pointer": "references/52#失效条件（两类不适用场景）"
+   },
+   "boundary_text": "纯叙事/抒情/清单不主张可证伪判断时不用；共享前提已显式声明时可省反证段",
+   "cells": [],
+   "evidence": [
+    "E2"
+   ],
+   "instances": [],
+   "name": "写作逻辑链（论点-论据-反证）",
+   "note": "R171 新增；与 43 证据级同构：论点=母规则、论据=E1-E3、反证=失效条件",
+   "probes": []
+  }
+ },
+ "schema": 1,
+ "updated_at": ""
+}

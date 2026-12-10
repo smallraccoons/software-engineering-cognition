@@ -1,0 +1,842 @@
+{
+ "version": 1,
+ "why": "锚点是 id 对，不是散文位置；links 由人裁定（link 入口），suggested 是机器候选；consumes 由 links 反向派生（禁手填）",
+ "links": [
+  {
+   "cog": "H-0054",
+   "criterion": "check_gap_injection_hard",
+   "by": "R160",
+   "src": "manual",
+   "note": "三路径注入（transform/hard/绕过CLI直接import）全部 FAIL 拦：注入点须覆盖全部路径"
+  },
+  {
+   "cog": "H-0085",
+   "criterion": "check_legacy_coverage",
+   "by": "R160",
+   "src": "manual",
+   "note": "反向自证不可省：旧缺陷须能被新判据抓出，否则判据无判别力"
+  },
+  {
+   "cog": "H-0101",
+   "criterion": "check_mu_nu",
+   "by": "R160",
+   "src": "manual",
+   "note": "修复器必须幂等；对应 N 幂等判据（重复应用同一修复不改变结果）"
+  },
+  {
+   "cog": "H-0129",
+   "criterion": "check_specimens",
+   "by": "R160",
+   "src": "manual",
+   "note": "样本必须有消费者；对应回归集齐备且失败集为空（有下界）"
+  },
+  {
+   "cog": "H-0131",
+   "criterion": "check_naming_lint",
+   "by": "R160",
+   "src": "manual",
+   "note": "实例/机制的分界＝删掉缺陷名判据是否仍成立；对应 N7 无宿主专名：族名/不变量含宿主专名即实例泄漏"
+  },
+  {
+   "cog": "H-0140",
+   "criterion": "check_scope",
+   "by": "R160",
+   "src": "manual",
+   "note": "作用域隐形：中文写法整族看不见，作用域按物理量收窄"
+  },
+  {
+   "cog": "H-0165",
+   "criterion": "check_landing_link",
+   "by": "R160",
+   "src": "manual",
+   "note": "只收被声明过的词：自然词靠分布、术语靠声明位置；对应分母形态清洗（记叙句剔出）"
+  },
+  {
+   "cog": "H-0188",
+   "criterion": "check_legacy_coverage",
+   "by": "R160",
+   "src": "manual",
+   "note": "判别力落到实现＝变异测试：把判定代码改坏样本必须挂；对应「存在性(未删)与判别力(仍在判)分离」"
+  },
+  {
+   "cog": "H-0191",
+   "criterion": "check_mechanism_map",
+   "by": "R160",
+   "src": "manual",
+   "note": "词表升级后必须回填重算 family，否则拿旧考卷给新题库打分；对应派生 cell 缓存须随源重算（stale 检测）"
+  },
+  {
+   "cog": "H-0225",
+   "criterion": "ledger_append.py#check_numbers",
+   "by": "R160",
+   "src": "manual",
+   "note": "页码必须序列对齐核对：声称的编号须能对到明细"
+  },
+  {
+   "cog": "H-0376",
+   "criterion": "check_scope",
+   "by": "R160",
+   "src": "manual",
+   "note": "载体必须覆盖缺陷载体：取证族须覆盖缺陷族，PARTIAL/MISMATCH 须声明未覆盖面＝射程须等于全集"
+  },
+  {
+   "cog": "H-0400",
+   "criterion": "check_judge_quantum",
+   "by": "R160",
+   "src": "manual",
+   "note": "lift 必须声明聚合方式：选错聚合＝判据测错量的独立来源；对应判据量类型必须声明"
+  },
+  {
+   "cog": "H-0415",
+   "criterion": "ledger_append.py#check_numbers",
+   "by": "R160",
+   "src": "manual",
+   "note": "上界不得用点估计对账：max(合法实测)<=declared 才是上界形态"
+  },
+  {
+   "cog": "H-0456",
+   "criterion": "check_scope",
+   "by": "R160",
+   "src": "manual",
+   "note": "核验脚本作用域漏报：只统计首句漏其余 6 段，射程≠全集"
+  },
+  {
+   "cog": "H-0480",
+   "criterion": "check_trigger_receipt",
+   "by": "R158",
+   "src": "author_declared",
+   "note": "判据登记时声明它实现此认知"
+  },
+  {
+   "cog": "H-0481",
+   "criterion": "check_reduce_audit",
+   "by": "R158",
+   "src": "author_declared",
+   "note": "判据登记时声明它实现此认知"
+  },
+  {
+   "cog": "H-0482",
+   "criterion": "check_landing_link",
+   "by": "R158",
+   "src": "author_declared",
+   "note": "判据登记时声明它实现此认知"
+  },
+  {
+   "cog": "H-0483",
+   "criterion": "check_cell_gap_queue",
+   "by": "R158",
+   "src": "author_declared",
+   "note": "判据登记时声明它实现此认知"
+  }
+ ],
+ "suggested": [],
+ "candidates": [
+  {
+   "cog": "H-0008",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "family": "口径",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_mechanism_map",
+    "check_naming_lint"
+   ]
+  },
+  {
+   "cog": "H-0019",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0038",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "family": "口径",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_mechanism_map",
+    "check_naming_lint"
+   ]
+  },
+  {
+   "cog": "H-0039",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0042",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0052",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "自证",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  },
+  {
+   "cog": "H-0120",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "自证",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  },
+  {
+   "cog": "H-0150",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "family": "载体",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_general_layer",
+    "check_signal_consumption",
+    "index_audit.py#check_landing_consume",
+    "check_landing_link",
+    "check_landing_forms"
+   ]
+  },
+  {
+   "cog": "H-0160",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "作用域",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  },
+  {
+   "cog": "H-0189",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0207",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0218",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0231",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0236",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0255",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0261",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0263",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0265",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0295",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "自证",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  },
+  {
+   "cog": "H-0301",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "family": "口径",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_mechanism_map",
+    "check_naming_lint"
+   ]
+  },
+  {
+   "cog": "H-0302",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0304",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "作用域",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  },
+  {
+   "cog": "H-0312",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0318",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0349",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0352",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0375",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0377",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "自证",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  },
+  {
+   "cog": "H-0379",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0382",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0386",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "自证",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  },
+  {
+   "cog": "H-0396",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0401",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0402",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "作用域",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  },
+  {
+   "cog": "H-0416",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0417",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "family": "载体",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_general_layer",
+    "check_signal_consumption",
+    "index_audit.py#check_landing_consume",
+    "check_landing_link",
+    "check_landing_forms"
+   ]
+  },
+  {
+   "cog": "H-0419",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0421",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0422",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory"
+   ]
+  },
+  {
+   "cog": "H-0425",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "自证",
+   "origin": null,
+   "why": "族→格有候选判据，须人裁定（机器不代建链）",
+   "options": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  }
+ ],
+ "unresolved": [
+  {
+   "cog": "H-0177",
+   "landing": [
+    "rule:R-RULE-01"
+   ],
+   "why": "rule:/gate: 落位在判据里找不到对应（判据化 0 的真实样本）"
+  }
+ ],
+ "pruned_stale": 16
+}

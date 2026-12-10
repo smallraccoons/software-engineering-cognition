@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""μ / ν 算子与两条真实判据（R151 P2）。
+
+**为什么必须补这两个算子**：插件 29 条判据对 μ、ν 的覆盖是 0/29、0/29。
+于是所有"终将到达"（liveness）与"永不违反"（safety）类规范只能靠文字纪律 + 人工，
+这是 `不造假达标 / fail-closed / 不静默` 反复复发的**算式根因**（45 §8.6）。
+
+**为什么不是玩具**：两个算子各自承载一条单步判据**抓不到**的判据——
+
+  判据 M（μ · 可达性）：`Reach = μX. {init} ∪ post(X)`。缺陷量 = "数据里有对象处在
+    不可达状态"（声明了状态却无入口边）。单步判据只看每条边合法，看不见整体不可达。
+
+  判据 N（ν · 最大不变集）：`Inv = νX. {s | safe(s) ∧ post(s) ⊆ X}`。
+    缺陷量 = "存在一条绕过 MANUAL 的路径进入 formal*"。单步判据只查"这条边 judge 是否 AUTO"，
+    看不见"同一对状态同时存在 AUTO 与 MANUAL 两条边"——后者等于 MANUAL 门槛被架空。
+
+数学依据（E1，直接复用）：
+  μ = 最小不动点（Knaster–Tarski，单调函数在完备格上）；ν = 最大不动点（对偶）。
+  有限状态集上两者都是「迭代到不动点」，可执行、可终止（≤|S| 步）。
+
+用法：python mu_nu.py [--json] [--check]
+退出码：0 无缺口；1 有缺口（fail-closed）。
+"""
+import os, sys, json, argparse, io
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
+
+
+# ---------------- 两个算子（最小实现，只依赖有限集） ----------------
+def mu(step, init, max_iter=1000):
+    """最小不动点：从 init 出发反复取 step 的并，直到不再增长。
+
+    单调性由 step 保证（step(X) ⊇ X）；有限集上必然在 ≤|U| 步收敛。
+    返回 (X, iters)；iters 达到 max_iter 仍未收敛则抛错（fail-closed，不静默截断）。
+    """
+    X = set(init)
+    for i in range(1, max_iter + 1):
+        Y = X | set(step(X))
+        if Y == X:
+            return X, i
+        X = Y
+    raise RuntimeError("μ 未收敛：%d 步内仍有增长（状态集非有限或 step 非单调）" % max_iter)
+
+
+def nu(states, safe, post, max_iter=1000):
+    """最大不动点：从全集出发反复删去"不安全"或"有后继跑出集合"的状态。
+
+    νX. {s | safe(s) ∧ post(s) ⊆ X}。有限集上必然收敛。
+    """
+    X = set(states)
+    for i in range(1, max_iter + 1):
+        Y = {s for s in X if safe(s) and set(post({s})) <= X}
+        if Y == X:
+            return X, i
+        X = Y
+    raise RuntimeError("ν 未收敛：%d 步" % max_iter)
+
+
+# ---------------- 判据 M / N ----------------
+def judge_reach(state):
+    """判据 M（μ）：对象所处的状态必须在可达集内。"""
+    trs = state.get("transitions") or []
+    succ = {}
+    for t in trs:
+        succ.setdefault(t.get("from"), set()).add(t.get("to"))
+    starts = {t.get("from") for t in trs} - {t.get("to") for t in trs} or {"candidate"}
+    reach, it = mu(lambda X: {v for s in X for v in succ.get(s, ())}, starts)
+    declared = {t.get("from") for t in trs} | {t.get("to") for t in trs}
+    used = {o.get("state") for o in state.get("objects") or []}
+    warn = []
+    for s in sorted(used - reach):
+        warn.append("状态「%s」有 %d 个对象，但无迁移边可达（声明了进不去；μ %d 步）"
+                    % (s, sum(1 for o in state.get("objects") or [] if o.get("state") == s), it))
+    unentered = sorted(declared - reach)
+    # 分级理由（M1）：缺陷量是"状态机声明与数据不一致"，两种成因——声明缺边（欠账）
+    # 或数据错标（作弊）。数据不可区分 → WARN，不冒充已证伪。
+    return {"mu_iters": it, "reachable": sorted(reach), "start": sorted(starts),
+            "warns": warn, "unreachable_declared": unentered}
+
+
+def judge_inv(state):
+    """判据 N（ν）：formal* 状态只能在"所有入边均为 MANUAL"处被到达。
+
+    safe(s) = s 是 formal* ⇒ 进入 s 的每条边 judge 均为 MANUAL（非 AUTO）。
+    ν 的用处：同一个 (from,to) 若同时存在 AUTO 与 MANUAL 两条边，MAX 不变集会把它
+    剔出去——这正是"同一迁移判定强度不一致、MANUAL 门槛被架空"的形式化。
+    """
+    trs = state.get("transitions") or []
+    pred = {}
+    succ = {}
+    for t in trs:
+        pred.setdefault(t.get("to"), []).append(t)
+        succ.setdefault(t.get("from"), set()).add(t.get("to"))
+    states = {t.get("from") for t in trs} | {t.get("to") for t in trs}
+
+    def is_formal(s):
+        return str(s or "").startswith("formal")
+
+    def safe(s):
+        if not is_formal(s):
+            return True
+        return all(str(t.get("judge", "")).upper() == "MANUAL" for t in pred.get(s, []))
+
+    def post(X):
+        return {v for s in X for v in succ.get(s, ())}
+
+    inv, it = nu(states, safe, post)
+    errs, warns = [], []
+    # N2 边一致性：同一 (from,to) 同时有 AUTO 与 MANUAL 边 ⇒ MANUAL 边被 AUTO 边架空，
+    # 人工门槛在结构上失效。这不是 ν 本身，但同属"路径级安全"，单步判据看不见。
+    pair_judges = {}
+    for t in trs:
+        pair_judges.setdefault((t.get("from"), t.get("to")), set()).add(
+            str(t.get("judge", "")).upper())
+    for (f, t), js in sorted(pair_judges.items()):
+        if "AUTO" in js and "MANUAL" in js:
+            # M1：缺陷量是"人工门槛是否被绕过"，但"双边"是否成立取决于设计意图
+            # （自动放行 + 人工兜底可并存），该意图不在数据里 → 报事实，不判红。
+            warns.append("迁移 %s→%s 同时登记 AUTO 与 MANUAL 边 → MANUAL 边可被 AUTO 边绕过"
+                         "（是否合规取决于设计意图，须声明）" % (f, t))
+    for s in sorted(states):
+        if is_formal(s) and s not in inv:
+            edge_judges = {str(t.get("judge", "")).upper() for t in pred.get(s, [])}
+            if "AUTO" in edge_judges and "MANUAL" in edge_judges:
+                errs.append("状态「%s」同时存在 AUTO 与 MANUAL 入边 → MANUAL 门槛可被绕过（ν %d 步）"
+                            % (s, it))
+            elif "AUTO" in edge_judges:
+                errs.append("状态「%s」存在 AUTO 入边 → 未经人工裁定即可进入（ν %d 步）" % (s, it))
+            else:
+                errs.append("状态「%s」不在最大不变集内（ν %d 步）" % (s, it))
+    return {"nu_iters": it, "invariant": sorted(inv), "errors": errs, "warns": warns}
+
+
+def judge_normalize_idem():
+    """判据 M'（μ on N）：归一函子 N 的幂等 N∘N=N，按输入**类型**穷举而非抽样。
+
+    N 只依赖返回值的类型结构，故输入域是有限类型集：{None, list, tuple(2), tuple(3),
+    tuple(1), bool, scalar}。对每个类型取代表元与边界样本，做 N(N(x))==N(x)。
+    """
+    sys.path.insert(0, SCRIPT_DIR)
+    import criteria_sv as _sv
+    N = _sv.normalize
+    samples = [None, [], ["a"], (["a"], []), (["a"], ["b"]),
+               (["a"], ["b"], {"k": 1}), (["a"],), bool(1), bool(0), "x", 0]
+    bad = []
+    for x in samples:
+        a, b = N(x), N(N(x))
+        if a != b:
+            bad.append(repr(x)[:30])
+    return {"samples": len(samples), "errors": ["N 幂等失败：%s" % s for s in bad]}
+
+
+def run(root):
+    state = json.loads(io.open(os.path.join(root, "state.json"), encoding="utf-8").read())
+    r1 = judge_reach(state)
+    r2 = judge_inv(state)
+    r3 = judge_normalize_idem()
+    errs = r2["errors"] + r3["errors"]
+    warns = r1.get("warns", []) + r2.get("warns", [])
+    return {"mu": r1, "nu": r2, "idem": r3, "errors": errs, "warns": warns}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=DEFAULT_ROOT)
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    r = run(a.root)
+    if a.json:
+        print(json.dumps(r, ensure_ascii=False, indent=2))
+    else:
+        print("μ/ν 算子判据（R151 P2）：")
+        print("  μ 可达（%d 步）：可达=%s；无入口声明状态=%s"
+              % (r["mu"]["mu_iters"], ",".join(r["mu"]["reachable"]),
+                 ",".join(r["mu"]["unreachable_declared"]) or "无"))
+        print("  ν 不变集（%d 步）：%s" % (r["nu"]["nu_iters"], ",".join(r["nu"]["invariant"])))
+        print("  N 幂等（%d 样本）：%s" % (r["idem"]["samples"],
+                                    "成立" if not r["idem"]["errors"] else "失败"))
+        for e in r.get("warns", []):
+            print("  ~ " + e)
+        for e in r["errors"]:
+            print("  ! " + e)
+    return 0 if not r["errors"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

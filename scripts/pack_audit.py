@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""pack_audit · 分发包可用性判据（PKA，R163）。
+
+## 为什么 PORT 不够
+
+PORT 证明的是「整份插件搬到别处仍能判」——它搬的是**作者仓的全量**（含 state）。
+真实交付比这更严：用户拿到的是一个 zip，里面**没有**作者的认知史，
+他要先 bootstrap 才能用。PORT 测不到这一段，因为 PORT 的副本带着作者的历史。
+
+## 四问（与 PORT 的 P1–P4 不重叠）
+
+  K1 引擎自足    包里没有 state，但门禁能给出判定（不是崩溃、不是悬空一片）
+  K2 首次接入    未初始化时只报一条"首次接入"，不是 57 条伪缺陷
+  K3 知识不丢    作者积累的认知条目以**投影**形式随包（知识字段保留、进度归零）
+  K4 观察态可失效 fresh 态 0 error 必须能被"超期未用"撤销——否则就是新装免检
+
+K4 是本判据的判别力核心。没有 K4，前三问可以靠"把判据降级"全部通过，
+而那种通过比失败更坏：它让"装了不用"看起来合规。
+
+## 实测基线（2026-12-07）
+
+  未初始化         rc=2 err=0     （57 → 0：三态判定修正后）
+  bootstrap        rc=0
+  初始化后         rc=0 err=0     （38 → 0：schema/data 分离 + 派生骨架）
+  投影条目         484 / 484
+  超期 30 天       rc=1 err=13    （fresh 观察态撤销）
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths as _P          # noqa: E402
+import pack as _PACK        # noqa: E402
+import port_audit as _PA    # noqa: E402  （复用源内容哈希，不另写一份）
+
+ENG = _P.ENGINE_ROOT
+# 与 PORT 共用同一枚递归切断标记：本判据内部要跑 3 次真门禁，而门禁里又会调
+# 本判据——不切断就是无限递归（PORT 首次接入时实测 SIGTERM 超时）。
+SELF_ENV = "COGNITION_PORT_SELFTEST_RUNNING"
+CACHE_REL = "archive/.pka-state.json"
+
+
+def _env(tmp):
+    env = dict(os.environ)
+    env["HOME"] = str(tmp / "fakehome")
+    env["USERPROFILE"] = str(tmp / "fakehome")
+    env[SELF_ENV] = "1"
+    for k in ("COGNITION_WORKSPACE", "COGNITION_SKILLS_ROOT"):
+        env.pop(k, None)
+    for k in list(env):
+        if k.startswith("COGNITION_PEER_"):
+            env.pop(k)
+    return env
+
+
+def _gate(cwd, env, timeout=600):
+    r = subprocess.run([sys.executable, "scripts/cognition_gate.py", "--json"],
+                       cwd=str(cwd), env=env, capture_output=True, timeout=timeout)
+    try:
+        d = json.loads(r.stdout.decode("utf-8", "replace"))
+    except Exception:
+        return {"rc": r.returncode, "err": -1,
+                "first": r.stderr.decode("utf-8", "replace")[-200:]}
+    return {"rc": r.returncode, "err": len(d.get("errors") or []),
+            "first": (d.get("errors") or [""])[0][:160]}
+
+
+def _project_count_ok():
+    """K3：包内投影条目数须等于原队列条目数（知识不丢）。"""
+    try:
+        src = json.loads((ENG / "references" / "harvest-queue.json")
+                         .read_text(encoding="utf-8"))
+        n_src = len(src.get("entries") or [])
+    except Exception:
+        return -1, -1
+    proj = _PACK.project_queue(ENG / "references" / "harvest-queue.json")
+    n_proj = len((proj or {}).get("entries") or [])
+    return n_src, n_proj
+
+
+def check_pack(root=None, force=False):
+    """PKA 判据本体。返回 (errors, rows, warns)。"""
+    errors, warns = [], []
+    if os.environ.get(SELF_ENV):
+        # 递归切断：本进程是"被 PKA 派出去跑的那次门禁"。不冒充已通过，
+        # 明确报"跳过"，否则"没跑"会被读成"跑了通过"。
+        return [], [{"item": "PKA", "level": "体检位", "doc": "通过",
+                     "guard": "退出/未通过 → EXIT=1",
+                     "note": "跳过（递归切断，%s=1）" % SELF_ENV}], []
+    key = _PA._src_hash()      # 键含源内容哈希：改源即重算，不复用旧结论
+    cache = ENG / CACHE_REL
+    if not force and key:
+        try:
+            c = json.loads(cache.read_text(encoding="utf-8"))
+            if c.get("key") == key:
+                return c["errors"], c["rows"], c["warns"]
+        except Exception:
+            pass
+    n_src, n_proj = _project_count_ok()
+    if n_src >= 0 and n_proj != n_src:
+        errors.append("PKA K3 知识投影丢条目：原 %d 条 / 投影 %d 条" % (n_src, n_proj))
+    zp, n_files, _sz, _sk, _proj = _PACK.build()
+    tmp = Path(tempfile.mkdtemp(prefix="cog_pka_"))
+    try:
+        with zipfile.ZipFile(zp) as z:
+            z.extractall(tmp)
+        pkg = tmp / "cognition"
+        (tmp / "fakehome").mkdir(exist_ok=True)
+        env = _env(tmp)
+        # 信封不得含状态（含了就说明"打包清单"漏了排除规则）
+        leaked = [p.name for p in pkg.rglob("*")
+                  if p.is_file() and p.name in ("state.json", ".cognition-init.json",
+                                                ".sink-ledger.json")]
+        if leaked:
+            errors.append("PKA 包内含状态文件：%s（打包清单漏了排除）"
+                          % ", ".join(sorted(set(leaked))[:3]))
+        pre = _gate(pkg, env)
+        # K2：未初始化须"一条指引 + 零伪缺陷"，判据是 rc==2 且 err==0
+        if pre["rc"] != 2 or pre["err"] != 0:
+            errors.append("PKA K2 首次接入不干净：rc=%s err=%s（应 rc=2 err=0）%s"
+                          % (pre["rc"], pre["err"], pre["first"]))
+        rb = subprocess.run([sys.executable, "scripts/bootstrap.py", "--state", "."],
+                            cwd=str(pkg), env=env, capture_output=True, timeout=300)
+        if rb.returncode != 0:
+            errors.append("PKA K2 bootstrap 失败 rc=%s：%s"
+                          % (rb.returncode, rb.stderr.decode("utf-8", "replace")[-160:]))
+        post = _gate(pkg, env)
+        if post["rc"] != 0 or post["err"] != 0:
+            errors.append("PKA K1 初始化后仍有缺口：rc=%s err=%s%s"
+                          % (post["rc"], post["err"],
+                             ("（首条：%s）" % post["first"]) if post["err"] else ""))
+        # K4：观察态必须可失效。把 mark 拨到 30 天前，重判须转红。
+        stale = _age_gate(pkg, env, days=30)
+        if stale["rc"] == 0 or stale["err"] < 1:
+            errors.append("PKA K4 fresh 观察态不可失效：超期 30 天仍 rc=%s err=%s"
+                          "——新装免检，比直接判红更坏" % (stale["rc"], stale["err"]))
+        rows = [{"item": "PKA", "level": "体检位",
+                 "doc": "通过" if not errors else "未通过",
+                 "guard": "包内含状态 / 首接不干净 / 知识丢条 / 超期不转红 → EXIT=1",
+                 "note": "包 %d 文件·%d B｜首接 rc=%s err=%s｜初始化后 rc=%s err=%s｜"
+                         "投影 %d/%d｜超期30天 rc=%s err=%s"
+                         % (n_files, zp.stat().st_size, pre["rc"], pre["err"],
+                            post["rc"], post["err"], n_proj, n_src,
+                            stale["rc"], stale["err"])}]
+        if key:
+            try:
+                cache.write_text(json.dumps({"key": key, "errors": errors,
+                                             "rows": rows, "warns": warns},
+                                            ensure_ascii=False, indent=1),
+                                 encoding="utf-8")
+            except OSError:
+                pass
+        return errors, rows, warns
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _age_gate(pkg, env, days):
+    """把 initialized_at 拨到 N 天前再跑一次门禁（只读改写 mark，副本内无副作用）。"""
+    mark = pkg / ".cognition-init.json"
+    try:
+        d = json.loads(mark.read_text(encoding="utf-8"))
+    except Exception:
+        return {"rc": -1, "err": -1}
+    old = d.get("initialized_at")
+    d["initialized_at"] = (datetime.now(timezone.utc)
+                           - timedelta(days=days)).isoformat(timespec="seconds")
+    mark.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    out = _gate(pkg, env)
+    if old:
+        d["initialized_at"] = old
+        mark.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
+def selftest():
+    """判别力：投影必须保留知识、剥离进度；包内不得含状态。"""
+    bad = 0
+    src = ENG / "references" / "harvest-queue.json"
+    p = _PACK.project_queue(src)
+    if not p or not p.get("entries"):
+        print("  %-24s → FAIL（投影为空）" % "投影非空")
+        bad += 1
+    else:
+        e = p["entries"][0]
+        if "text" not in e:
+            print("  %-24s → FAIL（知识字段 text 丢失）" % "知识保留")
+            bad += 1
+        elif e.get("status") != "baseline":
+            print("  %-24s → FAIL（进度未归零：status=%r）" % ("进度归零", e.get("status")))
+            bad += 1
+        else:
+            print("  %-24s → OK（文字在、进度归零）" % "知识/进度分离")
+    print("结论：%s 分发包判据有判别力" % ("PASS" if bad == 0 else "FAIL %d 项" % bad))
+    return bad
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="分发包可用性判据（PKA）")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        raise SystemExit(selftest())
+    e, r, w = check_pack()
+    for row in r:
+        print("%-5s %s" % (row["item"], row["note"]))
+    for x in e:
+        print("  ERROR", x)
+    print("结论：%s" % ("PASS" if not e else "FAIL %d 项" % len(e)))
+    raise SystemExit(0 if not e else 1)

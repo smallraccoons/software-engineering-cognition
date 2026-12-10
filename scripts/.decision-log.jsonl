@@ -1,0 +1,1 @@
+{"ts": "2026-12-07T15:20:48", "ctx": "SKILL 余量 7.76% < target 10%，下沉器报 sink_no_candidate（5 节 BLOCKED）", "candidates": ["A 把 target_pct 10 降到 7 让判据变绿", "B 保留红，改 gate 判据输入为软引用解耦", "C 直接删机制条款腾空间"], "pick": "B", "reject": {"A": "降阈值=造假达标，缺陷量未变只是不再被看见", "C": "删机制条款属 human_veto，且会断落位锚"}, "outcome": "pending（本轮只建控制器与判据，结构解耦未做）", "kind": "capacity"}

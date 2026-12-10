@@ -1,0 +1,33 @@
+# P0 (R196) · 分发边界：认知本体入库，私存/真实项目/运行态/依赖排除
+# 原则（R195 C-162）：公开源仓容纳机制与判据；真实项目正文、私存别名、个人数据不进版本库。
+
+# 依赖与编译产物（可由 npm install / build 重建）
+node_modules/
+dist/npm-plugin/*/node_modules/
+dist/npm-plugin/*/*.tgz
+*.tgz
+__pycache__/
+*.pyc
+
+# 私存别名表（脱敏映射，pack.py 投影已排除，版本库同样不收）
+archive/.project-alias.json
+**/.project-alias.json
+
+# 真实项目认知正文（四域吸收源，含招投标/游戏/零碳货运原文；机制已提炼进主仓，正文不外流）
+bid-tech-proposal/archive/
+game/archive/
+招投标/archive/
+
+# 运行态信号与调用留痕（每次会话产生，非认知本体）
+.workbuddy/cognition-signals.json
+.workbuddy/mcp-calls.jsonl
+cognition-signals.json
+
+# 备份套娃（R175 治理产物，非认知本体）
+archive/.bak_*/
+archive/.rollback/
+archive/.snap/
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db

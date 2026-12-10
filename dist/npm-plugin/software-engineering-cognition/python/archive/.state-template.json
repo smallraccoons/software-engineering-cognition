@@ -1,0 +1,103 @@
+{
+ "schema": "cognition-state-v1",
+ "states": {
+  "candidate": "候选·观察（计数<3 或触发条件未满足）",
+  "evaluation": "转正式评估（计数>=3 且进入 R301 三阶段）",
+  "formal_l1": "正式软件域条款（SKILL.md L1）",
+  "formal_l2": "正式通用律（references/28 L2）",
+  "deprecation_eval": "废弃评估（29 §一 四类理由之一）",
+  "retired": "已退役（R2 裁定，append-only）"
+ },
+ "transitions": [
+  {
+   "from": "candidate",
+   "to": "evaluation",
+   "trigger": "count>=3 AND observation_complete AND mechanism_satisfied AND three_effective_practices AND decision_diff_pointer_complete",
+   "judge": "AUTO",
+   "status": "ACTIVE_R41",
+   "note": "【R41 用户裁定】满足规则机制的流程和认知在三轮有效实践（效果可结构化评价）观察后自动晋级到评估态；机械可判四条件齐备即触发，无需逐轮 MANUAL 裁定；须在实践签收阶段标注（auto_promotion_signoff）。三轮指 count>=3 且 decision_diffs>=3 条均带 type/evidence/pointer；规则机制指 gate_consumer 非 null + 机制四环（声明→检测→消费→执行）可执行。"
+  },
+  {
+   "from": "candidate",
+   "to": "evaluation",
+   "trigger": "count>=3 AND observation_complete",
+   "judge": "MANUAL",
+   "status": "LEGACY_R41",
+   "note": "【R41 前的旧通道，保留作历史】原手动裁定入口不删；与 ACTIVE_R41 自动通道并存，脚本不因旧通道存在而代判 formal。"
+  },
+  {
+   "from": "evaluation",
+   "to": "formal_l1",
+   "trigger": "R301_stage1_PASS AND stage2_PASS AND stage3_PASS AND R2_signoff",
+   "judge": "MANUAL",
+   "note": "任一阶段 FAIL 的处置见 transition_fail_policy"
+  },
+  {
+   "from": "evaluation",
+   "to": "candidate",
+   "trigger": "R301_ANY_STAGE_FAIL",
+   "judge": "MANUAL",
+   "status": "RETIRED_R29",
+   "note": "【已废止·X15 R2裁定】原 29 §一.3 误迁；FAIL 改为评估态内修正复判，计数保留，不退回候选。原文保留作历史，见 29 §四补正-1"
+  },
+  {
+   "from": "evaluation",
+   "to": "evaluation",
+   "trigger": "R301_ANY_STAGE_FAIL",
+   "judge": "MANUAL",
+   "status": "ACTIVE_R29",
+   "note": "【X15 R2裁定采B方】FAIL→评估态内修正→复判，计数保留；M-05/R156/R197/R198 同构；见 29 §四补正-1"
+  },
+  {
+   "from": "candidate",
+   "to": "deprecation_eval",
+   "trigger": "no_effective_reuse_2_rounds AND no_pending_reason AND trigger_condition_gone",
+   "judge": "MANUAL",
+   "status": "AMENDED_R29",
+   "note": "29 §四补正-2：原'count_unchanged'改为'无有效复用'并附决策差异证据；三条件守卫不变；基线63.6%通过"
+  },
+  {
+   "from": "deprecation_eval",
+   "to": "retired",
+   "trigger": "R2_signoff",
+   "judge": "MANUAL",
+   "note": "退役不删原文"
+  }
+ ],
+ "transition_fail_policy": {
+  "authority_text": "29 §一.3 原句：任一阶段失败退回候选（R29 判为误迁，标注废止不删）",
+  "precedent_text": "M-05：阶段②③ FAIL → 评估态内修正 → 复判 PASS，未退回候选",
+  "status": "RESOLVED_R2_B",
+  "resolved_by": "用户 2026-11-25 R2 裁定：采 B 方并 append 补正 29 §一.3",
+  "audit_R27": "三源联合审计判定 A 方为误迁：游戏域 R301 原文只有失败信号定义无状态回退；R156/R197/R198 全部为评估态内修正保计数；A 方与 29 §一.4 及本文件 count_monotonic_warning 自相矛盾。详见 bidsale/docs/ops/X15联合审计与R301阶段一二正式裁定-R27-v1.0.md",
+  "resolution_R29": "采 B 方：FAIL→评估态内修正复判、计数保留；落点 29 §四补正-1 + contradictions X15 消融登记 + transitions 两条迁移更新。X15 消融，不代判",
+  "note": "R2 已裁定统一口径；脚本只校验状态一致性，不代判个案 FAIL 处置"
+ },
+ "policy": {
+  "formal_state_requires_consumer": "状态 formal_l1/formal_l2 必须有 gate_consumer 非 null；否则判红（A2 触发≠消费）",
+  "evaluation_state_requires_r301": "状态 evaluation 必须有 r301 三字段；否则判红",
+  "authority_ref_must_exist": "每个对象的 authority_ref 指针必须指向实际存在的文件",
+  "count_monotonic_warning": "候选状态 count 从 2/3 降为 1/3 属异常，WARN",
+  "no_auto_promote": "【作用域已正名 R49】仅禁止脚本自动晋级到 formal_l1/formal_l2（R301+R2 MANUAL 专属）；candidate→evaluation 的自动晋级由 auto_promotion_R41 显式授权，二者不矛盾。脚本不代判 R301 真伪与 R2 签收（M7/X7）",
+  "effective_reuse_required": "R29 29 §四补正-2：废弃触发用'连续2轮无有效复用'非'计数不变'；有效复用＝真实决策点援引并产生可观测决策差异(拦下/修正/拒绝/改写)，形式复述不计",
+  "decision_diff_pointer_required": "R29 新增判据：每次计数变更须附决策差异指针(决策差异类型+可复跑证据落点)；基线 _baseline_effective_reuse.py 同段口径 11样本/7合法/63.6%>50%通过",
+  "auto_promotion_R41": {
+   "authority": "用户 2026-11-25 裁定：满足规则机制的流程和认知可在三轮有效实践观察后自动晋级，须在实践签收阶段标注",
+   "applies_to": "candidate→evaluation ONLY",
+   "precondition_all": [
+    "count>=3",
+    "mechanism_satisfied: gate_consumer 非 null 且机制四环(声明/检测/消费/执行)脚本可执行",
+    "three_effective_practices: decision_diffs 至少3条且每条带 type + evidence + pointer",
+    "structured_evaluable: 每条实践的效果可用结构化字段裁定(如正/负样本判红数、覆盖率、守恒等式)"
+   ],
+   "signoff_required": "晋级后须在 references/signoffs/AUTO-自动晋级签收台账.md 标注(对象id/触发轮次/三条件证据指针/签收人)；缺标注 WARN，不自动判红——签收属 MANUAL",
+   "hard_guard_no_auto_formal": "自动晋级不得穿透到 formal_l1/formal_l2；转正仍须 R301 stage1/2/3 全 PASS + R2_signoff(MANUAL)。脚本发现 auto_promotion 直达 formal 即判红",
+   "fail_policy": "三轮未齐或机制不满足则维持 candidate，不降级、不清零（沿用 X15 R2 裁定 B 方）",
+   "judge_boundary": "脚本只判前置四条件与签收标注在场，不代判 R301 真伪、不代签 R2（M7/X7）"
+  },
+  "self_reference_hard": false,
+  "g31_unregistered_hard": false,
+  "ct_taxonomy_hard": false
+ },
+ "note": "状态机模板（引擎资产）：定义 state 轴上的状态、合法迁移与策略。objects 是**数据**，由项目自己长；骨架由 bootstrap 生成为空列表。R163 分出模板的原因：state.json 原先把 schema 与 data 混在一份文件里，新装插件只能\"没有 state.json\"或\"带着作者的 12 个对象\"二选一。 R163：三个 hard 开关在本模板中为 **False**——\"要不要把某项判据升为硬门禁\"是项目自己的裁定（原仓由 R50/R51 裁定为 True），不能被模板继承。继承的后果是新装插件替新用户做了判定强度决定，且他不知道自己被硬判了。"
+}

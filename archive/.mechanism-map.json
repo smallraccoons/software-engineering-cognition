@@ -1,0 +1,662 @@
+{
+ "schema": {
+  "required": [
+   "id",
+   "family",
+   "cell",
+   "cell_declared",
+   "cell_by",
+   "problem",
+   "aliases",
+   "transfer",
+   "solutions",
+   "members",
+   "members_by"
+  ],
+  "rules": [
+   "members ≥2 才算有判据实现",
+   "cell 由 members 派生",
+   "aliases ≥2 且至少 1 个非字面派生",
+   "transfer 须含不可迁移边界"
+  ]
+ },
+ "_why": "跨域检索的统一语言＝(对象×关系) 格 + 机制族名 + 别名集，**不用症状词**。R156 实测：检索『膨胀/预算/LOD/流式/裁剪』全部命中不到《人物志》里已有的『压缩态主文件/生成器派生/分卷冷存/家族上限』——症状词与机制名不在同一层，词表交集为空。故检索键必须是格，词只作别名。",
+ "_law": "MM 机制命名律：可迁移机制须同时具备 ①稳定族名 ②格坐标 ③别名集 ④迁移边界（可迁移/不可迁移）。缺任一项＝匿名机制，跨域去重必然失效，每域从 0 重造。匿名化是实例泄漏的镜像：实例化绑死具体宿主，匿名化让同一机制在各域各起一名。",
+ "entries": [
+  {
+   "id": "MM-01",
+   "family": "家族上限",
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "problem": "判据/规则条数随轮次单调增长，同一原则被拆成几十个实例条款",
+   "aliases": [
+    "编号膨胀",
+    "规则膨胀",
+    "词表实例冒充规则",
+    "条款爆炸",
+    "家族视图"
+   ],
+   "solutions": [
+    {
+     "where": "floating_mirror v1.2.323",
+     "what": "51 条 C 实为 4 条原则实例 → 家族视图",
+     "mech": "CAP-SUB(4)"
+    },
+    {
+     "where": "floating_mirror v1.2.325",
+     "what": "归并后仍按总数报膨胀 → 减法不被识别即放弃减法",
+     "mech": "CAP-SUB(4) 记账"
+    },
+    {
+     "where": "本插件",
+     "what": "G2 单族上限 12；CRITERION×CONTAIN 实测 16 即报膨胀",
+     "mech": "CAP-SUB(4)"
+    }
+   ],
+   "transfer": {
+    "可迁移": "上限是格内计数，与领域无关；超限判据只看数量不听解释",
+    "不可迁移": "格划分本身依赖各域对象本体，不能跨域照搬"
+   },
+   "members": [],
+   "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口）",
+   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_declared": [
+    "CRITERION",
+    "CONTAIN"
+   ]
+  },
+  {
+   "id": "MM-02",
+   "family": "分段预算",
+   "cell": [
+    "CAPACITY",
+    "ALIGN"
+   ],
+   "problem": "只有一个硬上限 → 发现时已贴线，只能外科手术",
+   "aliases": [
+    "载荷超限",
+    "余量告急",
+    "预算",
+    "软引用预算",
+    "draw call 预算"
+   ],
+   "solutions": [
+    {
+     "where": "floating_mirror 流式六条",
+     "what": "理想需求/实际驻留分离；不同资产完成条件不同；稳定性看驻留·积压·延迟·峰值·收敛",
+     "mech": "分段阈值"
+    },
+    {
+     "where": "本插件 budget_governor",
+     "what": "cap/soft/hard 三段独立阈值，不共用一套；速率用可读载荷口径",
+     "mech": "CAP-SUB(1)"
+    }
+   ],
+   "transfer": {
+    "可迁移": "分段与滞回（不可见≠不需要）是通用的；速率须用与缺陷同量纲的口径",
+    "不可迁移": "具体阈值依赖介质（显存/磁盘/上下文窗口）"
+   },
+   "members": [
+    "check_references_budget"
+   ],
+   "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口）",
+   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_declared": [
+    "CAPACITY",
+    "CONTAIN"
+   ]
+  },
+  {
+   "id": "MM-03",
+   "family": "软引用解耦",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "problem": "判据输入绑死在某一处正文/资产上，改写或迁移即断链",
+   "aliases": [
+    "硬引用",
+    "结构耦合",
+    "正文即契约",
+    "措辞即契约",
+    "指针断链"
+   ],
+   "solutions": [
+    {
+     "where": "UE TSoftObjectPtr",
+     "what": "硬引用必连带加载、链条长是体积失控主因 → 软引用+按需解析",
+     "mech": "CAP-SUB(2)"
+    },
+    {
+     "where": "本插件 R156",
+     "what": "gate 三判据从 SKILL 正文改读 gate-spec 三态（spec/inline/none），inline 即报硬引用",
+     "mech": "CAP-SUB(3)"
+    }
+   ],
+   "transfer": {
+    "可迁移": "软引用代价＝首次延迟+可能断链，故必须配『指针可解析』门禁；无门禁的软引用等于丢失",
+    "不可迁移": "解析链的回落顺序（env>sibling>layout>home）依介质而定"
+   },
+   "members": [
+    "check_landing_link",
+    "check_landing_forms"
+   ],
+   "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口） +R160：锚点须是 id 不是散文位置——与 check_landing_link 同族（硬引用换锚点）",
+   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_declared": [
+    "CRITERION",
+    "REFER"
+   ]
+  },
+  {
+   "id": "MM-04",
+   "family": "生成器派生",
+   "cell": [
+    "CRITERION",
+    "ALIGN"
+   ],
+   "problem": "同一内容有『真相源』与『呈现副本』两份，改副本不回源 → 双向漂移",
+   "aliases": [
+    "派生层手改",
+    "两份真相",
+    "文档与代码不一致",
+    "重复维护",
+    "数据表生成"
+   ],
+   "solutions": [
+    {
+     "where": "floating_mirror",
+     "what": "配置/数据表由脚本生成，产出物禁手改，反馈回流配置",
+     "mech": "CAP-SUB(2)"
+    },
+    {
+     "where": "本插件 skill_gen.py",
+     "what": "SKILL 的 GEN 区块由 gate-spec 渲染；gate 判漂移即红（EXIT=1）",
+     "mech": "CAP-SUB(2) 消费边"
+    }
+   ],
+   "transfer": {
+    "可迁移": "派生必须有『漂移判据』，否则生成器是可选项、手改是默认项",
+    "不可迁移": "渲染粒度（整块/整页/整文件）由人工可读性决定"
+   },
+   "members": [
+    "check_generated_block"
+   ],
+   "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口）",
+   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_declared": [
+    "OBJ",
+    "ALIGN"
+   ]
+  },
+  {
+   "id": "MM-05",
+   "family": "冷热分层",
+   "cell": [
+    "CAPACITY",
+    "CONSERVE"
+   ],
+   "problem": "历史越长体积越大，删了怕丢、留着占额",
+   "aliases": [
+    "分卷冷存",
+    "轮转",
+    "归档",
+    "只加不减",
+    "append-only 膨胀"
+   ],
+   "solutions": [
+    {
+     "where": "floating_mirror R17",
+     "what": "三层渐进披露：摘要压缩态 + 详情分卷 + 原则层索引",
+     "mech": "CAP-SUB(3)"
+    },
+    {
+     "where": "本插件",
+     "what": "references 轮转 + archive 冷存 + 台账 append-only；迁移须守恒+回滚锚+回读",
+     "mech": "CAP-SUB(3)"
+    }
+   ],
+   "transfer": {
+    "可迁移": "迁移不计入减法；只有回收（可逆幂等）算真减法",
+    "不可迁移": "保留轮次数依赖检索习惯"
+   },
+   "members": [
+    "check_capacity_governance",
+    "check_reduce_audit"
+   ],
+   "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口）",
+   "cell_by": "human:R160（旧声明 LEDGER×CONSERVE 与两条成员(容量治理控制器/减法轮审计)实际所在格 CAPACITY×CONSERVE 均不符；R159 已实测并报出，R160 按实现重述，旧值留 declared_legacy）",
+   "cell_declared": [
+    "CAPACITY",
+    "CONSERVE"
+   ],
+   "cell_declared_legacy": [
+    "LEDGER",
+    "CONSERVE"
+   ]
+  },
+  {
+   "id": "MM-06",
+   "family": "射程声明",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "problem": "判据只判它扫得到的东西，扫不到的形态静默通过",
+   "aliases": [
+    "射程外通过",
+    "全绿但交付不合格",
+    "前置条件排除缺陷形态",
+    "作用域漏报"
+   ],
+   "solutions": [
+    {
+     "where": "floating_mirror R102",
+     "what": "97 个无锚节全绿而有 40 处重复 → 判据须声明扫描对象全集",
+     "mech": "S 全集声明"
+    },
+    {
+     "where": "本插件",
+     "what": "SC 每条判据声明 universe；CT 扩射程暴露未登记判据；任何排除都报数",
+     "mech": "S 全集声明"
+    }
+   ],
+   "transfer": {
+    "可迁移": "『全绿+自证全过』证明不了没写进 BAD 样本的形态",
+    "不可迁移": "全集怎么取依赖各域 AST/清单能力"
+   },
+   "members": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_scope_split"
+   ],
+   "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口） +R161：解析根须等于载体归属根——与 check_scope 同属 R-RULE-02（射程＝作用域的全集）",
+   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_declared": [
+    "CRITERION",
+    "COVER"
+   ]
+  },
+  {
+   "id": "MM-07",
+   "family": "格坐标检索",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "problem": "同一机制在不同域各起一名，跨域去重失效，每域从 0 重造",
+   "aliases": [
+    "检索失败",
+    "重复造轮子",
+    "匿名机制",
+    "统一语言",
+    "跨域跃迁"
+   ],
+   "solutions": [
+    {
+     "where": "本插件 R156",
+     "what": "检索键改用 (对象×关系) 格，词只作别名；沉淀须带 cell+family+transfer",
+     "mech": "MM 机制命名律"
+    }
+   ],
+   "transfer": {
+    "可迁移": "格是公共本体（J=⟨S,O,R,V⟩），换域只需扩展对象与关系取值域",
+    "不可迁移": "别名集必须逐域累积，不能指望一次性建全"
+   },
+   "members": [
+    "check_mechanism_map",
+    "check_naming_lint"
+   ],
+   "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口） +R160：族名是检索键——与 check_mechanism_map 同族（五要素/别名集/迁移边界）",
+   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_declared": [
+    "FACT",
+    "ALIGN"
+   ]
+  },
+  {
+   "id": "MM-08",
+   "family": "判据自指体检",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "cell_declared": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "判据改造别的对象，却从不体检自己：判据量不自报、凭据可事后补、射程由自己的过滤条件推导、判据异常时静默吞成通过。于是判据自身一错，产出的是最危险的假发现——带着门禁签字的错。",
+   "aliases": [
+    "判据的判据",
+    "元判据",
+    "判据自检",
+    "自指体检",
+    "判据质量体检"
+   ],
+   "transfer": {
+    "可迁移": "任何『规则/判据/检查器』体系都可自指检查四件事：量是否声明、凭据是否可复算、射程是否来自声明而非实现、异常路径是否出声。",
+    "不可迁移": "体检项的具体形态来自本域已复现的缺陷（CJK 正则缺量词、射程排除自身、凭据事后补写），换域须重列清单，不能照搬条目。"
+   },
+   "solutions": [
+    {
+     "where": "本插件 R159",
+     "what": "family 覆盖只按判据算后，才第一次能问『每条判据属哪个族』；此前 54/63 从未被判据侧体检",
+     "mech": "ML"
+    },
+    {
+     "where": "本插件 R159",
+     "what": "naming_lint 的 CJK 正则缺 + 号，把 9 条判据全判异质——判据自身缺陷产出假发现",
+     "mech": "NL"
+    }
+   ],
+   "members": [
+    "check_judge_quantum",
+    "check_trigger_receipt",
+    "check_scope",
+    "check_family_members",
+    "check_origin",
+    "check_silence_and_fail_open"
+   ],
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）"
+  },
+  {
+   "id": "MM-09",
+   "family": "全集对账",
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "cell_declared": [
+    "LEDGER",
+    "COVER"
+   ],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "台账/登记声称「已覆盖」，但分母取自台账自己的清单而不是真实全集；差额既不被要求解释，也不被要求为零。覆盖率高只是「清单自己数自己」。",
+   "aliases": [
+    "分母对全集",
+    "覆盖对账",
+    "全覆盖核对",
+    "差额须解释",
+    "台账完备性"
+   ],
+   "transfer": {
+    "可迁移": "任何覆盖率声称都可对账三步：分母是否等于全集、差额是否每条有解释、解释是否可机检。",
+    "不可迁移": "全集的界定依赖各域对象本体（判据全集 / 轮次全集 / 边全集），不能跨域套用同一张清单。"
+   },
+   "solutions": [
+    {
+     "where": "本插件 R137",
+     "what": "五类登记齐不齐原按台账自身字段判，改为按轮次全集差分",
+     "mech": "CL"
+    }
+   ],
+   "members": [
+    "check_joint_reviews",
+    "check_audit_log",
+    "check_growth_escalation",
+    "check_growth_ledger",
+    "cogledger.py#check_layers"
+   ],
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）"
+  },
+  {
+   "id": "MM-10",
+   "family": "消费守卫",
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "cell_declared": [
+    "OBJ",
+    "REFER"
+   ],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "对象被声明、登记、落位之后，没有任何消费点使用它；声明本身被当成了成果。通道建了、触发点没接，等于没建。",
+   "aliases": [
+    "死对象检测",
+    "声明未消费",
+    "消费边在场",
+    "落位消费对账",
+    "未使用登记",
+    "执行载体",
+    "域交付替代",
+    "只吸收认知未替执行"
+   ],
+   "transfer": {
+    "可迁移": "任何『声明-消费』结构都能判：声明侧有指针不等于消费侧有读取；须在消费侧找到可执行读取点，且能指出消费后行为有何差异。",
+    "不可迁移": "消费点的形态依赖宿主（hook 事件、门禁注册、CLI 调用），跨域只能验『有读取』，不能验『读得对』。"
+   },
+   "solutions": [
+    {
+     "where": "本插件 R155",
+     "what": "58 条落位中被判据消费 0 条；仅代码提及 4 条",
+     "mech": "LC"
+    },
+    {
+     "where": "R158→R159",
+     "what": "触发边修复：harvest 落位接上可解析门禁，找到 5 条散文锚点",
+     "mech": "LF"
+    },
+    {
+     "where": "本插件 R184",
+     "what": "四个源插件只被吸收认知机制、域交付与 D1–D12 仍须各自加载 → 改为参数化闭包引擎 + 四份域规格",
+     "mech": "MM-10：声明的认知无消费载体"
+    }
+   ],
+   "members": [
+    "check_promoted_principles",
+    "check_a4_self_audit",
+    "check_signal_consumption",
+    "index_audit.py#check_landing_consume",
+    "check_landing_link",
+    "check_closure_domains"
+   ],
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R184 四域交付替代：声明的认知无执行载体，正是消费守卫缺陷 +R184 四域替代（declared→consumed）"
+  },
+  {
+   "id": "MM-11",
+   "family": "迁移边闭合",
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "cell_declared": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "状态/资格迁移只声明了边，边两端不是可解析实体，也没有 feeder 与检测位；于是迁移可以任意发生，越界迁移无人拦，「晋级」只是一个词。",
+   "aliases": [
+    "迁移边可解析",
+    "状态边闭合",
+    "边两端在场",
+    "晋级退役边",
+    "越界迁移"
+   ],
+   "transfer": {
+    "可迁移": "任何状态机/生命周期都能判：边的两端可解析、进入该边有 feeder、边被违反时有检测位。三件缺一即边是装饰。",
+    "不可迁移": "状态与边名是各域本体（候选/正式/退役、待核/已验/冻结），不可跨域复用；只能复用三件套的检查形态。"
+   },
+   "solutions": [
+    {
+     "where": "本插件 R57",
+     "what": "晋级/退役边须有可机检 feeder 与检测位；真伪仍留人工裁定",
+     "mech": "TE/RE"
+    },
+    {
+     "where": "本插件 R41",
+     "what": "AUTO→formal 穿透判红，独立实现不复用主判据",
+     "mech": "NAF"
+    }
+   ],
+   "members": [
+    "check_transition_edges",
+    "check_retirement_edges",
+    "check_layer_ops_hard",
+    "evolution_signal.py#check_no_auto_formal",
+    "check_source_coverage"
+   ],
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R161：迁移的分子＝非默认源条目占比。自证环只证明抓得住自己犯的错；跃迁环要求同一机制在新宿主仍成立，其可测量入口就是「认知来自几个源」"
+  },
+  {
+   "id": "MM-12",
+   "family": "入口落盘",
+   "cell": [
+    "LEDGER",
+    "CONTAIN"
+   ],
+   "cell_declared": [
+    "LEDGER",
+    "CONTAIN"
+   ],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "判定在下游做，入口不落载体；下游必须重新判定一遍，而重判必然分叉。实测同一条目在入口与下游的判定一致率只有 34%——不是执行者粗心，是接口把定位信息压成了计数。",
+   "aliases": [
+    "入口载体",
+    "写入处判定",
+    "入口归因",
+    "产生处判定",
+    "落盘前置"
+   ],
+   "transfer": {
+    "可迁移": "任何写入入口都能判：入口处必须落齐下游所需的全部字段（含定位信息），缺一即拒写；否则下游重判是必然，不是失误。",
+    "不可迁移": "必填字段集依赖下游要什么，换域须重新推导；不能照搬字段名。"
+   },
+   "solutions": [
+    {
+     "where": "本插件 R152",
+     "what": "DECIDED_FIELDS 缺失=判定无载体；判据双源一致率 34%",
+     "mech": "IC"
+    },
+    {
+     "where": "本插件 R159",
+     "what": "20 个真相源受管 11/20；角色决定要求（config 有写入器才是缺陷）",
+     "mech": "WO"
+    }
+   ],
+   "members": [
+    "check_intake_carrier",
+    "ledger_append.py#check_attribution",
+    "check_review_carrier",
+    "check_assert_bind",
+    "check_role_guard",
+    "check_write_points"
+   ],
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）"
+  },
+  {
+   "id": "MM-13",
+   "family": "双表征互证",
+   "cell": [
+    "CRITERION",
+    "ALIGN"
+   ],
+   "cell_declared": [
+    "CRITERION",
+    "ALIGN"
+   ],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "同一个量存在两种表征（声明 vs 实现、派生 vs 手填、声称 vs 明细），不一致时没有任何东西去比对。两套表征各自自洽，合起来就是错的。",
+   "aliases": [
+    "双源互证",
+    "声明实现对账",
+    "派生与手填互证",
+    "契约实现双源",
+    "声称与明细"
+   ],
+   "transfer": {
+    "可迁移": "任何『一处声明、另一处实现』的结构都可互证：把两侧取成同一物理量，不一致即判红；两侧都自洽不等于两侧一致。",
+    "不可迁移": "『同一物理量』的界定依赖域语义（cell 坐标 / 算子集 / 编号明细），跨域须重定对齐关系。"
+   },
+   "solutions": [
+    {
+     "where": "本插件 R159",
+     "what": "7 族 cell 中 6 族手填值与实现判据实际格不符——两侧从未比对",
+     "mech": "ML"
+    },
+    {
+     "where": "本插件 R155",
+     "what": "operators 声明 null 而实现已用 6 种关系算子",
+     "mech": "OP"
+    }
+   ],
+   "members": [
+    "check_generated_block",
+    "index_audit.py#check_operators",
+    "check_semantic_drift",
+    "cogledger.py#check_cross",
+    "ledger_append.py#check_numbers",
+    "check_skill_distribution"
+   ],
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R160：源与派生两侧哈希对账——MM-13 在分发层的落地（此前 verify 只测目标端一侧）"
+  },
+  {
+   "id": "MM-14",
+   "family": "守恒对账",
+   "cell": [
+    "CRITERION",
+    "CONSERVE"
+   ],
+   "cell_declared": [
+    "CRITERION",
+    "CONSERVE"
+   ],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "增删改之后，入＝出＋存 的守恒式无人核算；差额被当作「迁移」处理掉，于是丢失被记成搬运，减法永远做不成。",
+   "aliases": [
+    "守恒式",
+    "入出对账",
+    "知识守恒",
+    "数量守恒",
+    "差额为零"
+   ],
+   "transfer": {
+    "可迁移": "任何增减动作都能核守恒：入、出、存三个量里取两个，第三个必须由等式给出；差额非零时须逐条解释，解释须可机检。",
+    "不可迁移": "『同一知识/同一容量』的识别依赖域（机制是否同一条、判据是否同一条），跨域不可照搬相等判定。"
+   },
+   "solutions": [
+    {
+     "where": "floating_mirror v1.2.325",
+     "what": "归并后仍按总数报膨胀 → 减法不被识别即放弃减法",
+     "mech": "CAP-SUB(4)"
+    },
+    {
+     "where": "本插件 R159",
+     "what": "references 净增却报 −6,275 B：窗口跨轮，守恒式未对齐窗口",
+     "mech": "RA"
+    }
+   ],
+   "members": [
+    "check_skill_exit_conservation",
+    "check_capacity_governance",
+    "check_reduce_audit",
+    "check_specimens",
+    "cogledger.py#check_source_scope"
+   ],
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）"
+  }
+ ],
+ "used_cells": {
+  "CAP-SUB(1) 分段预算": [
+   "CAPACITY",
+   "ALIGN"
+  ],
+  "CAP-SUB(2) 生成器派生": [
+   "CRITERION",
+   "ALIGN"
+  ],
+  "CAP-SUB(3) 压缩态+冷存": [
+   "CAPACITY",
+   "CONSERVE"
+  ],
+  "CAP-SUB(4) 家族上限": [
+   "CRITERION",
+   "CONTAIN"
+  ]
+ },
+ "role": "authoritative"
+}

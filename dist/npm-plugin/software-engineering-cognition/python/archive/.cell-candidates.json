@@ -1,0 +1,894 @@
+{
+ "version": 1,
+ "cells": [
+  {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "n_criteria": 16,
+   "evidence": [
+    "check_metacognitions",
+    "check_process_gates",
+    "check_status_axis",
+    "check_role_guard",
+    "check_cognition_ledger",
+    "check_assert_bind",
+    "check_addr_law",
+    "check_legacy_coverage",
+    "check_spaces",
+    "check_scope",
+    "check_hardcode",
+    "cogledger.py#check_consumption",
+    "cogledger.py#check_term",
+    "cogledger.py#check_exit",
+    "index_audit.py#check_operators",
+    "evolution_signal.py#check_no_auto_formal"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_metacognitions",
+     "desc": "元认知声明在场"
+    },
+    {
+     "criterion": "check_process_gates",
+     "desc": "过程门禁声明在场"
+    },
+    {
+     "criterion": "check_status_axis",
+     "desc": "E/rho 轴声明在场"
+    },
+    {
+     "criterion": "check_role_guard",
+     "desc": "R99 AΩ 自我守护律载体在场自检（六要素/双向指针/钩子句；不判命题真伪，WARN 体检位）"
+    },
+    {
+     "criterion": "check_cognition_ledger",
+     "desc": "R137 认知台账体检位：三轨统一对象模型后的四判据（消费/期限/出口/跨轨）；只消费 cogledger 判定，已证伪项硬判红、未证明项 WARN"
+    },
+    {
+     "criterion": "check_assert_bind",
+     "desc": "R138 断言-载体绑定：文档声称的经验证/负样本数，必须在 negatives 等载体侧存在；零命中判 SKIP 并做活性自检（防射程为空的恒绿判据）"
+    },
+    {
+     "criterion": "check_addr_law",
+     "desc": "R139 寻址律：复现 11 次的「按字面形式寻址」提级为机检（AD-1 序号当身份 / AD-2 自报标签分派 / AD-3 定位压布尔）；挂账须有 owner+due，逾期判红"
+    },
+    {
+     "criterion": "check_legacy_coverage",
+     "desc": "R139 旧判据判别力：存在性（未删）与判别力（仍在判）分离；覆盖须由可核用例指针声明，未声明记欠账并带机制生成期限"
+    },
+    {
+     "criterion": "check_spaces",
+     "desc": "R152 三空间×⟨C,Ω,Φ,⊨⟩ 12 格载体解析；PARTIAL=射程不全 WARN，BROKEN=指称落空判红"
+    },
+    {
+     "criterion": "check_scope",
+     "desc": "R153 射程自检：每条判据的覆盖依据(basis)×role(声称覆盖/必含/抽样/单点)自洽；假覆盖=ERROR"
+    },
+    {
+     "criterion": "check_hardcode",
+     "desc": "R154 实例泄漏：机制实现里不得出现具体宿主位置(H1)/默认绑宿主(H2)；H3 分开计数机制判据与实例体检位"
+    },
+    {
+     "criterion": "cogledger.py#check_consumption",
+     "desc": "L1 消费：landed/verified 必在本层存在性判据上成立"
+    },
+    {
+     "criterion": "cogledger.py#check_term",
+     "desc": "L2 期限：挂账与进行中的裁定须有期限，到期即复核"
+    },
+    {
+     "criterion": "cogledger.py#check_exit",
+     "desc": "L3 出口：baseline/open 不是豁免是未纳入，超期未动即出口欠账"
+    },
+    {
+     "criterion": "index_audit.py#check_operators",
+     "desc": "R155 算子载体 OP：索引声明的算子集须覆盖判据实际使用的 cell 值集；operators 曾为 null 而实现已用 6 种关系算子（契约↔实现双源）"
+    },
+    {
+     "criterion": "evolution_signal.py#check_no_auto_formal",
+     "desc": "AUTO 不得穿透 formal：任何 AUTO→formal 迁移判红（R41 硬护栏独立复证，不复用主判据实现）"
+    }
+   ],
+   "cooccur": [
+    {
+     "term": "判据",
+     "df": 8
+    },
+    {
+     "term": "声明",
+     "df": 5
+    },
+    {
+     "term": "独立执行器",
+     "df": 4
+    },
+    {
+     "term": "函数",
+     "df": 4
+    },
+    {
+     "term": "判红",
+     "df": 4
+    },
+    {
+     "term": "射程",
+     "df": 4
+    },
+    {
+     "term": "载体",
+     "df": 4
+    },
+    {
+     "term": "门禁",
+     "df": 4
+    }
+   ],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "check_metacognitions",
+     "check_process_gates",
+     "check_status_axis",
+     "check_role_guard",
+     "check_cognition_ledger",
+     "check_assert_bind",
+     "check_addr_law",
+     "check_legacy_coverage",
+     "check_spaces",
+     "check_scope",
+     "check_hardcode",
+     "cogledger.py#check_consumption",
+     "cogledger.py#check_term",
+     "cogledger.py#check_exit",
+     "index_audit.py#check_operators",
+     "evolution_signal.py#check_no_auto_formal"
+    ],
+    "why": "格内 16 条判据均未归属任何族"
+   },
+   "state": "pending",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:CRITERION> 处于 <关系:CONTAIN> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "n_criteria": 8,
+   "evidence": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open",
+    "check_trajectory",
+    "check_judge_quantum",
+    "check_trigger_receipt"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_generalized_mechanisms",
+     "desc": "机制四环可执行"
+    },
+    {
+     "criterion": "check_self_awareness",
+     "desc": "R100 自觉性取证体检位：S0-S3 证据链+AΩ纠正频率读数（WARN；档位裁定属 R2）"
+    },
+    {
+     "criterion": "check_gap_injection_hard",
+     "desc": "R103 缺口驱动注入硬门禁：可执行行为判据=无缺口静默（R2 授权升格，fail-closed）"
+    },
+    {
+     "criterion": "check_mu_nu",
+     "desc": "R151 P2 μ/ν 算子：可达性（对象在不可达状态）+ 最大不变集（formal* 入边含 AUTO）+ N 幂等"
+    },
+    {
+     "criterion": "check_silence_and_fail_open",
+     "desc": "R153 ν：不静默(N1静默吞异常)/fail-open(N2门禁强度函数异常返假)/吞成通过(N3判据异常报无错)"
+    },
+    {
+     "criterion": "check_trajectory",
+     "desc": "R154 轨迹判据：读历史序列判方向（同host同sig才可比；n<3或跨尺子只报UNPROVEN，禁报UP）"
+    },
+    {
+     "criterion": "check_judge_quantum",
+     "desc": "每条登记判据是否声明判据量类型（existence/coverage/conserve/consume/structure/unknown）；存在性类须说明 why"
+    },
+    {
+     "criterion": "check_trigger_receipt",
+     "desc": "造前查凭据：自报本轮的条目须带 pre_use 且凭据可重放复算（对不上＝事后补写）；verdict=reuse 时命中族名须写进条目（查了不用＝白查）。同族：软引用解耦的可解析性。"
+    }
+   ],
+   "cooccur": [
+    {
+     "term": "判据",
+     "df": 4
+    },
+    {
+     "term": "执行",
+     "df": 2
+    },
+    {
+     "term": "门禁",
+     "df": 2
+    },
+    {
+     "term": "静默",
+     "df": 2
+    }
+   ],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "check_generalized_mechanisms",
+     "check_self_awareness",
+     "check_gap_injection_hard",
+     "check_mu_nu",
+     "check_silence_and_fail_open",
+     "check_trajectory",
+     "check_judge_quantum",
+     "check_trigger_receipt"
+    ],
+    "why": "格内 8 条判据均未归属任何族"
+   },
+   "state": "pending",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:CRITERION> 处于 <关系:JUDGE> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "n_criteria": 6,
+   "evidence": [
+    "check_joint_reviews",
+    "check_contradictions",
+    "check_growth_escalation",
+    "check_growth_ledger",
+    "check_audit_log",
+    "check_cases"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_joint_reviews",
+     "desc": "JR 三问覆盖"
+    },
+    {
+     "criterion": "check_contradictions",
+     "desc": "消融四要素齐"
+    },
+    {
+     "criterion": "check_growth_escalation",
+     "desc": "五类升级覆盖"
+    },
+    {
+     "criterion": "check_growth_ledger",
+     "desc": "五类登记齐"
+    },
+    {
+     "criterion": "check_audit_log",
+     "desc": "审计轮次覆盖"
+    },
+    {
+     "criterion": "check_cases",
+     "desc": "案例指针在场"
+    }
+   ],
+   "cooccur": [
+    {
+     "term": "覆盖",
+     "df": 3
+    },
+    {
+     "term": "五类",
+     "df": 2
+    }
+   ],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "check_joint_reviews",
+     "check_contradictions",
+     "check_growth_escalation",
+     "check_growth_ledger",
+     "check_audit_log",
+     "check_cases"
+    ],
+    "why": "格内 6 条判据均未归属任何族"
+   },
+   "state": "pending",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:LEDGER> 处于 <关系:COVER> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "CRITERION",
+    "ALIGN"
+   ],
+   "n_criteria": 5,
+   "evidence": [
+    "check_semantic_drift",
+    "cogledger.py#check_cross",
+    "index_audit.py#check_domain_meta_ratio",
+    "check_generated_block",
+    "check_family_members"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_semantic_drift",
+     "desc": "语义无漂移"
+    },
+    {
+     "criterion": "cogledger.py#check_cross",
+     "desc": "L4 交叉：观察声称 verified 时其 skill 载体不得已退役/挂账"
+    },
+    {
+     "criterion": "index_audit.py#check_domain_meta_ratio",
+     "desc": "R155 层配比 DG：按判据对象分层，域层(判工程产物) vs 元层(判插件自身)；实测域层0/元层37，元层占比>70% 即向内坍缩（激励结构而非疏忽）"
+    },
+    {
+     "criterion": "check_generated_block",
+     "desc": "SKILL 的 GEN:gates 区块是否与 archive/.gate-spec.json 渲染结果一致（派生层禁手改）"
+    },
+    {
+     "criterion": "check_family_members",
+     "desc": "R159 R159 族—判据成员链接：entry.members 列出实现该机制的判据，cell 由成员派生(禁手填，实测7族6族不符)；覆盖与缺口按判据算不按格算；悬空成员/格漂移判红。｜复用族：生成器派生（MM-04），派生值优先于手填值"
+    }
+   ],
+   "cooccur": [
+    {
+     "term": "按判据",
+     "df": 2
+    },
+    {
+     "term": "实测",
+     "df": 2
+    },
+    {
+     "term": "派生",
+     "df": 2
+    },
+    {
+     "term": "漂移",
+     "df": 2
+    },
+    {
+     "term": "禁手",
+     "df": 2
+    }
+   ],
+   "kind": "partial",
+   "kind_detail": {
+    "covered_by": {
+     "check_generated_block": [
+      "生成器派生"
+     ]
+    },
+    "uncovered": [
+     "check_semantic_drift",
+     "cogledger.py#check_cross",
+     "index_audit.py#check_domain_meta_ratio",
+     "check_family_members"
+    ],
+    "why": "格内 1 条已被族收录、4 条未收录：裁定动作是收成员，不是给格起名"
+   },
+   "state": "pending",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:CRITERION> 处于 <关系:ALIGN> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "n_criteria": 5,
+   "evidence": [
+    "check_general_layer",
+    "check_signal_consumption",
+    "index_audit.py#check_landing_consume",
+    "check_landing_link",
+    "check_landing_forms"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_general_layer",
+     "desc": "L2 定义双向指针"
+    },
+    {
+     "criterion": "check_signal_consumption",
+     "desc": "S1 进化信号L3消费层：载体落盘+援引+差异指针在场性，L4真伪留R2"
+    },
+    {
+     "criterion": "index_audit.py#check_landing_consume",
+     "desc": "R155 落位消费边 LC：58 条落位中被判据消费 0 / 仅代码提及 4 / 无着落 1 / gate 判据落位 0（通道可解析但从未使用）；两档证据分开报"
+    },
+    {
+     "criterion": "check_landing_link",
+     "desc": "落位链接：锚点是 id 对（cog↔criterion）不是散文位置；双向对账（认知侧判据化 / 判据侧 consumes）+ 分母形态清洗（记叙句剔出并报数）。同族：软引用解耦。"
+    },
+    {
+     "criterion": "check_landing_forms",
+     "desc": "R159 R159 落位形态：锚点必须是 id(rule:<id>/criterion:/sample:/skill:<name>/<path>/doc:)，散文锚点与不可解析判红；rule:<id> 须在 .rules.json 且 impl 非空。｜复用族：软引用解耦（MM-03），锚点换 id 须配可解析门禁"
+    }
+   ],
+   "cooccur": [
+    {
+     "term": "落位",
+     "df": 3
+    },
+    {
+     "term": "软引用解耦",
+     "df": 2
+    },
+    {
+     "term": "判据",
+     "df": 2
+    },
+    {
+     "term": "形态",
+     "df": 2
+    },
+    {
+     "term": "指针",
+     "df": 2
+    },
+    {
+     "term": "散文",
+     "df": 2
+    },
+    {
+     "term": "消费",
+     "df": 2
+    },
+    {
+     "term": "解析",
+     "df": 2
+    }
+   ],
+   "kind": "partial",
+   "kind_detail": {
+    "covered_by": {
+     "check_landing_link": [
+      "软引用解耦"
+     ]
+    },
+    "uncovered": [
+     "check_general_layer",
+     "check_signal_consumption",
+     "index_audit.py#check_landing_consume",
+     "check_landing_forms"
+    ],
+    "why": "格内 1 条已被族收录、4 条未收录：裁定动作是收成员，不是给格起名"
+   },
+   "state": "pending",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:CRITERION> 处于 <关系:REFER> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "n_criteria": 3,
+   "evidence": [
+    "check_promoted_principles",
+    "check_state",
+    "check_a4_self_audit"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_promoted_principles",
+     "desc": "正式态消费守卫"
+    },
+    {
+     "criterion": "check_state",
+     "desc": "状态机一致性"
+    },
+    {
+     "criterion": "check_a4_self_audit",
+     "desc": "S1b A4自审消费守卫：consumer在场+决策差异指针可解析+负例能力，不代判R301/R2"
+    }
+   ],
+   "cooccur": [
+    {
+     "term": "消费守卫",
+     "df": 2
+    }
+   ],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "check_promoted_principles",
+     "check_state",
+     "check_a4_self_audit"
+    ],
+    "why": "格内 3 条判据均未归属任何族"
+   },
+   "state": "pending",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:OBJ> 处于 <关系:REFER> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "CRITERION",
+    "CONSERVE"
+   ],
+   "n_criteria": 3,
+   "evidence": [
+    "check_skill_exit_conservation",
+    "check_specimens",
+    "cogledger.py#check_source_scope"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_skill_exit_conservation",
+     "desc": "A3 生长出口守恒：入一节须移一节；三条子判据（证据存在/守恒式全True/账本节数==当前节数）"
+    },
+    {
+     "criterion": "check_specimens",
+     "desc": "R153 L3 收敛层：回归集齐备(单调不缩水)+源哈希新鲜(幂等前提)+失败为空(有下界)"
+    },
+    {
+     "criterion": "cogledger.py#check_source_scope",
+     "desc": "真源对账：文件记录数 vs 适配器载入数，差额须为声明过的形态过滤"
+    }
+   ],
+   "cooccur": [],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "check_skill_exit_conservation",
+     "check_specimens",
+     "cogledger.py#check_source_scope"
+    ],
+    "why": "格内 3 条判据均未归属任何族"
+   },
+   "state": "thin",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:CRITERION> 处于 <关系:CONSERVE> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "LEDGER",
+    "CONTAIN"
+   ],
+   "n_criteria": 3,
+   "evidence": [
+    "check_intake_carrier",
+    "ledger_append.py#check_attribution",
+    "check_write_points"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_intake_carrier",
+     "desc": "R152 入口载体：harvest 判出的 DECIDED_FIELDS 必须随条目落盘；缺失=判定无载体，下游必重判（判据双源实测一致率34%）"
+    },
+    {
+     "criterion": "ledger_append.py#check_attribution",
+     "desc": "入口归因：每个 D 条目四要素（文件/项目/位置/证据）齐全，缺失即拒写（载体产生处判定）"
+    },
+    {
+     "criterion": "check_write_points",
+     "desc": "R159 R159 义务点覆盖度：每个结构化真相源须『唯一写入器+必填字段+门禁读』三件套；角色决定要求(authoritative/ledger 须唯一写；config 禁程序写；derived/state 须可重建)。分母自动含新源。｜格内无族：义务点覆盖属新机制（待命名），不冒充复用"
+    }
+   ],
+   "cooccur": [
+    {
+     "term": "载体",
+     "df": 3
+    },
+    {
+     "term": "入口",
+     "df": 2
+    },
+    {
+     "term": "判定",
+     "df": 2
+    },
+    {
+     "term": "缺失",
+     "df": 2
+    }
+   ],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "check_intake_carrier",
+     "ledger_append.py#check_attribution",
+     "check_write_points"
+    ],
+    "why": "格内 3 条判据均未归属任何族"
+   },
+   "state": "pending",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:LEDGER> 处于 <关系:CONTAIN> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "n_criteria": 2,
+   "evidence": [
+    "check_transition_edges",
+    "check_retirement_edges"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_transition_edges",
+     "desc": "R57 迁移边体检：晋级/退役边声明须有可机检 feeder 与检测位"
+    },
+    {
+     "criterion": "check_retirement_edges",
+     "desc": "R57 退役边独立检测：三条件结构与候选可查，真伪仍 R2"
+    }
+   ],
+   "cooccur": [
+    {
+     "term": "退役边",
+     "df": 2
+    },
+    {
+     "term": "检测",
+     "df": 2
+    }
+   ],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "check_transition_edges",
+     "check_retirement_edges"
+    ],
+    "why": "格内 2 条判据均未归属任何族"
+   },
+   "state": "pending",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:OBJ> 处于 <关系:JUDGE> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "LEDGER",
+    "ALIGN"
+   ],
+   "n_criteria": 2,
+   "evidence": [
+    "ledger_append.py#check_numbers",
+    "check_origin"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "ledger_append.py#check_numbers",
+     "desc": "外键校验：台账里声称的编号/计数须能对到明细，可补取号"
+    },
+    {
+     "criterion": "check_origin",
+     "desc": "R159 R159 判据出处：provenance(源于哪轮哪次缺陷)与 consumption(落到哪个机制族)是两个量，不得合成；出处只读 desc/scope，禁拿 by_round(登记轮)冒充。｜格内无族：出处与登记轮的区分属新机制（待命名），不冒充复用"
+    }
+   ],
+   "cooccur": [],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "ledger_append.py#check_numbers",
+     "check_origin"
+    ],
+    "why": "格内 2 条判据均未归属任何族"
+   },
+   "state": "thin",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:LEDGER> 处于 <关系:ALIGN> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "n_criteria": 2,
+   "evidence": [
+    "check_mechanism_map",
+    "check_naming_lint"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_mechanism_map",
+     "desc": "跨域机制等价表的五要素完整度 + 本域已实现机制是否有格坐标 + SKILL 是否有检索入口指针（MM 机制命名律）"
+    },
+    {
+     "criterion": "check_naming_lint",
+     "desc": "R159 R159 族名规范：族名是检索键不是标签。N1 唯一(排除自身)/N2 非症状名/N2b 名词性/N3 别名≥2且非字面派生/N4 迁移边界/N5 邻格diff/N6 格内≥2/N7 无宿主专名/N8 格内同质。｜复用族：格坐标检索（MM-07），名字是检索入口"
+    }
+   ],
+   "cooccur": [
+    {
+     "term": "检索入口",
+     "df": 2
+    },
+    {
+     "term": "格坐标",
+     "df": 2
+    }
+   ],
+   "kind": "partial",
+   "kind_detail": {
+    "covered_by": {
+     "check_mechanism_map": [
+      "格坐标检索"
+     ]
+    },
+    "uncovered": [
+     "check_naming_lint"
+    ],
+    "why": "格内 1 条已被族收录、1 条未收录：裁定动作是收成员，不是给格起名"
+   },
+   "state": "pending",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:FACT> 处于 <关系:ALIGN> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "ALLOC",
+    "JUDGE"
+   ],
+   "n_criteria": 1,
+   "evidence": [
+    "check_layer_ops_hard"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_layer_ops_hard",
+     "desc": "R49 LO硬门禁：账本REJECTED越界尝试判红EXIT=1"
+    }
+   ],
+   "cooccur": [],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "check_layer_ops_hard"
+    ],
+    "why": "格内 1 条判据均未归属任何族"
+   },
+   "state": "single",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:ALLOC> 处于 <关系:JUDGE> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  },
+  {
+   "cell": [
+    "LEDGER",
+    "JUDGE"
+   ],
+   "n_criteria": 1,
+   "evidence": [
+    "check_review_carrier"
+   ],
+   "evidence_desc": [
+    {
+     "criterion": "check_review_carrier",
+     "desc": "R50 检视载体双向判据：静默标记与台账载体须有且仅有一个在场"
+    }
+   ],
+   "cooccur": [],
+   "kind": "no_mechanism",
+   "kind_detail": {
+    "uncovered": [
+     "check_review_carrier"
+    ],
+    "why": "格内 1 条判据均未归属任何族"
+   },
+   "state": "single",
+   "family": null,
+   "naming_slot": {
+    "invariant": "凡 <对象:LEDGER> 处于 <关系:JUDGE> 时，必须 <不变量>",
+    "aliases": "至少 2 个别名，覆盖其他域的叫法（如本域外怎么称这件事）",
+    "transfer": "写清可迁移/不可迁移各一条，否则等于匿名机制",
+    "case": "登记时同步加 1 条真值 case（只加别名＝字典自证）"
+   },
+   "waive": null,
+   "merge": null,
+   "note": ""
+  }
+ ],
+ "why": "缺口只被测量、从未被产出（A2 在『缺口→补格』这条边上的复现）。本队列给出：格 + 同格判据清单 + 共现词 + 命名槽位；族名由人给。",
+ "thresholds": {
+  "min_criteria": 2,
+  "top_terms": 8
+ }
+}

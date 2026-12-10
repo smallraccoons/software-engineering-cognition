@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""台账统一写入口（R48）：把三本台账的 append 接入 LayerOps 统一鉴权。
+
+R46 只接入了 alloc_round 一处（动词 [alloc]），台账 append 仍是裸写——
+这正是"未取号写入"类缺陷的剩余发生地。本模块提供唯一台账写入函数：
+
+  append(root, book, text, token) -> (是否写入, 记录):
+
+统一经 LayerOps.write(L2→L1, verb=ledger_append, token=token) 鉴权留痕：
+  - 无有效 token（未取号）→ 拒绝，不写台账；
+  - 通过后 append-only 追加到 references/<book>。
+
+既有 bash heredoc 追加方式保留可用（append-only 不改旧行），本模块供
+"机制化写入"路径使用；gate 的 LO 位统计动词覆盖，不谎报全覆盖。
+
+边界：不自动从环境猜测 token（那是绕过取号纪律）；调用方须显式传入
+由 alloc_round 取得的 token，或由协调层从存活声明注入。
+"""
+import os, io, sys, argparse, json, re
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_ROOT = SCRIPT_DIR.parent
+VALID_BOOKS = ("growth-ledger.md", "audit-log.md", "joint-reviews.md")
+
+# ---- 号码外键（R138）：台账里出现的每个号，都必须有取号记录 ----
+# 为什么不是"事后扫描"：collision_scan 的 unregistered 是**写完之后**才发现的，
+# 而事后发现的代价是"已经写进真值"。外键把约束前移到写入点——不允许发生，
+# 而不是发生后再报告。这是"唯一入口"与"事后体检"的差别。
+NUM_RE_ROUND = re.compile(r'(?m)^##\s*R(\d+)\s*\S')
+NUM_RE_ITEM = re.compile(r'\*\*([NMDCR])-(\d+)\*\*')
+
+
+def _claimed(root):
+    """号的全集 → {(kind, num)}。
+
+    R174 修正（撞号事故）：本函数原只读 `archive/.claims/allocations.jsonl`，
+    而取号器 `alloc_round.fresh_ids()` 读的是「台账文本 ∪ 注册表 ∪ 声明」。
+    同一物理量（"下一个可用号"）因此有**两个实现、两个读数**：写入器认为
+    N 的下一个号是 119，而台账正文已用到 N-135；于是 119 被判"可发"，
+    写入后即与已存在的 N-119 撞号。
+
+    修法不是把两个数对齐，而是**消灭第二个实现**：直接复用取号器的
+    `fresh_ids()`。写入器不再自己扫，只消费取号器的结论。
+    """
+    sys.path.insert(0, str(SCRIPT_DIR))
+    import alloc_round as _ar
+    out = set()
+    for kind in _ar.KIND_PATTERNS:
+        try:
+            ids, _w = _ar.fresh_ids(Path(root), kind, 7200)
+        except Exception:
+            continue
+        out |= {(kind, int(n)) for n in ids}
+    return out
+
+
+def _numbers_in(text):
+    """台账文本里声称的号：[(kind, num, label)]。"""
+    want = []
+    for m in NUM_RE_ROUND.finditer(text):
+        want.append(("round", int(m.group(1)), "R%s" % m.group(1)))
+    for m in NUM_RE_ITEM.finditer(text):
+        want.append((m.group(1), int(m.group(2)), "%s-%s" % (m.group(1), m.group(2))))
+    return want
+
+
+def _next_num(have, kind):
+    nums = [n for k, n in have if k == kind]
+    return (max(nums) + 1) if nums else 1
+
+
+def _read_target(p):
+    """读取目标台账现状；不存在视为空。用于**重号**判定（见 check_numbers）。"""
+    try:
+        p = Path(p)
+        if p.exists():
+            return p.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+    return ""
+
+
+def check_numbers(root, text, auto_claim=True, target_text=None):
+    """外键校验并（可选）补取号。返回 (issues, claimed_now)。
+
+    规则：
+      号在**目标台账**已出现 → 拒绝（重号）。append-only 台账里一个号只能有一条，
+                              复用号等于让两条不同事实共用一个身份，事后无法引用。
+      号在号全集（取号器视角）→ 放行
+      号不在全集且是下一个号   → 自动补取（连续号，说明只是漏了取号动作）
+      号不在全集且跳号        → 拒绝。跳号意味着这个号不是取号器发的，
+                              要么是伪造，要么是手改；两者都不能进真值。
+    """
+    have = _claimed(root)
+    dup = {(k, n) for k, n, _l in _numbers_in(target_text or "")}
+    issues, claimed = [], []
+    for kind, num, label in _numbers_in(text):
+        if (kind, num) in dup:
+            issues.append("%s 在目标台账中已存在：重号（一个号只能登记一条事实）" % label)
+            continue
+        if (kind, num) in have:
+            continue
+        nxt = _next_num(have, kind)
+        if num != nxt:
+            issues.append("%s 不在取号账本，且非下一个可用号（下一个 %s-%d）：跳号即伪造"
+                          % (label, kind, nxt))
+            continue
+        if not auto_claim:
+            issues.append("%s 未取号（须先 alloc_round --kind %s）" % (label, kind))
+            continue
+        try:
+            sys.path.insert(0, str(SCRIPT_DIR))
+            import alloc_round as _ar
+            got, _w = _ar.alloc(Path(root), kind, 7200, session="ledger_append-auto",
+                                domain=os.environ.get("WB_COGNITION_DOMAIN", _ar.DEFAULT_DOMAIN))
+            # R174 修正：原代码丢弃 alloc 的返回值，直接把**文本里声称的号**记入 have。
+            # 若取号器实发号与此不同（它读的是"台账文本 ∪ 注册表"，写入口读的是
+            # 另一套视野），注册表记 A、台账写 B，两源从此永久分叉——本仓实测
+            # 台账已到 N-135 而注册表只到 N-118，正是这样积出来的。
+            # 故取号后必须比对实发号；不等即拒绝，不容"注册表抹平"。
+            if int(got) != int(num):
+                issues.append("%s 声称号与取号器实发号不一致（实发 %s）：拒绝"
+                              % (label, got))
+                continue
+            have.add((kind, num))
+            claimed.append(label)
+        except Exception as _e:
+            issues.append("%s 自动取号失败：%s" % (label, str(_e)[:60]))
+    return issues, claimed
+
+
+# ---------------- 归因四要素：入口强制（R153） ----------------
+# 载体律的落地：D 类缺陷条目必须在**写入口**就带齐四要素，而不是事后抽查存量。
+# 事后检查存量 = 在场依赖（谁记得查谁查）；入口校验 = 换人执行结果一样。
+# 四要素取自 H-0424（既有），键名由 index 的 attribution_schema 定义。
+ATTR_PATTERNS = {
+    "defect_carrier": (r"载体", r"判据测的是", r"实际测", r"缺陷量"),
+    "evidence_carrier": (r"证据", r"实测", r"样本", r"复现"),
+    "fix_operator": (r"修复", r"改", r"拆", r"换", r"补"),
+    "layer": (r"L[0-3]", r"层", r"空间"),
+}
+D_LINE = re.compile(r"^\s*[-*]?\s*\*\*D[-（(]")
+
+
+def iter_d_entries(text):
+    """D 条目的**唯一切分实现**：产出 (首行, 整条合并文本)。
+
+    切分必须只有一份：此前写入口按"行"、盘点器按"行"，两处都错成
+    只查首行，于是合规率永远 0（真合规被误报）。而两个实现同时错同一个地方，
+    是"判据双源"的典型形态——修一处另一处继续错，且没人知道该信哪个。
+    """
+    lines = (text or "").splitlines()
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if not D_LINE.match(ln):
+            i += 1
+            continue
+        block = [ln]
+        i += 1
+        while i < len(lines):
+            nxt = lines[i]
+            if (not nxt.strip()) or re.match(r"^\s*[-*]\s", nxt) or nxt.startswith("#"):
+                break
+            block.append(nxt)
+            i += 1
+        yield ln, " ".join(block)
+
+
+def check_attribution(text):
+    """对每个 D 条目做四要素齐全性校验。返回 (ok, issues)。
+
+    只查 D 类：N/M/C/R 各有五类生长律的形态要求，归因四要素是**缺陷**专属，
+    对其它类强加即判据量错位（M1）。
+    """
+    issues = []
+    for head, joined in iter_d_entries(text):
+        miss = [k for k, pats in ATTR_PATTERNS.items()
+                if not any(re.search(pat, joined) for pat in pats)]
+        if miss:
+            issues.append("D 条目缺归因要素 %s：%s" % ("/".join(miss), head.strip()[:70]))
+    return (not issues), issues
+
+
+def append(root, book, text, token, actor="ledger_append", root_layer="L2",
+           auto_claim=True):
+    """经 LayerOps 鉴权 + 号码外键后 append-only 追加台账。返回 (是否写入, rec)。"""
+    root = Path(root)
+    if book not in VALID_BOOKS:
+        return False, {"status": "REJECTED", "issues": ["未知台账：%s" % book]}
+    sys.path.insert(0, str(SCRIPT_DIR))
+    _attr_ok, _attr_issues = check_attribution(text)
+    if not _attr_ok:
+        return False, {"issues": _attr_issues}
+    from layer_ops import write as _write
+    from ledger_paths import resolve as _resolve
+    ok, rec = _write(
+        actor, root_layer, "L1", "ledger_append",
+        {"book": book, "bytes": len(text.encode("utf-8"))},
+        root=root, token=token)
+    if not ok:
+        return False, rec
+    # 号码外键：鉴权过了不等于号是真的。token 是"存活声明"，与具体号无关，
+    # 所以它能防"未授权写入"，防不了"绕过取号器自己写号"。
+    nissue, nclaimed = check_numbers(root, text, auto_claim=auto_claim,
+                                     target_text=_read_target(_resolve(root, book)))
+    if nissue:
+        return False, {"status": "REJECTED", "issues": nissue, "claimed": nclaimed}
+    rec = dict(rec or {})
+    if nclaimed:
+        rec["auto_claimed"] = nclaimed
+    # R50：真值写治理账本；暖层指针不得直接追加（否则又成治理增量推高 REF）。
+    target = _resolve(root, book)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # R137：追加前必须保证段落分隔。首版直接 fh.write(text)，于是
+    # 「…E2。## R137 实跑登记」粘在上一行末尾——段头不在行首，
+    # check_growth_escalation 的 ^## 正则认不出，台账写了但门禁读不到。
+    # 写入器自己制造"写了等于没写"，与"载体存在但内容不在"是同一种错。
+    sep = ""
+    try:
+        if target.exists() and target.stat().st_size:
+            with io.open(str(target), encoding="utf-8", errors="replace") as _r:
+                _r.seek(0, 2)
+                _r.seek(max(0, _r.tell() - 2))
+                tail = _r.read()
+            if not tail.endswith("\n\n"):
+                sep = "\n" if tail.endswith("\n") else "\n\n"
+    except Exception:
+        sep = ""
+    import hashlib
+    _pre = target.read_bytes() if target.exists() else b""
+    _prev_len, _prev_sha = len(_pre), hashlib.sha256(_pre).hexdigest()
+    fd = os.open(str(target), os.O_CREAT | os.O_WRONLY | os.O_APPEND)
+    with os.fdopen(fd, "a", encoding="utf-8") as fh:
+        fh.write(sep + text)
+    # 追加即记链锚（R153）：此后完整性由**链**保证，不再依赖"迁移时自报的基线"。
+    # 链锚只用前后长度与 sha，不假设文件从空开始 —— 故 genesis 之前的内容
+    # 如实标为"未被链覆盖"（UNPROVEN），不冒充已校验。
+    _post = target.read_bytes()
+    _chain = target.parent / ".append-chain.jsonl"
+    _rec = {"book": book, "at": __import__("time").strftime("%Y-%m-%dT%H:%M:%S"),
+            "prev_len": _prev_len, "prev_sha": _prev_sha,
+            "post_len": len(_post), "post_sha": hashlib.sha256(_post).hexdigest(),
+            "actor": actor}
+    with io.open(str(_chain), "a", encoding="utf-8") as ch:
+        ch.write(json.dumps(_rec, ensure_ascii=False) + "\n")
+    return True, rec
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=str(DEFAULT_ROOT))
+    ap.add_argument("--book", required=True, choices=VALID_BOOKS)
+    ap.add_argument("--token", default="", help="alloc_round 取得的 token（必填才放行）")
+    ap.add_argument("--text", default="", help="待追加文本；空则从 stdin 读")
+    a = ap.parse_args()
+    text = a.text or sys.stdin.read()
+    ok, rec = append(a.root, a.book, text, a.token)
+    print("ledger_append: %s %s" % ("OK" if ok else "REJECTED", rec.get("issues") or rec.get("verb")))
+    return 0 if ok else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

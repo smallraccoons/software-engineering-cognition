@@ -1,0 +1,18 @@
+{
+ "exc": "KeyError",
+ "msg": "'archive/'",
+ "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\scripts\\specimens.py\", line 392, in run\n    notes.append(apply_mutation(tree, m2))\n                 ~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\scripts\\specimens.py\", line 195, in apply_mutation\n    cur, last = _json_ptr(obj, m[\"ptr\"])\n                ~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\scripts\\specimens.py\", line 170, in _json_ptr\n    raise KeyError(k)\nKeyError: 'archive/'\n",
+ "inject": [
+  {
+   "kind": "set_json",
+   "file": "archive/.stores.json",
+   "ptr": "stores.archive/.rules.json.writers",
+   "value": {
+    "scripts/registry.py#add_case_that_never_existed": [
+     "rules"
+    ]
+   }
+  }
+ ],
+ "notes": []
+}

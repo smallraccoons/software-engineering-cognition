@@ -1,0 +1,98 @@
+{
+ "sinks": [
+  {
+   "at": "2026-12-07 12:50",
+   "sections": [
+    "软件开发域四步闭环（层归因算法）"
+   ],
+   "moved_bytes": 1383,
+   "dest": "references/44-SKILL载荷下沉存档.md",
+   "skill_before": 19993,
+   "skill_after": 18780,
+   "sections_after": 9,
+   "conservation": {
+    "dest_grew": true,
+    "skill_shrank_eq": true,
+    "count_eq": true
+   },
+   "backup": "SKILL.md.bak_sink_20261207_125022"
+  },
+  {
+   "at": "2026-12-07 15:16",
+   "sections": [
+    "不适用边界（诚实标注能力边界）",
+    "调用契约（被召唤时的强制起手三动作）",
+    "三条非法反向边（软件域版本）"
+   ],
+   "moved_bytes": 1498,
+   "dest": "references/44-SKILL载荷下沉存档.md",
+   "skill_before": 19469,
+   "skill_after": 18448,
+   "sections_after": 6,
+   "conservation": {
+    "dest_grew": true,
+    "skill_shrank_eq": true,
+    "count_eq": true
+   },
+   "backup": "SKILL.md.bak_sink_20261207_151637"
+  },
+  {
+   "at": "2026-12-07 23:12",
+   "sections": [
+    "元认知状态轴（升层：继承源 skill，不另造）",
+    "五类认知状态生长（append-only 台账：`references/growth-ledger.md`）"
+   ],
+   "moved_bytes": 4667,
+   "dest": "references/44-SKILL载荷下沉存档.md",
+   "skill_before": 19273,
+   "skill_after": 14934,
+   "sections_after": 4,
+   "conservation": {
+    "dest_grew": true,
+    "skill_shrank_eq": true,
+    "count_eq": true
+   },
+   "backup": "SKILL.md.bak_sink_20261207_231245",
+   "anchor_recheck": {
+    "checked": [
+     "M1",
+     "M7",
+     "五类认知状态生长"
+    ],
+    "failed": []
+   },
+   "gate_diff": {
+    "before": 1,
+    "after": 1,
+    "ok": true
+   }
+  },
+  {
+   "at": "2026-12-10 09:16",
+   "sections": [
+    "身份与底座契约（R189 · 显式声明）"
+   ],
+   "moved_bytes": 3628,
+   "dest": "references/44-SKILL载荷下沉存档.md",
+   "skill_before": 20158,
+   "skill_after": 16694,
+   "sections_after": 4,
+   "conservation": {
+    "dest_grew": true,
+    "skill_shrank_eq": true,
+    "count_eq": true
+   },
+   "backup": "SKILL.md.bak_sink_20261210_091658",
+   "anchor_recheck": {
+    "checked": [],
+    "failed": []
+   },
+   "gate_diff": {
+    "before": 1,
+    "after": 1,
+    "ok": true
+   }
+  }
+ ],
+ "last_conservation_ok": true
+}

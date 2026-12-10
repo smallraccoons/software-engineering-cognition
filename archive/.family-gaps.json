@@ -1,0 +1,160 @@
+{
+ "_derived": true,
+ "src_hash": "05273f9daf43aa2d",
+ "why": "method 派生断在「族未覆盖此格」。族命名是本体创作（不可派生），故此处只列格与待命名族，不用格名冒充族名（RUL-009）。",
+ "n_cells": 16,
+ "n_criteria": 55,
+ "cells": {
+  "CRITERION×CONTAIN": {
+   "why": "格 CRITERION×CONTAIN 无族映射（族本体未覆盖此格）",
+   "n": 14,
+   "criteria": [
+    "check_metacognitions",
+    "check_process_gates",
+    "check_status_axis",
+    "check_role_guard",
+    "check_cognition_ledger",
+    "check_assert_bind",
+    "check_addr_law",
+    "check_spaces",
+    "check_hardcode",
+    "cogledger.py#check_consumption",
+    "cogledger.py#check_term",
+    "cogledger.py#check_exit",
+    "index_audit.py#check_operators",
+    "evolution_signal.py#check_no_auto_formal"
+   ]
+  },
+  "CRITERION×ALIGN": {
+   "why": "格 CRITERION×ALIGN 无族映射（族本体未覆盖此格）",
+   "n": 9,
+   "criteria": [
+    "check_semantic_drift",
+    "cogledger.py#check_cross",
+    "index_audit.py#check_domain_meta_ratio",
+    "check_generated_block",
+    "check_family_members",
+    "check_mech_attribution",
+    "check_skill_distribution",
+    "check_scope_split",
+    "check_verdict"
+   ]
+  },
+  "LEDGER×COVER": {
+   "why": "格 LEDGER×COVER 无族映射（族本体未覆盖此格）",
+   "n": 6,
+   "criteria": [
+    "check_joint_reviews",
+    "check_contradictions",
+    "check_growth_escalation",
+    "check_growth_ledger",
+    "check_audit_log",
+    "check_cases"
+   ]
+  },
+  "OBJ×REFER": {
+   "why": "格 OBJ×REFER 无族映射（族本体未覆盖此格）",
+   "n": 3,
+   "criteria": [
+    "check_promoted_principles",
+    "check_state",
+    "check_a4_self_audit"
+   ]
+  },
+  "CAPACITY×ALIGN": {
+   "why": "格 CAPACITY×ALIGN 无族映射（族本体未覆盖此格）",
+   "n": 1,
+   "criteria": [
+    "check_references_budget"
+   ]
+  },
+  "ALLOC×JUDGE": {
+   "why": "格 ALLOC×JUDGE 无族映射（族本体未覆盖此格）",
+   "n": 1,
+   "criteria": [
+    "check_layer_ops_hard"
+   ]
+  },
+  "LEDGER×JUDGE": {
+   "why": "格 LEDGER×JUDGE 无族映射（族本体未覆盖此格）",
+   "n": 2,
+   "criteria": [
+    "check_review_carrier",
+    "method_index.py#check_methods"
+   ]
+  },
+  "OBJ×JUDGE": {
+   "why": "格 OBJ×JUDGE 无族映射（族本体未覆盖此格）",
+   "n": 2,
+   "criteria": [
+    "check_transition_edges",
+    "check_retirement_edges"
+   ]
+  },
+  "CRITERION×CONSERVE": {
+   "why": "格 CRITERION×CONSERVE 无族映射（族本体未覆盖此格）",
+   "n": 2,
+   "criteria": [
+    "check_skill_exit_conservation",
+    "cogledger.py#check_source_scope"
+   ]
+  },
+  "LEDGER×CONTAIN": {
+   "why": "格 LEDGER×CONTAIN 无族映射（族本体未覆盖此格）",
+   "n": 4,
+   "criteria": [
+    "check_intake_carrier",
+    "ledger_append.py#check_attribution",
+    "check_write_points",
+    "ledger_paths.py#check_ledger_class"
+   ]
+  },
+  "CRITERION×COVER": {
+   "why": "格 CRITERION×COVER 对应多族 作用域,自证，反推不唯一",
+   "n": 4,
+   "criteria": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ]
+  },
+  "CAPACITY×CONSERVE": {
+   "why": "格 CAPACITY×CONSERVE 无族映射（族本体未覆盖此格）",
+   "n": 2,
+   "criteria": [
+    "check_capacity_governance",
+    "check_reduce_audit"
+   ]
+  },
+  "LEDGER×ALIGN": {
+   "why": "格 LEDGER×ALIGN 无族映射（族本体未覆盖此格）",
+   "n": 1,
+   "criteria": [
+    "check_origin"
+   ]
+  },
+  "ARTIFACT×ALIGN": {
+   "why": "格 ARTIFACT×ALIGN 无族映射（族本体未覆盖此格）",
+   "n": 1,
+   "criteria": [
+    "target_audit.py#check_target_contract"
+   ]
+  },
+  "ARTIFACT×CONTAIN": {
+   "why": "格 ARTIFACT×CONTAIN 无族映射（族本体未覆盖此格）",
+   "n": 2,
+   "criteria": [
+    "port_audit.py#check_port",
+    "check_mcp_dispatch"
+   ]
+  },
+  "ARTIFACT×COVER": {
+   "why": "格 ARTIFACT×COVER 无族映射（族本体未覆盖此格）",
+   "n": 1,
+   "criteria": [
+    "pack_audit.py#check_pack"
+   ]
+  }
+ }
+}

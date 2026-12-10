@@ -1,0 +1,77 @@
+{
+ "_note": "容量治理政策（配置层，不占载荷计量）。参数可注入；改阈值属人保留否决项，机器只读。",
+ "version": 1,
+ "segments": {
+  "skill": {
+   "path": "SKILL.md",
+   "cap": 20000,
+   "target_pct": 10.0,
+   "why": "宿主加载硬上限，不可变；target_pct 为自动下沉后的目标余量"
+  },
+  "references": {
+   "path": "references",
+   "payload_glob": "*.md",
+   "soft": 200000,
+   "hard": 212000,
+   "target_pct": 15.0,
+   "why": "只计 *.md（与 gate REF 判据同口径）；*.json 与 *.bak 单列"
+  },
+  "scripts": {
+   "path": "scripts",
+   "payload_glob": "*.py",
+   "soft": 800000,
+   "hard": 1600000,
+   "target_pct": 20.0
+  },
+  "archive": {
+   "path": "archive",
+   "soft": 8000000,
+   "hard": 16000000,
+   "target_pct": 20.0,
+   "why": "冷存无 AI 可读性约束，但必须有增长率上限，否则退化为垃圾场"
+  }
+ },
+ "snapshot": {
+  "ttl_days": 7,
+  "keep_last": 1,
+  "keep_patterns": [
+   "_sink_"
+  ],
+  "rollback_keep_dirs": 2,
+  "why": "快照只服务回滚：每组保最新 1 份 + 下沉锚 1 份；超 TTL 且非锚即回收"
+ },
+ "rate": {
+  "window": 8,
+  "warn_rounds": 8,
+  "crit_rounds": 3,
+  "why": "治理判据从占用快照升级为速率预测：剩余轮次 < warn 即预警，< crit 即强制处置"
+ },
+ "auto": {
+  "gc": true,
+  "sink": true,
+  "rotate": true,
+  "max_actions_per_run": 3,
+  "why": "三档串联；任一档守恒或回读失败即停并回滚"
+ },
+ "human_veto": [
+  "改 cap/soft/hard/target_pct 阈值",
+  "删除机制条款（只允许下沉/迁移，删除须人裁定）",
+  "删除 references 正文文件",
+  "变更 auto 档位开关"
+ ],
+ "decision": {
+  "_note": "决策载体五槽（R156 补载体，抽取器待样本≥10 后再建）。结论不可迁移，只有「在什么前提下选了什么、放弃了什么」可迁移；无 flip 的决策=硬编码决策。",
+  "slots": [
+   "ctx",
+   "candidates",
+   "pick",
+   "reject",
+   "outcome"
+  ],
+  "rules": [
+   "reject 必须非空（无弃选即无权衡，视为硬编码）",
+   "outcome 允许 pending，但须在后续轮回填",
+   "只 append，不改历史行；更正走 outcome_correction 字段"
+  ]
+ }
+}

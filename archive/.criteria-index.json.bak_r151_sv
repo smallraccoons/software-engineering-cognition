@@ -1,0 +1,305 @@
+{
+ "schema": "criteria-taxonomy-v1",
+ "authority": "references/40-分层隔离与判据分类学.md",
+ "layers": {
+  "L0": "事实层",
+  "L1": "对象层",
+  "L2": "元规则层",
+  "L3": "治理层"
+ },
+ "legal_flow": [
+  "L3->L2",
+  "L2->L1",
+  "L1->L0"
+ ],
+ "objects": [
+  "FACT",
+  "OBJ",
+  "LEDGER",
+  "CAPACITY",
+  "ALLOC",
+  "SIGNOFF",
+  "CRITERION"
+ ],
+ "relations": [
+  "REFER",
+  "CONSERVE",
+  "ORDER",
+  "ALIGN",
+  "COVER",
+  "JUDGE",
+  "CONTAIN"
+ ],
+ "criteria": {
+  "check_metacognitions": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "元认知声明在场"
+  },
+  "check_process_gates": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "过程门禁声明在场"
+  },
+  "check_status_axis": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "E/rho 轴声明在场"
+  },
+  "check_semantic_drift": {
+   "cell": [
+    "CRITERION",
+    "ALIGN"
+   ],
+   "desc": "语义无漂移"
+  },
+  "check_joint_reviews": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "JR 三问覆盖"
+  },
+  "check_general_layer": {
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "desc": "L2 定义双向指针"
+  },
+  "check_promoted_principles": {
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "desc": "正式态消费守卫"
+  },
+  "check_references_budget": {
+   "cell": [
+    "CAPACITY",
+    "ALIGN"
+   ],
+   "desc": "REF/SKILL 预算"
+  },
+  "check_contradictions": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "消融四要素齐"
+  },
+  "check_growth_escalation": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "五类升级覆盖"
+  },
+  "check_growth_ledger": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "五类登记齐"
+  },
+  "check_audit_log": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "审计轮次覆盖"
+  },
+  "check_cases": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "案例指针在场"
+  },
+  "check_state": {
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "desc": "状态机一致性"
+  },
+  "check_generalized_mechanisms": {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "desc": "机制四环可执行"
+  },
+  "check_layer_ops_hard": {
+   "cell": [
+    "ALLOC",
+    "JUDGE"
+   ],
+   "desc": "R49 LO硬门禁：账本REJECTED越界尝试判红EXIT=1"
+  },
+  "check_review_carrier": {
+   "cell": [
+    "LEDGER",
+    "JUDGE"
+   ],
+   "desc": "R50 检视载体双向判据：静默标记与台账载体须有且仅有一个在场"
+  },
+  "check_a4_self_audit": {
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "desc": "S1b A4自审消费守卫：consumer在场+决策差异指针可解析+负例能力，不代判R301/R2"
+  },
+  "check_transition_edges": {
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "desc": "R57 迁移边体检：晋级/退役边声明须有可机检 feeder 与检测位"
+  },
+  "check_retirement_edges": {
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "desc": "R57 退役边独立检测：三条件结构与候选可查，真伪仍 R2"
+  },
+  "check_signal_consumption": {
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "desc": "S1 进化信号L3消费层：载体落盘+援引+差异指针在场性，L4真伪留R2"
+  },
+  "check_role_guard": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R99 AΩ 自我守护律载体在场自检（六要素/双向指针/钩子句；不判命题真伪，WARN 体检位）"
+  },
+  "check_self_awareness": {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "desc": "R100 自觉性取证体检位：S0-S3 证据链+AΩ纠正频率读数（WARN；档位裁定属 R2）"
+  },
+  "check_gap_injection_hard": {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "desc": "R103 缺口驱动注入硬门禁：可执行行为判据=无缺口静默（R2 授权升格，fail-closed）"
+  },
+  "check_cognition_ledger": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R137 认知台账体检位：三轨统一对象模型后的四判据（消费/期限/出口/跨轨）；只消费 cogledger 判定，已证伪项硬判红、未证明项 WARN"
+  },
+  "check_assert_bind": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R138 断言-载体绑定：文档声称的经验证/负样本数，必须在 negatives 等载体侧存在；零命中判 SKIP 并做活性自检（防射程为空的恒绿判据）"
+  },
+  "check_addr_law": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R139 寻址律：复现 11 次的「按字面形式寻址」提级为机检（AD-1 序号当身份 / AD-2 自报标签分派 / AD-3 定位压布尔）；挂账须有 owner+due，逾期判红"
+  },
+  "check_legacy_coverage": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R139 旧判据判别力：存在性（未删）与判别力（仍在判）分离；覆盖须由可核用例指针声明，未声明记欠账并带机制生成期限"
+  }
+ },
+ "policies": {
+  "formal_state_requires_consumer": [
+   "OBJ",
+   "REFER"
+  ],
+  "evaluation_state_requires_r301": [
+   "OBJ",
+   "REFER"
+  ],
+  "authority_ref_must_exist": [
+   "OBJ",
+   "REFER"
+  ],
+  "count_monotonic_warning": [
+   "OBJ",
+   "ORDER"
+  ],
+  "no_auto_promote": [
+   "SIGNOFF",
+   "JUDGE"
+  ],
+  "effective_reuse_required": [
+   "OBJ",
+   "ALIGN"
+  ],
+  "decision_diff_pointer_required": [
+   "OBJ",
+   "REFER"
+  ],
+  "auto_promotion_R41": [
+   "SIGNOFF",
+   "JUDGE"
+  ],
+  "self_reference_hard": [
+   "CAPACITY",
+   "JUDGE"
+  ],
+  "g31_unregistered_hard": [
+   "ALLOC",
+   "JUDGE"
+  ],
+  "ct_taxonomy_hard": [
+   "CRITERION",
+   "JUDGE"
+  ]
+ },
+ "scripts": {
+  "alloc_round.py": [
+   "ALLOC",
+   "ORDER"
+  ],
+  "collision_scan.py": [
+   "ALLOC",
+   "ORDER"
+  ],
+  "rotate_archive.py": [
+   "CAPACITY",
+   "CONSERVE"
+  ],
+  "cognition_gate.py": [
+   "CRITERION",
+   "JUDGE"
+  ],
+  "evolution_signal.py": [
+   "OBJ",
+   "JUDGE"
+  ]
+ },
+ "structural": {
+  "ledger_dir": "references",
+  "capacity_glob": "references/*.md",
+  "self_reference_expect": true,
+  "note": "R50 真实外置后探测器实测治理账本逐本守恒，self_ref 归零；state.policy.self_reference_hard=true 保持硬判红防回退，不是永久豁免"
+ }
+}

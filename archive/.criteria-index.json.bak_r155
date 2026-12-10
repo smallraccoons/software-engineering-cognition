@@ -1,0 +1,827 @@
+{
+ "schema": "criteria-taxonomy-v3-scope",
+ "authority": "references/40-分层隔离与判据分类学.md",
+ "layers": {
+  "L0": "事实层",
+  "L1": "对象层",
+  "L2": "元规则层",
+  "L3": "治理层"
+ },
+ "legal_flow": [
+  "L3->L2",
+  "L2->L1",
+  "L1->L0"
+ ],
+ "objects": [
+  "FACT",
+  "OBJ",
+  "LEDGER",
+  "CAPACITY",
+  "ALLOC",
+  "SIGNOFF",
+  "CRITERION"
+ ],
+ "relations": [
+  "REFER",
+  "CONSERVE",
+  "ORDER",
+  "ALIGN",
+  "COVER",
+  "JUDGE",
+  "CONTAIN"
+ ],
+ "criteria": {
+  "check_metacognitions": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "元认知声明在场",
+   "scope": "headings",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_process_gates": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "过程门禁声明在场",
+   "scope": "range(1, 7)",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "role": "required",
+    "kind": "declared",
+    "declared_by": "manual:R153",
+    "scope_note": "range(1,7) 断言阶段 1–6 各有过程门禁声明，**不声称覆盖全部阶段**：若新增阶段 7 而无门禁，本判据不会报（已知 gap，如实记账）"
+   }
+  },
+  "check_status_axis": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "E/rho 轴声明在场",
+   "scope": "STATUS_AXIS_TOKENS",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "role": "required",
+    "kind": "declared",
+    "declared_by": "manual:R153",
+    "scope_note": "状态轴标识 13 项为必含清单；不声称覆盖 state.json 的全部实际状态（那是 check_state 的射程）"
+   }
+  },
+  "check_semantic_drift": {
+   "cell": [
+    "CRITERION",
+    "ALIGN"
+   ],
+   "desc": "语义无漂移",
+   "scope": "param:skill_text",
+   "value": "bare",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "role": "required",
+    "kind": "declared",
+    "declared_by": "manual:R153",
+    "scope_note": "漂移关键词为必含清单，不声称覆盖全部漂移形态"
+   }
+  },
+  "check_joint_reviews": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "JR 三问覆盖",
+   "scope": "heads",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_general_layer": {
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "desc": "L2 定义双向指针",
+   "scope": "param:skill_text",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "role": "required",
+    "kind": "declared",
+    "declared_by": "manual:R153",
+    "scope_note": "三条通用层标识为必含，不声称覆盖全部通用条款"
+   }
+  },
+  "check_promoted_principles": {
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "desc": "正式态消费守卫",
+   "scope": "param:skill_text",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "role": "single",
+    "kind": "none",
+    "declared_by": "manual:R153",
+    "scope_note": "只判 M-05 两条特定短语的 L1/L2 双向在场，无成员集合，不存在覆盖语义"
+   }
+  },
+  "check_references_budget": {
+   "cell": [
+    "CAPACITY",
+    "ALIGN"
+   ],
+   "desc": "REF/SKILL 预算",
+   "scope": "'*.md'",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_contradictions": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "消融四要素齐",
+   "scope": "CONTRADICTION_IDS",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_growth_escalation": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "五类升级覆盖",
+   "scope": "type_pats.items()",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_growth_ledger": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "五类登记齐",
+   "scope": "type_marks.items()",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_audit_log": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "审计轮次覆盖",
+   "scope": "HISTORICAL_MANUAL_TOKENS",
+   "value": "bare",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "role": "required",
+    "kind": "declared",
+    "declared_by": "manual:R153",
+    "scope_note": "HISTORICAL_MANUAL_TOKENS 只断言'这些人工项必须在场'，不声称覆盖全部历史项；缺失项不在此判据射程内（射程外不报缺陷，须如实知）"
+   }
+  },
+  "check_cases": {
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "desc": "案例指针在场",
+   "scope": "enumerate(case_heads[:3], 1)",
+   "value": "bare",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "role": "required",
+    "kind": "declared",
+    "declared_by": "manual:R153",
+    "scope_note": "CASE_TOKENS 为必含词，不声称覆盖全部案例形态"
+   }
+  },
+  "check_state": {
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "desc": "状态机一致性",
+   "scope": "objects",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_generalized_mechanisms": {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "desc": "机制四环可执行",
+   "scope": "needed",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_layer_ops_hard": {
+   "cell": [
+    "ALLOC",
+    "JUDGE"
+   ],
+   "desc": "R49 LO硬门禁：账本REJECTED越界尝试判红EXIT=1",
+   "scope": "param:root",
+   "value": "bare",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_review_carrier": {
+   "cell": [
+    "LEDGER",
+    "JUDGE"
+   ],
+   "desc": "R50 检视载体双向判据：静默标记与台账载体须有且仅有一个在场",
+   "scope": "param:project",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_a4_self_audit": {
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "desc": "S1b A4自审消费守卫：consumer在场+决策差异指针可解析+负例能力，不代判R301/R2",
+   "scope": "'*.py'",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_transition_edges": {
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "desc": "R57 迁移边体检：晋级/退役边声明须有可机检 feeder 与检测位",
+   "scope": "declared",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_retirement_edges": {
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "desc": "R57 退役边独立检测：三条件结构与候选可查，真伪仍 R2",
+   "scope": "trs",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_signal_consumption": {
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "desc": "S1 进化信号L3消费层：载体落盘+援引+差异指针在场性，L4真伪留R2",
+   "scope": "signals",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_role_guard": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R99 AΩ 自我守护律载体在场自检（六要素/双向指针/钩子句；不判命题真伪，WARN 体检位）",
+   "scope": "param:root",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_self_awareness": {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "desc": "R100 自觉性取证体检位：S0-S3 证据链+AΩ纠正频率读数（WARN；档位裁定属 R2）",
+   "scope": "param:root",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_gap_injection_hard": {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "desc": "R103 缺口驱动注入硬门禁：可执行行为判据=无缺口静默（R2 授权升格，fail-closed）",
+   "scope": "cases",
+   "value": "tuple2",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_cognition_ledger": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R137 认知台账体检位：三轨统一对象模型后的四判据（消费/期限/出口/跨轨）；只消费 cogledger 判定，已证伪项硬判红、未证明项 WARN",
+   "scope": "sorted(r['by_layer'].items())",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_assert_bind": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R138 断言-载体绑定：文档声称的经验证/负样本数，必须在 negatives 等载体侧存在；零命中判 SKIP 并做活性自检（防射程为空的恒绿判据）",
+   "scope": "r['rules']",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_addr_law": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R139 寻址律：复现 11 次的「按字面形式寻址」提级为机检（AD-1 序号当身份 / AD-2 自报标签分派 / AD-3 定位压布尔）；挂账须有 owner+due，逾期判红",
+   "scope": "r['rules']",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_legacy_coverage": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R139 旧判据判别力：存在性（未删）与判别力（仍在判）分离；覆盖须由可核用例指针声明，未声明记欠账并带机制生成期限",
+   "scope": "delegate:_lp",
+   "value": "tuple3",
+   "derived_by": "criteria_sv.py:R151",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_skill_exit_conservation": {
+   "cell": [
+    "CRITERION",
+    "CONSERVE"
+   ],
+   "desc": "A3 生长出口守恒：入一节须移一节；三条子判据（证据存在/守恒式全True/账本节数==当前节数）",
+   "scope": "references/44 下沉账本 + .sink-ledger.json",
+   "value": "tuple2",
+   "derived_by": "manual:R151",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_mu_nu": {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "desc": "R151 P2 μ/ν 算子：可达性（对象在不可达状态）+ 最大不变集（formal* 入边含 AUTO）+ N 幂等",
+   "scope": "state.transitions + state.objects",
+   "value": "tuple3",
+   "derived_by": "manual:R151",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_intake_carrier": {
+   "cell": [
+    "LEDGER",
+    "CONTAIN"
+   ],
+   "desc": "R152 入口载体：harvest 判出的 DECIDED_FIELDS 必须随条目落盘；缺失=判定无载体，下游必重判（判据双源实测一致率34%）",
+   "scope": "references/harvest-queue.json entries(status=open)",
+   "value": "tuple3",
+   "derived_by": "manual:R152",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_spaces": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R152 三空间×⟨C,Ω,Φ,⊨⟩ 12 格载体解析；PARTIAL=射程不全 WARN，BROKEN=指称落空判红",
+   "scope": "archive/.criteria-index.json#spaces + scripts/spaces.py",
+   "value": "tuple3",
+   "derived_by": "manual:R152",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   }
+  },
+  "check_scope": {
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "desc": "R153 射程自检：每条判据的覆盖依据(basis)×role(声称覆盖/必含/抽样/单点)自洽；假覆盖=ERROR",
+   "scope": "scripts/cognition_gate.py#check_* (AST 全集)",
+   "value": "tuple3",
+   "derived_by": "manual:R153",
+   "universe": {
+    "role": "universe",
+    "kind": "delegated",
+    "src": "module:scope_check#check",
+    "note": "全集=AST 里全部 check_*，由 ast.walk 产生；委托 scope_check 执行"
+   }
+  },
+  "check_silence_and_fail_open": {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "desc": "R153 ν：不静默(N1静默吞异常)/fail-open(N2门禁强度函数异常返假)/吞成通过(N3判据异常报无错)",
+   "scope": "scripts/cognition_gate.py (AST 全部除处理器)",
+   "value": "tuple3",
+   "derived_by": "manual:R153",
+   "universe": {
+    "role": "universe",
+    "kind": "derived",
+    "src": "ast:except-handlers"
+   }
+  },
+  "check_specimens": {
+   "cell": [
+    "CRITERION",
+    "CONSERVE"
+   ],
+   "desc": "R153 L3 收敛层：回归集齐备(单调不缩水)+源哈希新鲜(幂等前提)+失败为空(有下界)",
+   "scope": "archive/.specimens.json + .specimens-state.json",
+   "value": "tuple3",
+   "derived_by": "manual:R153",
+   "universe": {
+    "role": "universe",
+    "kind": "derived",
+    "src": "json:archive/.specimens.json#specimens"
+   }
+  },
+  "check_trajectory": {
+   "desc": "R154 轨迹判据：读历史序列判方向（同host同sig才可比；n<3或跨尺子只报UNPROVEN，禁报UP）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.traj.jsonl + scripts/traj.py",
+   "value": "tuple3",
+   "derived_by": "manual:R154",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe"
+   }
+  },
+  "check_hardcode": {
+   "desc": "R154 实例泄漏：机制实现里不得出现具体宿主位置(H1)/默认绑宿主(H2)；H3 分开计数机制判据与实例体检位",
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "scope": "scripts/*.py (AST 字面量×使用位)",
+   "value": "tuple3",
+   "derived_by": "manual:R154",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe"
+   }
+  }
+ },
+ "policies": {
+  "formal_state_requires_consumer": [
+   "OBJ",
+   "REFER"
+  ],
+  "evaluation_state_requires_r301": [
+   "OBJ",
+   "REFER"
+  ],
+  "authority_ref_must_exist": [
+   "OBJ",
+   "REFER"
+  ],
+  "count_monotonic_warning": [
+   "OBJ",
+   "ORDER"
+  ],
+  "no_auto_promote": [
+   "SIGNOFF",
+   "JUDGE"
+  ],
+  "effective_reuse_required": [
+   "OBJ",
+   "ALIGN"
+  ],
+  "decision_diff_pointer_required": [
+   "OBJ",
+   "REFER"
+  ],
+  "auto_promotion_R41": [
+   "SIGNOFF",
+   "JUDGE"
+  ],
+  "self_reference_hard": [
+   "CAPACITY",
+   "JUDGE"
+  ],
+  "g31_unregistered_hard": [
+   "ALLOC",
+   "JUDGE"
+  ],
+  "ct_taxonomy_hard": [
+   "CRITERION",
+   "JUDGE"
+  ]
+ },
+ "scripts": {
+  "alloc_round.py": [
+   "ALLOC",
+   "ORDER"
+  ],
+  "collision_scan.py": [
+   "ALLOC",
+   "ORDER"
+  ],
+  "rotate_archive.py": [
+   "CAPACITY",
+   "CONSERVE"
+  ],
+  "cognition_gate.py": [
+   "CRITERION",
+   "JUDGE"
+  ],
+  "evolution_signal.py": [
+   "OBJ",
+   "JUDGE"
+  ]
+ },
+ "structural": {
+  "ledger_dir": "references",
+  "capacity_glob": "references/*.md",
+  "self_reference_expect": true,
+  "note": "R50 真实外置后探测器实测治理账本逐本守恒，self_ref 归零；state.policy.self_reference_hard=true 保持硬判红防回退，不是永久豁免"
+ },
+ "invariants": [
+  {
+   "script": "sink_skill_payload.py",
+   "name": "CONS_A",
+   "cell": [
+    "LEDGER",
+    "CONSERVE"
+   ],
+   "scope": "apply 后 SKILL.md 字节 vs 原字节+头注释+追加量",
+   "value": "bool",
+   "desc": "下沉前后字节守恒（含头注释扣除，否则判据自造假缺陷）"
+  },
+  {
+   "script": "sink_skill_payload.py",
+   "name": "CONS_B",
+   "cell": [
+    "LEDGER",
+    "CONSERVE"
+   ],
+   "scope": "存档 references/44 追加量 vs SKILL.md 移除量",
+   "value": "bool",
+   "desc": "移出即存入，双向等量"
+  },
+  {
+   "script": "sink_skill_payload.py",
+   "name": "CONS_C",
+   "cell": [
+    "LEDGER",
+    "CONSERVE"
+   ],
+   "scope": "账本 sections_after vs 当前节数",
+   "value": "bool",
+   "desc": "节数守恒（入口守恒判据的第三子判据）"
+  },
+  {
+   "script": "ledger_paths.py",
+   "name": "conservation",
+   "cell": [
+    "LEDGER",
+    "CONSERVE"
+   ],
+   "scope": "governance 三本台账 + references 暖层 glob",
+   "value": "bool|None",
+   "desc": "暖层减少量==冷存增加量；历史未迁移返回 None，不谎报守恒"
+  }
+ ],
+ "spaces": {
+  "note": "三空间×⟨C,Ω,Φ,⊨⟩ 12 格载体声明。声明与验证分离：本段只声明载体，spaces.py 解析。空对象=None=未声明。",
+  "J": {
+   "C": {
+    "kind": "json_ptr",
+    "ref": "archive/.criteria-index.json",
+    "ptr": "criteria",
+    "note": "31 条判据语料 + 4 条守恒不变式"
+   },
+   "Omega": {
+    "kind": "code",
+    "ref": "scripts/mu_nu.py",
+    "names": [
+     "mu",
+     "nu"
+    ],
+    "partial": "¬∧∨∀ 仍内联在 31 条判据体内，未成为可独立调用的算子集",
+    "note": "μ/ν 已具象化"
+   },
+   "Phi": {
+    "kind": "na",
+    "why": "命题空间无'性质类归属'判据：没有任何判据在问'某条判据覆盖哪类性质'，故登记表只会是装饰（A2 触发≠消费）。真需求出现时再建。"
+   },
+   "models": {
+    "kind": "code",
+    "ref": "scripts/criteria_sv.py",
+    "names": [
+     "_shape",
+     "normalize"
+    ],
+    "partial": "只有返回型归一（V 的形状），未定义'实例满足判据'的满足关系",
+    "note": "求值语义载体"
+   }
+  },
+  "A": {
+   "C": {
+    "kind": "grep",
+    "ref": "archive/governance/growth-ledger.md",
+    "pattern": "\\*\\*D[（(]",
+    "minimum": 3,
+    "note": "D 类缺陷条目（暖层只剩指针，真身在治理账本）"
+   },
+   "Omega": {
+    "kind": "code",
+    "ref": "scripts/ledger_append.py",
+    "names": [
+     "iter_d_entries",
+     "check_attribution"
+    ],
+    "partial": "写入口已强制四要素（缺即拒写）；存量 8/12 条 D 条目为强制前所写，未合规（历史，不回溯改账）",
+    "note": "四要素最小子 + 唯一切分实现（spaces.py 复用 ATTR_PATTERNS/iter_d_entries，不再双源）"
+   },
+   "Phi": {
+    "kind": "na",
+    "why": "可归因性是'每条缺陷可被四要素切分'，已由 A.Omega(attribute)+A.models(契约)承担；再立性质类表无独立消费者。"
+   },
+   "models": {
+    "kind": "schema_impl",
+    "ref": "archive/.criteria-index.json",
+    "ptr": "attribution_schema",
+    "note": "契约(keys)↔实现(ATTR_PATTERNS) 联动校验，防两处走偏"
+   }
+  },
+  "P": {
+   "C": {
+    "kind": "json_ptr",
+    "ref": "state.json",
+    "ptr": "transitions",
+    "note": "迁移图"
+   },
+   "Omega": {
+    "kind": "code",
+    "ref": "scripts/mu_nu.py",
+    "names": [
+     "mu",
+     "nu"
+    ],
+    "note": "最小/最大不动点"
+   },
+   "Phi": {
+    "kind": "code",
+    "ref": "scripts/mu_nu.py",
+    "names": [
+     "judge_reach",
+     "judge_inv"
+    ],
+    "note": "liveness(可达,μ)+safety(不变集,ν)——gate 有活调用点，真消费"
+   },
+   "models": {
+    "kind": "code",
+    "ref": "scripts/mu_nu.py",
+    "names": [
+     "judge_inv"
+    ],
+    "note": "Kripke：judge_inv 构造 safe/post，nu 求路径满足"
+   }
+  }
+ },
+ "attribution_schema": {
+  "keys": [
+   "defect_carrier",
+   "evidence_carrier",
+   "fix_operator",
+   "layer"
+  ],
+  "source": "H-0424 四同签名（原文既有，非新造）",
+  "operator": "scripts/spaces.py#attribute",
+  "format_required": true,
+  "note": "D 条目按此四键书写才可机检归因；现存量未按此格式，合规 0/6",
+  "enforced_at": "ledger_append.append（R153 起，缺要素拒写）"
+ }
+}

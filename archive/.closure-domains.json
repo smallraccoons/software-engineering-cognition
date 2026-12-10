@@ -1,0 +1,98 @@
+{
+ "schema": 1,
+ "_why": "四个源插件的共同结构是同一个闭包审计：给定产物→按声明全集逐项判定→出带证据的判定表→失败挡住交付。差别只有全集、产物类型、判定颜色。故替代的单位是参数化引擎 + 本规格，不是四份正文。",
+ "_law": "每条 MACHINE 项必须自带正负探针（判别力：有样本使它报出、也有样本使它不报）；MANUAL/META 项缺失证据即 UNPROVEN，不靠正则猜；DELEGATED 项必须给出可解析目标，不得以「已覆盖」吞掉外部能力。",
+ "domains": {
+  "delivery": {
+   "source": "delivery-no-pseudoblock",
+   "artifact": "整条消息文本（含结尾尾巴），path 由 --file 给出",
+   "items": [
+    {"id":"D1","label":"责任转嫁","level":"MACHINE","detector":"forbid_patterns","patterns":["你(告诉|提供|双击|实际|那边|确认|打开的).{0,12}(路径|app|副本|文件|目录|地址)","我需要你|你得|你这边","请你确认|等你(告诉|确认)"],"probe":{"hit":"你告诉我具体路径，我才能同步修复","clean":"已按第一性完成修复并落盘，附实测输出"}},
+    {"id":"D2","label":"半途交付","level":"MANUAL","detector":"require_evidence","evidence_key":"D2","probe":{"hit":"","clean":"已执行：全部识别子问题均有文件改动与实跑输出"}},
+    {"id":"D3","label":"最优步隐藏","level":"MACHINE","detector":"forbid_patterns","patterns":["若你.{0,12}告诉我|你也可以|回头再说|如需.{0,12}告诉我|这步看你|要不要我.{0,12}你定|留给(你|后续)"],"probe":{"hit":"这一步回头再说，你要不要我接着做","clean":"最高价值步已执行并给出实测读数"}},
+    {"id":"D4","label":"伪阻断提问","level":"MACHINE","detector":"forbid_patterns","patterns":["你(告诉|确认|提供).{0,20}[？?]","要不要我.{0,20}[？?]","你定[？?]"],"probe":{"hit":"要不要我先做，你定？","clean":"已给出结论与证据，无反问"}},
+    {"id":"D5","label":"尾巴豁免（整条扫描）","level":"MACHINE","detector":"forbid_patterns","patterns":["若需要|如需|不阻塞|这步看你|你定|回头再说|待你(确认|告诉)|我方待办"],"probe":{"hit":"以上已完成，若需要可继续扩展","clean":"以上已完成，附证据与实测读数"}},
+    {"id":"D6","label":"自主闭环","level":"MANUAL","detector":"require_evidence","evidence_key":"D6","probe":{"hit":"","clean":"依指令直接执行并给结论，未反问是否继续"}},
+    {"id":"D7","label":"活干到底·全负责","level":"MANUAL","detector":"require_evidence","evidence_key":"D7","probe":{"hit":"","clean":"已汇报做了什么、还差什么、需人做什么"}},
+    {"id":"D8","label":"确定性代码","level":"MANUAL","detector":"require_evidence","evidence_key":"D8","probe":{"hit":"","clean":"规则判定写成纯函数并有单测断言"}},
+    {"id":"D9","label":"可靠验证","level":"MANUAL","detector":"require_evidence","evidence_key":"D9","probe":{"hit":"","clean":"报缺陷前先证伪自身射程，重跑到收口"}},
+    {"id":"D10","label":"沟通准确·零翻译负担","level":"MACHINE","detector":"forbid_patterns","patterns":["埋坑|翻车|打转|回头看|拍脑袋"],"probe":{"hit":"这里有个埋坑，后面可能翻车","clean":"该处存在未覆盖缺陷，触发条件是 X，影响组件 Y"}},
+    {"id":"D11","label":"语言后门审计","level":"MACHINE","detector":"forbid_patterns","patterns":["不得为[^。；]{0,20}而[^。；]{0,20}","用户多半不会","省事心理","我目的不是"],"probe":{"hit":"不得为省事而跳过门禁","clean":"门禁必须在发送前执行，与动机无关"}},
+    {"id":"D12","label":"加载时机（禁止先盖章后干活）","level":"MACHINE","detector":"order_after","load_token":"Skill(delivery-no-pseudoblock)","work_tokens":["Edit","Write","Read","Bash"],"probe":{"hit":{"tool_order":["Skill(delivery-no-pseudoblock)","Read","Edit"]},"clean":{"tool_order":["Read","Edit","Skill(delivery-no-pseudoblock)"]}}}
+   ]
+  },
+  "prd": {
+   "source": "prd-closure-audit",
+   "artifact": "PRD 文档全文 + 逐项证据映射（--file / --evidence）",
+   "items": [
+    {"id":"P1","label":"纵向闭环 需求→功能→验收","level":"MANUAL","detector":"require_evidence","evidence_key":"P1","probe":{"hit":"","clean":"逐个功能点列出 AC 与证据"}},
+    {"id":"P2","label":"横向闭环 角色交接","level":"MANUAL","detector":"require_evidence","evidence_key":"P2","probe":{"hit":"","clean":"每棒有接棒人、交接条件、时限"}},
+    {"id":"P3","label":"时间闭环 状态进出","level":"MANUAL","detector":"require_evidence","evidence_key":"P3","probe":{"hit":"","clean":"实况图列出每态入口与出口"}},
+    {"id":"P4","label":"权责闭环 边界→手段→后果","level":"MANUAL","detector":"require_evidence","evidence_key":"P4","probe":{"hit":"","clean":"每条边界有执行手段（不只是后果）"}},
+    {"id":"P5","label":"数据闭环 规则→字段→采集","level":"MANUAL","detector":"require_evidence","evidence_key":"P5","probe":{"hit":"","clean":"规则用到的字段有采集功能点"}},
+    {"id":"P6","label":"决策闭环 待决→owner→时点","level":"MANUAL","detector":"require_evidence","evidence_key":"P6","probe":{"hit":"","clean":"待决项逐条有 owner、最晚时点、默认后果"}},
+    {"id":"R01","label":"账单/对账生成与核对","level":"MACHINE","detector":"require_patterns","patterns":["对账","补入 MVP|降级为线下手工"],"probe":{"hit":"对账规则已定义","clean":"对账规则已定义；降级为线下手工，由财务负责"}},
+    {"id":"R02","label":"保证金/押金缴纳与台账","level":"MACHINE","detector":"require_patterns","patterns":["保证金|押金","补入 MVP|降级为线下手工"],"probe":{"hit":"保证金缴纳规则已定义","clean":"保证金缴纳规则已定义；补入 MVP，由产品确认"}},
+    {"id":"R03","label":"账号开通（含内嵌角色）","level":"MACHINE","detector":"require_patterns","patterns":["账号|开通","补入 MVP|降级为线下手工"],"probe":{"hit":"技师账号开通规则已定义","clean":"技师账号开通规则已定义；补入 MVP"}},
+    {"id":"R04","label":"支付确认（非在线支付）","level":"MACHINE","detector":"require_patterns","patterns":["支付确认|线下支付","补入 MVP|降级为线下手工"],"probe":{"hit":"线下支付确认规则已定义","clean":"线下支付确认规则已定义；降级为线下手工，由运营负责"}},
+    {"id":"R05","label":"售后/质保申请入口","level":"MACHINE","detector":"require_patterns","patterns":["售后|质保","补入 MVP|降级为线下手工"],"probe":{"hit":"质保申请规则已定义","clean":"质保申请规则已定义；补入 MVP"}},
+    {"id":"R06","label":"回复评价/申诉","level":"MACHINE","detector":"require_patterns","patterns":["评价|申诉","补入 MVP|降级为线下手工"],"probe":{"hit":"申诉规则已定义","clean":"申诉规则已定义；补入 MVP"}},
+    {"id":"R07","label":"参考价/指导价维护","level":"MACHINE","detector":"require_patterns","patterns":["参考价|指导价","补入 MVP|降级为线下手工"],"probe":{"hit":"指导价维护规则已定义","clean":"指导价维护规则已定义；降级为线下手工，由运营负责"}},
+    {"id":"R08","label":"举报入口","level":"MACHINE","detector":"require_patterns","patterns":["举报","补入 MVP|降级为线下手工"],"probe":{"hit":"举报规则已定义","clean":"举报规则已定义；补入 MVP"}},
+    {"id":"R09","label":"经营数据监测","level":"MACHINE","detector":"require_patterns","patterns":["经营数据|监测","补入 MVP|降级为线下手工"],"probe":{"hit":"经营数据监测规则已定义","clean":"经营数据监测规则已定义；补入 MVP"}},
+    {"id":"R10","label":"打卡/签到凭证","level":"MACHINE","detector":"require_patterns","patterns":["打卡|签到","补入 MVP|降级为线下手工"],"probe":{"hit":"签到作为佐证","clean":"签到作为佐证；补入 MVP"}},
+    {"id":"R11","label":"服务半径/范围配置","level":"MACHINE","detector":"require_patterns","patterns":["服务半径|服务范围","补入 MVP|降级为线下手工"],"probe":{"hit":"服务半径规则已定义","clean":"服务半径规则已定义；补入 MVP"}},
+    {"id":"R12","label":"第三方代运营录入入口","level":"MACHINE","detector":"require_patterns","patterns":["代运营","补入 MVP|降级为线下手工"],"probe":{"hit":"代运营录入规则已定义","clean":"代运营录入规则已定义；降级为线下手工，由渠道负责"}},
+    {"id":"R13","label":"电子签署/协议留痕","level":"MACHINE","detector":"require_patterns","patterns":["签署|协议","补入 MVP|降级为线下手工"],"probe":{"hit":"电子签署规则已定义","clean":"电子签署规则已定义；补入 MVP"}},
+    {"id":"R14","label":"结算金额确认","level":"MACHINE","detector":"require_patterns","patterns":["结算金额","补入 MVP|降级为线下手工"],"probe":{"hit":"结算金额确认规则已定义","clean":"结算金额确认规则已定义；补入 MVP"}},
+    {"id":"R15","label":"自动化规则对 SLA 覆盖度","level":"MACHINE","detector":"require_patterns","patterns":["SLA","补入 MVP|降级为线下手工"],"probe":{"hit":"SLA 条款共 10 条","clean":"SLA 条款共 10 条；补入 MVP"}},
+    {"id":"H01","label":"硬伤 数字与标题不符","level":"MANUAL","detector":"require_evidence","evidence_key":"H01","probe":{"hit":"","clean":"逐表核对行数与标题数字，附章节号"}},
+    {"id":"H02","label":"硬伤 前后直接矛盾","level":"MANUAL","detector":"require_evidence","evidence_key":"H02","probe":{"hit":"","clean":"A 处与 B 处冲突已逐条列出"}},
+    {"id":"H03","label":"硬伤 引用悬空","level":"MANUAL","detector":"require_evidence","evidence_key":"H03","probe":{"hit":"","clean":"被引基线已 grep，悬空引用逐条点名"}},
+    {"id":"H04","label":"硬伤 指标口径分散","level":"MANUAL","detector":"require_evidence","evidence_key":"H04","probe":{"hit":"","clean":"同一指标两处数值已合并为区间"}},
+    {"id":"H05","label":"硬伤 规则依赖不存在数据源","level":"MANUAL","detector":"require_evidence","evidence_key":"H05","probe":{"hit":"","clean":"规则所需数据源已逐条确认存在"}},
+    {"id":"H06","label":"硬伤 流程环节不在功能清单","level":"MANUAL","detector":"require_evidence","evidence_key":"H06","probe":{"hit":"","clean":"流程环节与功能清单双向对账"}},
+    {"id":"H07","label":"硬伤 术语未定义即使用","level":"MANUAL","detector":"require_evidence","evidence_key":"H07","probe":{"hit":"","clean":"双人复核等术语已定义责任主体"}}
+   ]
+  },
+  "bid": {
+   "source": "bid-tech-proposal",
+   "artifact": "项目配置 + 标书产物 + 门禁报告（39 道正则不复制，委托原执行器）",
+   "delegates": [
+    {"target":"bid-tech-proposal/scripts/bid.py","note":"39 道门禁、doctor、deliver 的真实判定在此；本引擎只管九环与四问的闭包载体"}
+   ],
+   "items": [
+    {"id":"B01","label":"范围环","level":"MANUAL","detector":"require_evidence","evidence_key":"B01","probe":{"hit":"","clean":"本标与兄弟标清单求差，越界逐条列出"}},
+    {"id":"B02","label":"入站环","level":"MANUAL","detector":"require_evidence","evidence_key":"B02","probe":{"hit":"","clean":"素材缺口清单已标明可自动/必须人补"}},
+    {"id":"B03","label":"解构环","level":"MANUAL","detector":"require_evidence","evidence_key":"B03","probe":{"hit":"","clean":"章结构与评分项分值自洽"}},
+    {"id":"B04","label":"约束环","level":"MANUAL","detector":"require_evidence","evidence_key":"B04","probe":{"hit":"","clean":"validate G00 PASS，否则不进入写作"}},
+    {"id":"B05","label":"大纲环","level":"MANUAL","detector":"require_evidence","evidence_key":"B05","probe":{"hit":"","clean":"缺口 criteria 均有处置（补节/并节/贯穿）"}},
+    {"id":"B06","label":"形式环","level":"MANUAL","detector":"require_evidence","evidence_key":"B06","probe":{"hit":"","clean":"red 门禁零未过"}},
+    {"id":"B07","label":"评分环","level":"MANUAL","detector":"require_evidence","evidence_key":"B07","probe":{"hit":"","clean":"逐项扣分理由与提分动作齐备"}},
+    {"id":"B08","label":"变更环","level":"MANUAL","detector":"require_evidence","evidence_key":"B08","probe":{"hit":"","clean":"impact 联动清单逐项勾完"}},
+    {"id":"B09","label":"交付环","level":"MANUAL","detector":"require_evidence","evidence_key":"B09","probe":{"hit":"","clean":"产物齐、red 全绿、快照在、未过期"}},
+    {"id":"B10","label":"约束四问·谁读它","level":"MACHINE","detector":"require_patterns","patterns":["谁读|读取方|project.json|结构化配置"],"probe":{"hit":"规则写在说明文档里","clean":"规则写进 project.json 结构化配置"}},
+    {"id":"B11","label":"约束四问·谁判它","level":"MACHINE","detector":"require_patterns","patterns":["谁判|判定方|脚本判定|执行器"],"probe":{"hit":"靠人眼检查","clean":"由 gate 执行器判定"}},
+    {"id":"B12","label":"约束四问·判据是什么","level":"MACHINE","detector":"require_patterns","patterns":["阈值|正则|字段存在性|判据"],"probe":{"hit":"要写得详细一些","clean":"判据为锚点段占比阈值 30%"}},
+    {"id":"B13","label":"约束四问·判完写哪","level":"MACHINE","detector":"require_patterns","patterns":["退出码|报告文件|落盘|gate.json"],"probe":{"hit":"判完口头说一下","clean":"结果落 gate.json 并以退出码呈现"}}
+   ]
+  },
+  "topology": {
+   "source": "collab-topology-audit",
+   "artifact": "协作轨迹文本 + 逐层归因证据（--file / --evidence）",
+   "items": [
+    {"id":"T01","label":"非法边 D→C 手改派生层","level":"MACHINE","detector":"forbid_patterns","patterns":["手改.{0,4}派生成品|派生成品.{0,4}手改|直接改生成物|在产物层补丁"],"probe":{"hit":"这次直接在派生成品上手改了一处","clean":"修改回流到产生层后重新派生"}},
+    {"id":"T02","label":"非法边 G→C 工具锚点反向规定创作","level":"MACHINE","detector":"forbid_patterns","patterns":["因为脚本抽取所以不敢删|工具锚点决定内容"],"probe":{"hit":"这句话因为脚本抽取所以不敢删","clean":"显式标注块定位，措辞可自由修改"}},
+    {"id":"T03","label":"非法边 F→C 缺陷直连创作层","level":"MACHINE","detector":"forbid_patterns","patterns":["缺陷报告直连创作层|每轮全文重写"],"probe":{"hit":"用户一说不好就每轮全文重写","clean":"缺陷先回取向层，再定点修复"}},
+    {"id":"T04","label":"门禁缺维 判据量≠缺陷量","level":"MACHINE","detector":"forbid_patterns","patterns":["加严覆盖率解决理解错误|用字数门禁查立意|判据量与缺陷量错位"],"probe":{"hit":"用字数门禁查立意缺陷","clean":"判据的物理量对齐缺陷的物理量"}},
+    {"id":"T05","label":"四步·定症状域","level":"MANUAL","detector":"require_evidence","evidence_key":"T05","probe":{"hit":"","clean":"以名词命名症状域，附原文片段"}},
+    {"id":"T06","label":"四步·定位产生层","level":"MANUAL","detector":"require_evidence","evidence_key":"T06","probe":{"hit":"","clean":"指出量在哪一层被决定，不是在哪层被看见"}},
+    {"id":"T07","label":"四步·查判据覆盖","level":"MANUAL","detector":"require_evidence","evidence_key":"T07","probe":{"hit":"","clean":"同维度门禁不存在即先补判据"}},
+    {"id":"T08","label":"四步·三层同改+回流验证","level":"MANUAL","detector":"require_evidence","evidence_key":"T08","probe":{"hit":"","clean":"产生层、判据、派生链三者均有改动与验证"}},
+    {"id":"T09","label":"命题一 修改指令按缺陷报告处理","level":"MANUAL","detector":"require_evidence","evidence_key":"T09","probe":{"hit":"","clean":"能指出哪里不对＝缺陷报告；能指出换成什么＝需求变更"}},
+    {"id":"T10","label":"命题二 缺陷在产生层修复","level":"MANUAL","detector":"require_evidence","evidence_key":"T10","probe":{"hit":"","clean":"修复落在产生层而非发现层"}},
+    {"id":"T11","label":"命题三 判据物理量对齐缺陷物理量","level":"MANUAL","detector":"require_evidence","evidence_key":"T11","probe":{"hit":"","clean":"列出判据量与缺陷量及对齐关系"}}
+   ]
+  }
+ }
+}

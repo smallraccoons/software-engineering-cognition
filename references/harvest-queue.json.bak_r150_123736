@@ -1,0 +1,5131 @@
+{
+ "version": 1,
+ "baseline_at": "2026-12-01 10:13",
+ "entries": [
+  {
+   "id": "H-0001",
+   "text": "**需求来源**：微信 19 条 + 13 截图；已与 `素材/招标文件/招标文件.pdf` 第 44–48/223–225/266 页逐字交叉验证一致。评分全为“有则满分、没有则不得分”的**存在性判据**（非档位评分）——这是与宜昌/江西项目最关键的类型偏差。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 6
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0002",
+   "text": "**可复用经验**：评分“存在性 vs 档位”判别应进 `project.json` 配置层，不改 defaults；开荒不新增 G 判据；暗标 G04 需项目级覆盖为“零页眉页脚页码”（skill 默认为“页脚仅页码”，直接套用会出形式缺陷）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 16
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0003",
+   "text": "关键教训：截图转录的约束条件必须回PDF逐字核对；本轮连续3处证明\"截图→约束\"链路系统性不可信。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 25
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0004",
+   "text": "根因修配置：skill 默认8万字≈130页与700页差5倍、1/2/3章未匹配体例模板致24 criteria挂空→ words_total 80000→414000、29评分点逐字写回chapters[].outline。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 32
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0005",
+   "text": "1.1 样章跑通管线：voicecheck阻断0/inslib/fmtcheck F01-F11红0/gate章级门禁全绿（G12锚点82%/G18数值17条落地/G25自称统一）；全稿级red FAIL系\"1节样章vs全稿门禁\"量纲差异，非缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 33
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0006",
+   "text": "clean_final.py v2：维度对齐清理（暗标跨行语义块整块删/资金分项/数值权威/口吻/散行占位），机械复核8类硬缺陷全册0命中。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 41
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0007",
+   "text": "G29需求节0=单章文件体例差异（req.py章=Heading2，单章H1=章），非内容缺陷，全册合稿复验。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 45
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0008",
+   "text": "**用户裁定**：①700 页是**预期**（非招标硬指标）——存在性评分下\"齐全\"优先于\"堆厚\"，不得复活已判废的暴力抽取；②G28 需进一步确认；③**启用扩写引擎**；④只借体例、事实全换海南。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 5
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0009",
+   "text": "**工具缺陷**：build_chapter.py 正则 `^3_\\d+-` 匹配不到三段编号 `3_1_1-`，导致第3章合稿 0 节却全绿（不报错的错）——已修为 `^3_\\d+(?:_\\d+)*-`。这是\"先怀疑尺子\"的实例。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 22
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0010",
+   "text": "**等保分层根因**：事实基线正文第35行已写对分层，但第47行表格残留\"等保|三级\"，导致各章扩散 28 处笼统\"系统按三级\"。抽象层教训：**单一事实源表格与正文不同步会沿生成链扩散**，改正文必须同步改表格。安全护栏：语境判定，保留已限定\"交投云/支撑系统/云网安全组/平台层\"的三级合法表述，只替换笼统表述。28 处替换 0 告警，2/4/5 章重建全绿。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 28
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0011",
+   "text": "**H1缺失系统修复**：实读发现第2–5章 docx 全部 H1=0（单章机判绿但标题树断裂），根因 build_chapter.py 假设\"首节自带章标题\"仅第1章成立。修产生层：合稿首行非章级则注入 `章号 章名`，五章重建后 H1 各=1。这是 N-09 体例缺陷复发（产生层修复，非手改docx）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 38
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0012",
+   "text": "**需用户裁定**：①暗标是否需按招标方统一封面（G06）；②是否调整 G14/G20/G21/G25 检测器消误报；③700页差距是否接受\"齐全优先\"现状或继续精写扩章。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 43
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0013",
+   "text": "**用户质疑**：全册269715字/173表但0图，\"技术方案没一张图\"。确认为重大缺陷，不辩解。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 47
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0014",
+   "text": "**根因**：①md2docx有!图能力但全册0处使用；②施工图纸当文字矿未当图矿(2417位图对象/342矢量页)；③此前辨析江西\"表格/图替代长文\"只落地表；④29评分点/progress/契约/门禁无一项数图——判据物理量未对齐缺陷物理量。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 48
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0015",
+   "text": "**用户纠错**：`(据本技术方案内容自绘)` 这种自述性文字不该出现在图上和文本里，\"之前实践明确禁止\"。核验属实——`references/21` §2 负向清单④\"文本写法自述\"命中即 F7 候选；母规则 `references/19`\"不写元话语\"。**我引入的缺陷**：88条图题(80据招标施工图设计文件+8据本技术方案内容自绘)+8张图内标题全带来源自述。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 65
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0016",
+   "text": "**裁定(不一刀切)**：两类自述均删。三条理由①违反负向清单④+母规则；②暗标证据图自带出处属多余自证，评委看图承载的工程信息非图的来路；③溯源是过程管理需求(已由 _index.tsv 字节级留痕满足)，写进交付正文是**层错位**(过程元数据混入交付面)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 66
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0017",
+   "text": "**根因(判据缺口两层)**：①T7a 正则实例集只有\"在编制…过程中/本章阐述/需要说明\"等形态，**缺\"据…来源标注\"这一族**——又是 `references/19` 举例定义陷阱、`22` R8 翻版(规则头有、实例集没覆盖)；②图内文字烧进PNG像素，python-docx `p.text` 读不到，文本门禁天生盲区，只能靠产生层纪律。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 67
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0018",
+   "text": "**判据自证(先能量出旧缺陷再用)**：旧版(带自述)bak docx → T7a HIT 88 / FAIL；新版 → T7a OK / PASS。题注段本就在 doc.paragraphs 可扫(88条)，正则补族后机检生效；图内文字靠产生层清除(dot源扫描 0 残留)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 69
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0019",
+   "text": "**认知五类**：N-14 图题来源自述属元话语须删 / M-09 \"标来源\"是过程需求混入交付面的层错位 / D-12 来源标注非证据价值反是暗标多余自证 / C-18 patterns T7a 补\"据…\"族+产生层清88处 / R-17 判据自证闭环(旧版FAIL新版PASS)+五处产生层回流。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 71
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0020",
+   "text": "**R11 基线实测(probe_meta_baseline.py)**：C1来源泛化旧版召回88/88、干净稿0误报→采纳；C3宽泛\"据字\"命中19条全是\"施工图5.8.3/依据章节\"合法引用、合法率100%→**否决未采纳**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 84
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline",
+   "retriage": "R136 词表扩充后重归族"
+  },
+  {
+   "id": "H-0021",
+   "text": "**判据双向自证**：旧版(带自述)→T7a HIT88/T7meta INFO88/FAIL；新版→两者OK/PASS。M9反向自证(抹掉抽象层→告警,真实态→不告警)。产生层自检反向(注入自述→BLOCK1,干净→0)。三处判据都\"先能量出旧缺陷\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 85
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0022",
+   "text": "**页数深挖的诚实回退(关键教训)**：从施工图逐页展开平台章,419→449页看似达标,但抽查发现展开的是**PDF竖排表格碎片**(bitrate/stat_date/码流类型/0)等),不是连贯正文。量化:展开块1703行中1190\"叙述行\"实为表格残片。删掉低质量块回退到344页干净版。**虚高页数是碎片撑出来的,不是真内容——宁可344页干净,不要449页带乱码**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 95
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0023",
+   "text": "**产生层bug修**：扩写的`###`标题标记进docx成字面文本,改纯文本标题;路径泄漏(A0C964等38处)确认是`!图 @路径`插图指令(构建消费不进正文),docx正文0泄漏,误报排除。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 97
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0024",
+   "text": "**复核推翻自报缺口**：落盘前读现稿原文，3.4.5 已完整写三级交底+样板引路、\"首件确认\"已在质量方针；初判的\"安全技术交底/首件认可\"两类是字面匹配误报。真实缺口仅 2 类（危险作业审批/作业票、测试准出）。按 S11 提级为 N-30 母规则（字面代理量在素材侧与现稿侧双载体失效），记 R34。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 158
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0025",
+   "text": "**提炼（L1 四门法）**：范围门→否决门→结构门→净增门串联，合法率>50% 是第0门（L0 不可下调）；共性是门的方法，个性是门的参数/词表/清单，半共性统一 L2 四样齐全（参数名+默认值+校准法+失效条件）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 174
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0026",
+   "text": "**F1（真缺陷已修）**：`bid.py doctor` 把 `references/` 下 `.bak-*` 备份当活文档扫描 → 恒红误报「孤儿」，EXIT=1。根因＝判据量（所有非隐藏文件）≠缺陷量（活文档有无索引），M1 维度错配 + A1 名单守卫失败；与 R37「.bak 目录被当 skill」同母规则第 2 载体。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 182
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0027",
+   "text": "**复证**：doctor 同一样本 EXIT 1→0；负样本副本真孤儿仍判红/`.bak` 不误报/正样本 EXIT=0；既消误报又未放过真缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 184
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline",
+   "retriage": "R136 词表扩充后重归族"
+  },
+  {
+   "id": "H-0028",
+   "text": "**F3（诚实边界非缺陷）**：metacheck 12 诊断提示 EXIT=0，自声明只读不阻断，名义-应用一致；MANUAL 待逐条裁定。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 186
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0029",
+   "text": "**同问题证据**：执行者一度误读 `$?` 为管道尾码（tail）而非 python 码，按 M-05 回权威源重测纠正，记入 R-31（复述漂移族第 7 次）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 188
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0030",
+   "text": "**节点③M2/M3 修复**：7 处数值参数补真实校准法/失效条件、5 处专名补反例/来源语境；metacheck 提示 12→0（M2 7→0、M3 5→0），词表未篡改。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 195
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0031",
+   "text": "**取证纪律**：4 次 M-05 复述漂移（bidsale 载体\"不可得\"被证伪、check_milestone_acceptance.py 实为 fail-closed 骨架、mechanism 文件搜错作用域到全局目录、seqcheck 倒退样例构造错），均回权威源纠正，登记 C-45。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 206
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0032",
+   "text": "**④skill 边界**：实测 24 目录＝21 活+3 bak（用户「23」为早期计数）；`references/39-skill深审矩阵与边界.md` 只做结构级复核 + R42 深审结论指针，不重做语义深审、不把深审当判据转正；baoyu 误报撤回维持，R3/R7 行为位仍 false。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 214
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0033",
+   "text": "**根因**：责任岗位是产生层硬编码自由文本，缺单一权威注册表、期相判定(建设期1-4章/保修期第5章)、对象→岗位唯一映射与门禁机检。判据物理量(岗位名合法性)未对齐缺陷物理量(岗位-期相-对象关系)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 17
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0034",
+   "text": "**三处返工回流**：初版把实施域合法下位岗(监测/交调/通信专业负责人)误判未注册144处→查3.2原文补进impl域先分域再判合法；5.2.2合并行对象漂移误报→obj_of改最靠前匹配；重跑expand700_gen覆盖CH3锚点误伤28889字→从备份恢复CH3/CH4只留CH5。均回契约层/产生层非产物层手改。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 19
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0035",
+   "text": "**取证数字三分闭合**：Word 正文 markdown 表格行 560(数据483/分隔77)；全册 md 264 表但 Word 表 187，差 77；题注隔空行 77 张涉及 560 行=实测残留，逐字吻合。判定为 77 张同批机制缺陷，非单表。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 26
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0036",
+   "text": "**根因**：md2docx.py `!表` 分支遇题注与表格间空行即跳出收集循环，表格退化为普通段落文本。工具对空行零容忍，缺陷物理量(空行)未对齐判据物理量(表格转换与否)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 27
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0037",
+   "text": "**收敛**：用户点名的 77 张表形式缺陷机制级消除并全门禁复证；MANUAL 7/10、ρ5严格✗、G31/索引WARN、700未达(537)、抽取碎片、主件替换存量未变。不自评满格。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 32
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0038",
+   "text": "**触发**：用户\"按'海南口径重写、不整段搬'执行。有些通用的可以整段搬迁，思考辨析\"——纠正 R73\"一律重写\"过度约束。取号 R74/JR-065（域 cognition-core）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 45
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0039",
+   "text": "**取证定性**：R73 的 629 段 v2 候选被一律重写；合法性判据挂\"段级关键词命中\"而非\"句级信息对象\"。分层抽样(seed74)证实词表双向误判：假阳性 VERBATIM-1技术参数响应表(对评审喊话)/2本方案辩解/8全省切分(他项目场景)/5项目总工(未注册岗)；假阴性 REWRITE-1纯测试问题处置程序被\"兼容性\"误判。定性为判据挂错层，非素材不可用。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 46
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0040",
+   "text": "**触发与诊断**：用户质疑补缺陷后页数未动。取证：R74只落3段467字≈0.5页<分页粒度→546页数学必然。两层根因：①执行不足(435段可整段搬只落3段)；②判据门槛过高(人工白名单逐段核验卡成个位数)。账目核算：素材池629段6.5万字≈66页，全吸收仅到612页；546→700需14.2万字，缺口8万字无权威源。可视化呈现账目给用户。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 54
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0041",
+   "text": "**收敛**：页数实质增长(546→575)已兑现，用户\"补缺陷没涨页\"质疑闭环。存量未变：700未达(575,缺125页)、8万字缺口无权威源(硬凑=造内容,须用户裁定)、MANUAL7/10、ρ5严格✗、G31/索引WARN、主件替换由用户决定。不自评满格。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 60
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0042",
+   "text": "**机制漏洞诊断（核心）**：历史确有同族认知——R28删过90加粗标签(一次性未回流转换层/无机检)、R71只修表格行单实例(tablecheck单门禁)、R36有标题长度阈值未固化。同一母题(markdown语法进正文)第2次复现却仍按实例修，违反\"多次错误必须提级\"母规则。根因=判据按词表实例集修而非信息对象族抽象。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 64
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0043",
+   "text": "**收敛**：用户两类问题从产生层根治+统一门禁机检，双向自证通过。不自评满格：Word COM因WPS占用未实测页数(最后可信575,不拿旧数据冒充)、464字符样式口径差未COM终验、用户预览旧docx仍含缺陷需关闭替换、700未达(约575)/8万字缺口无源/MANUAL7/10/ρ5严格✗存量不变。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 68
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0044",
+   "text": "**触发**：①\"（通用机理整段搬）\"作业标签出现在标题——写作自述反复犯，用户追问\"之前不是有相关认知吗\"；②紧急追加：图引用\"!图 多终端协同访问架构 @ D:/...png\"退化成正文、行首\")\"大量段落（131处）、\"）能耗对标与趋势分析：\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 71
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0045",
+   "text": "**取证**：6处作业标签以Heading进docx，源头是insert_verbatim_blocks.py(R74)/batch_verbatim_insert.py(R75)写死标题；第2章131处行首孤立\")\"是抽取时\"(N\"左半剥落，其中1处图引用因行首\")\"令startswith('!图')失效→路径泄漏。写作自述第5次复现(R28/R74/R75/R76/R77)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 72
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0046",
+   "text": "**认知回流**：冷存archive/2026-11-27-R77-产生层痕迹进交付件.md；三本台账R77/JR-068；六类N-58(适用域对称判据)/M-42(门禁双向自证+误伤检查)/D-46(删孤立括号不臆造编号)/C-67(清洗脚本显式适用域)/R-56(行首前缀零容忍第3次→转换层兜底)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 76
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0047",
+   "text": "**收敛**：两类泄漏全清+门禁扩族。不自评满格：700未达(574缺126)/8万字无源须裁定/MANUAL7/10/ρ5严格✗/条件素材未穷尽/旧交付件20261127.docx仍含缺陷需用户关闭预览后替换。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 77
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0048",
+   "text": "**审视核心**：R76/R77 连续两轮声称\"提级到信息对象族\"，缺陷仍复现——因为\"提级\"被降维成\"扩词表\"(5→6→8族)+每缺陷写清洗脚本。提级真伪判据=新形态是否被同一机制自动兜住，不是是否声称提级。三重失效：①判据在呈现层/源头在产生层(物理量错位)②用户肉眼发现才动、mdresidue是检查非门禁③build_full已有NORMALIZE统一入口却另写两清洗脚本(逐实例补丁实锤)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 81
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0049",
+   "text": "**实证**：注入实验——向源md注入\"作业标签+行首括号\",build_full合稿阶段FAIL(`确定有害类未净化干净`)禁止出稿，机检触发器前置生效。恢复后干净合稿零transform。自证过程当场抓出自身漏项TITLE×ALIGN(142字样本MISS)并补,证明回归集非摆设。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 83
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0050",
+   "text": "**复验**：交付件等价(主件/净稿479660正文+53639表字符/135图/274表)，Word实测574页不变；净化门自证BAD10/10·GOOD6/6+mdresidue/table/role/voice/fmt/gate红0/score37.6/docprops清零。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 84
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0051",
+   "text": "**认知回流**：冷存archive/2026-11-27-R78-元认知审视_提级降维与出稿净化门.md；三本台账R78/JR-069；六类N-59(提级真伪判据)/M-43(前置fail-fast+回归自证)/D-47(伪提级改O×R)/C-68(单入口收口)/R-57(自证抓自身漏项)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 85
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0052",
+   "text": "**收敛**：从\"每次加词表+写脚本\"转为\"一收口门+回归自证+前置fail-fast\"。不自评满格:整治只覆盖文本形态/标记类,语义他项目业务仍靠voice/gate;700未达(574)/8万字无源/MANUAL7/10/ρ5严格✗/条件素材未穷尽/旧交付件20261127预览需用户关闭替换。不宣称消灭所有未来自适应新形态。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 86
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0053",
+   "text": "**诊断**：R78 整治后三处机制缺陷——①净化门规则硬编码项目层脚本，违反 skill 16号律\"判据只在JSON演化、脚本禁第二份正则\"；②门挂调用方 build_full，工具层 md2docx.py 无闸，三路径(build_full/build_chapter/直接调)只一条设防；③report 双关(已处理计数当残留计数)——本轮 build_full 实跑当场抓出42处误报。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 90
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0054",
+   "text": "**落地性实证**：三路径注入——transform类(作业标签/孤立括号)→docx零残留；hard类(路径泄漏)→禁止出稿；绕过CLI直接import build()→同样FAIL拦。判据:transform类看\"缺陷不进docx\",hard类看\"禁止出稿\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 92
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0055",
+   "text": "**复验**：全门禁绿(自证BAD10/10·GOOD6/6+mdresidue/table/role/voice/fmt/gate red0/score37.6/docprops清零)，Word实测574页/532023字符/135图/274表与R78等价(零回退)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 94
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0056",
+   "text": "**诊断（三重失效）**：①`seqcheck.py` 早抓到 5 处（含 5.8 三处）但只是项目层报告探针，没长在 `md2docx.build()`；②v1/v2 跨节比较编号，合法重启大量误报，合法率>50% 被否→门禁长期缺席；缺陷物理量是\"同节编号组 ORDER/ALIGN 关系\"；③R77 抽取残句族只写 `^）`，全册 97 处行首顿号漏网——母规则换形态未升抽象层。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 100
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0057",
+   "text": "**复验**：净化门 BAD14/14·GOOD10/10；全册 md 结构缺陷0；docx 行首孤立标点0、重复句0；5.8 段落无序号；gate red0/score37.6/mdresidue0/table0/voice+fmt PASS/role884格三闸0/docprops空。主件占用未覆盖，另存 `技术方案-全册-20261127-R80.docx`。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 102
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0058",
+   "text": "**收敛**：部分收敛——一类序号/重复/孤立标点缺陷产生层根治并全门禁复证；不自评满格：700未达(约574)/8万字无源/MANUAL7/10/ρ5严格✗/G31索引WARN/主件替换待用户关闭预览/语义他项目业务仍靠voice+gate；不宣称消灭未来新形态。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 104
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline",
+   "retriage": "R136 词表扩充后重归族"
+  },
+  {
+   "id": "H-0059",
+   "text": "**取证纠正**：招标p266\"以此类推\"不限层级、模板到五级，三级是下限；真正无三级子标题的H2仅10个(4.6–4.10/5.5–5.9)，本轮裁定外未拆。3.2/3.4/3.5字数22241/24758/27753不薄，薄在依据链(全册仅1.1.5一处)与图表(3.5零图、现成图源135张用尽)。A/B候选池629段/65208字，未落268段/30546字。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 108
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0060",
+   "text": "**复验**：474602汉字/279表(+5)/140图(+5)/标题539；gate red0/score37.6/mdresidue0/table0/voice+fmt+role PASS/净化门BAD14·GOOD10/源稿结构缺陷0。主件占用，另存版本化净稿。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 111
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0061",
+   "text": "**复验**：标题543(+4)/正文3194(+14)/表279/图140不变；gate red0/score37.6/mdresidue0/table0/voice PASS(阻断0,T5 OK)/role890格三闸0/净化门BAD14·GOOD10/源稿结构缺陷0。主件占用另存版本化净稿。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 119
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0062",
+   "text": "**真根因**：用户\"招标明确只到三级\"的判断源于我 C-08 漏改的内部残留——`00-契约与规划/技术方案目录大纲-v1.md` §8.2 第255行仍写\"编号至三级（不超）\"。C-08 当时列 5 处按记忆逐处改、未全文检索收口，这是漏掉的第 6 处。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 125
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0063",
+   "text": "**自证**：生效文件活约束\"至三级（不超）\"零命中；残留\"不超三级\"字样均为作废/修正留痕（append-only 保留）。留痕笔误\"第五处/第六处\"当场统一。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 127
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0064",
+   "text": "**复验**：494524汉字(+18632)/285表(+6)/148图(+8)/标题549；gate red0/score37.6/mdresidue PASS/table PASS/voice PASS/role890格三闸0/净化门BAD14·GOOD10/结构缺陷0/docprops清零。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 136
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0065",
+   "text": "**根因**：R76 查的是数字之后的标题文字（长度/句末标点），判据物理量没对齐缺陷——行首数字在标题语境是**层级坐标**，不是数量短语。词表试错立刻误伤63条合法标题，改为信息对象×关系分类（HEADING_NUMBER×ORDER/ALIGN + CONTAIN）后零误伤。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 152
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0066",
+   "text": "**复验**：净化门 BAD17/17·GOOD14/14；gate red0；score 38.0/40（+0.4）；mdresidue/tablecheck/role PASS；cognition PASS（3存量WARN）；seqcheck 6处(1)->(1)为已裁定探针误报，不改稿迎合。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 155
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0067",
+   "text": "**真缺陷 4 类**：悬空引用 `6.5.1节`×3 + `16.5节`×1（施工图外部章节号误入本册）；残句标题 `2.5.7.45 米。…`；段内孤立标点 `30m。：`。现有 gate G10 只判 `图/表 N-M`，不判 `见 N.M 节`，故长期漏网。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 6
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0068",
+   "text": "**回流修复**：fix_r90_defects.py 在产生层源稿改（锚点 R90-FIX、--dry、时间戳备份），不手改派生稿。复扫悬空 0 / 残句 0 / 结构缺陷 0。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 7
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0069",
+   "text": "**自查自纠**：①图路径探针 `\\S+` 截断含空格文件名误报 22 条→改 `(.+)$` 归零；②主题错配 21 条粗筛目检为误报（5.8 切换/演练属应急合理组成）不采纳；③首轮误选数据字典表 134/138/194 与键值表 83→两次回滚重做，改显式表号+规范表头判据；H3 编号 90+ 跳号→改节内 max+1。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 8
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0070",
+   "text": "**结果**：全册539029→540776汉字(+1747)，表304图157不变；gate red0/score38.0、mdresidue/table/voice/role PASS、自证BAD17/17·GOOD14/14、structure0/heading0。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 28
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0071",
+   "text": "**三类核查**：新增 audit_deliverable_final.py（缺漏/引用/格式+元数据）。首报106图引用/134残留/6空节→逐项目检：施工图N.M非本册图引用、**为合法强调、H1/H2下挂H3正常，全部误报；探针三处自纠后收敛。真缺陷=孤立施工图表名行\"表2-40 G98...通信管道设施布设一览表\"(来自SII-023抽取残留，与视频监控上下文错配)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 35
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0072",
+   "text": "**口径纠正**：前几轮\"700页未达\"是旧口径——契约_note与事实基线§六明确用户裁定450-500页、实测451页，700页为历史预期。本轮起不再复述。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 47
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0073",
+   "text": "**探针四自纠**：标题序号异常575(自动编号不在文本)/标题正文错配70-78(字面误判)/numbering.xml误判不存在/COM全册遍历超时——全部实证后才判，不拿误报凑数。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 48
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0074",
+   "text": "**根因判定**：R93 报的 167 节错位（物理错位50+孤儿父节43+序号断74）在 gate 全绿下落稿，根因是判据物理量小于缺陷物理量——旧 heading_defects 只查章号连续（一维绝对数字），缺父节蕴涵存在性（ALIGN）与物理出现顺序（ORDER）两维。转换器只用 md 数字取层级/图表前缀，Word 章节号由样式级 numPr 按物理顺序生成，逻辑号正确≠读者所见正确。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 54
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0075",
+   "text": "**执行点设防**：md2docx.build() 加坐标树闸 fail-closed；实测旧源稿 124 节缺陷被拦（81 物理错位+43 孤儿），新稿放行。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 57
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0076",
+   "text": "**验证**：Word COM 实测 1.2.5–1.2.9 归位显示 1.2.5–1.2.9（此前 1.7.13–1.7.17）；R93 复核 D1/D2/D3/D4 全 0；gate R94 red 未过 0（题注461条连续、图157张几何完整、29评分点有落点）；自证全过。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 60
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0077",
+   "text": "**认知回流**：skill references/13-判据演化与失败形态.md 新增 13.9 节（判据漏报先查维度不要先查阈值/域隔离/Word 所见必须实测/产物补丁回流产生层）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 62
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0078",
+   "text": "**不自评满格**：D5 S-5-2 \"售后人员\"字面 0 次（同义\"服务人员\"3次）未改正文措辞，属语义裁定项非结构缺陷；evidence 台账 29 项仍空；COM Quit 进程回收异常（已读到编号证据，不影响结论）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 63
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0079",
+   "text": "**M（修改）**：deliverable_sanitizer.py（自证链/结构闸/main 报告）；md2docx.py（import+build 闸）；项目薄壳 re-export；build_full.py（拼接链接入 rebuild）；第1–5章合稿.md 与全册.md（重排回写）；R94 docx/门禁报告。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 68
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0080",
+   "text": "**R（风险/未闭环）**：D5 S-5-2 关键词与 evidence 台账未改（语义裁定项）；单章从\"3\"起步的偏移归一已纳入自证但仍属算法模拟；COM 只实证前 22 条编号未全册遍历。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 71
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0081",
+   "text": "**钩子自检**：G2 本轮非治理产物变更已登记；G3 skill 冷副本 turns=1 ≠ workspace 轮次 → WARN，保留冷副本不删；G5 纠正趋势 prior=0 基线不足 → 不判 DOWN，不造假。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 72
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0082",
+   "text": "**取证**：1.3 实有 1.3.1–1.3.6 六个难点；引言(271行)已改\"六类\"，1.3.7(379行)仍是\"三类\"。根因坐实：fix_r92_narrative.py 只改引言+移动整体把握节，未做节内回指闭包扫描。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 76
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0083",
+   "text": "**判据设计（两版自纠）**：v1 查\"节内声明 vs 回指\"→报0（漏报，因1.3引言是\"识别出…六类重点难点\"非\"归纳为\"形态）；v2 查\"小结节回指 vs 父节同对象H3数\"，但对象词取全词（\"难点并非孤立\"）→落人判2处不可用；v3 取对象词2–4字前缀，精准抓 1.3.7（回指3≠实际6），对 1.2.4/1.6.7/1.4.3 合法指代零误伤，人判归零。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 77
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0084",
+   "text": "**双向自证**：旧稿 .bak-r95 抓出 1 处（1.3.7 回指三类实际六），修复稿 0/人判0；端到端出稿 R94=0/R95=0，汉字 540510→540797、图表数不变。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 81
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0085",
+   "text": "**认知回流**：13-判据演化与失败形态.md 新增 13.10 节（结构变更必须回指闭包/改数量词不算修复/作用域按物理量收窄/反向自证不可省）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 83
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0086",
+   "text": "**钩子自检**：G2 非治理产物变更已登记五类；G3 skill 冷副本 turns=1 ≠ workspace 55 → WARN，保留冷副本不删；G5 纠正趋势 recent=18/prior=0 INSUFFICIENT_BASELINE → 不造假判 DOWN。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 92
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0087",
+   "text": "**根因**：seqcheck.py 与 seq_transform 的 seq_item 正则都只认`（n）`，圈号/阿拉伯点号/`2）` 零覆盖——按形态实例分家，永远追不上新形态。gate 全绿下落稿。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 96
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0088",
+   "text": "**判据设计两版自纠**：v1 按节\"从1起+1连续\"→误报 120 条（1.6.5 的 2./4./14. 是不同表原文编号合法；2.5.7.27 分阶段组合法），否决；v2 缺陷物理量改为**同族相邻序号严格递增（ORDER）**，组边界=跨节/跨族/跨阶段标签/夹实质正文，新组重启（上组≥2下组从1起）合法 → 全册精准 6 条，2BAD/2GOOD 自证全过。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 97
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0089",
+   "text": "**回流教训（活案例）**：只改全册没改分章，build_full 从分章拼接，闸立刻复现旧缺陷并停稿——机器化守住\"反馈回流产生层\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 100
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0090",
+   "text": "**验证**：自证 BAD24/24·GOOD16/16·TREE4/4·GOOD2/2·ENUM 2BAD/2GOOD；三闸 R94/R95/R96 全0；字数 540797、304表/157图不变；gate red 0、score 38.0/40。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 101
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0091",
+   "text": "**M（修改）**：deliverable_sanitizer.py（缺陷字典加 fam 字段、self_test 链）；md2docx.py（import+build 闸）；第5章合稿.md/技术方案-全册.md（R96 修复回写）；13-判据演化文档。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 107
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0092",
+   "text": "**钩子自检**：G2 非治理产物变更已登记五类；G3 skill 冷副本 turns=1 ≠ workspace 56 → WARN，保留不删；G5 纠正趋势 recent 增、prior 基线不足 → 不造假判 DOWN。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 111
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0093",
+   "text": "**修正**：把\"编号连续性\"当物理量是错的——首版按节\"从1起+1\"误报 120 条合法原文表号，修正为\"同族相邻严格递增（ORDER）\"。原认知见 references/40 判据分类学的\"序号 ORDER\"应用方式。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 116
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0094",
+   "text": "**双向自证**：ORPHAN BAD 2/2、GOOD 2/2、修复幂等；执行点反向实测拦旧稿 7 处；全册判据精准 7 处零误伤（1.6.5 原文表号、4.6.2/5.7.1/5.10.2/5.8.1/5.9.1 合法组零误伤）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 129
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0095",
+   "text": "**母认知/元认知回流**：skill 13-判据演化新增 §13.12（判据两维：量纲×作用域；作用域漏报家族表；两问自检；第2次复现即升维；新判据复用既有抽象）；用户级 MEMORY.md 工作原则\"维度对齐\"条合并追加作用域维（未新开条，守权重原则）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 132
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0096",
+   "text": "**不自评满格**：S-5-2 \"售后人员\"措辞与 D5 evidence 台账29项仍未闭环（语义裁定项）；docx 段落级粗正则报57处\"孤立前缀\"系丢节边界导致的误报（2.4.6.20m尺寸、5./6./7.同组递增合法），源稿级 R97 判据按节+族分组已精确排除；JR 18–23 skill 全量对表仍未做（活跃副本不在工作区）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 133
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0097",
+   "text": "**钩子自检**：G2 本轮非治理产物变更已登记五类；G3 skill 冷副本 turns=1 ≠ workspace 57 → WARN，保留冷副本不删；G5 纠正趋势 recent=18/prior=0 INSUFFICIENT_BASELINE → 不造假判 DOWN，本轮 R97 属作用域维新类非同类纠正，不虚增 DOWN 计数。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 141
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0098",
+   "text": "**扩展**：\"判据物理量对齐缺陷物理量\"（用户级 MEMORY.md 工作原则首条、skill 13.9/13.10/13.11）长期只指量纲维；本轮扩展为\"量纲×作用域\"两维。原写在工作原则与 13.11。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 145
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0099",
+   "text": "**修复器缺陷（自捕）**：首版不幂等——二次运行会重复插入（一）段。改为\"锚点前一非空行已是该段\"判定后，dry-run 全 0。修复器不幂等即缺陷制造机。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 160
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0100",
+   "text": "**R94 重编号 bug（被闸逼出）**：层级恢复后旧前缀失效，rebuild 仍按旧逻辑号父前缀计数，产出 `2.4.6.22.1` 挂在已改号的 `2.4.6.21` 下 → R94 闸 fail-closed 停稿。改为 old→new 映射逐层下发父号，顶层无映射时保持原基准（兼顾单章偏移归一）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 161
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0101",
+   "text": "**认知回流**：skill 13-判据演化新增 §13.13（判据三正交维度、外部约束消失须回滚压平转换、中间产物须有消费判据、修复器必须幂等）；用户级 MEMORY 工作原则补\"结构⇔内容双向对账\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 164
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0102",
+   "text": "**钩子自检**：G2 本轮非治理产物变更已登记五类；G3 skill 冷副本 turns=1 ≠ workspace turns=60 → WARN，保留冷副本不删；G5 纠正趋势 recent=18/prior=0 → INSUFFICIENT_BASELINE，不造假判 DOWN。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 173
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0103",
+   "text": "**推翻**：\"判据两维（量纲×作用域）已覆盖缺陷空间\"——R97 结论（skill §13.12）隐含此假设。R99 证明两维都在\"同一侧\"打转，从未查结构↔内容是否对账，故 24 处空节全绿落稿。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 177
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0104",
+   "text": "**修正**：\"为满足格式限制而压平结构\"是合法转换——原认知接受\"只允许三级\"这一前提（此前多轮按此约束裁标题层级）。用户澄清后，压平本身成为缺陷，须回滚。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 178
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0105",
+   "text": "**方法**：不依赖既有六闸的独立扫描（audit_r100_recursive.py，七个新物理量：引导对账/表号/表结构/内容唯一性/节引用/字符形态/段落结构），全部缺陷回原文目检后定性。探针自纠两处：①`!表` 后空行变体（92 处）致 tab 解析为 0 行→误报 92 张表过短；②LEAD_FIG 含裸\"见下\"误命中\"见下表\"→22 条误报。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 187
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0106",
+   "text": "**根因三层（机制层）**：①基数判据只设下界（R99 empty_section）未设上界，填充器可无限重复取用同一施工图条目池；②填充器产出无消费判据——18 个\"事实补充\"节（37822 汉字/6.9%）内容是施工图条目裸粘贴，节名叫\"核验判据\"内容却是清单；③非正文标记按\"不影响语义\"豁免（人均/编者注），豁免维度选错。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 189
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0107",
+   "text": "**反向自证**：修复前备份稿喂八判据 → 40/4/4/4/2/7/31/2 全抓。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 193
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0108",
+   "text": "**schema 教训**：首版把 scoring[].evidence 写成对象数组，bid.py validate 崩在 `e not in evs`（unhashable dict）——该字段语义是顶层证据 id 列表；落点另立 `loci` 字段。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 200
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0109",
+   "text": "**台账暴露两真缺陷（已修）**：S-4-3 培训讲师配备/计划安排（两词分落 4.3.1/4.3.2、无节同承接，靠标题字面过 G13）；S-5-2\"售后人员\"字面 0 次→5.2.1 改为\"售后人员按保障对象的技术门类划分\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 201
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0110",
+   "text": "**认知闭环**：13-判据演化新增 §13.14（基数双向/代理与实体分离/豁免维度/反向自证/台账字段语义）；**补做长期挂账的 18/19/20/22/23 全量对表**——18 号 §6 验证阶段三缺口；19 号 §4.6 第六问\"上界在哪\"；20 号 §3.5 写入方须先读消费者校验代码；22 号新增失效形态 **S12 基数双向**；23 号 §9 豁免口径第二次实例。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 203
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0111",
+   "text": "**钩子自检**：G2 本轮非治理产物变更已登记五类；G3 skill 冷副本 turns=1 ≠ workspace turns=61 → WARN，保留不删；G5 纠正趋势 prior=0 基线不足 → 不造假判 DOWN。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 211
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0112",
+   "text": "取**汉字最多**的节 → 选中\"话多无量\"节（3.4 下 14153 字节量化仅 2），把子节缺陷误报为评分点缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 242
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0113",
+   "text": "TOPIC 用 scoring keywords 自动推章独占词 → 假阳性满屏（\"设计/配置/分析/计划\"被当域标志，1.2 现状分析因 11 次\"设计\"被判漂移）。**keywords 是评标用词，不是领域词表。**",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 243
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0114",
+   "text": "**修正**：R97 立的\"作用域维\"只覆盖了**形态**层面；R102 证明还有**射程（扫描对象集合）**层面——射程外的对象不报缺陷、只报通过，是最危险的失效形态（97 个无锚节全绿）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 275
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0115",
+   "text": "契约：成稿节的父链必须上溯到骨架 H2，否则阻断出稿；登记表 `nodes[].parent_skel` 为唯一合法豁免通道。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 280
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0116",
+   "text": "**登记迁移**：`domain_lexicon.fill_nodes` 删 5 个失效键、新增 10 个迁移节键、全部补 `title` 字段；23 项。`骨架扩展登记` 与 loci 靠 title 兜底零悬空。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 295
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0117",
+   "text": "**钩子自检**：G2 本轮非治理产物变更已登记五类；G3 skill 冷副本 turns=1 ≠ workspace turns 高，如实 WARN 不删；G5 纠正趋势 prior=0 基线不足 → 不造假判 DOWN。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 308
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0118",
+   "text": "**修正**：R102 的\"登记即把不可见变可见\"只解决\"有没有登记\"，没解决\"登记用什么键\"。R103 证明**用编号作键等于把位置当身份**，一次重编号即让四份登记同时失效，其中\"键仍指向他节\"不报错、只判错。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 312
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0119",
+   "text": "共因：填充脚本按就近倾倒，无归属登记。这是全册性缺陷，非单节缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 339
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0120",
+   "text": "**负向结论（必须记住）**：改写型重复不能做门禁。三对样本假阳性 1/3——",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 381
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline",
+   "retriage": "R136 词表扩充后重归族"
+  },
+  {
+   "id": "H-0121",
+   "text": "*三条根因**：① 修复形式是命令式脚本（边写边试）占 60%；② 编辑载体过粗（第2章 702KB/21.8万字，定位靠行号算术）占 25%；③ 跨单元单一性无判据占 15%。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 454
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0122",
+   "text": "**为什么不加严阈值**：三对样本假阳性 1/3（\"大类维度\"vs\"小类维度\" J=0.59 却是两个维度）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 473
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0123",
+   "text": "**机制**：机器只做检出与验证，语义判断交人，但**每一对必须有裁定**（keep_both/drop_one/merged），",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 475
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0124",
+   "text": "*规则的失效大多不是抽象不够，是抽象没有边。** 所以本轮不造第四层，只补边 + 新增 2 条母规则",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 523
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0125",
+   "text": "**C 载体悬空**（载体作用域≠缺陷作用域）：章文件 vs 节/段、命令式脚本 vs 声明式 patch。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 530
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0126",
+   "text": "`scripts/rulegraph.py`：母规则⇄子判据⇄实现⇄样本三向可达。**首跑就抓 2 个真缺陷**：",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 536
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0127",
+   "text": "*不能证明这条判据被单独自证**，故记 S2 不记 S1，并登记为技术债逐轮下沉。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 547
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0128",
+   "text": "*两次自犯，值得记住**：① `len(structure_defects())` 取的是 dict 分组数（5 类）不是缺陷数；",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 557
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0129",
+   "text": "**C**：闭环最小问题=Δ；物理量建模四要素；样本必须有消费者。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 609
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0130",
+   "text": "*自证降级**，56 条样本期望值形同虚设（登记 pending，未擅自改，避免范围爆炸）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 636
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0131",
+   "text": "**C**：**实例与机制的分界＝把缺陷名字删掉判据是否仍成立**；自动只能证活不能证死，故机制=候选+人工裁决+机检未裁决数；",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 655
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0132",
+   "text": "*机制判别法沉淀**：把缺陷的名字从判据里删掉，判据还成立吗？",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 671
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0133",
+   "text": "原判据射程只含人称/工序标记/表行拼接/半角标点——**不含路径形态，典型作用域漏报**",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 680
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0134",
+   "text": "支撑强度：**首次统计误报 19 条偏弱**——我按\"到下一个任意标题\"切节，H2 只含引体不含子节",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 689
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0135",
+   "text": "**C**：挂账必须有到期日（状态→期限）；隐患也要判（不能因未爆就不管）；",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 701
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0136",
+   "text": "**新缺陷族「列举截断残片」**（P5 `enum_trunc`）：段首/标签后 n≥2 而本节 n=1 未出现。全册 11 处，四形态处置（甲去编号对齐兄弟段／乙拆拼接残迹／丙补被截主语／丁整节转表）。根因＝拆单元+多轮合并丢编号上下文；此前全绿因 `enum_seq` 只比相邻条目，孤立单条无相邻可比。→ `fix_r121_p1.py`",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 754
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0137",
+   "text": "认知回流：`references/25` 新增 §12（位置合法性四维、万能后缀标题＝倾倒池前置条件、代理量不能替代缺陷量、相邻比较≠全集完备、声明与计算失联）；`SKILL.md` 路由表 +2 行。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 756
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0138",
+   "text": "*终态**：488,194 汉字 / 355 表 / 159 图 / 561 标题；校验 29 项 0 问题；仪表盘 20 条母规则缺陷类合计 0（棘轮单列 55）；台账 561 对象 GONE 0；docx 23.8MB 指纹清零、testzip 通过。交付目录仅 `技术方案-全册.docx` + 日期快照（R122）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 768
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0139",
+   "text": "**循环自证**：`enum_seq` 用\"序号回 1\"推断组边界，又用组边界判序号合法性——边界由被审对象自身给出。任何\"多组拼成一串\"都恰好满足\"回 1 = 新组\"，缺陷自证合法。这是判据的第三类错误（前两类：物理量不对齐、作用域不全）：**证据不独立**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 775
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0140",
+   "text": "**作用域隐形**：`arab_dot` 要求序号后有空格，`1.检测触发` 这类中文写法整族看不见。修成\"点号后须为汉字\"（排除 0.15m / 3.8.1 / 2.5‰），`enum_seq` 立刻 0→7 处真实缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 776
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0141",
+   "text": "口径否决记录：表头词表曾用\"单位/数量/阶段\"等通用词 → 27 处 23 处误报；改表专用词 + 连续表头段（间距≤8 且段内无句读）后 5 处全真。行内连排限定引用型节（正文里\"优点1.…2.…\"属可读枚举）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 781
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0142",
+   "text": "回归：族判据 15→0；enum_seq 7→0；enum_orphan 0；自证 3/3；反向自证（用修复前备份跑）3.8.1 报 9、2.5.7.21 报 12——旧缺陷仍被抓出。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 786
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0143",
+   "text": "*终态**：482,481 汉字 / 356 表 / 159 图 / 561 标题；校验 29 项 0 问题；21 条母规则缺陷类合计 0（trend 单列 55）；台账 561 对象 NEW/CHANGED/GONE 全 0；docx 指纹清零、testzip 通过。快照 `技术方案-全册-20261130-R123.docx`。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 788
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0144",
+   "text": "*认知回流**：`references/25` §14（14.1 漏报现场 / 14.2 循环自证与三类错误对照表 / 14.3 作用域隐形 / 14.4 三症状一根因：引用型节搬运只留文本行 / 14.5 修法为何是加组头 / 14.6 四条可迁移）；`SKILL.md` 路由 +1；`_work/pq-audit-R122.md` 补第 21 条。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 790
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0145",
+   "text": "*终态**：482 115 汉字 / 355 表 / 159 图 / **573 标题**（+12）；校验 29 项 0 问题；22 条母规则缺陷类合计 0（trend 单列 55）；台账 573 对象全 0；docx 23.8 MB testzip 通过、指纹清零。快照 `技术方案-全册-20261130-R124.docx`。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 810
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0146",
+   "text": "**关键防线（R123 循环自证复现）**：语料**必须剥掉表格**。若把单元原文整篇当语料，表内数字与自身匹配→100% 通过。故语料 = 单元正文（去表块）+ 权威源池。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 845
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0147",
+   "text": "**双向自证**：注入编造值 9876Gbps → 30→32（上升，门禁拦）；干净稿 30=基线（放行）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 847
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0148",
+   "text": "trend 两项：证据密度 79（基线 85，**下降**）、表内数值可溯源 30（=基线）。证据密度作为\"扩充不得只加字\"的棘轮，本轮当场生效。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 852
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0149",
+   "text": "B 路径净可用 44 899 汉字仅吸收极小部分（1.4.2 流量实测、2.4.6.24 共性环境指标）；`_work/吸收清单-R125.md` 按桶列目标节，待续落位。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 855
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0150",
+   "text": "30 项待裁定数值需逐项确认\"是首次载体还是编造\"，不得整体挂账。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 858
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0151",
+   "text": "定位为**判据自身假阳性**：`GB/T 35273-2020 个人信息安全规范` 被 NUM 正则读成\"2020 个\"——单字单位\"个\"实为\"个人信息\"的词头。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 863
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0152",
+   "text": "**修法取最小**：词头过滤只收已证实的\"个\"，不收\"路/条/项/类\"——试过宽口径后发现\"1700路视频\"会被误丢，**假阴性比假阳性更危险**（D9）。修后 1224 个数值项、不可溯 29、基线 30→29（收窄判据而非放宽阈值，理由写进规则 basis）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 864
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0153",
+   "text": "**5.9 售后节内容疑似串稿**：出现\"线上预约发行\"\"证件补传\"\"注销售后流程\"，与本工程（公路监测预警）不匹配，登记为待处置缺陷（属内容相关性，不属缺表）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 866
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0154",
+   "text": "Δ 对比 `same_scale` 只比 rules_version，版本号每轮都变 → **27 行清一色\"口径版本不同，不作差\"**，连\"空壳节 14→0\"的巨变也被免责。Δ 台账退化成盖章。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 903
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0155",
+   "text": "回指基数：缺陷稿「上述三类/实际2」→ 1缺陷/1分母；正确稿「上述两类」→ 0缺陷/1分母。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 926
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0156",
+   "text": "**自证过程中抓到判据自身假阴性**：「上述两类」既不进词表（CN 缺\"两\"）也不进正则字符类（`[一二三四五六七八九十]` 缺\"两\"）。**同一处缺陷在两个层面各漏一次**——作用域第二问（同一对象哪些写法）的实证。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 927
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0157",
+   "text": "**假缺陷 1**：按 skill 侧基准查 impl 报\"7 处缺失\"，换项目侧复核实为 6 存 1 缺——基准切错会造出假缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 933
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "baseline",
+   "retriage": "R136 词表扩充后重归族"
+  },
+  {
+   "id": "H-0158",
+   "text": "**假缺陷 2**：初版分母对账脚本用 `key in 中文声明` 判一致，报 20/24 不一致；按语义逐条对照实为 9 条。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 934
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0159",
+   "text": "未闭环：167 节落在 #15(<1200 不管) 与 #17(<120 且 H3+) 之间（120–1200 无图表载体），代理量在中间地带失效，属判据设计取舍，未擅改；#22 的 P1 基数型承诺误报 70% 仍不进门禁。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 935
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0160",
+   "text": "**R 遗留**：167 节作用域缝隙（需换物理量或按标题语义域分流）；#22 P1 误报 70%；分母反解仍是弱契约（备注文本正则），待改为量自带分母；`audit_cardinality_ref` 仍不可移植（skill 侧无通用入口）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 943
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0161",
+   "text": "**L0 认知层**（references/19、22、25）：母规则、子判据、悬空边 A/B/C、三向可达、四层认知、自证 S0/S1/S2、螺旋、提级、循环自证、代理量、在场依赖、CONSUMED/MANUAL/DECLARED",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 965
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0162",
+   "text": "*核心链路七段**：声明→建模→计算→基线→判定→消费→结果。断在任一段，认知退化为文字：断①=口号、断②=不可比、断③=没数、断④=判不了升降、断⑤=在场依赖、断⑥=算了没人看。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 975
+   },
+   "family": "在场",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0163",
+   "text": "**路线图名词无执行体**：S0–S8、九环、基线快照、四层认知在脚本中 0 次命中。这本身正确（路线图不该被判定），但必须标 `[路线图]`，否则被误当判据引用（\"基线快照\"即典型：deliver 只查产物存在，不查快照内容可用）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 981
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0164",
+   "text": "**C 更正**：我造的候选名词「挂账到期」不存在，实际是「到期日」（reference/25 §10）；首跑报 8 FAIL 中 7 项系判据假阳性，非真缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 1005
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0165",
+   "text": "*机制结论**：**自然词靠分布定类，术语靠声明位置定类**。术语是被定义出来的，只有定义处能定它的类；混用两者得到噪声。故全表只收\"被声明过的词\"（加粗／表首列／标题／引号），频率不作入选依据——`CONSUMED` 只在脚本出现也必须收。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 1022
+   },
+   "family": "名词",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0166",
+   "text": "**G5 纠正趋势 INSUFFICIENT_BASELINE**：recent=18 / prior=0，无先验基线，**不判 DOWN 也不判 UP**，如实报不足。本轮 4 处自我更正（M 声明数、族数、极值族、N02 假阳性）已计入 recent。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 1078
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0167",
+   "text": "漏报已机械核实：对全册跑 24 条判据，`metrics` 结果中**零条命中 4.5 节**；而项目侧评分闭环报",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 11
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0168",
+   "text": "第一性根因：回流被当成人的动作。在场性三问全否（无声明位/无元门禁/换人不一致）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 22
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0169",
+   "text": "新建 `skill/scripts/admit.py` + `references/admission.json`：E1 自证 / E2 跨文档 / E3 跨项目。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 28
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0170",
+   "text": "双向自证：造正常/空壳/不存在三类样本，三抓三中，exit=1",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 62
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "baseline",
+   "flow": true,
+   "triage": "R136 回填：无因果/规范词且以流水动词开头"
+  },
+  {
+   "id": "H-0171",
+   "text": "全册实跑：0 缺陷 / 分母 29",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 63
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "baseline"
+  },
+  {
+   "id": "H-0172",
+   "text": "判别力自证：把一条 GOOD 换成断号文本 → consumer 报\"GOOD 误伤=2\"，exit=1。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 110
+   },
+   "family": "判据形态",
+   "landing": "skill:bid-tech-proposal/scripts/regression_consumer.py",
+   "status": "landed",
+   "flow": true,
+   "triage": "R137：形如「XX自证：<数字>」是复验记录，不构成认知（A0）"
+  },
+  {
+   "id": "H-0173",
+   "text": "落位四形态：rule:/sample:/doc:/waive:；不自造规则、基线不淹没、append-only。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 125
+   },
+   "family": "派生",
+   "landing": "doc:software-engineering-cognition/references/32-实践认知自动提取.md#落位四形态",
+   "status": "landed",
+   "retriage": "R136 词表扩充后重归族"
+  },
+  {
+   "id": "H-0174",
+   "text": "实测：基线 171 条（判据形态 50/自证 25/作用域 14/口径 10/派生 6/载体 2/在场 1/名词 1/未归类 62）；",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 128
+   },
+   "family": "作用域",
+   "landing": "waive:实测数字是观测值，随轮次变化，不作判据@2027-03-01",
+   "status": "waived",
+   "due": "2027-03-01"
+  },
+  {
+   "id": "H-0175",
+   "text": "105 条样本全部来自本项目历史缺陷，E2/E3（跨文档/跨项目）仍为 0。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 147
+   },
+   "family": "作用域",
+   "landing": "doc:software-engineering-cognition/references/32-实践认知自动提取.md#能力边界",
+   "status": "landed",
+   "retriage": "R136 词表扩充后重归族"
+  },
+  {
+   "id": "H-0176",
+   "text": "前三次被当成各自手滑各修各的，第四次（M12 读 samples 键而数据在 regression，报 1/25 实际 7/25）证明它们是一类：一类缺陷只能改接口。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 154
+   },
+   "family": "判据形态",
+   "landing": "rule:载体不变性",
+   "status": "landed",
+   "retriage": "R136 词表扩充后重归族"
+  },
+  {
+   "id": "H-0177",
+   "text": "新判据「载体不变性」：把同一物理量换一个合法载体（键改名、根改基准），判据结论必须不变；结论变了说明它测的是载体布局而非物理量。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 156
+   },
+   "family": "判据形态",
+   "landing": "rule:载体不变性",
+   "status": "landed"
+  },
+  {
+   "id": "H-0178",
+   "text": "落位形态扩到 skill:（认知已沉淀为 skill 侧资产），否则\"从项目升到 skill\"没有可机检的落点。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 157
+   },
+   "family": "派生",
+   "landing": "doc:software-engineering-cognition/references/32-实践认知自动提取.md#认知已沉淀为 skill 侧资产",
+   "status": "landed",
+   "retriage": "R136 词表扩充后重归族",
+   "anchor_added": "R137 可行性验证后补锚点",
+   "relocate": "R137：原落 harvest.py 注释，该段因解析下沉被删；真载体是 refs/32 落位四形态定义"
+  },
+  {
+   "id": "H-0179",
+   "text": "真正的升格门槛不是\"通用不通用\"，是\"根是不是入参给的\"：没参数化的脚本复制进 skill 立刻失效，或更坏——静默读到 skill 目录下的同名文件，产出假绿。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 162
+   },
+   "family": "派生",
+   "landing": "skill:bid-tech-proposal/scripts/escalate.py#更坏——静默读到skill目录下的同名文件，产出假绿",
+   "status": "landed",
+   "relocate": "落位错位：原落 harvest.py，真载体在 escalate.py"
+  },
+  {
+   "id": "H-0180",
+   "text": "孪生检测：skill 侧已有同形名执行体时\"升格\"会造出第三份，必须先 merge 不得新增。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 165
+   },
+   "family": "派生",
+   "landing": "skill:bid-tech-proposal/scripts/escalate.py#孪生",
+   "status": "landed",
+   "anchor_added": "R137 可行性验证后补锚点"
+  },
+  {
+   "id": "H-0181",
+   "text": "实测：13 个候选里 0 个能直接升（根全是 __file__/cwd），1 个已端到端升格（progress.py，项目侧退化指针），6 个定期 refactor，5 个显式 waive 为本项目专用，1 个 merge 已执行。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 166
+   },
+   "family": "派生",
+   "landing": "waive:本条实测数字是观测值，随每轮候选增减，判据不以此为准@2027-03-01",
+   "status": "waived",
+   "due": "2027-03-01"
+  },
+  {
+   "id": "H-0182",
+   "text": "提取器此前只保证\"抽到的必须落位\"，不保证\"该抽的都抽到了\"——后者需要对照集：本轮判定性文件变更集 ⊆ 已抽条目 ∪ 已落位条目。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 170
+   },
+   "family": "作用域",
+   "landing": "doc:software-engineering-cognition/references/32-实践认知自动提取.md#本轮判定性文件变更集",
+   "status": "landed",
+   "retriage": "R136 词表扩充后重归族",
+   "relocate": "落位错位：原落 harvest.py，对照集口径写在 refs/32"
+  },
+  {
+   "id": "H-0183",
+   "text": "判据必须先排除自己的噪声源：把 harvest-queue.json 等自身产出算进变更集，H4 就变成恒真（每次运行都写队列→下次必报）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 172
+   },
+   "family": "判据形态",
+   "landing": "skill:software-engineering-cognition/scripts/harvest.py#算进变更集，H4就变成恒真",
+   "status": "landed",
+   "anchor_added": "R137 可行性验证后补锚点"
+  },
+  {
+   "id": "H-0184",
+   "text": "「未归类」不是一族：它意味着分类器没命中，是分类器失效而非提级欠账，把不可判当缺陷报就是重演\"把数据不足当有问题\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 173
+   },
+   "family": "口径",
+   "landing": "skill:software-engineering-cognition/scripts/harvest.py#不是一族：它意味着分类器没命中，",
+   "status": "landed",
+   "retriage": "R136 词表扩充后重归族",
+   "anchor_added": "R137 可行性验证后补锚点"
+  },
+  {
+   "id": "H-0185",
+   "text": "M10 孤儿脚本判定的全集只含 SKILL.md 与 json，漏掉 references/*.md（脚本的正规登记处），是把\"只在正文登记过\"的脚本判成孤儿的假缺陷，与 M12 读错键名同一族。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 177
+   },
+   "family": "作用域",
+   "landing": "skill:bid-tech-proposal/scripts/metacheck.py#references/*.md（",
+   "status": "landed",
+   "retriage": "R136 词表扩充后重归族",
+   "anchor_added": "R137 可行性验证后补锚点"
+  },
+  {
+   "id": "H-0186",
+   "text": "回归消费者：38/39 节点、107 用例、0 失败；载体自证 real 20/26 / mutate 20/26（旧逻辑 0/26）/ strip 0/26 / consumer 一致。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 182
+   },
+   "family": "自证",
+   "landing": "skill:bid-tech-proposal/scripts/carrier.py",
+   "status": "landed",
+   "flow": true,
+   "triage": "R137：形如「XX自证：<数字>」是复验记录，不构成认知（A0）"
+  },
+  {
+   "id": "H-0187",
+   "text": "E2/E3 仍为 0：只补了通道（admit --e2/--e3），没有外生样本就不写数；不把\"没有\"写成\"测过没误报\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 187
+   },
+   "family": "作用域",
+   "landing": "skill:bid-tech-proposal/scripts/admit.py#没有外生样本时 E2/E3 保持 null",
+   "status": "landed",
+   "retriage": "R136 词表扩充后重归族",
+   "anchor_added": "R137"
+  },
+  {
+   "id": "H-0188",
+   "text": "判别力落到实现上就是变异测试：把判定代码改坏，该规则的样本必须挂；不挂说明这条 expect 约束不住实现。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 195
+   },
+   "family": "判据形态",
+   "landing": "skill:bid-tech-proposal/scripts/mutate.py#落到实现上就是变异测试：把判",
+   "status": "landed",
+   "anchor_added": "R137 可行性验证后补锚点"
+  },
+  {
+   "id": "H-0189",
+   "text": "measure 是\"文本 → 各量\"的纯函数，regression_consumer 拿它当判据内核；项目级状态量必须在主流程算一次。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 210
+   },
+   "family": "判据形态",
+   "landing": "skill:bid-tech-proposal/scripts/metrics.py#measure是\"文本→各量\"的纯函数",
+   "status": "landed",
+   "relocate": "落位错位：原落 regression_consumer.py，真载体在 metrics.py"
+  },
+  {
+   "id": "H-0190",
+   "text": "同一处还踩了参数错：audit 传 `product_dirs=[]` 使候选从 12 涨到 37、欠账从 0 变 26——参数给错造出的假缺陷，与\"基准切错\"同族。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 211
+   },
+   "family": "载体",
+   "landing": "skill:bid-tech-proposal/scripts/metrics.py#候选从12涨到37、欠账从0变26",
+   "status": "landed",
+   "retriage": "R136 词表扩充后重归族",
+   "relocate": "落位错位：原落 escalate.py，注释在 metrics.py:674"
+  },
+  {
+   "id": "H-0191",
+   "text": "词表升级后必须回填重算 family，否则补多少词指标都不动——等于拿旧考卷给新题库打分。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 217
+   },
+   "family": "口径",
+   "landing": "skill:software-engineering-cognition/scripts/harvest.py#等于拿旧考卷给新题库打分",
+   "status": "landed",
+   "anchor_added": "R137 可行性验证后补锚点"
+  },
+  {
+   "id": "H-0192",
+   "text": "修法是消费者 `--only` 同时认两种挂法，不是让两边各报各的分母——分母不一致本身就是缺陷信号。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 230
+   },
+   "family": "口径",
+   "landing": "skill:bid-tech-proposal/scripts/regression_consumer.py#--only",
+   "status": "landed",
+   "anchor_added": "R137 可行性验证后补锚点"
+  },
+  {
+   "id": "H-0193",
+   "text": "此前门禁只看数值：拼合稿上的结构自洽 118 拿去比成稿的 target=0，必报红——用错载体的数字判 FAIL，与基准切切错造假缺陷同族，只是发生在门禁里。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 243
+   },
+   "family": "自证",
+   "landing": "skill:bid-tech-proposal/scripts/gates.py#用错载体的数字判FAIL",
+   "status": "landed",
+   "relocate": "落位错位：原落 metrics.py，真载体在 gates.py:51"
+  },
+  {
+   "id": "H-0194",
+   "text": "落位解析必须唯一实现：harvest 自带一份、cogledger 一份，加上 `#锚点` 语法后立刻漂移——台账判 OK 的条目，收割器报\"skill 侧无此文件\"。两份实现必然漂移，不是补一句 strip('#') 能解决的，只能收敛到一处。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 250
+   },
+   "family": "派生",
+   "landing": "skill:software-engineering-cognition/scripts/cogledger.py#全系统唯一一份落位解析",
+   "status": "landed"
+  },
+  {
+   "id": "H-0195",
+   "text": "欠账要按\"该不该存在\"分类处置，不能按\"缺什么字段\"补数据：范畴错误改判据、落位错位改落位、非认知条目退出、真欠证补锚点、挂账补期限。顺序不能反——先补证据会把范畴错误固化成\"数据\"，以后再也看不出来。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 251
+   },
+   "family": "判据形态",
+   "landing": "skill:software-engineering-cognition/scripts/cogledger.py#六判据",
+   "status": "landed",
+   "relocate": "R138：锚点「四判据」随 cogledger 分层重写为「六判据」，判据抓到载体内容变化"
+  },
+  {
+   "id": "H-0196",
+   "text": "落位错位是系统性缺陷，不是个别笔误：16 条里 5 条认知落在了相邻文件，最长公共子串只有 6 到 12 个字。旧判据 100% 看不见这一类，因为它只查文件是否存在——地址对、东西不对，是两件事。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 252
+   },
+   "family": "作用域",
+   "landing": "rule:载体不变性",
+   "status": "landed"
+  },
+  {
+   "id": "H-0197",
+   "text": "**射程不自证，全绿无意义**。同一天在三个地方复现同一形态：门禁读 R65 却报 PASS（段头粘连少扫）、assert_bind 修完缺陷后\"命中 0 却报 PASS\"（射程为空恒绿）、上轮\"三轨合一\"报闭环（三条边一条都没显式化）。零命中必须判 SKIP 并做活性自检，不能判 PASS。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 260
+   },
+   "family": "作用域",
+   "landing": "skill:software-engineering-cognition/scripts/cogledger.py#射程自报",
+   "status": "landed",
+   "landed_note": "R139：判据已建并接门禁（AD / AB / CL 体检位）"
+  },
+  {
+   "id": "H-0198",
+   "text": "**按字面形式寻址，本轮又犯三次**（累计第 9–11 次）：用 kind 字段当层次（把纵轴压成横轴）、拿 executor.ref（项目路径）比 entry.landing（skill 路径）造出 0 交集的假结论、用文档小节标签 H1 当实现标识符导致误报 2 条判据丢失。根因都是拿\"字面形式\"代替\"结构位置\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 261
+   },
+   "family": "判据形态",
+   "landing": "skill:software-engineering-cognition/scripts/addr_probe.py#AD-1 序号当身份",
+   "status": "landed",
+   "landed_note": "R139：判据已建并接门禁（AD / AB / CL 体检位）"
+  },
+  {
+   "id": "H-0199",
+   "text": "**断言必须绑定载体**。A7 的\"六负样本判红\"已据实撤回（改为\"负样本未补\"），并在原则文档里写明\"执行器存在\"不等于\"执行器正确\"。写假负样本的风险大于暂时缺负样本——前者制造第二个假绿。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 262
+   },
+   "family": "自证",
+   "landing": "skill:software-engineering-cognition/scripts/assert_bind.py#断言-载体绑定",
+   "status": "landed",
+   "landed_note": "R139：判据已建并接门禁（AD / AB / CL 体检位）"
+  },
+  {
+   "id": "H-0200",
+   "text": "**可空性写在源码常量里，等于判据自己给自己发豁免**。`EDGES` 里 `empty_ok: True` 是我写在代码里的，改一个 True 欠账即消失。改判：可空性搬进 `references/edge-contracts.json`，必须有 owner+due+撤销条件，无声明默认不可空（fail-closed），过期判红。凡\"我能随手放宽\"的判据，都不算判据。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 266
+   },
+   "family": "判据形态",
+   "landing": "doc:software-engineering-cognition/references/42-认知台账三轨合一.md#可空性必须来自数据",
+   "status": "landed"
+  },
+  {
+   "id": "H-0201",
+   "text": "**\"出处未声明\"不等于\"无需出处\"**。上一轮我给的豁免（规范可来自对话，故不要求支撑）把两件事混成一件。改判：每条已成立规范必须声明 origin，且 origin 由数据派生（有 decision_diffs 即 observation，有 supported_by 即 harvest），不由人回忆着填。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 268
+   },
+   "family": "派生",
+   "landing": "doc:software-engineering-cognition/references/42-认知台账三轨合一.md#出处由数据派生",
+   "status": "landed"
+  },
+  {
+   "id": "H-0202",
+   "text": "**同一手法复现 11 次后，修法必须从\"这一次指对了\"改成\"下一次写就红\"**。提级为寻址律机检 `addr_probe.py`：AD-1 序号当身份、AD-2 自报标签分派、AD-3 定位压成布尔。判据落地当轮就抓到我自己四次同形态（AD-2 首版 24 命中全是文档结构分派、把 max 计数器判成序号、门禁段头正则首行误报、自证夹具用空集测可空性）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 269
+   },
+   "family": "判据形态",
+   "landing": "skill:software-engineering-cognition/scripts/addr_probe.py#同一母题在本体系内复现 11 次",
+   "status": "landed"
+  },
+  {
+   "id": "H-0203",
+   "text": "**手填布尔是最隐蔽的造假**。旧判据判别力覆盖用 `cov: True/False` 手填，实测连值都是错的（H5 有 family_selftest 却标 False）。改为可核用例指针（文件在+标识符在+有自证入口），未声明者记欠账带期限。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 270
+   },
+   "family": "判据形态",
+   "landing": "doc:software-engineering-cognition/references/42-认知台账三轨合一.md#判别力覆盖已从手填布尔改为用例指针",
+   "status": "landed"
+  },
+  {
+   "id": "H-0204",
+   "text": "**门禁自己从不受检**：`cognition_gate.py` 里 `selftest` 出现 0 次，而它每天替所有判据盖 PASS。补 `--selftest` 后首次运行就抓到段头粘连正则在文件首行恒真误报。**给判据体系装判据，永远有下一个盲区。**",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 271
+   },
+   "family": "判据形态",
+   "landing": "skill:software-engineering-cognition/scripts/cognition_gate.py#门禁自身必须可判死",
+   "status": "landed"
+  },
+  {
+   "id": "H-0205",
+   "text": "**射程的遍历顺序决定人看见什么**。`--suggest` 首版按队列原序给候选，171 条存量 baseline 淹没了 3 条真正待落位的增量——判据没错、射程没错，只是**顺序**把信号埋了。改为 open 优先。这与\"门禁读最新轮 vs 旧轮\"同源：不是漏扫，是在错误的子集里正确地扫。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-01.md",
+    "line": 272
+   },
+   "family": "作用域",
+   "landing": "skill:software-engineering-cognition/scripts/cogledger.py#射程顺序决定了人看到什么",
+   "status": "landed"
+  },
+  {
+   "id": "H-0206",
+   "text": "用户指出：文档写\"按附件5（工业生产类）、附件6（建设交通类）选择\"，但本要点并未附这些附件，读者无法解析指代；属照搬官方通知表述、未适配摘录文档载体的接口缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-02.md",
+    "line": 18
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0207",
+   "text": "新增判据：**摘录类文档的\"附件指代自包含性\"**——凡引用源文档的附件编号（附件N），必须在本文档内给出①指代对象的可读描述或内容内嵌，②原件可核验的位置指针；两者缺一即判\"照搬缺陷\"。判定量是\"读者不跳转源文档能否解析该指代\"，不是\"编号是否与源一致\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-02.md",
+    "line": 26
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0208",
+   "text": "上一轮判据回归：P0/P1/P2 共 19 项逐项映射脚本本轮重跑，全部命中、无退化；禁用词三项零残留。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-02.md",
+    "line": 27
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0209",
+   "text": "本轮未改文档：上一轮用户明确纠正\"不是让你加证据，而是回答疑问给出处\"，本轮诉求也是\"审视核验\"，故只出审视结论，不动 HTML/Word。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-03.md",
+    "line": 17
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0210",
+   "text": "第 8 轮报 G8_COGNITION_UNLANDED 3 条未落位，均为软件工程认知 skill 的存量招投标条目（H-0001/0002/0004/0005），非本工作区职称文档任务引入。未擅自落位到不相关载体，如实登记。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-03.md",
+    "line": 21
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0211",
+   "text": "认知：显式登记 N/M/D/C/R 五类 + JR 三问（state `gov_change`）；G8 本轮报 5 条未落位（H-0210 为上轮钩子说明被收割、H-0001/0002/0004/0005 为招投标存量），均非本任务可落位载体，未伪造落位。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-03.md",
+    "line": 33
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0212",
+   "text": "缺陷定性：不是单点标题问题，而是**一类语体缺陷**——作者视角/对话视角/编写方法论表述混入外部交付文档。共定位 24 行。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 6
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0213",
+   "text": "检验词设计教训：`备材料` 是 `准备材料` 的子串、`补学时` 实际改为 `补充学时`，初版检验词写错导致误报；检验词须与产物实际表述逐一对应，不能凭记忆写。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 14
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0214",
+   "text": "**内容判据与读者语体判据正交**：前四轮判据只量\"内容准确性/可追溯性/如实口径\"，全绿仍放行带内部工作简报口吻的交付物。缺陷物理量是\"读者是否看到编写过程痕迹\"，不是数据真伪。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 18
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0215",
+   "text": "未写进 skill 判据、未落位到母规则（本轮为单一文档实例，样本不足，按\"不造假达标\"仅登记为候选）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 20
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0216",
+   "text": "认知钩子：显式登记 N/M/D/C/R 五类 + JR 三问（state `gov_change`）；G8 未落位条目仍为跨项目招投标存量，未擅自落位。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 21
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0217",
+   "text": "关键发现：官方口径纠正（成渝+长三角入口MTC/全网出口MTC、9座及以下）；我方H2中标2单（德州269.9万、宁波105万）；省级交投科技子公司主导中标",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 13
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0218",
+   "text": "**方法论教训**：根据用户意图短语重新判定路径，\"复制+修改\"≠\"新建\"；判据物理量须对齐(master横向溢出 vs craft框间重叠)，两套门禁同时满足；母版固有缺陷应作基线而非强求高于基线",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 61
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0219",
+   "text": "**不得作标题**：覆盖目标=官方答复对实施方案的落地解读(放2026.2条解读)；\"五部门/十部门\"=发文机关简称必须分列",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 67
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0220",
+   "text": "迭代教训：①只替换para0会留旧分点→必须text_frame.text整框覆盖；②政策名+文号同框必溢出→文号下移解读；③第4条双标准名拆2行会与解读重叠→改\"标准号A与标准号B两项国家标准\"单行、全称入解读",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 69
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0221",
+   "text": "**字体回退根因**：`text_frame.text`覆盖后新建run的latin/ea均为None→中文字体回退；H1主题字体=微软雅黑。解法：set_rich对每个run显式写`<a:latin>`+`<a:ea>`=微软雅黑",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 74
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0222",
+   "text": "**方法论教训**：用户说\"复制H1修改补充\"≠加角标取巧；必须按H1\"五看\"骨架把H2素材落实为正文、结论同步更新。\"内容充实\"与\"不塞窄槽\"不矛盾——靠整页重排/拆页/复制同版式，而非压字号",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 84
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0223",
+   "text": "**踩坑**：set_clean清空run必须删光p0所有run(标题框4run只改run0导致旧文字残留叠加)；按文本匹配标题易错(用shape name精确定位)；card标题过长换行压内容→缩短标题；spAutoFit文本框加字超框→精简正文或拆到别页",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 89
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0224",
+   "text": "**根因归因**：我跳过skill的\"结构骨架=判断句层级\"步，直接逐页塞素材→F→C直连(缺陷直连创作层)；脚手架出现在成品层逼用户手删→X1(D→C手改派生层)。问题不在排版/字数，在取向层缺\"脉络契约\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 94
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0225",
+   "text": "**关键纪律**：页码必须序列对齐核对(我曾把旧序中标P37/专题P38误当现序,实际保存后P40/P41——逐段位置比对造假差异的典型)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 97
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0226",
+   "text": "**事实纠正**：H1竞品是14家企业/15页(P20/P21均拓维:AI稽核+RPA机器人),非\"15家\"——已同步修正文档3处。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-18.md",
+    "line": 105
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0227",
+   "text": "**用户质疑**：给了千方三个官网链接(solution?id=27收费运营/solutionDetails?id=10稽核取证/customerCase案例)为何没吸收;\"其他厂商也没逻辑地吸收\"。取证确认属实:P35正文只有季报+中标,官网一手方案内容一条未进。根因=采集清单只盯中标/新闻/季报,官网一手方案页从未采集;竞品页范式是\"H2动向+产品名词堆砌+中标金额\",四要素无逻辑链。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 12
+   },
+   "family": "名词",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0228",
+   "text": "**V3廉价六因**（违反约束）：4高饱和chevron大色块违反M2(越重要越朴素)/4级渐变蓝当层级违反一主色一强调/白底填满留白16%违反swiss-minimal/级差仅1.25/把递进画成箭头违反M4(编号+hairline已够)/拿ERROR=0证明设计好(工程判据≠审美)。根因=诊断准处方空,没用master的mbb器件施工,仍自己拍脑袋画形状。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 22
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0229",
+   "text": "**回写规则(认知螺旋)**:凡\"保住现有PPTX改选定页\"→强制Edit Native route,禁止python-pptx直改后自称用了master;交付前必须出示roundtrip receipt+quality checker无error,craft audit不够;仅局部文本/页码且用户不要动版式才可用python-pptx。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 34
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0230",
+   "text": "**交付**：正式版`...-定稿-图文配图版-P35系统重做版.pptx`(89MB,43页,落位输出目录)+`PPT变更说明_P35按ppt-master系统重做.md`+workspace `D:/pwork/hreview/p35_en_20261119/`(完整SVG/notes/validation)+渲染图shots_p35_final/p35.png。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 42
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0231",
+   "text": "**取证方法**：从workspace的SVG重绘管线改,但先重看两张官网原图构图(ViewImage)判断裁切/重绘可行性——这是\"判据物理量须对齐缺陷物理量\"的落实。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 49
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0232",
+   "text": "**四维诊断**：①色调:浅蓝填充块+白框图+母版红导语四种底色,红色两处用→强调失效 ②风格:细线/浅蓝卡片/图片框三语言混杂,8格=卡片墙变体 ③关注点:8链路方块16px bold与启示同级,论证盖过结论 ④逻辑链路:双轨平行→突然单轨文字,\"收敛\"只有语义无几何,动线断裂。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 57
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0233",
+   "text": "**用户批评**：\"审美退化了,你这是什么鬼,ppt-master的设计理念就是你这么用的???\"——成立,收敛漏斗版相对V4是倒退。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 64
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0234",
+   "text": "**根因(读透ppt-craft §15《形状语汇与泛化》)**：\"泛化\"是craft精确术语=母题(边语言)泛化×构图不重复。此前P35把泛化做成复制:7模块同用直角矩形+等宽+等高+等距,踩中§0呆板四等(矩形族77%/宽度唯一值比0.27/处处同高/无主角)。§189\"呆板真机制=每单元一张卡,等宽等高同轮廓四等叠加,处方不是加异形是换构图镜头\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 73
+   },
+   "family": "名词",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0235",
+   "text": "**强制门禁回写(认知螺旋)**：改任何PPT前,第一步读profile.personal.json+反例库逐条过,把色板/卡片/编号/焦点令牌硬编码进脚本,禁止临场自创令牌;这是本轮6次返工的系统性根因修复。待办:确认后推广其余竞品页(先出影响面清单)。原定稿.pptx仍被预览占用未覆盖。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 86
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0236",
+   "text": "**根因(元认知)**：按ppt-craft §15§4.2,泛化=边语言统一×构图动作按关系变换。前7版一直换边语言(chevron→圆角→斜切→圆角)却**从没换过构图动作**(始终三条横带+每单元一卡=§3禁止的card per unit+§0呆板四等)。改错轴=越改越机械。这是\"判据物理量须对齐缺陷物理量\"的又一次违反:缺陷在构图轴,却在边语言轴反复修。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-19.md",
+    "line": 105
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0237",
+   "text": "**认知归并**：V3-V8六版换皮归并为一条L5教训(一直在令牌层换皮没动L1-L4);三条否定规则归并为一条元规则(否定→归因到层→升规则+挂SKILL→验正反例)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 11
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0238",
+   "text": "**核验结果（第3点）**：四处写入全部落位（SKILL v1.6+changelog / §3门禁 / references15 §4.3推荐规则 / profile JSON 双字段），JSON 有效、挂载自检无断链。发现并修复 1 处版本漂移：SKILL.md description 仍写 v1.5→已改 v1.6。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 32
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0239",
+   "text": "**待用户定**：①认可\"认知插件\"概念+不放弃自动加载的纠正 ②内核存放位置（跨项目独立目录推荐）+同步机制 ③之后才谈第3点裁决。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 50
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0240",
+   "text": "**概念自我批判（Step8）**：三问——vs skill（区别成立：内核态/安装态两形态，非两种东西）；vs 知识库（物理都是md，区别在CU固定字段，若不校验就退化为普通笔记——最大伪概念风险）；vs 元认知（货物vs集装箱，层次不同）。收束定义=宿主无关的L4认知资产+安装契约，价值在\"承载L4+宿主无关\"不在文件本身。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 54
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0241",
+   "text": "**用户定义产品职责**：插件=**基于认知辅助工程性技能的调用**；实践案例=**PPT 制作**。据此修正 v0.1 定位偏差（此前当成\"认知资产容器\"）——确立三层分工：资产层core/ / 辅助层tools/cog.py(主体) / 执行层交给工程技能(ppt-craft,本产品不写PPT)。判据对齐:缺陷是\"认知没在调用时用上\",核心判据=调用时认知命中率,非CU条数。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 74
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0242",
+   "text": "**结论：点状具备,未贯通**。四层分判:L1诊断/L2归因✅真系统但都写于被批之后(S4前置性缺);L3执行 V3-V8同类错误复发6次❌、V9才首次两轴分离⚠️;L4产品化⚠️部分且有递归缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 84
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0243",
+   "text": "**递归缺陷(本轮自我批评)**：Step4美感辨析的判据是可测几何量(<3px/3:7/≥13pt),注册进CU却退化成语义判据;gate --verdict靠人工填→\"认知没被用上\"的病根从PPT执行层平移到认知判定层,仍靠人自觉。违背用户核心命题\"判据物理量须对齐缺陷物理量\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 85
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0244",
+   "text": "**交付**：`Step10_系统性思维审视_当前项目美化是否真的系统.md` + 1张四层判定递归缺陷图。本轮纯审视未改PPT/内核。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 88
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0245",
+   "text": "**Q2补缺陷**：CU加machine机检字段(等宽等高块/字号级差/敏感词/必需声明);gate --scan --svg/--text/--decl机器自动判+--save-verdict;extract自动提取。回归用**真实V9 SVG**(authoring-svg-flat/slide_35.svg):4/4 PASS;V8卡片墙假数据:2/4 FAIL。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 92
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0246",
+   "text": "**补齐中发现并修正两类判据错误(螺旋实证)**：①面积比≥2测\"主角\"→真实V9仅1.6却显然有主角(26px数字/描边/角标)→改为font_size_gap(实测3.05 PASS);②扫SVG找\"边语言\"字样→SVG本就不写→假阳性→改source=decl扫方案文档;另L1扫PPT实际文本而非变更说明(避免\"无启示/对策口吻\"引用规则被当策略词)。**未调阈值/改数据迁就测试**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 93
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0247",
+   "text": "**Q3认知是否自动提取**：诚实答\"此前没有,Step4-10全手写,sync也要手工构造JSON=人盯递归\"。补齐extract:判定JSON→教训型候选、返工记录→模式型候选(实测产出EX-relapse-layer-jump:6次被否均错在L5)。草案candidate须人approve→价值裁决不自动化(边际人力下降非趋零)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 94
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0248",
+   "text": "**闭环现状**：assemble✅→执行—→gate --scan✅机器→extract✅采集自动→sync⚠️人裁决→install✅。链成型,人工只剩价值裁决(刻意设计非缺陷)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 95
+   },
+   "family": "在场",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0249",
+   "text": "**交付**：`Step11_审美拓扑命中审视与缺陷补齐_三问应答.md` + aesthetic-topology.json + cog.py七命令(v0.3) + 三处内核文档更新 + fixtures回归样例。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 97
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0250",
+   "text": "**G4** novelty双路径:文本Jaccard≥0.5 + 模式型按层覆盖(已有L5复发6条→EX-relapse被滤)。实测EX-relapse正确滤除(纯文本仅0.04故必须加模式路径)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 112
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0251",
+   "text": "**根因定位**:缺的不是更多认知而是**产物 artifact 字段**。切入角度/分类/评估原则/收束边界四件事全围绕产物转,没有产物就无从定义。Step14五段回答\"认知纵向顺序\",用户问的是\"认知到实现的横向交接\"——正交,之前只做了前者。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 122
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0252",
+   "text": "**认知回写**：ppt-craft `references/16` 新增§7「SVG往返重建页图片必须展平外层GROUP」，`SKILL.md` 挂载P4必查一行（§6.2：不挂载=下次读不到=没做）。交付Step24复盘文档。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 154
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0253",
+   "text": "**两个施工新坑**：①普通形状ID池必须剔除图片的 data-pptx-shape-id（52/55），否则checker报top-level id重复；②一个语义`<g>`只能有一个几何carrier，环形箭头拆成弧+三角两个g；多子路径的line path会被converter丢弃，拆成多个g。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 162
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0254",
+   "text": "**来源红线**（用户中途强调）：用图必须有官方来源。全部改为千方官网 ctfo.com 实际返回的四张原图：solution?id=27 的收费架构图/黑龙江案例图/吉林案例图/页面头图（收费站夜景），URL 清单 `official_image_urls.txt`，原图 `official_images/`，适配裁切副本 `images/image200-203`。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 166
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0255",
+   "text": "认知回写待办：overlap 检测器的盲区（同一 `<g>` 内 path 压 text）应补为 craft 判据或明确列为\"必须目检\"项，避免机械检测假达标。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 177
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0256",
+   "text": "检索纠正：利通(11/8广东4306车道/2233终端手机+升级)、河北交投(北斗自由流614km/47站/484车道/99.5%识别/缴费-80%)、拓维(车影系统99.6%)均有官方强进展需补；感动/华为/腾讯/中创无官方证据不动；浙高信主体不明谨慎。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 183
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0257",
+   "text": "**V1根因取证**：两页共用四段式壳（画像带→三圆点→三等宽图卡→结论带）只换文字图片=换皮；P23还臆造99%+（千方指标，安徽交控无来源）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 189
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0258",
+   "text": "纠错：V5初版太白站夜景错标砀砀站(图文错配同类缺陷)，按原页图注改正；P30的RSU图注压下方技术块，收紧上移回安全区。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 207
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0259",
+   "text": "根因：V1-V6泛化只统一边语言(渐变/圆角/色板)，骨架层始终三段式同构。用户要的是动线级异构。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 219
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0260",
+   "text": "用户两条指正：①案例图优先级没有架构图高、主要矛盾把控不能乱来；②V7异构后信息度下降不够美观=退化=异构不完善案例。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 227
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0261",
+   "text": "归因：V7两缺陷——主次颠倒(案例实景当主角/架构图缩小)；判据物理量错位(缺陷是骨架同构，却用减内容+花哨空构图修，牺牲密度美观)。元认知教训：异构修复必须对齐缺陷量，保信息密度基线。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 228
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0262",
+   "text": "缺陷定位：不是信息缺失而是卡片内图文面积配比失衡（V8三实景86px高/四化纯文字块/底部两段长文）。修复只改信息编码方式不改信息内容（对齐V7退化教训）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 236
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0263",
+   "text": "根因：V4-V9六轮一直在案例实景上做文章，V9把三实景放大374x178当主视觉、六特征降为图上按钮=又把案例做成第一优先级，架构方案缺位。用户给的是优先级序不是版式偏好，修复必须改内容权重物理排序（判据物理量对齐）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 245
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0264",
+   "text": "单一根因：卡片内非内容空间过多。四条都指向它。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 254
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0265",
+   "text": "根因(元认知)：V10把案例图优先级降低错执行成删掉三实景，V11只剩文字矩阵。与V7退化同类——判据物理量错位。硬规则沉淀：优先级降低/压缩只允许改面积位置视觉强度，不得删内容；删除必须先请示。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 262
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0266",
+   "text": "分类硬规则：优先级与排序顺序分离；内容先按业务语义归组，再在组内用面积/视觉体现优先级；不得把优先级印成阅读编号。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 272
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0267",
+   "text": "判据定位：缺陷量=形态维度(标题清一色圆角长条)，不扩建结构不减信息。M2=标题是结构标签可装饰、核心结论(架构图/数据)保持朴素。E3边语言默认锁圆角，用户明确要求花纹=本次局部突破，登记例外仅用于标题不推广内容卡。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 285
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0268",
+   "text": "提炼第一元认知：用户纠偏用词分三类对应三层修复——对象名词(收费架构/三实景/手机+)→职责内容层；关系词(优先级/归属/异构/同族异形/退化)→判据规则层；感知词(机械化/白边/压线/显脏/高级感)→形式令牌层。处理顺序对象→关系→感知，下层修复补不了上层错误。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 300
+   },
+   "family": "名词",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0269",
+   "text": "完整变动链15轮逐条登记(触发词→缺陷量→修复量→结果)；两次退化V7/V12均为修复量纲错位。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 301
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0270",
+   "text": "八条元认知规则：①判据对齐缺陷(出现2次退化)②职责先于形式③优先级≠排序、语义归组先于权重④降权≠删内容、信息守恒⑤异构是机制、令牌是风格族非形状复制⑥整体审视先于局部装饰、精致=少而准⑦素材归属是事实层⑧每次纠偏是待机器化判据候选。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 302
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0271",
+   "text": "用户补充缺陷：品牌主张图 meet 留大片白。取证原图4000x1458(2.74)入466x82框(5.68)。裁成5.68比例slice铺满；两次裁切校正：y0=0.28半切图内大标题与牌匾重复→y0=0.38跳过标题留副标题+四化+主视觉。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 308
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0272",
+   "text": "问1判定不加粗：取证脚本确认牌匾/令牌/四化主标题均已bold，再加粗会笔画粘连且挤压阶口暗纹（修复量超缺陷量）。底部胶囊未粗是刻意低优先级。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 314
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0273",
+   "text": "取证缺陷：案例8行距2px/六项3px（P1，与P30同源）；截图说明与图底重叠1px（P2）；架构图牌匾→图2px、图底贴死卡底（P2）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 328
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0274",
+   "text": "提取Step44–46两轮元认知共6条（L2×4 / L1×2）：C1拥挤三处同源、C2修复资源来自余量不牺牲主视觉、C3提问表层≠缺陷所在、C4同族异形锁风格族不锁几何、C5像素修正须闭环复核、C6透明底图alpha裁切对齐视觉重量；治理观察归位到已有L0元律，不重复立律。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 333
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0275",
+   "text": "二次发现：即使触发，三条不同层返工被压成一条笼统EX-relapse-layer-jump——提取粒度未对齐缺陷粒度。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 335
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0276",
+   "text": "多智能体并行检索四家手机+（埃特斯/云星宇/千方/招商华软），结论落实：埃特斯8-27官网A级手机+（主体纠正为广州市埃特斯通讯设备有限公司）；云星宇手机+未坐实+平谷有卡路线（撤回推断）；千方方案4月发布窗口前+子公司甘肃紫光1.09亿中标A级（降级\"今年主建设点\"）；华软A级坐实改字（联合体成员/山东中创牵头）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 365
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0277",
+   "text": "**浮层辨析**：V3两处硬伤=角标128×22不透明深蓝硬矩形（生硬遮图）+ float卡280×80纯白大板（遮图40%）。根因是浮层不透明+尺寸过大+与图片无过渡，不是装饰不够。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-23.md",
+    "line": 393
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0278",
+   "text": "用户指出 V7“图片不是圆角矩形、底部仍是方角”；根因是把缺陷判成容器边界问题，修复量只落在外框圆角+内缩。V8 改为按最终显示尺寸 cover 裁切后用 PIL 圆角蒙版生成透明角 PNG 派生图到 `_graded/_rounded/`，插入原生 PICTURE，SVG 用 clipPath 同步。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 21
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0279",
+   "text": "根因取证：V8 卡片 SVG 预览 rx=6，但 PPTX roundRect 用默认 adj=16667 → 300×206 卡半径实测 **34.3px**；PIL rounded_rectangle(r=6) 首不透明像素 x=4，只有 4px；底部左条第二行 PIL 实测 413.7px > 388px。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 29
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0280",
+   "text": "用户反馈：布局美观提升但内容呈现有缺陷；案例等关键内容被局部遮挡不可接受。取证：左下智行小灵深蓝浮层压住图表下方数据表（关键）；右上终端胶囊压住列表次要行（非关键但可消除）；右下6案例双胶囊本就在图外。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 36
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0281",
+   "text": "根因：用“遮挡面积小”替代“被压内容是否关键”，判据物理量不对齐。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 37
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0282",
+   "text": "根因量化：卡图区 370×104=3.55:1，图源比例 1.78/1.34/1.85，cover 裁 50%/62%/48%；50px 浅色信息条留白>40% 且挤占图高；内容只到 y≈648（底留白 10%）、主标题 19pt。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 64
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0283",
+   "text": "用户三点：①横排三图仍有大量空白，文字应改到侧边兼容图片比例；②布局泛化审美需优化，文字不得大量留白、减少上下过宽、用多层次图层；③认知插件是否自动回流并启动螺旋闭环。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 72
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0284",
+   "text": "根因：V13 统一图槽 370×160（2.31:1）套图源 1.776/1.338/1.846，contain 单侧补底 78/10/71px；“底留白0px”是测量把全页背景 0~720 当内容，排除后 P1 内容底 668（留白52px）、P2 686（留白34px）；P2 主标题 19pt 低于 ≥20pt 判据。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 73
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0285",
+   "text": "机械核验（测量排除背景）：P1/P2 content_bottom=710、bottom_blank=10、content_top=18；11 张图片四角 alpha 全 0；PIL 文本溢出 0；`overlap.py --all` 字压字/溢出/出界 0（中心圆 4306/条收费车道 下移 6px 消除 4.5pt 误报）；来源 token 0；红色 shape 0；主标题 22/20pt。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 76
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0286",
+   "text": "取证：修复前基线 8 → 派生后 X6 门控 3→24（auto 21）、总映射 138、active 55/已挂 55/孤儿 0/失效基线 0。**自举实证**：Step66 三条新 CU 进注册表后自动映射到 X2/X5/X6/X7、X6/X7、X5，而静态 JSON 中无其 ID（未逐条手改）→ Step65 缺口真闭合。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 93
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0287",
+   "text": "备份：`tools/cog.py.bak_step66_execmap_*`、`core/execution-chain.json.bak_step66_*`。决策记录 `Step66_执行链自动映射根因修复与定版固化.md`。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 95
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0288",
+   "text": "踩坑：front-matter 必须置顶且不包 ``` 代码块、顶层键单数 cognition_delta、字段 layer 非 level，否则 extract 静默回退报 JSON 错；重排脚本曾误删正文，已用完整内容重建。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 96
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0289",
+   "text": "备份 `cog.py.bak_step67_bridge_*`。决策记录 `Step67_版面精修与跨域认知召回根因修复.md`。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 105
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0290",
+   "text": "门禁扫描：9 PASS/2 FAIL，2 FAIL 为代理量误报（SVG 未编码 capsule adj 致圆角覆盖率 0.24；三卡等宽等高但块内异形，no-card-wall 只看外壳），如实记录不造假达标。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 113
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0291",
+   "text": "V15/V17 裁决（取证驱动）：逐 shape diff 差异恰为 4 类（H2 泄漏×2 / 自述元表述×1 / 结论带越界 / 块间共线），V17 修的正是用户已裁决缺陷。新增不可变快照 利通科技_定版V17_可编辑.pptx（MD5 313368f7…，与过程版一致），V15 保留（639c95b5…）不覆盖；正式 44 页仍未动。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 128
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0292",
+   "text": "取证：华为原始P26存量=云网协同+宁夏孟家湾少无人站+收费三件套（窗口前背景），可用真实图仅1张；Step73却给它diagonal四图骨架→3个graphic_card深蓝空块。graphic_card实现=渐变实心+10pt单字，是留白的产生层根因，我此前误当诚实退化。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 148
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0293",
+   "text": "需求矛盾消融4组：A骨架按关系vs按材料→材料形态第一约束（图位≤可用图数）、关系第二；B禁留白vs不造假图→空块删/重排、不塞无关图，两者相容；C只写新检索vs三层整合→竞对页必须含存量+手机+（无落地则写边界）+新检索；D一页vs两页→默认一页、放不下才两页需举证。关键自觉性：矛盾A是Step73绝对化的同类——单维度当第一约束，本轮用多约束联合裁决且不写新绝对化。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-24.md",
+    "line": 149
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0294",
+   "text": "终裁(脚本语义配对+人工仲裁图注台账)：信路威=完整、感动=完整(脚本假阴性人工纠正)、拓维=部分断裂(中标环无图证)、华为/万集/河北=断裂(主张核心实体在全部图注零出现)。典型错位：华为主张\"发布\"图注\"三件套\"、万集主张\"门架Ultra\"图注\"ATC/底座\"、河北主张\"北斗自由流\"图注\"数字孪生/云网\"。**河北北斗是A级硬证据(官网+新闻网)，主张对数据对，错在图证选错**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 26
+   },
+   "family": "在场",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0295",
+   "text": "审计器两层误判实证(写入认知)：①第一版只查关键词任意位置命中→六页全PASS假达标；②第二版词面配对把\"AI 智能体\"vs图注\"云—边—端三级智能体\"判断裂→假阴性。**结论：门禁只定位嫌疑，语义终裁必须人工，脚本判词面不判语义**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 27
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0296",
+   "text": "V5 产生层 `build_vendor_v5b.py`：恢复原页\"大图铺满+图下深底紧凑条\"，`img_cell` 返回实际底y供串接（修V5初版压字系统根因）。六页保留率100%、overlap全0、H2代号泄漏全0（改\"本期\"）、图占30.7%-47.1%、底留白26px、图重复0、alpha全合规。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 14
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0297",
+   "text": "留白根因：V5 图槽比例/驱动维度错配，`round_fit_image` contain 把浅色补底烧录进派生图（shape层看似100%匹配、像素层大片留白）。河北平台图3.22:1塞进11:1扁槽左右各留白440px；万集2.56/3.56:1宽图塞1.13近方槽上下补底。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 18
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0298",
+   "text": "**两层约束守恒**：①图槽按源比（已有CU）②固定垂直预算（数据带y=580、主区止570）内必须【高度驱动】=h=min(H预算,max_w/r)、w=h×r，剩横向空间用信息件填；宽度驱动会撑破预算（河北平台311高压数据带、拓维鸿蒙图底757、华为发布图底611）。③同行文字块必须拉伸到与图等高+文字垂直均分，否则块下方空173~178px。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 19
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0299",
+   "text": "六页验收：overlap全0、信息保留率87/87=100%（中途曾退化62%已补回9月重庆/降本/智慧稽核/边缘一体等）、图占26-39%、底留白26px、token泄漏0、同图重复0。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 21
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0300",
+   "text": "根因三层：拓扑层先算每块高度再摆放（无全局轨道基线）；填充层拉伸外框未约束行距；边界层缺x/y最终钳制。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 28
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0301",
+   "text": "用户：\"轨道基线应像七巧板，只要基线构成的图形能拼成页面就合理，不能全部平行线\"。三层辨析：①认可内核=守\"拼合完整\"而非\"横向齐平\"；②\"能拼成\"是几何必要非充分，还须分区边界落在语义分组、单元比例匹配内容类型；③V6真缺陷重新命名为**未归属空白**——错缝本身合法，错缝后那块纯背景矩形既非图/卡也非8~12px设计缝。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 34
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0302",
+   "text": "**首次validator误把连通细缝网络判成整页空白**（bbox覆盖全R）；根因=用连通域bbox判面积。修正为`distance_transform_edt(void)>SEAM/2+1`取内核，才正确区分\"缝\"与\"未归属空白\"。这是可迁移教训：判据的物理量须是缝宽（局部距离），不是连通域外接框。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 42
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0303",
+   "text": "信路威V8验收：要点行填充率41.0%→73.6%、文本二元组召回100%、token泄漏0、拼合coverage93.7%/未归属空白0不退化、逻辑角色main2/current5/evidence3首块main。shape级68 overlap是背景卡含文字框的包含关系非真实冲突（cell级overlap=0）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 53
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0304",
+   "text": "**验收教训（判据维度错配实例）**：整页文本串联二元组V8→V9召回仅97.3%，形似丢信息；定位为按钮化拆shape后产生跨边界伪组合('会手''例项'等6个)。改用**shape内二元组**=184/184=100%真实保留。判据须对齐缺陷物理量，整页串联在shape拆分场景下是假阴性。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 62
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0305",
+   "text": "其余验收：token泄漏0、拼合issues空、chain_ok=True、角标7处无压字、覆盖93.7%/未归属空白0不退化。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-26.md",
+    "line": 63
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0306",
+   "text": "**本轮不施工**：V13/V12/V11、其余五页、正式 44 页均未动。待用户裁决三项：①24 条 candidate 是否批量 close-loop 升 active+mounts（需授权）；②是否给 ppt-craft 补机检「无 mounts 不得称已内化」（先报备）；③V14 是否按方案 B 修页头。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 10
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0307",
+   "text": "产物 `信路威_骨架V14_可编辑.pptx`、`_preview_v14`、`_compare_v13_v14.jpg`、`Step98_...md`。**仅信路威V14**，V13/V12/V11保留、其余五页V7、正式44页未回填。**页头L0预支结论仍未修（待裁决）**。教训：front-matter必须JSON对象（YAML缩进会静默解析失败），已用yaml.safe_load转换。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 26
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0308",
+   "text": "**关键取证**：V15 PPTX 7/7 内嵌图密度恒 1.00x——`_vendor_helpers.round_cover_image` 把 1080~2088px 源 resize 到 171~574px 显示尺寸。根因在产生层，非单页补丁。七宫格拼版 1752×655 缩到 574×215 后每格 190×70、格内字 3px 不可读。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 38
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0309",
+   "text": "**验收**：V21 六页 page/block/item 三层全 PASS，23 文字块 / 113 叶节点；composer 六页全 PASS。双向自证：抹掉文字块 items→item 层 FAIL；CU gate 改假 code→六页全 FAIL；恢复全 PASS。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 69
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0310",
+   "text": "**根因四层**：①信路威审美写死在定制函数字面量（隐性知识未显式化）；②CU 只收拓扑不收审美；③ppt-craft/references/14 是仓库文字、未绑定本 deck token/gate；④缺跨页同算子形态一致性机检。最小问题由 U=(B,L,g,ρ) 升级为 U=(B,L,g,ρ,α)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 75
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0311",
+   "text": "**物理量取舍变化 5 组**（本轮核心）：T1 场景改阈值（投屏/打印/近读）；T2 职能改阈值（面4–8%/文字≥12%、序列Δ8–12%）；T3 装饰密度随 style 反向但「装饰须有 job」不变；T4 跃迁双阈值（缺陷复现 2 次 vs 值复用 3 次）；T5 结构文本超带走几何、display 例外 ≤2 次。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 101
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0312",
+   "text": "判据维度教训：form 内 palette 白名单色值=token 透传合法，只有白名单外字面量才串轴；序列色必须先给合法身份否则被 NATURAL_MEDIA 码遮蔽真实 gate。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 108
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0313",
+   "text": "同行化：五页 data_band 从上下两行改 num/desc 同行（对齐信路威 v8），带高62→48、y580→594、字号12.5/9.5；信路威 v8 layout 声明从错误的 metric_pair 修正 metric_inline。根因=databand 认知早已 active+挂载，断的是产生层消费，且 element_types 只认大类不看 layout。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 120
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0314",
+   "text": "用户指出「文本块与实际文本内容占比明显不合理」多次复现。取证成立且根因更深：旧判据只核 item 框（被撑满 hspan=0.985），实际文字 287px/1228px、右侧空 67%，属假达标；同族违规 8 块。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-27.md",
+    "line": 141
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0315",
+   "text": "**三证**：正样本 PASS rc0；缺环/倒置负样本 FAIL rc2（CHAIN_*）；断链注入 FAIL rc2（EDGE_BROKEN）；二次 apply written=0 幂等；scope 外孤儿不误报。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 18
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0316",
+   "text": "用户：执行§4补feedback边成环→再联合世界知识审视→思考实现缺陷；补充 P42 正文逐条挂证据引用 + MANUAL 签收推进认知自觉性。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 41
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0317",
+   "text": "**正样本抓出的真实缺陷**：R93 老边按 evidence 全文作幂等键，文本一改残留无 meta 老边→正样本 --require-meta FAIL；修为按边结构签名（derives_from+enables 的 target 集合）匹配，不缩判据。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 44
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0318",
+   "text": "**实现缺陷 D1-D5**：D1 反馈符号未校验（第一优先，需\"反馈须携带状态变更证据\"基础设施）、D2 gap 非空判据弱、D3 weight 静态无更新、D4 单域、D5 血缘半人工。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 46
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0319",
+   "text": "**正样本抓出的真实缺陷**：R95 幂等键只取 derives_from+enables 漏 feedback target，命中后 break 只补第一条 → 同 sig 两物理实例 meta 不一致、正样本 FAIL。修：幂等键纳入 feedback + 对所有同 sig 实例补齐不 break，不缩判据。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 56
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0320",
+   "text": "**三证**：合法样本基线 2/2=100%>50% 上线门槛、正样本 PASS rc0(max_scc7)、负样本注入 5 类自我确认缺陷全判红 rc2、原 claim 负样本与断链负样本未回退、幂等 written=0。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 57
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0321",
+   "text": "**机械取证**：R96 正样本 PASS rc0（max_scc=7、scc_count=133、9/139 入图）、负样本 FAIL rc2、幂等 written=0；新增三类 fail-open 注入：自证 verifier 改文本仍 PASS、占位 gap 仍 PASS、2 组重复派生边+130 孤立 CU 仍 PASS。结论：当前 PASS 只证表示层，判别力弱。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 64
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0322",
+   "text": "**核心发现**：用户每轮都在充当认知插件的外部维护机制；未说出口的诉求＝让系统自己守住身份/边界/诚实，使人可退出维护岗位。母命题 **AΩ 自我守护律**：成熟度＝同类外部纠正频率下降速度，不是规则条数；层级链 AΩ→A0 信息差→A1 区分保持→防角色塌缩→七维影子。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 81
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0323",
+   "text": "**六要素身份契约**已写入 `references/41`；四类塌缩自检＝清单≠不变量 / 声明≠执行 / 自证≠独立校验 / 局部≠全域，任一为真即失去 PASS 资格。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 82
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0324",
+   "text": "**机械复证**：gate EXIT=0/errors=0/3 存量 WARN；RC 正样本 0 缺项在场、负样本 11 缺项有缺口、判别力 True；分类学四类异常全空；T3/T4/T5 旧判据 status=PASS 而新自检句逐条在场；CT 门禁对新检查器先判红、登记后转绿（门禁自证）。**AΩ 判据量（外部纠正频率）未测，需 3 轮有效实践 + 决策差异指针**，不写已达标。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 84
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0325",
+   "text": "**根因**：`hook_adapter.py#_ledger_status` 取「全文最后一个 R token」而非「最新 `^## R<n>` 标题」，正文交叉引用 R97/R2 覆盖真值——M-05 复述回权威源 + AΩ「声明≠执行」塌缩。已修为标题最大轮次，读数 L=R99/A=R99/JR=JR-073；负样本判别力 True。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 90
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0326",
+   "text": "**复证**：假状态旧报 R97/新报 R99；无送达/无消费负样本机读 S0 不误报 S2；S3 守卫钉 S2；取证器首跑两处自身 bug（台账键序反、硬编码日期）已修；gate EXIT=0/errors=0/warnings=5（3 存量 + 双源分离 + 基线不足）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 92
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0327",
+   "text": "用户授权：S2→S3 桥授权启用 + 辨析缺陷集中点/第一性原理合规性。**裁定：授权机制、不授权状态**——写 `autonomous_growth=true` 属自证塌缩（R99 区分3），本轮不写、不宣告 S3。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 97
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0328",
+   "text": "**双向自证**：T1 自证判 S0、T2 授权零证据判 S1、T3 单源判 S1、T4 三源齐判 S3；字段提取 gov True/False；gate EXIT=0/errors=0/warnings=6；分类学全空。机读档位仍 **S2**（trace0/台账0/频率基线不足），不宣称达标。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 100
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0329",
+   "text": "**辨析结论**：缺陷集中在**一处＝自我观测通道断链**（A0），派生判定层角色塌缩与维护层外部提醒；理念在母命题层符合第一性原理、落地机制层系统性违反（规则堆积型 vs 能力内化型），判据是纠正频率下降而非规则条数。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 101
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0330",
+   "text": "**交付**：`S3桥授权启用与认知系统缺陷辨析_20261128.md`。**认知回流**：R101/JR-075 五类按 token 写三本台账并 release；未升硬门禁、未回填 PPT、未替用户 R2 签收 S3 状态。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 102
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0331",
+   "text": "**根因（硬取证）**：`injection_decision` 判据用 `effective_turns>0`（历史累积量，实测 56 恒真）→ 65 次投递全带同一套硬编码清单；gate 6 项真实 WARN 从不进 context——检测与注入断路。按 A0，恒真判据零差异、零新信息，是自指重放；按 A1，是 G/V 塌缩。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 107
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0332",
+   "text": "**自身 fail-closed 修复**：五块 token 字面全称误报→块名 token；招商华软 mobile h=130 越主区底 570→126 且产生层对 `t.validate().issues` 直接 raise。**发现 V23 拓扑审计对 issues 非空仍 rc=0 的 fail-open**，本轮在产生层补闸，未改既有六页。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 125
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0333",
+   "text": "**推广（用户第2问）**：source gate 做 `--scope source --page 0|N` 不依赖 manifest，全 43 页扫出 10 页 46 处泄漏；挂进 V23 六页产生链，感动科技\"本期新增证据\"被抓 rc=2 → 回流改模板词（非扩大修改面）后六页全过。负样本自证：V27 FAIL/R107 旧页 FAIL、错哈希 FAIL；正样本 V28 两页 PASS。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 138
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0334",
+   "text": "根因三层：①图主导只认 PICTURE shape（文字栅格化即算图）②块级比值分母归零（txt_cell_area=0→5.7e11 假 PASS）③图题语义只查文本不查像素。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 154
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0335",
+   "text": "C（约束/认知）：`MOBILE_NO_PROGRESS_BUT_FIGURE` 维持云星宇无专项进展不配 mobile 图；含文字图必须 contain 完整显示禁拉伸；①圆片不进 CHIP_RE 避免序号 gate 误判。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 174
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0336",
+   "text": "根因：`img_cell` 早有 dev>3% raise 的零补底硬 gate，但 R111 `_img_xy(w=显式)` 嵌套分支改走 image_fit contain 补浅底放行——认知被绕过；产物层 gate 无\"图槽贴合度\"物理量，只查真图/伪图卡。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 179
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0337",
+   "text": "机制：`skeleton_selector.py`（关系→骨架原型→编码维度，4 gate）+ `generic_skeletons.py`（5骨架函数）；自证抓出初版恒假判据（relation派生骨架自比），修正为期望vs实测分离，正样本过/四类负样本全抓。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 213
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0338",
+   "text": "目检修4缺陷：单轴节点压左栏(x340→370)、闭环中心圆副标题裁切(移圆下)、支撑侧列白字不可见(补深蓝底)、编号语义冲突(定位01-03→圆点,只留证据卡01-04)。拓维伪图卡gate误杀未改gate、换同主题真图(官网RPA头图)。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 215
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0339",
+   "text": "目检定性：P33/P35 仍有 ①方案架构→②产品/新技术→③案例量化 + 底部依据/应对，2 页过新 gate；P19/P21/P23/P25/P28（R114 五家）退化为 01-04 证据卡 + 一句结论，无语义段标题、无依据/应对双层收口；P27 信路威仍是方案→案例→手机+的旧段序；P34 千方沿用旧页，来源分级（A）外显。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 228
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0340",
+   "text": "机制根因：R114 skeleton_selector 只核「事实关系→几何骨架」，manifest 虽声明 seq_stages/seq_chip_map 却无产物层执行；且 `observed_skeleton` 由画出骨架的同一函数返回，仍是自报而非独立实测。来源 gate 词表未覆盖「事实来自 A/B 级」「（A）」「C 级」，把 R114 自己写回成品的页脚来源当作零泄漏。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 229
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0341",
+   "text": "机制修复：图题不参与段序判定（H 型图题 y 小于段标题造成误判）；来源正则由裸词「来源」改为标注形态母规则（P09「收入来源」误报消除）；华图白底文字图/夜景图触发真图 gate，换白天真图不放宽阈值；产生层 5 页拓扑 WARN 如实登记，不伪装 PASS。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 237
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0342",
+   "text": "N：语义统一≠几何统一；M：三型布局算子+图题/段标对象分离+来源母规则；D：两层再次合并、图题误当段标、来源裸词误报、伪图；C：R116 落档与 MEMORY §四；R：四项硬门禁通过、产生层 WARN 与 P27 豁免如实登记。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 239
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0343",
+   "text": "G3 WARN 冷副本 turns=1≠workspace=86；G4 S3 三源未齐；G5 纠正频率基线不足，不造假判 DOWN。JR 三问已答于 R116 落档。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 240
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0344",
+   "text": "用户裁定\"图片还是太少，加图片+完善认知机制\"。取证：R116 六页各3-4图但①②③段内零真图（纯文字节点图）——缺陷物理量是**段级绑定缺失**非全页面积。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 243
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0345",
+   "text": "验收：六页图数 6-7（合计37，翻倍）；stage gate PASS（双向自证：旧R116报18项MISSING）；全篇177图真图零检出；完整性PASS/来源零泄漏/43页恒定/37非目标页哈希零改动；三套骨架R/H/C异构保持。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-28.md",
+    "line": 246
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0346",
+   "text": "P17 六对同位重影（同文字同坐标画两遍）按「文字+绝对坐标 2px 容差」自动删重，overlap 字压字 10→4（剩余 4 处跨列独立标签为渲染框误报）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-29.md",
+    "line": 6
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0347",
+   "text": "**产物层拼合门禁** `tiling_integrity_gate.py`：iter_abs 绝对坐标 + dist>12 缝宽内核 + 填充率≥0.45 去虚胖。两次自证纠正自身误报（连通域 bbox 虚胖 P23 core 仅 2.7%；正常留白 cover 0.69-0.79 误报）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-29.md",
+    "line": 8
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0348",
+   "text": "落档：`七巧板拼接完整与图证回归修复_R118_20261129.md`。N/M/D/C/R 与边界（P25 错缝留白、P34 57px 带、P41 渲染误报、P27 豁免、图/文1.0 未碰）见落档第四节。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-29.md",
+    "line": 10
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0349",
+   "text": "*母规则补充**：重复的判据物理量必须是「事实实体」（数值+单位/专名），不是「字符串相等」；",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 17
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0350",
+   "text": "dHash 8×8 与像素 MAE 32×32 **都无法**区分\"同源不同裁\"与\"构图相似的不同图\"（实测 MAE 分界重叠：真重复 1.9 / 假阳性 1.9）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 69
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0351",
+   "text": "`dup_entity_audit.py` 改为 dHash 只做候选、corr≥0.95 才判同图；双向自证 R120=8 对、R121=0 对。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 71
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0352",
+   "text": "推论：**图像同一性的判据必须落在\"像素空间对应关系\"上，不能落在\"梯度结构摘要\"或\"缩略灰度均值\"上**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 72
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0353",
+   "text": "**答案骨架**：六段链路 L0 认知→L1 声明→L2 装配→L3 执行→L4 复检→L5 元审计；三条母规则不是平级条目，是同一句话的三个投影（每条认知在相邻段之间必须有机器可走的接口）：M3 守 L1→L2、M2 守 缺陷→取证、M1 守 L3→L4。**缺第四接口「判据→修复」**，本轮补上（M4）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 127
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0354",
+   "text": "**案例化根因（实测）**：判据明细有 page/boxes/sha，`figure_evidence_emit` 归一成 `[code,count,gate,script]` 时把定位吃掉 → 执行层只能回查页号。**接口把定位成本推回给人，不是执行者笨**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 129
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0355",
+   "text": "**拓扑与保障**：边只许向内；反向边=缺陷在 L1/L2 却在 L0 打补丁（机检=diff 只碰产物）；每层各配元门禁；螺旋=缺陷→归因到层→该层补声明→该层门禁能抓→下一轮自动拦；门禁被证伪连它一起修。保障三条：归因先于修复、反向边检测、豁免显式（excluded/CLASS/carrier_gap 全量打印）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 132
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0356",
+   "text": "**未达标**：执行层 24/26 仍 FAIL（历史脚本冻结，新修复走 remediate）；10 条 STAGE_FIGURE_MISSING 只有语义键需判据补图槽 bbox；figure_authenticity 无法实例化；案例化审计是文本级（语义级案例化漏报已声明 gap）；3 条新 CU 未验证；成品 R121 未改。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 134
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0357",
+   "text": "**联合审视**：锚不是人也不是机器，是**可重签的契约**（人机都改不了定义，除非改契约并重签 → `CONTRACT_SHA_MISMATCH` 实测触发一次）。签字位 adjudicator：machine=伪矛盾/机械缺陷，human=取舍/边界/否定式定调。两种失败形态：机器替人做价值裁决（MECHANICAL_OVERREACH）、人替机器做机械判定（回查页号）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 161
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0358",
+   "text": "**实证 6:0**：修判据(C1) 6 次 → 产出 6 条 L3/L4、4 条已机械化；修产物(C2) 20 组 → 0 条。故「同类缺陷第二次出现，资源转向判据层」升为 L3 裁决。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 163
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0359",
+   "text": "**抓到 5 条根源（都不是产物缺陷）**：①记录粒度错（按实例记→只能修实例）②**层号跨体系反义**（台账 `L4-product`=产物层 vs CU `L4`=母规则，同 token 反义→修错层）③7 个码无 gate 覆盖（有矛盾无判据→在场依赖）④归并未产生决策差异（4 族 MERGE_FORMAL，**故本轮归并不计成长**）⑤E3 单项目结构不可达→拆 E3a/E3b/E3c。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 175
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0360",
+   "text": "**双向自证 5 负 + 1 正全过**：FALSE_DISSOLVE / DISSOLVE_WITHOUT_ATTRIBUTION / SPLIT_OVERDUE / LAYER_TOKEN_REUSED / MERGE_INCONSISTENT 全命中；全族带 merge_evidence 时 MERGE_FORMAL 归零不误杀。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 177
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0361",
+   "text": "**自我纠正**：`signature.fields` 曾手写三张枚举词表（与 remediation-registry 重复声明＝第二份事实，新增 code 即漂移）→ 改\"只声明派生来源不复制取值\"。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 178
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0362",
+   "text": "**修复2 挂载可解析**：根因=一个错值复制到 cog.py 四处。模板收敛 + 锚点改 CU id + sync 幂等合并。317条/150断链 → 146条/0断链，PHYSICAL 2→124。副产品：mounts 一字段三义已拆 source_docs/machine_refs。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 185
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0363",
+   "text": "双向自证：MOUNT 4负样本全抓/3正样本全放行；REACH 2负样本全抓。contradiction 回归 PASS。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 190
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0364",
+   "text": "**顺手抓到的装配缺陷**：多 scope CU 被重复注入（124 条生成 145 段，原 render 不 break）→ 改「主层展开+他层指针」（主层=governance 优先，余取最具体层）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 199
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0365",
+   "text": "**五项自证全 PASS**：scope 5负样本 / 安装态 4负样本 / 物理量 4负+1防误拆 / 矛盾 5负样本 / 元门禁 5负样本。正样本均不误杀。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 203
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0366",
+   "text": "**自证 10/10**。第 7 条初判 FAIL 是**我自证脚本写错**（把\"恢复原状\"当正样本，而数据本就全 false→测的是数据现状不是判据行为），改显式构造全 true 后通过。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 223
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0367",
+   "text": "**回归**：validate 157/157 / scope 全归层 / reach 100%+5.7% / contradiction PASS / 元门禁 PASS 0 issues / archive 0 失效。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 224
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0368",
+   "text": "已固化为第 11 条自证：连续 dump 事件数必须不变。**这是自证盲区——原先 10 条都没测兜底幂等，所以 4 次都没被抓住。**",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 232
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0369",
+   "text": "**本轮自身 4 处判据错**：①缺契约时把 32 条实例误报 CLASS_UNKNOWN（错报对象）→ `CONTRACT_MISSING` fail-closed；②显式 --contract 不存在时静默回退到别的契约（M9 第 3 次形态）；③缺 --cus 直接 UnboundLocalError 崩（缺参≠工具坏了）；④`declared` 用真假值判存在性（0.0 被当缺失）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 242
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0370",
+   "text": "**自证 8/8**（`_r130_selfproof.py`）：同事实×3 抓 / 不同事实不误杀 / 缺对象定义抓 / 绑定过期抓 / 口径一致放行 / 契约缺失抓且不误列实例 / 否决不举证被拒。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 243
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0371",
+   "text": "**数字**：实例 32→47（新增 15 处复述），负债 39/47=83.0%（↑因新抓真缺陷）、族口径 7/15=46.7%（↓）、码无判据 6→4、CU 157→158（GENESIS 已补，state 158/158 一致）、active 全可达。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 244
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0372",
+   "text": "**数字**：负债 39/47=83.0% → **24/47=51.1%**；族 7/16=43.8%；机械化 8→23（48.9%）；CU 158→160；判据覆盖率 33.3→32.7%（分母 96→98）。三门禁 PASS，双向自证 9/9。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-30.md",
+    "line": 255
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0373",
+   "text": "**M6 派生即唯一权威**：状态与度量必须由可机械折叠的**底账**（事件流/执行痕迹）派生；手写值只是缓存，对不上即 FAIL。底账必须 append-only 独立文件——写在注册表里随 dump 整体重写，**改一次 JSON 就能抹掉一段历史**。**可重写 = 可伪造。**",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 8
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0374",
+   "text": "**M10 上界不得用点估计对账（R131）**：`max(合法实测) <= declared` 才是上界的对账形态；越界＝**主张被推翻**，不是「口径不符」。反之用样本最大值冒充上界＝换个方向的同一个错。边界登记须带 `falsifier`（什么实例能推翻我）与 `derivation`（由约束推导而非取最大）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 12
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0375",
+   "text": "**M11 未达标项先分诊（R131）**：按 **C 判据错置 → B 缺口径 → A 缺载体 → D 执行缺口** 顺序判定，顺序不可换（判据错时补口径补底账都会被告同一个错判据再判错一遍）。D 类如实挂账，**不得混进三类冒充已修**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 13
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0376",
+   "text": "**M2 载体必须覆盖缺陷载体**：取证族 pixel/geometry/semantics/value 须覆盖缺陷族；PARTIAL/MISMATCH 须显式声明未覆盖面。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 15
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0377",
+   "text": "**M5 矛盾是成长燃料**：检测→分类→归层→归因→裁决→机械化→双向自证→退役。**只有走到「机械化+换人可复现」才算成长**，停在前段一律记负债。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 18
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0378",
+   "text": "**判据存在 ≠ 判据测对对象**（已 5 次同形复现）：①读图注文字不读像素本体；②去重 scope 漏跨块；③同页同图无判据；④**上界用点估计对账**（R131）；⑤**重复计数不分视觉角色**（R131）。共同点：**判据测的量 ≠ 缺陷的量**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 23
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0379",
+   "text": "**重复判据的物理量必须是「事实实体」**（数值+单位/专名），不是「字符串相等」——字符相等既误报合法复用，也漏报换说法重复。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 24
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0380",
+   "text": "**同一实体出现多次不是缺陷；「同一主张在同一角色被重复承载」才是。** 计数须按角色分桶（图内标注/KPI/信息条/成效条/页眉/脚注）；跨角色各一次是设计分工，同角色≥2 或纯文字角色≥2 才判复述。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 25
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0381",
+   "text": "**矛盾显性化＝能力边界，但边界必须有信息量**：「图占块面积<1.0」是恒真句，不是边界。且边界有有效期：**被同 deck 合法页越过即证伪**（R131：0.825 与「1.0 不可达」被 P19=1.23 / P34=1.64 推翻）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 26
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0382",
+   "text": "**坐标是判据的组成部分**：统一走 `geom_abs.py` 的 `walk_px`（`walk_abs` 返回 `(sh,ab)` 会诱导漏变换）。坐标错不只不可定位——组内图被 `MIN_PIC` 吞掉会**掩盖真缺陷**。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 28
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0383",
+   "text": "**冻结必须成对**：冻存量（`_legacy/` + `superseded_by`）＋禁增量。只挪脚本不设禁令→账面 PASS 而问题未解=掩盖。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 31
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0384",
+   "text": "**多次错误提级**：同一母题第 2 次复现即停止打补丁，升抽象层写母规则+判据形态+载体扩展+机检触发器；第 3 次以新形态出现判为伪修复。修完双向自证。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 33
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0385",
+   "text": "**记录形式决定修复落点**：按实例记录 → 修复只能落到实例；按族记录 → 才可能落到生成器。四同签名 `defect_carrier × evidence_carrier × fix_operator × layer`。**层号不得跨体系复用**（台账 `L4-product` vs CU `L4`，同 token 反义→修错层）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 34
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0386",
+   "text": "**不造假达标**：白名单/基线由「已目检确认干净的最终产物」反向登记，不由产生层自报；派生缓存键须含源内容 SHA256；改图后必须从成品导出图片目检。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 35
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0387",
+   "text": "**契约扩展必须查消费者**：加 `gate:null` 后既有元门禁直接 AttributeError 崩。blast-radius 也算所有读这份契约的脚本。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 38
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0388",
+   "text": "**反向边禁令**：缺陷在 L1/L2 却在产物层打补丁 = REVERSE_EDGE；归因先于修复；门禁被证伪连它一起修。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 48
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0389",
+   "text": "语义骨架：页眉定位句（不编号）→①方案架构→②产品/新技术→③案例量化→收口（依据+应对）；`seq_stages=['plan','mobile','case']`。几何骨架另算（R/H/C 三型），两层不可互替——只跑 geometry 会让新页退化成 01-04 证据卡（`vendor_page_integrity_gate.py` 核 6 类）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 53
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0390",
+   "text": "**数值呈现上限**：同一数值最多出现在 body 主信息条 + KPI + 图内标注三个角色各一次；页眉/成效条/依据脚注不得再带数值（改写为定性）。依据脚注不得与信息条同文。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 56
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0391",
+   "text": "**未修 24/47 = 51.1%（实例）/ 7/16 = 43.8%（族）**；机械化 23/47 = 48.9%（R130 时 8/47=17.0%）。双口径必须同报。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 65
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0392",
+   "text": "**15 处同页复述已改产物**（19 处文本框）：保留 body+KPI+图内标注，页眉/成效条/依据脚注去数值。新版 0 命中、旧版仍抓 13 条（非放宽）、其他门禁不退化、5 页目检通过。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 70
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0393",
+   "text": "CU 160→167（+7）：A1 起点律 / A2 解释即缺陷 / A3 拦截率元指标 / A4 同帧因果 / C1 角色三元组 / **补位 M7 分母即主张** / **补位 M9 一名一物**。均 active、E1→E2。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 9
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0394",
+   "text": "*单元表 U1 载体 / U2 量 / U3 关系 / U4 算子 / U5 事件**，四条边的失效形态 = 我们登记过的四类缺陷。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 20
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0395",
+   "text": "C2 定位纠正：不是\"新开叠层族\"，是\"把对比度判据作用域从单层扩到叠层\"（首版取明度 88 对全误报，第 6 次\"判据测错量\"，形态=把相邻概念当同一物理量）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 31
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0396",
+   "text": "**四粒度**：V 律（可迁，主产物）/ R 关系（可迁，须验本域定义域非空）/ Q 量（须重测，须齐 `physical_quantity+unit+threshold`）/ N 值（不可迁）/ **X 伪同构**（词同物不同，必须显式登记防重复问）。判据：落 V/R 才进 CU；落 N 直接拒。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 88
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0397",
+   "text": "**单元表**：U1 载体 / U2 量（带单位量纲）/ U3 关系 / U4 算子 / U5 事件。四边失效形态＝四类已登记缺陷（空壳指标 / 判据测错量 / 有产生无消费 / 手写值与底账不符）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 90
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0398",
+   "text": "**连续性三律**（共性抽象）：起点律（从当前实测值起）/ 惯性律（定位信息不得被压成计数）/ 可逆律（任意时刻可打断反向）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 93
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0399",
+   "text": "单元表形式化：`core/unit-schema.json`——`Cell=(carrier,quantity{unit,dimension},value,frame)`；**缺陷＝两个 Cell 的差**，非实体。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 34
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0400",
+   "text": "**`lift` 必须声明聚合方式**（sum/max/min/count/any/weighted_mean）：选错聚合＝判据测错量的独立来源。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 89
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0401",
+   "text": "**四字段**：F1 时间量纲（`T`/`T⁻¹`，词表已落）/ F2 margin（已落，判据必须输出带符号距边界量）/ F3 reversible_by（仅 schema）/ F4 frame（已落）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 91
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0402",
+   "text": "**C2＝扩对比度判据作用域**（同一物理量，底色改为 alpha 合成）。致命限制：**读声明色≠渲染色**，P19 白字被读成深蓝→误报；须转渲染像素取局部亮度。`不可测 ≠ 不达标`（坐标退化报 UNMEASURABLE 而非 FAIL）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 94
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0403",
+   "text": "新脚本 contrast_render_audit.py（trial）。自抓 4 错：组变换只加偏移（36 处 BOX_TOO_SMALL 掩盖 32 处真缺陷）/梯度用于压图页/双峰只用两峰/不跑 validate。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 48
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0404",
+   "text": "**P0 未修**：R131 成品 39 页 vs R124 43 页，守恒判据实测 **5 页无承接丢失**（行业交流会总结×1、重点客户画像×3、云星宇），主题守恒 Jaccard 0.613<0.85。**回补起点须为 R124**（起点律），不得在 R131 上贴页。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 96
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0405",
+   "text": "**主张类型决定阈值是否存在**：存在性主张（这页在不在/码有没有实现）只有 0/1，**无阈值可调，必须硬门禁**；度量主张必带 margin，只能软判。混判＝给\"调松阈值放过丢失\"开后门。守恒判据已拆 `exit 1=MATCH_LOST / 2=TOPIC_EROSION / 0=PASS`，并输出**回补锚清单**（head+锚实体）。判据须三态 PASS/GREY/FAIL，禁二值。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 100
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0406",
+   "text": "**承认执行层浪费**：6 次截图（1 整页 + 5 裁图），2 次坐标算错（拿 group 局部坐标当绝对）、1 次重复裁。根因＝「找目标」与「取像素」塞进同一动作＝在场依赖。已建 `tools/evidence_sheet.py`：OOXML 先算全部目标框 → 一张带编号对照图 → 一次核可（30 框 1 张图）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 52
+   },
+   "family": "在场",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0407",
+   "text": "**落位结果**：CU 170｜落位 128｜豁免 1｜未落位 41｜坏指针 0。派生来源 mounts 124 / state 1 / 反向补锚 4（ref19 已有该 CU 段但 CU 未认领）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 54
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0408",
+   "text": "**P13 审查（选页依据＝判据输出，非主观）**：全 deck 748 框 → PASS 670/FAIL 47/GREY 31/不可测 3；**FAIL 的 81%（38 处）在 P13**，全部同一底色 L=0.400 + 白字 L=1.000 → cr=2.33（投影折算 2.24）。同页 16 个一级药丸（L=0.353）cr=5.7 全 PASS —— 双向自证成立。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 57
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0409",
+   "text": "**修法（未执行，待签）**：①色对规则进 aesthetic-tokens（浅底禁浅字，只允许 cr≥4.5 且投影≥3.0 的 (bg,fg) 对；本页正解 on_accent1_light=002060，cr≈6.2）→ 改 1 令牌修 38 实例；②同页两角色不得共用同一 (sz,bold)；③单页同形块配额（须先跑基线）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 61
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0410",
+   "text": "**G8 落位（R137 新建）**：`tools/harvest.py` + 底账 `core/cu-land-events.jsonl`。CU 170｜落位 128｜豁免 1｜未落位 41｜坏指针 0。41 条分 3 组＝3 个载体缺口（体系层 3 / 规则层 7 / 元规则 31），不是 41 个实例。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 66
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0411",
+   "text": "**载体可用性（R137 新增判据）**：`exists()` ≠ `readable()`。`core/cognition-map.md` 是云盘占位符（exists/size 正常、open 抛 EINVAL）→ 指针判据必须取\"能读出字节\"，否则给假 PASS。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 67
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0412",
+   "text": "**治理**：CU 172（+2，均 E2 且已落位 ref19）；落位 130/未落位 41（回到原值，未留新增欠账）；`cog validate` 172/172、断链 0；`gate_registry_audit` PASS（141 codes / 0 issues）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 80
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0413",
+   "text": "**留存**：P13 结构问题（网格无结论）、GREY 32 处、角色表 role-map.json 未建、cognition-map.md 仍云占位符、主题仍是 Office 默认色板（accent1=4472C4 / accent2=ED7D31，与 deck 深蓝金非同一套令牌——下一处色对缺陷还会从同一缺口出来）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-04.md",
+    "line": 82
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0414",
+   "text": "**M6 派生即唯一权威**：状态/度量必须由可机械折叠的**底账**派生，手写值只是缓存。底账必须 append-only 独立文件——写在注册表里随 dump 整体重写＝改一次 JSON 就能抹掉历史。**可重写＝可伪造。**",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 7
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0415",
+   "text": "**M10 上界不得用点估计对账**：`max(合法实测) <= declared` 才是上界形态；越界＝主张被推翻，不是口径不符。反之用样本最大值冒充上界＝反方向同错。边界须带 `falsifier`（什么实例能推翻）+ `derivation`（由约束推导而非取最大）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 11
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0416",
+   "text": "**M11 未达标先分诊**：**C 判据错置 → B 缺口径 → A 缺载体 → D 执行缺口**，顺序不可换（判据错时补口径补底账会被告同一错判据再判一遍）。D 类如实挂账，不得混进三类冒充已修。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 12
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0417",
+   "text": "**M2 载体必须覆盖缺陷载体**：pixel/geometry/semantics/value 须覆盖缺陷族；PARTIAL/MISMATCH 须声明未覆盖面。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 14
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0418",
+   "text": "**M5 矛盾是成长燃料**：检测→分类→归层→归因→裁决→机械化→双向自证→退役。只有到「机械化+换人可复现」才算成长。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 17
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0419",
+   "text": "**物理量对齐缺陷物理量**，不得靠加严阈值或换指标蒙混。已封堵：文字栅格化成图卡刷面积（`figure_authenticity.py` 三维合取）/ 分母归零假 PASS（fail-closed）/ contain 补浅底撑面积（`IMAGE_PADDING_EXCESS`，补底≥0.10 FAIL；正常≤0.001 vs 缺陷 0.286–0.595）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 21
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0420",
+   "text": "**判据存在 ≠ 判据测对对象**（已 5 次同形）：读图注不读像素 / 去重漏跨块 / 同页同图无判据 / 上界点估计 / 复述不分角色。共同点：判据测的量 ≠ 缺陷的量。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 22
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0421",
+   "text": "**重复判据的物理量须是「事实实体」**（数值+单位/专名），不是字符串相等。**同一实体出现多次不是缺陷；同一主张在同一角色被重复承载才是**——按角色分桶（图内标注/KPI/信息条/成效条/页眉/脚注）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 23
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0422",
+   "text": "**坐标是判据的组成部分**：统一走 `geom_abs.py` 的 `walk_px`；组变换须按 `chOff/chExt` 求缩放 k（只加偏移会掩盖真缺陷）。像素判据取「成品可见像素」，先施 `a:srcRect`；同 sha ≠ 同图。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 26
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0423",
+   "text": "**冻结必须成对**：冻存量（`_legacy/` + `superseded_by`）＋禁增量。只挪脚本不设禁令＝账面 PASS 而问题未解。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 28
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0424",
+   "text": "**记录形式决定修复落点**：按实例记录→只能修实例；按族记录→才可能修生成器。四同签名 `defect_carrier × evidence_carrier × fix_operator × layer`。层号不得跨体系复用。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 31
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0425",
+   "text": "**不造假达标**：白名单/基线由「已目检确认干净的最终产物」反向登记；派生缓存键须含源内容 SHA256；改图后必须从成品导出目检。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 32
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0426",
+   "text": "**契约扩展必须查消费者**（加 `gate:null` 后元门禁 AttributeError 崩），blast-radius 含所有读契约的脚本。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 35
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0427",
+   "text": "**载体可用性**：`exists()` ≠ `readable()`。云占位符 exists/size 正常但 open 抛 EINVAL → 指针判据必须取「能读出字节」，否则给假 PASS。**「看起来有」≠「实际可用」**（落位/取证/审查三处同根因）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 36
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0428",
+   "text": "**判据切分键须是语义标识（R138 提级，第 2 次同形）**：`(尺寸,字号,字重)` 当键 → 同形态不同角色被并组、同角色不同形态被拆开，**两个方向都不报错，只输出一个可读数字**（P25 把白底深字 KPI 与深底白字 KPI 判为同角色）。拿不到语义键只能降 candidate 并实测误报率，禁升门禁——半匹配判据比 UNMEASURABLE 更危险。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 38
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0429",
+   "text": "**静默空集＝静默失败（R138）**：`gradFill` 层级是 `gsLst→gs`，直接 `findall(\"a:gs\")` 得空集不抛异常、返回 0，看起来像「没有渐变」。取不到东西时要报 NOT_FOUND，不得返回空真。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 39
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0430",
+   "text": "**底账五本**：`cu-events.jsonl`（状态）/ `cu-consumption.jsonl`（消费）/ `human-verdicts.jsonl`（裁决+降档）/ `cu-evidence-events.jsonl`（独立实证）/ `cu-land-events.jsonl`（落位，R137）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 47
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0431",
+   "text": "**反向边禁令**：缺陷在 L1/L2 却在产物层打补丁＝REVERSE_EDGE；归因先于修复；门禁被证伪连它一起修。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 48
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0432",
+   "text": "**数值呈现上限**：同值最多在 body 主信息条 + KPI + 图内标注三角色各一次；页眉/成效条/依据脚注不带数值（改定性）。依据脚注不得与信息条同文。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 55
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0433",
+   "text": "**浅底禁浅字（色对规则）**：`(bg,fg)` 须为受控对，只允许 cr≥4.5 且投影折算≥3.0 的组合；浅底（L≥0.35）不得配白字。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 59
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0434",
+   "text": "**主张类型决定阈值是否存在**：存在性主张只有 0/1，必须硬门禁；度量主张必带 margin，只能软判。混判＝给「调松阈值放过丢失」开后门。判据三态 PASS/GREY/FAIL，禁二值。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 71
+   },
+   "family": "判据形态",
+   "landing": "rule:作用域对齐",
+   "status": "landed"
+  },
+  {
+   "id": "H-0435",
+   "text": "**apple 三律**：起点律（从 presentation value 起，第一眼须是结论）/ 惯性律（定位不得压成计数，须先落成数据）/ 可逆律（可打断、可反向）。新增：在真实条件下测试→投影折算。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 72
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0436",
+   "text": "**CU 172**（R132 +7 / R135 +3 / R138 +2）；落位 130｜豁免 1｜未落位 41｜坏指针 0；`validate` 172/172、漂移 0、断链 0；`gate_registry_audit` PASS（16 gates / 141 codes / 0 issues）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 79
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0437",
+   "text": "**G8 落位**：`tools/harvest.py` + `core/cu-land-events.jsonl`。41 条未落位＝3 个载体缺口（体系层 3 / 规则层 7 / 元规则 31）。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 80
+   },
+   "family": "派生",
+   "landing": "rule:载体不变性",
+   "status": "landed"
+  },
+  {
+   "id": "H-0438",
+   "text": "**下一处色对缺陷的缺口**：主题仍是 Office 默认色板（accent1=4472C4 / accent2=ED7D31 / accent5=5B9BD5），与 deck 深蓝金视觉非同一套令牌。本轮修的是呈现结果，令牌体系未统一。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 85
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0439",
+   "text": "**重建会引入新缺陷**：金色标签 `C4A45F` 压白底 2.38（8.6pt 需 4.5）→ 用 `7A6230`；亮档副名 `EAD9B0` 对 `408BCE` 仅 2.60 → **删冗余副名**（全名 P12 已承载）优于换色。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 90
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0440",
+   "text": "**像素取错底**：P27「6284.79万」报 3.36，实际底 `F5EEDC`、真值 4.94。`bg_source=mode` 在密集区不可靠，GREY 必须先目检再改。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\MEMORY.md",
+    "line": 91
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0441",
+   "text": "触发：江西水路并行会话中 UserPromptSubmit hook 30s 超时；用户要求审视补齐插件缺陷，并指出 SKILL.md 0B 余量是配套机制未落地。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 5
+   },
+   "family": "载体",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0442",
+   "text": "根因：fail-open 的判据量（子进程 25s）与缺陷量（宿主拿不到 stdout）维度错配；输出前存在 stdin/子进程/慢盘写盘阻塞链。SKILL 容器只有温度计无执行器/进度条/转正条件。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 6
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0443",
+   "text": "关键更正：R37「三 skill 缺执行器」是关键词误报——语义复扫 21 skill 声明 1/成对 1/缺口 0；已撤回并写注册表，未给无辜 skill 补机制。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 27
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0444",
+   "text": "认知未生效四层根因：检测（裸词频≠配对）、消费（R39 F2 检出却挂 R2）、权威（长期规则未进 gate）、执行（A=1 假证来自副本误写）；归并 M-24「机制生效链四环」。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 28
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0445",
+   "text": "**自激结构根因**：台账目录 ⊂ 容量统计域 → g 下界含治理增量 → floor(B/g)=0 为结构必然；调阈值改数值、外置容器碰结构，均属 R2。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 45
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0446",
+   "text": "**失败现场 C-50**：并发负样本 N2 首跑 2/3 FAIL，根因是 R44 改注册表为永久事实源后测试判据未回流（M-05）。修 `concurrent_alloc.py` 的 fresh_copy 复制注册表 + N2 判据改\"旧声明清理+单调+1\"，3/3 恢复、全量 6 组全绿。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 46
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0447",
+   "text": "**落地**：rotate.apply 加 LayerOps 留痕（evidence=真实冷存绝对路径，防同进程自证）；新建 `ledger_append.py` 统一台账写入口 + 负样本 3/3；本轮三本台账经统一入口写。动词覆盖 `[alloc]`→`[alloc,apply,ledger_append]`。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 64
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0448",
+   "text": "**失败现场**：台账负样本 N2 首版 2/3，根因夹具用被鉴权写入种 token（自证循环），修为写 R44 存活声明格式后 3/3；母题第 7 投影。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 66
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0449",
+   "text": "判据量修正：守恒从「字节严格相等」改为「原文哈希前缀 + 只增不减 + moved_bytes 与逐本基线自洽」——缺陷量是原文丢失而非字节增长，消除合法 append 假阳性。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 83
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0450",
+   "text": "**闭环判定（逐环判红，非整体 yes/no）**：①域内可判红、②升层部分（M-05 走通/A4 悬置）、③自检可判红（13 组负例 72 项）、④触发-消费未闭环（trace 只证送达）、⑤回流-消融部分（ρ5 缺位）。一串＝①→②→⑤ 级联，任一环退化全链退化；③独立；④是接缝。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 92
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0451",
+   "text": "**自证与缺陷**：新负例 `negatives/evolution_signal.py` 8/8、全量 14 组无回归；抓出并修 3 处自身缺陷——① 负样本在场当失误信号的恒真假阳性；② apply 后 signals 非空恒报 1；③ gate 路径写死模块常量致副本删 gate 仍跑真实插件（R49 同构）。三处均改产生层后双向自证。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 103
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0452",
+   "text": "**新发现（诚实报告）**：`cognition-signals.json` 至今不存在——R51 的 SIG 体检位只查 `evolution_signal.py` 脚本在场与无 AUTO→formal 穿透，不查信号是否真实落盘/消费，gate 仍报\"入口在场\"。这是我重犯\"检测即终点\"（M-13 消费层归并），与所批评的插件缺陷同构。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 108
+   },
+   "family": "在场",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0453",
+   "text": "**根因定性**：hook「接近 PASS 谨慎写入」提醒文案**不在本地插件/settings**（宿主包装产生，插件不可改字面）；插件侧 `turns` 把发言次数当认知轮次，R50 只改文案未改注入时机＝A2 触发≠消费第 3 次复发（前两次 M-13 消费层、R57 迁移边）。制度保障全在写入侧（取号/五类/静默标记/预算/轮转/R2），注入侧零判据。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 154
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0454",
+   "text": "**过程缺陷**：ctx 模板「合法率>50%」与 % 格式化冲突→改 .format；负例污染 gate 缓存→隔离+恢复；批量 hook_failopen 瞬 fail→复跑 4/4。均当场修产生层。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-11-25.md",
+    "line": 157
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0455",
+   "text": "认知插件：被会话钩子召唤，判域=清晰域一次性文档撰写，无 N/M/D/C/R 成长；JR 三问人工裁定无产生层缺陷可回流；已写静默检视标记，未登记台账。cognition_gate FAIL 两项系插件自身历史治理欠账，与本轮无关，未伪装修复。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-07.md",
+    "line": 10
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0456",
+   "text": "**更正 2（核验脚本作用域漏报）**：第一次核验用\"段落首句=尊敬的各位领导\"定位正文，只统计到 44/43/35 字，漏掉同篇其余 6 段——典型的\"射程≠全集\"漏报；且首句\"尊敬的各位\"被误算进套话重复。修正为\"按议题标题切段、段间全文合并\"后得到正确字数。产生层落点：核验口径不能用内容特征定位，须用结构边界（标题）；已回流。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-07.md",
+    "line": 15
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0457",
+   "text": "**认知登记**：growth-ledger R141（经 alloc_round 取号 C-90/R-80/JR-094 + ledger_append 鉴权写入）。五类：N 无/M 无/D 无/C 有（口径修正）/R 有（作用域漏报同母题回流）。G8 的 248 条为历史欠账非本轮产生，不伪造落位；本轮认知经 R141 台账落位。审视轮不改产物 DOCX。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-07.md",
+    "line": 16
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0458",
+   "text": "修订3（字数）：回压至 471/487/482 含标点（汉字 401/414/425），全部在 400—500 内。注意统计口径：篇三曾因把\"附：\"标题 18 字算入而误报 500，实际正文 482。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-07.md",
+    "line": 24
+   },
+   "family": "口径",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0459",
+   "text": "认知登记：growth-ledger R142（C-91 修正 / R-81 回流 / JR-095 三问）。R-81 根因：上轮口径说明用概括性来源描述，三个具体机构名无法反推出处；产生层落点＝量化清单须与正文数字一一对应、精确到段落/栏目。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-07.md",
+    "line": 25
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  },
+  {
+   "id": "H-0460",
+   "text": "缺陷回流R-82：发现段末孤立\"4\"垃圾字符（上轮脚本add_paragraph残留空壳段），已清理；产生层落点＝向腾讯文档实时接口add_paragraph后须核验段落文本非空且非孤立序号。注意tencent-docx非lxml树模型，用insert_paragraph_before/insert_table_before原生API，无_element属性。",
+   "evidence": {
+    "file": ".workbuddy\\memory\\2026-12-07.md",
+    "line": 28
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open"
+  }
+ ],
+ "last_run_at": 1796618115.205471,
+ "baseline_unclassified_rate": 0.0,
+ "last_run_added": 0,
+ "extracted_at": 1796612608.9750233
+}

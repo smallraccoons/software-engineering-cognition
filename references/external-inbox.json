@@ -1,0 +1,166 @@
+{
+ "version": 1,
+ "note": "外源认知暂存：由 harvest --external 写入。这些条目来自本仓之外的实践（同级 skill / git log / 其他宿主），尚未被本项目裁定。并入主队列须显式 --promote，且须带本项目的落位判定。",
+ "collected_at": "2026-12-08 17:18",
+ "sources": {
+  "peer-ledger": 13
+ },
+ "entries": [
+  {
+   "text": "评分点→承接节的反向标注可跨项目复用；须参数化契约与稿本路径",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0001",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/annotate_scoring_evidence.py",
+    "decision": "refactor"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "manifest 顺序拼合是通用机制；须把 --src/--out/--manifest 提为入参，目前全部由 __file__ 推",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0002",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/assemble.py",
+    "decision": "refactor"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "只读核查要求覆盖度与写作脉络，与项目无关；须参数化输入稿与契约路径",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0003",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/audit_requirements_thread.py",
+    "decision": "refactor"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "把通用机理段搬入第4/5章洼地与第3章质量闭环——章位与洼地位置是本册结构，换项目即全部失效，属本项目定制（R137 补期限：项目专用判断的失效条件是换项目/结项，非永不到期）",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0004",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/batch_verbatim_insert.py",
+    "decision": "waive"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "五章顺序拼接+md2docx 的一次性编排，依赖本册章节布局与题注域策略；通用部分已由 md2docx.py 承担（R137 补期限：项目专用判断的失效条件是换项目/结项，非永不到期）",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0005",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/build_full.py",
+    "decision": "waive"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "针对海南施工图（单本说明书+双栏+手写签名）的版面提取，源图版式是本项目特有资产，不可移植（R137 补期限：项目专用判断的失效条件是换项目/结项，非永不到期）",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0006",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/extract_figs_hainan.py",
+    "decision": "waive"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "skill 侧已有参数化版 scripts/progress.py，项目侧退化为指针",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0007",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/progress.py",
+    "decision": "promote"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "岗位注册表校验是通用判据；注册表须由入参给而非项目内固定路径",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0008",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/rolecheck.py",
+    "decision": "refactor"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "通用螺旋闭环引擎（规格→骨架→实现→验证→回流），跑了几十轮从未升格；因根由 __file__ 推，须先加 --project 入参并去项目专有段落号",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0009",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/scoring_loop.py",
+    "decision": "refactor"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "素材筛选口径由本项目用户裁定（只保留明确他项目），是项目决策而非通用判据（R137 补期限：项目专用判断的失效条件是换项目/结项，非永不到期）",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0010",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/screen_medium.py",
+    "decision": "waive"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "本项目素材权威源清单，内容即本项目素材路径，换项目须整体重写（R137 补期限：项目专用判断的失效条件是换项目/结项，非永不到期）",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0011",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/source_inventory.py",
+    "decision": "waive"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "skill 侧已有参数化版 scripts/splitunits.py，项目侧退化为指针",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0012",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/split_units.py",
+    "decision": "promote"
+   },
+   "at": "2026-12-01"
+  },
+  {
+   "text": "状态机把一次性判定升级为可传递状态，机制层通用；须去项目专有台账字段",
+   "evidence": {
+    "file": "bid-tech-proposal/references/escalation-observations.json#O-0013",
+    "line": 0,
+    "source": "peer-ledger",
+    "peer": "bid-tech-proposal",
+    "rel": ".workbuddy/state_ledger.py",
+    "decision": "refactor"
+   },
+   "at": "2026-12-01"
+  }
+ ]
+}

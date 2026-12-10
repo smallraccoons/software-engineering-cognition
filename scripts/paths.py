@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""路径作用域唯一权威（R161）。
+
+## 为什么需要这个文件
+
+R161 实测：把引擎复制到空目录、`--root` 指向一个只有 `src/app.py` 的项目，
+`cognition_gate.py` 直接 `UnboundLocalError: skill` 崩溃——因为它去目标项目里找
+`SKILL.md`，而 SKILL.md 是**引擎自带的资产**。
+
+根因不是"某处路径写错"，是**目录分区错了**：`references/` 同时装着
+- `45-…md` 这类可发布的认知知识（引擎资产，缺了判据实现不成立）
+- `harvest-queue.json` 这类本项目的采集队列（状态，缺了只是少历史）
+
+一个目录承载两种作用域，则任何 `root / "references"` 的写法必然对一半错一半。
+逐处打补丁修不掉——必须先把分区显式化。
+
+## 三作用域（判据是「缺了它会怎样」，不是「文件在哪」）
+
+| 作用域 | 缺了会怎样 | 可写 | 换项目 |
+|---|---|---|---|
+| ENGINE | 判据实现本身不成立（代码/知识目录） | 否 | 不变 |
+| STATE  | 只是少认知史，引擎仍能在别处跑 | 是 | 跟着项目走 |
+| TARGET | 判据的作用对象；缺了判据无输入 | 否 | 就是项目本身 |
+
+自用形态下三者重合（root="." 且引擎在项目内），行为与 R160 完全一致；
+发布形态下 ENGINE 只读、STATE/TARGET 由 `--state`/`--target` 指定。
+
+## 用法
+
+    import paths
+    paths.configure(root)                    # 单根（兼容旧调用，STATE=TARGET=root）
+    paths.configure(target=..., state=...)   # 分离形态
+    p = paths.get("references/harvest-queue.json")   # 按 manifest 归类
+    paths.eng("SKILL.md")                     # 强制引擎
+    paths.st("archive/.rules.json")           # 强制状态
+
+**禁止**再写 `Path(root) / "archive/..."` 字面量：绕过本文件 = 作用域未定 =
+发布后必然在陌生项目上崩（`check_scope_split` 机检此违规）。
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+# 引擎根：本文件在 <engine>/scripts/paths.py，故父目录的父目录
+ENGINE_ROOT = Path(__file__).resolve().parent.parent
+
+# R164：archive/ 下的**引擎资产**清单——本常量是唯一声明源，pack.ENGINE_FILES 由它派生。
+# 为什么必须有这份清单：`archive/` 这个目录名会让人当成"归档＝状态"，于是
+# scope_of 与 pack 对同一批文件给出相反答案（诊断说 state、分发包说 engine）。
+# 归属判据只有一问「把它换成空，插件还能不能被理解？」——判据索引换成空，
+# 判据体系即失去定义 ⇒ engine。目录名不是归属证据（AD-1：名字当身份）。
+ENGINE_ARCHIVE_ASSETS = (
+    ".criteria-index.json", ".rules.json", ".stores.json", ".gate-spec.json",
+    ".family-cell-map.json", ".landing-map.json", ".mechanism-map.json",
+    ".mechanism-cases.json", ".specimens.json", ".cell-candidates.json",
+    ".state-template.json",
+    # R174：族→律换算表是**规则**不是数据——它决定「这条判据守哪条律」如何推导，
+    # 与判据登记（.criteria-index.json）同级。R173 建了表却没登记在此，
+    # 结果包内没有它：新用户跑门禁 MT6 报 absent，纵轴在新宿主上等于不存在。
+    # 这是「新增引擎资产忘了登记清单」的第二次（前一次：.family-method-map 的
+    # 读取器已写、资产未入册），故改为按角色判定：凡被判据读取且不含项目数据的，
+    # 一律属引擎。
+    ".family-method-map.json",
+    # R179：治理裁定表。缺了它，判据仍能跑，但「为什么这样定 / 什么时候该推翻」
+    # 没有载体——换人接手时只能重裁。故属引擎（同 .gate-spec.json 的归属判据：
+    # 换成空，裁定史即归零）。
+    ".rulings.json",
+    # R184：四域交付替代的规格。缺了它参数化引擎没有全集，四个源插件的
+    # 执行侧又退回"人记得加载"——换成空就失去替代能力，故属 engine。
+    ".closure-domains.json",
+    # R189：底座契约 E1–E5。缺了它，"什么算认知插件"只剩隐性继承——
+    # 8 月两个轻量 skill 里的契约在换宿主/换插件时丢失，现插件有判定引擎却
+    # 无显式地基。换成空则"认知插件是什么"无从回答，故属 engine。
+    ".essence-contract.json",
+)
+ENGINE_ARCHIVE = frozenset("archive/" + n for n in ENGINE_ARCHIVE_ASSETS)
+
+_TARGET = Path(".")
+_STATE = None  # None = 与 target 同根（自用/兼容形态）
+
+
+def configure(root=None, *, target=None, state=None):
+    """设定作用域。root= 给旧式单根调用（STATE=TARGET=root）。"""
+    global _TARGET, _STATE
+    if root is not None:
+        _TARGET = Path(root)
+        _STATE = None
+        return
+    if target is not None:
+        _TARGET = Path(target)
+    if state is not None:
+        _STATE = Path(state)
+
+
+def target() -> Path:
+    return _TARGET
+
+
+def state() -> Path:
+    return _STATE if _STATE is not None else _TARGET
+
+
+def eng(*parts) -> Path:
+    return ENGINE_ROOT.joinpath(*parts)
+
+
+def st(*parts) -> Path:
+    return state().joinpath(*parts)
+
+
+def tgt(*parts) -> Path:
+    return _TARGET.joinpath(*parts)
+
+
+# ── 归属 manifest：按「缺了它会怎样」判，不按文件名枚举 ──────────────────
+# 判据必须对**新文件自动生效**（分母含新源），故不用文件名白名单。
+#
+# references/ 是混装目录（R161 实测），三种东西同居：
+#   · 知识文本（45/46 号文档、28/29、cases、contradictions）→ engine
+#   · 台账指针（audit-log / growth-ledger / joint-reviews）→ state（ledger_paths
+#     已把真值外置到 archive/governance/，暖层只剩一行指针）
+#   · 采集队列（harvest-queue.json / 候选队列）→ state（本项目流水）
+# 区分手段是**有无 state 真值源**，不是扩展名：
+#   台账指针必然在 archive/governance/ 有同名真值；知识文本没有。
+# 这是对「是否 append-only 记录」的**可判定代理**，不是等价判据——
+# 如实标注：新增一本台账若未先建 governance 真值，会被误判为 engine。
+_LEDGERS = ("audit-log.md", "growth-ledger.md", "joint-reviews.md")
+
+
+def _is_ledger_pointer(rel: str) -> bool:
+    p = Path(rel)
+    if p.parent != Path("references") or p.name not in _LEDGERS:
+        return False
+    return (state() / "archive" / "governance" / p.name).exists()
+
+
+def scope_of(rel: str) -> str:
+    """返回 'engine' | 'state' | 'target'。
+
+    规则序（先判不可缺者）：
+      1. SKILL.md                          → engine（缺了引擎无入口）
+      1.5 ENGINE_ARCHIVE（archive/ 下引擎资产）→ engine（判据索引等：换成空体系即崩）
+      2. 其余 archive/**、state.json         → state
+      3. references/**/*.json(l)            → state（队列是流水不是知识）
+      4. references/signoffs/**             → state（签收记录，本项目所有）
+      5. references/<ledger>.md 且真值外置 → state（指针跟着台账走）
+      6. references/**.md                   → engine（认知知识）
+      7. 其余                               → target（被审计代码）
+    """
+    rel = str(rel).replace("\\", "/")
+    while rel.startswith("./"):
+        rel = rel[2:]
+    if rel == "SKILL.md":
+        return "engine"
+    p = Path(rel)
+    # R164：archive/ 里的**引擎资产**先于"archive→state"的目录规则判定。
+    if rel in ENGINE_ARCHIVE:
+        return "engine"
+    if p.parts and p.parts[0] == "archive":
+        return "state"
+    if rel == "state.json" or rel == ".workbuddy/memory" or \
+            rel.startswith(".workbuddy/memory/"):
+        return "state"
+    if rel.startswith("scripts/.budget-ledger.jsonl"):
+        return "state"
+    if p.parts[:1] == ("scripts",):
+        return "engine"          # 引擎代码本身：缺了判据实现不成立
+    if p.parts[:1] == ("references",):
+        if p.suffix in (".json", ".jsonl"):
+            return "state"
+        if len(p.parts) > 2 and p.parts[1] == "signoffs":
+            return "state"
+        if p.suffix == ".md" and _is_ledger_pointer(rel):
+            return "state"
+        if p.suffix == ".md":
+            return "engine"
+    return "target"
+
+
+def get(rel: str) -> Path:
+    """按 manifest 归类后解析。这是**唯一**推荐的取路径方式。"""
+    s = scope_of(rel)
+    if s == "engine":
+        return eng(rel)
+    if s == "state":
+        return st(rel)
+    return tgt(rel)
+
+
+def exists(rel: str) -> bool:
+    return get(rel).exists()
+
+
+def read_text(rel: str, default=None, encoding="utf-8"):
+    p = get(rel)
+    try:
+        return p.read_text(encoding=encoding)
+    except OSError:
+        return default
+
+
+def load_json(rel: str, default=None):
+    import json
+    t = read_text(rel)
+    if t is None:
+        return default
+    try:
+        return json.loads(t)
+    except ValueError:
+        return default
+
+
+def _ref_sample():
+    """references/*.md 的类别样本：按目录取，不写死文件名。
+
+    R164 实测：这里原先写死 `references/45-判据归属三态与分发对账.md`，而该文在 R160
+    已改成 46 号——诊断一直对着一个**不存在的路径**报作用域，且报告里看不出异常
+    （scope_of() 对任何相对路径都给一个答案）。这正是 AD-1「序号当身份」的形态：
+    编号会变、会被复用（冷存里还并存着另一个 45/46），名字不是身份。
+    样本的目的是测「references 文档这一类的归属」，取该类任一份即可。
+    """
+    refs = sorted((ENGINE_ROOT / "references").glob("*.md")) if ENGINE_ROOT else []
+    return (refs[0].relative_to(ENGINE_ROOT).as_posix() if refs
+            else "references/(无文档)")
+
+
+def report(root=None) -> dict:
+    """自检：三根实况 + manifest 归属抽样。供门禁/诊断用。"""
+    if root is not None:
+        configure(root)
+    return {
+        "engine": str(ENGINE_ROOT),
+        "state": str(state()),
+        "target": str(target()),
+        "separated": _STATE is not None and Path(_STATE) != _TARGET,
+        "engine_is_readable": ENGINE_ROOT.is_dir(),
+        "samples": {r: scope_of(r) for r in (
+            "SKILL.md", _ref_sample(),
+            "references/harvest-queue.json", "archive/.criteria-index.json",
+            "state.json", "src/app.py")},
+    }
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    ap = argparse.ArgumentParser(description="路径作用域自检")
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--state", default=os.environ.get("COGNITION_STATE"))
+    a = ap.parse_args()
+    configure(target=Path(a.root), state=Path(a.state) if a.state else None)
+    print(json.dumps(report(), ensure_ascii=False, indent=1))

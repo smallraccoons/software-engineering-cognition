@@ -1,0 +1,65 @@
+# 软件工程认知 · DSH plugin
+
+工程产物闭环审计与多智能体协作纠偏，作为 DeepSeek Harness plugin 暴露 5 个 MCP 工具。
+
+> 状态：**可打包、协议链自证通过、结构合规**；尚未在无 dsh CLI 的本机环境真装实测，未上架市场。详见文末诚实边界。
+
+## 它做什么
+
+把「软件工程认知」判据体系从"人记得跑脚本"变成"协议保证可调用"。5 个工具：
+
+| 工具 | 作用 | 副作用 |
+|---|---|---|
+| `gate` | 跑全量认知门禁，返回退出码 / 缺口 / 容量余量 | 只读 |
+| `harvest_status` | 认知队列现状（未落位、可定域 / 不可判） | 只读 |
+| `harvest_promote` | 并入外源暂存（默认 dry-run，`apply=true` 才写盘） | 写（显式） |
+| `criteria_list` | 列出已登记判据（名 / 格位 / 射程 / 作用域） | 只读 |
+| `selftest` | 跑判据反向自证（SC 5 项） | 只读 |
+
+工具名遵循**唯一口径**：所有宿主逐字同名，server 名不作前缀（吸收灵枢 toolPrefix 事故的教训）。包内 `scripts/selftest.mjs` 的 C5 位守这条。
+
+## 架构
+
+```
+DSH (cordis)  →  src/index.js   ← ts/index.ts  插件入口（tsc 编译，注入 tools 服务）
+                  src/bridge.js  ← ts/bridge.ts MCP stdio 桥（零依赖，2024-11-05 协议子集）
+                  python/        引擎子目录（pack.py 产出的脱敏引擎包 + mcp_server.py）
+                       └─ scripts/mcp_server.py   5 工具 + S6 工具名口径自证
+```
+
+- **TS 是官方范式**：DSH 自身 packages 全是 `src/*.ts → lib/*.js`，本插件用 `tsconfig.json`（NodeNext + strict）+ `tsc` 编译，与灵枢一致。类型约束来自 `@types/node`；optional peer（cordis/dsh-tools）用惰性导入 + 结构类型，干净安装缺 peer 不报错。
+- **单一真源**：`ts/*.ts` 是手写真源，`src/*.js` 是 tsc 派生（禁手改）；`audit_tarball.py` 的 A3 位在解包后用 tsc 重编译比对哈希，手改 JS 判红。
+- **物理基底**是 Python 脚本，不是 TS 重写的判据——判据体系只有一个真源，TS 侧只做注册与进程生命周期。
+- `python/` 由 `build_plugin.py` 复用本仓 `pack.py` 的引擎清单与脱敏投影构建，零重造文件清单。
+
+## 安装
+
+```bash
+# 发布后（npm）
+dsh plugin --profile web add @software-engineering-cognition/dsh-plugin
+
+# 本地调试（symlink，参照本机 coco-compaction bundle）
+ln -s <本目录> ~/.dsh/profiles/web/node_modules/@software-engineering-cognition/dsh-plugin
+# 再把 cordis.patch.yml 的 insert 合并进 <profile>/cordis.patch.yml
+```
+
+配置见 `cordis.yml.example`。状态根不写死，跟随会话 cwd。
+
+## 自证
+
+```bash
+npm run build                    # tsc 编译 TS 真源 → src/*.js（strict 零错误）
+python build_plugin.py --check   # 引擎哈希一致 + 私存零泄漏
+node scripts/selftest.mjs        # 结构 / 协议链 / 工具名 / 真实调用 六项
+npm pack                         # 出 tarball
+python audit_tarball.py <tgz>    # 解包审计：文件齐 / 私存零泄漏 / JS 可从 TS 复现
+```
+
+## 诚实边界
+
+- **未真装 DSH 实测**：本机 dsh CLI 不在 PATH（GUI 应用），cordis/dsh-tools peer 包不在 profile 顶层。已实测的是 tsc 编译、npm pack / 解包审计、bridge→mcp_server 协议链、tools/list/call 协议面——不是 DSH 内的加载与模型触发。TypeScript 已按用户要求本地安装（tsc 5.9.3 + @types/node 22），严格模式编译零错误。
+- **私存零泄漏**：引擎子目录继承 pack.py 脱敏（alias 表、迁移映射不进包），`build_plugin.py --check` 机检。
+- **仓库认知仍挂账**：全量门禁 0 ERR / 90 WARN、H1=122 未落位、5 族提级欠账如实存在，不因打包而清零；MANUAL/META 项不自评已守。
+- **上架**：是否提交市场、用何 scope 名，属人裁定；本包只做到可打包与自证，不宣称能上架。
+
+MIT · 承袭 `software-engineering-cognition` 认知底座契约 E1–E5。

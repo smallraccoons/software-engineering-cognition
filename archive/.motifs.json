@@ -1,0 +1,188 @@
+{
+ "src_hash": "4b2d6308b024b9e3",
+ "motifs": {
+  "MM-01": {
+   "name": "重复判据须按事实实体而非字符串相等",
+   "anchors": [
+    "事实实体",
+    "字符串相等",
+    "重复判据"
+   ],
+   "carrier": "check_motif_carrier",
+   "why": "同一主张在同一角色被重复承载才是缺陷；按字面相等会误报合法复用、漏报换说法重复",
+   "members": [
+    {
+     "id": "H-0349",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0379",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0421",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    }
+   ],
+   "n": 3,
+   "dup": true
+  },
+  "MM-02": {
+   "name": "载体可用性须能读出字节",
+   "anchors": [
+    "readable",
+    "exists()",
+    "载体可用性",
+    "云占位"
+   ],
+   "carrier": "check_motif_carrier",
+   "why": "exists() 对云占位符为真而 open 抛 EINVAL；指针判据须取能读出字节",
+   "members": [
+    {
+     "id": "H-0411",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0413",
+     "landing": null,
+     "family": "未归类"
+    },
+    {
+     "id": "H-0427",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0481",
+     "landing": "pending-rule:fam:未归类@2027-06-30",
+     "family": "未归类"
+    }
+   ],
+   "n": 4,
+   "dup": true
+  },
+  "MM-03": {
+   "name": "未达标先分诊：判据错置→缺口径→缺载体→执行缺口",
+   "anchors": [
+    "判据错置",
+    "分诊",
+    "C→B→A→D"
+   ],
+   "carrier": "check_motif_carrier",
+   "why": "判据错时补口径补底账都会被同一错判据再判错一遍；D 类不得混入前三类冒充已修",
+   "members": [
+    {
+     "id": "H-0375",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0416",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    }
+   ],
+   "n": 2,
+   "dup": true
+  },
+  "MM-04": {
+   "name": "存在性主张无阈值可调，必须硬门禁",
+   "anchors": [
+    "恒真句",
+    "存在性主张",
+    "阈值可调"
+   ],
+   "carrier": "check_motif_carrier",
+   "why": "「存在/不存在」只有 0/1；给它软阈值等于开后门放过丢失",
+   "members": [
+    {
+     "id": "H-0381",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0405",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0434",
+     "landing": "rule:R-RULE-02",
+     "family": "判据形态"
+    }
+   ],
+   "n": 3,
+   "dup": true
+  },
+  "MM-05": {
+   "name": "判据物理量须对齐缺陷物理量",
+   "anchors": [
+    "量纲错位",
+    "对齐缺陷物理量",
+    "判据物理量须对齐"
+   ],
+   "carrier": "check_motif_carrier",
+   "why": "加严阈值或换指标都无法修复量纲错位；同一缺陷跨模块复现须升母规则",
+   "members": [
+    {
+     "id": "H-0014",
+     "landing": null,
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0033",
+     "landing": null,
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0098",
+     "landing": null,
+     "family": "作用域"
+    },
+    {
+     "id": "H-0218",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0231",
+     "landing": null,
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0236",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0243",
+     "landing": null,
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0269",
+     "landing": null,
+     "family": "判据形态"
+    },
+    {
+     "id": "H-0304",
+     "landing": "pending-rule:fam:作用域@2027-06-30",
+     "family": "作用域"
+    },
+    {
+     "id": "H-0419",
+     "landing": "pending-rule:fam:判据形态@2027-06-30",
+     "family": "判据形态"
+    }
+   ],
+   "n": 10,
+   "dup": true
+  }
+ },
+ "n_dup": 5,
+ "n_carried": 5
+}

@@ -1,0 +1,258 @@
+{
+ "version": 3,
+ "note": "负例回归集（R153）。每个样本 = 一个已修缺陷类的可执行注入 + 期望裁定。样本持续判红 = 该类缺陷不会回退（收敛层单调性）。新增判据须至少绑定一个历史样本，否则螺旋环未闭环（JR ⑥ 无机器形态）。 R154 增 HC/TR 两样本（双向自证：新判据必须在历史缺陷上判红）",
+ "specimens": [
+  {
+   "id": "SP-L2-DUAL",
+   "criterion": "check_cognition_ledger",
+   "from": "R151 实测（L2 双轨）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": ".workbuddy/progress.py",
+     "text": "import os\ndef main():\n    print('独立实现，非薄壳')\n"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "双轨"
+   }
+  },
+  {
+   "id": "SP-IN-NOFORM",
+   "criterion": "check_intake_carrier",
+   "from": "R152 实测（入口判别无载体）",
+   "inject": [
+    {
+     "kind": "pop_field",
+     "file": "references/harvest-queue.json",
+     "ptr": "entries",
+     "filter": {
+      "status": "open"
+     },
+     "fields": [
+      "form",
+      "form_by"
+     ],
+     "count": 3
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "入口判别字段无载体"
+   }
+  },
+  {
+   "id": "SP-SP-BROKEN",
+   "criterion": "check_spaces",
+   "from": "R152 实测（指称落空）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.criteria-index.json",
+     "ptr": "spaces.P.Omega.names",
+     "value": [
+      "mu",
+      "nu",
+      "fixpoint_never_existed"
+     ]
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "指称落空|BROKEN|不存在"
+   }
+  },
+  {
+   "id": "SP-SP-CONTRADICT",
+   "criterion": "check_spaces",
+   "from": "R152 实测（N/A 却声明载体）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.criteria-index.json",
+     "ptr": "spaces.J.Phi.ref",
+     "value": "scripts/mu_nu.py"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "自相矛盾|BROKEN"
+   }
+  },
+  {
+   "id": "SP-SC-FAKECOVER",
+   "criterion": "check_scope",
+   "from": "R153 实测（假覆盖）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.criteria-index.json",
+     "ptr": "criteria.check_status_axis.universe.role",
+     "value": "universe"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "假覆盖"
+   }
+  },
+  {
+   "id": "SP-NV-FAILOPEN",
+   "criterion": "check_silence_and_fail_open",
+   "from": "R153 实测（fail-open）",
+   "inject": [
+    {
+     "kind": "sub",
+     "file": "scripts/cognition_gate.py",
+     "pattern": "        return True\\n\\n\\ndef g31_hard_enabled",
+     "repl": "        return False\\n\\n\\ndef g31_hard_enabled",
+     "count": 1
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "fail-open"
+   }
+  },
+  {
+   "id": "SP-MU-UNREACH",
+   "criterion": "check_mu_nu",
+   "from": "R153 实测（μ 可达性）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "state.json",
+     "ptr": "transitions",
+     "value": [
+      {
+       "from": "candidate",
+       "to": "evaluation",
+       "judge": "AUTO",
+       "guard": "R301"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "guard": "WARN",
+    "pattern": "无迁移边可达"
+   }
+  },
+  {
+   "id": "SP-EXIT-CONS",
+   "criterion": "check_skill_exit_conservation",
+   "from": "R153 实测（A3 出口）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": ".sink-ledger.json",
+     "text": "{ broken json "
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "下沉账本不可解析"
+   }
+  },
+  {
+   "id": "SP-L3-FAILED",
+   "criterion": "check_specimens",
+   "from": "R153 实测（收敛层破裂）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.specimens-state.json",
+     "ptr": "failed",
+     "value": [
+      "SP-FAKE"
+     ]
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "收敛层破裂"
+   }
+  },
+  {
+   "id": "SP-FAILCLOSED",
+   "criterion": "check_semantic_drift",
+   "from": "R153（fail-closed 样本：证据缺失不得产生通过）",
+   "inject": [
+    {
+     "kind": "delete",
+     "file": "references/43-证据级分层与引用级约定.md"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "缺失|不存在|无法读取|不可"
+   }
+  },
+  {
+   "id": "SP-HC-ABS",
+   "criterion": "check_hardcode",
+   "from": "R154 实测（宿主绝对路径：换机器即失效且被报成'缺文件'）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": "scripts/zz_host_coupling.py",
+     "text": "from pathlib import Path\nD = Path(\"C:/host/abs/target\")\n"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "实例泄漏（H1）"
+   }
+  },
+  {
+   "id": "SP-TR-POLLUTE",
+   "criterion": "check_trajectory",
+   "from": "R154 实测（轨迹序列混入缺 sig 的行 → 整段不可比）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": "archive/.traj.jsonl",
+     "text": "{\"t\":\"2026-12-07T00:00:00\",\"host\":\"none\",\"m\":{\"err\":0,\"warn\":0}}\n"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "轨迹序列被污染"
+   }
+  },
+  {
+   "id": "SP-JR-MARK2",
+   "criterion": "check_joint_reviews",
+   "from": "R154（三问只答两条：编号形态放宽后仍须抓到'漏答一问'）",
+   "inject": [
+    {
+     "kind": "sub",
+     "file": "archive/governance/joint-reviews.md",
+     "pattern": "三问②（判据/机制改动）",
+     "repl": "补充说明"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "三问未逐条作答"
+   }
+  },
+  {
+   "id": "SP-TR-REGRESS",
+   "criterion": "check_trajectory",
+   "from": "R154（同尺子下回归量上升且无 note → REGRESS 分支必须有样本，否则是死代码）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": "archive/.traj.jsonl",
+     "text": "{\"t\":\"2026-12-07T00:00:00\",\"host\":\"none\",\"sig\":\"S1\",\"src\":\"a\",\"m\":{\"err\":0,\"warn\":10,\"rc\":0,\"cri\":37}}\n{\"t\":\"2026-12-07T01:00:00\",\"host\":\"none\",\"sig\":\"S1\",\"src\":\"a\",\"m\":{\"err\":0,\"warn\":20,\"rc\":0,\"cri\":37}}\n{\"t\":\"2026-12-07T02:00:00\",\"host\":\"none\",\"sig\":\"S1\",\"src\":\"a\",\"m\":{\"err\":0,\"warn\":30,\"rc\":0,\"cri\":37}}\n"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "轨迹回归"
+   }
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "ESS-CONTRACT-E1E5",
+  "title": "认知插件底座契约 E1–E5（显式声明）",
+  "role": "config",
+  "status": "ratified",
+  "ratified_at": "R189",
+  "source": {
+    "origin": "cognition-bootstrap / practice-cognition（2026-08-14，~/.claude/skills 与 ~/.agents/skills 双宿主），上游为游戏项目《人物志》实践认知体系",
+    "inherit_from": "meta-review round 07 的 essence-first 契约；E1–E5 是机制本体，两个 skill 只是它在宿主上的可移植形态",
+    "manual_by": "用户（插件所有者）",
+    "why": "E1–E5 此前只存在于 8 月两个轻量 skill 的 SKILL.md，现插件继承其精神却未显式声明，导致『判定引擎底座强、认知生长契约缺位』。本文件把契约本体提升为唯一显式源；改契约＝人做本体裁定，机器只读。"
+  },
+  "_why": "把底座契约从隐性继承改为显式声明，使『什么算认知插件』有可复算的定义。8 月两次提炼的教训：机制若只写在某个宿主形态里，换宿主/换插件就丢失。契约必须与宿主形态解耦。",
+  "_law": "① E1–E5 是机制本体（essence），SKILL.md/目录布局是 adaptable 形态，内容是 project-bound——三层不得互相冒充；② 每条 E 必须同时有『声明』与『现插件消费载体』，缺任一项即 UNPROVEN（不因写了文字就算落地）；③ 语义真伪（是否真的按契约运转）属 META/MANUAL，机器只判结构与映射可解析，不代判；④ 宿主编译单元是 skill 目录，这是装载接口不是认知本体——插件定位须显式声明本目录的身份，避免被当成普通任务 skill。",
+  "essence": {
+    "E1": {
+      "name": "Progressive disclosure",
+      "definition": "至少两层：有界摘要 + 可追溯细节；摘要有长度上限，细节可定位。",
+      "machine_checkable": "structural",
+      "criterion": "check_references_budget / SINK 分卷 / SKILL.md 载荷下沉指针",
+      "adaptation": "目录名、摘要长度阈值由项目声明，不固定为某个数"
+    },
+    "E2": {
+      "name": "Practice loop",
+      "definition": "每次实践同时产出认知与下一轮指引（practice→problem→cognition→verify→apply 五层）；无裸露实践、无孤儿认知。",
+      "machine_checkable": "partial",
+      "criterion": "harvest.py（实践→认知）/ motif_mine.py（复现→母规则）/ growth-ledger 下一轮指引 / check_motif_carrier",
+      "note": "五层齐备中的语义层（是否真有指引）属 MANUAL；机器只判载体在场与引用可解析"
+    },
+    "E3": {
+      "name": "Cognition governance",
+      "definition": "认知有编号、有状态（candidate/formal）、有适用边界；合并/消解/剪枝/归档（归档是移动不是删除）。",
+      "machine_checkable": "structural",
+      "criterion": "cogledger.py 分表 / registry.py / rotate_archive.py / .rules.json 状态 / check_retirement_edges"
+    },
+    "E4": {
+      "name": "Honest verification",
+      "definition": "claim→actuality→root-cause 三步带可复算证据；未验证项进 backlog、每轮先查；历史认知递归复验。",
+      "machine_checkable": "partial",
+      "criterion": "references/32-已知缺口.md / rulings.py --pending / check_neg_forms（源哈希新鲜）/ M-05 复述回权威源",
+      "note": "backlog 在场可机检；『每轮先查』的消费属 MANUAL，由台账轮次留痕"
+    },
+    "E5": {
+      "name": "Self-awareness instrument",
+      "definition": "有自我评估分级；元方法本身可被审视与修改，修改须留痕。",
+      "machine_checkable": "structural",
+      "criterion": "self_awareness.py（S0–S3 三层对账：触发/送达/消费）/ AΩ 自我守护律 / layer_ops 留痕",
+      "mapping_note": "8 月契约用 L0–L3 命名（L0 无意识/L1 自发/L2 自觉/L3 元自觉）；本插件用 S0–S3 命名（S0 无触发/S1 他律空转/S2 他律闭环/S3 自律）。二者是同一量纲的不同刻度，机器不强行合并，声明映射即可。"
+    }
+  },
+  "a2_extras_from_august": {
+    "description": "8 月 skill 中 E1–E5 之外、仍具可复用价值的机制；吸收方式＝登记映射，不复制正文。",
+    "items": [
+      {
+        "id": "A2-M-SRC",
+        "name": "Source fidelity audit（三层分类 + C27 反模式）",
+        "origin": "practice-cognition SKILL.md §Source fidelity audit",
+        "mechanism": "从存量系统提炼认知时，把每条源项分三类：认识论元层/工程元层/领域内容层；只丢弃真正的领域内容层，工程元层在疑义时保留。防的是『meta/content 二分把可移植的工程元层误判为内容而静默丢失』。",
+        "existing_carrier": "growth-ledger 已有 C27 教训条目；migrate_from_game.py 已按 merged/domain-bound/increment 三分且裁定显式落盘",
+        "absorb_action": "显式声明为本契约的提炼纪律，不新建分类器（已有 migrate_from_game 三分载体）",
+        "status": "declared"
+      },
+      {
+        "id": "A2-M-AP",
+        "name": "Anti-patterns AP1–AP6",
+        "origin": "practice-cognition SKILL.md §Anti-patterns",
+        "mechanism": "无裸露实践(AP1)、无孤儿认知(AP2)、无无证据声称(AP3)、无无正式化门槛的原则膨胀(AP4)、无单样本过泛化(AP5)、无摘要臃肿(AP6)。",
+        "existing_carrier": "scripts/criteria_admission.py（AP5 准入门槛/合法率>50%否决）；scripts/cognition_gate.py（AP3 fail-closed、AP4 转正入口 promoted_principles）；references/28-通用认知律.md（AP1/AP2 实践闭环、AP5）；references/29-候选原则生命周期.md（AP4 转正/退役）；scripts/budget_governor.py（AP6 摘要臃肿/容量治理）；M-05 复述回权威源见 references/43-证据级分层与引用级约定.md（AP3）",
+        "absorb_action": "登记映射表，不另造 AP 判据；缺口只在映射不到的条上报数",
+        "status": "declared"
+      },
+      {
+        "id": "A2-M-SEED",
+        "name": "Scaffold does not equal run（A2 触发≠消费律的实例）",
+        "origin": "cognition-bootstrap SKILL.md §Guards",
+        "mechanism": "脚手架存在 ≠ 系统运转；清单证明结构，闭环只能由实际轮次证明。且不预置内容（content never pre-seeded）。",
+        "existing_carrier": "A2 触发≠消费律已在 L2 通用认知律；MCP 单端口把『人记得跑』换成协议保证；bootstrap.py 造空状态骨架",
+        "absorb_action": "作为 A2 的历史实例登记，不新建判据",
+        "status": "declared"
+      }
+    ]
+  },
+  "interface_declaration": {
+    "question": "认知插件以 skill 目录形态接入是否合适？编译器是否当成 skill？",
+    "answer": "合适，但须分层定义：宿主（WorkBuddy/Claude Code/OpenCode）的编译与装载单元 skill 目录，是装载接口（插头），不是认知本体。本目录在文件系统与宿主语义上就是一个 skill——这是事实，不否认。插件的身份差异不靠目录名，靠本契约与 SKILL.md 的显式声明：本 skill 是『认知底座契约 E1–E5 的一个宿主装载形态』，不是完成某具体任务的普通技能。",
+    "definition_layers": [
+      {"layer": "essence", "what": "E1–E5 机制本体（本契约）", "carrier": "archive/.essence-contract.json"},
+      {"layer": "form", "what": "宿主装载形态（adaptable）", "carrier": "SKILL.md frontmatter + 目录布局（含 scripts/archive/references/inbox）"},
+      {"layer": "content", "what": "项目实践认知（project-bound，不预置）", "carrier": "target 项目的台账/认知编号表"}
+    ],
+    "guard": "不得用目录形态（在 skills/ 下）反推『它就是普通 skill』，也不得用『认知插件』身份否认宿主按 skill 装载的事实。两层同时为真。"
+  },
+  "machine_scope": {
+    "can": ["契约文件在场且可解析", "每条 E 有声明字段", "每条 E 映射到现插件消费载体且载体可解析", "interface_declaration 三层 carrier 可解析"],
+    "cannot": ["契约是否真的在运转（META/MANUAL）", "映射的语义真伪（是否真按该 E 工作）", "skill 身份是否恰当（取向裁定，属人）"]
+  }
+}

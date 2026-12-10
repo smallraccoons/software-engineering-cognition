@@ -1,0 +1,595 @@
+{
+ "rc": 1,
+ "expect": {
+  "guard": "ERROR",
+  "pattern": "委托组目标不存在"
+ },
+ "why": "未命中 / exit=1",
+ "notes": [
+  "替换 1 处"
+ ],
+ "matrix": {
+  "JQ": {
+   "item": "JQ",
+   "level": "体检位",
+   "doc": "有缺口",
+   "guard": "是（缺声明即红）",
+   "note": "判据 81 条：未声明 0 / 存在性未说明 2 / 不可机判 27"
+  },
+  "MM": {
+   "item": "MM",
+   "level": "体检位",
+   "doc": "有缺口",
+   "guard": "召回回归判红（EXIT=1）；格缺口与已知缺口报数不判红",
+   "note": "结构 13 条 / 召回 94.1%（16/17，缺口 1）/ 格缺口 7 格 11 条 / 造前查复用 13/70 / 指针 在场"
+  },
+  "GEN": {
+   "item": "GEN",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "EXIT=1 硬门禁（派生层禁手改）",
+   "note": "GEN:gates 区块与 gate-spec 渲染一致（生成器派生未漂移）"
+  },
+  "XD": {
+   "item": "XD",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "新增条目无凭据/凭据不可复算 → EXIT=1",
+   "note": "自报新增 9 条：凭据通过 9 / 存量无凭据 95"
+  },
+  "LL": {
+   "item": "LL",
+   "level": "体检位",
+   "doc": "有缺口",
+   "guard": "悬空链接判红；判据化率报数（分母 115，剔除记叙句 51 已报）",
+   "note": "链接 18 条 / 机制位判据化 17/115（14.8%）/ 判据侧未消费 68/81"
+  },
+  "CGQ": {
+   "item": "CGQ",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "假裁定/无期限 waive 判红；积压报数（不逼造族名）",
+   "note": "缺口格 13 → 队列 13（待裁 13 / 已裁 0 / waived 0）"
+  },
+  "RA": {
+   "item": "RA",
+   "level": "体检位",
+   "doc": "有提示",
+   "guard": "fake 判红；flat/grow/重复块 WARN",
+   "note": "本轮窗 +28181 B（末段 +38705 B，grow）/ 重复 0 B / 可解析 100.0% / 机制 14 判据 81"
+  },
+  "NL": {
+   "item": "NL",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "增量 named 族名违反硬规范 → EXIT=1；存量违反 → WARN 并进缺口",
+   "note": "族 14：全过 0｜新增 named 0"
+  },
+  "WO": {
+   "item": "WO",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "真相源无唯一写入器/多写入器 → EXIT=1；无门禁读/无字段声明 → WARN",
+   "note": "受管 26/35（74.3%）｜存量无写入器 1｜新增无写入器 0｜多写入器 3｜无门禁 14"
+  },
+  "ML": {
+   "item": "ML",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "悬空成员/手填与派生格漂移 → EXIT=1；成员不足/覆盖低 → WARN",
+   "note": "族 14｜有成员率 78.6%｜判据覆盖 46/81（56.8%）｜格漂移 2"
+  },
+  "LF": {
+   "item": "LF",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "散文锚点/落位不可解析 → EXIT=1（锚点须是 id）",
+   "note": "已落位 190｜形态 {'skill:': 45, 'doc:': 7, 'waive:': 2, 'rule:': 8, 'pending-rule:': 132}｜散文 0｜不可解析 0｜不适用 0（peer 缺失）"
+  },
+  "OI": {
+   "item": "OI",
+   "level": "体检位",
+   "doc": "有缺口",
+   "guard": "无出处的判据报数（不判红：存量出处可追，但不可用 by_round 冒充）",
+   "note": "出处可追 44/81（54.3%）；出处≠登记轮（by_round 不计）"
+  },
+  "DS": {
+   "item": "DS",
+   "level": "体检位",
+   "doc": "不可机检",
+   "guard": "无派发目标（$DSH_SKILLS_DIR 未设或目标未部署）",
+   "note": "未部署——三态里的 undecidable，不得计通过"
+  },
+  "MA": {
+   "item": "MA",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "mech_role 非法（含 gap）/ 自称 member 却无族收录 / infra 无 infra_by → EXIT=1",
+   "note": "member 46｜infra 0｜未归属 35（已判 46/81＝56.8%）"
+  },
+  "SS": {
+   "item": "SS",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "路径拼接的作用域 ≠ 载体归属的作用域（引擎资产从状态根取）→ EXIT=1",
+   "note": "扫描 72 文件｜引擎归属错配 0 处｜状态归属拼接 53 处（合法，只报数）｜调用 paths 的脚本 25 个｜paths.get/state 口径: engine/state/target 三作用域"
+  },
+  "SRC": {
+   "item": "SRC",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "来源适配层未被 harvest 消费 → EXIT=1；来源单一/无来源 → WARN（不判红：取决于宿主）",
+   "note": "可用来源 1｜主队列 579 条（3 个源，非默认源 13 条 2.2%）｜外源暂存 13 条（已并入 13 / 待裁定 0）{'peer-ledger': 13}｜分布 {'memory(未标)': 494, 'memory': 72, 'peer-ledger': 13}"
+  },
+  "TA": {
+   "item": "TA",
+   "level": "MACHINE",
+   "doc": "通过",
+   "guard": "是（子进程跑真门禁，四用例）",
+   "note": "①正例 0 误报 ②负例双抓 ③未接入不阻断 ④分母可见"
+  },
+  "PORT": {
+   "item": "PORT",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "未探测的 home 依赖 / 隔离副本未通过 / 判据数不等 → EXIT=1",
+   "note": "扫 75 脚本｜home 依赖 0｜动态段跳过（递归切断，COGNITION_PORT_SELFTEST_RUNNING=1）"
+  },
+  "PKA": {
+   "item": "PKA",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "退出/未通过 → EXIT=1",
+   "note": "跳过（递归切断，COGNITION_PORT_SELFTEST_RUNNING=1）"
+  },
+  "M1": {
+   "item": "M1",
+   "level": "META",
+   "doc": "通过",
+   "guard": "否（元规则不可机判，未报机器已守）",
+   "note": "三段映射齐全、级别声明一致"
+  },
+  "M2": {
+   "item": "M2",
+   "level": "MACHINE",
+   "doc": "通过",
+   "guard": "是",
+   "note": "三段映射齐全、级别声明一致"
+  },
+  "M3": {
+   "item": "M3",
+   "level": "MANUAL",
+   "doc": "通过",
+   "guard": "否（须人工判断，未报机器已守）",
+   "note": "三段映射齐全、级别声明一致"
+  },
+  "M4": {
+   "item": "M4",
+   "level": "META",
+   "doc": "通过",
+   "guard": "否（元规则不可机判，未报机器已守）",
+   "note": "三段映射齐全、级别声明一致"
+  },
+  "M5": {
+   "item": "M5",
+   "level": "MACHINE",
+   "doc": "通过",
+   "guard": "是",
+   "note": "三段映射齐全、级别声明一致"
+  },
+  "M6": {
+   "item": "M6",
+   "level": "MACHINE",
+   "doc": "通过",
+   "guard": "是",
+   "note": "三段映射齐全、级别声明一致"
+  },
+  "M7": {
+   "item": "M7",
+   "level": "MANUAL",
+   "doc": "通过",
+   "guard": "否（须人工判断，未报机器已守）",
+   "note": "三段映射齐全、级别声明一致"
+  },
+  "G1": {
+   "item": "G1",
+   "level": "门禁",
+   "doc": "待验(UNPROVEN)",
+   "guard": "否",
+   "note": "执行点在交付流水线，本仓只出判据无执行器"
+  },
+  "G2": {
+   "item": "G2",
+   "level": "门禁",
+   "doc": "待验(UNPROVEN)",
+   "guard": "否",
+   "note": "执行点在交付流水线，本仓只出判据无执行器"
+  },
+  "G3": {
+   "item": "G3",
+   "level": "门禁",
+   "doc": "待验(UNPROVEN)",
+   "guard": "否",
+   "note": "执行点在交付流水线，本仓只出判据无执行器"
+  },
+  "G4": {
+   "item": "G4",
+   "level": "门禁",
+   "doc": "通过",
+   "guard": "是",
+   "note": "执行器可解析：scripts/criteria_interp.py::audit"
+  },
+  "G5": {
+   "item": "G5",
+   "level": "门禁",
+   "doc": "待验(UNPROVEN)",
+   "guard": "否",
+   "note": "执行点在交付流水线，本仓只出判据无执行器"
+  },
+  "G6": {
+   "item": "G6",
+   "level": "门禁",
+   "doc": "通过",
+   "guard": "是",
+   "note": "执行器可解析：scripts/cognition_gate.py::main"
+  },
+  "SA": {
+   "item": "SA",
+   "level": "人工登记",
+   "doc": "通过",
+   "guard": "是（结构+台账机检；ρ 判定本身仍属人工 R2）",
+   "note": "结构齐备 R2；台账 ρ=11110 / ρ5=proxy（2026-12-07T15:40）"
+  },
+  "L2": {
+   "item": "L2",
+   "level": "人工登记",
+   "doc": "通过",
+   "guard": "否（L2 抽象对错须 R301 三阶段人工核验）",
+   "note": "A1–A3 spec 声明 + ref28 定义双向在场 + L1 指针 + 退役三态齐备"
+  },
+  "M-05": {
+   "item": "M-05",
+   "level": "人工登记",
+   "doc": "通过",
+   "guard": "否（R301 三阶段属 MANUAL，脚本只查双向在场）",
+   "note": "L1 入口 + L2 定义双向在场"
+  },
+  "RC": {
+   "item": "RC",
+   "level": "体检位（载体在场）",
+   "doc": "在场",
+   "guard": "否（WARN；命题真伪属 META/MANUAL，升硬门禁待 R2）",
+   "note": "AΩ 载体 / 六要素 / SKILL 指针 / 钩子自检句；缺项 0"
+  },
+  "SC": {
+   "item": "SC",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "ERROR(R2假覆盖)/WARN(R1未声明,R4纯入参)",
+   "note": "81 条判据/408 扫描位；OK 77/WARN 4/RISK 0/ERROR 0；依据 declared6,delegated41,derived31,param3；自证 PASS"
+  },
+  "MCP": {
+   "item": "MCP",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "ERROR（协议五项任一失败＝工具不可信：声明与实现可不同源、失败可冒充成功）",
+   "note": "5 个工具（gate,harvest_status,harvest_promote,criteria_list,selftest）；自证 PASS"
+  },
+  "GI": {
+   "item": "GI",
+   "level": "硬门禁（可执行行为）",
+   "doc": "通过",
+   "guard": "是（fail-closed，R2 授权升格）",
+   "note": "行为用例 4 组；判据量=无缺口是否静默（对齐他律堆积缺陷量）"
+  },
+  "REF": {
+   "item": "REF",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "软线 WARN / 硬线阻断",
+   "note": "总量 197809 B（软线 200000 / 硬线 500000）"
+  },
+  "GL": {
+   "item": "GL",
+   "level": "人工登记",
+   "doc": "通过",
+   "guard": "部分（脚本查五类齐全与回流字段；归并/消融真伪人工裁定）",
+   "note": "五类齐全、失败回流字段齐、自动边界已声明"
+  },
+  "GL-ESC": {
+   "item": "GL-ESC",
+   "level": "人工登记",
+   "doc": "通过",
+   "guard": "部分（脚本查最新轮五类覆盖+旧认知指回；指回真伪人工裁定）",
+   "note": "R150 五类标记5类、指回锚点修正"
+  },
+  "JR": {
+   "item": "JR",
+   "level": "人工登记",
+   "doc": "有缺口",
+   "guard": "否（三问内容人工作答，脚本只查结构）",
+   "note": "JR-108：缺少「螺旋判定」；JR-108：缺少「收敛判定」；JR-108：收敛判定未如实标「未收敛」"
+  },
+  "CD": {
+   "item": "CD",
+   "level": "人工登记",
+   "doc": "通过",
+   "guard": "否（消融裁定人工作出，脚本只查字段与枚举）",
+   "note": "X1–X14 齐备、四要素齐全、归因均在四类枚举内"
+  },
+  "LCLS": {
+   "item": "LCLS",
+   "level": "结构性",
+   "doc": "通过",
+   "guard": "硬判（账本类 = 自称 append-only ∧ 含编号登记行）",
+   "note": "未纳管同类 0 本；自称 append-only 但属协议文（只报数）7 本"
+  },
+  "ST": {
+   "item": "ST",
+   "level": "MACHINE",
+   "doc": "通过",
+   "guard": "是（状态字段/R301完整/权威指针/正式态消费守卫可机查）",
+   "note": "12 对象状态可机查；正式态消费守卫与评估态R301字段齐；R301真伪仍 MANUAL"
+  },
+  "XM": {
+   "item": "XM",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "EXIT=1 硬门禁（G31 未取号写入，R56 用户裁定）",
+   "note": "注册表可解析，PAIRED=1；未登记缺口须机制扫描器 --check 判红；轮次号碰撞 2 处：R40(audit-log.md)、R151(growth-ledger.md)；未取号写入 0 处；注册表重复分配 0 处"
+  },
+  "CT": {
+   "item": "CT",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "EXIT=1 硬门禁（R56 用户裁定）",
+   "note": "判据落 O×R 单元、层间流向合法；孤儿0/残留0/无消费0/越界0/张力0；S/V:0条(未定0/靠入参0/委托0;型,N幂等否)/守恒不变式4"
+  },
+  "LO": {
+   "item": "LO",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "EXIT=1 硬门禁（R49 用户裁定升格）",
+   "note": "五类缺陷统一写入鉴权；留痕757条/拒绝0条/动词[alloc,apply,ledger_append]"
+  },
+  "A4": {
+   "item": "A4",
+   "level": "人工登记（脚本只查消费在场）",
+   "doc": "通过",
+   "guard": "MANUAL（R301 真伪与 R2 终判不代判）",
+   "note": "consumer=check_a4_self_audit / 指针存在=True / 负例=20组 / state=formal_l1"
+  },
+  "TR": {
+   "item": "TR",
+   "level": "体检位（迁移边可执行性）",
+   "doc": "有缺口",
+   "guard": "WARN（晋级/退役真伪属 R2，机器只报边是否可机检）",
+   "note": "退役边2/晋级守卫在场/无feeder候选8"
+  },
+  "SIG": {
+   "item": "SIG",
+   "level": "体检位（L3 在场性）",
+   "doc": "有缺口",
+   "guard": "WARN（L4 真伪属 MANUAL/R2，机器不代判）",
+   "note": "无载体 / 信号0 / 援引0 / 差异指针0"
+  },
+  "CL": {
+   "item": "CL",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "EXIT=1（已证伪项）；未证明项 WARN",
+   "note": "对象 621；L0:596 L1:12 L2:13；边 {\"L0->L1\": 4, \"L1->L2\": 4, \"L2->L0\": 8}；射程覆盖 100%；错 0 / 欠 22"
+  },
+  "AB": {
+   "item": "AB",
+   "level": "体检位",
+   "doc": "射程为空",
+   "guard": "SKIP",
+   "note": "未命中任何断言形态；判据活性正常"
+  },
+  "RV": {
+   "item": "RV",
+   "level": "人工登记",
+   "doc": "通过",
+   "guard": "硬门禁（R50 双载体双向判据）",
+   "note": "turns=1 / 静默=无 / 台账载体=无"
+  },
+  "AD": {
+   "item": "AD",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "EXIT=1（未挂账命中）",
+   "note": "扫 125 脚本；AD-1:2 AD-2:0 AD-3:0；挂账 2"
+  },
+  "CAP": {
+   "item": "CAP",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "告急未处置阻断 / 回收数造假阻断",
+   "note": "最近 2026-12-08T18:20:31 dry=False 动作 2（reclaim 371300 B / migrate 0 B）"
+  },
+  "LP": {
+   "item": "LP",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "EXIT=1（丢失）；无覆盖项 WARN",
+   "note": "存在 11/11；有判别力用例 6/11"
+  },
+  "MU": {
+   "item": "MU",
+   "level": "体检位",
+   "doc": "有提示",
+   "guard": "WARN（safety/liveness 缺口属声明不全，不判红）",
+   "note": "μ可达5状态(3步)/ν不变集5状态(1步)/N幂等11样本；缺口2"
+  },
+  "IN": {
+   "item": "IN",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "PASS",
+   "note": "open 347 条；判别字段 form/form_by 齐备 347；定域：新入库缺 0 / 存量不可恢复 0"
+  },
+  "SP": {
+   "item": "SP",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "ERROR(BROKEN)/WARN(EMPTY/PARTIAL)",
+   "note": "12格 VERIFIED 7/PARTIAL 3/NA 2/EMPTY 0/BROKEN 0；归因四要素合规 13/46"
+  },
+  "DOCNUM": {
+   "item": "DOCNUM",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "WARN（存量历史观测未全时点化；--strict 可判红）",
+   "note": "文档未发现未回源的断言式读数"
+  },
+  "RULINGS": {
+   "item": "RULINGS",
+   "level": "体检位",
+   "doc": "有缺口",
+   "guard": "EXIT=1（逾期且无兜底口径）/ WARN（存量缺口）",
+   "note": "显式未决 1 项（各有分类/裁定人/期限/兜底口径）：RUL-012"
+  },
+  "NEG": {
+   "item": "NEG",
+   "level": "体检位",
+   "doc": "有缺口",
+   "guard": "EXIT=1（清单陈旧）/ WARN（残余须人工定位）",
+   "note": "会判红 56 条：本体可派生形态 44、形态在委托目标 8、残余 4；人写样例 9 / 机器实跑覆盖 0 / 并集 9（三者与形态不可互换：前两者证「试过」，形态证「有出口」）"
+  },
+  "BAC": {
+   "item": "BAC",
+   "level": "体检位",
+   "doc": "有缺口",
+   "guard": "EXIT=1（触发无动作）/ WARN（空转、净增长未证、双源阈值）",
+   "note": "触发 10 项（越线 2）/ 动作：裁定 13、治理记录 12；逐条对账，计数只作观测面"
+  },
+  "MTF": {
+   "item": "MTF",
+   "level": "体检位",
+   "doc": "有缺口",
+   "guard": "EXIT=1（复现无载体/载体不在索引/内容不对账/清单陈旧）/ WARN（统一母规则未逐条落地）",
+   "note": "复现母题 5 组｜有载体 5 组｜成员清单以源哈希为键，改声明不重扫即红"
+  },
+  "CLG": {
+   "item": "CLG",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）",
+   "note": "topology 源=collab-topology-audit｜条目 11｜机判 4｜非机判 7｜委托 0；非机判须调用方给证据，不给即 UNPROVEN"
+  },
+  "NV": {
+   "item": "NV",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "ERROR(N2/N3)/WARN(N1)",
+   "note": "N1 静默 29 处 / N2 fail-open 0 处 / N3 吞通过 0 处；另排除清理位 7 处（清理异常不承载缺陷信息）与'未配置返默认'3 处（FileNotFoundError=策略未配置，返假即设计语义；两类排除均单独报数，不静默缩小射程）"
+  },
+  "L3": {
+   "item": "L3",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "ERROR(样本失败)/WARN(缩水/状态失效)",
+   "note": "样本 25 个；覆盖'为修缺陷而生'判据 11/12（豁免 1；从未判错的 69 条不要求样本）；上次 2026-12-09T21:41:33，通过 25/25"
+  },
+  "TRJ": {
+   "item": "TRJ",
+   "level": "体检位",
+   "doc": "趋势不可判",
+   "guard": "ERROR(DIRTY/REGRESS)/UNPROVEN 不红",
+   "note": "UNPROVEN；本工作区 0 点 / 0 段（末段 - 点）；跨 sig 的点语义不可比"
+  },
+  "HC": {
+   "item": "HC",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "ERROR(H1)/WARN(H2)",
+   "note": "H1 0 / H2 0 / 用途未判定 4；粒度：机制判据 80 条 vs 实例体检位 1 条（分开计数，不互相冒充）"
+  },
+  "LC": {
+   "item": "LC",
+   "level": "体检位",
+   "doc": "有缺口",
+   "guard": "WARN（机制位未判据化）；不判红（存量为挂账，不得当通过）",
+   "note": "机制位 166：判据化 18（10.8%）/ 仅散文呈现 17 / 待建 66 / 无着落 65；非机制位 240 不计入分母（config 99 / sample 118 / ledger 23）；未定性 0 / 不可判 173"
+  },
+  "OP": {
+   "item": "OP",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "ERROR（使用未声明的算子）",
+   "note": "算子声明 21 项 ⊇ 实际使用 6 项；缺 0 项"
+  },
+  "DG": {
+   "item": "DG",
+   "level": "体检位",
+   "doc": "有提示",
+   "guard": "WARN（元层 >70% / 零域层判据）",
+   "note": "域层 3 / 元层 78（元层占比 96%；按默认归元层 33 条）"
+  },
+  "MT1": {
+   "item": "MT1",
+   "level": "体检位",
+   "doc": "可验证 6/16",
+   "guard": "四格 + 作用域可判否（三段合取；枚举不得称有边界）",
+   "note": "bounded 3｜unfalsifiable 8(M-05,M1,M2,M3,M4,M5…)｜asserted 2(loop,writing)｜witnessed 3"
+  },
+  "MT2": {
+   "item": "MT2",
+   "level": "体检位",
+   "doc": "挂接 2/16",
+   "guard": "双向：律→判据(probes) / 判据→律(method 字段)",
+   "note": "no_probe 14(A1,A6,A7,J,M-05,M1…)｜no_instance 16"
+  },
+  "MT3": {
+   "item": "MT3",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "证据级词表 E1,E2,E3-witness,E3-counter,E3-weaken",
+   "note": "禁用：E3-ext,E3,E4（未验证不是低一级的证据）"
+  },
+  "MT4": {
+   "item": "MT4",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "结构哈希执行器（R53 D11 补执行器）",
+   "note": "四域签名 universe|R2|V2"
+  },
+  "MT5": {
+   "item": "MT5",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "kind=predicate ∧ predicate 非空 ∧ neg_example 非空",
+   "note": "scope_asserted 0(-)：声称谓词化但点不出使 P 为假的对象"
+  },
+  "MT6": {
+   "item": "MT6",
+   "level": "体检位",
+   "doc": "族覆盖 7/9｜条目加权 66.3%",
+   "guard": "族→律映射悬空 ⇒ EXIT=1；未映射族报数并须有理由",
+   "note": "未映射 2 族名词,未归类；悬空 0-；判据侧 method 字段 26/81"
+  },
+  "MT7": {
+   "item": "MT7",
+   "level": "体检位",
+   "doc": "逐族 ratified 7/9",
+   "guard": "五条件现算（非空/无悬空/有理由/可区分/无反例），人不签章",
+   "note": "ratified 作用域,判据形态,口径,在场,派生…｜弱映射 0 族-｜refuted 0-｜不可区分 0-"
+  },
+  "MT8": {
+   "item": "MT8",
+   "level": "体检位",
+   "doc": "四问齐全 8/81",
+   "guard": "本轮新判据缺任一问 → EXIT=1；存量只报分布",
+   "note": "缺 cell 0｜method 55｜neg_example 65｜observable 2｜guard 7｜会判红却无负例 47 条（真欠账）"
+  },
+  "VD": {
+   "item": "VD",
+   "level": "体检位",
+   "doc": "通过",
+   "guard": "自证 10 条断言（往返/反事实/负例×4/自产不漏/漏登记被抓）",
+   "note": "自证 PASS（收据机制本身可判；现行裁定由 verdict --probe 单独查）"
+  }
+ },
+ "blob": "doc\": \"通过\",\n      \"guard\": \"WARN（存量历史观测未全时点化；--strict 可判红）\",\n      \"note\": \"文档未发现未回源的断言式读数\"\n    },\n    {\n      \"item\": \"RULINGS\",\n      \"level\": \"体检位\",\n      \"doc\": \"有缺口\",\n      \"guard\": \"EXIT=1（逾期且无兜底口径）/ WARN（存量缺口）\",\n      \"note\": \"显式未决 1 项（各有分类/裁定人/期限/兜底口径）：RUL-012\"\n    },\n    {\n      \"item\": \"NEG\",\n      \"level\": \"体检位\",\n      \"doc\": \"有缺口\",\n      \"guard\": \"EXIT=1（清单陈旧）/ WARN（残余须人工定位）\",\n      \"note\": \"会判红 56 条：本体可派生形态 44、形态在委托目标 8、残余 4；人写样例 9 / 机器实跑覆盖 0 / 并集 9（三者与形态不可互换：前两者证「试过」，形态证「有出口」）\"\n    },\n    {\n      \"item\": \"BAC\",\n      \"level\": \"体检位\",\n      \"doc\": \"有缺口\",\n      \"guard\": \"EXIT=1（触发无动作）/ WARN（空转、净增长未证、双源阈值）\",\n      \"note\": \"触发 10 项（越线 2）/ 动作：裁定 13、治理记录 12；逐条对账，计数只作观测面\"\n    },\n    {\n      \"item\": \"MTF\",\n      \"level\": \"体检位\",\n      \"doc\": \"有缺口\",\n      \"guard\": \"EXIT=1（复现无载体/载体不在索引/内容不对账/清单陈旧）/ WARN（统一母规则未逐条落地）\",\n      \"note\": \"复现母题 5 组｜有载体 5 组｜成员清单以源哈希为键，改声明不重扫即红\"\n    },\n    {\n      \"item\": \"CLG\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）\",\n      \"note\": \"delivery 源=delivery-no-pseudoblock｜条目 12｜机判 7｜非机判 5｜委托 0；非机判须调用方给证据，不给即 UNPROVEN\"\n    },\n    {\n      \"item\": \"CLG\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）\",\n      \"note\": \"prd 源=prd-closure-audit｜条目 28｜机判 15｜非机判 13｜委托 0；非机判须调用方给证据，不给即 UNPROVEN\"\n    },\n    {\n      \"item\": \"CLG\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）\",\n      \"note\": \"bid 源=bid-tech-proposal｜条目 13｜机判 4｜非机判 9｜委托 1；非机判须调用方给证据，不给即 UNPROVEN\"\n    },\n    {\n      \"item\": \"CLG\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）\",\n      \"note\": \"topology 源=collab-topology-audit｜条目 11｜机判 4｜非机判 7｜委托 0；非机判须调用方给证据，不给即 UNPROVEN\"\n    },\n    {\n      \"item\": \"SC\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"ERROR(R2假覆盖)/WARN(R1未声明,R4纯入参)\",\n      \"note\": \"81 条判据/408 扫描位；OK 77/WARN 4/RISK 0/ERROR 0；依据 declared6,delegated41,derived31,param3；自证 PASS\"\n    },\n    {\n      \"item\": \"NV\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"ERROR(N2/N3)/WARN(N1)\",\n      \"note\": \"N1 静默 29 处 / N2 fail-open 0 处 / N3 吞通过 0 处；另排除清理位 7 处（清理异常不承载缺陷信息）与'未配置返默认'3 处（FileNotFoundError=策略未配置，返假即设计语义；两类排除均单独报数，不静默缩小射程）\"\n    },\n    {\n      \"item\": \"L3\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"ERROR(样本失败)/WARN(缩水/状态失效)\",\n      \"note\": \"样本 25 个；覆盖'为修缺陷而生'判据 11/12（豁免 1；从未判错的 69 条不要求样本）；上次 2026-12-09T21:41:33，通过 25/25\"\n    },\n    {\n      \"item\": \"TRJ\",\n      \"level\": \"体检位\",\n      \"doc\": \"趋势不可判\",\n      \"guard\": \"ERROR(DIRTY/REGRESS)/UNPROVEN 不红\",\n      \"note\": \"UNPROVEN；本工作区 0 点 / 0 段（末段 - 点）；跨 sig 的点语义不可比\"\n    },\n    {\n      \"item\": \"HC\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"ERROR(H1)/WARN(H2)\",\n      \"note\": \"H1 0 / H2 0 / 用途未判定 4；粒度：机制判据 80 条 vs 实例体检位 1 条（分开计数，不互相冒充）\"\n    },\n    {\n      \"item\": \"LC\",\n      \"level\": \"体检位\",\n      \"doc\": \"有缺口\",\n      \"guard\": \"WARN（机制位未判据化）；不判红（存量为挂账，不得当通过）\",\n      \"note\": \"机制位 166：判据化 18（10.8%）/ 仅散文呈现 17 / 待建 66 / 无着落 65；非机制位 240 不计入分母（config 99 / sample 118 / ledger 23）；未定性 0 / 不可判 173\"\n    },\n    {\n      \"item\": \"OP\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"ERROR（使用未声明的算子）\",\n      \"note\": \"算子声明 21 项 ⊇ 实际使用 6 项；缺 0 项\"\n    },\n    {\n      \"item\": \"DG\",\n      \"level\": \"体检位\",\n      \"doc\": \"有提示\",\n      \"guard\": \"WARN（元层 >70% / 零域层判据）\",\n      \"note\": \"域层 3 / 元层 78（元层占比 96%；按默认归元层 33 条）\"\n    },\n    {\n      \"item\": \"MT1\",\n      \"level\": \"体检位\",\n      \"doc\": \"可验证 6/16\",\n      \"guard\": \"四格 + 作用域可判否（三段合取；枚举不得称有边界）\",\n      \"note\": \"bounded 3｜unfalsifiable 8(M-05,M1,M2,M3,M4,M5…)｜asserted 2(loop,writing)｜witnessed 3\"\n    },\n    {\n      \"item\": \"MT2\",\n      \"level\": \"体检位\",\n      \"doc\": \"挂接 2/16\",\n      \"guard\": \"双向：律→判据(probes) / 判据→律(method 字段)\",\n      \"note\": \"no_probe 14(A1,A6,A7,J,M-05,M1…)｜no_instance 16\"\n    },\n    {\n      \"item\": \"MT3\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"证据级词表 E1,E2,E3-witness,E3-counter,E3-weaken\",\n      \"note\": \"禁用：E3-ext,E3,E4（未验证不是低一级的证据）\"\n    },\n    {\n      \"item\": \"MT4\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"结构哈希执行器（R53 D11 补执行器）\",\n      \"note\": \"四域签名 universe|R2|V2\"\n    },\n    {\n      \"item\": \"MT5\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"kind=predicate ∧ predicate 非空 ∧ neg_example 非空\",\n      \"note\": \"scope_asserted 0(-)：声称谓词化但点不出使 P 为假的对象\"\n    },\n    {\n      \"item\": \"MT6\",\n      \"level\": \"体检位\",\n      \"doc\": \"族覆盖 7/9｜条目加权 66.3%\",\n      \"guard\": \"族→律映射悬空 ⇒ EXIT=1；未映射族报数并须有理由\",\n      \"note\": \"未映射 2 族名词,未归类；悬空 0-；判据侧 method 字段 26/81\"\n    },\n    {\n      \"item\": \"MT7\",\n      \"level\": \"体检位\",\n      \"doc\": \"逐族 ratified 7/9\",\n      \"guard\": \"五条件现算（非空/无悬空/有理由/可区分/无反例），人不签章\",\n      \"note\": \"ratified 作用域,判据形态,口径,在场,派生…｜弱映射 0 族-｜refuted 0-｜不可区分 0-\"\n    },\n    {\n      \"item\": \"MT8\",\n      \"level\": \"体检位\",\n      \"doc\": \"四问齐全 8/81\",\n      \"guard\": \"本轮新判据缺任一问 → EXIT=1；存量只报分布\",\n      \"note\": \"缺 cell 0｜method 55｜neg_example 65｜observable 2｜guard 7｜会判红却无负例 47 条（真欠账）\"\n    },\n    {\n      \"item\": \"VD\",\n      \"level\": \"体检位\",\n      \"doc\": \"通过\",\n      \"guard\": \"自证 10 条断言（往返/反事实/负例×4/自产不漏/漏登记被抓）\",\n      \"note\": \"自证 PASS（收据机制本身可判；现行裁定由 verdict --probe 单独查）\"\n    }\n  ],\n  \"budget\": {\n    \"ref_total\": 197809,\n    \"ref_softline\": 200000,\n    \"ref_hardline\": 500000,\n    \"headroom\": 2191,\n    \"headroom_pct\": 1.1,\n    \"skill_load\": 17588,\n    \"skill_headroom\": 2412,\n    \"skill_headroom_pct\": 12.06,\n    \"skill_load_warnline\": 20000,\n    \"capacity_4d\": {\n      \"T_ref\": 197809,\n      \"T_skill\": 17588,\n      \"delta_T\": 1463,\n      \"delta_T_source\": \"rotate_archive.apply R33\",\n      \"H_ref_pct\": 1.1,\n      \"H_skill_pct\": 12.06,\n      \"A_active\": 1,\n      \"A_detail\": \"2026-12-09 13:15:15 / 迁出 3494 B / 证据有效=True\",\n      \"P_resolvable\": 1.0,\n      \"P_detail\": \"20/20 唯一（归档 17/17 + 治理账本 3/3）\",\n      \"rotate_due\": true,\n      \"prebudget_line\": 160000,\n      \"prebudget_headroom_pct\": 20.0\n    }\n  },\n  \"verdict_receipt\": \"收据已写：FAIL@14bd2f6e（171 源）\"\n}\n"
+}

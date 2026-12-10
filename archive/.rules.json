@@ -1,0 +1,63 @@
+{
+ "schema": {
+  "required": [
+   "id",
+   "name",
+   "law",
+   "impl"
+  ],
+  "rules": [
+   "id 稳定不可改（散文名改 id 不变）",
+   "impl 为空即「母规则无实现」，须报缺口不得算落地",
+   "landing 串 rule:<id> 必须能在本表解析"
+  ]
+ },
+ "_why": "rule:<散文> 把规则名当 id：名字一改即断，且无法判「这条规则有没有实现」。R159 实测 484 条认知的落位里 5 条 rule:<散文> 全是无 id 锚点，其中 H-0177「载体不变性」被判「落了 rule 但判据集合无实现」——这个结论本身无法机检，因为规则集合不存在。",
+ "rules": [
+  {
+   "id": "R-RULE-01",
+   "name": "载体不变性",
+   "law": "同一物理量换一个合法载体（字面量/常量/局部变量/形参/字段/键名/根路径），判据结论必须不变；结论变了说明它测的是载体布局而非物理量。",
+   "impl": [
+    "check_write_points",
+    "check_family_members",
+    "check_origin",
+    "check_landing_forms"
+   ],
+   "impl_by": "author:R159（四类载体治理各自一台执行器；规则本身不自指实现）",
+   "status": "implemented",
+   "evidence": "R159 实测四次复现：①.bak 备份文件进实现射程 ②CJK 正则缺 + 号量词 ③写路径在接收者而非实参 ④规则名当 id 用"
+  },
+  {
+   "id": "R-RULE-02",
+   "name": "作用域对齐",
+   "law": "判据的扫描对象集合须等于其声称的全集；射程外的对象不报缺陷、只报通过等于漏报。",
+   "impl": [
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_scope_split"
+   ],
+   "impl_by": "author:R159",
+   "status": "implemented",
+   "impl_added": [
+    {
+     "by": "R161：作用域对齐的最直接实现——解析根须等于载体归属根",
+     "items": [
+      "check_scope_split"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-03",
+   "name": "重复判据须按事实实体而非字符串相等",
+   "law": "同一主张在同一角色被重复承载才是缺陷；按字面相等会误报合法复用、漏报换说法重复；事实锚=事实实体",
+   "impl": [
+    "check_motif_carrier"
+   ],
+   "impl_by": "motif_mine:R183(MM-01,锚=事实实体)",
+   "status": "implemented"
+  }
+ ],
+ "role": "authoritative"
+}

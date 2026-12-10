@@ -1,0 +1,28 @@
+{
+ "exc": "KeyError",
+ "msg": "'archive/'",
+ "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\scripts\\specimens.py\", line 392, in run\n    notes.append(apply_mutation(tree, m2))\n                 ~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\scripts\\specimens.py\", line 195, in apply_mutation\n    cur, last = _json_ptr(obj, m[\"ptr\"])\n                ~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Users\\small\\.workbuddy\\skills\\software-engineering-cognition\\scripts\\specimens.py\", line 170, in _json_ptr\n    raise KeyError(k)\nKeyError: 'archive/'\n",
+ "inject": [
+  {
+   "kind": "write",
+   "file": "archive/.zz-orphan.json",
+   "text": "{\"role\": \"authoritative\", \"rows\": []}"
+  },
+  {
+   "kind": "set_json",
+   "file": "archive/.stores.json",
+   "ptr": "stores.archive/.zz-orphan.json",
+   "value": {
+    "role": "authoritative",
+    "fields": [
+     "rows"
+    ],
+    "why": "负例：无写入器的权威源",
+    "added_at": "R168"
+   }
+  }
+ ],
+ "notes": [
+  "写入 archive/.zz-orphan.json (37B)"
+ ]
+}

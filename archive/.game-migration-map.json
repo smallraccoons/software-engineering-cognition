@@ -1,0 +1,226 @@
+{
+ "version": 1,
+ "src": "D:\\pythonWorkSpace\\projects\\floating_mirror\\docs\\cognition_family_index.md",
+ "src_version": "v1.2.323",
+ "note": "旧认知资产的迁移裁定表。decision 三分：merged=已被本插件某条律完全覆盖（不重复入队，只记指向）；increment=本插件没有、且不含域知识的真增量（入队）；domain-bound=物理量绑定游戏/音频/台词域，迁过来会变成业务规则库（不迁，原文归档）；archive-only=旧表只留编号不留正文的历史登记（无法迁内容）。裁定由人做一次，本表即审计对象；代码只核『每条都判过、merged 指向的律存在』。 登记单元=源表一行（区间算一个单元，不展开成独立编号——展开即用位置派生身份，AD-1）。",
+ "decisions": {
+  "C36": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "判据物理量匹配缺陷物理量 = M1 的原句；本插件已把它机制化为 method_index.verifiability()"
+  },
+  "C26": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：查最终发送串而非中间稿，是 M1『量与量同维』的产物层"
+  },
+  "C27": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：查真的发给模型的串"
+  },
+  "C45": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：判据按体验组织，仍属『数据模型与缺陷存在模型同构』"
+  },
+  "C46": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：观测深度≠样本量"
+  },
+  "C53": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：判据须进真实运行时"
+  },
+  "C57": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：判据必须能被证伪；本插件已内建为可验证性偏序 unfalsifiable<asserted<witnessed<bounded"
+  },
+  "C58": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：查真实字段不用模板字段"
+  },
+  "C59": {
+   "decision": "increment",
+   "why": "『认知守门人自身也要验』不与任一既有律重合：本插件有自证（selftest 必含负例）这条实践，但无独立律名为它；可作为元门禁律的候选",
+   "entry": "H-0553",
+   "family": "未归类",
+   "locus": "undecidable"
+  },
+  "C60": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：能力边界也要证伪（把分类当物理）"
+  },
+  "C28": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：文案全绿≠视觉已验；同时是本插件 A2『产生与消费分离』的一例"
+  },
+  "C56": {
+   "decision": "merged",
+   "to": "M1",
+   "why": "F1 层实例：判据基准独立于被测数据（循环论证）"
+  },
+  "C61": {
+   "decision": "merged",
+   "to": "M3",
+   "why": "归因层级（修完下次还修同类⇒停在样本层）= M3『反馈回流产生层』的诊断形态"
+  },
+  "C62": {
+   "decision": "increment",
+   "why": "陈旧缓存是隐性回滚：本插件无此律。派生缓存键须含源内容哈希，属跨域可迁移的派生层纪律",
+   "entry": "H-0554",
+   "family": "未归类",
+   "locus": "ledger"
+  },
+  "C63": {
+   "decision": "merged",
+   "to": "J",
+   "why": "最小问题=最小结构 = J『最小问题基』的复现单元定义"
+  },
+  "C64": {
+   "decision": "increment",
+   "why": "工具链膨胀是案例修复化石层：以『工具链行数 vs 产品代码行数』为物理量，本插件无",
+   "entry": "H-0555",
+   "family": "未归类",
+   "locus": "undecidable"
+  },
+  "C65": {
+   "decision": "increment",
+   "why": "业务物理量须声明式定义（只有 clamp 不算定义）：与 M1 相邻但不同——M1 管判据与缺陷同维，这条管『量本身有没有定义』",
+   "entry": "H-0556",
+   "family": "判据形态",
+   "locus": "mechanism"
+  },
+  "C66": {
+   "decision": "increment",
+   "why": "载体同构律：确定性契约是否用概率载体承载，本插件无对应律",
+   "entry": "H-0557",
+   "family": "载体",
+   "locus": "undecidable"
+  },
+  "C67": {
+   "decision": "increment",
+   "why": "规则是数据不是代码（结构相同只规则不同⇒规则应外提），本插件无对应律",
+   "entry": "H-0558",
+   "family": "未归类",
+   "locus": "undecidable"
+  },
+  "C68": {
+   "decision": "increment",
+   "why": "覆盖率问题要从结构解决（覆盖率低是否因每条都要手写造数），本插件仅有现象记录，无律",
+   "entry": "H-0559",
+   "family": "未归类",
+   "locus": "undecidable"
+  },
+  "C69": {
+   "decision": "increment",
+   "why": "『没有定义』有两种（真空缺 vs 散落别处，后者更危险），本插件无对应律",
+   "entry": "H-0560",
+   "family": "未归类",
+   "locus": "undecidable"
+  },
+  "C70": {
+   "decision": "increment",
+   "why": "聚合必须有歧义标注（定义能否被唯一上游确定），本插件无对应律",
+   "entry": "H-0561",
+   "family": "未归类",
+   "locus": "mechanism"
+  },
+  "C38": {
+   "decision": "merged",
+   "to": "M3",
+   "why": "反馈回流到产生它的层 = M3 原句"
+  },
+  "C40": {
+   "decision": "domain-bound",
+   "why": "一句一粒度：物理量是台词切分，绑定叙事游戏的配音管线；迁入会把插件变成业务规则库"
+  },
+  "C54": {
+   "decision": "domain-bound",
+   "why": "补播枚举所有音轨：物理量是音轨集合，音频域专属"
+  },
+  "C42": {
+   "decision": "domain-bound",
+   "why": "引号闭合完备：物理量是台词句数与索引一致，台词域专属"
+  },
+  "C55": {
+   "decision": "domain-bound",
+   "why": "画像七维进导词：物理量是 TTS instruct 字段，配音域专属"
+  },
+  "C37": {
+   "decision": "merged",
+   "to": "M2",
+   "why": "派生与创作显式分离 = M2 原句"
+  },
+  "C33": {
+   "decision": "domain-bound",
+   "why": "covers 派生同步：物理量是 shot_index 与 tools/shots 的比对，镜头素材域专属"
+  },
+  "C51": {
+   "decision": "domain-bound",
+   "why": "真人种子是音色天花板：音频素材域专属"
+  },
+  "C52": {
+   "decision": "domain-bound",
+   "why": "参考音频可用性约束：音频域专属"
+  },
+  "C47": {
+   "decision": "domain-bound",
+   "why": "母带是流水线必需段（响度极差>3dB）：音频域专属"
+  },
+  "C48": {
+   "decision": "domain-bound",
+   "why": "段落优先合成：音频合成域专属"
+  },
+  "C49": {
+   "decision": "domain-bound",
+   "why": "撞型根因是选角：音色选型域专属"
+  },
+  "C50": {
+   "decision": "domain-bound",
+   "why": "音文同源：配音由关卡数据生成，游戏域专属"
+  },
+  "C29": {
+   "decision": "increment",
+   "why": "交付素材三证+缓存破除（A索引/B时序/C同源/D存活）：四证结构跨域成立，本插件的 PKA 体检只覆盖其中一部分，缺『时序』与『存活』两项",
+   "entry": "H-0552",
+   "family": "未归类",
+   "locus": "undecidable"
+  },
+  "C25": {
+   "decision": "archive-only",
+   "why": "旧表注明『判据物理量（C36 前身）』，内容已由 C36→M1 承载，不重复入队"
+  },
+  "C10–C13": {
+   "decision": "archive-only",
+   "why": "早期工程约束，旧表仅登记区间与一句话说明，正文在早期决策文档未搬出；区间按一个登记单元处理，不拆成 4 个假独立编号"
+  },
+  "C11/C12": {
+   "decision": "archive-only",
+   "why": "规模/模块化约束，与 C10–C13 重叠登记，源表如此，不重复造单元"
+  },
+  "C15–C23": {
+   "decision": "archive-only",
+   "why": "交付/数据/规模治理，早期决策文档零散认知，无正文可迁"
+  },
+  "C16–C22": {
+   "decision": "archive-only",
+   "why": "机制可移植/内容项目绑定，与 C15–C23 重叠登记，源表如此"
+  },
+  "C17/C18/C19/C20/C21": {
+   "decision": "archive-only",
+   "why": "单一真源/可验证/可维护，与 C16–C22 重叠登记，源表如此"
+  },
+  "C30/C32/C34/C35/C39/C41/C43": {
+   "decision": "archive-only",
+   "why": "各轮零散认知，旧表未留正文，迁内容即造假"
+  }
+ },
+ "applied_at": "2026-12-08 19:30"
+}

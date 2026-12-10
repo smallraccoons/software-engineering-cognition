@@ -1,0 +1,689 @@
+{
+ "role": "authoritative",
+ "_why": "19 个结构化真相源的元信息（角色/必填字段）自身必须有单一源。分散写进各文件不可行——jsonl 账本首行是数据，加不了元数据；且分散则改角色要动 19 处、必然漂移。",
+ "_law": "角色决定要求：authoritative/ledger 须唯一写入器+字段+门禁；config 禁程序写入；derived/state 须可重建。；added_at 决定判决强度：新增源不受管判红（义务无处可挂是本轮引入的），存量欠账报数挂账待裁定。；writers 声明每个入口负责的字段：未申报的写入＝绕过；字段重叠＝双源。",
+ "schema": {
+  "required": [
+   "role",
+   "stores"
+  ],
+  "per_store": [
+   "role",
+   "fields|why_no_fields"
+  ]
+ },
+ "stores": {
+  "archive/.criteria-index.json": {
+   "role": "authoritative",
+   "fields": [
+    "criteria",
+    "objects",
+    "relations",
+    "quantum_domain"
+   ],
+   "why": "判据登记表：加判据必须走入口，禁手改（R159 实测 2 个写入器＝双源）",
+   "added_at": "legacy",
+   "writers": {
+    "scripts/criteria_sv.py#check": [
+     "value",
+     "derived_by"
+    ],
+    "scripts/landing_link.py#render": [
+     "consumes",
+     "consumes_by",
+     "landing_map"
+    ],
+    "scripts/registry.py#add_criterion": [
+     "criteria"
+    ],
+    "scripts/registry.py#add_object": [
+     "objects"
+    ],
+    "scripts/registry.py#sync_universe": [
+     "universe",
+     "universe_history"
+    ],
+    "scripts/criteria_meta.py#backfill": [
+     "born_from",
+     "born_from_by",
+     "guard",
+     "guard_by",
+     "method",
+     "method_by"
+    ]
+   },
+   "writers_by": "R190:兑现已实现入口",
+   "writers_retired": [
+    {
+     "writer": "scripts/bootstrap.py#init",
+     "fields": [
+      "criteria"
+     ],
+     "why": "R161：bootstrap 不再建判据索引（建空壳＝第二个写者）",
+     "by": "R161"
+    },
+    {
+     "writer": "scripts/scope_check.py#check",
+     "fields": [
+      "scope",
+      "universe"
+     ],
+     "why": "R166：判据不得自写结论。emit 改输出建议，写入归 registry.sync_universe",
+     "by": "R161"
+    }
+   ],
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.mechanism-map.json": {
+   "role": "authoritative",
+   "fields": [
+    "schema",
+    "entries"
+   ],
+   "why": "机制族等价表：族名/成员/迁移边界",
+   "added_at": "legacy",
+   "writers": {
+    "scripts/members_link.py#adopt": [
+     "entries[].members"
+    ],
+    "scripts/registry.py#add_family": [
+     "entries"
+    ],
+    "scripts/registry.py#set_declared_cell": [
+     "entries[].cell_declared"
+    ]
+   },
+   "writers_by": "R160：族手填格声明的修正入口（须理由+留 legacy）",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.mechanism-cases.json": {
+   "role": "manual",
+   "fields": [
+    "cases"
+   ],
+   "why": "机制真值样本由人设计与维护，无程序生产者",
+   "added_at": "legacy",
+   "writers": {},
+   "writers_retired": [
+    {
+     "writer": "scripts/registry.py#add_case",
+     "fields": [
+      "cases"
+     ],
+     "why": "R168：add_case 已在重构中并入他处，申报成空气（WO 申报持续性判据抓出）",
+     "by": "R161"
+    }
+   ],
+   "manual_by": "landing/机制样本评审（人）；如需机写须先建唯一入口",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.landing-map.json": {
+   "role": "authoritative",
+   "fields": [
+    "links",
+    "candidates"
+   ],
+   "why": "认知↔判据 id 锚点链接",
+   "added_at": "legacy",
+   "writers": {
+    "scripts/landing_link.py#_save_map": [
+     "links",
+     "candidates",
+     "suggested",
+     "unresolved",
+     "derived_consumes"
+    ]
+   },
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线",
+   "writers_by": "R168：落盘收敛到 _save_map（语义入口 build/link/link_group 各自调用）",
+   "writers_retired": [
+    {
+     "writer": "scripts/landing_link.py#build",
+     "fields": [
+      "suggested",
+      "candidates",
+      "unresolved"
+     ],
+     "why": "R168：落盘已收敛到 _save_map；语义入口各自申报同字段即'字段重叠'双源",
+     "by": "R161"
+    },
+    {
+     "writer": "scripts/landing_link.py#link",
+     "fields": [
+      "links"
+     ],
+     "why": "R168：落盘已收敛到 _save_map；语义入口各自申报同字段即'字段重叠'双源",
+     "by": "R161"
+    },
+    {
+     "writer": "scripts/landing_link.py#link_group",
+     "fields": [
+      "links",
+      "candidates"
+     ],
+     "why": "R168：落盘已收敛到 _save_map；语义入口各自申报同字段即'字段重叠'双源",
+     "by": "R161"
+    },
+    {
+     "writer": "scripts/landing_link.py#render",
+     "fields": [
+      "derived_consumes"
+     ],
+     "why": "R168：落盘已收敛到 _save_map；语义入口各自申报同字段即'字段重叠'双源",
+     "by": "R161"
+    }
+   ]
+  },
+  "archive/.specimens.json": {
+   "role": "authoritative",
+   "fields": [
+    "specimens"
+   ],
+   "why": "回归样本定义（判据判别力）",
+   "added_at": "legacy",
+   "writers": {
+    "scripts/specimens.py#save_reg": [
+     "specimens"
+    ]
+   },
+   "writers_by": "R167：register 是语义入口，落盘经 save_reg；按 R161『落盘不可分化』申报落盘入口",
+   "writers_retired": [
+    {
+     "writer": "scripts/specimens.py#register",
+     "fields": [
+      "specimens"
+     ],
+     "why": "R167：与 save_reg 同写 specimens 字段＝字段重叠；语义校验留在 register，落盘申报归 save_reg",
+     "by": "R161"
+    }
+   ],
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.family-cell-map.json": {
+   "role": "authoritative",
+   "fields": [
+    "maps"
+   ],
+   "why": "harvest 族名→机制族坐标提议表（pending_ratify：未裁定前只产候选）",
+   "added_at": "legacy",
+   "writers": {
+    "scripts/landing_link.py#_fcm": [
+     "maps"
+    ]
+   },
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.stores.json": {
+   "role": "authoritative",
+   "fields": [
+    "stores"
+   ],
+   "why": "本表",
+   "added_at": "R159",
+   "writers": {
+    "scripts/registry.py#_edit_stores": [
+     "stores"
+    ]
+   },
+   "writers_by": "R166 补申报：真相源角色/字段/写入器的唯一入口",
+   "writers_retired": [
+    {
+     "writer": "scripts/registry.py#add_writer",
+     "fields": [
+      "stores.*.writers"
+     ],
+     "why": "R161：落盘收敛到 _edit_stores（语义可分化，落盘不可分化）",
+     "by": "R161"
+    },
+    {
+     "writer": "scripts/registry.py#remove_writer",
+     "fields": [
+      "stores.*.writers"
+     ],
+     "why": "R161：落盘收敛到 _edit_stores（语义可分化，落盘不可分化）",
+     "by": "R161"
+    },
+    {
+     "writer": "scripts/registry.py#set_store",
+     "fields": [
+      "stores"
+     ],
+     "why": "R161：落盘收敛到 _edit_stores（语义可分化，落盘不可分化）",
+     "by": "R161"
+    },
+    {
+     "writer": "scripts/registry.py#set_store",
+     "fields": [
+      "stores"
+     ],
+     "why": "R167：set_store 是语义入口，落盘经 _edit_stores；两者同列'写 stores 字段'即字段重叠。按 R161『语义可分化、落盘不可分化』只留落盘入口。",
+     "by": "R161"
+    }
+   ],
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.gate-spec.json": {
+   "role": "config",
+   "why_no_fields": "配置层：门禁规格由人设计，程序只读；有写入器才是缺陷",
+   "added_at": "legacy",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "scripts/.budget-policy.json": {
+   "role": "config",
+   "why_no_fields": "容量政策：阈值属人保留否决项，机器只读",
+   "added_at": "legacy",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.rho-ledger.jsonl": {
+   "role": "manual",
+   "fields": [
+    "round",
+    "rho"
+   ],
+   "why": "ρ 值按轮人工记录；脚本侧无生产者亦无消费者，故按人工权威管理",
+   "added_at": "legacy",
+   "manual_by": "轮次主持者（人）手记；如需机写须先接生产者与消费者",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.layer-ops.jsonl": {
+   "role": "ledger",
+   "fields": [
+    "at",
+    "verb",
+    "payload"
+   ],
+   "why": "层间操作台账",
+   "added_at": "legacy",
+   "writers": {
+    "scripts/layer_ops.py#write": [
+     "round",
+     "rho"
+    ]
+   },
+   "writers_by": "R168：实测识别出 write() 经 os.open→fdopen→fh.write 落盘；此前被判无写入器是尺子漏看句柄",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.traj.jsonl": {
+   "role": "state",
+   "fields": [
+    "sig",
+    "verdict"
+   ],
+   "why": "轨迹判据的读数序列（同一 host/同一尺子才可比）",
+   "added_at": "legacy",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.cell-candidates.json": {
+   "role": "derived",
+   "why_no_fields": "由 cell_synth 从索引重算，可重建",
+   "added_at": "legacy",
+   "writers": {
+    "scripts/cell_synth.py#synth": [
+     "cells"
+    ],
+    "scripts/cell_synth.py#_set": [
+     "cells[].state"
+    ]
+   },
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.rotate-state.json": {
+   "role": "state",
+   "fields": [
+    "last_apply",
+    "moved_bytes"
+   ],
+   "why": "轮转执行态",
+   "added_at": "legacy",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.specimens-state.json": {
+   "role": "state",
+   "fields": [
+    "passed",
+    "total"
+   ],
+   "why": "回归执行态与源哈希",
+   "added_at": "legacy",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "scripts/.budget-ledger.jsonl": {
+   "role": "ledger",
+   "fields": [
+    "readable_total",
+    "actions"
+   ],
+   "why": "载荷台账（减法审计的跨轮差来源）",
+   "added_at": "legacy",
+   "writers": {
+    "scripts/budget_governor.py#append_ledger": [
+     "readable_total",
+     "actions"
+    ]
+   },
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "scripts/.capacity-baseline.json": {
+   "role": "state",
+   "fields": [
+    "baseline"
+   ],
+   "why": "容量基线",
+   "added_at": "legacy",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "scripts/.decision-log.jsonl": {
+   "role": "manual",
+   "fields": [
+    "at",
+    "kind"
+   ],
+   "why": "决策流水人工记录；脚本侧无生产者亦无消费者，故按人工权威管理",
+   "added_at": "legacy",
+   "manual_by": "轮次主持者（人）手记；如需机写须先接生产者与消费者",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "scripts/.gate-status.json": {
+   "role": "state",
+   "fields": [
+    "status",
+    "at"
+   ],
+   "why": "门禁运行态",
+   "added_at": "legacy",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.write_points.json": {
+   "role": "derived",
+   "why_no_fields": "由 write_points 自算的受管度快照（供门禁读，避免每次重扫）",
+   "added_at": "legacy",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.rules.json": {
+   "role": "authoritative",
+   "fields": [
+    "rules"
+   ],
+   "why": "母规则 id 表（landing rule:<id> 的解析目标）",
+   "added_at": "R159",
+   "writers": {
+    "scripts/registry.py#add_rule": [
+     "rules"
+    ]
+   },
+   "writers_by": "R166 补申报：母规则登记的唯一入口（此前申报缺失，被 WO 计为新增无写入器）",
+   "writers_retired": [
+    {
+     "writer": "scripts/registry.py#append_rule_impl",
+     "fields": [
+      "rules[].impl"
+     ],
+     "why": "R161：并入 add_rule(append=True)，避免同字段两入口",
+     "by": "R161"
+    }
+   ],
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.port-state.json": {
+   "role": "derived",
+   "fields": [
+    "src_hash",
+    "rc",
+    "n_errors",
+    "n_criteria_self",
+    "n_criteria_copy"
+   ],
+   "why": "PORT 动态段缓存。键含源内容哈希（scripts+references+SKILL 的 sha16），源变即重算；删掉可由 port_audit --force 重建。",
+   "writers": {
+    "scripts/port_audit.py#dynamic": [
+     "src_hash",
+     "cached",
+     "rc",
+     "n_errors",
+     "errors",
+     "warnings",
+     "n_criteria_self",
+     "n_criteria_copy",
+     "state_declared"
+    ]
+   },
+   "writers_by": "R163：PORT 隔离副本门禁结果缓存",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.pka-state.json": {
+   "role": "derived",
+   "fields": [
+    "key",
+    "errors",
+    "rows",
+    "warns"
+   ],
+   "why": "PKA 结果缓存，键=源内容哈希；删掉可由 --force 重建",
+   "writers": {
+    "scripts/pack_audit.py#check_pack": [
+     "key",
+     "errors",
+     "rows",
+     "warns"
+    ]
+   },
+   "writers_by": "R163：PKA 缓存",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "references/external-inbox.json": {
+   "role": "ledger",
+   "fields": [
+    "version",
+    "note",
+    "collected_at",
+    "sources",
+    "entries"
+   ],
+   "why": "外源认知暂存（R163）：来自本仓之外的实践，已收未裁定。与主队列物理分离，避免\"接入新源＝一次性队列扩容\"；并入须显式 --promote 并带本项目落位。",
+   "writers": {
+    "scripts/harvest.py#collect_external": [
+     "version",
+     "note",
+     "collected_at",
+     "sources",
+     "entries"
+    ]
+   },
+   "writers_by": "R163：harvest --external 的唯一写入",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "references/harvest-queue.json": {
+   "role": "authoritative",
+   "fields": [
+    "version",
+    "baseline_at",
+    "entries",
+    "last_run_at",
+    "baseline_unclassified_rate",
+    "last_run_added",
+    "extracted_at",
+    "schema"
+   ],
+   "why": "认知主队列（R166 补登记）：harvest 抽取的待裁定条目；此前**整表未登记角色**，于是写入器申报无处可挂",
+   "writers": {
+    "scripts/harvest.py#_append_entries": [
+     "entries"
+    ]
+   },
+   "writers_by": "R166：run 与 promote 共用单点追加，两个入口不再各写一份",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "archive/.state-template.json": {
+   "role": "config",
+   "fields": [
+    "schema",
+    "states",
+    "transitions",
+    "policy",
+    "objects"
+   ],
+   "why_no_fields": "状态机模板（引擎 schema；objects 由项目自己长）——WO 报未声明角色，实为 config 类",
+   "baseline": true,
+   "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
+  },
+  "scripts/.rotate-policy.json": {
+   "role": "config",
+   "fields": [
+    "keep_recent",
+    "hoard_share_pct",
+    "rules"
+   ],
+   "why_no_fields": "轮转的保留深度与『兼当日志』阈值由人声明一次；执行器（rotate_archive.policy）与门禁（ROUND_SHARE_MAX_PCT）都读它，禁止各写一份"
+  },
+  "archive/.family-method-map.json": {
+   "role": "manual",
+   "fields": [
+    "version",
+    "note",
+    "map",
+    "why",
+    "counters",
+    "unmapped_reason"
+   ],
+   "why": "族（现象形态）→律（生成机制）换算表。现象→机制属归因，映射本身由人提出；但**是否可用**不再由人盖章，而由 method_index.family_grades() 按五条件现算（非空/无悬空/有理由/可区分/无反例），门禁 MT7 报逐族等级。R174 删除整表 status 字段：状态是派生量，存成字段就必然要人维护，而维护动作无判据可依——这正是它曾被列为「须裁定」的根因。",
+   "added_at": "R173",
+   "revised_at": "R174",
+   "writers": {},
+   "manual_by": "R174：反例由人登记到 counters；映射增删由人提出。等级由机器算，不经人手"
+  },
+  "archive/.method-index.json": {
+   "engine_asset": true,
+   "added_at": "R173",
+   "writers_hint": {
+    "scripts/method_index.py#save": [
+     "methods",
+     "schema",
+     "updated_at"
+    ],
+    "scripts/method_index.py#mark_baseline": [
+     "levels",
+     "note",
+     "at"
+    ]
+   },
+   "writers_by": "R190:兑现已实现入口"
+  },
+  "archive/.method-baseline.json": {
+   "engine_asset": true,
+   "added_at": "R173",
+   "writers_hint": {
+    "scripts/method_index.py#save": [
+     "methods",
+     "schema",
+     "updated_at"
+    ],
+    "scripts/method_index.py#mark_baseline": [
+     "levels",
+     "note",
+     "at"
+    ]
+   },
+   "writers_by": "R190:兑现已实现入口"
+  },
+  "archive/.gate-verdict.json": {
+   "role": "derived",
+   "fields": [
+    "source_hash",
+    "n_sources",
+    "status",
+    "at",
+    "exit_code",
+    "n_err",
+    "n_warn",
+    "n_matrix",
+    "elapsed_ms"
+   ],
+   "why": "门禁裁定收据：内容寻址（source_hash 与当前源不符即 STALE，旧 PASS 不得沿用）。hook 只读此收据、零 spawn，避免 6s 超时下的恒 SKIP。",
+   "added_at": "R170",
+   "writers": {
+    "scripts/verdict.py#write": [
+     "source_hash",
+     "n_sources",
+     "status",
+     "at",
+     "exit_code",
+     "n_err",
+     "n_warn",
+     "n_matrix",
+     "elapsed_ms"
+    ]
+   }
+  },
+  "archive/.project-alias.json": {
+   "role": "state",
+   "fields": [
+    "seq",
+    "meta"
+   ],
+   "why": "脱敏别名表：真实项目名 → tag（域标签:序号）。role 由 authoritative 改为 state，理由是物理量对齐：authoritative 的隐含要求是「须有门禁逐轮核」，而本表**不该**被逐轮核——它的正确性由 redact.selftest 的 7 条断言守卫（幂等/不回收/可辨/稳定），每轮再核一遍没有增量信息。它的真实要求是「只由生成器写、不可手改」，这正是 state 的语义。**与普通 state 的差别（须知情）**：它不可重建——tag 到项目名的映射一旦丢失，历史条目 evidence.project 里的 bidding:3 永久无法还原，故必须随仓备份；已列入 pack.STATE_PATHS，永不分发（进了包＝「对外零可识别」的前提被撤销）。",
+   "added_at": "R174",
+   "writers": {
+    "scripts/redact.py#tag_of": [
+     "seq",
+     "meta"
+    ]
+   },
+   "manual_by": "换机器/迁移时允许人工补录，但不得删条目（删＝身份回收，旧条目会指向新项目）",
+   "irrecoverable": true
+  },
+  "archive/.game-migration-map.json": {
+   "role": "state",
+   "fields": [
+    "version",
+    "src",
+    "src_version",
+    "note",
+    "decisions",
+    "applied_at"
+   ],
+   "why": "旧认知资产迁移的裁定表：登记单元 → 三分归属 + 理由 + 入队 id。role=state：它记录一次裁定的结果，不是派生量也不能重建——哪条被裁成 domain-bound 及为什么，若不保存就永久丢失。所含 src 是外部项目绝对路径，已列入 pack.STATE_PATHS 永不分发。判据：migrate_from_game.py --plan 核 G1 完备 / G2 指向。"
+  },
+  "archive/.closure-domains.json": {
+   "role": "config",
+   "why_no_fields": "四域全集规格是引擎配置：禁程序写入，改规格＝人做本体裁定；缺它引擎无全集"
+  },
+  "archive/.essence-contract.json": {
+   "role": "config",
+   "why_no_fields": "底座契约 E1–E5：机制本体由人显式声明，程序只读不改；E 定义/映射/身份分层改一次即本体裁定，禁各脚本各写一份"
+  },
+  "archive/.family-gaps.json": {
+   "writers_by": "R190:兑现已实现入口"
+  },
+  "archive/.motifs.json": {
+   "writers_by": "R190:兑现已实现入口"
+  },
+  "archive/.neg-forms.json": {
+   "writers_by": "R190:兑现已实现入口"
+  }
+ }
+}

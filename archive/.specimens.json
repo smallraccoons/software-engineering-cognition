@@ -1,0 +1,525 @@
+{
+ "version": 3,
+ "note": "负例回归集（R153）。每个样本 = 一个已修缺陷类的可执行注入 + 期望裁定。样本持续判红 = 该类缺陷不会回退（收敛层单调性）。新增判据须至少绑定一个历史样本，否则螺旋环未闭环（JR ⑥ 无机器形态）。 R154 增 HC/TR 两样本（双向自证：新判据必须在历史缺陷上判红） R155 增 LC/OP 两样本（新判据须在历史缺陷形态上判出）",
+ "specimens": [
+  {
+   "id": "SP-L2-DUAL",
+   "criterion": "check_cognition_ledger",
+   "from": "R151 实测（L2 双轨）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": ".workbuddy/progress.py",
+     "text": "import os\ndef main():\n    print('独立实现，非薄壳')\n"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "双轨"
+   },
+   "retired": {
+    "at": "R162",
+    "by": "实测",
+    "why": "判据 cogledger 的 L2 输入是 ~/.workbuddy/skills/bid-tech-proposal/references/escalation-ledger.json（另一 skill 的绝对路径），与被审计 root 无关；副本树注入文件不可被读到，样本永不可能命中。根因是宿主耦合，须先解耦判据再重写样本。",
+    "evidence": "specimens --run 2026-12-07T19:50:55 未命中；cogledger.py ESC=os.path.join(BID,...) BID 指向 bid-tech-proposal"
+   }
+  },
+  {
+   "id": "SP-IN-NOFORM",
+   "criterion": "check_intake_carrier",
+   "from": "R152 实测（入口判别无载体）",
+   "inject": [
+    {
+     "kind": "pop_field",
+     "file": "references/harvest-queue.json",
+     "ptr": "entries",
+     "filter": {
+      "status": "open"
+     },
+     "fields": [
+      "form",
+      "form_by"
+     ],
+     "count": 3
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "入口判别字段无载体"
+   }
+  },
+  {
+   "id": "SP-SP-BROKEN",
+   "criterion": "check_spaces",
+   "from": "R152 实测（指称落空）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.criteria-index.json",
+     "ptr": "spaces.P.Omega.names",
+     "value": [
+      "mu",
+      "nu",
+      "fixpoint_never_existed"
+     ]
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "指称落空|BROKEN|不存在"
+   }
+  },
+  {
+   "id": "SP-SP-CONTRADICT",
+   "criterion": "check_spaces",
+   "from": "R152 实测（N/A 却声明载体）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.criteria-index.json",
+     "ptr": "spaces.J.Phi.ref",
+     "value": "scripts/mu_nu.py"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "自相矛盾|BROKEN"
+   }
+  },
+  {
+   "id": "SP-SC-FAKECOVER",
+   "criterion": "check_scope",
+   "from": "R153 实测（假覆盖）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.criteria-index.json",
+     "ptr": "criteria.check_status_axis.universe.role",
+     "value": "universe"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "假覆盖"
+   },
+   "retired": true,
+   "retired_why": "R164：前提物理不成立——注入 `check_status_axis.universe.role='universe'` 后，SC 实测 counts={RISK:0,ERROR:0,WARN:9,OK:63}，该判据被判 OK。原因是它的覆盖面由 derived 枚举担保（basis_of=derived），`role=universe ∧ basis=derived` 在判定表里本属合法，故这不是「假覆盖」。样本断言了一个实现并不具备的形态。退役不等于删除：分母保留、不计通过；若将来该判据覆盖面退化为字面量清单，须同时复活本样本。"
+  },
+  {
+   "id": "SP-NV-FAILOPEN",
+   "criterion": "check_silence_and_fail_open",
+   "from": "R153 实测（fail-open）",
+   "inject": [
+    {
+     "kind": "sub",
+     "file": "scripts/cognition_gate.py",
+     "pattern": "        return True\\n\\n\\ndef g31_hard_enabled",
+     "repl": "        return False\\n\\n\\ndef g31_hard_enabled",
+     "count": 1
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "fail-open"
+   }
+  },
+  {
+   "id": "SP-MU-UNREACH",
+   "criterion": "check_mu_nu",
+   "from": "R153 实测（μ 可达性）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "state.json",
+     "ptr": "transitions",
+     "value": [
+      {
+       "from": "candidate",
+       "to": "evaluation",
+       "judge": "AUTO",
+       "guard": "R301"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "guard": "WARN",
+    "pattern": "无迁移边可达"
+   }
+  },
+  {
+   "id": "SP-EXIT-CONS",
+   "criterion": "check_skill_exit_conservation",
+   "from": "R153 实测（A3 出口）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": ".sink-ledger.json",
+     "text": "{ broken json "
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "下沉账本不可解析"
+   }
+  },
+  {
+   "id": "SP-L3-FAILED",
+   "criterion": "check_specimens",
+   "from": "R153 实测（收敛层破裂）",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.specimens-state.json",
+     "ptr": "failed",
+     "value": [
+      "SP-FAKE"
+     ]
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "收敛层破裂"
+   }
+  },
+  {
+   "id": "SP-FAILCLOSED",
+   "criterion": "check_semantic_drift",
+   "from": "R158 负例：fail-closed（缺文件不得静默）。R164 改注入目标：原注入删 `references/43-证据级分层`，而**全仓无任何判据读取 43 号文**（grep scripts/*.py 零命中）——删它不可能被检出，样本命中的是守则描述串里的「不可」。改用被 L2/M-05/ST 三处消费的 28 号文，断言改为结构化（item=L2/doc=有缺口），不再靠措辞匹配。",
+   "inject": [
+    {
+     "kind": "delete",
+     "file": "references/28-通用认知律.md"
+    }
+   ],
+   "expect": {
+    "item": "L2",
+    "doc": "有缺口",
+    "guard": "ERROR",
+    "pattern": "缺失"
+   }
+  },
+  {
+   "id": "SP-HC-ABS",
+   "criterion": "check_hardcode",
+   "from": "R154 实测（宿主绝对路径：换机器即失效且被报成'缺文件'）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": "scripts/zz_host_coupling.py",
+     "text": "from pathlib import Path\nD = Path(\"C:/host/abs/target\")\n"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "实例泄漏（H1）"
+   }
+  },
+  {
+   "id": "SP-TR-POLLUTE",
+   "criterion": "check_trajectory",
+   "from": "R154 实测（轨迹序列混入缺 sig 的行 → 整段不可比）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": "archive/.traj.jsonl",
+     "text": "{\"t\":\"2026-12-07T00:00:00\",\"host\":\"none\",\"m\":{\"err\":0,\"warn\":0}}\n"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "轨迹序列被污染"
+   }
+  },
+  {
+   "id": "SP-JR-MARK2",
+   "criterion": "check_joint_reviews",
+   "from": "R154（三问只答两条：编号形态放宽后仍须抓到'漏答一问'）",
+   "inject": [
+    {
+     "kind": "sub",
+     "file": "archive/governance/joint-reviews.md",
+     "pattern": "三问②（判据/机制改动）",
+     "repl": "补充说明"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "三问未逐条作答"
+   }
+  },
+  {
+   "id": "SP-TR-REGRESS",
+   "criterion": "check_trajectory",
+   "from": "R154（同尺子下回归量上升且无 note → REGRESS 分支必须有样本，否则是死代码）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": "archive/.traj.jsonl",
+     "text": "{\"t\":\"2026-12-07T00:00:00\",\"host\":\"none\",\"sig\":\"S1\",\"src\":\"a\",\"m\":{\"err\":0,\"warn\":10,\"rc\":0,\"cri\":37}}\n{\"t\":\"2026-12-07T01:00:00\",\"host\":\"none\",\"sig\":\"S1\",\"src\":\"a\",\"m\":{\"err\":0,\"warn\":20,\"rc\":0,\"cri\":37}}\n{\"t\":\"2026-12-07T02:00:00\",\"host\":\"none\",\"sig\":\"S1\",\"src\":\"a\",\"m\":{\"err\":0,\"warn\":30,\"rc\":0,\"cri\":37}}\n"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "轨迹回归"
+   }
+  },
+  {
+   "id": "SP-LC-ORPHAN",
+   "criterion": "index_audit.py#check_landing_consume",
+   "from": "R155 实测（4 条认知落在 rule:载体不变性，判据声明里 0 命中）；R157 改结构化断言；R170 对齐载体——R169 起 LC 的分母只取带 evidence.project 的机制位（N-123：缺域者无从裁定，单列不进分母），旧样本改的是 H-0177（机制位但缺出处域）故不再命中，属「样本射程窄于实现」而非判据失效；改为主分母内 H-0480 的落位链失效（`.landing-map.json` 是唯一权威链，队列 landing 字段已作废）。",
+   "inject": [
+    {
+     "kind": "sub",
+     "file": "archive/.landing-map.json",
+     "pattern": "check_trigger_receipt",
+     "repl": "check_no_such_criterion"
+    }
+   ],
+   "expect": {
+    "guard": "WARN",
+    "item": "LC",
+    "doc": "有缺口",
+    "pattern": "无着落"
+   }
+  },
+  {
+   "id": "SP-OP-NA",
+   "criterion": "index_audit.py#check_operators",
+   "from": "R155 实测（operators 曾为 null 而实现已用 6 种关系算子；删掉声明应报「未声明」）",
+   "inject": [
+    {
+     "kind": "pop_json",
+     "file": "archive/.criteria-index.json",
+     "ptr": "/",
+     "keys": [
+      "operators"
+     ]
+    }
+   ],
+   "expect": {
+    "guard": "WARN",
+    "pattern": "operators 字段为空"
+   }
+  },
+  {
+   "id": "SP-XD-NO-RCPT",
+   "criterion": "check_trigger_receipt",
+   "from": "R158 负例：自报本轮新增但无 pre_use 凭据",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.criteria-index.json",
+     "ptr": "criteria.check_zz_fake",
+     "value": {
+      "desc": "负数自证用",
+      "cell": [
+       "CRITERION",
+       "JUDGE"
+      ],
+      "by_round": "R158"
+     }
+    }
+   ],
+   "expect": {
+    "item": "XD",
+    "doc": "未通过",
+    "guard": "ERROR"
+   }
+  },
+  {
+   "id": "SP-LL-DANGLING",
+   "criterion": "check_landing_link",
+   "from": "R158 负例：链接指向不存在的判据",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.landing-map.json",
+     "ptr": "links",
+     "value": [
+      {
+       "cog": "H-9999",
+       "criterion": "check_nope",
+       "by": "neg",
+       "src": "test",
+       "note": ""
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "item": "LL",
+    "doc": "有缺口",
+    "guard": "ERROR"
+   }
+  },
+  {
+   "id": "SP-CGQ-FAKE-NAME",
+   "criterion": "check_cell_gap_queue",
+   "from": "R158 负例：named 但族名不在等价表",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.cell-candidates.json",
+     "ptr": "cells",
+     "value": [
+      {
+       "cell": [
+        "CRITERION",
+        "JUDGE"
+       ],
+       "n_criteria": 7,
+       "state": "named",
+       "family": "不存在的族",
+       "evidence": []
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "item": "CGQ",
+    "doc": "未通过",
+    "guard": "ERROR"
+   }
+  },
+  {
+   "id": "SP-RA-DUP",
+   "criterion": "check_reduce_audit",
+   "from": "R158 负例：压缩未删原文（主文件与冷存档重复块）",
+   "inject": [
+    {
+     "kind": "write",
+     "file": "references/zz-dup.md",
+     "text": "| 实践 | 本插件状态 | 备注 |\n|---|---|---|\n| 单一真相源 SSOT | **已吸收** | 判据索引 / 落位解析单份实现（R137 合并两份解析） |\n| 契约↔实现双向对账 | **已吸收** | `spaces` 12 格 / `attribution_schema` / `operators` |\n| 回归集（负例驱动） | **已吸收** | 16 项样本，含 IDEMPOTENT |\n| fail-closed | **已吸收** | N2 判据 + gate 异常返真 |\n| append-only + 可审计历史 | **已吸收** | 链锚 + 更正条目 |\n| 可观测性（metric/log/trace） | **部分** | 只有 gate 输出与轨迹序列，无 traces（调用链） |\n| 版本化与兼容策略 | **弱** | 判据升级如何不推翻历史，本轮才撞出 N-95；索引 v1→v2 无迁移脚本 |\n| 依赖锁定 | **无** | 依赖别的 skill 的 `references/` 路径，无版本约束 |\n| 分层测试（单元/集成/契约） | **弱** | 只有\"端到端注入→判红\"，无单元级隔离 |\n| 性能预算 | **无** | gate 2.05s / scope 0.54s / harden 1.83s，未设阈值，不会因变慢报警 |\n| ADR / 设计决策记录 | **无** | 台账记 N/M/D/C/R，但不记\"当时有哪些备选、为何弃\" |\n| 事后复盘（无责） | **部分** | D 类是失败回流，但无时间线与恢复动作 |\n| 死代码/冗余清理 | **无判据** | 29 个脚本 / 11186 行，从未有\"未被执行器调用\"的检查 |\n| YAGNI / 最小实现 | **反转** | 本轮即新增 3 判据 1 脚本；元层已明显超出域层需要 |\n"
+    },
+    {
+     "kind": "write",
+     "file": "scripts/.budget-ledger.jsonl",
+     "text": "{\"ts\": \"2026-12-07T00:00:00\", \"readable_total\": 260000, \"actions\": [{\"kind\": \"compress\", \"bytes\": 0}]}\n{\"ts\": \"2026-12-07T00:00:01\", \"readable_total\": 260000, \"actions\": [{\"kind\": \"compress\", \"bytes\": 0}]}\n",
+     "why": "R164：样本原先靠「本轮恰好是减轮」才进 fake 分支——判据的真实前提是跨轮差为负，而该前提属于轮次状态，不属于注入的缺陷。故把前提由样本自己建立：注入两条高基线台账记录，使 eff<0 由注入产生，与仓库当前是增轮还是减轮无关。"
+    }
+   ],
+   "expect": {
+    "item": "RA",
+    "doc": "有提示",
+    "guard": "ERROR"
+   }
+  },
+  {
+   "id": "SP-WO-NOWRITER",
+   "replace": true,
+   "criterion": "write_points.audit",
+   "from": "R168 负例：新增一个 authoritative 源但无人写它（只能手改）须判 WO ERROR；若 23/23 是靠放宽达成，这条必须红",
+   "inject": [
+    {
+     "kind": "write",
+     "file": "archive/.zz-orphan.json",
+     "text": "{\"role\": \"authoritative\", \"rows\": []}"
+    },
+    {
+     "kind": "set_json",
+     "file": "archive/.stores.json",
+     "ptr": [
+      "stores",
+      "archive/.zz-orphan.json"
+     ],
+     "value": {
+      "role": "authoritative",
+      "fields": [
+       "rows"
+      ],
+      "why": "负例：无写入器的权威源",
+      "added_at": "R168"
+     }
+    }
+   ],
+   "expect": {
+    "item": "WO",
+    "doc": "未通过",
+    "guard": "ERROR"
+   }
+  },
+  {
+   "id": "SP-WO-AIRDECL",
+   "replace": true,
+   "criterion": "write_points.audit",
+   "from": "R168 负例：申报一个不存在函数的写入器（add_case 被删后申报仍挂着）须判「申报已失效」ERROR",
+   "inject": [
+    {
+     "kind": "set_json",
+     "file": "archive/.stores.json",
+     "ptr": [
+      "stores",
+      "archive/.rules.json",
+      "writers"
+     ],
+     "value": {
+      "scripts/registry.py#add_case_never_existed": [
+       "rules"
+      ]
+     }
+    }
+   ],
+   "expect": {
+    "item": "WO",
+    "doc": "未通过",
+    "guard": "ERROR"
+   }
+  },
+  {
+   "id": "SP-CLG-NOPROBE",
+   "criterion": "check_closure_domains",
+   "from": "R184 实测（判别力探针被删）",
+   "inject": [
+    {
+     "kind": "pop_field",
+     "file": "archive/.closure-domains.json",
+     "ptr": "domains.delivery.items",
+     "filter": {
+      "id": "D1"
+     },
+     "fields": [
+      "probe"
+     ]
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "探针"
+   }
+  },
+  {
+   "id": "SP-CLG-NOSPEC",
+   "criterion": "check_closure_domains",
+   "from": "R184 实测（域规格缺失）",
+   "inject": [
+    {
+     "kind": "delete",
+     "file": "archive/.closure-domains.json"
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "闭包域规格"
+   }
+  },
+  {
+   "id": "SP-CLG-BADTARGET",
+   "criterion": "check_closure_domains",
+   "from": "R184 实测（委托目标被换成空气）",
+   "inject": [
+    {
+     "kind": "sub",
+     "file": "archive/.closure-domains.json",
+     "pattern": "bid-tech-proposal/scripts/bid.py",
+     "repl": "no-such-plugin/scripts/bid.py",
+     "count": 1
+    }
+   ],
+   "expect": {
+    "guard": "ERROR",
+    "pattern": "委托组目标不存在"
+   }
+  }
+ ]
+}

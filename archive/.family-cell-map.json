@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "status": "pending_ratify",
+ "why": "harvest 族名与机制族名是两套本体，缺映射则按格检索/按格链接不可用；本表为本轮提议，未经裁定前只用于产候选，不计入判据化。",
+ "maps": [
+  {
+   "family": "作用域",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "to_mech": "MM-06 射程声明",
+   "why": "作用域漏报＝射程未声明"
+  },
+  {
+   "family": "判据形态",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "to_mech": "待命名（格缺）",
+   "why": "判据量/判据的判据"
+  },
+  {
+   "family": "自证",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "to_mech": "MM-06 射程声明",
+   "why": "自证＝判据对自己射程的覆盖声明"
+  },
+  {
+   "family": "载体",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "to_mech": "MM-03 软引用解耦",
+   "why": "载体存在≠被消费"
+  },
+  {
+   "family": "派生",
+   "cell": [
+    "OBJ",
+    "ALIGN"
+   ],
+   "to_mech": "MM-04 生成器派生",
+   "why": "派生层手改/双源漂移"
+  },
+  {
+   "family": "口径",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "to_mech": "MM-07 格坐标检索",
+   "why": "口径不一致＝同一事实两把尺子"
+  },
+  {
+   "family": "名词",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "to_mech": "MM-07 格坐标检索",
+   "why": "命名不统一＝无法按格召回"
+  }
+ ]
+}
