@@ -1,8 +1,8 @@
 {
  "_derived": true,
  "why": "判据红形态的派生清单。守卫表达式即「什么输入会让它红」的机读形态。本文件不得手改：改判据 → 重扫；清单与源码不同源即失效。",
- "src_hash": "8e7c8240976de9dc",
- "n_criteria": 84,
+ "src_hash": "e9d82438a00415b9",
+ "n_criteria": 85,
  "n_forms": 148,
  "criteria": {
   "check_a4_self_audit": {
@@ -10,27 +10,27 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3109,
+     "line": 3133,
      "guard": "not a4"
     },
     {
      "kind": "cond",
-     "line": 3121,
+     "line": 3145,
      "guard": "a4.get('gate_consumer') != 'check_a4_self_audit'"
     },
     {
      "kind": "cond",
-     "line": 3138,
+     "line": 3162,
      "guard": "not ptr_ok"
     },
     {
      "kind": "cond",
-     "line": 3143,
+     "line": 3167,
      "guard": "neg_n < 3"
     },
     {
      "kind": "cond",
-     "line": 3147,
+     "line": 3171,
      "guard": "a4.get('state', '').startswith('formal') and (not a4.get('r2_signoff'))"
     }
    ],
@@ -41,7 +41,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2378,
+     "line": 2402,
      "guard": "r['findings']"
     }
    ],
@@ -52,12 +52,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2343,
+     "line": 2367,
      "guard": "r['gaps']"
     },
     {
      "kind": "cond",
-     "line": 2346,
+     "line": 2370,
      "guard": "not total"
     }
    ],
@@ -68,37 +68,37 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3319,
+     "line": 3343,
      "guard": "'append-only' not in text"
     },
     {
      "kind": "cond",
-     "line": 3321,
+     "line": 3345,
      "guard": "not re.search('^##\\\\s*R1\\\\b', text, re.M)"
     },
     {
      "kind": "cond",
-     "line": 3326,
+     "line": 3350,
      "guard": "'MANUAL' not in text or '待人工确认' not in text"
     },
     {
      "kind": "cond",
-     "line": 3328,
+     "line": 3352,
      "guard": "'不能自主触发' not in text"
     },
     {
      "kind": "cond",
-     "line": 3330,
+     "line": 3354,
      "guard": "'何时可重新考虑' not in text"
     },
     {
      "kind": "cond",
-     "line": 3332,
+     "line": 3356,
      "guard": "'不自评满格' not in text"
     },
     {
      "kind": "cond",
-     "line": 3335,
+     "line": 3359,
      "guard": "_miss"
     }
    ],
@@ -109,7 +109,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1378,
+     "line": 1402,
      "guard": "nested"
     }
    ],
@@ -125,12 +125,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2093,
+     "line": 2117,
      "guard": "v.get('level') in ('CRIT', 'EXCEEDED')"
     },
     {
      "kind": "cond",
-     "line": 2128,
+     "line": 2152,
      "guard": "not last.get('dry') and (last.get('reclaim_bytes') or 0) > 0"
     }
    ],
@@ -141,7 +141,7 @@
    "forms": [
     {
      "kind": "nonempty",
-     "line": 3353,
+     "line": 3377,
      "guard": "for (idx, head) in enumerate(case_heads[:3], 1)"
     }
    ],
@@ -184,37 +184,37 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2976,
+     "line": 3000,
      "guard": "r['l1_bad']"
     },
     {
      "kind": "cond",
-     "line": 2979,
+     "line": 3003,
      "guard": "r['l2_term']"
     },
     {
      "kind": "cond",
-     "line": 2982,
+     "line": 3006,
      "guard": "r['l4_cross']"
     },
     {
      "kind": "cond",
-     "line": 2992,
+     "line": 3016,
      "guard": "r.get('l5_orphan')"
     },
     {
      "kind": "cond",
-     "line": 3003,
+     "line": 3027,
      "guard": "r.get('l5_one_sided')"
     },
     {
      "kind": "cond",
-     "line": 3012,
+     "line": 3036,
      "guard": "_sc.get('blind')"
     },
     {
      "kind": "cond",
-     "line": 3017,
+     "line": 3041,
      "guard": "_sc.get('source_bad')"
     }
    ],
@@ -225,17 +225,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2210,
+     "line": 2234,
      "guard": "catalog_required"
     },
     {
      "kind": "cond",
-     "line": 2220,
+     "line": 2244,
      "guard": "token not in sec"
     },
     {
      "kind": "cond",
-     "line": 2224,
+     "line": 2248,
      "guard": "am and (not any((cls in am.group(1) for cls in ATTRIBUTION_CLASSES)))"
     }
    ],
@@ -272,27 +272,27 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1965,
+     "line": 1989,
      "guard": "not hook_path.is_file()"
     },
     {
      "kind": "cond",
-     "line": 1999,
+     "line": 2023,
      "guard": "level != exp"
     },
     {
      "kind": "cond",
-     "line": 2004,
+     "line": 2028,
      "guard": "'return \"delta\"' in hsrc and 'effective_turns > 0' in hsrc"
     },
     {
      "kind": "cond",
-     "line": 2007,
+     "line": 2031,
      "guard": "'cognition-gaps.json' not in hsrc"
     },
     {
      "kind": "cond",
-     "line": 2009,
+     "line": 2033,
      "guard": "not probe_path.is_file()"
     }
    ],
@@ -303,22 +303,22 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1792,
+     "line": 1816,
      "guard": "sec is None"
     },
     {
      "kind": "cond",
-     "line": 1800,
+     "line": 1824,
      "guard": "not (spec.get(key) or {}).get('name')"
     },
     {
      "kind": "cond",
-     "line": 1803,
+     "line": 1827,
      "guard": "ref28_text is None"
     },
     {
      "kind": "cond",
-     "line": 1814,
+     "line": 1838,
      "guard": "ref29_text is None"
     }
    ],
@@ -329,17 +329,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3563,
+     "line": 3587,
      "guard": "unreg"
     },
     {
      "kind": "cond",
-     "line": 3569,
+     "line": 3593,
      "guard": "idup"
     },
     {
      "kind": "cond",
-     "line": 3648,
+     "line": 3672,
      "guard": "_tax['self_ref']"
     }
    ],
@@ -355,12 +355,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2276,
+     "line": 2300,
      "guard": "loose"
     },
     {
      "kind": "cond",
-     "line": 2300,
+     "line": 2324,
      "guard": "not ok"
     }
    ],
@@ -371,22 +371,22 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3280,
+     "line": 3304,
      "guard": "def_mark not in text"
     },
     {
      "kind": "cond",
-     "line": 3282,
+     "line": 3306,
      "guard": "sec_mark not in text"
     },
     {
      "kind": "cond",
-     "line": 3286,
+     "line": 3310,
      "guard": "token not in text"
     },
     {
      "kind": "cond",
-     "line": 3290,
+     "line": 3314,
      "guard": "rm"
     }
    ],
@@ -397,7 +397,7 @@
    "forms": [
     {
      "kind": "nonempty",
-     "line": 2561,
+     "line": 2585,
      "guard": "for h in r.get('H1') or []"
     }
    ],
@@ -408,17 +408,22 @@
    "forms": [],
    "delegated": true
   },
+  "check_host_sync": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": false
+  },
   "check_intake_carrier": {
    "file": "cognition_gate.py",
    "forms": [
     {
      "kind": "cond",
-     "line": 2859,
+     "line": 2883,
      "guard": "miss"
     },
     {
      "kind": "cond",
-     "line": 2872,
+     "line": 2896,
      "guard": "new_miss"
     }
    ],
@@ -429,37 +434,37 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1693,
+     "line": 1717,
      "guard": "not heads"
     },
     {
      "kind": "cond",
-     "line": 1725,
+     "line": 1749,
      "guard": "token not in sec"
     },
     {
      "kind": "cond",
-     "line": 1744,
+     "line": 1768,
      "guard": "not has_head"
     },
     {
      "kind": "cond",
-     "line": 1746,
+     "line": 1770,
      "guard": "marks < 3"
     },
     {
      "kind": "cond",
-     "line": 1749,
+     "line": 1773,
      "guard": "'未收敛' not in sec"
     },
     {
      "kind": "cond",
-     "line": 1751,
+     "line": 1775,
      "guard": "'已归档，见' in sec"
     },
     {
      "kind": "cond",
-     "line": 1760,
+     "line": 1784,
      "guard": "audit_log_text"
     }
    ],
@@ -518,7 +523,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3787,
+     "line": 3811,
      "guard": "ops.get('rejected', 0) > 0"
     }
    ],
@@ -529,7 +534,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2943,
+     "line": 2967,
      "guard": "r['missing']"
     }
    ],
@@ -540,12 +545,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2784,
+     "line": 2808,
      "guard": "rc != 0"
     },
     {
      "kind": "comp",
-     "line": 2785,
+     "line": 2809,
      "guard": "fails = [ … for l in out.splitlines() if l.strip().startswith('FAIL') ]"
     }
    ],
@@ -593,17 +598,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1415,
+     "line": 1439,
      "guard": "key in found"
     },
     {
      "kind": "cond",
-     "line": 1421,
+     "line": 1445,
      "guard": "key not in found"
     },
     {
      "kind": "comp",
-     "line": 1453,
+     "line": 1477,
      "guard": "extend([ … for e in section_errors ])"
     }
    ],
@@ -657,12 +662,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1538,
+     "line": 1562,
      "guard": "rep['source'] != 'spec'"
     },
     {
      "kind": "cond",
-     "line": 1556,
+     "line": 1580,
      "guard": "not g"
     }
    ],
@@ -673,12 +678,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1835,
+     "line": 1859,
      "guard": "not m05_l1"
     },
     {
      "kind": "cond",
-     "line": 1837,
+     "line": 1861,
      "guard": "not m05_l2"
     }
    ],
@@ -694,7 +699,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2176,
+     "line": 2200,
      "guard": "total > REF_HARD_BYTES"
     }
    ],
@@ -710,17 +715,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3060,
+     "line": 3084,
      "guard": "isinstance(silent, dict)"
     },
     {
      "kind": "cond",
-     "line": 3069,
+     "line": 3093,
      "guard": "has_silent and has_ledger"
     },
     {
      "kind": "cond",
-     "line": 3071,
+     "line": 3095,
      "guard": "not has_silent and (not has_ledger)"
     }
    ],
@@ -767,12 +772,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1628,
+     "line": 1652,
      "guard": "m5 is None"
     },
     {
      "kind": "cond",
-     "line": 1634,
+     "line": 1658,
      "guard": "m6 is None"
     }
    ],
@@ -788,12 +793,12 @@
    "forms": [
     {
      "kind": "nonempty",
-     "line": 2664,
+     "line": 2688,
      "guard": "for (n, ln, b) in failopen"
     },
     {
      "kind": "nonempty",
-     "line": 2667,
+     "line": 2691,
      "guard": "for (n, ln) in swallow"
     }
    ],
@@ -809,17 +814,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1485,
+     "line": 1509,
      "guard": "not lp.is_file()"
     },
     {
      "kind": "cond",
-     "line": 1513,
+     "line": 1537,
      "guard": "not (cons.get('dest_grew') and cons.get('skill_shrank_eq') and cons.get('count_eq'))"
     },
     {
      "kind": "cond",
-     "line": 1517,
+     "line": 1541,
      "guard": "rec_n is not None and rec_n != n_sections"
     }
    ],
@@ -846,7 +851,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2440,
+     "line": 2464,
      "guard": "st"
     }
    ],
@@ -857,47 +862,47 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3385,
+     "line": 3409,
      "guard": "'evaluation' not in valid_states or 'formal_l1' not in valid_states"
     },
     {
      "kind": "cond",
-     "line": 3389,
+     "line": 3413,
      "guard": "not objects"
     },
     {
      "kind": "cond",
-     "line": 3401,
+     "line": 3425,
      "guard": "oid in seen"
     },
     {
      "kind": "cond",
-     "line": 3405,
+     "line": 3429,
      "guard": "st not in valid_states"
     },
     {
      "kind": "cond",
-     "line": 3408,
+     "line": 3432,
      "guard": "st in ('formal_l1', 'formal_l2') and (not obj.get('gate_consumer'))"
     },
     {
      "kind": "cond",
-     "line": 3411,
+     "line": 3435,
      "guard": "st == 'evaluation'"
     },
     {
      "kind": "cond",
-     "line": 3419,
+     "line": 3443,
      "guard": "rel and (not (root / rel).exists())"
     },
     {
      "kind": "cond",
-     "line": 3428,
+     "line": 3452,
      "guard": "m and int(m.group(1)) >= 3"
     },
     {
      "kind": "cond",
-     "line": 3440,
+     "line": 3464,
      "guard": "ap"
     }
    ],
@@ -908,22 +913,22 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1583,
+     "line": 1607,
      "guard": "len(got) != need"
     },
     {
      "kind": "cond",
-     "line": 1586,
+     "line": 1610,
      "guard": "sa.get('terminal') != 'R2'"
     },
     {
      "kind": "cond",
-     "line": 1588,
+     "line": 1612,
      "guard": "not sa.get('self_grade_forbidden')"
     },
     {
      "kind": "cond",
-     "line": 1593,
+     "line": 1617,
      "guard": "not led"
     }
    ],
@@ -934,7 +939,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2505,
+     "line": 2529,
      "guard": "v == 'DIRTY'"
     }
    ],
@@ -961,7 +966,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3978,
+     "line": 4002,
      "guard": "_rc == 0"
     }
    ],

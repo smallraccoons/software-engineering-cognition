@@ -1981,3 +1981,22 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **JR-115**（R194 三问）：①需人工裁定？是否真上架、用什么 scope 名、B 包是否合并回主 skill 单一分发，属取向裁定，不自定（本轮只做到可打包+自证）；②结论回权威源？所有结论实读本机已安装包（DSH packages 的 package.json/tsconfig、灵枢 bridge.ts/tools.ts、coco bundle 与 desktop patch）与实测命令输出（tsc 编译、6/6、4/4、门禁），非凭记忆；③能力边界？**未真装 DSH / 未上架**（dsh CLI 不在 PATH、peer 缺），TS 严格编译与本机协议链是实测但非 DSH 内模型触发；coco"是否起作用"依据 patch 文件内联证据与 symlink 在场；补查 `~/.dsh/logs/` 无 compaction/headroom 命中——即**配置已生效但本机会话尚未触发压缩**（coco 32768 窗口下需长会话才触发），这解释了用户"感觉没起作用"但最终结论是"生效未触发"而非"失效"，仍属 E2（未做运行时日志取证）；8 点吸收只落了 1 个真实缺口（工具名口径），其余经实测已覆盖或属取向，不虚报吸收数。
 
 - **收口（R197）**：全量门禁 PASS（rc=0，0 ERR，91 WARN）——WARN 较 R194 基线 89→91，增量恰为 HCAP 新增的 2 条 unverified（opencode 模型触发 / DSH 工具注册）。回归：探针 4/4 负例、红形态清单重扫（src_hash 8e7c8240）、specimens 复跑 rc=0。所有变更已提交 git（本仓版本源）。
+
+---
+
+### R198（多宿主同步器 / 认知共享落地状态盘点）
+
+- **N-184**（R198）：现状取证（实读本机）：① `host_sync.py`/`criteria_export.py`/`delta_export.py` **均不存在**，`scripts` 仅 `host_capability.py`/`peers.py`/`port_audit.py` 三个相关件；② 三宿主安装点仍是**独立拷贝非链接**：WorkBuddy 与 opencode 的 SKILL.md 哈希同为 `c40065a3`（同源），DSH 为 `3162500a`（adapter 派生）；③ git 版本源 4 笔提交（ca675d3→fee8328），**无 remote**，repository 字段仍缺；④ 工作区 `references/harvest-queue.json` 的 `last_run_at` 变更（运行态自动留痕，非认知产物）。
+- **M-105**（R198）：**第一性判别**：R195 的"唯一真相源 + N 投影 + 哈希守一致"是**设计判读（E2）**，R196 的 git 仓是 P0 落地，**R197 的 host_capability 是"能力声明层"落地**——但 R195 规划的 P1 统一同步器 `host_sync.py`（一次 `--verify-all` 检三处漂移 + 一键投影）**未实现**。故"多宿主认知问题"目前**处理到声明层，未处理到执行层**：改主源后 WorkBuddy/opencode 不会自动同步，DSH 需手动 `--verify-only`，无统一入口。
+- **D-93**（R198）：决策：本轮**不擅自建仓/publish/编辑对外共享机制**——公开/私有 scope、GitHub 地址、是否 publish 属 JR-116/JR-117 取向裁定（未决）；`skill 是认知插件副产物`的定位已在 R189 明确（E1–E5 契约 + SKILL.md 门牌），无重复劳动。
+- **C-166**（R198）：约束：多用户共享认知的三态裁剪（公开机制/私有项目正文/公开判据增量）仍是**设计判读**；判据增量导出器 `criteria_export.py` 未建，公开侧只能走 pack.py 脱敏投影；私存 alias 与四域真实项目 archive 由 `.gitignore` 硬性排除，不可裸共享。
+- **R-158**（R198）：现状结论：**问题1（多宿主）＝声明层已处理、执行层未处理**（缺 host_sync.py）；**问题2（skill 定位）＝已做好（R189 定位 + R197 声明源）**，**认知共享＝未做好**（无导出器、无 remote、scope 未定）。三态 honest：能复算的＝三宿主哈希/git 状态/文件存在性；不能宣称的＝跨宿主自动同步、已共享、已上架。
+- **JR-119**（R198 三问）：①需人工裁定：是否现在实现 host_sync.py（P1）、GitHub scope/公开性/publish、是否建判据增量导出器——均属取向与资源裁定，不自定；②结论回权威源：全部实读本机 git log/status、sha256 哈希、文件存在性，非凭记忆；③能力边界：本轮为**状态盘点轮**，未新增同步器/未建仓 publish/未改判据；harvest-queue 变更系运行态自动留痕，非认知产物变更。
+
+- **执行层补齐（R198，同轮 continuation）**：盘点发现执行器缺失属**可自决的纯本地工程**（不依赖 GitHub scope 裁定），按交付纪律（诊断出的高价值缺口不得包装成"要不要我做"）直接实现，非另起轮次：
+  - **M-105 补**：`scripts/host_sync.py` 统一对账器。两量纲分离：① `--verify-source` 判源侧知识闭包（SKILL.md 内部引用按 `dsh_skill_adapter.resolve_ref` 前缀口径 + 入口脚本 + config 真相源在场），可在任何副本跑、进全量门禁；② `--verify-hosts --hosts <json>` 真机逐文件哈希对账（passive 比闭包、adapter 委托 DSH 校验器、auto 报 self），**只读不写**——对别宿主目录的写操作须人工确认目标，刻意不做一键同步。自证 3/3 负例（引用文件删/入口脚本删/config 删）。
+  - **实测证据**：真机对账 opencode 安装点——SKILL.md 哈希与源相同（c40065a3）但**知识闭包缺 286 文件**（checked=426, drift_n=286），实证"只看单文件哈希会把陈旧快照误判为已同步"，这正是 R195 设计里"哈希守一致"必须逐文件的理由。
+  - **N-184 补（判据自保护抓回的回归，全部走正规入口修）**：① 初版引用解析用字面匹配，误报 `references/28` 等前缀文件悬空→改复用 `dsh_skill_adapter.resolve_ref`；② 新 gate 函数 `check_host_sync` 触发 CT 分类学 orphan→`registry.py --add-criterion check_host_sync` 登记判据单元；③ 隔离副本 PKA K1 判红：`references/signoffs/*`（台账签收留痕，pack 投影正确排除）在新判据里误判悬空→`_is_external` 对齐 pack 投影口径，归类为 project 态引用不判悬空，投影副本负例验证不误报。三处均非"绕过判据"，是判据抓出我引入的缺陷后按产生层修。
+  - **C-166 补（认知共享的真实边界）**：共享的**技术载体已具备**——`pack.py` 脱敏投影（私存 alias 表排除、状态归零）、`pack_audit.py` 私存零泄漏审计、npm plugin 包（tarball 4/4 审计）、`dsh_skill_adapter.py` 异构派生。缺的从来不是"技术能不能共享"，而是**取向裁定**（GitHub scope/公开私有、是否 publish、公开哪些判据，JR-116/117 未决）。本轮不擅自建仓/publish——这部分是真外部依赖（账号/授权/暴露面），非伪阻断。
+
+- **收口（R198 执行层）**：全量门禁 PASS（rc=0，0 ERR，91 WARN）——与 R197 基线持平，HSYNC 新体检位零 ERR 零 WARN、无净增欠账。回归链：host_sync 正例闭合 + 3/3 负例、`negderived --scan` 重扫（src_hash e9d82438）、`specimens --run` 复跑 rc=0、PKA 隔离副本 K1 由判红转 PASS（signoffs 口径对齐 pack 投影）。WARN 波动 89→93→91 系判据源变更后样本/清单刷新的时间差，刷新后回落基线，非真实欠账增长。

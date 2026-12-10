@@ -1340,6 +1340,30 @@ def check_host_capability(root):
     return list(r["errors"]), list(r["warns"]), rows
 
 
+def check_host_sync(root):
+    """R198：源侧知识闭包完整性（多宿主投影的前提条件）。
+
+    判的是「源自身能否被投影」：SKILL.md 引用的内部 references 在场、入口脚本
+    在场、config 真相源在场。引用按 dsh_skill_adapter.resolve_ref 的前缀口径，
+    外部 peer 依赖（bid-tech-proposal/*）不判悬空。
+    只验源侧（可在任何副本跑）；跨宿主对账依赖真机安装点，由命令行 --verify-hosts
+    单独执行，不进 gate——隔离副本里没有其它宿主，塞进来必误报。
+    """
+    try:
+        import host_sync as _hs
+    except Exception as exc:  # noqa: BLE001
+        return (["多宿主同步判据未执行（%s）——判据不可用不得默认通过" % str(exc)[:60]],
+                [], [{"item": "HSYNC", "level": "体检位", "doc": "未执行",
+                      "guard": "EXIT=1（判据不可用）", "note": "host_sync 不可导入"}])
+    r = _hs.source_closure_audit(root)
+    row = {"item": "HSYNC", "level": "体检位",
+           "doc": "闭合" if not r["errors"] else "缺口",
+           "guard": "内部引用悬空/入口脚本缺/config 源缺 ⇒ 报红",
+           "note": "refs=%d dangling=%d" % (
+               r["refs"], sum(1 for e in r["errors"] if "引用不可解析" in e))}
+    return list(r["errors"]), list(r["warns"]), [row]
+
+
 def check_bak_recursion(root):
     """R191：备份套娃判据——净增长的物理量是「递归备份」，不是「目录字节数」。
 
@@ -4609,6 +4633,12 @@ def main():
     errors.extend(_hc_err)
     warnings.extend(_hc_warn)
     rows.extend(_hc_rows)
+
+    # R198：源侧知识闭包完整性（多宿主投影前提；跨宿主对账走命令行）。
+    _hs_err, _hs_warn, _hs_rows = check_host_sync(root)
+    errors.extend(_hs_err)
+    warnings.extend(_hs_warn)
+    rows.extend(_hs_rows)
 
     # R191：备份套娃判据（嵌套 .bak* 目录＝净增长产生层）。
     _bak_err, _bak_warn, _bak_rows = check_bak_recursion(root)

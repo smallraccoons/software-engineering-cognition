@@ -3162,6 +3162,37 @@
     "A7"
    ],
    "method_by": "cell:CRITERION×REFER→族:载体"
+  },
+  "check_host_sync": {
+   "alias": "check_host_sync",
+   "desc": "多宿主同步判据：源侧知识闭包完整性——SKILL.md 内部引用按前缀口径可解析、入口脚本在场、config 真相源在场；外部 peer 依赖不判悬空；跨宿主对账走命令行不进 gate（隔离副本无其它宿主）；只判源可投影性，运行时同步属 MANUAL",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "SKILL.md 的 references 引用闭包 + 入口脚本 + config 真相源；不判其它宿主安装点",
+   "value": "tuple3",
+   "derived_by": "R189",
+   "universe": {
+    "kind": "delegated",
+    "role": "required",
+    "why": "闭包完整性由 host_sync.source_closure_audit 从源侧派生；无引用无入口脚本即报缺口，不以零条目判通过",
+    "delegated_by": "host_sync.source_closure_audit"
+   },
+   "applies_to": [
+    "engine"
+   ],
+   "born_from": "R198",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体"
   }
  },
  "policies": {

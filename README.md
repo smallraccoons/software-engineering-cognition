@@ -88,6 +88,11 @@ python scripts/registry.py --add-writer "archive/x.json|scripts/y.py#fn|field1,f
 
 > **能力边界真相源（R197）**：上表 `claim` 列的唯一权威源是 `archive/.host-capability.json`（config 角色，人写禁程序改），体检 `python scripts/host_capability.py`，自证 `python scripts/host_capability.py --selftest`（4 负例）。它只判"声明与证据结构自洽"，**不判运行时是否真生效**——opencode/DSH 的模型触发仍属 `unverified`，如实挂账。此表的散文是渲染态；改能力事实须走 config 源，不得只改这张表。
 
+**多宿主认知对账（R198）**：三处 skill 目录是**独立拷贝、非链接**——改真相源不会自动传播。统一对账器 `python scripts/host_sync.py`：
+- `--verify-source` 验源侧知识闭包完整性（引用/入口脚本/config 源），进全量门禁，可在任何副本跑；自证 `--selftest`（3 负例）。
+- `--verify-hosts --hosts '{"opencode":"/abs/path", ...}'` 在真机逐文件哈希对账各安装点（`claim=passive` 比闭包、`claim=adapter` 委托 DSH 校验器、`claim=auto` 报 self）。**不猜路径**——无安装点即报 `absent`，不以零条目判通过。
+- 关键口径：只看 `SKILL.md` 单文件哈希会把陈旧快照误判为已同步（实测 opencode 149 文件旧快照 SKILL.md 哈希与源相同，但知识闭包缺 286 文件）；必须逐文件比。此命令是**只读对账**，"一键同步"刻意不做——对其它宿主目录的写操作须人工确认目标后单独执行，避免误写用户盘。
+
 **DSH 专用入口**：`python scripts/dsh_skill_adapter.py --target <DSH skill 目录>`。它派生 `SKILL.md` + `references/` 全树 + 脚本 import 闭包，自动补 DSH 特有 frontmatter 字段（`agent_created`/`user-invocable`/`disable-model-invocation`），写 `.dsh-sync.json`（逐文件 sha256）；`--verify-only` 检漂移。**裸分发包缺这些字段、且 references 悬空，不能直接用**。
 
 **诚实边界**：本轮实测到"列得出、字段解析正确"这一层；**"模型实际按 name 触发并正确执行脚本"** 只在 WorkBuddy 有完整闭环证据，opencode/DSH 的模型触发属浅层验证。规范出处见 `agentskills.io/specification`、`opencode.ai/docs/skills`、DSH `docs/subsystems/skills.zh.md`。
