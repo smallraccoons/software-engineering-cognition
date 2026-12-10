@@ -2,7 +2,7 @@
 # 物理基底是插件自带的 python 脚本 scripts/mcp_server.py（5 工具 + R194 S6 口径自证）。
 # 本插件与灵枢不同：不写认知图、不自动记忆，只在被显式调用时跑门禁/判据查询。
 - id: software-engineering-cognition
-  name: '@software-engineering-cognition/dsh-plugin'
+  name: '@coco_water/dsh-plugin'
   config:
     # Python 解释器：Windows→python，Linux/macOS→python3；特殊版本用绝对路径。
     # 与灵枢同纪律：写死 python 会在 PEP394 系统上 ENOENT。

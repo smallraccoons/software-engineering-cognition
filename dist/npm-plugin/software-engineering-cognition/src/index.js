@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { McpBridge } from './bridge.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SCRIPT = join(HERE, '..', 'python', 'scripts', 'mcp_server.py');
-export const name = '@software-engineering-cognition/dsh-plugin';
+export const name = '@coco_water/dsh-plugin';
 export const inject = ['tools'];
 export const Config = {
     python: 'python',

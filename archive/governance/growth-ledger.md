@@ -2101,3 +2101,14 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **R-161**（R201）：实做实证＝本轮实跑 `npm config get registry` / `npm whoami` / 官方源 scope 查询 / publish.sh token 段 grep，四项回显均入库；未声称 token 已获取、仓已建、包已 publish。
 - **JR-122**（R201 三问 · 3 轮节点）：①需人工裁定＝是，npm 账号是否存在、scope 归属、PAT 权限范围是账号授权，非本仓可判；②结论回权威源＝全部回本机实跑回显（registry/whoami/404/publish.sh），非凭记忆；③能力边界＝获取路径是公开界面知识（标 E2，未逐按钮截图实证），本机前置是实测（标 E1），未越界代用户建仓或生成 token。
 - **收口（R201）**：回答两问——GitHub"已认证"仅 SSH 传输层，建仓/PR 仍需 PAT；npm token 走 npmjs.com Access Tokens→Automation，本机未登录且 registry 为镜像源，publish 须切官方源。GH_TOKEN 可网页建仓绕开，非硬缺；NPM_TOKEN + scope 归属为真前置。未执行任何外部动作。
+
+
+## R202 · 凭据实测、scope 实证修正与 publish 2FA 阻断（2026-12-10）
+
+- **N-188**（R202）：新认知＝**邮箱前缀 ≠ npm 账号名，token 才是账号归属的权威源**。用户给邮箱 `smallraccoons@outlook.com`，据前缀推断 scope=`@smallraccoons`；token 实测 `/-/whoami` 返回 `coco_water`，证明真实 npm 用户名是 `coco_water`。凭据归属必须以 `whoami` 实证为准，不得从邮箱/GitHub 同名推断。
+- **M-109**（R202）：方法＝scope 修正走产生层：改 package.json / package-lock.json / ts/index.ts（TS 真源）/ cordis.patch.yml / cordis.yml.example / publish.sh / README.md 七处 → `npm run build` 由 tsc 重派生 `src/index.js`（**未手改派生物**）→ `npm pack` → selftest 6/6 + audit_tarball 4/4。验证 `@coco_water/dsh-plugin` 官方源 404 未占用后定名。
+- **D-96**（R202）：判别＝publish E403 根因经 debug log 定位为 npm `otplease` 拦截："2FA or granular access token with bypass 2fa enabled required"。classic automation token 归属正确、包体全绿，但账号开了 2FA → classic token 不足以 publish。属 npm 侧真实策略，非可绕过的本地缺陷；post-publish `npm view` 仍 404，确认未发布成功。
+- **C-170**（R202）：约束＝**用户提供密码与 token 均明文出现在对话中，已构成泄露**，已书面要求轮换；凭据只经单次命令环境变量注入、临时 `.npmrc.publish` 用 trap 清除（实测 clean），未写入任何文件或台账、未回显。GH_TOKEN 仍缺，建仓/PR 未执行。
+- **R-161**（R202）：实做实证＝①`whoami` 返回 `coco_water`（HTTP 200）；②`@coco_water/dsh-plugin` 官方 404；③scope 七处修正后 tsc 派生 JS 自动同步、零旧 scope 残留；④selftest 6/6 + audit 4/4 + pack 165 文件；⑤真跑 `npm publish` 命中 E403，debug log `otplease` 栈佐证，post-view 404 确认未发布；⑥凭据临时文件清理确认 clean。
+- **JR-123**（R202 三问 · 3 轮节点）：①需人工裁定＝是，需用户①轮换泄露的密码+token②生成 bypass-2FA 的 granular token 或提供 OTP③定建仓取向；均属账号授权非本仓可判。②结论回权威源＝账号归属回 `whoami` 实证、scope 可用性回官方 404、E403 回 debug log 栈、包体回 selftest/audit，全程实测非推断。③能力边界＝凭据获取与 2FA 策略属 npm 外部系统，只能据响应如实报告，不能代生成 token/OTP 或关闭用户 2FA；未越界。
+- **收口（R202）**：scope 从推断的 `@smallraccoons` 按 token 实证修正为 `@coco_water` 并经产生层重编译重验（6/6+4/4）；真跑 publish 被 npm 2FA 策略 E403 阻断，未发布成功（post-view 404 佐证）。下一步需用户生成 bypass-2FA granular token 或给 OTP，及 GH_TOKEN 建仓；凭据泄露已要求轮换。

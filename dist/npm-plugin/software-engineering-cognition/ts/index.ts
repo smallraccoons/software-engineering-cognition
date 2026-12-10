@@ -13,7 +13,7 @@ import { McpBridge } from './bridge.js'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const DEFAULT_SCRIPT = join(HERE, '..', 'python', 'scripts', 'mcp_server.py')
 
-export const name = '@software-engineering-cognition/dsh-plugin'
+export const name = '@coco_water/dsh-plugin'
 export const inject = ['tools']
 
 // 最小 Context 形状：不依赖 peer 包类型（本机无 cordis 源码），用结构类型对齐。

@@ -36,10 +36,10 @@ DSH (cordis)  →  src/index.js   ← ts/index.ts  插件入口（tsc 编译，�
 
 ```bash
 # 发布后（npm）
-dsh plugin --profile web add @software-engineering-cognition/dsh-plugin
+dsh plugin --profile web add @coco_water/dsh-plugin
 
 # 本地调试（symlink，参照本机 coco-compaction bundle）
-ln -s <本目录> ~/.dsh/profiles/web/node_modules/@software-engineering-cognition/dsh-plugin
+ln -s <本目录> ~/.dsh/profiles/web/node_modules/@coco_water/dsh-plugin
 # 再把 cordis.patch.yml 的 insert 合并进 <profile>/cordis.patch.yml
 ```
 
