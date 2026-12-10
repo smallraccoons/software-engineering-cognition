@@ -23,10 +23,12 @@ game/archive/
 .workbuddy/mcp-calls.jsonl
 cognition-signals.json
 
-# 备份套娃（R175 治理产物，非认知本体）
+# 备份套娃（R175 治理产物，非认知本体）——目录与文件形态都排
 archive/.bak_*/
 archive/.rollback/
 archive/.snap/
+*.bak_*
+*.bak_*_*
 
 # 编辑器/系统
 .DS_Store
