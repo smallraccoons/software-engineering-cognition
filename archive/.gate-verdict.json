@@ -1,13 +1,13 @@
 {
-  "source_hash": "fbf6cd477d78d247bcf6cf81252f9d7b498bb18a759f754af4c0a9d10834e10f",
+  "source_hash": "1df290355210d9a4d4bd6545e46fe7095004cdc5d51971d7a58048f10a66a199",
   "n_sources": 179,
   "status": "PASS",
-  "at": "2026-12-10 17:11:12",
+  "at": "2026-12-10 17:14:58",
   "exit_code": 0,
   "n_err": 0,
   "n_warn": 71,
   "n_matrix": 100,
-  "elapsed_ms": 60981,
+  "elapsed_ms": 56459,
   "errs": [],
   "warns": [
     {
@@ -156,9 +156,9 @@
       "m": "并发同号体检位：2 处同号异主题（append-only 未丢行，但轮次号唯一定位失效；G31 硬门禁待 R2）"
     },
     {
-      "h": "52217b03cc39",
+      "h": "a1c578993edc",
       "k": "治理账本完整性：链锚覆盖 # B（# 条），genesis 之前 # B 未被链覆盖（UNPROVEN，不冒充已校验）",
-      "m": "治理账本完整性：链锚覆盖 590836 B（47 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
+      "m": "治理账本完整性：链锚覆盖 597837 B（48 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
     },
     {
       "h": "713d6ec60575",
@@ -367,9 +367,9 @@
     }
   ],
   "prev": {
-    "source_hash": "0746c0f5f4809e5f9295a77ce840f317016e3a0d88a11713a2e5536b26ebc5c0",
-    "status": "FAIL",
-    "at": "2026-12-10 17:10:05",
+    "source_hash": "fbf6cd477d78d247bcf6cf81252f9d7b498bb18a759f754af4c0a9d10834e10f",
+    "status": "PASS",
+    "at": "2026-12-10 17:11:12",
     "n_warn": 71,
     "warns": [
       {
