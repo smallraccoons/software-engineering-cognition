@@ -2213,3 +2213,15 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **JR-129**（R208 三问 · 3 轮节点）：①需人工裁定＝是，仓库名最终取值与建仓授权（PAT/网页手建）属取向与外部授权；②结论回权威源＝key 身份回 ssh -T、能力边界回 SSH 协议响应、名字占用回 API 404/ls-remote，全程实测；③能力边界＝建仓需 GitHub API token 或浏览器登录，两者均无，未伪称可建，未越界。
 - **G2/G8/G5 缺口处置**：本轮显式登记 N-194/M-115/D-103/C-176/R-168 五类，无静默检视。G8/G5 为长期存量机制欠账，本轮聚焦 key 权限与定名，留专门机制修复轮次。
 - **收口（R208）**：SSH key 认证成功但**无建仓能力**（协议层只做 git 传输，建仓走 API/PAT）；四个候选仓库名均未被占用（API 404）；GUI 登录因键盘投递不可靠中断。待用户定名 + 给 PAT/网页建仓后执行建仓与 SSH push。
+
+
+## R209 · GitHub 公开仓建仓与全量代码 push（2026-12-10）
+
+- **N-195**（R209）：新认知＝**远端空仓的 `ls-remote HEAD` 空输出 + RC=0 ≠ 仓不存在，而是"仓存在但无提交"**；判据须叠加 API 元数据（default_branch/private/size）区分"不存在(API 404)"与"存在且空(API 200, size=0)"。本轮实测 API 200/full_name=smallraccoons/software-engineering-cognition/default_branch=main/private=False/size=0，确证用户按推荐名建好了公开空仓。
+- **M-116**（R209）：方法＝建仓后 push 走四步验证链：①ssh remote add（git@ 协议，复用已认证 SSH key）；②`git push -u origin master:main`（本地 master 对齐 GitHub 默认分支 main）；③本地/远端 HEAD SHA 逐字节比对（72d4de3... MATCH）；④内容通道交叉（API 元数据 + raw.githubusercontent.com SKILL.md HTTP=200）。API size=0 是 GitHub 异步统计延迟，不作空仓判据。
+- **D-104**（R209）：判别＝"push 成功"须三重证据而非单看 rc：ls-remote HEAD 一致（对象层）+ API 200（仓层）+ raw 内容 200（可见层）。github.com 网页 HTTP=000（代理 502）与 raw 通道分离，网页不可达不等于代码未上线；README raw 空输出是代理 GET 延迟，SKILL.md 200 已反证内容在线。
+- **C-177**（R209）：约束＝本地分支 master 与远端默认分支 main 用显式 refspec `master:main` 对齐并设 upstream，避免后续 push 分支分裂；`repository` 字段此前已指向该仓 URL，仓名无需再改。私存凭据全仓 `git grep` 零命中，push 内容无明文泄漏。GH_TOKEN/catalog PR/DSH 安装仍未具备，未执行。
+- **R-169**（R209）：实做实证＝①取号 R209 五类齐备；②ls-remote 空 HEAD + RC=0；③API 元数据 200（main/False/size=0）；④remote add SSH 成功；⑤push master->main rc=0（new branch）；⑥本地=远端 HEAD 72d4de3c... MATCH；⑦raw SKILL.md HTTP=200；⑧git grep 凭据零命中。
+- **JR-130**（R209 三问 · 3 轮节点）：①需人工裁定＝是，catalog PR/DSH 安装/是否 publish 新版本属外部授权与取向，非本仓可判；②结论回权威源＝仓存在回 API 元数据、push 成功回 HEAD 比对+raw 内容、泄漏回 git grep，全程实测非推断；③能力边界＝GitHub 网页与 catalog 收录属外部系统，只据响应如实报告，未代提 PR/代装插件/伪称 market 可见。
+- **G2/G8/G5 缺口处置**：本轮 push 显式登记 N-195/M-116/D-104/C-177/R-169 五类，无静默检视。G8（128 未落位 / 5 族提级欠账）与 G5（纠正趋势 recent=82≥prior=7）为长期存量机制欠账，本轮聚焦建仓 push 主线，留专门机制修复轮次，不在中途穿插落位或再纠正一次。
+- **收口（R209）**：用户按推荐名建好 GitHub 公开仓 smallraccoons/software-engineering-cognition（默认 main），本地全量代码经 SSH push 成功（master->main，HEAD 72d4de3 一致，raw SKILL.md 200）。发布链路第一步"建仓+push"闭环；剩余 catalog PR / DSH 安装 / npm 版本更新仍属外部授权，未执行。
