@@ -1278,6 +1278,38 @@
    ],
    "method_by": "cell:CRITERION×REFER→族:载体"
   },
+  "index_audit.py#check_cross_project_reflow": {
+   "desc": "R210 跨项目引用回执 RF：外源认知并入主队列后必须生成目标侧与来源侧双向回执；只有 origin 没有回执等于一次性复制（与 LC 同族：载体在场、消费边没建）",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "scope": "references/harvest-queue.json × archive/.cross-project-receipts.json × peers/<name>/.workbuddy/cross-project-receipts.json",
+   "value": "tuple2",
+   "derived_by": "manual:R210",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check:R210 实测（由 origin/evidence 派生）",
+    "kind_by": "measured:scope_check:R210"
+   },
+   "quantum": "consume",
+   "quantum_by": "machine:R210:外源条目须双向可解析",
+   "consumes": [
+    ".cross-project-receipts.json"
+   ],
+   "consumes_by": "body:常量",
+   "universe_history": [],
+   "born_from": "R210",
+   "born_from_by": "docstring:index_audit",
+   "guard": "unknown:独立执行器（由 gate 汇总调用）",
+   "guard_by": "gate:body",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体"
+  },
   "index_audit.py#check_operators": {
    "desc": "R155 算子载体 OP：索引声明的算子集须覆盖判据实际使用的 cell 值集；operators 曾为 null 而实现已用 6 种关系算子（契约↔实现双源）",
    "cell": [

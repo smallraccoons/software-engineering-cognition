@@ -53,6 +53,10 @@ SRC_SPECS = (
     ("references", (".md",)),
     (os.path.join("archive", "governance"), (".md",)),
     (os.path.join("archive", "cold"), (".md",)),
+    # R210：取号注册表是 collision_scan「未取号写入」的输入；它变了而源哈希没变，
+    # PORT 缓存就会把修好的轮次号继续判红（缓存键窄于对象＝缓存吃掉修复）。
+    # 只收 allocations.jsonl，不收短期 .claim.json（那是存活期状态，不是认知源）。
+    (os.path.join("archive", ".claims"), (".jsonl",)),
 )
 ARCHIVE_ROOT_EXTS = (".json",)
 

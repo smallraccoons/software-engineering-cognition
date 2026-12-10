@@ -322,12 +322,51 @@ def check_domain_meta_ratio(root):
     return errors, warnings, rows
 
 
+# ------------------------------------------------- RF 跨项目引用回执
+def check_cross_project_reflow(root):
+    """RF：外源认知必须有来源可观测的回执（R210 非实例修复）。
+
+    与 LC 同族：收进来 ≠ 回得去。目标侧只有 `origin: external:*` 而来源侧
+    不知道被谁复用，等于一次性复制，不是可审计的共享。只读体检，不写盘。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        import reflow as _rf
+        a = _rf.audit()
+    except Exception as exc:
+        errors.append("跨项目回执 RF 不可执行（%s）：外源引用闭环失效" % exc)
+        rows.append({"item": "RF", "level": "体检位", "doc": "不可执行",
+                     "guard": "fail-closed", "note": str(exc)[:120]})
+        return errors, warnings, rows
+    rows.append({"item": "RF", "level": "体检位",
+                 "doc": "通过" if a["ok"] else "有缺口",
+                 "guard": "WARN（外源引用无双向回执）；不判红（存量为挂账）",
+                 "note": "外源 %d；目标侧缺 %d；来源侧未回流 %d；孤儿 %d" % (
+                     a["external_total"], len(a["missing_target"]),
+                     len(a["missing_source"]), len(a["stale_target"]))})
+    if a["missing_target"]:
+        warnings.append("跨项目回执 RF：目标侧缺 %d 条（例 %s）——"
+                        "收进来了但没生成回执；跑 scripts/reflow.py --apply" %
+                        (len(a["missing_target"]), ", ".join(a["missing_target"][:5])))
+    if a["missing_source"]:
+        warnings.append("跨项目回执 RF：来源侧未回流 %d 条（例 %s）——"
+                        "来源不可观测时，共享退化为一次性复制；"
+                        "peer 可用则 --apply 回写，不可用则保留 absent 待来源上线" %
+                        (len(a["missing_source"]), ", ".join(a["missing_source"][:5])))
+    if a["stale_target"]:
+        warnings.append("跨项目回执 RF：孤儿回执 %d（例 %s）——"
+                        "队列已无对应外源条目，回执须随队列收敛，不得留作假证据" %
+                        (len(a["stale_target"]), ", ".join(map(str, a["stale_target"][:5]))))
+    return errors, warnings, rows
+
+
 # ---------------------------------------------------------------- 汇总
 def check(root):
     e1, w1, r1 = check_landing_consume(root)
     e2, w2, r2 = check_operators(root)
     e3, w3, r3 = check_domain_meta_ratio(root)
-    return e1 + e2 + e3, w1 + w2 + w3, r1 + r2 + r3
+    e4, w4, r4 = check_cross_project_reflow(root)
+    return e1 + e2 + e3 + e4, w1 + w2 + w3 + w4, r1 + r2 + r3 + r4
 
 
 def main():

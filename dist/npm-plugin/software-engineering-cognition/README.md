@@ -2,7 +2,7 @@
 
 工程产物闭环审计与多智能体协作纠偏，作为 DeepSeek Harness plugin 暴露 5 个 MCP 工具。
 
-> 状态：**可打包、协议链自证通过、结构合规**；尚未在无 dsh CLI 的本机环境真装实测，未上架市场。详见文末诚实边界。
+> 状态：**0.1.2 已构建并通过打包自证**（R211：H1 存量三态分档 + G5 等长窗口判定，两处长期存量机制欠账的判据形态修复）；0.1.0 已在 npm 官方源，0.1.1/0.1.2 待 publish。尚未在无 dsh CLI 的本机环境真装实测，未上架 dsh-market。详见文末诚实边界。
 
 ## 它做什么
 
@@ -31,6 +31,7 @@ DSH (cordis)  →  src/index.js   ← ts/index.ts  插件入口（tsc 编译，�
 - **单一真源**：`ts/*.ts` 是手写真源，`src/*.js` 是 tsc 派生（禁手改）；`audit_tarball.py` 的 A3 位在解包后用 tsc 重编译比对哈希，手改 JS 判红。
 - **物理基底**是 Python 脚本，不是 TS 重写的判据——判据体系只有一个真源，TS 侧只做注册与进程生命周期。
 - `python/` 由 `build_plugin.py` 复用本仓 `pack.py` 的引擎清单与脱敏投影构建，零重造文件清单。
+- **跨项目回执 RF**：`python/scripts/reflow.py` 从 `origin`/`evidence` 派生双向回执；目标侧 `python/archive/.cross-project-receipts.json`，来源侧 `<peer>/.workbuddy/cross-project-receipts.json`。`harvest --promote` 自动写回，`harvest --reflow` 补存量；来源不可用时记 `absent`，不伪造 `reflowed`。
 
 ## 安装
 
@@ -59,7 +60,9 @@ python audit_tarball.py <tgz>    # 解包审计：文件齐 / 私存零泄漏 / 
 
 - **未真装 DSH 实测**：本机 dsh CLI 不在 PATH（GUI 应用），cordis/dsh-tools peer 包不在 profile 顶层。已实测的是 tsc 编译、npm pack / 解包审计、bridge→mcp_server 协议链、tools/list/call 协议面——不是 DSH 内的加载与模型触发。TypeScript 已按用户要求本地安装（tsc 5.9.3 + @types/node 22），严格模式编译零错误。
 - **私存零泄漏**：引擎子目录继承 pack.py 脱敏（alias 表、迁移映射不进包），`build_plugin.py --check` 机检。
-- **仓库认知仍挂账**：全量门禁 0 ERR / 90 WARN、H1=122 未落位、5 族提级欠账如实存在，不因打包而清零；MANUAL/META 项不自评已守。
-- **上架**：是否提交市场、用何 scope 名，属人裁定；本包只做到可打包与自证，不宣称能上架。
+- **仓库认知仍挂账**：全量门禁 0 ERR / 95 WARN、H1=128 未落位、5 族提级欠账如实存在，不因打包而清零；MANUAL/META 项不自评已守。
+- **AΩ 机制开关**：`mechanism_enabled=false` 时不产生自主候选，S3 跨源判据为 false；是否授权启用属人裁定，包内不自置 true。
+- **上架**：dsh-market 是抓取型 catalog，非上传投稿。0.1.0 已 publish 到 npm 官方源；0.1.1/0.1.2 待 publish；catalog 条目 PR 与 DSH 真装均未完成，不宣称市场可见。
+- **R211 修复边界**：H1 的 128 条外域存量认知改为带期限的可观测存量（新增/到期才判红），G5 纠正趋势改等长窗口 W=15 判定；两者都是判据形态修复，**存量未清零、G5 实测仍 NOT_DOWN**，如实保留交人工归纳，不伪造达标。
 
 MIT · 承袭 `software-engineering-cognition` 认知底座契约 E1–E5。

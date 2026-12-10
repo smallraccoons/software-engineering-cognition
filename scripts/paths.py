@@ -78,6 +78,9 @@ ENGINE_ARCHIVE_ASSETS = (
     # 直接 FileNotFoundError（PKA 隔离副本实测抓到）；换成空则"装了 skill 目录
     # 是否自动生效"又退回靠 README 散文猜——与 .essence-contract 同类，属 engine。
     ".host-capability.json",
+    # R210：跨项目引用回执。缺了它，外源认知只有「收进来」没有「回得去」，
+    # 多项目共享退化为一次性复制（与 LC 同族：载体在场、消费边缺失）。
+    ".cross-project-receipts.json",
 )
 ENGINE_ARCHIVE = frozenset("archive/" + n for n in ENGINE_ARCHIVE_ASSETS)
 

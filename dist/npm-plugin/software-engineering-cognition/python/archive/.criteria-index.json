@@ -1278,6 +1278,38 @@
    ],
    "method_by": "cell:CRITERION×REFER→族:载体"
   },
+  "index_audit.py#check_cross_project_reflow": {
+   "desc": "R210 跨项目引用回执 RF：外源认知并入主队列后必须生成目标侧与来源侧双向回执；只有 origin 没有回执等于一次性复制（与 LC 同族：载体在场、消费边没建）",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "scope": "references/harvest-queue.json × archive/.cross-project-receipts.json × peers/<name>/.workbuddy/cross-project-receipts.json",
+   "value": "tuple2",
+   "derived_by": "manual:R210",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check:R210 实测（由 origin/evidence 派生）",
+    "kind_by": "measured:scope_check:R210"
+   },
+   "quantum": "consume",
+   "quantum_by": "machine:R210:外源条目须双向可解析",
+   "consumes": [
+    ".cross-project-receipts.json"
+   ],
+   "consumes_by": "body:常量",
+   "universe_history": [],
+   "born_from": "R210",
+   "born_from_by": "docstring:index_audit",
+   "guard": "unknown:独立执行器（由 gate 汇总调用）",
+   "guard_by": "gate:body",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体"
+  },
   "index_audit.py#check_operators": {
    "desc": "R155 算子载体 OP：索引声明的算子集须覆盖判据实际使用的 cell 值集；operators 曾为 null 而实现已用 6 种关系算子（契约↔实现双源）",
    "cell": [
@@ -3123,6 +3155,68 @@
     "engine"
    ],
    "born_from": "R191",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体"
+  },
+  "check_host_capability": {
+   "alias": "check_host_capability",
+   "desc": "宿主能力边界判据：claim=auto/passive/adapter 三态声明须与 hook/证据结构自洽（auto 必须 hook=wired+文件+事件；passive 必须 hook=absent+trigger 明示；adapter 必须 verify 指向派生器）；只判声明-证据一致性，运行时真伪属 MANUAL；unverified 如实回显不冒充已验",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "archive/.host-capability.json 的 hosts 三态声明；只判结构自洽，不判宿主是否真生效",
+   "value": "tuple3",
+   "derived_by": "R189",
+   "universe": {
+    "kind": "delegated",
+    "role": "required",
+    "why": "宿主清单由 host_capability.audit 从 config 源派生；无宿主即报缺口，不以零条目判通过",
+    "delegated_by": "host_capability.audit"
+   },
+   "applies_to": [
+    "engine"
+   ],
+   "born_from": "R197",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体"
+  },
+  "check_host_sync": {
+   "alias": "check_host_sync",
+   "desc": "多宿主同步判据：源侧知识闭包完整性——SKILL.md 内部引用按前缀口径可解析、入口脚本在场、config 真相源在场；外部 peer 依赖不判悬空；跨宿主对账走命令行不进 gate（隔离副本无其它宿主）；只判源可投影性，运行时同步属 MANUAL",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "SKILL.md 的 references 引用闭包 + 入口脚本 + config 真相源；不判其它宿主安装点",
+   "value": "tuple3",
+   "derived_by": "R189",
+   "universe": {
+    "kind": "delegated",
+    "role": "required",
+    "why": "闭包完整性由 host_sync.source_closure_audit 从源侧派生；无引用无入口脚本即报缺口，不以零条目判通过",
+    "delegated_by": "host_sync.source_closure_audit"
+   },
+   "applies_to": [
+    "engine"
+   ],
+   "born_from": "R198",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",

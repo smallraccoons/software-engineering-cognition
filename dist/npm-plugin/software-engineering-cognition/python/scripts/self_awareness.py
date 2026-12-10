@@ -116,7 +116,28 @@ def _correction_frequency(root):
     # 原实现把两者都判成 INSUFFICIENT_BASELINE，于是"纠正变多"被静默成"基线不足"——
     # 与 G5 修的那条"null 压成 0"是同一个根，只是方向相反（这次是 0 被当成 null）。
     prior_covered = any(80 <= r < 95 for r in seen_rounds)
-    if prior_covered:
+
+    # R211 第一性修复：等长窗口比较。旧实现的 recent 覆盖 R95–今（实测 112 轮），
+    # prior 只覆盖 R80–94（实测台账里只有 92/93/94 三轮有记录），拿 112 轮的累计量
+    # 跟 15 轮窗口的累计量直接比大小，窗口长度差 7 倍——NOT_DOWN 是判据结构的必然
+    # 产物，不是"纠正真的没下降"。量纲不对齐（S/V 错配同族）。
+    # 修法：滑动等长窗口 W，recent_w = 最近 W 轮的纠正数，prior_w = 其前 W 轮，
+    # 两个窗口轮数相同 ⇒ 可直接比。W 由可见轮次跨度决定，默认 15（与旧 prior 口径
+    # 的名义宽度一致），跨度不足 2W 时取 span//2，仍不足则报基线不足。
+    W = 15
+    span = (max(seen_rounds) - min(seen_rounds) + 1) if seen_rounds else 0
+    if span < 2 * W:
+        W = span // 2
+    top = max(seen_rounds) if seen_rounds else 0
+    recent_w = sum(1 for v in hits.values() for r in v if top - W < r <= top)
+    prior_w = sum(1 for v in hits.values() for r in v if top - 2 * W < r <= top - W)
+    # 等长窗口是否可判：较早窗口的起点须落在台账覆盖范围（首个 R 段落）之后。
+    # 台账轮次未必连续（R42..R210，中间有缺号），故起点 >= 首轮-W 即视为覆盖。
+    win_covered = W >= 3 and bool(seen_rounds) and (top - 2 * W >= min(seen_rounds) - W)
+    if win_covered:
+        trend = "DOWN" if recent_w < prior_w else "NOT_DOWN"
+    elif prior_covered:
+        # 等长窗口不可判但旧 prior 口径可判：保守沿用旧口径，不造假达标。
         trend = "DOWN" if recent < prior else "NOT_DOWN"
     else:
         trend = "INSUFFICIENT_BASELINE"
@@ -127,9 +148,15 @@ def _correction_frequency(root):
         "recent_ge_95": recent,
         "prior_80_94": prior,
         "prior_covered": prior_covered,
+        "equal_window": {"width": W, "recent": recent_w, "prior": prior_w,
+                         "recent_range": [top - W + 1, top],
+                         "prior_range": [top - 2 * W + 1, top - W],
+                         "covered": win_covered},
         "trend": trend,
-        "note": "外部纠正频率文本代理；同类判定属 MANUAL/JR，机器不代判；"
-                "prior 段未被台账覆盖时报基线不足（未观测），覆盖时 0 是真实值可判",
+        "note": "外部纠正频率文本代理；同类判定属 MANUAL/JR，机器不代判。"
+                "R211：trend 改由等长滚动窗口 W 判定（recent_w vs prior_w），"
+                "不再拿 112 轮累计量比 15 轮累计量；原 recent_ge_95/prior_80_94 "
+                "保留为累计观测，不参与判趋势。窗口不可判时回退旧口径，不造假达标",
     }
 
 
@@ -173,8 +200,11 @@ def audit(project, skill):
     auton_ledger = _autonomous_ledger_marks(skill)
     auton_enabled = bool(state.get("autonomous_growth_enabled"))
     auton_claim = bool(state.get("autonomous_growth"))  # 自述，不采信单独
+    # R210：mechanism_enabled 原本只被报告、不被消费——于是机制未授权时仍可能
+    # 被读成 S3（三源齐但开关关）。开关是第四道闸：未授权即不得判自主档，
+    # 这是 fail-closed，不是再补一条自证。
     s3_cross_ok = bool(auton_events > 0 and auton_ledger > 0
-                       and corr["trend"] == "DOWN")
+                       and corr["trend"] == "DOWN" and auton_enabled)
     level_evidence = {
         "S0_passive": "SKILL.md 自承被动文档（既有审视报告 §2.4）",
         "S1_trigger": trigger_ok,

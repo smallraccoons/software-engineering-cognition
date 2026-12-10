@@ -124,16 +124,36 @@ def probe(project, skill, gate_json=None):
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import harvest as _hv
         _h = _hv.run(str(project))
-        if _h['open'] or _h['escalation_debt'] or _h['bad_pointer']:
+        # R211 第一性修复：H1 存量（128 条外域实践认知）此前无基线无期限，
+        # 每轮当活跃缺口重放——永久告警=告警失效。现与 H2/H6 同构：
+        #   · open_split.red  = 新增未落位 或 存量到期 ⇒ 才判缺口；
+        #   · 存量带期限不重放，但仍进 observations（可见、不消失，守 M6）；
+        #   · bad_pointer 恒红（指针不可解析是当场缺陷，不是存量）；
+        #   · escalation_debt 用其 split.red（新增族/到期），不用裸存量。
+        _osp = _h.get('open_split') or {}
+        _esc = _h.get('escalation') or {}
+        _h1_red = bool(_osp.get('red'))
+        _esc_red = bool(_esc.get('red'))
+        if _h1_red or _esc_red or _h['bad_pointer']:
             gaps.append({"id": "G8_COGNITION_UNLANDED", "severity": "medium",
-                         "evidence": "未落位 %d 条（可定域 %d / 定域不可判 %d）"
-                                     " / 同族提级欠账 %d 族 / 落位指针不可解析 %d 条"
-                                     % (_h['open'],
-                                        (_h.get('h1_split') or {}).get('scoped', 0),
-                                        (_h.get('h1_split') or {}).get('noscope', 0),
-                                        len(_h['escalation_debt']),
+                         "evidence": "未落位新增 %d 条(存量 %d/%d 带期限 %s，到期=%s)"
+                                     " / 同族提级新增 %d 族(存量 %d)"
+                                     " / 落位指针不可解析 %d 条"
+                                     % (_osp.get('new_n', _h['open']),
+                                        _osp.get('total', _h['open']),
+                                        _osp.get('baseline_n', 0),
+                                        _osp.get('deadline', '-'),
+                                        _osp.get('expired', False),
+                                        len(_esc.get('new', [])),
+                                        len(_esc.get('baseline', [])),
                                         len(_h['bad_pointer'])),
-                         "action": "harvest.py --land <id> --to rule:<母规则>|sample:<节点>|doc:<文件>#<节>|waive:<理由>"})
+                         "action": "harvest.py --land <id> --to rule:<母规则>|sample:<节点>|doc:<文件>#<节>|waive:<理由>"
+                                   "；存量按期限归纳建律，到期即全量判红"})
+        elif _osp.get('total'):
+            observations.append(
+                "G8 存量 %d 条未落位（新增 0 / 期限 %s / 未到期）：外域实践认知待归纳建律，"
+                "非本轮新增缺口，不占缺陷槽位（R211）"
+                % (_osp.get('total', 0), _osp.get('deadline', '-')))
     except Exception as _e:
         observations.append("G8 不可执行：%s" % str(_e)[:70])
 
@@ -155,17 +175,23 @@ def probe(project, skill, gate_json=None):
         from self_awareness import audit as _sa
         sa = _sa(str(project), str(skill))
         trend = sa["correction_frequency"]["trend"]
+        _ew = sa["correction_frequency"].get("equal_window") or {}
         if trend == "NOT_DOWN":
             gaps.append({"id": "G5_CORRECTION_TREND", "severity": "medium",
-                         "evidence": "AΩ 同类纠正未下降（recent=%s ≥ prior=%s）" % (
+                         "evidence": "AΩ 同类纠正未下降（等长窗口 W=%s：recent=%s ≥ prior=%s，"
+                                     "区间 %s vs %s；累计 recent=%s/prior=%s 仅观测）" % (
+                             _ew.get("width", "?"), _ew.get("recent", "?"),
+                             _ew.get("prior", "?"), _ew.get("recent_range", "?"),
+                             _ew.get("prior_range", "?"),
                              sa["correction_frequency"]["recent_ge_95"],
                              sa["correction_frequency"]["prior_80_94"]),
                          "action": "定位复发母题，做机制修复而非再纠正一次"})
         elif trend == "INSUFFICIENT_BASELINE":
             observations.append(
-                "G5 纠正频率不可判：prior 段（80–94 轮）不在台账内（轮转已迁走），"
-                "recent=%s。数据不足不是缺陷，不判趋势、不报 DOWN"
-                % sa["correction_frequency"]["recent_ge_95"])
+                "G5 纠正频率不可判：等长窗口覆盖不足（台账可见轮次不足以切两个等长窗口），"
+                "累计 recent=%s/prior=%s。数据不足不是缺陷，不判趋势、不报 DOWN"
+                % (sa["correction_frequency"]["recent_ge_95"],
+                   sa["correction_frequency"]["prior_80_94"]))
     except Exception as e:
         gaps.append({"id": "G5_PROBE_ERROR", "severity": "low",
                      "evidence": "纠正频率探针异常 %s" % str(e)[:60],

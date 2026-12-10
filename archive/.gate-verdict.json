@@ -1,13 +1,13 @@
 {
-  "source_hash": "52885cfb9a4ae7e5776a293a45959be87b70be00b3cd23eb269bd2700cfddae9",
-  "n_sources": 176,
+  "source_hash": "e447aa665d301cbbf6516e317363ff1b28a13e687b14d040cb957e92faac1723",
+  "n_sources": 179,
   "status": "PASS",
-  "at": "2026-12-10 15:47:39",
+  "at": "2026-12-10 16:32:04",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 91,
-  "n_matrix": 99,
-  "elapsed_ms": 132646,
+  "n_warn": 96,
+  "n_matrix": 100,
+  "elapsed_ms": 87459,
   "errs": [],
   "warns": [
     {
@@ -16,9 +16,9 @@
       "m": "JQ：2 条判据的量是**存在性**且未说明为何够用（例 ledger_append.py#check_attribution, check_mechanism_map）——存在性证明不了结构完整性，须补 why_existence_ok 或升量纲"
     },
     {
-      "h": "3d964a7ca007",
+      "h": "3181c06fa596",
       "k": "JQ：# 条判据量不可机判（unknown，占 #%）——须人工定，不得当已声明",
-      "m": "JQ：27 条判据量不可机判（unknown，占 32%）——须人工定，不得当已声明"
+      "m": "JQ：27 条判据量不可机判（unknown，占 31%）——须人工定，不得当已声明"
     },
     {
       "h": "36892fb3171b",
@@ -31,14 +31,14 @@
       "m": "MM 已登记召回缺口 1 条（例 上下文窗口爆了）——语义跨度大/别名薄，报数不判红（判红会逼人删 case）"
     },
     {
-      "h": "a8a8ef23b29a",
+      "h": "b6b4f761e102",
       "k": "XD 存量 # 条无造前查凭据（不追溯：当时查没查无从复算；新条目自 R# 起强制）",
-      "m": "XD 存量 99 条无造前查凭据（不追溯：当时查没查无从复算；新条目自 R158 起强制）"
+      "m": "XD 存量 100 条无造前查凭据（不追溯：当时查没查无从复算；新条目自 R158 起强制）"
     },
     {
-      "h": "6980fb01b2a7",
+      "h": "2959dd5414d2",
       "k": "LL 判据侧 #/# 条无认知链接——**此量已分判**：consumption（判据落到哪个机制族）由 ML 计，provenance（判据源于哪轮缺陷）由 OI 计；本行只报 cog↔criterion 一条边，不得与二者合成一个数",
-      "m": "LL 判据侧 72/85 条无认知链接——**此量已分判**：consumption（判据落到哪个机制族）由 ML 计，provenance（判据源于哪轮缺陷）由 OI 计；本行只报 cog↔criterion 一条边，不得与二者合成一个数"
+      "m": "LL 判据侧 73/86 条无认知链接——**此量已分判**：consumption（判据落到哪个机制族）由 ML 计，provenance（判据源于哪轮缺陷）由 OI 计；本行只报 cog↔criterion 一条边，不得与二者合成一个数"
     },
     {
       "h": "0c38bc65c9ab",
@@ -66,19 +66,19 @@
       "m": "WO 存量真相源无写入器 1 个：scripts/.gate-status.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定"
     },
     {
-      "h": "b84c35286566",
-      "k": "WO 无门禁读取 # 源：archive/.closure-domains.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.game-mi",
-      "m": "WO 无门禁读取 14 源：archive/.closure-domains.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.game-migration-map.json（填了没人核：记账不核账）"
+      "h": "30a7b08f5c3e",
+      "k": "WO 无门禁读取 # 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.fa",
+      "m": "WO 无门禁读取 15 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json（填了没人核：记账不核账）"
     },
     {
-      "h": "ff99973cfde1",
-      "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-s",
-      "m": "WO 未声明必填字段 10 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-spec.json（进了入口也填不全）"
+      "h": "41aba0b1e6a2",
+      "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.essence-contract.json, arch",
+      "m": "WO 未声明必填字段 11 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.essence-contract.json, archive/.family-gaps.json（进了入口也填不全）"
     },
     {
-      "h": "eb015b6bdae2",
+      "h": "d88df9dcfb85",
       "k": "WO 未声明角色 # 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
-      "m": "WO 未声明角色 5 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
+      "m": "WO 未声明角色 6 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
     },
     {
       "h": "b6554f2a52ad",
@@ -96,14 +96,14 @@
       "m": "ML 成员不足 3/14 族：家族上限(0), 分段预算(1), 生成器派生(1)（「有机制」只是表的自述）"
     },
     {
-      "h": "ef1dc36520cc",
+      "h": "f9ab0adaad52",
       "k": "ML 判据覆盖率 #/#＝#%：未归属 # 条按格聚合 Top# [('CRITERION×CONTAIN', #), ('CRITERION×JUDGE', #), ('CRITERION×REFER', #)]——裁定动作是「收成员」，",
-      "m": "ML 判据覆盖率 46/85＝54.1%：未归属 39 条按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 5)]——裁定动作是「收成员」，不是「给格起名」"
+      "m": "ML 判据覆盖率 46/86＝53.5%：未归属 40 条按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 6)]——裁定动作是「收成员」，不是「给格起名」"
     },
     {
-      "h": "94ab02e9d6a4",
+      "h": "2c489af73a58",
       "k": "OI 判据无出处 #/# 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint",
-      "m": "OI 判据无出处 41/85 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint_reviews']——判据不会凭空产生，每条都源于某次缺陷；无出处的判据无"
+      "m": "OI 判据无出处 41/86 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint_reviews']——判据不会凭空产生，每条都源于某次缺陷；无出处的判据无"
     },
     {
       "h": "90165e09777a",
@@ -111,9 +111,9 @@
       "m": "DS 无知识态派发目标：跨宿主分发边未接线（报未部署，不判红）"
     },
     {
-      "h": "c883b0bb6bd4",
+      "h": "c1ee5495e188",
       "k": "MA 未归属判据 #/# 条（#%）：按格聚合 Top# [('CRITERION×CONTAIN', #), ('CRITERION×JUDGE', #), ('CRITERION×REFER', #)]——裁定对象是「判据→族」，动作是",
-      "m": "MA 未归属判据 39/85 条（45.9%）：按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 5)]——裁定对象是「判据→族」，动作是收成员或判 infra，不是给格起名"
+      "m": "MA 未归属判据 40/86 条（46.5%）：按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 6)]——裁定对象是「判据→族」，动作是收成员或判 infra，不是给格起名"
     },
     {
       "h": "b37c1d0553ad",
@@ -156,9 +156,9 @@
       "m": "前置预算：REF 201541 B > 160000 B（余量 -0.77% < 20.0%）→ 应触发轮转执行器；不等 200000 B 软线 WARN。按七要素裁定边界，机器只迁不判，保留轮数与阈值由 R2 裁定。"
     },
     {
-      "h": "29d5e8740e62",
+      "h": "086e581d980a",
       "k": "载荷余量（A# 余量律·SKILL.md）：H=#% < #%，余 # B，可写约 # 条最小判据；建议下一轮执行下沉而非继续追加。",
-      "m": "载荷余量（A6 余量律·SKILL.md）：H=12.07% < 20.0%，余 2415 B，可写约 4 条最小判据；建议下一轮执行下沉而非继续追加。"
+      "m": "载荷余量（A6 余量律·SKILL.md）：H=9.65% < 20.0%，余 1930 B，可写约 3 条最小判据；建议下一轮执行下沉而非继续追加。"
     },
     {
       "h": "6ad2a13c4b8d",
@@ -166,9 +166,14 @@
       "m": "并发同号体检位：2 处同号异主题（append-only 未丢行，但轮次号唯一定位失效；G31 硬门禁待 R2）"
     },
     {
-      "h": "49d94713934d",
-      "k": "治理账本链锚断裂（R# 链判据）：growth-ledger.md 前缀 sha 与链锚不符（自最后一次追加后被改写）",
-      "m": "治理账本链锚断裂（R153 链判据）：growth-ledger.md 前缀 sha 与链锚不符（自最后一次追加后被改写）"
+      "h": "52217b03cc39",
+      "k": "治理账本完整性：链锚覆盖 # B（# 条），genesis 之前 # B 未被链覆盖（UNPROVEN，不冒充已校验）",
+      "m": "治理账本完整性：链锚覆盖 590836 B（47 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
+    },
+    {
+      "h": "713d6ec60575",
+      "k": "治理账本历史回滚：growth-ledger.md 链锚长度倒退 #<#（历史上发生过回滚重写）——链锚已记录，当前末条自洽",
+      "m": "治理账本历史回滚：growth-ledger.md 链锚长度倒退 242442<246665（历史上发生过回滚重写）——链锚已记录，当前末条自洽"
     },
     {
       "h": "29f59d0d9aeb",
@@ -206,9 +211,9 @@
       "m": "寻址律：2 处已挂账（须有期限，逾期判红）"
     },
     {
-      "h": "c2e2245ca9c9",
+      "h": "379a23193d6d",
       "k": "容量治理台账过期：最后一条 #-#-#T#:#:# 距今 # h（控制器未按轮运行）",
-      "m": "容量治理台账过期：最后一条 2026-12-08T18:20:31 距今 45.4 h（控制器未按轮运行）"
+      "m": "容量治理台账过期：最后一条 2026-12-08T18:20:31 距今 46.2 h（控制器未按轮运行）"
     },
     {
       "h": "582ca3a64754",
@@ -261,6 +266,11 @@
       "m": "声称会判红、本体无守卫也无委托 5 条（红形态须人工定位）：check_host_sync, check_scope, check_signal_consumption, check_transition_edges, cogledger.py#check_scope"
     },
     {
+      "h": "3bb6f099c17c",
+      "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
+      "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
+    },
+    {
       "h": "3d52975a0891",
       "k": "净增长为正：references 相邻两轮 +# B（#-#-#T#:#:# 实测 # → 当前 #）——单次处置治不了增长过程，须改产生层",
       "m": "净增长为正：references 相邻两轮 +42238 B（2026-12-08T18:20:31 实测 159303 → 当前 201541）——单次处置治不了增长过程，须改产生层"
@@ -294,6 +304,11 @@
       "h": "2ac4d778e780",
       "k": "射程自检[R#b] check_specimens（依据=delegated）：委托落空：specimens#src_hash 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明",
       "m": "射程自检[R3b] check_specimens（依据=delegated）：委托落空：specimens#src_hash 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明"
+    },
+    {
+      "h": "e5acfe1643fd",
+      "k": "射程自检[R#] index_audit.py#check_cross_project_reflow（依据=delegated）：声明 universe.kind=derived 与实测不符（实测 delegated,param）——声明不",
+      "m": "射程自检[R6] index_audit.py#check_cross_project_reflow（依据=delegated）：声明 universe.kind=derived 与实测不符（实测 delegated,param）——声明不得独立于机检"
     },
     {
       "h": "a06ed1298ec7",
@@ -446,6 +461,16 @@
       "m": "静默吞异常：_read L1941（return ''）—— 未留痕，须逐条定性"
     },
     {
+      "h": "9bf11b3d4574",
+      "k": "回归集缩水：# 条**为修缺陷而生**的判据无负例样本（单调性无载体）：['index_audit.py#check_cross_project_reflow']",
+      "m": "回归集缩水：1 条**为修缺陷而生**的判据无负例样本（单调性无载体）：['index_audit.py#check_cross_project_reflow']"
+    },
+    {
+      "h": "97cb485aded1",
+      "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
+      "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
+    },
+    {
       "h": "7360b38fb1fd",
       "k": "落位消费边 LC：机制位无着落 # 条（例 H-# H-# H-# H-# H-#）——不变量只沉淀不执行＝不可证伪；另有 # 条已定待建律（pending-rule，见 H#），它们仍算未判据化、不算散文",
       "m": "落位消费边 LC：机制位无着落 68 条（例 H-0006, H-0008, H-0010, H-0012, H-0014）——不变量只沉淀不执行＝不可证伪；另有 69 条已定待建律（pending-rule，见 H7），它们仍算未判据化、不算散文"
@@ -467,10 +492,10 @@
     }
   ],
   "prev": {
-    "source_hash": "30b0121b77e87b09079c6f5927b376cefdfc55f314380c6a6ebbf87778b2ea84",
+    "source_hash": "289a422a34beb3ec59fd93ecc8c0cd5acf4a0be2ab8c39d94a648faffb33ccb4",
     "status": "PASS",
-    "at": "2026-12-10 15:33:40",
-    "n_warn": 91,
+    "at": "2026-12-10 16:28:23",
+    "n_warn": 95,
     "warns": [
       {
         "h": "6635fd1bb580",
@@ -478,9 +503,9 @@
         "m": "JQ：2 条判据的量是**存在性**且未说明为何够用（例 ledger_append.py#check_attribution, check_mechanism_map）——存在性证明不了结构完整性，须补 why_existence_ok 或升量纲"
       },
       {
-        "h": "3d964a7ca007",
+        "h": "3181c06fa596",
         "k": "JQ：# 条判据量不可机判（unknown，占 #%）——须人工定，不得当已声明",
-        "m": "JQ：27 条判据量不可机判（unknown，占 32%）——须人工定，不得当已声明"
+        "m": "JQ：27 条判据量不可机判（unknown，占 31%）——须人工定，不得当已声明"
       },
       {
         "h": "36892fb3171b",
@@ -493,14 +518,14 @@
         "m": "MM 已登记召回缺口 1 条（例 上下文窗口爆了）——语义跨度大/别名薄，报数不判红（判红会逼人删 case）"
       },
       {
-        "h": "a8a8ef23b29a",
+        "h": "b6b4f761e102",
         "k": "XD 存量 # 条无造前查凭据（不追溯：当时查没查无从复算；新条目自 R# 起强制）",
-        "m": "XD 存量 99 条无造前查凭据（不追溯：当时查没查无从复算；新条目自 R158 起强制）"
+        "m": "XD 存量 100 条无造前查凭据（不追溯：当时查没查无从复算；新条目自 R158 起强制）"
       },
       {
-        "h": "6980fb01b2a7",
+        "h": "2959dd5414d2",
         "k": "LL 判据侧 #/# 条无认知链接——**此量已分判**：consumption（判据落到哪个机制族）由 ML 计，provenance（判据源于哪轮缺陷）由 OI 计；本行只报 cog↔criterion 一条边，不得与二者合成一个数",
-        "m": "LL 判据侧 72/85 条无认知链接——**此量已分判**：consumption（判据落到哪个机制族）由 ML 计，provenance（判据源于哪轮缺陷）由 OI 计；本行只报 cog↔criterion 一条边，不得与二者合成一个数"
+        "m": "LL 判据侧 73/86 条无认知链接——**此量已分判**：consumption（判据落到哪个机制族）由 ML 计，provenance（判据源于哪轮缺陷）由 OI 计；本行只报 cog↔criterion 一条边，不得与二者合成一个数"
       },
       {
         "h": "0c38bc65c9ab",
@@ -528,19 +553,19 @@
         "m": "WO 存量真相源无写入器 1 个：scripts/.gate-status.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定"
       },
       {
-        "h": "b84c35286566",
-        "k": "WO 无门禁读取 # 源：archive/.closure-domains.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.game-mi",
-        "m": "WO 无门禁读取 14 源：archive/.closure-domains.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.game-migration-map.json（填了没人核：记账不核账）"
+        "h": "30a7b08f5c3e",
+        "k": "WO 无门禁读取 # 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.fa",
+        "m": "WO 无门禁读取 15 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json（填了没人核：记账不核账）"
       },
       {
-        "h": "ff99973cfde1",
-        "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-s",
-        "m": "WO 未声明必填字段 10 源：archive/.closure-domains.json, archive/.essence-contract.json, archive/.family-gaps.json, archive/.gate-spec.json（进了入口也填不全）"
+        "h": "41aba0b1e6a2",
+        "k": "WO 未声明必填字段 # 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.essence-contract.json, arch",
+        "m": "WO 未声明必填字段 11 源：archive/.closure-domains.json, archive/.cross-project-receipts.json, archive/.essence-contract.json, archive/.family-gaps.json（进了入口也填不全）"
       },
       {
-        "h": "eb015b6bdae2",
+        "h": "d88df9dcfb85",
         "k": "WO 未声明角色 # 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
-        "m": "WO 未声明角色 5 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
+        "m": "WO 未声明角色 6 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
       },
       {
         "h": "b6554f2a52ad",
@@ -558,14 +583,14 @@
         "m": "ML 成员不足 3/14 族：家族上限(0), 分段预算(1), 生成器派生(1)（「有机制」只是表的自述）"
       },
       {
-        "h": "ef1dc36520cc",
+        "h": "f9ab0adaad52",
         "k": "ML 判据覆盖率 #/#＝#%：未归属 # 条按格聚合 Top# [('CRITERION×CONTAIN', #), ('CRITERION×JUDGE', #), ('CRITERION×REFER', #)]——裁定动作是「收成员」，",
-        "m": "ML 判据覆盖率 46/85＝54.1%：未归属 39 条按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 5)]——裁定动作是「收成员」，不是「给格起名」"
+        "m": "ML 判据覆盖率 46/86＝53.5%：未归属 40 条按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 6)]——裁定动作是「收成员」，不是「给格起名」"
       },
       {
-        "h": "94ab02e9d6a4",
+        "h": "2c489af73a58",
         "k": "OI 判据无出处 #/# 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint",
-        "m": "OI 判据无出处 41/85 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint_reviews']——判据不会凭空产生，每条都源于某次缺陷；无出处的判据无"
+        "m": "OI 判据无出处 41/86 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint_reviews']——判据不会凭空产生，每条都源于某次缺陷；无出处的判据无"
       },
       {
         "h": "90165e09777a",
@@ -573,9 +598,9 @@
         "m": "DS 无知识态派发目标：跨宿主分发边未接线（报未部署，不判红）"
       },
       {
-        "h": "c883b0bb6bd4",
+        "h": "c1ee5495e188",
         "k": "MA 未归属判据 #/# 条（#%）：按格聚合 Top# [('CRITERION×CONTAIN', #), ('CRITERION×JUDGE', #), ('CRITERION×REFER', #)]——裁定对象是「判据→族」，动作是",
-        "m": "MA 未归属判据 39/85 条（45.9%）：按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 5)]——裁定对象是「判据→族」，动作是收成员或判 infra，不是给格起名"
+        "m": "MA 未归属判据 40/86 条（46.5%）：按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 6)]——裁定对象是「判据→族」，动作是收成员或判 infra，不是给格起名"
       },
       {
         "h": "b37c1d0553ad",
@@ -618,9 +643,9 @@
         "m": "前置预算：REF 201541 B > 160000 B（余量 -0.77% < 20.0%）→ 应触发轮转执行器；不等 200000 B 软线 WARN。按七要素裁定边界，机器只迁不判，保留轮数与阈值由 R2 裁定。"
       },
       {
-        "h": "29d5e8740e62",
+        "h": "086e581d980a",
         "k": "载荷余量（A# 余量律·SKILL.md）：H=#% < #%，余 # B，可写约 # 条最小判据；建议下一轮执行下沉而非继续追加。",
-        "m": "载荷余量（A6 余量律·SKILL.md）：H=12.07% < 20.0%，余 2415 B，可写约 4 条最小判据；建议下一轮执行下沉而非继续追加。"
+        "m": "载荷余量（A6 余量律·SKILL.md）：H=9.65% < 20.0%，余 1930 B，可写约 3 条最小判据；建议下一轮执行下沉而非继续追加。"
       },
       {
         "h": "6ad2a13c4b8d",
@@ -668,9 +693,9 @@
         "m": "寻址律：2 处已挂账（须有期限，逾期判红）"
       },
       {
-        "h": "bbb37db09b04",
+        "h": "20612f79ae22",
         "k": "容量治理台账过期：最后一条 #-#-#T#:#:# 距今 # h（控制器未按轮运行）",
-        "m": "容量治理台账过期：最后一条 2026-12-08T18:20:31 距今 45.2 h（控制器未按轮运行）"
+        "m": "容量治理台账过期：最后一条 2026-12-08T18:20:31 距今 46.1 h（控制器未按轮运行）"
       },
       {
         "h": "582ca3a64754",
@@ -723,6 +748,11 @@
         "m": "声称会判红、本体无守卫也无委托 5 条（红形态须人工定位）：check_host_sync, check_scope, check_signal_consumption, check_transition_edges, cogledger.py#check_scope"
       },
       {
+        "h": "3bb6f099c17c",
+        "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
+        "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
+      },
+      {
         "h": "3d52975a0891",
         "k": "净增长为正：references 相邻两轮 +# B（#-#-#T#:#:# 实测 # → 当前 #）——单次处置治不了增长过程，须改产生层",
         "m": "净增长为正：references 相邻两轮 +42238 B（2026-12-08T18:20:31 实测 159303 → 当前 201541）——单次处置治不了增长过程，须改产生层"
@@ -756,6 +786,11 @@
         "h": "2ac4d778e780",
         "k": "射程自检[R#b] check_specimens（依据=delegated）：委托落空：specimens#src_hash 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明",
         "m": "射程自检[R3b] check_specimens（依据=delegated）：委托落空：specimens#src_hash 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明"
+      },
+      {
+        "h": "e5acfe1643fd",
+        "k": "射程自检[R#] index_audit.py#check_cross_project_reflow（依据=delegated）：声明 universe.kind=derived 与实测不符（实测 delegated,param）——声明不",
+        "m": "射程自检[R6] index_audit.py#check_cross_project_reflow（依据=delegated）：声明 universe.kind=derived 与实测不符（实测 delegated,param）——声明不得独立于机检"
       },
       {
         "h": "a06ed1298ec7",
@@ -906,6 +941,16 @@
         "h": "12d1a9a144ba",
         "k": "静默吞异常：_read L#（return ''）—— 未留痕，须逐条定性",
         "m": "静默吞异常：_read L1941（return ''）—— 未留痕，须逐条定性"
+      },
+      {
+        "h": "9bf11b3d4574",
+        "k": "回归集缩水：# 条**为修缺陷而生**的判据无负例样本（单调性无载体）：['index_audit.py#check_cross_project_reflow']",
+        "m": "回归集缩水：1 条**为修缺陷而生**的判据无负例样本（单调性无载体）：['index_audit.py#check_cross_project_reflow']"
+      },
+      {
+        "h": "97cb485aded1",
+        "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
+        "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
       },
       {
         "h": "7360b38fb1fd",

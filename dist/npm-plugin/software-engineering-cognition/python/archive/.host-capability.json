@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "_why": "宿主能力边界的单一真相源（R197）。反馈 opencode 实测暴露的缺口：README 只写'实测列得出/字段解析正确'，未声明'hook 仅 WorkBuddy 挂载、opencode 是被动 skill、需模型主动 skill() 加载'。结果使用者把'装了 skill 目录'误当'认知自动生效'。config 角色＝人写禁程序改（能力边界是事实裁定，不是可派生量）；程序只读它做声明-证据对账，不得自动修改声明。",
+  "_law": "每个宿主须声明 load/hook/claim 三态与可机检证据；claim=auto 必须有 hook 证据文件，claim=passive 必须明确触发方式，claim=adapter 必须指向派生器。声明与证据不符→体检位报红，不以文档散文代替证据。此源只管'宿主接线能力'，不管判据数量/未落位账（那是 ML/HC 的量纲）。",
+  "hosts": {
+    "workbuddy": {
+      "load": "native-skill-dir",
+      "hook": "wired",
+      "hook_files": [".workbuddy/settings.json"],
+      "hook_events": ["SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse", "Stop"],
+      "claim": "auto",
+      "trigger": "hook_adapter.py 由 5 事件调用；会话开始自动注入",
+      "evidence": "项目侧 .workbuddy/settings.json 含 hook_adapter 入口；self_awareness 的 trigger 层读 cognition-signals.json",
+      "verify_cmd": "python scripts/self_awareness.py --project <proj> --skill <skill>"
+    },
+    "opencode": {
+      "load": "skill-path",
+      "hook": "absent",
+      "hook_files": [],
+      "hook_events": [],
+      "claim": "passive",
+      "trigger": "模型主动调用 skill() 才装载；无 hook 自动注入",
+      "evidence": "~/.config/opencode/ 无对应 plugin；本机实测 skill.list 8→9 仅证明'列得出/字段解析'",
+      "verify_cmd": "opencode api skill.list",
+      "unverified": "模型按 name 触发后正确执行脚本——本机未做完整闭环实测"
+    },
+    "deepseek-harness": {
+      "load": "derived-skill-dir",
+      "hook": "absent",
+      "hook_files": [],
+      "hook_events": [],
+      "claim": "adapter",
+      "trigger": "经 dsh_skill_adapter.py 派生；frontmatter 按 DSH 规范改写，非原生拷贝",
+      "evidence": "目标目录 SKILL.md 哈希与源不同（frontmatter 派生）；--verify-only 检漂移",
+      "verify_cmd": "python scripts/dsh_skill_adapter.py --verify-only",
+      "unverified": "DSH 内模型触发与工具注册未实测；peerDependencies 不在本机 profile 顶层"
+    }
+  }
+}

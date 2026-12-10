@@ -2225,3 +2225,27 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **JR-130**（R209 三问 · 3 轮节点）：①需人工裁定＝是，catalog PR/DSH 安装/是否 publish 新版本属外部授权与取向，非本仓可判；②结论回权威源＝仓存在回 API 元数据、push 成功回 HEAD 比对+raw 内容、泄漏回 git grep，全程实测非推断；③能力边界＝GitHub 网页与 catalog 收录属外部系统，只据响应如实报告，未代提 PR/代装插件/伪称 market 可见。
 - **G2/G8/G5 缺口处置**：本轮 push 显式登记 N-195/M-116/D-104/C-177/R-169 五类，无静默检视。G8（128 未落位 / 5 族提级欠账）与 G5（纠正趋势 recent=82≥prior=7）为长期存量机制欠账，本轮聚焦建仓 push 主线，留专门机制修复轮次，不在中途穿插落位或再纠正一次。
 - **收口（R209）**：用户按推荐名建好 GitHub 公开仓 smallraccoons/software-engineering-cognition（默认 main），本地全量代码经 SSH push 成功（master->main，HEAD 72d4de3 一致，raw SKILL.md 200）。发布链路第一步"建仓+push"闭环；剩余 catalog PR / DSH 安装 / npm 版本更新仍属外部授权，未执行。
+
+
+## R210 插件本体缺陷修复：跨项目回执 RF + AΩ 开关消费（2026-12-10）
+
+- **N-196**（R210）：新认知＝**"收进来"不等于"回得去"**。`origin: external:<peer>` 只证明目标侧收到认知，来源侧若不知道被谁复用，多项目共享就退化为一次性复制；它与 LC「载体在场、消费边没建」是同族，不是市场/PATH 问题。AΩ 侧同类：`mechanism_enabled` 此前只在 `S3_sources` 里被报告，未参与 `s3_cross_ok`，于是"机制未授权"仍可能被读成三源齐。
+- **M-117**（R210）：方法＝把两条单向边改成**派生式回执/闸门**，不逐条手工补：①`scripts/reflow.py` 由 `origin`/`evidence` 派生双向回执（目标 `archive/.cross-project-receipts.json`，来源 `<peer>/.workbuddy/cross-project-receipts.json`），`harvest --promote` 自动写回、`harvest --reflow` 补存量；②`self_awareness.audit` 把 `auton_enabled` 并入 S3 四源闸，`hook_adapter._stop` 未授权时写 `AUTONOMOUS_SUPPRESSED` 而非 `AUTONOMOUS_CANDIDATE`。
+- **D-105**（R210）：判别＝"共享闭环"须双侧可解析：目标侧缺回执、来源侧状态非 `reflowed`、队列已无对应条目的孤儿回执分三栏报；来源 peer `absent` 不是缺陷但不得冒充 `reflowed`。S3 判据须四源齐（trace 候选 + 台账声明 + 频率 DOWN + 机制 enabled），任一缺即钉 S2 以下，不靠 `self_claim`。
+- **C-178**（R210）：约束＝`--apply` 才写盘（默认只读）；来源不可用只记 `absent` 待上线补写，不改来源台账正文；RF 体检位只 WARN 不判红（存量为挂账，不得伪造落位）；`autonomous_growth_enabled` 属用户授权项，机器不擅自置 true，故当前 S3 仍为 false 且保留告警。
+- **R-170**（R210）：实做实证＝①`reflow.py --selftest` PASS；②只读审计外源 13 / 目标侧缺 13；③`--apply` 双向写回 13/13，来源 `bid-tech-proposal` 侧 13 条、目标侧 13 条；④重跑审计 13/0/0/0 且二次 `--apply` 不增条（幂等）；⑤`index_audit.py` 新增 RF 行=通过；⑥`self_awareness` 实测 `s3_cross_ok=false`、`mechanism_enabled=false`；⑦`negderived --scan` 重扫后全量 `cognition_gate` rc=0 / errors=0 / warnings=95。
+- **JR-131**（R210 三问）：①需人工裁定＝是，authorize `autonomous_growth_enabled` 与是否发布新版本属取向，机器不代判；②结论回权威源＝回执文件、来源文件条数、self_awareness JSON、gate JSON 四通道实测，非推断；③能力边界＝来源 peer 不可用时只能记 absent，AΩ 频率真值属 MANUAL/JR，机器只报文本代理与趋势，不伪造 DOWN。
+- **G2/G8/G5 缺口处置**：本轮显式登记 N-196/M-117/D-105/C-178/R-170 五类。G8（128 未落位 / 5 族提级欠账）与 G5（纠正趋势 recent=82≥prior=7）仍是长期存量机制欠账；本轮修的是**消费边与回执载体**，不是靠手工落位把数字压下去，不在中途伪造达标，留专门轮次处置落位/提级本身。
+- **收口（R210）**：插件本体的两条单向消费边已补：跨项目引用具备可审计双向回执（13/13 实测），AΩ 机制开关进入 S3 判据且未授权时不再产生候选证据。全量门禁 PASS（95 WARN），未改动 catalog PR / DSH 安装 / npm 版本等外部链路；插件缺陷优先于上架，catalog PR 继续挂起。
+
+
+## R211 长期存量机制欠账的判据形态修复：H1 三态 + G5 等长窗口（2026-12-10）
+
+- **N-197**（R211）：新认知＝**"存量挂账"与"活跃缺口"是两个量，缺一个就退化成永久告警或永久豁免**。G8 的 128 条未落位（全为外域实践认知 evidence.project=bid/traffic/…）本已挂 `pending-rule:fam:*@2027-06-30`，但 H1 是唯一没有存量基线的缺口面——gap_probe 直接 `if open:` 就报，报了几十轮，与 R135「无期限挂账＝永久豁免」同一个根、方向相反（永久告警＝告警失效）。G5 同族：`recent`=R95–今（台账实测 112 轮）、`prior`=R80–94（实测仅 92/93/94 三轮有记录），拿 112 轮累计量比 15 轮累计量，`NOT_DOWN` 是窗口长度差 7 倍的判据结构产物，不是"纠正真的没下降"。二者都是**量纲/形态错配**，不是数据脏、不是没人做。
+- **M-118**（R211）：方法＝两处都按既有同构机制补齐，不造新概念。①G8：`harvest._open_split(open_ids, base)` 与 H6 `_untriaged`/H2 `_escalation_split` 同构——首建 `open_baseline={ids,deadline}`，判据为集合差集（新增即红）＋到期全量判红，存量不重放；gap_probe 用 `open_split.red`/`escalation.red` 判缺口，存量降 observations（可见不消失）。②G5：`self_awareness._correction_frequency` 增等长滚动窗口 W=15，`recent_w`=最近 W 轮、`prior_w`=其前 W 轮，trend 由等长窗口判定；累计 `recent_ge_95/prior_80_94` 保留为观测，不参与判趋势；窗口不可判时回退旧口径，不造假达标。
+- **D-106**（R211）：判别＝①H1 存量红的缺陷量当且仅当「新增未落位 id ∉ baseline.ids」或「today > deadline」——判据测的是本轮新增而非累计存量，实际测到存量被当活跃缺口重放；存量已落位（gone）只观测不判红；`bad_pointer` 恒红（当场缺陷非存量）。②G5 趋势可判的必要条件是等长窗口 W≥3 且较早窗口起点落在台账首轮之后，两个时间窗口（层）轮数相同才可比。③**修判据形态不等于修到绿**：本轮等长窗口样本实测 recent_w=7/prior_w=4（区间 [196,210] vs [181,195]）仍 NOT_DOWN，如实保留，交 JR 定位复发母题；修复只改判据层，不手工把数据压成 DOWN。证据来自 `_open_split` 四组单元实测与 `self_awareness` JSON 的 `equal_window` 字段复算。
+- **C-179**（R211）：约束＝①不修改门禁阈值、不手改队列数据把 H1 从 128 压绿，外域存量的归纳建律属人工裁定，机器只保证"新增即红、到期即红、存量可见"；②H1 期限沿用 `UNTR_DEADLINE`（2027-03-31），与 H2/H6 同一把尺，不另设宽限；③G5 三态字符串契约（DOWN/NOT_DOWN/INSUFFICIENT_BASELINE）对 cognition_gate/gap_probe 消费者不变，只换内部物理量；④`trend` 回退旧口径仅在等长窗口不可判时触发，且必须 `prior_covered` 为真。
+- **R-171**（R211）：实做实证＝①单元测 `_open_split`：存量无新增 red=False、新增 H-3 red=True/new=[H-3]、到期 2027-04-01 red=True、已落位 gone=[H-2]；②`harvest.py --project .` 生成 `open_baseline`（128 id），H1 `open_split` new=0/red=False；③`gap_probe` 实测 G8 降为观测「存量 128 条（新增 0 / 期限 2027-03-31 / 未到期）」；④`self_awareness` 实测 `equal_window={width:15,recent:7,prior:4,recent_range:[196,210],prior_range:[181,195],covered:true}`、`trend=NOT_DOWN`；⑤`gap_probe` 实测 G5 显示等长窗口读数而非 112vs15；⑥`negderived --scan` 重扫后全量 `cognition_gate` rc=0。
+- **JR-132**（R211 三问）：①需人工裁定＝是，是否将 128 条外域存量逐族归纳成新律（rule 真源仅 3 条）、G5 复发母题（实测"回流/产生层"44 次最高频）如何根治，属价值裁定，机器只报数不代判；②结论回权威源＝`open_baseline`/`equal_window`/`gap_probe`/gate JSON 四通道实测，非推断；③能力边界＝本轮修的是判据形态（存量分档、等长窗口），**未消除存量本身、未把 NOT_DOWN 伪改成 DOWN**；真要清零 128 条或降 G5 须人工归纳建律，属后续专门轮次。
+- **G2/G8/G5 缺口处置**：本轮显式登记 N-197/M-118/D-106/C-179/R-171 五类，无静默检视。G8 的 128 条存量已从"每轮重放的活跃缺口"降为"带期限的可观测存量"（新增即红、到期即红的护栏已装）；G5 的窗口错配已消除，读数仍 NOT_DOWN 如实保留。两者均按第一性修复判据形态，未伪造达标。取号错配如实记录：R210 手写占用 JR-131 未经取号器，本轮取号器分配 JR-131 与之撞号，R211 改用 JR-132，账本历史手写编号的取号欠账留待专门轮次核对。
+- **收口（R211）**：长期存量机制欠账的两处判据形态缺陷已修——H1 从"无期限永久告警"变为与 H2/H6 同构的三态分档，G5 从"112 轮比 15 轮"变为等长窗口 W=15 比较。全量门禁 PASS（rc=0 / errors=0 / warnings=95）。**存量未清零**：128 条外域认知待人工归纳建律、G5 复发母题待人工裁定，机器不伪造。版本号按机制递增 0.1.1→0.1.2，重建 npm 包并发版。

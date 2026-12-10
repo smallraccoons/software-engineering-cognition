@@ -557,6 +557,32 @@ def _escalation_split(stats, base=None):
             'red': bool([f for f in cur if f not in bset]) or expired}
 
 
+def _open_split(open_ids, base=None, today=None):
+    """H1 存量三态：新增即红 / 存量带期限不报 / 到期全量判红。
+
+    R211 第一性修复（与 H6 `_untriaged`、H2 `_escalation_split` 同构）：
+    H1 此前是唯一没有存量基线的缺口面——gap_probe 直接 `if open:` 就报，
+    于是 128 条外域存量每轮都当活跃缺口重放，报了几十轮。永久告警＝告警失效
+    （与 R135「无期限挂账＝永久豁免」同一个根，方向相反）。
+
+    判据的物理量对齐：缺陷是「**本轮新增**的未落位规范」，不是「累计存量」。
+    存量必须有主（基线 id 集）且有期限（deadline），到期即全量判红——
+    基线不是永久豁免，只是给归纳留时间。新增不在基线内即红并点名。
+    """
+    today = today or datetime.now().strftime('%Y-%m-%d')
+    cur = set(open_ids)
+    b = base or {}
+    bset = set(b.get('ids') or [])
+    deadline = b.get('deadline')
+    expired = bool(deadline) and deadline < today
+    new_ids = sorted(cur - bset)
+    gone = sorted(bset - cur)          # 已落位/已移除，仅供观测，不判红
+    return {'total': len(cur), 'baseline_n': len(bset), 'deadline': deadline,
+            'new': new_ids, 'new_n': len(new_ids), 'gone': gone,
+            'expired': expired, 'red': bool(new_ids) or expired,
+            'stock': sorted(cur & bset)}
+
+
 def _pending_rules(entries, today=None):
     """H7 待建律存量：`landing` 声明了 pending-rule 目标的条目（R178）。
 
@@ -1174,11 +1200,21 @@ def run(project, land=None, to=None, hours=8, triage=None, tnext=None):
     h1_split = {'scoped': len(scoped), 'noscope': len(noscope),
                 'noscope_note': '定域信息入库时被 relpath 销毁，不可恢复；'
                                 '仅可人工/文本分组裁定，不计入本域欠账也不清零'}
+    # R211：H1 存量三态（与 H6/H2 同构）——首次把当前未落位 id 集登记为基线，
+    # 带期限；此后只有「新增未落位」或「到期」才判红，存量不每轮重放。
+    _hb = q.get('open_baseline')
+    if not _hb:
+        q['open_baseline'] = _hb = {
+            'at': datetime.now().strftime('%Y-%m-%d %H:%M'),
+            'deadline': UNTR_DEADLINE, 'ids': sorted(e['id'] for e in open_),
+            'why': 'R211 首次建立：H1 此前无基线、无期限，128 条存量每轮当活跃缺口重放。'
+                   '判据是集合差集（新增即红）＋到期全量判红，存量带期限给归纳留时间。'}
+    open_split = _open_split([e['id'] for e in open_], _hb)
     # R178：H7 与 H6 是**不相交的两个集合**，并集才是"全部无载体的规范候选"。
     # 分开报的理由见 `_pending_rules` docstring；合并会出现"报给谁看都看不出该干什么"。
     pending = _pending_rules(q['entries'])
     return {'added': added, 'total': len(q['entries']), 'open': len(open_),
-            'h1_split': h1_split,
+            'h1_split': h1_split, 'open_split': open_split,
             'bad_pointer': bad_ptr, 'escalation_debt': sorted(esc),
             'escalation': esc_split,
             'untriaged': untr, 'pending_rules': pending,
@@ -1248,6 +1284,8 @@ def main():
                     help='收非默认源的认知到 references/external-inbox.json（不动主队列）')
     ap.add_argument('--promote', action='store_true',
                     help='把外源暂存并入主队列（须证据可解析；不可判者留在暂存并报数）')
+    ap.add_argument('--reflow', action='store_true',
+                    help='为已并入的外源条目补写双向回执（存量修复；幂等）')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--only', default=None,
                     help='来源白名单，逗号分隔，如 peer-ledger,git-log')
@@ -1320,6 +1358,14 @@ def main():
                     _e['id'], ((_e.get('evidence') or {}).get('project') or '-')[:26],
                     _e.get('form') or '-', (_e.get('text') or '')[:56]))
         return 1 if _u['red'] else 0
+    if getattr(ns, 'reflow', False):
+        import reflow as _rf
+        r = _rf.apply(apply_write=not ns.dry_run)
+        print('跨项目回执%s：%d 条｜来源回写 %d / 来源不可用 %d / 不可解析 %d → %s'
+              % ('（dry-run）' if ns.dry_run else '', r['total'],
+                 len(r['source_written']), len(r['source_absent']),
+                 len(r['source_failed']), r['target_path']))
+        return 0
     if ns.external:
         only = tuple(x.strip() for x in ns.only.split(',') if x.strip()) \
             if ns.only else None
@@ -1536,12 +1582,21 @@ def promote_external(project=None, only=None, dry=False):
         rec['promoted_at'] = datetime.now().strftime('%Y-%m-%d %H:%M')
         cand.append(rec)
     added, skipped = (0, [])
+    reflow_r = None
     if not dry:
         added, skipped = _append_entries(q, cand, origin='external')
         _save(q)
+        # R210：并入即回流。只收不回是单向边（目标知道收了、来源不知道被谁用），
+        # 与 LC「载体在场、消费边没建」同族。回执生成由 origin/evidence 派生，
+        # 不逐条手写；来源不可用时记 absent，不静默、不假报 reflowed。
+        try:
+            import reflow as _rf
+            reflow_r = _rf.apply(apply_write=True)
+        except Exception as _exc:  # 回执失败不回滚已并入条目，但必须留痕上报
+            reflow_r = {'error': str(_exc)[:160]}
     return {'inbox_total': len(entries), 'candidates': len(cand), 'added': added,
             'skipped': skipped, 'held': held, 'queue_total': len(q['entries']),
-            'dry': dry}
+            'dry': dry, 'reflow': reflow_r}
 
 
 if __name__ == '__main__':

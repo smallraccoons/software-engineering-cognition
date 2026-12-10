@@ -128,6 +128,15 @@ python scripts/registry.py --add-writer "archive/x.json|scripts/y.py#fn|field1,f
 
 STALE（源前进、派生物过期）与 drifted（派生物被手改）是正交量纲，不可互相冒充；对账器 rc=0 只表示"对账完成"，不等于"已同步"。
 
+### 跨项目引用回执 RF（R210）
+
+外源认知并入主队列只是"收进来了"，不是"共享闭环"：来源侧若不知道自己的认知被谁复用，多项目共享就退化成一次性复制。`scripts/reflow.py` 从 `origin`/`evidence` 派生双向回执：
+
+- 目标侧：`archive/.cross-project-receipts.json`（本插件收了谁的第几条）；
+- 来源侧：`<peer>/.workbuddy/cross-project-receipts.json`（该来源被谁引用）；
+- `harvest --promote` 自动写回，`harvest --reflow` 补存量，`--dry-run` 只读预演；
+- 门禁 `RF` 体检位分报"目标侧缺失 / 来源侧未回流 / 孤儿回执"。来源 peer 不可用时记 `absent`，不伪造 `reflowed`。
+
 ### 发布到 dsh 市场：路径与缺口（R199，取证非实施）
 
 本机 catalog 实读结论：**市场是抓取型 catalog，不是投稿上传**。链路＝GitHub 源仓（含 `repository` 字段）→ `npm publish` 到 registry → awesome-dsh-plugin 抓 GitHub 元数据生成 catalog 条目（`install: dsh plugin --profile web add <name>`）→ 用户侧 pnpm-lock 钉版本。因此"上架"须两段外部动作：

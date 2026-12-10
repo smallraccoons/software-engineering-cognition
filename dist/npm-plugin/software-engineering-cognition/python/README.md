@@ -79,21 +79,69 @@ python scripts/registry.py --add-writer "archive/x.json|scripts/y.py#fn|field1,f
 
 分发包 `dist/cognition-plugin-YYYYMMDD.zip` 解包后是 `cognition/` 目录。把该层剥掉，使 `SKILL.md` 直接落在 `<skill 发现路径>/software-engineering-cognition/` 下。`SKILL.md` frontmatter 只用开放标准字段（`name` 为 kebab-case、与目录名一致，`description` 282 字符），不含 `allowed-tools`/`context:fork` 等非通用字段。
 
-| 宿主 | 放置路径 | 实测状态（R192） |
-|---|---|---|
-| WorkBuddy | `~/.workbuddy/skills/software-engineering-cognition/` | ✅ **实测加载**（当前会话）。 |
-| OpenCode | `~/.agents/skills/software-engineering-cognition/`（配置 `skills.paths`，也认 `~/.claude/skills`、`.opencode/skills`） | ✅ **实测通过**：`opencode api skill.list` 从 8→9 发现本插件，`name`/`description`(282 字符)/`content` 全部正确解析，SKILL.md 路径正确。 |
-| DeepSeek Harness | `<workspace>/.agents/skills/software-engineering-cognition/` | ⚠️ **不可裸拷**：必须走 `dsh_skill_adapter.py` 派生知识闭包。实测旧版漂移 36 项，重派生 114 文件后 `verify PASS`。见下。 |
-| Claude Code | `~/.claude/skills/software-engineering-cognition/` 或项目 `.claude/skills/` | 规范符合（agentskills.io 标准），本机未装 CLI，未实测。 |
+| 宿主 | 放置路径 | 实测状态（R192） | 接线方式（R197 · `claim`） |
+|---|---|---|---|
+| WorkBuddy | `~/.workbuddy/skills/software-engineering-cognition/` | ✅ **实测加载**（当前会话）。 | **auto**：5 个 hook（SessionStart/UserPromptSubmit/PreToolUse/PostToolUse/Stop）调 `hook_adapter.py`，会话开始自动注入。 |
+| OpenCode | `~/.agents/skills/software-engineering-cognition/`（配置 `skills.paths`，也认 `~/.claude/skills`、`.opencode/skills`） | ✅ **实测通过**：`opencode api skill.list` 从 8→9 发现本插件，`name`/`description`(282 字符)/`content` 全部正确解析，SKILL.md 路径正确。 | **passive**：**无 hook 自动注入**——`~/.config/opencode/` 无对应 plugin，只有模型主动 `skill()` 才装载。**"列得出"≠"会自动生效"**。 |
+| DeepSeek Harness | `<workspace>/.agents/skills/software-engineering-cognition/` | ⚠️ **不可裸拷**：必须走 `dsh_skill_adapter.py` 派生知识闭包。实测旧版漂移 36 项，重派生 114 文件后 `verify PASS`。见下。 | **adapter**：经派生器改写 frontmatter，非原生拷贝；无 hook。 |
+| Claude Code | `~/.claude/skills/software-engineering-cognition/` 或项目 `.claude/skills/` | 规范符合（agentskills.io 标准），本机未装 CLI，未实测。 | 未声明（无本机证据，不臆断）。 |
+
+> **能力边界真相源（R197）**：上表 `claim` 列的唯一权威源是 `archive/.host-capability.json`（config 角色，人写禁程序改），体检 `python scripts/host_capability.py`，自证 `python scripts/host_capability.py --selftest`（4 负例）。它只判"声明与证据结构自洽"，**不判运行时是否真生效**——opencode/DSH 的模型触发仍属 `unverified`，如实挂账。此表的散文是渲染态；改能力事实须走 config 源，不得只改这张表。
+
+**多宿主认知对账（R198）**：三处 skill 目录是**独立拷贝、非链接**——改真相源不会自动传播。统一对账器 `python scripts/host_sync.py`：
+- `--verify-source` 验源侧知识闭包完整性（引用/入口脚本/config 源），进全量门禁，可在任何副本跑；自证 `--selftest`（3 负例）。
+- `--verify-hosts --hosts '{"opencode":"/abs/path", ...}'` 在真机逐文件哈希对账各安装点（`claim=passive` 比闭包、`claim=adapter` 委托 DSH 校验器、`claim=auto` 报 self）。**不猜路径**——无安装点即报 `absent`，不以零条目判通过。
+- 关键口径：只看 `SKILL.md` 单文件哈希会把陈旧快照误判为已同步（实测 opencode 149 文件旧快照 SKILL.md 哈希与源相同，但知识闭包缺 286 文件）；必须逐文件比。此命令是**只读对账**，"一键同步"刻意不做——对其它宿主目录的写操作须人工确认目标后单独执行，避免误写用户盘。
 
 **DSH 专用入口**：`python scripts/dsh_skill_adapter.py --target <DSH skill 目录>`。它派生 `SKILL.md` + `references/` 全树 + 脚本 import 闭包，自动补 DSH 特有 frontmatter 字段（`agent_created`/`user-invocable`/`disable-model-invocation`），写 `.dsh-sync.json`（逐文件 sha256）；`--verify-only` 检漂移。**裸分发包缺这些字段、且 references 悬空，不能直接用**。
 
 **诚实边界**：本轮实测到"列得出、字段解析正确"这一层；**"模型实际按 name 触发并正确执行脚本"** 只在 WorkBuddy 有完整闭环证据，opencode/DSH 的模型触发属浅层验证。规范出处见 `agentskills.io/specification`、`opencode.ai/docs/skills`、DSH `docs/subsystems/skills.zh.md`。
 
+**"市场已安装"为什么看不到本插件（R200）**：DSH profile 的已安装列表读 `~/.dsh/profiles/<p>/pnpm-lock.yaml` 的 `importers..dependencies` + `node_modules/@<scope>/` 包。本插件当前只以 **skill 目录投影**位于另一项目的 `.agents/skills/`，由 `dsh_skill_adapter.py` 派生，从不进 lock、也不在 node_modules——所以市场列表看不到是**必然**，不是安装失败。**skill 投影 ≠ npm plugin 安装**：要在市场"已安装"里可见，须走 npm plugin 装载（`npm publish` 后 `dsh plugin --profile web add @scope/name`），当前已备好发布包与 `publish.sh`，待 token 执行。
+
+## DSH npm plugin（R194 · 目标 B）
+
+除 skill 形态外，另备 npm plugin 包：`dist/npm-plugin/software-engineering-cognition/`。这是与"裸拷 skill"不同的**能力型分发**—— cordis 插件注册 5 个 MCP 工具，物理基底复用 `scripts/mcp_server.py`。
+
+- **结构**：`ts/*.ts`（TS 真源，NodeNext+strict）→ `tsc` → `src/*.js`；`python/` 引擎子目录由 `build_plugin.py` 复用 `pack.py` 清单与脱敏投影构建（150 文件，零重造）。
+- **TS 决策**：DSH 官方 packages 全 TS 优先，本包对齐之；tsc 5.9.3 + @types/node 本机已装，strict 编译零错误。`src/*.js` 是派生、禁手改，`audit_tarball.py# A3` 用 tsc 重编译比对哈希守单一真源。
+- **工具名口径**：逐字同源、禁宿主前缀（吸收灵枢 toolPrefix 事故），`mcp_server.py# S6` + `negatives/mcp_tool_prefix.py` 4/4 负例自证。
+- **实测边界**：包自证 6/6、tarball 解包审计 4/4（含私存零泄漏、JS 可从 TS 复现）；**未真装 DSH**（dsh CLI 不在 PATH、cordis peer 不在 profile 顶层），不宣称已上架或 DSH 内加载成功。详见 `dist/npm-plugin/software-engineering-cognition/README.md`。
+
 ## 发布条件（诚实标注，不冒充已可发布）
 
 - ✅ 可复算：门禁、回归样本、自证、包审计均有命令出口。
-- ✅ 分发包不带私存：脱敏别名表、治理台账、个人数据不进包。
+- ✅ 分发包不带私存：脱敏别名表、治理台账、个人数据不进包（skill zip 与 npm plugin 双路均机检）。
 - ⚠️ 门禁 PASS 不等于完备：仍有 WARN（负例覆盖、族命名本体创作、容量净增长等），须按 `rulings.py --pending` 逐条处置。
 - ⚠️ MANUAL/META 项不自评已守；是否对外发布属取向决策，由人裁定。
 - 旧能力映射与冻结口径见 `references/55-旧资产迁移与归档.md`。
+
+### 多宿主对账（R198–R199，只读）
+
+`python scripts/host_sync.py --verify-source` 检源侧闭包（可进门禁）；`--verify-hosts --hosts '<json>'` 真机对账三宿主投影，**只读、不自动改写别宿主目录**。claim 分流：auto=self / passive=逐文件哈希 / adapter=委托该宿主派生器。R199 三宿主真机实测：
+
+| 宿主 | claim | 真机状态 | 证据 |
+|---|---|---|---|
+| WorkBuddy | auto | `self` | 即真相源 |
+| opencode | passive | `drifted` | checked=426，drift_n=286（SKILL.md 单哈希同源但知识闭包陈旧） |
+| DeepSeek Harness | adapter | `stale` | 委托 `dsh_skill_adapter --verify-only` rc=2，派生器自报源已前进 4 项 |
+
+STALE（源前进、派生物过期）与 drifted（派生物被手改）是正交量纲，不可互相冒充；对账器 rc=0 只表示"对账完成"，不等于"已同步"。
+
+### 跨项目引用回执 RF（R210）
+
+外源认知并入主队列只是"收进来了"，不是"共享闭环"：来源侧若不知道自己的认知被谁复用，多项目共享就退化成一次性复制。`scripts/reflow.py` 从 `origin`/`evidence` 派生双向回执：
+
+- 目标侧：`archive/.cross-project-receipts.json`（本插件收了谁的第几条）；
+- 来源侧：`<peer>/.workbuddy/cross-project-receipts.json`（该来源被谁引用）；
+- `harvest --promote` 自动写回，`harvest --reflow` 补存量，`--dry-run` 只读预演；
+- 门禁 `RF` 体检位分报"目标侧缺失 / 来源侧未回流 / 孤儿回执"。来源 peer 不可用时记 `absent`，不伪造 `reflowed`。
+
+### 发布到 dsh 市场：路径与缺口（R199，取证非实施）
+
+本机 catalog 实读结论：**市场是抓取型 catalog，不是投稿上传**。链路＝GitHub 源仓（含 `repository` 字段）→ `npm publish` 到 registry → awesome-dsh-plugin 抓 GitHub 元数据生成 catalog 条目（`install: dsh plugin --profile web add <name>`）→ 用户侧 pnpm-lock 钉版本。因此"上架"须两段外部动作：
+
+1. `npm publish` 包（`dist/npm-plugin/software-engineering-cognition/` 已具 publishConfig public + registry.npmjs.org、peerDependencies、cordis patch；本轮 `npm pack --dry-run` 165 文件、私存/运行态零泄漏已复验）。
+2. 在 `github.com/awesome-dsh-plugin/awesome-dsh-plugin` 提条目 PR（catalog `count=15274`、条目标签如 `agi`）。
+
+**当前硬缺**：npm 包 `package.json` 无 `repository` 字段（已上架灵枢有 `git+https://github.com/...`），本地仓有 git 无 remote；且 dsh CLI 不在 PATH，本机无法真机 `dsh plugin add` 装包实测。GitHub scope/公开性、是否真 publish、公开哪些判据属取向裁定，未擅自执行。

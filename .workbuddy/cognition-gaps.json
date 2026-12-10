@@ -1,0 +1,22 @@
+{
+  "schema": "cognition-gaps-v1",
+  "at": "2026-12-10 16:26:51",
+  "turns": 1,
+  "ledger_titles": {
+    "L": 210,
+    "A": 103,
+    "JR": 77
+  },
+  "gaps": [
+    {
+      "id": "G5_CORRECTION_TREND",
+      "severity": "medium",
+      "evidence": "AΩ 同类纠正未下降（等长窗口 W=15：recent=7 ≥ prior=4，区间 [196, 210] vs [181, 195]；累计 recent=82/prior=7 仅观测）",
+      "action": "定位复发母题，做机制修复而非再纠正一次"
+    }
+  ],
+  "observations": [
+    "G8 存量 128 条未落位（新增 0 / 期限 2027-03-31 / 未到期）：外域实践认知待归纳建律，非本轮新增缺口，不占缺陷槽位（R211）"
+  ],
+  "note": "缺口来自权威源差异，非常量清单；无缺口须静默（A0 信息差律）。observations 是数据不足/不可判项，不是缺陷，不进 gaps"
+}

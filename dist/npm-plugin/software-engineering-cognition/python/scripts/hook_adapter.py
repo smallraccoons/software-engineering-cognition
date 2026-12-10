@@ -512,12 +512,18 @@ def _stop(project, data):
         _out(ctx=ctx, event="Stop")
         _round_state(project, "mark_review", kind="ledger")
         _trace_delivery(project, "Stop", ctx)
-        # R101 授权启用：自主成长候选证据（AUTONOMOUS_CANDIDATE）。
-        # 严格区分「授权启用机制」与「宣告已达 S3」：这里只记录可观测事实，
-        # 绝不写 state.autonomous_growth=true——那是自证，违反 R99 区分3。
-        _append_trace(project, "AUTONOMOUS_CANDIDATE",
-                      "source=PostToolUse;gov=False;turn=" + str(state.get("turns", "?")),
-                      gov=False)
+        # R101/R210：自主成长候选证据只在机制显式授权时产生。
+        # 旧实现无论开关状态都写 AUTONOMOUS_CANDIDATE，于是「机制未启用」仍留下
+        # 候选证据，读起来像 S3 有源——这是 mechanism_enabled 在场却未消费。
+        # 未授权改记 SUPPRESSED，保留可观测性但不伪造候选。
+        if state.get("autonomous_growth_enabled"):
+            _append_trace(project, "AUTONOMOUS_CANDIDATE",
+                          "source=PostToolUse;gov=False;turn=" + str(state.get("turns", "?")),
+                          gov=False)
+        else:
+            _append_trace(project, "AUTONOMOUS_SUPPRESSED",
+                          "reason=mechanism_disabled;turn=" + str(state.get("turns", "?")),
+                          gov=False)
         # R102：登记动作发生后刷新缺口，避免下一轮重放已消除的缺口。
         try:
             sys.path.insert(0, str(Path(__file__).resolve().parent))
