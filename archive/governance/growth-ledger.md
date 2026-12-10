@@ -214,6 +214,7 @@
 - **四未收敛处置**：MANUAL 7/10（R3/R7 载体由并发 R41 恢复但行为仍 false，不代翻）；ρ5 严格 ✗（E2 代理已登记，第二项目无三本台账）；seqcheck 实现 v2 但合法率未过门槛，定位诊断工具非门禁；21 skill 逐一深审完成（认知型 5+工具型 16+3 bak 单列），深审≠判据转正。
 - **收敛判定**：**未收敛**——MANUAL 取向翻位须 R2、ρ5 严格口径缺、G31 与碰撞体检位均 WARN 观察未越 R2、seqcheck 仅否决未上线、深审非转正。exit=0 不代表行为一致，不自评满格。
 
+
 ## R43 实跑登记（2026-11-25 · 新一轮轮转执行 · 机制真实生效取证 · 高频触发根因定位）
 
 > 并发第八次：R42 由另一会话在本轮期间写入三本台账（growth/audit/JR 均含 R42）；本轮按 hook 要求先 `alloc_round.py --release 41` 再 `--kind round` 原子取 R43，编号组 N-42/JR-043。**标题写全后缀**，不覆盖历史行。备份 `archive/.rollback/manual-R43-rotation-20261125-155300/`。
@@ -226,7 +227,6 @@
 - **REF-G3 治理项（接 REF-G2，有进有出）**：本轮 apply 后 REF 144,477 B（余 27.76%）达标，前置 WARN 暂消；**但根因 B/g=0.65 未解**，预计 1 轮后复现。候选修复（均属 R2，未擅自执行）：① 降前置线触发灵敏度（改 160K→更高）＝放宽阈值，需 R2；② 增 keep 之外的温层外置（把 29/36 等协议层再降冷）＝结构变更，需 R2；③ 减单轮登记体量（JR 再压缩）＝降判据密度，需 R2。本项**未标完成**，待 R2 裁定后复判。
 - **候选计数**：N-42/M-26/D-30 新增各 1/3（须 R301）；G31 观察期第一手证据已积累两轮同号（R40×2、R42 并发），仍 WARN。
 - **收敛判定**：**未收敛**——MANUAL 7/10、ρ5 严格 ✗、G31 待 R2、REF-G3 根因未解、R41 首例真实自动晋级未发生。gate EXIT=0 不代表治理收敛。
-
 
 ## R44 实跑登记（2026-11-25 · 同号复合索引 / ρ5 预案 / seqcheck 处置 / skill 矩阵）
 
@@ -278,6 +278,7 @@
 - **候选计数**：N-46/M-30/D-34 新增各 1/3（须 R301）；LO 位观察期第二轮，动词覆盖已扩展但未升硬门禁。
 - **收敛判定**：**未收敛**——LO 仅 WARN 未升硬门禁（属 R2）、前置预算仍触发（余 15.26%<20%，自激结构根因未解）、MANUAL 7/10、ρ5 ✗、G31 观察期、R41 首例真实自动晋级未发生。gate EXIT=0 不代表治理收敛。
 
+
 ## R49 实跑登记（2026-11-25 · 治理容器外置方案验证 · LO硬门禁 · 键名正名）
 
 > 用户「优先级：按照推荐顺序推进」（承接 R48 推荐①治理外置②LO升硬门禁③键名正名）。取号 R49/N-47/M-31/D-35/C-54/R-45/JR-048。推进前确证：当前做法=三层叠加状态机（对象FSM/层间流向FSM/账本事件流），且继承游戏 R301/R193/R194/C9/R78 + 软件 R45/R44/R25，非原创（JR-046 原文「继承+统一」）。
@@ -299,7 +300,6 @@
 - **R 失败回流**：产生层落点 = `SKILL.md:156` / `references/25 §4` / `references/37 §四` / `hook_adapter.py` / `cognition_gate.py` / `ledger_paths.py` 消费者链（alloc/collision/ledger_append/rotate/hook/gate）；同一样本复验证据 = 13 组负例全 PASS、副本迁移 9/9、gate EXIT=0、REF 188794→85436 B、自激 WARN 归零。
 
 **旧认知指回**：指回 R43 `floor(B/g)=0` 结构根因与 R49 副本外置方案，修正「外置只切第④环」的判断——实测 hook ①②③ 环仍在，故补齐静默检视标记与注入节流；指回 R29「形式复述不计」与 X15「不降级不清零」，据此确立无成长不惩罚但有载体的判据。
-
 
 ## R51 实跑登记（2026-11-25 · 进化信号同构融合 · 冷域机检入口）
 
@@ -353,29 +353,22 @@
 ## R58 实跑登记（2026-11-26 · 迁移边体检 + SIG 闭环边界）
 
 - **N 新增**：gate `TR` 体检位 + `check_retirement_edges` 独立检测位（退役三条件结构 + 候选可查）；`negatives/transition_edges.py` 5/5；判据索引两函数登记 (OBJ,JUDGE)。
-
 - **M 归并**：AUTO 首例空与退役清单空归并&#x4E3A;**「迁移边声明 ≠ 边可执行」**&#x540C;一母题——共同判据量是「feeder / 检测位在主流程是否被消费」，非「清单是否非空」。这是 A2 触发≠消费在状态机上的第二次复发（前次 M-13 消费层、本次迁移边）。
-
 - **D 消融**：消融「退役清单空=缺陷，填空即达标」——清单空是刻意留白（无真实退役对象），填空会造假；正确做法是补边可机检性。消融「源码含 deprecation 字样=检测在位」——自指恒真是假判据，负例 `case_self_reference_rejected` 必须判红。
-
 - **C 修正**：首版 `retire_detector` 写成源码自指恒真，当场改为「主流程是否调用 check_retirement_edges」；两个新函数未登记索引被 CT 判 2 orphan（补登记而非关 CT）。
-
 - **R 失败回流**：产生层落点 = `cognition_gate.py#check_transition_edges/check_retirement_edges` + `.criteria-index.json` + `negatives/transition_edges.py` + `SKILL.md#R57留痕`。三端 gate EXIT=0 / 18 组负例全绿 / TR 5/5；SKILL 19176/20000（余 4.12%）。
-
 - **SIG 边界（如实）**：游戏项目 L2 落盘已完成（343B 冷域、1 conflict=R40 同号）；L3/L4 缺口需真实 hook 轮次（hook-state 援引）与用户 decision_diff 签收，**不伪造载体、不放宽 gate 判据**。
 
 **旧认知指回**：指回 A2 触发≠消费（R26/M-13）、A3 生长出口律（只进不出=单调膨胀）、R56「新 policy 键补登记而非关 CT」。\n\n
 
+
 ## R59 实跑登记（2026-11-26 · 注入侧根治 + DSH skill 知识态适配）
 
 - **N 新增**：`hook_adapter.py#injection_decision` 三态判据（gap/delta/silent）+ hook-state `effective_turns`/`last_injected_effective` 两字段；`negatives/injection_gate.py` 7/7；`scripts/dsh_skill_adapter.py` 产生层 + `negatives/dsh_skill_adapter.py` 5/5；DSH 产物 `.agents/skills/software-engineering-cognition/SKILL.md`（19229 B）。
-
-- **M 归并**：「每轮提醒过多」与「护栏触发却无收益」归并为**注入侧零判据**同一母题——判据量是「有无认知增量/缺口」，不是「用户是否发言」；发言轮次 turns 与有效轮次 effective_turns 正交。R50 只改文案（PASS 时换措辞）属逐实例补丁，本轮升抽象层。\n- **D 消融**：消融「靠改文案减少提醒」——文案变但注入仍在，自激第①环未断；消融「DSH 集成＝写 Cordis 插件自动行动」——知识态只需 SKILL.md 派生，运行态是另一工程（v0.1 接口不稳，暂缓）。
-
+- **M 归并**：「每轮提醒过多」与「护栏触发却无收益」归并为**注入侧零判据**同一母题——判据量是「有无认知增量/缺口」，不是「用户是否发言」；发言轮次 turns 与有效轮次 effective_turns 正交。R50 只改文案（PASS 时换措辞）属逐实例补丁，本轮升抽象层。
+- **D 消融**：消融「靠改文案减少提醒」——文案变但注入仍在，自激第①环未断；消融「DSH 集成＝写 Cordis 插件自动行动」——知识态只需 SKILL.md 派生，运行态是另一工程（v0.1 接口不稳，暂缓）。
 - **C 修正**：① 端到端测出 ctx 模板含「合法率>50%」与 % 格式化冲突 → TypeError，改 .format，补 `case_ctx_template_no_format_crash` 回归；② 该负例夹具污染真实 gate 缓存为 FAIL → 隔离临时 project + 复跑后按真实 gate EXIT=0 恢复 PASS；③ 批量跑 hook_failopen 瞬fail（资源竞争），单跑/复跑 4/4。
-
 - **R 失败回流**：产生层落点 = `scripts/hook_adapter.py` / `scripts/dsh_skill_adapter.py` / `negatives/injection_gate.py` / `negatives/dsh_skill_adapter.py`；同一样本复验证据 = 端到端三场景（26发言0增量→静默 `{"continue":true}` 无 additionalContext；有效增量1→注入；gate FAIL→注入）、三端 gate EXIT=0、主插件 19/19 负例、P2/P3 注入负例 7/7、DSH 产物正文守恒 8857 字符。
-
 - **诚实边界**：宿主提醒文案「认知加固·每轮…接近 PASS」不在本地插件/settings 中，系宿主包装产生，插件侧无法改其字面；本修复只管插件自身 stdout 注入。DSH CLI 未就绪（v0.1 预览未构建），实机加载未验证，标 ⚠️ 不标达标。
 
 **旧认知指回**：指回 R50 证据驱动注入（只改文案的教训）、A2 触发≠消费（本轮在注入侧第 3 次复发）、R38 三阶段边界（DSH 只做知识安装态）、R29 不造假达标。\n
@@ -404,7 +397,6 @@
 - **交付**：`技术方案-全册-20261126.docx` 528页（462起+66）；gate red0/score37.6/40/G12 69%/G25 1.8%/G30通过/voice+fmt PASS/meta 0。
 - **诚实边界**：距700差172页，矩阵主题已到3.7.42近饱和，不擅自堆页充数。PARTIAL。
 - **收敛判定**：**未收敛**——MANUAL 7/10、ρ5严格✗、G31/索引WARN、REF-G3未解、700页未达。不自评满格。
-
 
 ## R63 实跑登记（2026-11-26 · 逻辑拓扑递归核查与断点补图）
 
@@ -460,6 +452,12 @@
 |   |   |   |
 | - | - | - |
 
+|   |   |   |
+| - | - | - |
+
+|   |   |   |
+| - | - | - |
+
 - **触发**：用户补充指出巡检表在 docx 里是 markdown 文本形式(`|...|`)、非 Word 表格，需修复。
 - **取证**：Word 正文 markdown 表格行 560(数据483/分隔77)；全册 md 264 表但 docx 仅 187 Word 表，差 77；题注隔空行 77 张涉及 560 行=实测残留，逐字闭合。缺陷物理量=题注与表格间空行，非表格内容。
 - **根因**：md2docx.py `!表` 分支遇空行跳出收集循环，表格退化为普通段落。工具对空行零容忍。
@@ -469,25 +467,37 @@
 
 
 ## R73 · 2026-11-27 · 第1章扩充 + 通用素材池口径澄清（最终版本）
+
 - **触发**：用户三诉求——1.3/第1章多扩充、1.5 多扩充、追问第3-5章通用素材为何没吸收；澄清通用素材池=江西10-22项目 A/B标两份合稿终版。
-- **诉求③根因**：既有 audit_generic_source.py 的 REF 指向 2026-11-4 江西水路 _ref 抽取池，从未扫最终版本——审计源选错层，非素材不可用。新建 audit_final_bids.py 固化正确口径：v2 候选 629段/6.5万字/75.3页；R11抽样合法率 87.5%>50% 准入（远高于旧池56.25%）；写入可用性报告第九节。
+- **诉求③根因**：既有 audit_generic_source.py 的 REF 指向 2026-11-4 江西水路 \_ref 抽取池，从未扫最终版本——审计源选错层，非素材不可用。新建 audit_final_bids.py 固化正确口径：v2 候选 629段/6.5万字/75.3页；R11抽样合法率 87.5%>50% 准入（远高于旧池56.25%）；写入可用性报告第九节。
 - **诉求①②**：extract_ch1_135.py 零碎片抽取+业务侧205条候选；expand_ch1_135.py 补 1.3.5-1.3.7 三类难点、1.5.7-1.5.11 五类需求，8节5356汉字8表，业务侧/功能侧双层闸。
 - **诉求③执行**：insert_final_bids_mechanism.py 从最终版本取三检制/质量独立性/五关口/考核分档纯程序机理，海南口径重写补第3章3.1.1.13、第5章5.3.7 共849汉字2表；第4章PDCA因与4.5.3同义撤回。
 - **六类**：N-55素材池口径错层；M-39最终版本合法率更高；D-43业务/功能边界+跨节去重+编号机检；C-64四产生层+报告第九节；R-53六处返工全回流产生层。
 - **交付**：`技术方案-全册-20261127.docx` **546页**/501785字符/134图/**274表**；gate red0/score37.6/voice+fmt+meta+tablecheck+rolecheck全PASS；锚点泄漏0/docprops清零。主件被Word占用另存日期版。
 - **收敛判定**：部分收敛——第1章26514字(+5356)、素材池口径固化并核查、真机制缺口补2类；700未达(546)、MANUAL 7/10、ρ5严格✗、G31/索引WARN、条件可用8类素材未系统吸收、主件替换存量未变。不自评满格。
 
-R92/JR-083 六类登记（H2页序骨架全篇/页内两级与权威源校正）：N-69 权威源错层——全部16个43页PPTX逐页页序一致，映射契约页码表系统性错（专题P8非P41、中标P39非P40、无第二页中标9条），上轮据错表把'专题在看自己末尾'当错位性质，实为看行业段早出；M-53 全篇两级骨架显式化=漏斗职责(每看唯一问题)→页型信息块序列，竞对页五块闭环+两个接口(⑤供弹给看自己/P42跨家收敛)；D-57 错位性质判断反向+画像页混入机会[推断]经P14-16实证成立但页码错；C-78 43页唯一基底/应对归结论段收敛/手机+∈③条件展开位/决策人走补数清单；R-67 返工回流——首稿边推演边写致§3-5自相矛盾且客户段页码套工作版，整稿重写只留取证结论+权威表。三证：正=1+6+4+6+19+5+1+1=43恒等、逐页表16版互证；负=契约表与磁盘冲突已取证(按契约回填则专题/中标/运维三页错位)；误伤=39页工作版与44页分支按拍板不采用、P25/P27/P29-P31首句标题属对应竞品页未误删。失败回流：骨架只锁未回填、契约未回改、补数清单无独立页(落P42不新增)均如实挂账。产生层固化点：磁盘逐页提取为页序唯一权威源，契约降级为待修正文档。编号化指引：场景=调整H2页序或竞对页归属→套用=先磁盘逐页提取核对再按四项拍板落位→动作=43页恒等对账+五块闭环核。复用计数：PPT五看漏斗职责边界第1次显式成表，不足3次不转正。
+R92/JR-083 六类登记（H2页序骨架全篇/页内两级与权威源校正）：
 
-R93/JR-084 六类登记（需求解析机制与认知间正向关联）：N-71 缺口物理量从'单认知强/联合审计强'升到'认知间正向关联'——139个CU有conflicts(反向)无derives_from/enables(正向)，composition算子ALL_OF/ANY_OF只合成不生长，导致'这条认知从哪来、下一条到哪去'不可追溯；M-54 抽 demand_parse_contract.py 把四环(parse→plan→map→realize)与正向边显式化，复用 L4-claim-map/五阶闸门/四环叙事/节点级追溯/单一权威源五项既有认知，不另造轮子；D-58 三处真实缺陷当场回流——①正样本暴露 PPT-figure-must-map 只作 enables 目标无出边被判孤儿，补有实证边而非缩 scope 规避；②全量139条判孤儿会制造永远FAIL的假门禁，孤儿判据物理量改对齐'声明参与四环链的scope'；③Git Bash /tmp 与 Python 路径不映射致负样本注入失败，改用工作目录内临时文件；C-79 cognition-units.json 的7个CU补 links._base+links._derived 双列正向边(幂等)，新增 demand_parse_contract.py + 机制文档；R-68 三证：正=四环齐全样本PASS rc0、负=缺环/倒置CHAIN_INCOMPLETE/CHAIN_UNGUARDED/CHAIN_ORDER rc2+断链EDGE_BROKEN rc2、误伤=scope外孤儿不误报+二次apply written0幂等。失败回流落点：demand_parse_contract.py:apply_edges/audit_edges/audit_chain，同一样本复验证据=_demand_parse_claims.json(PASS)/_demand_parse_claims_BAD.json(FAIL)/断链注入(FAIL)。三本台账按token写入并release。编号化指引：场景=新需求要复用既有认知或问'这条认知从哪来'→套用=四环R1-R5+derives_from/enables边(有实证才补)→动作=跑 demand_parse_contract --claims --scope 三证。复用计数：A2触发≠消费律第4次消费(R90/R112/R113/R93，跨域从PPT判据升到认知链)，达3次转正候选；META-执行可追溯第2次。不自评满格：仅1个域实证、139条全量血缘未补、认知自觉性终裁属MANUAL。
+- N-69 权威源错层——全部16个43页PPTX逐页页序一致，映射契约页码表系统性错（专题P8非P41、中标P39非P40、无第二页中标9条），上轮据错表把'专题在看自己末尾'当错位性质，实为看行业段早出；
+- M-53 全篇两级骨架显式化=漏斗职责(每看唯一问题)→页型信息块序列，竞对页五块闭环+两个接口(⑤供弹给看自己/P42跨家收敛)；
+- D-57 错位性质判断反向+画像页混入机会[推断]经P14-16实证成立但页码错；
+- C-78 43页唯一基底/应对归结论段收敛/手机+∈③条件展开位/决策人走补数清单；
+- R-67 返工回流——首稿边推演边写致§3-5自相矛盾且客户段页码套工作版，整稿重写只留取证结论+权威表。三证：正=1+6+4+6+19+5+1+1=43恒等、逐页表16版互证；负=契约表与磁盘冲突已取证(按契约回填则专题/中标/运维三页错位)；误伤=39页工作版与44页分支按拍板不采用、P25/P27/P29-P31首句标题属对应竞品页未误删。失败回流：骨架只锁未回填、契约未回改、补数清单无独立页(落P42不新增)均如实挂账。产生层固化点：磁盘逐页提取为页序唯一权威源，契约降级为待修正文档。编号化指引：场景=调整H2页序或竞对页归属→套用=先磁盘逐页提取核对再按四项拍板落位→动作=43页恒等对账+五块闭环核。复用计数：PPT五看漏斗职责边界第1次显式成表，不足3次不转正。
+
+R93/JR-084 六类登记（需求解析机制与认知间正向关联）：
+
+- N-71 缺口物理量从'单认知强/联合审计强'升到'认知间正向关联'——139个CU有conflicts(反向)无derives_from/enables(正向)，composition算子ALL_OF/ANY_OF只合成不生长，导致'这条认知从哪来、下一条到哪去'不可追溯；
+- M-54 抽 demand_parse_contract.py 把四环(parse→plan→map→realize)与正向边显式化，复用 L4-claim-map/五阶闸门/四环叙事/节点级追溯/单一权威源五项既有认知，不另造轮子；
+- D-58 三处真实缺陷当场回流——①正样本暴露 PPT-figure-must-map 只作 enables 目标无出边被判孤儿，补有实证边而非缩 scope 规避；②全量139条判孤儿会制造永远FAIL的假门禁，孤儿判据物理量改对齐'声明参与四环链的scope'；③Git Bash /tmp 与 Python 路径不映射致负样本注入失败，改用工作目录内临时文件；C-79 cognition-units.json 的7个CU补 links.\_base+links.\_derived 双列正向边(幂等)，新增 demand_parse_contract.py + 机制文档；R-68 三证：正=四环齐全样本PASS rc0、负=缺环/倒置CHAIN_INCOMPLETE/CHAIN_UNGUARDED/CHAIN_ORDER rc2+断链EDGE_BROKEN rc2、误伤=scope外孤儿不误报+二次apply written0幂等。失败回流落点：demand_parse_contract.py:apply_edges/audit_edges/audit_chain，同一样本复验证据=\_demand_parse_claims.json(PASS)/\_demand_parse_claims_BAD.json(FAIL)/断链注入(FAIL)。三本台账按token写入并release。编号化指引：场景=新需求要复用既有认知或问'这条认知从哪来'→套用=四环R1-R5+derives_from/enables边(有实证才补)→动作=跑 demand_parse_contract --claims --scope 三证。复用计数：A2触发≠消费律第4次消费(R90/R112/R113/R93，跨域从PPT判据升到认知链)，达3次转正候选；META-执行可追溯第2次。不自评满格：仅1个域实证、139条全量血缘未补、认知自觉性终裁属MANUAL。
 
 R94/JR-085 六类登记（认知体系数学抽象审视+世界知识联合审计）：N-72 把'认知闭环'从定性表述升为图论可判据——闭环=四环所在子图存在SCC覆盖+无源无汇+出口守恒+同样本三证；实测R93补边后正向图9节点8边、SCC全size1、source2/sink2，数学上证明是DAG非闭环，非'部分闭环'；M-55 联合审计世界知识(WSaiOS/EOM，证据质量诚实标注为单一源自述无第三方验证，只借形式不认证)，确认用户四环命题有同构(Requirement→Learning→Knowledge↔Capability→Method→Execution→Feedback→Evolution)，并抽出三缺口(无反馈边/无缺口识别Gap/关系无Weight-Context)；D-59 自觉样本——P42改标题时验收断言'所有run必须28pt'致FAIL，取证发现原标题本就前段28pt+后段24pt两级，产物对判据错，是A2触发≠消费律与判据物理量对齐母规则的自我违反；C-80 修复方案落 demand_parse_contract.py(feedback边类型+Gap字段+Weight/Context)与retitle_p42_r93.py(逐run属性比对)；R-69 P42标题已改(跨家收敛-未来发展方向建议)字体保真复验PASS，但正文未逐条挂证据引用按R92五块⑤仍为未达项。三证：正=数学脚本实测DAG(非闭环判定)；负=P42判据错配FAIL复现并修正后PASS；误伤=世界知识只借形式未照搬词表。失败回流落点：retitle_p42_r93.py:EXPECTED_FONTS基线(同一样本复验PASS)。编号化指引：场景=问认知体系是否闭环→套用=图论SCC/无源无汇四判据+世界知识对表→动作=跑图分析脚本+三证。不自评满格：§4修复方案尚未执行(补feedback边成环)、MANUAL认知自觉性未签收、世界知识无第三方验证。
 
-R95/JR-086 六类登记（§4反馈边成环修复+世界知识二轮审计+P42证据引用+认知自觉性签收）：N-73 缺口物理量从'拓扑非闭环'升到'闭环≠纠偏正确'——补feedback边后max_scc 1→7、四环同SCC、CYCLE_*全清，但世界知识(arXiv2508.09460 MetaKGRAG/CN122045429A)指出回路只验存在不验符号/增益时可能是自我确认型正反馈；M-56 demand_parse_contract.py v2：增feedback边类型+Gap字段+weight/context+无源无汇审计(audit_cycle)，幂等键从evidence全文改为边结构签名(derives_from+enables的target集合)——改文本致老边残留是正样本抓出的真实缺陷；D-60 三处缺陷当场回流——①正样本--require-meta FAIL暴露幂等键错(按边集合修不缩判据)；②二次运行PermissionError文件占用不改判据改只读复验；③P42挂证据引用空间自检按行高估算不假设统一字号(沿用R94自觉)；C-81 CU的9个CU补feedback/weight/context/axiom双列字段(备份.bak_r95_feedback)，新增attach_p42_evidence_r95.py(三块应对各挂真实依据P18/P22/P27/P29/P32/P23/P28、原run零改动、幂等、越界自检)，审视文档§7更新修复实测+世界知识二轮+实现缺陷D1-D5+用户签收；R-70 三证：正=合法样本3/3=100%>50%上线门槛+PASS rc0+max_scc7；负=缺环/倒置/GAP_EMPTY/EVIDENCE_REF_MISSING rc2+断链EDGE_BROKEN rc2+幂等written0；误伤=scope外孤儿不误报+世界知识只借形式。失败回流落点：demand_parse_contract.py:apply_edges(幂等键)/audit_cycle，同一样本复验证据=_r95_good.json(PASS)/_r95_bad.json(FAIL)/_r95_broken.json(FAIL)。编号化指引：场景=问认知体系是否闭环或补反馈边→套用=四环SCC判据+feedback边+Gap+weight/context→动作=跑 demand_parse_contract --claims --scope --require-meta 三证。复用计数：A2触发≠消费律第5次消费；SCC=反馈回路判据世界知识对称确认第1次。用户签收：明确指令'签收，推进认知自觉性'——签收四环审视程序与三证机制为认知自觉性载体(严格限定范围，不越界宣告完全闭环)。不自评满格：D1反馈符号/增益校验缺失(当前第一优先缺陷)、D2 gap弱判据、D3 weight静态、D4单域、D5血缘半人工、世界知识无本体系实证、MANUAL签收不覆盖未做事项。
+R95/JR-086 六类登记（§4反馈边成环修复+世界知识二轮审计+P42证据引用+认知自觉性签收）：N-73 缺口物理量从'拓扑非闭环'升到'闭环≠纠偏正确'——补feedback边后max_scc 1→7、四环同SCC、CYCLE\_*全清，但世界知识(arXiv2508.09460 MetaKGRAG/CN122045429A)指出回路只验存在不验符号/增益时可能是自我确认型正反馈；M-56 demand_parse_contract.py v2：增feedback边类型+Gap字段+weight/context+无源无汇审计(audit_cycle)，幂等键从evidence全文改为边结构签名(derives_from+enables的target集合)——改文本致老边残留是正样本抓出的真实缺陷；D-60 三处缺陷当场回流——①正样本--require-meta FAIL暴露幂等键错(按边集合修不缩判据)；②二次运行PermissionError文件占用不改判据改只读复验；③P42挂证据引用空间自检按行高估算不假设统一字号(沿用R94自觉)；C-81 CU的9个CU补feedback/weight/context/axiom双列字段(备份.bak_r95_feedback)，新增attach_p42_evidence_r95.py(三块应对各挂真实依据P18/P22/P27/P29/P32/P23/P28、原run零改动、幂等、越界自检)，审视文档§7更新修复实测+世界知识二轮+实现缺陷D1-D5+用户签收；R-70 三证：正=合法样本3/3=100%>50%上线门槛+PASS rc0+max_scc7；负=缺环/倒置/GAP_EMPTY/EVIDENCE_REF_MISSING rc2+断链EDGE_BROKEN rc2+幂等written0；误伤=scope外孤儿不误报+世界知识只借形式。失败回流落点：demand_parse_contract.py:apply_edges(幂等键)/audit_cycle，同一样本复验证据=\_r95_good.json(PASS)/\_r95_bad.json(FAIL)/\_r95_broken.json(FAIL)。编号化指引：场景=问认知体系是否闭环或补反馈边→套用=四环SCC判据+feedback边+Gap+weight/context→动作=跑 demand_parse_contract --claims --scope --require-meta 三证。复用计数：A2触发≠消费律第5次消费；SCC=反馈回路判据世界知识对称确认第1次。用户签收：明确指令'签收，推进认知自觉性'——签收四环审视程序与三证机制为认知自觉性载体(严格限定范围，不越界宣告完全闭环)。不自评满格：D1反馈符号/增益校验缺失(当前第一优先缺陷)、D2 gap弱判据、D3 weight静态、D4单域、D5血缘半人工、世界知识无本体系实证、MANUAL签收不覆盖未做事项。
 
-R96/JR-087 六类登记（D1反馈符号修复+元认知命题对齐+多视角三审）：N-74 缺口物理量从'拓扑无环'(R94)/'拓扑成环'(R95)升到'成环≠纠偏'——feedback 边只记回流发生、不记消除哪个目标差，自我确认型正反馈会让 SCC 成立却不纠偏(回音室)；M-57 demand_parse_contract.py v3 增 audit_feedback(--require-sign)与 fb 五要素(signal/target_gap/state_delta/loop+method_delta/verifier)，四视角(控制论极性/波普尔可证伪/Argyris双环/Ashby必要多样性)指向同一物理量=反馈边有无可证伪状态变更证据；D-61 三处当场回流——①正样本--require-sign FAIL暴露R95幂等键漏feedback target且命中后break只补第一条致同sig两实例meta不一致，改键纳入feedback+对所有同sig实例补齐不break；②double环缺method_delta被判红，补方法层证据而非缩判据；③元认知辨析确认'PPT是证伪场非目的'并识别feedback若只记回流即正反馈回音室；C-82 CU两条feedback边补结构化fb证据(备份.bak_r96)，审视文档§8新增元认知对齐+多视角三审+D1修复+诚实边界，脚本.bak_r96；R-71 三证：合法样本基线2/2=100%>50%上线门槛、正样本PASS rc0(max_scc7,fb_issues空)、负样本注入5类自我确认缺陷全判红rc2(POSITIVE_UNCOMPENSATED/NO_TARGET_GAP/NO_CHANGE/NO_METHOD_DELTA/NO_VERIFIER)、原claim负样本与断链负样本未回退rc2、幂等written0。失败回流落点：demand_parse_contract.py:apply_edges(幂等键+同sig补齐)/audit_feedback，同一样本复验证据=_r96_good.json(PASS)/_r96_badfb.json(FAIL)/_r96_broken.json(FAIL)。编号化指引：场景=问反馈是否真纠偏或成环≠闭环→套用=feedback五要素+四视角判据→动作=跑 demand_parse_contract --claims --scope --require-meta --require-sign。复用计数：A2触发≠消费律第6次消费；Ashby必要多样性第1次跨域(电路→认知)。不自评满格：D1′ verifier只验非空未验独立性(外部校验单元=用户可补基础设施)、D2-D5仍在、四视角统一框架为分析性归纳非文献现成结论、MANUAL签收不覆盖本轮新判据。
+R96/JR-087 六类登记（D1反馈符号修复+元认知命题对齐+多视角三审）：N-74 缺口物理量从'拓扑无环'(R94)/'拓扑成环'(R95)升到'成环≠纠偏'——feedback 边只记回流发生、不记消除哪个目标差，自我确认型正反馈会让 SCC 成立却不纠偏(回音室)；M-57 demand_parse_contract.py v3 增 audit_feedback(--require-sign)与 fb 五要素(signal/target_gap/state_delta/loop+method_delta/verifier)，四视角(控制论极性/波普尔可证伪/Argyris双环/Ashby必要多样性)指向同一物理量=反馈边有无可证伪状态变更证据；D-61 三处当场回流——①正样本--require-sign FAIL暴露R95幂等键漏feedback target且命中后break只补第一条致同sig两实例meta不一致，改键纳入feedback+对所有同sig实例补齐不break；②double环缺method_delta被判红，补方法层证据而非缩判据；③元认知辨析确认'PPT是证伪场非目的'并识别feedback若只记回流即正反馈回音室；C-82 CU两条feedback边补结构化fb证据(备份.bak_r96)，审视文档§8新增元认知对齐+多视角三审+D1修复+诚实边界，脚本.bak_r96；R-71 三证：合法样本基线2/2=100%>50%上线门槛、正样本PASS rc0(max_scc7,fb_issues空)、负样本注入5类自我确认缺陷全判红rc2(POSITIVE_UNCOMPENSATED/NO_TARGET_GAP/NO_CHANGE/NO_METHOD_DELTA/NO_VERIFIER)、原claim负样本与断链负样本未回退rc2、幂等written0。失败回流落点：demand_parse_contract.py:apply_edges(幂等键+同sig补齐)/audit_feedback，同一样本复验证据=\_r96_good.json(PASS)/\_r96_badfb.json(FAIL)/\_r96_broken.json(FAIL)。编号化指引：场景=问反馈是否真纠偏或成环≠闭环→套用=feedback五要素+四视角判据→动作=跑 demand_parse_contract --claims --scope --require-meta --require-sign。复用计数：A2触发≠消费律第6次消费；Ashby必要多样性第1次跨域(电路→认知)。不自评满格：D1′ verifier只验非空未验独立性(外部校验单元=用户可补基础设施)、D2-D5仍在、四视角统一框架为分析性归纳非文献现成结论、MANUAL签收不覆盖本轮新判据。
 
 ## R97 · RSI 递归自审：功能闭环与稳健性审视（append-only）
+
 - **N 新增**：`RSI递归自审_功能闭环推进与稳健性审视_20261128.md`；三个 fail-open 注入夹具（自证 verifier / 占位 gap / 重复边与覆盖空洞）；七维扩展（覆盖、身份、独立性、稳定性、回滚、递归增益、跨域）。
 - **M 归并**：D1′ 校验独立性、D2 gap 弱、D5 血缘半人工与 RSI loop closure / mutable scope / lineage 归并为过程层+治理层缺口，不新增第六类成长。
 - **D 消融**：消融“SCC 成立即可称拓扑闭环”的宽泛表述，改为“四环局部表示层拓扑闭环”。
@@ -495,6 +505,7 @@ R96/JR-087 六类登记（D1反馈符号修复+元认知命题对齐+多视角�
 - **R 失败回流**：自证 verifier PASS、占位 gap PASS、重复边/覆盖空洞 PASS 三个失败样本回流 S1/S2/S3 产生层候选；本轮未改生产代码，不写“已修复”。同一样本复验证据：T3/T4/T5 当前 PASS，修复后须 FAIL；T1 正样本 PASS、T2 负样本 FAIL、T6 幂等 written=0。
 
 ## R98 · 自指系统第一性原理与七维生成树（append-only）
+
 - **N 新增**：`RSI第一性原理_自指系统区分保持与七维生成树_20261128.md`；候选母命题 A0 信息差律 / A1 区分保持律；四个存在性问题→七个功能区分→七维判据的生成表。
 - **M 归并**：R97 七维归并为 2 个母命题的 7 个角色投影：覆盖+身份→区分1，缺口驱动→区分2，校验独立→区分3，授权回滚→区分4，抗振荡→区分5，递归增益→区分6，跨域→区分7；不新增第六类成长。
 - **D 消融**：消融“七维是并列独立指标”的表述；改为“七维是区分保持律的影子”，避免清单化打勾。
@@ -502,6 +513,7 @@ R96/JR-087 六类登记（D1反馈符号修复+元认知命题对齐+多视角�
 - **R 失败回流**：R97 七维不成体系的缺陷回流到认知产生层（本文件生成树），同一样本复证：T3 自证 verifier=区分3塌缩、T4 占位 gap=区分2塌缩、T5 重复边/覆盖空洞=区分1塌缩；若生成树先存在，三类 fail-open 应被前置预测。本轮未改生产判据，不写“已修复”。
 
 ## R99 · AΩ 自我守护律内化：从补指标到防角色塌缩（append-only）
+
 - **N 新增**：`references/41-自我守护律与角色塌缩检测.md`（AΩ candidate L2 元命题）；母命题链 AΩ→A0 信息差→A1 区分保持→防角色塌缩→七维影子；插件六要素身份契约（意图/目的/职责/范围/边界/维护机制）；四类塌缩自检句。
 - **M 归并**：用户多轮未说出口的诉求（外部每轮提醒＝用户充当插件维护机制）归并为 M4 边际人力趋零在插件自身维护上的投影；R97 七维/R98 七区分归入 AΩ 的操作形态与影子，不新增第六类成长；A1–A3/A6/A7 归并为四类塌缩的既有形态，不另造 L2 条款。
 - **D 消融**：消融「内化＝多写一条规则/多补一个指标」；改为「内化＝外部同类纠正频率下降，直至不再需要人提醒」。消融「载体在场＝已守」（A2 触发≠消费）。
@@ -509,6 +521,7 @@ R96/JR-087 六类登记（D1反馈符号修复+元认知命题对齐+多视角�
 - **R 失败回流**：R97 发现"七维清单化"与三个 fail-open，产生层落点＝`references/41` + `hook_adapter.py#_user_prompt` + `cognition_gate.py#check_role_guard` + `archive/.criteria-index.json#check_role_guard`；同一样本复证：T3 自证 verifier 旧判据 PASS（status=PASS）→ 新自检句「自证≠独立校验」在场；T4 占位 gap PASS →「声明≠执行」在场；T5 重复边/覆盖空洞 PASS →「清单≠不变量」在场；RC 负样本（缺载体/缺指针/缺钩子句）11 缺项判「有缺口」，正样本 0 缺项判「在场」。AΩ 核心判据量（外部纠正频率）本轮未测，不写已达标。
 
 ## R100 · 认知自觉性推进：状态对账与 S2→S3 桥（append-only）
+
 - **N 新增**：`scripts/self_awareness.py`（S0–S3 三层对账 + AΩ 纠正频率代理）；`cognition_gate.py#check_self_awareness` SC 体检位；方案文档 `认知自觉性推进方案_状态对账与S2到S3桥接_20261128.md`。
 - **M 归并**：hook 假状态（L=R97/A=R2）、双 state 分离、prior=0 误判趋势，归并为 M-05「复述回权威源」与 AΩ「声明≠执行」同族，不新增第六类成长。
 - **D 消融**：消融 R99「内化完成」过强表述——载体在场≠状态真，也不等于自觉；S3 无 autonomous 实证不得自评。
@@ -516,83 +529,74 @@ R96/JR-087 六类登记（D1反馈符号修复+元认知命题对齐+多视角�
 - **R 失败回流**：产生层落点＝`hook_adapter.py#_ledger_status` + `scripts/self_awareness.py` + `cognition_gate.py#check_self_awareness` + `.criteria-index.json#check_self_awareness`；同一样本复证：假状态样本旧报 R97/新报 R99（判别力 True）；无送达/无消费负样本机读 S0 不误报 S2；三层全绿但无 autonomous 仍钉 S2；prior=0 报基线不足。
 
 ## R101 · S2→S3 桥授权启用与认知系统缺陷辨析（append-only）
+
 - **N 新增**：`scripts/hook_adapter.py#_tool_payload`（多候选字段+raw兜底，修575条detail='? '断链）；`_stop` 发 AUTONOMOUS_CANDIDATE trace 事件；`self_awareness.py#_autonomous_ledger_marks` 与三源对账判据；交付 `S3桥授权启用与认知系统缺陷辨析_20261128.md`。
 - **M 归并**：R97 三 fail-open / R98 清单化 / R99 内化假象 / R100 假状态归并为**同一根＝自我观测通道断链**（A0 信息差律的表征），不新增第六类成长；"授权自律"悖论归并入 A1 角色塌缩族。
 - **D 消融**：消融「授权启用＝授权状态」「写 autonomous_growth=true＝自律」「加规则＝内化」三种过强表述；改为授权仅机制、状态须三源实证、内化须纠正频率下降。
 - **C 修正**：`self_awareness.py` S3 判据由读 state 布尔改为跨源对账（trace候选>0 且 台账AUTONOMOUS>0 且 频率DOWN）；`cognition_gate.py` 旧键 `S3_autonomous` 改 `S3_autonomous_cross_source` 并增"机制启用但三源未齐"WARN。
-- **R 失败回流**：产生层落点＝M1 hook_adapter#_tool_payload / M2 hook_adapter#_stop / M3 self_awareness#三源对账 / M4 cognition_gate#check_self_awareness，均备份 `.bak_r101_s3`。同一样本复证：T1 自证注入判 S0/S3=False；T2 授权即达标判 S1/S3=False；T3 单源伪造判 S1/S3=False；T4 三源齐判 S3/S3=True；字段提取正负样本 gov True/False；gate EXIT=0/errors=0/warnings=6；分类学四类异常全空。
+- **R 失败回流**：产生层落点＝M1 hook_adapter#\_tool_payload / M2 hook_adapter#\_stop / M3 self_awareness#三源对账 / M4 cognition_gate#check_self_awareness，均备份 `.bak_r101_s3`。同一样本复证：T1 自证注入判 S0/S3=False；T2 授权即达标判 S1/S3=False；T3 单源伪造判 S1/S3=False；T4 三源齐判 S3/S3=True；字段提取正负样本 gov True/False；gate EXIT=0/errors=0/warnings=6；分类学四类异常全空。
+
 
 ## R102 · 他律堆积根治：缺口驱动按需注入（append-only）
+
 - **N 新增**：`scripts/gap_probe.py`（7 类权威源缺口→轻量 cognition-gaps.json）；`hook_adapter#ROLE_GUARD_CHECKS`（自检句常量化供按需引用）；交付 `他律堆积根治_缺口驱动按需注入与第一性原理_20261128.md`。
 - **M 归并**：R97–R101 的"规则/门禁/提醒堆积"症状归并为**单一根因**＝injection_decision 用历史累积量 `effective_turns>0`（恒真）当判据 + 内容与 gate WARN 断路；归入 A0 信息差律与 A1 G/V 塌缩族，不新增第六类成长。
 - **D 消融**：消融"加规则＝内化"与"每轮恒注入自检句＝防塌缩"；改为减法——删恒注入分支、自检句仅在 G7 塌缩迹象触发时按需注入；无缺口静默。
 - **C 修正**：`injection_decision` 判据量由 `effective_turns>0` 改为 `gaps非空`（判据量对齐缺陷量）；`_user_prompt` 注入内容由硬编码清单改为具体缺口 id/evidence/action；`_session_start`/`_stop` 会话首轮与登记后刷新缺口文件（R33 不每轮子进程）。
-- **R 失败回流**：产生层落点＝N1 gap_probe.py / N2 hook_adapter#injection_decision / N3 hook_adapter#_user_prompt / N4 hook_adapter#_session_start+_stop，均备份 `.bak_r102_gap`。同一样本复证：合法率 5/5=1.0（>50%门槛）；有缺口注入具体项且旧常量清单不在场；无缺口 ctx 空（静默）；缺口探针实测 10 项真实缺口；旧判据 100% 注入 vs 新判据无缺口 0%；gate EXIT=0/errors=0/warnings=6；RC 回归一度判红已修；分类学全空。
+- **R 失败回流**：产生层落点＝N1 gap_probe.py / N2 hook_adapter#injection_decision / N3 hook_adapter#\_user_prompt / N4 hook_adapter#\_session_start+\_stop，均备份 `.bak_r102_gap`。同一样本复证：合法率 5/5=1.0（>50%门槛）；有缺口注入具体项且旧常量清单不在场；无缺口 ctx 空（静默）；缺口探针实测 10 项真实缺口；旧判据 100% 注入 vs 新判据无缺口 0%；gate EXIT=0/errors=0/warnings=6；RC 回归一度判红已修；分类学全空。
 
 ## R103 · 缺口注入升硬门禁与 P27 回填实践验证（append-only）
+
 - **N 新增**：`cognition_gate.py#check_gap_injection_hard`（GI 硬门禁，可执行行为判据）；`backfill_vendor_v23_r103.py`（V23 样张整页迁移 + 跨包 rId 重建）；交付 `缺口注入升硬门禁与P27回填实践验证_R103_20261128.md`；P27 回填验证版 PPTX。
 - **M 归并**：门禁自身 fail-open（import_module 命中生产模块致 T1/T2 漏检）归并为 R99「声明≠执行」塌缩族同根；P27 占位消解归并为 R102 缺口驱动注入在 PPT 域的跨域验证，不新增第六类成长。
 - **D 消融**：消融「升硬门禁＝把 WARN 文案改硬」与「回填＝在占位页堆文本」；改为可执行真值表判据 + 整页样张替换（rId 重建），删旧标题/H2 框。
 - **C 修正**：GI 检查器由 `importlib.import_module`（sys.path 命中生产模块）改为 `exec(compile(被检文件本体))`；回填脚本加页框白名单（删 H2 代号框、双标题框）；分类学登记 `(CRITERION, JUDGE)`。
-- **R 失败回流**：产生层落点＝GI 检查器 / 回填脚本 / 分类学索引，均备份 `.bak_r103_gate`。同一样本复证：T0 正样本 errors=0、T1 恒真回归 errors=2（C1/C3 实得 delta）、T2 断路 errors=1、T3 无源 errors=4；P27 回填 43 页恒定/其余 42 页文本零改动/7 图可解码/五块闭环齐/无 H2 泄漏/无越界；竞对段 0 图占位页 8→7（P27 消解）。
-[治理账本] R104 2026-11-28 云星宇/招商华软新共识重写+P33/P35回填（N-75/M-58/D-62/C-83/R-72）
-[治理账本] 五类：N=R103仅改P27/两家无V23样张/V23拓扑issues非空仍rc=0 fail-open；M=五块闭环→token+seq+收口双层算子、img_fit_h按源比反算宽；D=五块字面token假FAIL、招商mobile越界4px、topbar单行截断；C=手机+∈③须图证或如实标注、禁H2/元表述、43页恒定；R=无LibreOffice第三方渲染、6页占位未回填、云星宇手机+仅推断
-[治理账本] R105 2026-11-28 三处认知断链机制修复+P33/P35共识回填（N-76/M-59/D-63/C-84/R-73）
-[治理账本] 五类：N=02→04→03错序/引导线压卡/实景当架构图仍七层全绿；M=产物证据出发的三gate+composer第8层+3条CU接真实gate（不新增概念）；D=多scope单键dict覆盖致block误判FAIL、图轨道强求同缝致拉伸、辅图角标裁切；C=外显序号必单调、引导线不压卡、图证角色必匹配、不伪造架构图；R=无LibreOffice未做第三方渲染、6个0图占位页未动、G2/G4/G5未达标
-[治理账本] R107 2026-11-28 三问有效性核验：机制补全+P33/P35首图位回归（N-77/M-60/D-64/C-85/R-74）
-[治理账本] 五类：N=台湖站最大图标④案例/胶囊零缝/供弹尺黑话+小文本块4.6%<6%逃检，八层仍全绿；M=补4产物gate（图位×角色×权重/胶囊入拓扑留缝/黑话词表/小文本块不看面积）+composer 8 gate code+4已有CU接真gate，负样本R106 FAIL；D=胶囊未入declared单元致零缝逃检、6%面积前置门槛、上轮选择性目检漏缺陷；C=最大图必架构、缝≥6px同构、禁内部黑话、有效性核验须从最终产物取证；R=无LibreOffice未第三方渲染、架构图据官方文字自绘非原图已明示、6个0图占位页未动、G2/G3/G4/G5未达标
+- **R 失败回流**：产生层落点＝GI 检查器 / 回填脚本 / 分类学索引，均备份 `.bak_r103_gate`。同一样本复证：T0 正样本 errors=0、T1 恒真回归 errors=2（C1/C3 实得 delta）、T2 断路 errors=1、T3 无源 errors=4；P27 回填 43 页恒定/其余 42 页文本零改动/7 图可解码/五块闭环齐/无 H2 泄漏/无越界；竞对段 0 图占位页 8→7（P27 消解）。  
+  [治理账本] R104 2026-11-28 云星宇/招商华软新共识重写+P33/P35回填（N-75/M-58/D-62/C-83/R-72）  
+  [治理账本] 五类：N=R103仅改P27/两家无V23样张/V23拓扑issues非空仍rc=0 fail-open；M=五块闭环→token+seq+收口双层算子、img_fit_h按源比反算宽；D=五块字面token假FAIL、招商mobile越界4px、topbar单行截断；C=手机+∈③须图证或如实标注、禁H2/元表述、43页恒定；R=无LibreOffice第三方渲染、6页占位未回填、云星宇手机+仅推断  
+  [治理账本] R105 2026-11-28 三处认知断链机制修复+P33/P35共识回填（N-76/M-59/D-63/C-84/R-73）  
+  [治理账本] 五类：N=02→04→03错序/引导线压卡/实景当架构图仍七层全绿；M=产物证据出发的三gate+composer第8层+3条CU接真实gate（不新增概念）；D=多scope单键dict覆盖致block误判FAIL、图轨道强求同缝致拉伸、辅图角标裁切；C=外显序号必单调、引导线不压卡、图证角色必匹配、不伪造架构图；R=无LibreOffice未做第三方渲染、6个0图占位页未动、G2/G4/G5未达标  
+  [治理账本] R107 2026-11-28 三问有效性核验：机制补全+P33/P35首图位回归（N-77/M-60/D-64/C-85/R-74）  
+  [治理账本] 五类：N=台湖站最大图标④案例/胶囊零缝/供弹尺黑话+小文本块4.6%<6%逃检，八层仍全绿；M=补4产物gate（图位×角色×权重/胶囊入拓扑留缝/黑话词表/小文本块不看面积）+composer 8 gate code+4已有CU接真gate，负样本R106 FAIL；D=胶囊未入declared单元致零缝逃检、6%面积前置门槛、上轮选择性目检漏缺陷；C=最大图必架构、缝≥6px同构、禁内部黑话、有效性核验须从最终产物取证；R=无LibreOffice未第三方渲染、架构图据官方文字自绘非原图已明示、6个0图占位页未动、G2/G3/G4/G5未达标
 
 ## R104–R113 · 图主导母题三次变形与载体升级（append-only，整理补登）
+
 - **N 新增**：`figure_authenticity.py`（伪图卡 three-dim gate + 补底 gate）、`evidence_encoding_audit.py` 分母归零封堵、`vendor_consensus_audit.py#audit_chip_order` 令牌化映射；交付 `元认知机制演进与认知生长_R104-R113_20261128.md`。
 - **M 归并**：R109 栅格化文字 / R109 分母归零 / R111 补底撑面积归并为**同一母题**＝拿面积数字冒充图证价值（判据物理量错位），不新增第六类成长；三次载体升级归并为同一形态＝产生层单点 fail-closed → 产物层跨页机检 + manifest 条件令牌。
 - **D 消融**：消融"代理量达标＝真达标"（PICTURE 面积/分母/补底）、"加规则＝内化"、"授权＝S3 状态"三种过强表述；不降阈值、不再栅格化/补底。
 - **C 修正**：母规则第一铁律＝达标数字须由被判据声称要度量的物理量本身支撑；编号映射 `SEQ_CHIP` 硬编码→ `seq_chip_map` manifest 令牌（未声明页默认 02/03/04 零误杀）；图槽零补底从产生层 dev gate 下沉产物层 `IMAGE_PADDING_EXCESS`（阈值 286 倍实测分界）。
 - **R 失败回流**：产生层落点＝figure_authenticity（RASTERIZED_TEXT_FIGURE / IMAGE_PADDING_EXCESS）/ evidence_encoding_audit（FIGURE_BLOCK_NO_TEXT_CELL）/ vendor_consensus_audit（audit_chip_order 令牌）。双向自证：负样本 R109 三卡全 FAIL、R111 六处补底全抓；正样本 R110 全 43 页 176 图零误杀、R113 全 43 页 178 图零误杀且 P33/P35 外显序号 [01@86,02@260,03@426]。
 - **诚实边界**：G4 S3 三源未齐（授权≠达标），不写 autonomous_growth=true；G5 纠正频率 INSUFFICIENT_BASELINE（recent=16/prior=0）不造假判 DOWN；图/文比 1.0 在本左列骨架物理不可达，已接受为能力边界，唯一合法提面积路径＝换骨架须另请。
-|  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-R107(业务R90) | 2026-11-30 | 图文分布审计+洼地补齐：发现绝对数量判据掩盖密度失衡(CH5 1.9图/万、CH2 1.6表/万)；4类真缺陷(悬空引用6.5.1×3/16.5×1、残句标题、孤立标点)回流产生层归零；补5图5表122段9183字，全册539029字/157图/304表。门禁全绿、score38.0。R108(业务R91) | 2026-11-30 | 通用素材CH3/4/5可用性核查：池=江西A/B终版+专项文档+江西水路v28(共10.4万长段/118万汉字)；湖北宜昌单标且云占位符不可读挂能力边界。矩阵：CH3富矿(A/B/WATER各400-481段G1)、CH4 A/B近乎枯竭(合计18段G1)而江西水路103段/9013字为主富矿、CH5江西水路247段/24588字最富。判据G1/G2/G3+暗标正交，G1净增为候选非可落稿。三处探针缺陷自查自纠后才取数。R108b(业务R91落稿) | 2026-11-30 | 把核查候选转落稿：7个H3/14段，全部机理保留+海南事实换锚(六路段/视频联网/交调/高边坡/集团政府侧)，不整段搬他项目对象；第4章用江西水路富矿补分层/教材场景化/效果问答，第5章补故障分级/升级路径/备件移交。全册539029→540776字，gate red0 score38.0，结构/伪标题/他项目痕迹0。R109(业务R92) | 2026-11-30 | 1.3叙述关系修复+三类核查：真缺陷=三类vs六类自相矛盾/整体把握插中间/1.3.6现状基线错配应急/4个小结错位/孤立施工图表名行/8个幂等锚点泄漏。根因=判据词表实例集(DR-03枚举VERBATIM-R\d+等前缀)追不上GAPFILL-R91/FIX-R92新形态→升抽象层为形态判据DR-03b(bare_anchor_line, flags=M)；抽取层SII-023把表名当事实段→源头剔除2条。叙述审计11→6(余6为裁定不动的总体说明型)，三类核查全部归零。R110(业务R93) | 2026-11-30 | 要求与写作脉络核查(只读)：29评分点/17数值/格式全合规(COM实证标题自动编号按章重启)；查出5类真缺陷=标题物理错位50节(1.2.5-9显示为1.7.13-17、3.7.x42节并进3.6)/孤儿H3父节缺失43节(3.7/3.8)/同父序号断74节(md逻辑号≠Word显示号)/标点拼接残句17处/S-5-2关键词粒度差。根因=落稿脚本按节号字符串定位插节首却用max+1编号、structure_defects只查组内连续不查父节存在、拼接用；分隔；纠正前几轮'700页未达'旧口径为450-500页(实测451)。
+  |             |            |                                                                                                                                                            |            |                                                                                                                                                                                                                                    |            |                                                                                                                                                                             |            |                                                                                                                                                                                                                                                            |            |                                                                                                                                                                                                                                                                            |
+  | ----------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | R107(业务R90) | 2026-11-30 | 图文分布审计+洼地补齐：发现绝对数量判据掩盖密度失衡(CH5 1.9图/万、CH2 1.6表/万)；4类真缺陷(悬空引用6.5.1×3/16.5×1、残句标题、孤立标点)回流产生层归零；补5图5表122段9183字，全册539029字/157图/304表。门禁全绿、score38.0。R108(业务R91) | 2026-11-30 | 通用素材CH3/4/5可用性核查：池=江西A/B终版+专项文档+江西水路v28(共10.4万长段/118万汉字)；湖北宜昌单标且云占位符不可读挂能力边界。矩阵：CH3富矿(A/B/WATER各400-481段G1)、CH4 A/B近乎枯竭(合计18段G1)而江西水路103段/9013字为主富矿、CH5江西水路247段/24588字最富。判据G1/G2/G3+暗标正交，G1净增为候选非可落稿。三处探针缺陷自查自纠后才取数。R108b(业务R91落稿) | 2026-11-30 | 把核查候选转落稿：7个H3/14段，全部机理保留+海南事实换锚(六路段/视频联网/交调/高边坡/集团政府侧)，不整段搬他项目对象；第4章用江西水路富矿补分层/教材场景化/效果问答，第5章补故障分级/升级路径/备件移交。全册539029→540776字，gate red0 score38.0，结构/伪标题/他项目痕迹0。R109(业务R92) | 2026-11-30 | 1.3叙述关系修复+三类核查：真缺陷=三类vs六类自相矛盾/整体把握插中间/1.3.6现状基线错配应急/4个小结错位/孤立施工图表名行/8个幂等锚点泄漏。根因=判据词表实例集(DR-03枚举VERBATIM-R\d+等前缀)追不上GAPFILL-R91/FIX-R92新形态→升抽象层为形态判据DR-03b(bare_anchor_line, flags=M)；抽取层SII-023把表名当事实段→源头剔除2条。叙述审计11→6(余6为裁定不动的总体说明型)，三类核查全部归零。R110(业务R93) | 2026-11-30 | 要求与写作脉络核查(只读)：29评分点/17数值/格式全合规(COM实证标题自动编号按章重启)；查出5类真缺陷=标题物理错位50节(1.2.5-9显示为1.7.13-17、3.7.x42节并进3.6)/孤儿H3父节缺失43节(3.7/3.8)/同父序号断74节(md逻辑号≠Word显示号)/标点拼接残句17处/S-5-2关键词粒度差。根因=落稿脚本按节号字符串定位插节首却用max+1编号、structure_defects只查组内连续不查父节存在、拼接用；分隔；纠正前几轮'700页未达'旧口径为450-500页(实测451)。 |
 
 ## R135 · 载体不变性与升格闭环（append-only；allocator token R-75）
 
-
-
 - **N 新增**：`bid-tech-proposal/scripts/carrier.py`（载体定位器：find_samples/sample_keys/dual_and_drift/mutate/strip/audit/consumer_invariance/count；`--selftest` 三态复跑）；`references/escalation-ledger.json`（升格裁定台账）；`escalate.py` 重写（leak/rooted 两信号四档 + `--decide/--promote/--adopt/--audit/--selftest` + 孪生检测）；`bid-tech-proposal/scripts/progress.py`（升格版，根由 `--project`）；`references/19 §10.8.1 / §10.14`；`软件认知 refs/32` 补 H4 与 `skill:` 落位形态。
-
 - **M 归并**：四次同类事故（cogaudit 基准切错／audit_cardinality 基准／M10 impl 语料／M12 witness-vs-regression）归并为**同一母规则**「载体不变性」（第 26 条）+ 判据前提 P2；「升格只列候选不闭环」归并为同一母题＝判据缺执行体与对账；「迁移窗口当增量」「自身产出算变更集」归并为 G3 恒真同族。
-
 - **D 消融**：消融「ext 代理量足以判可复用」（实测近乎恒真，候选不可裁定）；消融「升格＝复制文件」（未参数化即失效，须先 refactor）；消融「witness 与 regression 双轨」（统一到 regression 单一载体）。
-
 - **C 修正**：`metacheck M12` 与 `regression_consumer` 由 `node.get('regression')` 改为 `carrier.find_samples()`；M12 增 C1/C2 告警；M10 孤儿判定射程补入 `references/*.md`；`metrics` 新增 `载体不变性` 量 + `root_source()`；`voicecheck` 去掉 cwd 候选；`md2docx`/`metrics` 两处 cwd 以行内 `carrier: waive <理由>` 显式豁免；`harvest` 增 H4 对照集（截止点＝上次运行时刻，排除自身产出）、`skill:` 落位形态、`未归类` 不计提级欠账；`admit` 增真源域通路（e1_domain=self）。
-
 - **R 失败回流**：产生层落点＝carrier.py／escalate.py／metacheck#M12+M10／regression_consumer#collect／harvest／admit／metrics。复证：`carrier --selftest` real 20/26、mutate 20/26（旧逻辑 0/26）、strip 0/26、consumer 26/26 一致；`escalate --selftest` 四档 5/5；`escalate --audit` PASS（12 候选全裁定，1 升格 1 merge 6 refactor 5 waive，指针校验 0 失败）；`regression_consumer` 39 节点 107 用例 0 失败；`metacheck` 规则 26 / E1 26 / M12 26/26 / 孤儿 0；`harvest` 185 条 H1=H2=H3=H4=0。
-
 - **诚实边界**：13 个候选 0 个能直接升（根全是 `__file__`/`cwd`），6 个 refactor 只是**定期不是完成**（scoring_loop 期限 2026-12-02，其余 12-08）；E2/E3 仍为 0（结构欠账，需外生样本）；`md2docx` 与 `metrics` 的 cwd 是**豁免非修复**；本项目 107 条样本仍全出自自身历史缺陷。
 
 ## R136 · 变异判别力（append-only；allocator token R-76）
 
-
-
 - **N 新增**：`bid-tech-proposal/scripts/mutate.py`（六算子定点变异 + 穿透单层转发 + 6 路并发隔离副本 + 三态判定 + `--selftest`）；`regression_consumer --only` 支持两种样本挂法并输出逐条实得值；`metrics --carrier` 与 `_meta` 落盘；`admit` 载体一致性机检（carrier_mismatch）；`harvest` 增 is_cognition 认知/流水分拣、H5 分类器棘轮、family 回填与 `--selftest`；真源 26 条补 `counter.carrier`；`references/19 §10.15`。
-
 - **M 归并**：①"样本能过 ≠ 有判别力"归并为 G3 恒真在样本侧的复现（判据侧查过、样本侧从未查）；②变异点选择四次错（行距/字面量/入口/单点）归并为同一代理错——拿可得代理代替"是否在判定路径上"，与 C4 同母题；③"分类器未归类 50%"证伪为考卷不是认知题，与 A0 信息差律同族。
-
 - **D 消融**：消融"只判 regression 键存在即算覆盖"（6 条 regresssion 为 null 却被 M12 记 26/26）；消融"样本自己复刻判据"（carrier.count 曾复刻 audit，改坏 audit 八处量不变）；消融"靠人传 --null-rules 声明载体"。
-
 - **C 修正**：`metrics.measure` 摘除项目扫描（升格欠账移主流程）；`escalate.audit` 用自带 PRODUCT_DEFAULT 而非传 []；`metacheck M12` 覆盖改为"有可实跑用例"；`regression_consumer` 抽 detail 供变异消费。
-
 - **R 失败回流**：产生层＝mutate.py（代理错→六算子+穷举+穿透）、metrics.py（副作用→主流程）、harvest.py（考卷→认知性判据）。复证：变异测试 26 条规则 43 变异体 KILLED 21/SURVIVED 16/ERROR 4/NOTEST 2，**规则级 25/26 有判别力**；consumer 39 节点 107 用例 0 失败；metacheck 规则 26 / E1 24 / M12 26/26 / 孤儿 0；carrier/mutate/harvest 三个 `--selftest` 全 PASS。
-
 - **诚实边界**：承诺落点无判别力是真裁定非样本弱——量在分子、变异在分母，消费者只比分子，接口缺 `expect_exposure` 断言位（待办）；存活只证明该变异点没改变量，不证明任何变异都改不了；变异等价无法自动判；E2/E3 仍 0；门禁仍未在成稿 docx 上跑。
-
 - **N-78**（新增）：认知链路三轨合一可行性验证。三轨（原则态/执行体/条目）218 个对象全部可载入同一对象模型，但验证发现四条设计约束：①落位形态分三类（文件锚点/门禁消费点/skill 复制），硬塞成一种会逼人造假；②统一状态机缺 waived→landed 业务边（挂账后升格是合法业务）；③四判据只覆盖旧判据 3/10，合一若取代旧判据即丢判别力，须走「统一语义 + 保留判别力」；④principle 的 gate_consumer 是自报字段而非独立证据，4 条 formal 实测无消费证据（第 27 条样本侧同义反复在原则轨的投影）。**指回** refs/19 §10.8 回流四段、§10.14 载体不变性、refs/32 落位四形态。落点 scripts/cogledger.py（对象模型 + 单一状态机 + 四判据 + --selftest 10/10）。验证期抓到自身假缺陷 1 次（适配器给 principle 按字面名寻址造 4 条 BAD），属第 26 条第 6 次复现。E2。
 
 ## R137 实跑登记
 
 - **M-61**（归并）：三份认知台账（principle/executor/entry）归并为同一对象模型与同一状态机，221 个对象；四判据不取代旧判据（实测覆盖 3/11），旧判据全部保留。**指回** 19 §10.8 回流四段、32 落位四形态。落点 scripts/cogledger.py、references/42、gate CL 体检位。E2。
 - **C-86**（修正）：消费证据分四形态——entry 看锚点、executor 看项目侧指针、principle 看门禁函数、principle 独立执行器看可调用；首版用一种标准套所有，造出 4 条假缺陷与 2 条范畴错误。落位解析下沉为唯一实现，harvest 委托 cogledger（两份必然漂移：加 #锚点 后台账判 OK 而收割器报无此文件）。**指回** 19 §10.14 载体不变性。
-- **R-77**（失败回流，同一样本复证）：验证期自身假缺陷 3 次——①把 gate_consumer 当布尔（实为字符串消费点名）造 4 条 BAD；②提取锚点去空白而验证不去，造 1 条假缺口；③把 executor 的消费证据按 entry 锚点标准判，造 2 条范畴错误。同一母题（按字面寻址）第 6–8 次复现，产生层落点 cogledger.resolve 四形态分派与 _hit_anchor 统一去空白。复验：欠账 29→0、判别力 12/12、gate PASS。**指回** 19 §10.14。
+- **R-77**（失败回流，同一样本复证）：验证期自身假缺陷 3 次——①把 gate_consumer 当布尔（实为字符串消费点名）造 4 条 BAD；②提取锚点去空白而验证不去，造 1 条假缺口；③把 executor 的消费证据按 entry 锚点标准判，造 2 条范畴错误。同一母题（按字面寻址）第 6–8 次复现，产生层落点 cogledger.resolve 四形态分派与 \_hit_anchor 统一去空白。复验：欠账 29→0、判别力 12/12、gate PASS。**指回** 19 §10.14。
 - 检视结论：本轮为架构归并轮，非新增判据轮；三轨合一可行性经 7 项假设实测通过，未通过项（判据覆盖 3/11）如实登记不粉饰。
+
 
 ## R138 实跑登记
 
@@ -682,6 +686,8 @@ R107(业务R90) | 2026-11-30 | 图文分布审计+洼地补齐：发现绝对数
 - JR-100（第10轮节点三问）：①人工裁定项？四维基是否为最小基（能否降到3维/需否升5维）、D对账方向是否独立于R，属取向裁定，不自定；②结论回权威源？6套定义与根因均从原文实读+harvest全文取证，非凭记忆；③能力边界？张成性（四维基+三算子能否生成全部机制族）为我人工投影判读，未写脚本对253条open逐一验证，标E2，不宣称完备。
 - G8 处置：253条为投标/游戏baseline历史欠账（本项目零条目），本轮未land历史条目，不伪造；同族提级欠账2族如实标注。
 
+
+
 ## R147 实跑登记（基完备性机械核查 · 三空间分离 · 业界算子对照）
 
 - 域诊断：用户要求①软件架构/设计模式能否助归一收敛 ②五根因处置+职责边界+第一性原理 ③先核查基的完备性、再论可用、并审查业界方法与算子、注意闭环。属元规则层结构性修正。实做：253条 open 全量机械投影 + 14条随机抽样人工语义投影 + 插件全库 grep（设计模式/范畴/代数 零命中，证为空白区）。
@@ -695,6 +701,8 @@ R107(业务R90) | 2026-11-30 | 图文分布审计+洼地补齐：发现绝对数
 - **五根因→职责边界（第一性原理）**：①原子/算子混装→按 Hexagonal/Ports&Adapters 分四层（Atom 只含四维、Operator 只做变换、Executor 只跑、Container 只存），原子禁含算子；②无基声明→写一条元规则声明"命题空间基=J"，并显式声明其作用域；③判据与问题混同→按 CQRS 分离：Problem(Δ 差距)/Gauge(判据)两侧，Specification 模式为可组合判据的业界原型；④无坐标变换→定义域间函子（换域只换 O，S/R/V 结构不变；载体不变性 H-0177 升为该函子的定理）；⑤闭包未验证→闭包判据：Operator 作用于同层返回同层，且 Composite 保证组合后仍是同类型（GoF Composite 是闭包性原型）。
 - JR-101（第11轮节点三问）：①人工裁定项？是否接受"三空间各自基+函子"取代"单一万能基"、是否补 ¬ 与聚合算子，属取向裁定，不自定；②结论回权威源？253条机械投影、14条人工投影、grep 零命中均为实测；③能力边界？"μ-演算完备性"为正则性层面的引用结论、非本插件已实现；三空间函子的具体构造未写脚本验证，标 E2。
 - G8 处置：253 条仍为 open（含投标/游戏 baseline 历史欠账），本轮**不做批量 land**——因 C-96 判定未归并条目不可作为落位对象，先归并后落位；不伪造落位。
+
+
 
 ## R148 实跑登记（证据级分层 · 机制与认知体系挂接 · 归并映射首轮）
 
@@ -1692,6 +1700,8 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 
 - **M-88**（R178）：三处同型归并为一条——**多态量被压成二值**。①`landing: None` 兼指"无目标"与"待建律"；②`form` 存成 list（判别器返回 tuple）使 `== 'normative'` 恒假，13 条永久静默逃出 H2/H6 射程；③`landing_forms` 名说"无出口"、代码只查族不查落位。三者都不是"某条数据错了"，是**载体表达力不足以区分状态**。判据形态：凡一个字段要表达 ≥3 种状态，先问"它能表达几种"；凡判据读的字段可能是异常类型，先问"它还能不能命中"。
 
+
+
 ### C 修正（E2）
 
 - **C-136**（R178）：`_untriaged` 射程补 `not e.get('landing')`。原名"未归类**且无出口**"，实现只查 `family=='未归类'`，于是已声明 `pending-rule` 的条目也被当"无出口"报。名实不符是射程缺陷的入口：判据名说 A、代码查 B，读者会照名字理解结果。
@@ -1991,6 +2001,8 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **JR-114**（R193 三问）：①需人工裁定？是否走 A/B 路、是否脱敏后上架，属用户取向裁定，不自定；②结论回权威源？全部条目实读本机已安装包（package.json/plugin.json/设计者视角 SKILL/护栏宪章/工具名口径）与 `~/.dsh/dsh-market` state/catalog，非凭记忆；③能力边界？8 点可吸收性为 E2 分析判读未逐条实跑迁移；dsh-market 上架规则从本机 catalog 结构与 npm 包清单反推，未向市场运营方求证，标 E2、不宣称确定能上架。
 
 
+
+
 ## R194 · 2026-12-10 · 规划先行（吸收灵枢闭环机制 + 目标 B npm plugin）
 
 > **用户裁定**：①吸收灵枢优秀点让插件更闭环；②最终目标是 B（长）——包成 npm plugin；③先规划再推进，全力推进。本段是**执行前规划**，五类/JR 结果执行后补。
@@ -2112,3 +2124,15 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 - **R-161**（R202）：实做实证＝①`whoami` 返回 `coco_water`（HTTP 200）；②`@coco_water/dsh-plugin` 官方 404；③scope 七处修正后 tsc 派生 JS 自动同步、零旧 scope 残留；④selftest 6/6 + audit 4/4 + pack 165 文件；⑤真跑 `npm publish` 命中 E403，debug log `otplease` 栈佐证，post-view 404 确认未发布；⑥凭据临时文件清理确认 clean。
 - **JR-123**（R202 三问 · 3 轮节点）：①需人工裁定＝是，需用户①轮换泄露的密码+token②生成 bypass-2FA 的 granular token 或提供 OTP③定建仓取向；均属账号授权非本仓可判。②结论回权威源＝账号归属回 `whoami` 实证、scope 可用性回官方 404、E403 回 debug log 栈、包体回 selftest/audit，全程实测非推断。③能力边界＝凭据获取与 2FA 策略属 npm 外部系统，只能据响应如实报告，不能代生成 token/OTP 或关闭用户 2FA；未越界。
 - **收口（R202）**：scope 从推断的 `@smallraccoons` 按 token 实证修正为 `@coco_water` 并经产生层重编译重验（6/6+4/4）；真跑 publish 被 npm 2FA 策略 E403 阻断，未发布成功（post-view 404 佐证）。下一步需用户生成 bypass-2FA granular token 或给 OTP，及 GH_TOKEN 建仓；凭据泄露已要求轮换。
+
+
+## R203 · publish PUT 202 接受、stage 占位与审核队列（2026-12-10）
+
+- **N-189**（R203）：新认知＝**npm publish 的 rc=0 / HTTP 202 只表示「接受异步处理」，不等于「包已上线可装」**。首次发布被 npm 拆成两步：先发 `0.0.0-stage` 临时占位版（网页 Public 可见），正式版 `0.1.0` 进人工审核队列（"submitted for review · awaiting a staged release"）。registry API 暂 404 是缓存未同步，非发布失败。判据：上线状态须三通道交叉（CLI rc / PUT 状态码 / 网页可见），单看任一通道会误判。
+- **M-110**（R203）：方法＝发布真实性验证走三通道交叉：①publish 命令 rc=0 + 输出 `+ @coco_water/dsh-plugin@0.1.0`；②npm debug log 定位 `http fetch PUT ... 202`（对比 R202 的 403）；③npmjs.com 网页独立通道见 Public / Published 3 minutes ago / 版本 `0.0.0-stage` + "Temporary Holding Version" 说明。代理缓存（`127.0.0.1:39923`）会缓存旧 404，故另做 `env -u HTTPS_PROXY` 直连复核，仍 404 → 反证需网页通道。
+- **D-98**（R203）：判别＝用户新 token `npm_...`（带 bypass-2FA）实测 `whoami=coco_water`、PUT 202，与 R202 classic token 的 E403 形成对照，证明 E403 根因确为 2FA 策略而非 scope/包体。stage 占位版不是我们的包内容（Readme 为空、keywords none），不得据此声称"已交付 0.1.0"；正式版待审核放行。
+- **C-171**（R203）：约束＝新 token 仍明文出现在对话中，发布成功后再次书面要求轮换；凭据仅环境变量注入、临时 `.npmrc.publish` trap 清除（实测 clean），零入库零回显。建仓 GH_TOKEN 与 catalog PR 浏览器 OAuth 仍未具备，未执行。
+- **R-163**（R203）：实做实证＝①新 token publish rc=0、PUT 202（日志实证）；②registry API 三通道（npm view / curl 走代理 / curl 直连）均 404；③npmjs 网页见 stage 占位 Public + 审核说明；④临时凭据清理确认 clean；⑤取号 R203 五类齐备。
+- **JR-124**（R203 三问 · 3 轮节点）：①需人工裁定＝是，token 轮换、等待 npm review 放行、GH_TOKEN 建仓、catalog PR 均属外部授权/平台流程，非本仓可判；②结论回权威源＝PUT 码回 debug log、上线态回 npmjs 网页、404 回 registry API 三通道，全程实测非推断；③能力边界＝npm 人工审核时长与放行结果不可控，不能催审或伪造放行，只如实报告当前 stage 状态，未越界。
+- **G2/G8 缺口处置**：本轮 R203 非治理产物变更为 npm 包 scope 相关（R202 已产生层修正的延续），已显式登记 N-189/M-110/D-98/C-171/R-163 五类，无静默检视。G8 未落位 122 条（可定域 122）与同族提级欠账 5 族属长期存量欠账，非本轮新增，本轮聚焦发布链路不在发布中途穿插落位，留待后续专门轮次处理，不作静默忽略。
+- **收口（R203）**：带 bypass-2FA 的新 token 真跑 publish 成功（PUT 202、rc=0），但 npm 首次发布触发审核：网页可见 `0.0.0-stage` 占位版 Public，正式版 `0.1.0` awaiting staged release，registry API 暂 404。发布行为已发生且凭据有效，交付完成待 npm 放行。凭据泄露已再次要求轮换；建仓/PR 待 GH_TOKEN 与浏览器 OAuth。
