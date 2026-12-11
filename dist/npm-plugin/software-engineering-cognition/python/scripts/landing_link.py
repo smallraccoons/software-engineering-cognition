@@ -401,12 +401,61 @@ def landing_forms(root):
 RE_ROUND = re.compile(r"(?:^|[^A-Za-z])(R\d{2,3}|L\d|A\d)(?=[：:\s]|$)")
 
 
+def provenance_selftest():
+    """出处读者自证：守住「by_round 不入、docstring born_from 入」的边界。
+
+    这条规则上一版漏读了 docstring 派生的 born_from（41 条误报无出处），
+    自证把边界钉死，防后人「顺手把 by_round 也读进来」制造恒真出处。
+    """
+    checks, n = [], [0]
+
+    def rep(ok, msg):
+        n[0] += 1
+        checks.append((bool(ok), msg))
+
+    # by_round 是登记轮：即便存在也绝不能当出处（恒真 = 没有量）。
+    rep(_docstring_born_from({"born_from": "R100", "by_round": "R100"}) == "",
+        "无 docstring 标记的 born_from 不得当出处（防 by_round 冒充）")
+    rep(_docstring_born_from({"born_from": "R100", "born_from_by": "manual"}) == "",
+        "人工手填的 born_from 无出处凭证，不读")
+    rep(_docstring_born_from({"born_from": "R156",
+                              "born_from_by": "docstring:cognition_gate"}) == "R156",
+        "docstring 派生的 born_from 必须读出")
+    rep(_docstring_born_from({}) == "", "空条目不得产出出处")
+    ok = all(c for c, _ in checks)
+    return {"ok": ok, "n": n[0], "passed": sum(1 for c, _ in checks if c),
+            "checks": checks}
+
+
+def _docstring_born_from(entry):
+    """判据函数 docstring 派生的 born_from——**出处**，不是登记轮。
+
+    第一性：by_round 与 born_from 数值上都形如 R1xx，但物理意义相反——
+      by_round  这条判据哪一轮被写进表（登记轮，恒有 ⇒ 拿它当出处恒真）
+      born_from 这条判据因哪一轮的缺陷而存在（criteria_meta 从函数 docstring
+                 派生，born_from_by = "docstring:<file>" ⇒ 它就是「为什么存在」）
+    OI 拒读 by_round 是对的；但此前把 docstring 派生的 born_from 一并漏掉，
+    是**读者缺口**（同一物理量在权威源里有，索引读者没去看），不是内容欠账。
+    只认带 docstring 派生标记的 born_from：人手填、来源不明的 R 号不冒充出处。
+    """
+    e = entry if isinstance(entry, dict) else {}
+    by = str(e.get("born_from_by") or "")
+    if not by.startswith("docstring:"):
+        return ""
+    return str(e.get("born_from") or "").strip()
+
+
 def provenance(root):
     """判据的**出处**：它源于哪一轮的哪次缺陷。
 
     为什么不能拿 by_round 当出处：by_round 是**登记轮**（这条判据哪一轮被写进表），
     出处是它**为什么存在**。二者在数值上都形如 R1xx，混用则「所有判据都有出处」
-    恒真——一个恒真的量等于没有量。故只读 desc/scope，不读 by_round。
+    恒真——一个恒真的量等于没有量。故不读 by_round。
+
+    为什么仍读 docstring 派生的 born_from：它与 desc/scope 里的 R 号是**同一
+    物理量的两个源**（criteria_meta.py 明示），且由判据函数自身 docstring 派生，
+    正是「为什么存在」。两源冲突时以 desc/scope 为先（避免双源漂移）；desc/scope
+    没有 R 号时回退到 born_from。这是读者修复，不是把「无出处」改判为有。
 
     为什么 provenance 不能拿 members 代替：members 是 consumption（判据落到哪个
     机制族），provenance 是「谁生出了它」。consumption 防「沉淀无人执行」，
@@ -418,9 +467,14 @@ def provenance(root):
     for n, v in crit.items():
         blob = " ".join(str(v.get(k) or "") for k in ("desc", "scope"))
         m = RE_ROUND.findall(blob)
+        via = "desc/scope"
+        if not m:
+            bf = _docstring_born_from(v)
+            if bf:
+                m, via = [bf], "docstring:born_from"
         if m:
             have.append({"criterion": n, "origin": m[0],
-                         "all": sorted(set(m))})
+                         "all": sorted(set(m)), "via": via})
         else:
             none.append(n)
     total = len(crit)
@@ -428,6 +482,8 @@ def provenance(root):
             "rate": round(len(have) * 100.0 / total, 1) if total else 0.0,
             "no_origin": none,
             "rounds": have,
+            "by_via": {s: sum(1 for r in have if r["via"] == s)
+                       for s in sorted({r["via"] for r in have})},
             "ok": not none}
 
 
@@ -633,6 +689,7 @@ def _load_map(root):
 def _cli():
     ap = argparse.ArgumentParser(description="落位链接表（id 锚点 + 双向对账）")
     ap.add_argument("--root", default=".")
+    ap.add_argument("--selftest", action="store_true", help="出处读者边界自证")
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--link", nargs=2, metavar=("COG", "CRITERION"))
@@ -642,6 +699,13 @@ def _cli():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--note", default="")
     a = ap.parse_args()
+    if a.selftest:
+        r = provenance_selftest()
+        print("出处读者自证 %d/%d %s" %
+              (r["passed"], r["n"], "PASS" if r["ok"] else "FAIL"))
+        for ok, msg in r["checks"]:
+            print("  %s %s" % ("✓" if ok else "✗", msg))
+        return 0 if r["ok"] else 1
     if a.build:
         print(json.dumps(build(a.root), ensure_ascii=False, indent=1))
     elif a.render:

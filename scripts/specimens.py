@@ -47,7 +47,11 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
 REG = os.path.join("archive", ".specimens.json")
 STATE = os.path.join("archive", ".specimens-state.json")
-SKIP = {"__pycache__", ".git", ".specimens-tmp"}
+# R215：复制射程按"判据实际读什么"收口。dist/（含 26 MB node_modules）是**发布物**，
+# 不是判据输入；PORT/PKA 在样本树里已用 COGNITION_PORT_SELFTEST_RUNNING 跳过并有独立自证。
+# 之前每样本复制 83 MB（26 样本≈2 GB），使环境耗时被误当成判据慢/卡；这不是等待问题，
+# 是复制对象射程过宽。样本注入清单实测零处指向 dist/node_modules，跳过不改变断言面。
+SKIP = {"__pycache__", ".git", ".specimens-tmp", "dist", "node_modules", "_build"}
 
 # R167 时间判据：样本预算 = max(下限, 比例×冷跑基线)。下限是"人可等待"的物理量，
 # 比例是"环境可缩放"的物理量；两者缺一：只写绝对值→换台机器就红（本轮实测）；
@@ -300,17 +304,27 @@ def run_gate(tree, timeout=180):
     return p.returncode, blob + "\n" + raw, matrix
 
 
+def _no_gate_evidence(rc, out):
+    """门禁是否**没有给出任何可判证据**。
+
+    R215：环境冷启动/杀软扫描可能直接终止子进程（Windows 实测 exit=0x40010004），
+    stdout/stderr 全空。它与超时同属"环境未给出证据"，不是"判据抓不到缺陷"。
+    但只要有任何输出（含 traceback），就按真实失败处理，不重试——否则会把确定性
+    崩溃洗成偶发。重跑放宽的是取证据机会，不是期望断言。
+    """
+    return not (out or "").strip()
+
+
 def run_gate_retry(tree, budget):
-    """跑一次门禁；**仅当超时**再热跑一次。返回 (rc, blob, matrix, note)。
+    """跑一次门禁；**超时或无证据**才热跑一次。返回 (rc, blob, matrix, note)。
 
     超时是"环境未给出证据"，不是"判据抓不到缺陷"：同一条样本冷跑超时、热跑
-    20 s 通过，本轮实测 7/7。所以超时重跑一次，并把"首次超时"写进 why。
-    **仍超时照样判红**（fail-closed）——重跑只消除"冷"这一个与缺陷无关的变量，
-    期望断言一条不放宽：放宽的只有等待时间，不是判定条件。
+    20 s 通过，本轮实测 7/7。R215 补上同族的第二形态：子进程被环境终止且输出全空。
+    两者都只重跑一次，并把首次情形写进 why；**重跑后仍无证据照样判红**（fail-closed）。
+    放宽的只有取证据机会与等待时间，期望断言一条不动。
     """
     try:
         rc, out, mx = run_gate(tree, timeout=budget)
-        return rc, out, mx, ""
     except subprocess.TimeoutExpired:
         try:
             rc, out, mx = run_gate(tree, timeout=budget * 2)
@@ -318,6 +332,14 @@ def run_gate_retry(tree, budget):
         except subprocess.TimeoutExpired:
             # 两跑皆超：判红且现场落盘；消息尾部写明"预算耗尽"（取尾不取头）。
             raise subprocess.TimeoutExpired(["cognition_gate.py"], int(budget * 3))
+    if _no_gate_evidence(rc, out):
+        note = " | 首次无门禁证据（exit=%d，空输出），热跑重取" % rc
+        try:
+            rc2, out2, mx2 = run_gate(tree, timeout=budget * 2)
+            return rc2, out2, mx2, note
+        except subprocess.TimeoutExpired:
+            raise subprocess.TimeoutExpired(["cognition_gate.py"], int(budget * 3))
+    return rc, out, mx, ""
 
 
 def judge(rc, out, expect, matrix=None):

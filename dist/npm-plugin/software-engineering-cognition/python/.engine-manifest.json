@@ -1,8 +1,8 @@
 {
  "schema": "npm-plugin-engine/v1",
- "source_package": "cognition-plugin-20261210.zip",
+ "source_package": "cognition-plugin-20261211.zip",
  "pack_files": 153,
- "pack_bytes": 2322798,
+ "pack_bytes": 2327623,
  "projections": 2,
  "skipped_state": [
   "state.json",
@@ -112,7 +112,7 @@
   "scripts/host_sync.py": "73d34ddb651c3619a130509319893d2f03355ada7d973b94babc60b9e4c1cb40",
   "scripts/index_audit.py": "8be3ed8881a4739b13e5782fe2fe7fe57ca743b1f4f05b94629e29cf0fd4f2eb",
   "scripts/land_auto.py": "8f82a2cb32b59768c8ea0490f374ee24e6796a9c810446e4b8b286b002e9cea4",
-  "scripts/landing_link.py": "4a7df219b64e8d439364c89bee37b4cb88209bdad336ce7eafc0c69f12ed4261",
+  "scripts/landing_link.py": "95674de8c9e73b775532729f1cfad42442f2ced99e3befd8b6d5a620112fea9a",
   "scripts/landing_triage.py": "c9956fbe637d6b8f7a3f78b7ffa7886cf66452850943a7299c91be0f5925a0f1",
   "scripts/layer_ops.py": "a1363685be93dfb74e2cc434d55dc8ea582ea71429103259e0bccf245ec90aba",
   "scripts/ledger_append.py": "f00389a507a78a29059d0b7929f14829ab3f8c28220e567e249c3ff19b52ab8e",
@@ -169,7 +169,7 @@
   "scripts/skill_gen.py": "cb5b8eb2a1ab529130c38876ce8c137684f517a544b21c1814c8a36b4a86cde5",
   "scripts/sources.py": "8c3e09a4e9bebbc186d8ab9902baeb71e79f9df6e8843a962ed2f6dd6d8627c4",
   "scripts/spaces.py": "82d9601a8470221b0492fcf6a9bd5fbe5f23e6442dd9a28e33905cb3cc0938e3",
-  "scripts/specimens.py": "16401948e6c8f42d26c51eec488517b8d4058d08010b9fa001107dd341324aa2",
+  "scripts/specimens.py": "03cf3469b2e734698816377594715c2ae4eefbe511b8de65e0ad3133181da6b9",
   "scripts/srcset.py": "8a298e434a10f2d37738bc6cf0f31e8114f763a3b832a2e1fd0d455b9642cfbf",
   "scripts/target_audit.py": "7720b0ed205df7631a664ff2dfcf8c4e5dd6825768281569724bf7a68bc1e4ef",
   "scripts/trace_defect.py": "582728286c64a92579add125b8a622e5197500a27c5dbdbdf1768bb18441370f",

@@ -1,13 +1,13 @@
 {
-  "source_hash": "7e33a0b08d27eacc782e34d893700b4bed66d5f98884244fcf6bb59e976f8be7",
+  "source_hash": "a0273864691bad330c2dc76c0203e499abf048fcd8395708fb2324437813fabb",
   "n_sources": 180,
   "status": "PASS",
-  "at": "2026-12-10 18:01:31",
+  "at": "2026-12-11 09:38:43",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 57,
+  "n_warn": 55,
   "n_matrix": 100,
-  "elapsed_ms": 59119,
+  "elapsed_ms": 173667,
   "errs": [],
   "warns": [
     {
@@ -91,9 +91,9 @@
       "m": "ML 判据覆盖率 46/86＝53.5%：未归属 40 条按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 6)]——裁定动作是「收成员」，不是「给格起名」"
     },
     {
-      "h": "2c489af73a58",
-      "k": "OI 判据无出处 #/# 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint",
-      "m": "OI 判据无出处 41/86 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint_reviews']——判据不会凭空产生，每条都源于某次缺陷；无出处的判据无"
+      "h": "fed46c1e4efa",
+      "k": "OI 判据无出处 #/# 条：['check_metacognitions', 'check_status_axis', 'check_semantic_drift', 'check_growth_ledger', 'check_cases",
+      "m": "OI 判据无出处 19/86 条：['check_metacognitions', 'check_status_axis', 'check_semantic_drift', 'check_growth_ledger', 'check_cases']——判据不会凭空产生，每条都源于某次缺陷；无出处的判据无法回答「它为什么"
     },
     {
       "h": "90165e09777a",
@@ -241,11 +241,6 @@
       "m": "声称会判红、本体无守卫也无委托 5 条（红形态须人工定位）：check_host_sync, check_scope, check_signal_consumption, check_transition_edges, cogledger.py#check_scope"
     },
     {
-      "h": "3bb6f099c17c",
-      "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
-      "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
-    },
-    {
       "h": "4d6d4d38fcfa",
       "k": "复现母题 # 组 / 成员 # 条由 # 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进",
       "m": "复现母题 5 组 / 成员 22 条由 1 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进"
@@ -271,11 +266,6 @@
       "m": "域 topology：MACHINE 4 / 非机判 7 / 委托项 0"
     },
     {
-      "h": "97cb485aded1",
-      "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
-      "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
-    },
-    {
       "h": "7360b38fb1fd",
       "k": "落位消费边 LC：机制位无着落 # 条（例 H-# H-# H-# H-# H-#）——不变量只沉淀不执行＝不可证伪；另有 # 条已定待建律（pending-rule，见 H#），它们仍算未判据化、不算散文",
       "m": "落位消费边 LC：机制位无着落 68 条（例 H-0006, H-0008, H-0010, H-0012, H-0014）——不变量只沉淀不执行＝不可证伪；另有 69 条已定待建律（pending-rule，见 H7），它们仍算未判据化、不算散文"
@@ -297,10 +287,10 @@
     }
   ],
   "prev": {
-    "source_hash": "433fa3645636e733635972cdbdd1f5bfb9e47c6732f2f33d943d7960ebdf3746",
-    "status": "PASS",
-    "at": "2026-12-10 17:58:23",
-    "n_warn": 57,
+    "source_hash": "fec78d360f98781eeffa58ee6c2e29b0c498380a119005aa7d741037085020e2",
+    "status": "FAIL",
+    "at": "2026-12-10 18:19:45",
+    "n_warn": 55,
     "warns": [
       {
         "h": "6635fd1bb580",
@@ -383,9 +373,9 @@
         "m": "ML 判据覆盖率 46/86＝53.5%：未归属 40 条按格聚合 Top3 [('CRITERION×CONTAIN', 12), ('CRITERION×JUDGE', 7), ('CRITERION×REFER', 6)]——裁定动作是「收成员」，不是「给格起名」"
       },
       {
-        "h": "2c489af73a58",
-        "k": "OI 判据无出处 #/# 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint",
-        "m": "OI 判据无出处 41/86 条：['check_metacognitions', 'check_process_gates', 'check_status_axis', 'check_semantic_drift', 'check_joint_reviews']——判据不会凭空产生，每条都源于某次缺陷；无出处的判据无"
+        "h": "fed46c1e4efa",
+        "k": "OI 判据无出处 #/# 条：['check_metacognitions', 'check_status_axis', 'check_semantic_drift', 'check_growth_ledger', 'check_cases",
+        "m": "OI 判据无出处 19/86 条：['check_metacognitions', 'check_status_axis', 'check_semantic_drift', 'check_growth_ledger', 'check_cases']——判据不会凭空产生，每条都源于某次缺陷；无出处的判据无法回答「它为什么"
       },
       {
         "h": "90165e09777a",
@@ -433,9 +423,9 @@
         "m": "并发同号体检位：2 处同号异主题（append-only 未丢行，但轮次号唯一定位失效；G31 硬门禁待 R2）"
       },
       {
-        "h": "ff69f103f01b",
+        "h": "4191995e9375",
         "k": "治理账本完整性：链锚覆盖 # B（# 条），genesis 之前 # B 未被链覆盖（UNPROVEN，不冒充已校验）",
-        "m": "治理账本完整性：链锚覆盖 603143 B（49 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
+        "m": "治理账本完整性：链锚覆盖 607666 B（50 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
       },
       {
         "h": "713d6ec60575",
@@ -533,11 +523,6 @@
         "m": "声称会判红、本体无守卫也无委托 5 条（红形态须人工定位）：check_host_sync, check_scope, check_signal_consumption, check_transition_edges, cogledger.py#check_scope"
       },
       {
-        "h": "3bb6f099c17c",
-        "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
-        "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
-      },
-      {
         "h": "4d6d4d38fcfa",
         "k": "复现母题 # 组 / 成员 # 条由 # 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进",
         "m": "复现母题 5 组 / 成员 22 条由 1 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进"
@@ -561,11 +546,6 @@
         "h": "96b60ff6579d",
         "k": "域 topology：MACHINE # / 非机判 # / 委托项 #",
         "m": "域 topology：MACHINE 4 / 非机判 7 / 委托项 0"
-      },
-      {
-        "h": "97cb485aded1",
-        "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
-        "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
       },
       {
         "h": "7360b38fb1fd",
