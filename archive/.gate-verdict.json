@@ -1,13 +1,13 @@
 {
-  "source_hash": "a0273864691bad330c2dc76c0203e499abf048fcd8395708fb2324437813fabb",
+  "source_hash": "ffb98065ccf52e12c79288340adb4a8dd4d51119a95291b06bf0c8be6f8c1b43",
   "n_sources": 180,
   "status": "PASS",
-  "at": "2026-12-11 09:38:43",
+  "at": "2026-12-11 11:06:10",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 55,
+  "n_warn": 53,
   "n_matrix": 100,
-  "elapsed_ms": 173667,
+  "elapsed_ms": 175662,
   "errs": [],
   "warns": [
     {
@@ -59,16 +59,6 @@
       "h": "ea96e58346a6",
       "k": "NL 族名 生成器派生：N# 本族成员仅 # 条（需 ≥#）：单判据成不了可迁移机制（为填格造族＝造假）",
       "m": "NL 族名 生成器派生：N6 本族成员仅 1 条（需 ≥2）：单判据成不了可迁移机制（为填格造族＝造假）"
-    },
-    {
-      "h": "95be9de56bb5",
-      "k": "WO 存量真相源无写入器 # 个：archive/.method-baseline.json, archive/.method-index.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定",
-      "m": "WO 存量真相源无写入器 2 个：archive/.method-baseline.json, archive/.method-index.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定"
-    },
-    {
-      "h": "f80f34fea17e",
-      "k": "WO 无门禁读取 # 源：archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.",
-      "m": "WO 无门禁读取 11 源：archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.game-migration-map.json（填了没人核：记账不核账）"
     },
     {
       "h": "b6554f2a52ad",
@@ -141,9 +131,9 @@
       "m": "并发同号体检位：2 处同号异主题（append-only 未丢行，但轮次号唯一定位失效；G31 硬门禁待 R2）"
     },
     {
-      "h": "4191995e9375",
+      "h": "e333a11579ae",
       "k": "治理账本完整性：链锚覆盖 # B（# 条），genesis 之前 # B 未被链覆盖（UNPROVEN，不冒充已校验）",
-      "m": "治理账本完整性：链锚覆盖 607666 B（50 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
+      "m": "治理账本完整性：链锚覆盖 623605 B（51 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）"
     },
     {
       "h": "713d6ec60575",
@@ -287,10 +277,10 @@
     }
   ],
   "prev": {
-    "source_hash": "fec78d360f98781eeffa58ee6c2e29b0c498380a119005aa7d741037085020e2",
-    "status": "FAIL",
-    "at": "2026-12-10 18:19:45",
-    "n_warn": 55,
+    "source_hash": "4b44cd3e8d3a39a652d8e69e885acbd683cdec280c965f67607ea4277b5905f8",
+    "status": "PASS",
+    "at": "2026-12-11 10:56:10",
+    "n_warn": 53,
     "warns": [
       {
         "h": "6635fd1bb580",
@@ -341,16 +331,6 @@
         "h": "ea96e58346a6",
         "k": "NL 族名 生成器派生：N# 本族成员仅 # 条（需 ≥#）：单判据成不了可迁移机制（为填格造族＝造假）",
         "m": "NL 族名 生成器派生：N6 本族成员仅 1 条（需 ≥2）：单判据成不了可迁移机制（为填格造族＝造假）"
-      },
-      {
-        "h": "95be9de56bb5",
-        "k": "WO 存量真相源无写入器 # 个：archive/.method-baseline.json, archive/.method-index.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定",
-        "m": "WO 存量真相源无写入器 2 个：archive/.method-baseline.json, archive/.method-index.json——义务无处可挂是结构性欠账，补写入器属设计工作；本轮只报数，挂账须裁定"
-      },
-      {
-        "h": "f80f34fea17e",
-        "k": "WO 无门禁读取 # 源：archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.",
-        "m": "WO 无门禁读取 11 源：archive/.cross-project-receipts.json, archive/.family-gaps.json, archive/.family-method-map.json, archive/.game-migration-map.json（填了没人核：记账不核账）"
       },
       {
         "h": "b6554f2a52ad",

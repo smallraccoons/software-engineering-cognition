@@ -2,7 +2,7 @@
 
 工程产物闭环审计与多智能体协作纠偏，作为 DeepSeek Harness plugin 暴露 5 个 MCP 工具。
 
-> 状态：**0.1.6 已构建并通过打包自证**（R214/R215：OI 出处读者缺口 41→19、回归样本树 44MB→6.6MB、无证据子进程热跑重取；全量门禁 0 ERR / 55 WARN，收据 PASS@a0273864；逐条处置表见 archive/governance/warn-disposition-R213.md）；npm 可见版本以官方 dist-tags 为准。尚未在无 dsh CLI 的本机环境真装实测，未上架 dsh-market。详见文末诚实边界。
+> 状态：**0.1.7 已构建并通过打包自证**（R216：write_points 识别层两处非实例修复——`str()` 恒等包装纳入路径折叠、`no_gate` 报数口径与角色判定对齐，WO 存量无写入器 2→0、无门禁读 11→0；来时路母认知三次变迁落盘 `archive/2026-12-11-R216-来时路母认知与三次变迁.md`；全量门禁 0 ERR / 53 WARN，回归 26/26，收据 PASS@4b44cd3e；逐条处置表见 archive/governance/warn-disposition-R213.md）；npm 可见版本以官方 dist-tags 为准。尚未在无 dsh CLI 的本机环境真装实测，未上架 dsh-market。详见文末诚实边界。
 
 ## 它做什么
 
@@ -60,9 +60,9 @@ python audit_tarball.py <tgz>    # 解包审计：文件齐 / 私存零泄漏 / 
 
 - **未真装 DSH 实测**：本机 dsh CLI 不在 PATH（GUI 应用），cordis/dsh-tools peer 包不在 profile 顶层。已实测的是 tsc 编译、npm pack / 解包审计、bridge→mcp_server 协议链、tools/list/call 协议面——不是 DSH 内的加载与模型触发。TypeScript 已按用户要求本地安装（tsc 5.9.3 + @types/node 22），严格模式编译零错误。
 - **私存零泄漏**：引擎子目录继承 pack.py 脱敏（alias 表、迁移映射不进包），`build_plugin.py --check` 机检。
-- **仓库认知仍挂账**：全量门禁 0 ERR / 55 WARN（R211 基线 95 → R212 71 → R213 59 → R213-b 57 → R214/R215 55；OI 无出处 41→19 是读者缺口修复，非补造出处）；约 40 条真实存量（JQ 量纲/MM 未验证/XD 无凭据/ML 格漂移/域分布/G 门禁执行点在流水线/HC 双宿主未实测）、19 条仍无出处的判据、信号 L3/L4 消费边（R76 护栏约束，须人工裁定）、H1=128 外域存量、G5 等长窗口 NOT_DOWN 如实存在，不因打包而清零；逐条处置见 warn-disposition-R213.md；MANUAL/META 项不自评已守。
+- **仓库认知仍挂账**：全量门禁 0 ERR / 53 WARN（R211 基线 95 → R212 71 → R213 59 → R213-b 57 → R214/R215 55 → R216 53；OI 无出处 41→19、WO 无写入器 2→0 与无门禁读 11→0 均为读者/报数口径修复，非补造数据）；约 40 条真实存量（JQ 量纲/MM 未验证/XD 无凭据/ML 格漂移/域分布/G 门禁执行点在流水线/HC 双宿主未实测）、19 条仍无出处的判据、信号 L3/L4 消费边（R76 护栏约束，须人工裁定）、H1=128 外域存量、G5 等长窗口 NOT_DOWN 如实存在，不因打包而清零；逐条处置见 warn-disposition-R213.md；MANUAL/META 项不自评已守。
 - **AΩ 机制开关**：`mechanism_enabled=false` 时不产生自主候选，S3 跨源判据为 false；是否授权启用属人裁定，包内不自置 true。
-- **上架**：dsh-market 是抓取型 catalog，非上传投稿。0.1.5 已 publish 到 npm 官方源；本版 0.1.6 的发布状态以官方 `dist-tags.latest` 为准（发布后复验）；catalog 条目 PR 与 DSH 真装均未完成，不宣称市场可见。
+- **上架**：dsh-market 是抓取型 catalog，非上传投稿。0.1.5/0.1.6 已 publish 到 npm 官方源；本版 0.1.7 的发布状态以官方 `dist-tags.latest` 为准（发布后复验）；catalog 条目 PR 与 DSH 真装均未完成，不宣称市场可见。
 - **R211 修复边界**：H1 的 128 条外域存量认知改为带期限的可观测存量（新增/到期才判红），G5 纠正趋势改等长窗口 W=15 判定；两者都是判据形态修复，**存量未清零、G5 实测仍 NOT_DOWN**，如实保留交人工归纳，不伪造达标。
 
 MIT · 承袭 `software-engineering-cognition` 认知底座契约 E1–E5。

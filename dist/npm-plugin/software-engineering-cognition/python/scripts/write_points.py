@@ -182,6 +182,14 @@ def _fold_str(node, m, depth=3):
     if isinstance(node, ast.Call):
         f = node.func
         fname = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
+        # R216：str() 是恒等字符串包装，不改变路径身份。`path_of()` 常写成
+        # `return str(_pp.eng("archive", ".x.json"))`——与 Path()/eng() 同族，
+        # 只认后者不认 str() 会把 .method-index/.method-baseline 的真 provider
+        # 判成"无写入器+无门禁读"（载体形态多于尺子的又一次复现）。
+        # 约束：仅单参数、无关键字的参数位置，不把 `str(x, encoding=…)` 之类
+        # 非恒等用法当路径；折不出内部仍返回 None，不假装看见。
+        if fname == "str" and len(node.args) == 1 and not node.keywords:
+            return _fold_str(node.args[0], m, depth - 1)
         if fname in ("Path", "PurePath") and len(node.args) == 1:
             return _fold_str(node.args[0], m, depth - 1)
         if fname == "join":          # os.path.join(...)
@@ -969,7 +977,14 @@ def audit(root):
                                   if any("未申报的写入器" in x for x in r["lacks"])],
             "field_overlap": [r["src"] for r in rows
                               if any("字段重叠" in x for x in r["lacks"])],
-            "no_gate": [r["src"] for r in rows if not r["n_gate_readers"]],
+            # R216：`no_gate` 报数口径须与 `managed` 判定口径一致。原实现
+            # 无差别报 `not n_gate_readers`，把 manual（人回头看）/config（被工具执行）/
+            # derived|state（被产生脚本消费）也报成"填了没人核"——但它们的设计里
+            # 本就不要求门禁读（见上方角色分支：只有 authoritative/ledger 才检查 gates）。
+            # 报数与判定不同口径＝同一源在 managed 里通过、在 no_gate 里报缺陷，
+            # 与 R168 no_writer 分档同类。改为只报判定里真的因缺门禁读而 lacking 的源。
+            "no_gate": [r["src"] for r in rows
+                        if any("无门禁读取" in x for x in r["lacks"])],
             "no_schema": [r["src"] for r in rows if not r["schema"]],
             "rows": rows}
 
@@ -1060,9 +1075,26 @@ def selftest(root=None):
     """
     if _fn(s4, "n.py", ".c.json"):
         bad.append("S4 假阳性：仅提及文件名即被判写入器：%r" % _fn(s4, "n.py", ".c.json"))
+    # S5（R216）：str() 恒等包装不得阻断 provider 折叠。实测载体：
+    # `return str(_pp.eng("archive", ".m.json"))` 的 .m.json 必须被认出。
+    s5 = """
+        def path_of():
+            return str(_pp.eng("archive", ".m.json"))
+    """
+    t5 = ast.parse(textwrap.dedent(s5))
+    p5 = _path_providers(_collect_funcs(t5)[0], _const_map(t5))
+    if not any(".m.json" in k and "path_of" in v for k, v in p5.items()):
+        bad.append("S5 str() 包装阻断 provider 折叠：%r" % p5)
+    # S5b 反事实：非恒等用法（带 keywords 的 str 调用）不得被当路径包装。
+    # 若上面实现放宽成"任何 str(...) 都折"，这条会失败——保证放宽有边界。
+    s5b = "def path_of():\n    return str(_pp.eng('archive', '.m.json'), 'utf-8')\n"
+    t5b = ast.parse(s5b)
+    p5b = _path_providers(_collect_funcs(t5b)[0], _const_map(t5b))
+    if any(".m.json" in k for k in p5b):
+        bad.append("S5b 反事实失效：非恒等 str(x, kw) 被误当路径包装：%r" % p5b)
     for b in bad:
         print("  ✗ " + b)
-    print("识别层自证：%d 条，%s" % (5, "全过" if not bad else "%d 条失败" % len(bad)))
+    print("识别层自证：%d 条，%s" % (7, "全过" if not bad else "%d 条失败" % len(bad)))
     return 0 if not bad else 1
 
 
