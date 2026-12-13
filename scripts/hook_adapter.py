@@ -218,6 +218,44 @@ def _round_state(project, op, gate_status=None, kind=None):
     return state
 
 
+def _has_state(root):
+    """状态是否就位：判据是台账真值/初始化标记，不是「有个 archive 目录」。
+
+    R243 后安装点只含载荷（引擎/状态分离），`archive/` 必然存在但
+    `archive/governance/` 不在——目录存在不等于状态就位（R163 同一判据）。
+    """
+    root = Path(root)
+    return ((root / ".cognition-init.json").exists()
+            or (root / "archive" / "governance").is_dir())
+
+
+def _state_root():
+    """自检/台账的状态根：优先回执 `source_root`（开发源），否则安装点自身。
+
+    R244 修复：R243 把开发根移出安装点后，hook 仍在安装点探 `archive/.gate-verdict.json`
+    → 恒 MISSING，并逐会话提示「跑一次门禁」；而安装点跑门禁只会得到
+    rc=2「状态根未初始化」（结构性不可检，不是没跑）。安装点自己的回执已经声明了
+    源在哪，判据应读它而不是假定"安装点即源"。
+    """
+    try:
+        rec = json.loads((PLUGIN / ".install-receipt.json").read_text(encoding="utf-8"))
+        sr = Path(str(rec.get("source_root") or ""))
+        if sr.is_dir() and _has_state(sr):
+            return sr
+    except Exception:
+        pass
+    return PLUGIN
+
+
+def _install_key():
+    """安装点标识：回执 artifact 前 8 位；无回执则 no-receipt。"""
+    try:
+        rec = json.loads((PLUGIN / ".install-receipt.json").read_text(encoding="utf-8"))
+        return str(rec.get("artifact_hash") or "")[:8] or "no-hash"
+    except Exception:
+        return "no-receipt"
+
+
 def _gate_probe(project):
     """读门禁裁定收据 + 校源哈希；**不 shell 出去**。
 
@@ -238,7 +276,15 @@ def _gate_probe(project):
         if here not in _sys.path:
             _sys.path.insert(0, here)
         import verdict as _vd
-        st, why, key = _vd.probe()
+        root = _state_root()
+        if root == PLUGIN and not _has_state(PLUGIN):
+            # 纯安装点（分发包/镜像且源不可达）：自检没有对象。
+            # 报 INSTALLED 而不是 MISSING——「不可检」不是「从未跑过」，
+            # 提示用户跑门禁只会得到 rc=2，属不可执行建议。
+            return ("INSTALLED",
+                    "安装点无状态（引擎/状态分离）：自检与台账在源仓，安装点不可自检",
+                    "installed@" + _install_key())
+        st, why, key = _vd.probe(str(root))
         return st, why, key
     except Exception as e:  # noqa: BLE001
         return "MISSING", "裁定收据不可读：" + str(e)[:80], "unreadable"
@@ -260,13 +306,16 @@ def _ledger_status():
         import ledger_paths as _lp
     except Exception:
         _lp = None
+    state_root = _state_root()
     for name, book in (("L", "growth-ledger.md"), ("A", "audit-log.md"),
                        ("JR", "joint-reviews.md")):
-        path = _lp.resolve(PLUGIN, book) if _lp else PLUGIN / "references" / book
+        path = _lp.resolve(state_root, book) if _lp else state_root / "references" / book
         try:
             txt = path.read_text(encoding="utf-8")
             if name == "JR":
-                found = re.findall(r"^##\s*R\d+\s*/\s*JR-(\d+)", txt, re.M)
+                # 台账实际标题是 `## JR-<n> · 日期 · R<轮>`；旧正则只认
+                # `## R<n> / JR-<m>`，于是永远读到 "?"。两种历史格式都收。
+                found = re.findall(r"^##\s*(?:R\d+\s*/\s*)?JR-(\d+)", txt, re.M)
                 out.append(name + "=" + ("JR-" + found[-1] if found else "?"))
             else:
                 found = [int(x) for x in re.findall(r"^##\s*R(\d+)\b", txt, re.M)]
@@ -288,9 +337,10 @@ def _session_start(project, data):
             json.dumps(_d, ensure_ascii=False), encoding="utf-8")
     except Exception:
         pass  # fail-open：缺口文件缺失时 hook 退守 gate 状态判据
+    _note = "" if status != "INSTALLED" else "（安装点无状态，自检在源仓）"
     ctx = (
         "[认知钩子·会话级] 认知插件已自动就位（被动文档，本钩子负责触发）。"
-        "自检=" + status + "；台账=" + _ledger_status() + "。"
+        "自检=" + status + _note + "；台账=" + _ledger_status() + "。"
         "召唤 software-engineering-cognition 的起手三动作："
         "①读 SKILL.md 的 M1–M7 + 五类定义；"
         "②判定本轮触发 N新增/M归并/D消融/C修正/R失败回流 哪几类（无也显式记）；"
@@ -328,9 +378,11 @@ def injection_decision(turns, effective_turns, status, gaps=None):
     gaps = gaps or []
     if gaps:
         return "gap", "n_gaps=%d" % len(gaps)
-    if status != "PASS":
+    # INSTALLED = 安装点无可检对象（引擎/状态分离）。它是**声明的不可检**，
+    # 不是缺口：提示"去跑门禁"在安装点只会得到 rc=2，属不可执行建议。
+    if status not in ("PASS", "INSTALLED"):
         return "gap", "gate=" + str(status)
-    return "silent", "turn=%s/effective=%s/PASS/no-gap" % (turns, effective_turns)
+    return "silent", "turn=%s/effective=%s/%s/no-gap" % (turns, effective_turns, status)
 
 
 def _user_prompt(project, data):

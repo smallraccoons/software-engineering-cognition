@@ -2604,3 +2604,19 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 **JR-149（R243 螺旋三问）**：①修正＝把「WB 即开发根所以最新成立」修正为「WB 无独立凭据，必须外置开发根才能判」；把「迁移 = 换个路径」修正为「同头 + 同哈希 + 同门禁」三证。②新增＝D: 开发根、WB mirror 回执、旧根按载荷清单清理、三宿主回执 `source_root` 更新。③上轮判据复跑＝R242 的 candidate_feed/T R 三态/P1 隔离/产物副作用在迁移后仍通过（门禁 0/0；`install_hosts --verify` 三宿主 in-sync；载荷哈希未变）。收敛＝未收敛：旧根清理依赖宿主释放目录句柄才可整体删除（本轮绕过而非消除占用）；镜像点运行门禁时 `DS` 会报「未部署——不可机检」（镜像不带机器接线，属声明态）；`state.json` 等运行态不再进任何安装点，若宿主需要在安装点跑自审，须显式声明状态根。
 
 **收口（R243）**：新开发根 `D:\pythonWorkSpace\software-engineering-cognition`；三宿主 `install_hosts --verify` 全 in-sync（artifact `4534312df8e4`，168 文件；WB 为 mirror）；新根门禁 PASS 0 ERR / 0 WARN。边界：WB 的「最新」现在有回执可核（不再 `absent`），但镜像点自身跑门禁时 DS/HPEER 为 undecidable——这不是回归，是「安装点不带机器本地接线」的声明结果；旧开发根已按载荷差集清理，但目录整体改名仍受宿主监视占用限制，故未删除该目录本身（它现在就是 WB 安装点）。
+
+## R244 M3 回归修复：hook 的自检/台账必须有状态根
+
+**R-215（R244）**：M3 把开发根移出安装点后，WorkBuddy 的 5 个 hook 仍调用安装点里的 `hook_adapter.py`，而镜像不含状态：实测安装点跑门禁 rc=2「状态根未初始化」，hook 的 `_gate_probe` 因此恒报 `MISSING`、`_ledger_status` 恒报 `?`，并逐会话提示「跑一次门禁」——在安装点这是不可执行的建议。修复：`_state_root()` 读安装回执的 `source_root`，源可达且有状态（`.cognition-init.json` 或 `archive/governance/`）时，自检与台账都解析到源仓；源不可达（真分发包）时报新状态 `INSTALLED`（安装点无状态，声明的不可检），不冒充缺口、不逐轮提示。另修 JR 标题正则：台账实际格式是 `## JR-<n> · 日期 · R<轮>`，旧正则只认 `## R<n> / JR-<m>`，导致 JR 恒为 `?`。
+
+**N-232（R244）**：把「安装点」当成「状态根」，等于要求每个副本都自带源仓的历史；一旦源与副本分离，缺失就被读成「从未跑过门禁」。这与 R241「装好却报未部署」同族：判据看不见它该看的位置。修复不是让安装点也复制状态（那会把状态分裂成多份），而是让判据读**回执里声明的源**；源不存在时如实报「不可检」，不得给出「去跑一次」这种在该位置必然失败的建议。
+
+**M-151（R244）**：①`_state_root()`：回执 `source_root` → 可用且有状态则用之，否则安装点自身；②`_gate_probe`：纯安装点返回 `INSTALLED`（key=`installed@artifact8`），可探源时 `verdict.probe(source_root)`；③`_ledger_status`：`ledger_paths.resolve(state_root, book)`；④`injection_decision`：`INSTALLED` 与 `PASS` 一样在无缺口时静默（会话首轮仍显示状态）；⑤JR 正则兼容 `## JR-<n>` 与 `## R<n> / JR-<m>` 两种历史格式。
+
+**D-139（R244）**：缺陷载体与证据——①M3 后安装点实测：`python scripts/cognition_gate.py --json` → rc=2，`environment_errors=["状态根未初始化……"]`；②WB 安装点 hook 实测：修复前 `_gate_probe=MISSING`、`_ledger_status=L=? A=? JR=?`、`injection_decision` 判 `gap`；修复后 `_gate_probe=PASS（cached@1dbfd229）`、`_ledger_status=L=R243 A=R243 JR=JR-149`、`injection_decision=silent`；③临时镜像无回执实测：`_gate_probe=INSTALLED（installed@no-receipt）`、台账 `?`；带回执则指向源仓。④三宿主重装后 verify 全 in-sync，artifact `1f6152213e75`。层＝L2 工程执行。
+
+**C-213（R244）**：①安装点不是状态根——自检与台账必须解析回执声明的 `source_root`；②源不可达时报「不可检（INSTALLED）」，不得报「从未跑过」；③不得为消除告警而复制状态到安装点（那是把单一源分裂成多份）；④「去跑一次门禁」只在门禁确实能产出收据的位置成立，安装点不成立；⑤台账标题是判据的解析对象，格式与正则不一致时修判据，不改历史文件。
+
+**JR-150（R244 螺旋三问）**：①修正＝把 M3 后 hook 的 `MISSING/?` 从「插件状态坏了」修正为「判据仍在安装点找状态根」；把 `INSTALLED` 从缺口修正为声明的不可检。②新增＝`_state_root`/`_install_key`/`INSTALLED` 三态扩展、JR 标题正则兼容。③上轮判据复跑＝R243 的三证（同 git 头、同载荷哈希、同门禁结论）在修复后仍成立：`install_hosts --verify` 三宿主 in-sync（`1f6152213e75`，168 文件）、门禁 PASS 0/0（14:22:03）、WB 安装点 hook 读到 PASS 与 R243 台账。收敛＝未收敛：`_gate_probe(project)` 的 `project` 参数仍未使用（它探的是插件引擎自身而非被工作项目，属既有设计，本轮未改）；真分发包的 `INSTALLED` 只是不误报，不等于该副本被自检过。
+
+**收口（R244）**：WB 安装点 hook 修复后 `自检=PASS`、`台账=L=R243 A=R243 JR=JR-149`；三宿主 `--verify` 全 in-sync（artifact `1f6152213e75`）；开发根门禁 PASS 0 ERR / 0 WARN（14:22:03，191 源）。边界：`INSTALLED` 在提示层静默但会话首轮仍显示「安装点无状态，自检在源仓」；hook 仍未按 `project` 探测被工作项目，这是下一个可修点而非本轮回归。
