@@ -196,8 +196,9 @@ def status(state_root) -> dict:
     root = Path(state_root)
     mark = (root / INIT_MARK).exists()
     has_arch = (root / "archive").is_dir()
-    gov = root / "archive" / "governance"
-    books = {b: (gov / b).exists() for b in GOV}
+    # R245：台账真值的判据统一到 paths.gov_books（唯一实现），
+    # 避免 bootstrap 与「状态根解析」各自维护一份"什么算状态"。
+    books = paths.gov_books(root)
     if mark:
         st = "initialized"
     elif any(books.values()):

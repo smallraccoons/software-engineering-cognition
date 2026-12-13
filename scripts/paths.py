@@ -40,6 +40,7 @@ R161 实测：把引擎复制到空目录、`--root` 指向一个只有 `src/app
 """
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -250,6 +251,55 @@ def load_json(rel: str, default=None):
         return json.loads(t)
     except ValueError:
         return default
+
+
+# ── 状态根解析（R245）──────────────────────────────────────────────
+# 引擎/状态分离（R243）后「我被装在哪」不再是「状态在哪」：安装点是载荷副本，
+# 台账/裁定收据/采集队列都在源仓。故状态根必须由**回执声明的源**解析，
+# 而不是每个消费者各自假定「__file__ 的父目录即状态根」。
+#
+# 判据（与 bootstrap 同一口径）：状态就位 ≠ archive/ 目录存在，而是
+#   `.cognition-init.json` 存在，或 archive/governance/ 下有台账真值。
+# 只有归档表（判据索引等）而没有台账，是"分发包"，不是"状态史"。
+INIT_MARK = ".cognition-init.json"
+
+
+def gov_books(root) -> dict:
+    """治理台账真值在位情况。台账集合取 ledger_paths.LEDGERS（唯一声明源）。"""
+    from ledger_paths import LEDGERS
+    gov = Path(root) / "archive" / "governance"
+    return {b: (gov / b).exists() for b in LEDGERS}
+
+
+def has_state(root) -> bool:
+    """状态是否就位：初始化标记或台账真值，任一成立即可。"""
+    root = Path(root)
+    return (root / INIT_MARK).exists() or any(gov_books(root).values())
+
+
+def state_root(plugin=None):
+    """返回 (状态根, 依据)；依据 ∈ self / receipt / declared-unreachable。
+
+    - self：无回执（开发/自用形态），插件目录即状态根；
+    - receipt：回执 `source_root` 可达且确有状态，状态在源仓；
+    - declared-unreachable：回执声明了源但源不可达/无状态（分发包换机），
+      回落到插件目录，由调用方按 has_state 判「不可检」——
+      **不得**把不可达读成「从未执行」。
+    """
+    plugin = Path(plugin) if plugin is not None else ENGINE_ROOT
+    rec = plugin / ".install-receipt.json"
+    if rec.is_file():
+        try:
+            d = json.loads(rec.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            d = {}
+        sr = d.get("source_root")
+        if sr:
+            cand = Path(str(sr)).expanduser()
+            if cand.is_dir() and has_state(cand):
+                return cand, "receipt"
+            return plugin, "declared-unreachable"
+    return plugin, "self"
 
 
 def _ref_sample():

@@ -2160,6 +2160,34 @@ def check_gap_injection_hard(root):
             errors.append("缺口注入硬门禁：%s 期望 %s 实得 %s（reason=%s）"
                           % (name, exp, level, reason))
 
+    # R245 可执行回归：镜像安装点不得把自己的目录当状态根。
+    # 缺陷来源（实测）：引擎/状态分离后，hook 在安装点仍探 archive/.gate-verdict.json
+    # → 恒 MISSING；gap_probe/harvest 在安装点读台账与队列 → 假缺口 + 写安装点。
+    # 故此处真的造一个"只有载荷 + 回执"的安装点，断言解析回执声明的源。
+    try:
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp(prefix="gi_state_")
+        try:
+            inst = Path(tmp) / "inst"
+            (inst / "scripts").mkdir(parents=True)
+            shutil.copy(str(hook_path), str(inst / "scripts" / "hook_adapter.py"))
+            (inst / ".install-receipt.json").write_text(json.dumps(
+                {"artifact_hash": "0" * 64, "source_root": str(ENG),
+                 "mode": "mirror"}), encoding="utf-8")
+            mir = {"__name__": "_gi_hook_mirror",
+                   "__file__": str(inst / "scripts" / "hook_adapter.py")}
+            exec(compile(hsrc, str(inst / "scripts" / "hook_adapter.py"), "exec"), mir)
+            got = Path(mir["_state_root"]()).resolve()
+            if got != Path(ENG).resolve():
+                errors.append("缺口注入硬门禁：镜像安装点未解析回执 source_root"
+                              "（实得 %s，应为 %s）——状态根被写死为安装点"
+                              % (got, Path(ENG).resolve()))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    except Exception as e:
+        errors.append("缺口注入硬门禁：状态根解析用例执行异常（%s）" % str(e)[:90])
+
     # 静态契约：检测恒真判据回归（effective_turns>0 → delta 分支）
     if "return \"delta\"" in hsrc and "effective_turns > 0" in hsrc:
         errors.append("缺口注入硬门禁：检测到恒真判据 effective_turns>0→delta 回归（他律堆积复发）")
@@ -2170,16 +2198,20 @@ def check_gap_injection_hard(root):
         errors.append("缺口注入硬门禁：gap_probe.py 缺失（无权威源缺口）")
     else:
         for token in ("_ledger_titles", "cognition-hook-trace.jsonl", "self_awareness",
-                      "cognition-gaps-v1"):
+                      "cognition-gaps-v1", "state_root"):
             if token not in psrc:
                 errors.append("缺口注入硬门禁：gap_probe 缺权威源 token「%s」" % token)
+    # R245：状态根只能由 paths.state_root 解析；hook 自建一份 = 双源。
+    if "paths.state_root" not in hsrc:
+        errors.append("缺口注入硬门禁：hook_adapter 未走 paths.state_root"
+                      "（自建状态根判据 = 与 gap_probe/harvest 双源）")
 
     rows.append({
         "item": "GI",
         "level": "硬门禁（可执行行为）",
         "doc": "通过" if not errors else "有缺口",
         "guard": "是（fail-closed，R2 授权升格）",
-        "note": "行为用例 %d 组；判据量=无缺口是否静默（对齐他律堆积缺陷量）" % len(cases),
+        "note": "行为用例 %d 组＋状态根镜像 1 例；判据量=无缺口是否静默（对齐他律堆积缺陷量）" % len(cases),
     })
     return errors, rows
 

@@ -33,6 +33,30 @@ LEDGERS = ("audit-log.md", "growth-ledger.md", "joint-reviews.md",
            "contradictions.md", "cases.md")
 GOV_REL = Path("archive") / "governance"
 
+# 台账标题 → 最新号：**唯一解析实现**（R245）。
+# R244 只修了 hook 的 JR 正则（`## JR-<n>`），gap_probe 仍只认
+# `## R<n> / JR-<m>`，于是同一份 joint-reviews.md：hook 读到 JR-151、
+# 缺口探针读到 JR-77。同一个物理量两处实现，改一处另一处继续错——
+# 这正是 M-05 复述漂移，故解析上收到本层，消费者只允许调用 latest_titles。
+_HEAD_R = re.compile(r"(?m)^#{2,3}\s*R(\d+)\b")
+_HEAD_JR = re.compile(r"(?m)^#{2,3}\s*(?:R\d+\s*/\s*)?JR-(\d+)")
+
+
+def latest_titles(root):
+    """返回 {'L': int|None, 'A': int|None, 'JR': int|None}（台账最新号）。"""
+    out = {}
+    for book, name in (("growth-ledger.md", "L"), ("audit-log.md", "A"),
+                       ("joint-reviews.md", "JR")):
+        try:
+            txt = resolve(root, book).read_text(encoding="utf-8")
+        except Exception:
+            out[name] = None
+            continue
+        pat = _HEAD_JR if name == "JR" else _HEAD_R
+        nums = [int(m.group(1)) for m in pat.finditer(txt)]
+        out[name] = max(nums) if nums else None
+    return out
+
 # 自称 append-only 的判据只看**首个非空块**（标题 + 引言），不看正文里的引用与讨论：
 # 「提及」不等于「自称」，否则任何讨论 append-only 的文档都会被拉进账本类（射程过宽，
 # 实测 25 号「append-only 与认知计划机制」是协议正文、37 号讲取号，都会被误抓）。

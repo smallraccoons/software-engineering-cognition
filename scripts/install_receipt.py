@@ -109,14 +109,45 @@ def install(target, mode="mirror", transforms=None, prune=True):
             "changed": changed, "pruned": pruned, "artifact_hash": ah}
 
 
+def _extras(target, known):
+    """安装点里**不属于载荷**的文件（回执与解释器缓存除外）。
+
+    R245：安装点的声明包络是「载荷 + 回执」（C-212 ③），但四态只比回执内的
+    文件，于是杂质从来不可见——实测 opencode 安装点 240 文件（载荷 168）
+    仍报 in-sync，其中含 dist zip、`.workbuddy/` 运行态与改造前的旧资产。
+    「一致性」与「包络是否干净」是两个量问，拆开报告，不合并成一个状态。
+    """
+    skip = ("__pycache__", ".git")
+    out = []
+    for p in target.rglob("*"):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(target).as_posix()
+        if rel == RECEIPT or rel in known:
+            continue
+        if any(part in skip for part in p.relative_to(target).parts):
+            continue
+        out.append(rel)
+    return out
+
+
 def verify(target):
-    """返回 {state, artifact_hash, drift[], note}。四态见模块 docstring。"""
+    """返回 {state, artifact_hash, drift[], extras[], note}。四态见模块 docstring。
+
+    `extras` 不改变 state（杂质不是漂移），但必须可见：包里没有的文件被
+    写在安装点里，等于让「副本内容」按安装历史分叉。
+    """
     target = Path(target)
     old = read(target)
     if old is None:
-        return {"state": "absent", "drift": [],
+        return {"state": "absent", "drift": [], "extras": [],
                 "note": "无回执（从未按本机制安装）"}
     cur, _ = pack.artifact_hash()
+    known = set(old.get("files") or {})
+    extras = _extras(target, known)
+    ex_note = ("；另含 %d 个非载荷文件（%s%s）" % (
+        len(extras), ", ".join(extras[:3]), " …" if len(extras) > 3 else "")
+        if extras else "")
     drift = []
     for rel, want in (old.get("files") or {}).items():
         p = target / rel
@@ -126,15 +157,17 @@ def verify(target):
             drift.append("哈希漂移 %s" % rel)
     if drift:
         return {"state": "drifted", "artifact_hash": old["artifact_hash"],
-                "drift": drift, "note": "落地文件与回执不一致（派生层禁手改）"}
+                "drift": drift, "extras": extras,
+                "note": "落地文件与回执不一致（派生层禁手改）" + ex_note}
     if old["artifact_hash"] != cur:
         return {"state": "stale", "artifact_hash": old["artifact_hash"],
-                "current": cur, "drift": [],
+                "current": cur, "drift": [], "extras": extras,
                 "note": "回执产物 %s ≠ 当前载荷 %s（源已前进）"
-                        % (old["artifact_hash"][:12], cur[:12])}
+                        % (old["artifact_hash"][:12], cur[:12]) + ex_note}
     return {"state": "in-sync", "artifact_hash": cur, "drift": [],
-            "files": len(old.get("files") or {}),
-            "mode": old.get("mode"), "at": old.get("at"), "note": "一致"}
+            "files": len(known), "extras": extras,
+            "mode": old.get("mode"), "at": old.get("at"),
+            "note": "一致" + ex_note}
 
 
 def main(argv=None):

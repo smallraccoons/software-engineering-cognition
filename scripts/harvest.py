@@ -47,7 +47,36 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
-QUEUE = os.path.join(SKILL, 'references', 'harvest-queue.json')
+sys.path.insert(0, HERE)
+import paths as _paths  # noqa: E402
+
+
+def queue_path():
+    """采集队列的物理位置：**状态根**下的 references/，不是安装点。
+
+    R245：旧实现 `QUEUE = <本文件父目录>/references/harvest-queue.json`。
+    引擎/状态分离后，从 WorkBuddy 安装点跑 hook 会把队列写进安装点——
+    既是「钩子写发布产物」的同类缺陷（R242 已禁止门禁写 dist），
+    也让镜像各自长出一份互不同步的队列，读到的未落位数是按安装位置分裂的。
+    状态根由回执声明（paths.state_root），唯一实现。
+    """
+    root, _ = _paths.state_root(SKILL)
+    return os.path.join(str(root), 'references', 'harvest-queue.json')
+
+
+def run_state_path():
+    """运行时刻的落点：状态根 `.workbuddy/`，**不在载荷里**。
+
+    R245：`last_run_at` 此前写在队列文件内，而队列是载荷的一部分 ⇒
+    每跑一次 hook（会话首轮刷新缺口），载荷字节就变一次，三个宿主的回执
+    立刻 stale。一次**读取动作**改写了被观察的交付物，与 R242「门禁每轮
+    覆盖 dist」同族。运行时刻是状态不是认知，故移出载荷。
+    """
+    root, _ = _paths.state_root(SKILL)
+    return os.path.join(str(root), '.workbuddy', 'harvest-run.json')
+
+
+QUEUE = queue_path()
 # 未归类存量的基线期限（R177）。到期后 `_untriaged` 全量判红——
 # 基线是"承认存量"，不是"永久豁免"（R135：无期限挂账就是豁免）。
 # 选一个季度而不是"永不到期"，是为了让这条判据本身有到期日可被追问。
@@ -381,6 +410,22 @@ def _save(q):
     if not os.path.isdir(d):
         os.makedirs(d)
     json.dump(q, io.open(QUEUE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def _load_run():
+    try:
+        return json.load(io.open(run_state_path(), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def _save_run(d):
+    p = run_state_path()
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        json.dump(d, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    except OSError:
+        pass
 
 
 def _next_id(q):
@@ -1106,7 +1151,10 @@ def apply_landing(q, land, to):
 
 def run(project, land=None, to=None, hours=8, triage=None, tnext=None):
     q = _load()
-    prev_run = q.get('last_run_at')      # 先取旧值：本轮变更集的截止点
+    # R245：运行时刻从队列文件（载荷）移到状态文件；旧值兜底读一次以兼容迁移。
+    _run_st = _load_run()
+    prev_run = _run_st.get('last_run_at') or q.get('last_run_at')  # 先取旧值：本轮变更集的截止点
+    q.pop('last_run_at', None)          # 载荷内不留每轮必变的字段
     fresh = q.get('baseline_at') is None
     added, _skipped = _append_entries(q, scan_logs(project), origin='memory')
     if fresh:
@@ -1258,7 +1306,8 @@ def run(project, land=None, to=None, hours=8, triage=None, tnext=None):
     h4 = (h4_n, [r for r, _m in ch][:8])
     if added:
         q['extracted_at'] = __import__('time').time()
-    q['last_run_at'] = __import__('time').time()
+    _run_st['last_run_at'] = __import__('time').time()
+    _save_run(_run_st)
     _save(q)
     # R152：H1 三态分档。缺陷量是"**本域应有载体而未落位**的规范"，
     # 存量条目的定域信息在入库时被 relpath 压掉，**不可恢复** ⇒ 属"不可判定",

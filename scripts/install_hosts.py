@@ -136,6 +136,7 @@ def verify(hosts):
         rows.append({"host": name, "mode": r.get("mode") or host_mode(name),
                      "state": r["state"],
                      "artifact": str(r.get("artifact_hash") or "")[:12],
+                     "extras": r.get("extras") or [],
                      "note": r.get("note") or ""})
         if r["state"] != "in-sync":
             errs.append("%s：%s（%s）" % (name, r["state"], r.get("note") or ""))
@@ -193,6 +194,10 @@ def main(argv=None):
                 print("      - prune state: %s" % rel)
             if len(r.get("prune_state") or []) > 12:
                 print("      - … 另有 %d 件" % (len(r["prune_state"]) - 12))
+            ex = r.get("extras") or []
+            if ex:
+                print("      - 非载荷 %d 件：%s%s" % (
+                    len(ex), ", ".join(ex[:5]), " …" if len(ex) > 5 else ""))
         for e in errs:
             print("  ! " + e)
     return 0 if not errs else 1
