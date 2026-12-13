@@ -712,11 +712,19 @@ def _cli():
         print(json.dumps(render(a.root), ensure_ascii=False, indent=1))
     elif a.group:
         g = group_of(a.root)
-        print("候选 %d 条，归并为 %d 个 (族,格) 组："
-              % (sum(v["n"] for v in g.values()), len(g)))
-        for k, v in sorted(g.items(), key=lambda kv: -kv[1]["n"]):
-            print("  %-10s %-18s %2d 条  候选判据 %d 个"
-                  % (k[0], "-".join(k[1]), v["n"], len(v["options"])))
+        # R217 非实例修复：`n` 是「有来源条数」(total - no_origin)，用它当候选总数
+        # 会把最需要裁定的无来源条目减成 0——CLI 显示"候选 0 条"却列 5 组，自相矛盾，
+        # 且恰好把来源缺口藏起来（用户第 1 条"查清来源"被这层显示口径挡住）。
+        # 三量分开报：total（待裁定全集）/ 有来源 / 无来源，不以相减冒充报数。
+        total = sum(v.get("n_all", v["n"]) for v in g.values())
+        with_origin = sum(v["n"] for v in g.values())
+        no_origin = sum(len(v.get("no_origin") or []) for v in g.values())
+        print("候选 %d 条（有来源 %d / 无来源 %d），归并为 %d 个 (族,格) 组："
+              % (total, with_origin, no_origin, len(g)))
+        for k, v in sorted(g.items(), key=lambda kv: -kv[1].get("n_all", kv[1]["n"])):
+            print("  %-10s %-18s %2d 条（无来源 %d）  候选判据 %d 个"
+                  % (k[0], "-".join(k[1]), v.get("n_all", v["n"]),
+                     len(v.get("no_origin") or []), len(v["options"])))
     elif a.link_group:
         print(json.dumps(link_group(a.root, a.link_group[0], a.link_group[1].split("-"),
                                     a.link_group[2], note=a.note, dry=a.dry_run),

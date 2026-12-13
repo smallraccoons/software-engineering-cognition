@@ -280,6 +280,43 @@
       "revert": "scripts/xdomain.py:def receipts_audit(",
       "revert_note": "回退＝删掉本裁定，恢复「关系机检化待建」的悬置问法；不改任何机检载体、不改阈值、不新增判据。",
       "state": "active"
+    },
+    "RUL-015": {
+      "obj": "self_awareness.correction_frequency.observe_only",
+      "decision": "observe_only",
+      "allowed": [
+        "observe_only",
+        "hard_gate_not_down"
+      ],
+      "cls": "value_tradeoff",
+      "why": "R217 用户第4条明确裁定：G5 纠正频率按建议降级为永久观测面。第一性：文本代理的同类纠正频率测长期母题复发分布而非本轮缺陷增量；每轮当 gap/warn 重放＝恒真告警训练人忽略（R167），而『再纠正一次』本身抬高下一窗口，修复动作与判据量反相关，控制环不收敛。降级≠达标：读数原样保留在 observations 与 rows.note，不压 DOWN、不删证据、不占缺陷槽位。",
+      "evidence": "R217 用户裁定；gap_probe.py NOT_DOWN 分支转 observations；cognition_gate.py check_self_awareness NOT_DOWN 行改观测行；R211 等长窗口实测 recent=9≥prior=3；cmd: python scripts/gap_probe.py",
+      "by": "user",
+      "at": "2026-12-11",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/gap_probe.py --project . --skill .",
+      "revert": "scripts/gap_probe.py:def probe(",
+      "revert_note": "回退＝删本裁定，把 gap_probe.py 的 observations.append 改回 gaps.append、cognition_gate.py 的观测行改回 warnings.append；不改任何阈值与读数逻辑。",
+      "state": "active"
+    },
+    "RUL-016": {
+      "obj": "landing_link.pending_candidates.decision_vehicle",
+      "decision": "grouped_pending_with_evidence",
+      "allowed": [
+        "grouped_pending_with_evidence",
+        "link_all_by_first_option",
+        "drop_candidates"
+      ],
+      "cls": "value_tradeoff",
+      "why": "R217 用户第1条：创作决策类不能机补时找用户决策，但来源须可查。实测查清三件事：①40 条候选不是不存在，而是 --group 把无来源条目用 n=no_origin 相减减成 0（显示层漏读，已非实例修复：三量分开报）；②候选带 (族,格) 与 options，实测归并为 5 个决策组（判据形态×CRITERION-JUDGE 26 / 自证×CRITERION-COVER 6 / 口径×FACT-ALIGN 3 / 作用域×CRITERION-COVER 3 / 载体×CRITERION-REFER 2），即 5 个决定批量落位 40 条，边际人力趋零；③origin 全为 null，故不可机建链（建链=价值判断，机器代建即自证）。裁定：候选按组载体化、证据清单落盘 archive/governance/ll-decision-candidates-R217.json，待用户逐组拍板；默认口径保守=不自动建链。",
+      "evidence": "R217 实测 landing_link --group 5 组 40 条（修前显示 0 条）；audit() candidates=40；来源清单 archive/governance/ll-decision-candidates-R217.json；cmd: python scripts/landing_link.py --group",
+      "by": "assistant",
+      "at": "2026-12-11",
+      "expires": "2027-06-30",
+      "revisit_if": "cmd: python scripts/landing_link.py --group",
+      "revert": "scripts/landing_link.py:def group_of(",
+      "revert_note": "回退＝删本裁定并恢复 --group 相减显示（会重新把无来源候选显示为 0）；清单文件为只读证据，删裁定不影响它。",
+      "state": "active"
     }
   }
 }

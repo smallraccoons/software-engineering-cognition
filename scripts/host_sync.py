@@ -168,7 +168,8 @@ def host_audit(hosts_map, source=None):
         if not dst or not os.path.isdir(dst):
             rows.append({"host": name, "claim": claim, "status": "absent",
                          "note": "安装点不存在或未注入；不猜路径"})
-            warns.append("SYNC %s：安装点未在场（%s）" % (name, dst or "未注入"))
+            # R223 fail-closed：声明了宿主却无安装点＝不一致，判红而非 WARN。
+            errors.append("SYNC %s：安装点未在场（%s）" % (name, dst or "未注入"))
             continue
         if not os.path.isfile(os.path.join(dst, SOURCE_SKILL)):
             rows.append({"host": name, "claim": claim, "status": "absent",
@@ -186,15 +187,43 @@ def host_audit(hosts_map, source=None):
             rows.append({"host": name, "claim": claim, "status": status,
                          "note": "dsh_skill_adapter --verify-only rc=%d" % rc})
             if rc == 2:
-                warns.append("SYNC %s：派生件过期（源已前进），须重新派生" % name)
+                # R223 fail-closed：派生件过期＝源已前进但投影未跟上，判红。
+                errors.append("SYNC %s：派生件过期（源已前进），须重新派生" % name)
             elif rc == 1:
                 errors.append("SYNC %s：派生件漂移/被手改" % name)
             continue
-        # passive / 其它：逐文件哈希对账知识闭包
+        # passive / 其它：先看安装回执（R240 唯一载荷定义），再退回闭包比对
+        try:
+            import install_receipt as _IR
+            rv = _IR.verify(dst)
+        except Exception as exc:  # noqa: BLE001
+            rv = {"state": "absent", "note": "回执读取失败：%s" % str(exc)[:60]}
+        if rv.get("state") in ("in-sync", "stale", "drifted"):
+            st = rv["state"]
+            rows.append({"host": name, "claim": claim, "status": st,
+                         "artifact_hash": str(rv.get("artifact_hash"))[:12],
+                         "note": rv.get("note") or ""})
+            if st == "stale":
+                errors.append("SYNC %s：安装点产物陈旧（%s），须重装"
+                              % (name, rv.get("note")))
+            elif st == "drifted":
+                errors.append("SYNC %s：落地文件与回执不一致 %d 处（派生层禁手改）"
+                              % (name, len(rv.get("drift") or [])))
+                for d in (rv.get("drift") or [])[:6]:
+                    warns.append("SYNC %s 漂移：%s" % (name, d))
+            continue
+        # 无回执的旧副本：只能按闭包比对（兼容期），诚实标注"不是同一产物的证明"
         drift, checked = _compare_closure(source, dst)
         status = "in-sync" if not drift else "drifted"
         rows.append({"host": name, "claim": claim, "status": status,
-                     "checked": checked, "drift_n": len(drift)})
+                     "checked": checked, "drift_n": len(drift),
+                     "note": "无安装回执：仅闭包比对，不构成同产物证据"})
+        if drift:
+            # R223 fail-closed：任一漂移即判红，不以 WARN 蒙混成 PASS。
+            errors.append("SYNC %s：知识闭包漂移 %d 处，须重派生" % (name, len(drift)))
+        else:
+            warns.append("SYNC %s：无安装回执，仅闭包比对判『一致』"
+                         "（不等于同一产物，建议跑 install_hosts --apply）" % name)
         for d in drift[:8]:
             warns.append("SYNC %s 漂移：%s" % (name, d))
         if len(drift) > 8:
@@ -211,7 +240,13 @@ def _compare_closure(source, dst):
         sdir = os.path.join(source, sub)
         if os.path.isdir(sdir):
             for dirpath, _, files in os.walk(sdir):
-                if any(x in dirpath.split(os.sep) for x in ("__pycache__", ".git")):
+                parts = dirpath.split(os.sep)
+                if any(x in parts for x in ("__pycache__", ".git")):
+                    continue
+                # R223：备份目录整支不进投影——与同步器的 .bak 排除口径对齐。
+                # 原判据只跳文件名含 .bak 的文件，漏了路径中的 .bak* 目录
+                # （archive/.bak_r160 等），导致已同步宿主仍报 99 处假漂移。
+                if any(p.startswith(".bak") for p in parts):
                     continue
                 for fn in files:
                     if ".bak" in fn or fn.endswith("~"):
@@ -238,7 +273,8 @@ def _delegate_dsh(dst):
         return 1
     import subprocess
     r = subprocess.run([sys.executable, script, "--target", dst, "--verify-only"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace")
     if r.returncode == 0:
         return 0
     if "STALE" in (r.stdout or ""):

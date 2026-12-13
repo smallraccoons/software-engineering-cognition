@@ -1,0 +1,226 @@
+[
+ {
+  "family": "判据形态",
+  "cell": "CRITERION-JUDGE",
+  "n": 26,
+  "no_origin": 26,
+  "options": [
+   {
+    "criterion": "check_gap_injection_hard",
+    "desc": "R103 缺口驱动注入硬门禁：可执行行为判据=无缺口静默（R2 授权升格，fail-closed）",
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   },
+   {
+    "criterion": "check_generalized_mechanisms",
+    "desc": "机制四环可执行",
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   },
+   {
+    "criterion": "check_mu_nu",
+    "desc": "R151 P2 μ/ν 算子：可达性（对象在不可达状态）+ 最大不变集（formal* 入边含 AUTO）+ N 幂等",
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   },
+   {
+    "criterion": "check_self_awareness",
+    "desc": "R100 自觉性取证体检位：S0-S3 证据链+AΩ纠正频率读数（WARN；档位裁定属 R2）",
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   },
+   {
+    "criterion": "check_silence_and_fail_open",
+    "desc": "R153 ν：不静默(N1静默吞异常)/fail-open(N2门禁强度函数异常返假)/吞成通过(N3判据异常报无错)",
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   },
+   {
+    "criterion": "check_trajectory",
+    "desc": "R154 轨迹判据：读历史序列判方向（同host同sig才可比；n<3或跨尺子只报UNPROVEN，禁报UP）",
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "自证",
+  "cell": "CRITERION-COVER",
+  "n": 6,
+  "no_origin": 6,
+  "options": [
+   {
+    "criterion": "check_cell_gap_queue",
+    "desc": "格缺裁定队列：缺口必须被产出而非只被测量；每格须进候选队列，named 的族名须真在等价表里（假裁定判红），waive 须带到期日。复用射程",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   {
+    "criterion": "check_source_coverage",
+    "desc": "R161 认知来源覆盖：来源≠目录。测三量——宿主可用来源数 / 条目的 evidence.source 分布 / 非默认源条目占比（跃迁环",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   {
+    "criterion": "cogledger.py#check_layers",
+    "desc": "L5 层完备：边须有双向实例，契约（方向/基数/可空）来自数据",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   {
+    "criterion": "cogledger.py#check_scope",
+    "desc": "L6 射程自证：判据的域由声明推导，不由判据自己的过滤条件推导（与 gate 的 SC 同名不同物，键须带文件前缀）",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   {
+    "criterion": "target_audit.py#check_target_selfproof",
+    "desc": "target 模式自证：正例不误报/负例双抓/未接入不阻断/分母可见",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "口径",
+  "cell": "FACT-ALIGN",
+  "n": 3,
+  "no_origin": 3,
+  "options": [
+   {
+    "criterion": "check_mechanism_map",
+    "desc": "跨域机制等价表的五要素完整度 + 本域已实现机制是否有格坐标 + SKILL 是否有检索入口指针（MM 机制命名律）",
+    "cell": [
+     "FACT",
+     "ALIGN"
+    ]
+   },
+   {
+    "criterion": "check_naming_lint",
+    "desc": "R159 R159 族名规范：族名是检索键不是标签。N1 唯一(排除自身)/N2 非症状名/N2b 名词性/N3 别名≥2且非字面派生/N4",
+    "cell": [
+     "FACT",
+     "ALIGN"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "作用域",
+  "cell": "CRITERION-COVER",
+  "n": 3,
+  "no_origin": 3,
+  "options": [
+   {
+    "criterion": "check_cell_gap_queue",
+    "desc": "格缺裁定队列：缺口必须被产出而非只被测量；每格须进候选队列，named 的族名须真在等价表里（假裁定判红），waive 须带到期日。复用射程",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   {
+    "criterion": "check_source_coverage",
+    "desc": "R161 认知来源覆盖：来源≠目录。测三量——宿主可用来源数 / 条目的 evidence.source 分布 / 非默认源条目占比（跃迁环",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   {
+    "criterion": "cogledger.py#check_layers",
+    "desc": "L5 层完备：边须有双向实例，契约（方向/基数/可空）来自数据",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   {
+    "criterion": "cogledger.py#check_scope",
+    "desc": "L6 射程自证：判据的域由声明推导，不由判据自己的过滤条件推导（与 gate 的 SC 同名不同物，键须带文件前缀）",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   {
+    "criterion": "target_audit.py#check_target_selfproof",
+    "desc": "target 模式自证：正例不误报/负例双抓/未接入不阻断/分母可见",
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "载体",
+  "cell": "CRITERION-REFER",
+  "n": 2,
+  "no_origin": 2,
+  "options": [
+   {
+    "criterion": "check_general_layer",
+    "desc": "L2 定义双向指针",
+    "cell": [
+     "CRITERION",
+     "REFER"
+    ]
+   },
+   {
+    "criterion": "check_landing_forms",
+    "desc": "R159 R159 落位形态：锚点必须是 id(rule:<id>/criterion:/sample:/skill:<name>/<pat",
+    "cell": [
+     "CRITERION",
+     "REFER"
+    ]
+   },
+   {
+    "criterion": "check_landing_link",
+    "desc": "落位链接：锚点是 id 对（cog↔criterion）不是散文位置；双向对账（认知侧判据化 / 判据侧 consumes）+ 分母形态清洗",
+    "cell": [
+     "CRITERION",
+     "REFER"
+    ]
+   },
+   {
+    "criterion": "check_signal_consumption",
+    "desc": "S1 进化信号L3消费层：载体落盘+援引+差异指针在场性，L4真伪留R2",
+    "cell": [
+     "CRITERION",
+     "REFER"
+    ]
+   },
+   {
+    "criterion": "index_audit.py#check_landing_consume",
+    "desc": "R155 落位消费边 LC：58 条落位中被判据消费 0 / 仅代码提及 4 / 无着落 1 / gate 判据落位 0（通道可解析但从未使",
+    "cell": [
+     "CRITERION",
+     "REFER"
+    ]
+   }
+  ]
+ }
+]

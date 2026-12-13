@@ -2,7 +2,7 @@
  "schema": "npm-plugin-engine/v1",
  "source_package": "cognition-plugin-20261211.zip",
  "pack_files": 153,
- "pack_bytes": 2330057,
+ "pack_bytes": 2341313,
  "projections": 2,
  "skipped_state": [
   "state.json",
@@ -37,7 +37,7 @@
   "archive/.mechanism-map.json": "66cf97714b6d3ce9e52b5f057c4ba85e5c41f4c55fda0f0163ba38dbbe86245d",
   "archive/.method-index.json": "81c1b8cbccbea57aa635ea62e79818e6db52a530f2079734c25b651c555b5098",
   "archive/.rules.json": "7e944f4fe1eefbb211811641a6b82d0b2717ce16b1d41181e982dc44a4c56665",
-  "archive/.rulings.json": "71ae8f6ecdd1c9981f7dcd60be76319ec57065c07ee6d57ddb0a4fef99e1230b",
+  "archive/.rulings.json": "68fb979b3b2a5a6906eb78aa6fca11ac3f5dec9d969a8172e38805faf5eb01d9",
   "archive/.specimens.json": "c04df0e7c5799da7c19d026d235568d350b573a787d93ac08e350f3f5c797e16",
   "archive/.state-template.json": "7f4fb71c237f0746e455c758a938480a850444b1d4027ec19df962ce2a8b6f3a",
   "archive/.stores.json": "52e0cc3b86f210d8cbfa9e150b3df6fd626f07be655d0aca2b05551f8ccaf278",
@@ -90,7 +90,7 @@
   "scripts/cell_synth.py": "0c93ee6a86531621ecb273fc3c6a438c07ae923c94e5a919ab0544c4fba50ad6",
   "scripts/closure_gate.py": "3b243f8b59a09d695bb483e89c17dee3f601b4c36be998aa5df75c3fefa34732",
   "scripts/cogledger.py": "6295663f658120d446d9bed47b50df7a415b45112e63531cbc72fcafbcae5437",
-  "scripts/cognition_gate.py": "65ee4bd1a6b971949382db01e607aab891dfc10bed10595595583f73b7719356",
+  "scripts/cognition_gate.py": "481af44c551cdc821f01e23501e4228819798affdf27dd3ac8e3443434c79d62",
   "scripts/collision_scan.py": "c452d990878a919d4b9072bcba421a31015e61493b610b09baa415dfd7e49746",
   "scripts/criteria_admission.py": "8819a178d35aeff105f9f572556cc43155954473a23e45ec3aaf17f07a8ce90f",
   "scripts/criteria_interp.py": "5ec111ded7a2a882b6822af9a80b19d4dfab27ec9f2019ac524647da8e907df4",
@@ -103,7 +103,7 @@
   "scripts/essence_contract.py": "4c8dd1848d53b12cfe60d1247daee851dfaee18f9392d3618f100b975a6f9876",
   "scripts/evolution_signal.py": "5bd9b7226a231ce03026a1f0bee26eb341ce55e88c9ecd6d1ef40a38e10af7bb",
   "scripts/formclass.py": "25fa6b4e95c6d8ea01f1cb72d7bb48fed852e35bd465a2700abea26d847e3df4",
-  "scripts/gap_probe.py": "da7963f66ca5c1bf21526da03a94563779d004f858fcdfcf5e83983e9cab3b48",
+  "scripts/gap_probe.py": "a1148a9531682a61e4b30f1a8393f5f3fe95e20783cf106e1f6378c8f91331bb",
   "scripts/gate_spec.py": "4ef025df22b71ad298b066e38f2ff60bd45f7312ad45efcd392313ec0a064c32",
   "scripts/harden_probe.py": "75f301316cd08e8e3d99227584fe3384b75d07c70ad352071e6c3437d6c0d331",
   "scripts/harvest.py": "1364ac2ba2965bf2038bcb8e9bc9cb8215d797d75d71e4527a5252b13c37bce4",
@@ -112,7 +112,7 @@
   "scripts/host_sync.py": "73d34ddb651c3619a130509319893d2f03355ada7d973b94babc60b9e4c1cb40",
   "scripts/index_audit.py": "8be3ed8881a4739b13e5782fe2fe7fe57ca743b1f4f05b94629e29cf0fd4f2eb",
   "scripts/land_auto.py": "8f82a2cb32b59768c8ea0490f374ee24e6796a9c810446e4b8b286b002e9cea4",
-  "scripts/landing_link.py": "95674de8c9e73b775532729f1cfad42442f2ced99e3befd8b6d5a620112fea9a",
+  "scripts/landing_link.py": "ca204733d274630d6d70f4b1a0d3b196dc2ba54318f82f4f0770e742d17f439f",
   "scripts/landing_triage.py": "c9956fbe637d6b8f7a3f78b7ffa7886cf66452850943a7299c91be0f5925a0f1",
   "scripts/layer_ops.py": "a1363685be93dfb74e2cc434d55dc8ea582ea71429103259e0bccf245ec90aba",
   "scripts/ledger_append.py": "f00389a507a78a29059d0b7929f14829ab3f8c28220e567e249c3ff19b52ab8e",
@@ -176,7 +176,7 @@
   "scripts/traj.py": "c81f312be47bd274d26f791556474beca39cc0726cecf0d6463336a7e1c669dd",
   "scripts/verdict.py": "b5f09f4a89e99e81db3b34bc456f8f86089159756d7d3b8915884e590a8db952",
   "scripts/write_points.py": "1278869d81655cdf0ad22f83991e1568a2e5803fa28e3a732d3fd8862c9fea1e",
-  "scripts/xdomain.py": "a603318d1cb8abc3fe4090d13bd552de2d6c6721764cd62a2ebf8be875d994ae",
+  "scripts/xdomain.py": "516ee508c4933669257f0757e1d81d2f3ac55993fae639f8910782ae4edf9ae7",
   "SKILL.md": "7fbdb0ee67a39277506138b492baf3ca1c72e91f2ca64e8cfe5709b238e24cc2"
  }
 }

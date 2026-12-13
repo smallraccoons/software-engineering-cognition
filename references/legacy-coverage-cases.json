@@ -1,12 +1,17 @@
 {
  "version": 1,
- "note": "旧判据的判别力用例指针。格式 'script.py::identifier'：文件必须在 scripts 下、标识符必须在该文件中出现、该文件必须有自证入口。未在此声明的判据，其判别力记为欠账（有期限），不记为通过。 G1（A4 守卫）不声明：gate_selftest 测的是段头/指回，不测 A4，指过去就是造假覆盖。",
+ "note": "旧判据的判别力用例指针。格式 'script.py::identifier'：文件必须在 scripts 下、标识符必须在该文件中出现、该文件必须有自证入口。未在此声明的判据，其判别力记为欠账（有期限），不记为通过。R239 补 G1：gate_selftest 新增『A4 消费边断须判红』负例（造临时 state.json 把 gate_consumer 改错，check_a4_self_audit 必须报红），故 G1 现在有真实用例，不再是造假覆盖。 R239 补 H1/H3/H4：把 run() 内联判据提炼为 _h1_open/_h4_gap 单元并加断言（H3 用 _landing_ok 三态）；H2 已有 _escalation_debt 断言，指向 esc_selftest。四项不再是『存在≠在判』。",
  "cases": {
   "H5": "harvest.py::family_selftest",
   "X1": "escalate.py::selftest",
   "X2": "escalate.py::selftest",
   "X3": "escalate.py::selftest",
   "X4": "escalate.py::selftest",
-  "X5": "escalate.py::selftest"
+  "X5": "escalate.py::selftest",
+  "G1": "cognition_gate.py::gate_selftest",
+  "H1": "harvest.py::legacy_selftest",
+  "H2": "harvest.py::esc_selftest",
+  "H3": "harvest.py::legacy_selftest",
+  "H4": "harvest.py::legacy_selftest"
  }
 }

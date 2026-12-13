@@ -146,8 +146,15 @@ def parse_laws():
 
 
 def parse_metas():
-    """SKILL.md：M1–M7 / M-05。只有域映射，无作用域、无失效条件。"""
-    text = _read("SKILL.md")
+    """M1–M7 / M-05：R14-C 迁移后权威源是 references/44，SKILL.md 只剩指针。
+
+    R228/#27：原实现读 SKILL.md（指针行）⇒ 解析不到正文 ⇒ 硬写 checkable=False
+    使 8 条恒为 unfalsifiable。根因是源指针漂移（内容已下沉，读者未跟），
+    不是「M 天生不可判」。改为读权威源并按正文谓词/判否示例派生，与 A 律同构（R172）。
+    检测级别（META/MANUAL/MACHINE）仍由正文如实呈现，不靠本函数自评。
+    """
+    src_rel = "references/44-SKILL载荷下沉存档.md"
+    text = _read(src_rel)
     out = {}
     for blk in _split_blocks(text, r"### M[0-9\-]* "):
         head = blk.split("\n")[0].strip()
@@ -157,15 +164,25 @@ def parse_metas():
         mid, name = m.group(1), m.group(2).strip()
         raw = _field(blk, "原始认知")
         mapped = _field(blk, "软件开发域映射")
+        scope = _para(blk, "有效作用域")
+        pred = _para(blk, "可判否谓词")
+        negx = _para(blk, "判否示例")
+        level = _field(blk, "检测级别")
+        pobj = {"text": scope, "kind": "predicate" if (pred and negx) else "enum",
+                "checkable": bool(scope)}
+        if pred:
+            pobj["predicate"] = pred
+        if negx:
+            pobj["neg_example"] = negx
+        pobj["detection_level"] = level.replace("`", "") if level else ""
         out[mid] = {
             "name": name,
-            "anchor": "SKILL.md#" + mid,
-            # M 系列没有「有效作用域」字段 ⇒ 连枚举都没写 ⇒ 不可判定（诚实登记）
-            "P": {"text": "", "kind": "enum", "checkable": False},
+            "anchor": src_rel + "#" + mid,
+            "P": pobj,
             "Q": {"text": mapped, "checkable": bool(mapped)},
             "boundary_text": "",
             "cells": ([{"domain": "software", "cell": MI.CELL_WITNESS,
-                        "pointer": "SKILL.md#" + mid}] if mapped else []),
+                        "pointer": src_rel + "#" + mid}] if mapped else []),
             "boundary": {"from": "none", "pointer": ""},
             "probes": [],
             "instances": [],

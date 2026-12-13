@@ -42,7 +42,10 @@ DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DOMAIN = "cognition-core"
 REGISTRY_REL = Path("archive") / ".claims" / "allocations.jsonl"
 KIND_PATTERNS = {
-    "round": (r"^##\s*R(\d+)\b", "references/growth-ledger.md", 0),
+    # R224 非实例修复：账本自 R214 起用三级标题 `### R###` 分轮，原正则只认 `##`，
+    # 于是取号器看不见 R214–R223，把已占用的 R215 当下一个号发出去（撞号）。
+    # 缺陷量是「标题层级形态」而非某个具体轮号，故在正则这一产生层一次收口。
+    "round": (r"^#{2,3}\s*R(\d+)\b", "references/growth-ledger.md", 0),
     "N": (r"\bN-(\d+)\b", "references/growth-ledger.md", 0),
     "M": (r"\bM-(\d+)\b", "references/growth-ledger.md", 0),
     "D": (r"\bD-(\d+)\b", "references/growth-ledger.md", 0),
@@ -91,7 +94,9 @@ def fresh_ids(root, kind, ttl):
     p = _lp.resolve(root, Path(rel).name)
     if p.exists():
         try:
-            ids |= {int(x) for x in re.findall(pat, p.read_text(encoding="utf-8"))}
+            # R224 补根因：带 `^` 的正则必须 re.M，否则只匹配文件首行——
+            # 这就是「改了标题层级正则仍发出旧号」的第二层原因（两个缺陷同族同处）。
+            ids |= {int(x) for x in re.findall(pat, p.read_text(encoding="utf-8"), re.M)}
         except Exception:
             pass
     if kind == "round":
@@ -99,7 +104,7 @@ def fresh_ids(root, kind, ttl):
         a = _lp.resolve(root, "audit-log.md")
         if a.exists():
             try:
-                ids |= {int(x) for x in re.findall(r"^##\s*R(\d+)\b", a.read_text(encoding="utf-8"), re.M)}
+                ids |= {int(x) for x in re.findall(r"^#{2,3}\s*R(\d+)\b", a.read_text(encoding="utf-8"), re.M)}
             except Exception:
                 pass
     # 注册表是永久事实源：已分配过的号不得因声明释放/TTL 回收而重新出现。

@@ -503,7 +503,9 @@ def from_escalation():
                  'refactor': 'adjudicated', 'waive': 'waived'}.get(dec, 'open')
         out.append({'id': _xid(rel), 'layer': 'L2', 'ref': rel,
                     'text': v.get('note', ''), 'state': state,
-                    'landing': ('skill:bid-tech-proposal/scripts/%s' % v['target'])
+                    'landing': ('skill:bid-tech-proposal/scripts/%s%s' % (
+                        v['target'],
+                        ('#' + str(v['anchor'])) if v.get('anchor') else ''))
                     if v.get('target') else None,
                     'due': v.get('due'), 'since': (v.get('at') or TODAY)[:10],
                     'decision': dec})
@@ -673,9 +675,21 @@ def check_consumption(o, root=None):
             # 三者在数据上不可区分 → 只能 UNPROVEN，不得判 BAD 冒充"已证伪"。
             # 旧实现判 BAD，于是"在 skill 目录跑 gate"必然误报 2 条（射程≠全集的反面：
             # 判据把参照系错配当缺陷）。须给 L2 条目补归属域 project 才能升级为可判。
+            #
+            # R239 补出口：**上收成功的物理形态就是"项目侧消失 + skill 侧有参数化实现"**。
+            # 原实现读到项目侧没有就一律 UNPROVEN，于是任何被清理过的项目都会把
+            # 晋级裁定变成永久未证明——"项目侧删了"这件事永远换不来收口，这就是
+            # 判据自己制造的挂账（用户判据：挂账不得变成另一种不处置）。
+            # 故此处不在项目侧停死：转核 skill 侧落位（target + 锚点），能证明即收口。
+            # fail-closed 不变：skill 侧也证明不了，仍旧 UNPROVEN，不默认通过。
+            _land = o.get('landing') or ''
+            if _land:
+                _st, _why = resolve(_land)
+                if _st == 'OK':
+                    return None
             return ('UNPROVEN',
-                    '%s 项目侧无此文件（可能已删/路径错/根不对，须归属域）：%s'
-                    % (o['id'], o['ref']))
+                    '%s 项目侧无此文件且 skill 侧落位未证明（已删/路径错/根不对'
+                    '三者须由 target+锚点区分）：%s' % (o['id'], o['ref']))
         if 'runpy.run_path' in txt and 'SKILL_SCRIPTS' in txt:
             return None
         return ('BAD', '%s 声称已上收但项目侧仍是独立实现（双轨）' % o['id'])
@@ -724,11 +738,19 @@ def check_exit(o):
         return None
     if o.get('exit_exempt_reason') or not o.get('since'):
         return None
+    # R236/#41 时间依赖收敛：母规则要求「判据只依赖已发生的事件及其序，
+    # 墙钟不得进入判定」。同文件 check_waived/check_adjudicated/check_term
+    # 一律用模块基准日 TODAY（= 观测时的事件锚，先取出再比较），唯独此处
+    # 把 datetime.now() 直接写进 if test——同一判据量两种形态，检测器判红。
+    # 修法与 time_dependence.S3 正例一致：先算 elapsed，再比较；基准日仍是
+    # TODAY（可被测试注入），不引入新的墙钟调用，语义（停留天数）不变。
     try:
         d0 = datetime.strptime((o.get('since') or TODAY)[:10], '%Y-%m-%d')
+        d1 = datetime.strptime(TODAY[:10], '%Y-%m-%d')
     except Exception:
         return None
-    if (datetime.now() - d0).days <= RECHECK_DAYS:
+    elapsed_days = (d1 - d0).days
+    if elapsed_days <= RECHECK_DAYS:
         return None
     return ('DEBT', '%s 在 %s 停留超过 %d 天未裁定' % (o['id'], o['state'], RECHECK_DAYS))
 

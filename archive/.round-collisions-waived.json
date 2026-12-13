@@ -1,0 +1,24 @@
+{
+ "version": "R239",
+ "_why": "轮号碰撞的人工确认豁免。机器能判「同号对应多个主题块」，判不了「是否同一会话续写」——这是不可机判的语义边界。故豁免必须逐条写明理由与证据，且**每轮报数可见**（scan 输出 waived_n），不许静默放行。",
+ "waivers": [
+  {
+   "round": "R40",
+   "file": "audit-log.md",
+   "kind": "historical_collision",
+   "why": "两个独立主题（skill 现有问题修复 / 认知为何未生效）确为两个会话各写一块而拿到同一号。append-only 不追溯改写历史，故不重编号；引用时须带主题词区分。",
+   "evidence": "collision_scan 实测 topics=['skill现有问题修复+参数结构化/契约化审视','认知为何未生效：机制生效链四环/语义泛化/原子并发/授权处置']",
+   "at": "R239"
+  },
+  {
+   "round": "R151",
+   "file": "growth-ledger.md",
+   "kind": "same_round_segments",
+   "why": "同一轮分三段写入（标题含『第二段』『第三段』），是续写不是跨会话抢号；内容前后衔接，非独立主题。",
+   "evidence": "collision_scan 实测 topics 含『（第二段）』『（第三段）』标记",
+   "at": "R239"
+  }
+ ],
+ "consumed_signal": "SIG-001",
+ "_consumed_why": "R239：本登记簿是 SIG-001（kind=conflict）这条信号的下游产物——信号报「同号异主题」，处置是逐条豁免。写回 id 使消费边可核（原判据只认 leadger/hook-state，射程漏了处置登记簿本身）"
+}

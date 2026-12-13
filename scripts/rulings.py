@@ -317,8 +317,58 @@ def unsettled(doc, today=None):
     return {"no_default": no_default, "misclassified": misclassified}
 
 
+_IDS_CACHE = {}
+
+
+def _known_cognition_ids(root=None):
+    """仓里已知的认知 id 集合：A1-A8 律 / MM-xx 机制族 / 判据名。
+
+    RV10 的 basis 必须落在这个集合里，防止把依据写成一句散文冒充 id。
+    三源都可缺（打包/裁剪环境），缺源则该源不贡献 id——但已有源不得因此判通过。
+    """
+    base = Path(root) if root else _pp.ENGINE_ROOT
+    if base in _IDS_CACHE:
+        return _IDS_CACHE[base]
+    ids = set()
+    # 机制族
+    try:
+        _mm = json.loads((base / "archive" / ".mechanism-map.json").read_text(
+            encoding="utf-8")) or {}
+        for e in _mm.get("entries") or []:
+            if e.get("id"):
+                ids.add(str(e["id"]))
+    except (OSError, ValueError):
+        pass
+    # 判据名
+    try:
+        _ci = json.loads((base / "archive" / ".criteria-index.json").read_text(
+            encoding="utf-8")) or {}
+        ids |= set((_ci.get("criteria") or {}).keys())
+    except (OSError, ValueError):
+        pass
+    # 通用律编号（references/28 里的 A1..A8 标题）
+    try:
+        _txt = (base / "references" / "28-通用认知律.md").read_text(
+            encoding="utf-8", errors="replace")
+        ids |= set(re.findall(r"\*\*(A\d+)", _txt))
+        ids |= set(re.findall(r"^#+\s*(A\d+)", _txt, re.M))
+    except (OSError, ValueError):
+        pass
+    # 状态机对象 id：A4/A5 等律对象登记在 state.json 而非 references/28 标题里，
+    # 若只从 28 收 id，"依据 A4"会被误判成凭空写。
+    try:
+        _st = json.loads((base / "state.json").read_text(encoding="utf-8")) or {}
+        for o in _st.get("objects") or []:
+            if o.get("id"):
+                ids.add(str(o["id"]))
+    except (OSError, ValueError):
+        pass
+    _IDS_CACHE[base] = ids
+    return ids
+
+
 def audit_one(rid, r, today=None):
-    """单条裁定的六问。**纯函数**（除 revert 的文件存在性）。返回 broken 列表。"""
+    """单条裁定的九问。**纯函数**（除 revert 的文件存在性）。返回 broken 列表。"""
     today = today or _today()
     bad = []
     r = r if isinstance(r, dict) else {}
@@ -392,6 +442,33 @@ def audit_one(rid, r, today=None):
             bad.append("RV8 default_at_expiry %r 不在 allowed %s 内"
                        % (dft, list(allowed0)))
 
+    # RV10（R239，A8 裁定受认知约束律）：裁定必须援引它依据的认知载体。
+    #
+    # 用户本轮明确要求「即使我做的决定也要符合之前的认知」，并认可 C-207
+    # （撤销 MM-01 被机器判回）。这句话若只活在对话里，换人换会话即失效。故落成机检：
+    #   每条 **active** 裁定必须有 `basis`＝它依据的认知 id（A1-A8 律 / MM-xx 机制 /
+    #   判据名），且该 id 必须真实存在于仓里。
+    # 机器不判"依据对不对"（人的判断），只判"有没有把依据写成可核的 id"。
+    #
+    # 为什么不用词表猜"是否推翻"：第一版 RV10 靠「撤销/放宽/退役」等词匹配，
+    # 当场误报 RUL-010/RUL-013——它们的 why 里写着「不放宽任何阈值」，否定句把
+    # 判据骗了。**从散文猜语义必然误判**，故改为结构化字段，无词表。
+    if st == "active":
+        _b = str(r.get("basis") or "").strip()
+        if not _b:
+            bad.append("RV10 active 裁定缺 basis——须写出它依据的认知 id"
+                       "（A1-A8/MM-xx/判据名）。不写依据的裁定等于按位阶生效，"
+                       "而裁定的效力应来自可证伪的认知，不是来自谁说的")
+        else:
+            _ids = set()
+            try:
+                _ids |= set(_known_cognition_ids())
+            except Exception:  # noqa: BLE001
+                _ids = set()
+            if _ids and _b not in _ids:
+                bad.append("RV10a basis %r 不是仓里已知的认知 id——依据不得凭空写"
+                           "（已知形如 A1-A8、MM-xx、判据名）" % _b)
+
     # 状态合法性 + 归属合法性
     if st not in STATE:
         bad.append("state 非法：%r（只接受 %s）" % (st, "/".join(STATE)))
@@ -410,6 +487,35 @@ def audit_one(rid, r, today=None):
         if str(r.get("decision")) not in [str(x) for x in allowed]:
             bad.append("decision %r 不在该对象的 allowed %s 内"
                        % (r.get("decision"), list(allowed)))
+
+    # RV9（R227）：造前查凭据消费。本轮两次「未读源码就断言要新建机制」的错误，
+    # 根因是裁定层写了「已有解/非新造/沿用判例」却没有任何机检要求给出检索凭据——
+    # XD/check_trigger_receipt 只覆盖判据条目写入侧，裁定侧是射程外的同族盲区。
+    # 判据量＝「reuse 声明 ↔ 凭据可重放」的对账，不是「why 里有没有关键词」（后者
+    # 会把存量 17 条追溯判红＝造假达标）。故设为 opt-in：声称复用的裁定显式写
+    # reuse_claim=true，才强制 pre_use 且须 xdomain.verify 当场重放通过。
+    # 第一性：查了不用＝白查（复用凭据的 hits 必须落进 why/evidence）。
+    if bool(r.get("reuse_claim")):
+        rc = r.get("pre_use")
+        if not isinstance(rc, dict):
+            bad.append("RV9 声明 reuse_claim=true 却无 pre_use 凭据——"
+                       "「已有解」是断言不是检索（未读源码就下结论同族）")
+        else:
+            try:
+                import xdomain as _xd
+                ok, why = _xd.verify(_pp.ENGINE_ROOT, rc)
+            except Exception as exc:  # noqa: BLE001
+                ok, why = False, "造前查凭据复算不可用：%s" % str(exc)[:60]
+            if not ok:
+                bad.append("RV9 pre_use 凭据重放失败：%s" % why)
+            if rc.get("verdict") != "reuse":
+                bad.append("RV9 reuse_claim=true 但凭据 verdict=%r（非 reuse）"
+                           % rc.get("verdict"))
+            blob = " ".join([str(r.get("why") or ""), str(r.get("evidence") or "")])
+            hits = [h for h in (rc.get("hits") or []) if h]
+            if hits and not any(h in blob for h in hits):
+                bad.append("RV9 凭据命中 %s 却未落进裁定正文——查了不用＝白查"
+                           % hits[:3])
     return bad
 
 
@@ -495,6 +601,7 @@ def selftest():
         "revisit_if": "check:check_specimens 连续 3 轮出现回归失效",
         "revert": "harvest.py:def run(",
         "state": "active",
+        "basis": "check_specimens",   # R239 RV10：基准样例须带可核依据 id
     }
     rep(audit_one("RUL-X", good) == [], "完整裁定应无缺口，实得 %s"
         % audit_one("RUL-X", good))
@@ -516,6 +623,24 @@ def selftest():
     e = dict(good, revert="cmd: python scripts/no_such.py")
     rep(any("RV1" in x for x in audit_one("a", e)),
         "指向不存在脚本须被抓（可复算无从复算）")
+
+    # RV9：声称复用（非新造）须带可复算造前查凭据——「未读源码就下结论」的机检载体。
+    # 只对显式声明 reuse_claim 的裁定生效（存量不追溯，补空凭据＝造假达标）。
+    e = dict(good, reuse_claim=True)
+    rep(any("RV9" in x for x in audit_one("a", e)),
+        "声称复用却无 pre_use 凭据须被抓（RV9）")
+    e = dict(good, reuse_claim=True,
+             pre_use={"intent": "查既有判据载体", "mode": "alias",
+                      "hits": ["no_such_family_xyz"], "hit_via": {},
+                      "checked_cells": [], "cell_hits": [], "empty_cells": [],
+                      "verdict": "reuse", "why": "x"})
+    rep(any("RV9" in x for x in audit_one("a", e)),
+        "复用凭据重放不出命中须被抓（防事后补写）")
+    rep(not audit_one("RUL-X", good),
+        "未声明复用的裁定不应被 RV9 误伤（存量不追溯）")
+    e = dict(good, reuse_claim=False, pre_use=None)
+    rep(not any("RV9" in x for x in audit_one("a", e)),
+        "显式声明非复用不应触发 RV9")
 
     # RV2
     e = dict(good, revisit_if="将来再议")
@@ -555,6 +680,22 @@ def selftest():
     doc3 = {"rulings": {"A": dict(good, state="superseded", superseded_by="RUL-NOPE")}}
     rep(any("RV6" in x for xs in audit_all(doc3)["broken"].values() for x in xs),
         "superseded_by 指向不存在须被抓")
+
+    # RV10（R239 A8 裁定受认知约束律）：依据必须写成可核 id。
+    e = dict(good)
+    e.pop("basis", None)
+    rep(any("RV10" in x for x in audit_one("a", e)),
+        "active 裁定缺 basis 须被抓（不写依据＝按位阶生效）")
+    e = dict(good, basis="我觉得这样对")
+    rep(any("RV10a" in x for x in audit_one("a", e)),
+        "basis 写散文须被抓（依据不得凭空写）")
+    e = dict(good, basis="MM-01")
+    rep(not any("RV10" in x for x in audit_one("a", e)),
+        "basis 指向真实机制须放行")
+    e = dict(good, state="superseded", superseded_by="RUL-001")
+    e.pop("basis", None)
+    rep(not any("RV10" in x for x in audit_one("a", e)),
+        "非 active 不追溯 basis（存量不追溯）")
 
     # 缺失表不得当空表通过
     rep(audit_all(None)["missing"] is True, "裁定表缺失须报 missing 而非 0 条通过")
@@ -705,8 +846,8 @@ def main(argv):
               % (len(u["misclassified"]), ", ".join(x[0] for x in u["misclassified"])))
     if not r["broken"] and not r["dup"] and not u.get("no_default") \
             and not u.get("misclassified"):
-        print("八问全过：可解析回退／可观测失效条件／期限／依据锚／单源／去向／"
-              "决策分类／兜底口径")
+        print("九问全过：可解析回退／可观测失效条件／期限／依据锚／单源／去向／"
+              "决策分类／兜底口径／复用须造前查凭据（R227 RV9）／裁定须援引认知依据（R239 RV10）")
         return 0
     return 1
 

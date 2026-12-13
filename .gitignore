@@ -22,6 +22,10 @@ game/archive/
 .workbuddy/cognition-signals.json
 .workbuddy/mcp-calls.jsonl
 cognition-signals.json
+# 机器本地：安装映射（路径因机而异）与命令日志
+.workbuddy/hosts.local.json
+.workbuddy/tmp/
+.workbuddy/memory/
 
 # 备份套娃（R175 治理产物，非认知本体）——目录与文件形态都排
 archive/.bak_*/

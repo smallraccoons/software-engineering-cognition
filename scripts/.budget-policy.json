@@ -14,14 +14,24 @@
    "soft": 200000,
    "hard": 212000,
    "target_pct": 15.0,
-   "why": "只计 *.md（与 gate REF 判据同口径）；*.json 与 *.bak 单列"
+   "why": "只计 *.md（与 gate REF 判据同口径）；*.json 与 *.bak 单列",
+   "disposition": {
+    "mode": "observe_only",
+    "by": "RUL-005",
+    "why": "RUL-005 裁定 references.capacity.budget=observe_only（16万与20万是两条不同角色的线，不是两源不一致）。执行层此前未消费该裁定，仍对 references 生成 blocked 动作（rotate_no_target）。"
+   }
   },
   "scripts": {
    "path": "scripts",
    "payload_glob": "*.py",
    "soft": 800000,
    "hard": 1600000,
-   "target_pct": 20.0
+   "target_pct": 20.0,
+   "disposition": {
+    "mode": "observe_only",
+    "by": "RUL-012",
+    "why": "RUL-012（R213 用户裁定）降为观测面：脚本字节增长来自功能增长（新增判据/工具），用字节上限治它等于用错物理量。真判据量是净增长率是否可控。"
+   }
   },
   "archive": {
    "path": "archive",

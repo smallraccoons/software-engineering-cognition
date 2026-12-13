@@ -349,6 +349,77 @@ def receipts_audit(root):
             "failed": failed, "legacy": legacy}
 
 
+def recheck_legacy(root):
+    """R217：对「存量无造前查凭据」重走一次实践，产出**当前可复核性**读数。
+
+    第一性（用户第 1/2 条质疑）：旧口径把判据量定成「造这条判据**当时**查没查」——
+    历史事件，不可逆，于是只能判「无从复算、补＝造假」的死结。但「不可追溯」不等于
+    「实践不存在」：造前查的载体（lookup/pre_use）此刻仍在，可**现在**重走一遍。
+
+    严格守住两量的边界（不造假达标）：
+      · 本函数产出的是「**现在**重跑检索，存量判据能否命中既有机制族」——当前可判量；
+      · 它**不能**证明「当时查过」，也**不写回** pre_use 字段（写回＝伪造历史凭据）；
+      · 历史量仍在 receipts_audit().legacy 里如实保留，两者不合并、不互相抵消。
+
+    用途：把死结 WARN 拆成两个可操作读数——历史不可判（保留观测）+ 当前可复核
+    （孤立条目点名，交人收成员/退役）。孤立≠缺陷（判据未必都有可迁移父机制，见 cell_gap），
+    只报数不判红。
+    """
+    idx_p = Path(root) / "archive/.criteria-index.json"
+    if not idx_p.is_file():
+        return {"ok": False, "why": ["索引缺失"], "total": 0, "covered": 0,
+            "orphan": [], "rate": None, "note": ""}
+    idx = json.loads(idx_p.read_text(encoding="utf-8"))
+    criteria = idx.get("criteria") or {}
+    covered, orphan = [], []
+    for name, v in criteria.items():
+        if v.get("by_round"):
+            continue                      # 只复核存量；新条目另由 receipts_audit 强制
+        intent = " ".join(str(v.get(k) or "") for k in ("desc", "scope", "name"))[:120].strip() or name
+        hits = (lookup(root, text=intent).get("hits") or [])
+        ids = [e.get("id") for e in hits if e.get("id")]
+        if ids:
+            covered.append({"criterion": name, "mech": ids[:3]})
+        else:
+            orphan.append(name)
+    total = len(covered) + len(orphan)
+    rate = round(100.0 * len(covered) / max(1, total), 1)
+    return {"ok": True, "why": [], "total": total, "covered": len(covered),
+            "orphan": orphan, "rate": rate,
+            "note": "当前可复核≠当时查过：重跑检索只能证明存量判据此刻有既有解覆盖，"
+                    "不写回 pre_use、不消历史 legacy 读数；孤立≠缺陷（判据未必都有父机制）"}
+
+
+def recheck_selftest():
+    """自证：recheck 与历史量分离、孤立≠缺陷、读数可复算。"""
+    errs, n = [], [0]
+
+    def rep(ok, msg):
+        n[0] += 1
+        if not ok:
+            errs.append(msg)
+
+    d = recheck_legacy(".")
+    rep(d.get("ok") is True, "recheck 应可执行，实得 %s" % d.get("why"))
+    rep(isinstance(d.get("total"), int) and d["total"] > 0, "total 应为正数")
+    rep(d["covered"] + len(d["orphan"]) == d["total"], "covered+orphan 须守恒")
+    rep(0 <= d["rate"] <= 100, "rate 应在 0-100")
+    rep("不写回" in d["note"], "note 须显式声明不写回历史凭据（防造假达标）")
+    # 可复算性：同一输入两次读数须一致
+    d2 = recheck_legacy(".")
+    rep(d2.get("covered") == d.get("covered") and d2.get("orphan") == d["orphan"],
+        "recheck 须可复算（两次读数一致）")
+    # 边界：当前覆盖高不等于历史凭据在场——两者必须来自不同函数
+    hist = receipts_audit(".")
+    rep("legacy" in hist and "orphan" in d, "历史 legacy 与当前 orphan 须并存不合并")
+    print("recheck 自证：%s（%d 条断言，失败 %d）；实测 total=%d covered=%d orphan=%d rate=%s%%"
+          % ("PASS" if not errs else "FAIL", n[0], len(errs),
+             d["total"], d["covered"], len(d["orphan"]), d["rate"]))
+    for e in errs:
+        print("  ✗", e)
+    return 0 if not errs else 1
+
+
 CASES_REL = "archive/.mechanism-cases.json"
 
 
@@ -481,16 +552,23 @@ def _cli():
     ap.add_argument("--rc-verdict", default="new", choices=("new", "reuse", "gap"))
     ap.add_argument("--rc-why", default="", help="new/gap 的理由（人写）")
     ap.add_argument("--receipts-audit", action="store_true")
+    ap.add_argument("--recheck", action="store_true", help="R217 存量当前可复核性（≠当时查过）")
+    ap.add_argument("--selftest-recheck", action="store_true", help="R217 recheck 自证")
     ap.add_argument("--audit", action="store_true")
     ap.add_argument("--claim-rate", action="store_true")
     a = ap.parse_args()
-    if a.receipt:
+    if a.selftest_recheck:
+        import sys as _sys
+        _sys.exit(recheck_selftest())
+    elif a.receipt:
         cells = [[y.strip() for y in x.split(",") if y.strip()]
                  for x in a.rc_cells.split(";") if x.strip()]
         print(json.dumps(receipt(a.root, a.receipt, cells, a.rc_verdict, a.rc_why),
                          ensure_ascii=False, indent=1))
     elif a.receipts_audit:
         print(json.dumps(receipts_audit(a.root), ensure_ascii=False, indent=1))
+    elif a.recheck:
+        print(json.dumps(recheck_legacy(a.root), ensure_ascii=False, indent=1))
     elif a.pre:
         r = pre_use(a.root, a.pre)
         print(json.dumps(r, ensure_ascii=False, indent=1))

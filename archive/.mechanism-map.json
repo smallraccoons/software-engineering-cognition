@@ -24,50 +24,6 @@
  "_law": "MM 机制命名律：可迁移机制须同时具备 ①稳定族名 ②格坐标 ③别名集 ④迁移边界（可迁移/不可迁移）。缺任一项＝匿名机制，跨域去重必然失效，每域从 0 重造。匿名化是实例泄漏的镜像：实例化绑死具体宿主，匿名化让同一机制在各域各起一名。",
  "entries": [
   {
-   "id": "MM-01",
-   "family": "家族上限",
-   "cell": [
-    "CRITERION",
-    "CONTAIN"
-   ],
-   "problem": "判据/规则条数随轮次单调增长，同一原则被拆成几十个实例条款",
-   "aliases": [
-    "编号膨胀",
-    "规则膨胀",
-    "词表实例冒充规则",
-    "条款爆炸",
-    "家族视图"
-   ],
-   "solutions": [
-    {
-     "where": "floating_mirror v1.2.323",
-     "what": "51 条 C 实为 4 条原则实例 → 家族视图",
-     "mech": "CAP-SUB(4)"
-    },
-    {
-     "where": "floating_mirror v1.2.325",
-     "what": "归并后仍按总数报膨胀 → 减法不被识别即放弃减法",
-     "mech": "CAP-SUB(4) 记账"
-    },
-    {
-     "where": "本插件",
-     "what": "G2 单族上限 12；CRITERION×CONTAIN 实测 16 即报膨胀",
-     "mech": "CAP-SUB(4)"
-    }
-   ],
-   "transfer": {
-    "可迁移": "上限是格内计数，与领域无关；超限判据只看数量不听解释",
-    "不可迁移": "格划分本身依赖各域对象本体，不能跨域照搬"
-   },
-   "members": [],
-   "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口）",
-   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
-   "cell_declared": [
-    "CRITERION",
-    "CONTAIN"
-   ]
-  },
-  {
    "id": "MM-02",
    "family": "分段预算",
    "cell": [
@@ -99,13 +55,14 @@
     "不可迁移": "具体阈值依赖介质（显存/磁盘/上下文窗口）"
    },
    "members": [
-    "check_references_budget"
+    "check_references_budget",
+    "check_budget_action"
    ],
    "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口）",
-   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "cell_declared": [
     "CAPACITY",
-    "CONTAIN"
+    "ALIGN"
    ]
   },
   {
@@ -141,10 +98,13 @@
    },
    "members": [
     "check_landing_link",
-    "check_landing_forms"
+    "check_landing_forms",
+    "check_addr_law",
+    "check_hardcode",
+    "port_audit.py#check_port"
    ],
    "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口） +R160：锚点须是 id 不是散文位置——与 check_landing_link 同族（硬引用换锚点）",
-   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "cell_declared": [
     "CRITERION",
     "REFER"
@@ -182,12 +142,13 @@
     "不可迁移": "渲染粒度（整块/整页/整文件）由人工可读性决定"
    },
    "members": [
-    "check_generated_block"
+    "check_generated_block",
+    "check_neg_forms"
    ],
    "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口）",
-   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "cell_declared": [
-    "OBJ",
+    "CRITERION",
     "ALIGN"
    ]
   },
@@ -224,10 +185,11 @@
    },
    "members": [
     "check_capacity_governance",
-    "check_reduce_audit"
+    "check_reduce_audit",
+    "check_capacity_rate"
    ],
    "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口）",
-   "cell_by": "human:R160（旧声明 LEDGER×CONSERVE 与两条成员(容量治理控制器/减法轮审计)实际所在格 CAPACITY×CONSERVE 均不符；R159 已实测并报出，R160 按实现重述，旧值留 declared_legacy）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "cell_declared": [
     "CAPACITY",
     "CONSERVE"
@@ -271,10 +233,11 @@
     "cogledger.py#check_layers",
     "cogledger.py#check_scope",
     "check_cell_gap_queue",
-    "check_scope_split"
+    "check_scope_split",
+    "target_audit.py#check_target_selfproof"
    ],
    "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口） +R161：解析根须等于载体归属根——与 check_scope 同属 R-RULE-02（射程＝作用域的全集）",
-   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "cell_declared": [
     "CRITERION",
     "COVER"
@@ -311,7 +274,7 @@
     "check_naming_lint"
    ],
    "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口） +R160：族名是检索键——与 check_mechanism_map 同族（五要素/别名集/迁移边界）",
-   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "cell_declared": [
     "FACT",
     "ALIGN"
@@ -328,14 +291,17 @@
     "CRITERION",
     "JUDGE"
    ],
-   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "problem": "判据改造别的对象，却从不体检自己：判据量不自报、凭据可事后补、射程由自己的过滤条件推导、判据异常时静默吞成通过。于是判据自身一错，产出的是最危险的假发现——带着门禁签字的错。",
    "aliases": [
     "判据的判据",
     "元判据",
     "判据自检",
     "自指体检",
-    "判据质量体检"
+    "判据质量体检",
+    "清单陈旧",
+    "第二真相",
+    "判据自证"
    ],
    "transfer": {
     "可迁移": "任何『规则/判据/检查器』体系都可自指检查四件事：量是否声明、凭据是否可复算、射程是否来自声明而非实现、异常路径是否出声。",
@@ -359,9 +325,12 @@
     "check_scope",
     "check_family_members",
     "check_origin",
-    "check_silence_and_fail_open"
+    "check_silence_and_fail_open",
+    "check_legacy_coverage",
+    "check_motif_carrier"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）"
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
   },
   {
    "id": "MM-09",
@@ -374,14 +343,16 @@
     "LEDGER",
     "COVER"
    ],
-   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "problem": "台账/登记声称「已覆盖」，但分母取自台账自己的清单而不是真实全集；差额既不被要求解释，也不被要求为零。覆盖率高只是「清单自己数自己」。",
    "aliases": [
     "分母对全集",
     "覆盖对账",
     "全覆盖核对",
     "差额须解释",
-    "台账完备性"
+    "台账完备性",
+    "漏记",
+    "账实不符"
    ],
    "transfer": {
     "可迁移": "任何覆盖率声称都可对账三步：分母是否等于全集、差额是否每条有解释、解释是否可机检。",
@@ -399,9 +370,12 @@
     "check_audit_log",
     "check_growth_escalation",
     "check_growth_ledger",
-    "cogledger.py#check_layers"
+    "cogledger.py#check_layers",
+    "index_audit.py#check_cross_project_reflow",
+    "target_audit.py#check_target_contract"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）"
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
   },
   {
    "id": "MM-10",
@@ -414,7 +388,7 @@
     "OBJ",
     "REFER"
    ],
-   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "problem": "对象被声明、登记、落位之后，没有任何消费点使用它；声明本身被当成了成果。通道建了、触发点没接，等于没建。",
    "aliases": [
     "死对象检测",
@@ -453,7 +427,9 @@
     "check_signal_consumption",
     "index_audit.py#check_landing_consume",
     "check_landing_link",
-    "check_closure_domains"
+    "check_closure_domains",
+    "check_gap_injection_hard",
+    "cogledger.py#check_consumption"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R184 四域交付替代：声明的认知无执行载体，正是消费守卫缺陷 +R184 四域替代（declared→consumed）"
   },
@@ -468,7 +444,7 @@
     "OBJ",
     "JUDGE"
    ],
-   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "problem": "状态/资格迁移只声明了边，边两端不是可解析实体，也没有 feeder 与检测位；于是迁移可以任意发生，越界迁移无人拦，「晋级」只是一个词。",
    "aliases": [
     "迁移边可解析",
@@ -498,7 +474,9 @@
     "check_retirement_edges",
     "check_layer_ops_hard",
     "evolution_signal.py#check_no_auto_formal",
-    "check_source_coverage"
+    "check_source_coverage",
+    "check_state",
+    "check_mu_nu"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R161：迁移的分子＝非默认源条目占比。自证环只证明抓得住自己犯的错；跃迁环要求同一机制在新宿主仍成立，其可测量入口就是「认知来自几个源」"
   },
@@ -513,14 +491,16 @@
     "LEDGER",
     "CONTAIN"
    ],
-   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "problem": "判定在下游做，入口不落载体；下游必须重新判定一遍，而重判必然分叉。实测同一条目在入口与下游的判定一致率只有 34%——不是执行者粗心，是接口把定位信息压成了计数。",
    "aliases": [
     "入口载体",
     "写入处判定",
     "入口归因",
     "产生处判定",
-    "落盘前置"
+    "落盘前置",
+    "文件在认知不在",
+    "落位未证"
    ],
    "transfer": {
     "可迁移": "任何写入入口都能判：入口处必须落齐下游所需的全部字段（含定位信息），缺一即拒写；否则下游重判是必然，不是失误。",
@@ -544,9 +524,11 @@
     "check_review_carrier",
     "check_assert_bind",
     "check_role_guard",
-    "check_write_points"
+    "check_write_points",
+    "cogledger.py#check_term"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）"
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
   },
   {
    "id": "MM-13",
@@ -559,14 +541,16 @@
     "CRITERION",
     "ALIGN"
    ],
-   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "problem": "同一个量存在两种表征（声明 vs 实现、派生 vs 手填、声称 vs 明细），不一致时没有任何东西去比对。两套表征各自自洽，合起来就是错的。",
    "aliases": [
     "双源互证",
     "声明实现对账",
     "派生与手填互证",
     "契约实现双源",
-    "声称与明细"
+    "声称与明细",
+    "两源漂移",
+    "同物两源"
    ],
    "transfer": {
     "可迁移": "任何『一处声明、另一处实现』的结构都可互证：把两侧取成同一物理量，不一致即判红；两侧都自洽不等于两侧一致。",
@@ -592,7 +576,8 @@
     "ledger_append.py#check_numbers",
     "check_skill_distribution"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R160：源与派生两侧哈希对账——MM-13 在分发层的落地（此前 verify 只测目标端一侧）"
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R160：源与派生两侧哈希对账——MM-13 在分发层的落地（此前 verify 只测目标端一侧）",
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
   },
   {
    "id": "MM-14",
@@ -605,14 +590,16 @@
     "CRITERION",
     "CONSERVE"
    ],
-   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "problem": "增删改之后，入＝出＋存 的守恒式无人核算；差额被当作「迁移」处理掉，于是丢失被记成搬运，减法永远做不成。",
    "aliases": [
     "守恒式",
     "入出对账",
     "知识守恒",
     "数量守恒",
-    "差额为零"
+    "差额为零",
+    "越治越涨",
+    "迁出未迁入"
    ],
    "transfer": {
     "可迁移": "任何增减动作都能核守恒：入、出、存三个量里取两个，第三个必须由等式给出；差额非零时须逐条解释，解释须可机检。",
@@ -637,7 +624,55 @@
     "check_specimens",
     "cogledger.py#check_source_scope"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）"
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
+  },
+  {
+   "id": "MM-01",
+   "family": "家族上限",
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "problem": "判据/规则条数随轮次单调增长，同一原则被拆成几十个实例条款",
+   "aliases": [
+    "编号膨胀",
+    "规则膨胀",
+    "词表实例冒充规则",
+    "条款爆炸",
+    "家族视图"
+   ],
+   "solutions": [
+    {
+     "where": "floating_mirror v1.2.323",
+     "what": "51 条 C 实为 4 条原则实例 → 家族视图",
+     "mech": "CAP-SUB(4)"
+    },
+    {
+     "where": "floating_mirror v1.2.325",
+     "what": "归并后仍按总数报膨胀 → 减法不被识别即放弃减法",
+     "mech": "CAP-SUB(4) 记账"
+    },
+    {
+     "where": "本插件",
+     "what": "G2 单族上限 12；CRITERION×CONTAIN 实测 16 即报膨胀",
+     "mech": "CAP-SUB(4)"
+    }
+   ],
+   "transfer": {
+    "可迁移": "上限是格内计数，与领域无关；超限判据只看数量不听解释",
+    "不可迁移": "格划分本身依赖各域对象本体，不能跨域照搬"
+   },
+   "members": [
+    "check_family_cap",
+    "check_family_exclusive"
+   ],
+   "members_by": "author:R239（补两条真判据：纵向族过胖 / 横向族边界糊）",
+   "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
+   "cell_declared": [
+    "CRITERION",
+    "CONTAIN"
+   ]
   }
  ],
  "used_cells": {
@@ -658,5 +693,12 @@
    "CONTAIN"
   ]
  },
- "role": "authoritative"
+ "role": "authoritative",
+ "_retired": [],
+ "_history": [
+  {
+   "at": "R239",
+   "change": "MM-01 由 0 成员补到 2 条真判据（check_family_cap / check_family_exclusive）。R238 曾试图退役该族，触发跨域召回回归后撤销；本轮改为补实现，因为本仓确实缺「族规模」这一判据量"
+  }
+ ]
 }

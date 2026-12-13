@@ -1,7 +1,7 @@
 {
  "schema": "cognition-state-v1",
  "generated": "2026-11-25",
- "round": "R41",
+ "round": "R239",
  "note": "机器可读的认知对象状态快照。权威源是 references/growth-ledger.md 候选计数行与 archive/ 冷存五类登记；本文件是状态投影，不一致时 gate 必须判红（M-05 复述回权威源）。R29 落用户四项 R2 裁定：X15 采B方消融、§一.4无有效复用、A4评估态内复判、A6/A7签字转正L2。R41 增补：用户裁定 candidate→evaluation 三轮有效实践自动晋级（policy.auto_promotion_R41 + transition ACTIVE_R41），evaluation→formal 的 R301+R2 人工终判不变。",
  "states": {
   "candidate": "候选·观察（计数<3 或触发条件未满足）",
@@ -65,6 +65,14 @@
    "trigger": "R2_signoff",
    "judge": "MANUAL",
    "note": "退役不删原文"
+  },
+  {
+   "from": "formal_l1",
+   "to": "formal_l2",
+   "trigger": "cross_domain_verified>=2 AND R2_signoff",
+   "judge": "MANUAL",
+   "status": "ACTIVE_R239",
+   "note": "【R239 补登记，非新建状态】L1 软件域条款 → L2 通用律：同一律在 ≥2 个域被验证并由 R2 签核后升格。A6（容量守恒，gate_consumer=budget.headroom）与 A7（冷热分层，gate_consumer=rotate_archive）**已处于 formal_l2 且消费点早已落地**——迁移实际发生过，只是这条边从未登记，导致 μ 判据报『状态声明了却无入口可达』。补的是已发生事实的登记，不是造一条新通道。"
   }
  ],
  "transition_fail_policy": {
@@ -187,13 +195,21 @@
    "state": "candidate",
    "count": "1/3",
    "authority_ref": "archive/2026-11-25-R23-容量治理五类登记.md#N-16",
-   "gate_consumer": null,
+   "gate_consumer": "check_capacity_rate",
    "r301": {
     "stage1": "FAIL",
     "stage2": "FAIL",
     "stage3": "FAIL"
    },
-   "note": "R24 三阶段 0/3"
+   "note": "R24 三阶段 0/3",
+   "gate_consumer_ref": "check_capacity_rate#CAP_RATE_CRIT_PCT",
+   "decision_diffs": [
+    {
+     "at": "1/3",
+     "type": "拦下缺陷",
+     "what": "R239：A8 原文写着判据量是\"净增长率是否可控\"，而 BAC/治理器一直用绝对字节 hard cap 判红——判据量错配的活标本。建 check_capacity_rate 换用相邻差中位数判净增率，绝对字节按 RUL-012 降观测面"
+    }
+   ]
   },
   {
    "id": "M-10",
@@ -242,6 +258,21 @@
    "count": "1/3",
    "authority_ref": "archive/2026-11-25-R25-动态拓扑五类登记.md#M-12",
    "gate_consumer": null
+  },
+  {
+   "id": "A11",
+   "state": "candidate",
+   "count": "1/3",
+   "authority_ref": "references/28-通用认知律.md#A11",
+   "gate_consumer": "check_rulings",
+   "decision_diffs": [
+    {
+     "at": "1/3",
+     "type": "拦下缺陷",
+     "what": "R239 用户裁定退役 MM-01 被机器判回（跨域召回回归），用户确认『即使我做的决定也要符合之前的认知』——裁定受认知约束律的首个反例"
+    }
+   ],
+   "note": "R239 登记；机检形态=RV10（active 裁定须有真实 basis）；1/3 未转正"
   }
  ],
  "policy": {

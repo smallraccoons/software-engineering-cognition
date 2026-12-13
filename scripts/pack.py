@@ -38,6 +38,7 @@ R162 的欠账写得很清楚：**物理分区没做**，两个运行时替代�
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -58,27 +59,30 @@ ENG = _P.ENGINE_ROOT
 # 推导是**猜测**，猜错的形态永远是"这次刚好没遇到的那种"。
 ENGINE_FILES = (
     "SKILL.md",
-    # R183：入口说明与典型场景必须随包走。只有 SKILL.md（给宿主读的契约）
-    # 而没有 README（给人读的用法/案例），接手方拿到的是能加载但不会用的包。
-    "README.md",
     "references/*.md",                     # 认知文档：judgment 的语义载体
-    # R174：入口契约必须随能力分发。`inbox/README.md` 是 B 唯一需要读的东西——
-    # 只打脚本不打契约，等于给了一扇没有门牌的门：B 拿到包后无从知道可以投递。
-    # 数据文件（inbox/*.jsonl）属状态，见 STATE_PATHS。
-    "inbox/README.md",
+    # R229/#31：来源注册表声明表——sources.py 的 REGISTRY 在 import 期从此文件装载，
+    # 不构成可选项：缺了它 sources.py 直接 RuntimeError（fail-closed），PKA 隔离副本
+    # 首接即红。这是「新增引擎资产忘了登记清单」的第 3 次（前两次 .family-method-map /
+    # .host-capability）：被判据读取且不含项目数据的声明文件属 engine，须显式随包走。
+    # 不逐处补白（不在 bootstrap 里另造一份），只登记唯一声明源。
+    "scripts/sources/sources.json",
+    # 散件引擎资产：paths.ENGINE_EXTRA（README / inbox 契约 / 用例定义 / 寻址挂账表）。
+    # 与 archive 清单同判据：换成空，插件还能不能被理解或被判据读取？不能 ⇒ engine。
+    # 这里是**派生**，不另抄一份——R240 修的正是「同一文件两处答案」。
     # archive/ 下的引擎资产：清单由 paths.ENGINE_ARCHIVE_ASSETS 派生（唯一声明源）。
     # 原先在此另抄一份，与 paths.scope_of 的「archive→state」规则给出相反归属——
     # 同一文件两处答案不同，是 M-05 复述漂移的静态形态，R164 起改为派生。
     # 其中：判据登记（删掉判据体系即失去定义）/ 母规则（rule: 落位的解析目标）/
     # 真相源元信息（WO 判据的解析目标）/ 门禁规格 / 机制族等价表 / 落位锚点 /
     # 回归样本的**定义**（不是运行结果）/ 状态机模板（schema 是引擎，data 由项目长）。
-) + tuple("archive/" + n for n in _P.ENGINE_ARCHIVE_ASSETS)
+) + tuple(_P.ENGINE_EXTRA) + tuple("archive/" + n
+                                  for n in _P.ENGINE_ARCHIVE_ASSETS)
 
 # 状态：不进包（用户自己长）。列出来是为了让"为什么不打"可复核，
 # 而不是让读者去猜"怎么少了一堆文件"。
 STATE_PATHS = (
     "state.json", ".cognition-init.json", ".sink-ledger.json",
-    "references/*.json",                   # harvest-queue / waivers / coverage
+    "references/*.json",                   # harvest-queue / coverage / 各类队列（判据输入见 ENGINE_EXTRA）
     "archive/governance",                  # 台账真值（append-only 的落点）
     "archive/cold",                        # 历史轮次
     "archive/*.bak*", "archive/.bak*",     # 备份
@@ -109,6 +113,10 @@ STATE_PATHS = (
 # 正解是投影：保留知识字段，把进度字段重置为初始值。**同一份数据，两种视图**。
 KNOWLEDGE_FIELDS = ("id", "text", "evidence", "family", "form", "form_by",
                     "locus", "falsifiable", "locus_by", "locus_why",
+                    # R239：anchor_why 是「这条认知为什么能落在该锚点」的理由，
+                    # 属知识不属进度；旧投影把它当进度丢弃，PKA K1 实测抓出
+                    # WD-30 的证据（harvest-queue.json#anchor_why）在包内消失。
+                    "anchor_why",
                     "landing", "landing_legacy", "landing_by", "landing_note")
 PROGRESS_DEFAULT = {"status": "baseline", "due": None, "at": None,
                     "retriage": None, "triage": None, "flow": False,
@@ -187,10 +195,14 @@ def manifest():
             f = Path(p)
             if f.is_file() and not (f.parent.name == "references" and f.name in books):
                 eng.append(f)
+    _eng_ids = {x.resolve() for x in eng}
     for pat in STATE_PATHS:
         for p in sorted(glob.glob(str(ENG / pat))):
             f = Path(p)
-            if f.is_file():
+            # R239：同一文件不得既是 engine 又是 state。显式登记为 engine 的
+            # references/*.json（如 legacy-coverage-cases）被宽状态规则再次命中时，
+            # skipped_state 会把它报成"被排除"，与实际打包相反（M-05 双答案）。
+            if f.is_file() and f.resolve() not in _eng_ids:
                 st.append(f)
     # scripts/ 整目录属引擎（判据实现）；但排除压缩缓存
     for f in sorted((ENG / "scripts").rglob("*.py")):
@@ -199,30 +211,72 @@ def manifest():
     return eng, st
 
 
+def payload():
+    """分发/安装的**唯一载荷定义**（R240）。返回 [(rel, bytes)]，已按 rel 排序。
+
+    为什么要有这一层：此前"装什么"有两份互不相同的定义——`build()` 用的
+    ENGINE_FILES+PROJECTIONS（164+2），DSH 适配器自己算的闭包（118，且不含
+    archive/）。两个答案都自称是"这个插件的知识闭包"，于是 DSH 装上后门禁
+    直接 exit=2「状态根未初始化」——它拿到的根本不是可跑的最小集。
+    这与 R239 修的 `.stores.json#engine_asset` 双声明是同一缺陷类：**同一物理量
+    有两个实现**。故 zip 与各宿主安装点都从这里取，谁都不再自算。
+
+    投影（PROJECTIONS）在这里渲染成 bytes：安装点拿到的是**投影后**的形态，
+    与包内逐字节一致——否则"同一个 artifact_hash"只是口号。
+    """
+    eng, _ = manifest()
+    out = []
+    for f in eng:
+        rel = f.relative_to(ENG).as_posix()
+        out.append((rel, f.read_bytes()))
+    for rel, fn in PROJECTIONS.items():
+        src = ENG / rel
+        if not src.is_file():
+            continue
+        data = fn(src)
+        if data is None:
+            continue
+        out.append((rel, json.dumps(data, ensure_ascii=False,
+                                    indent=1).encode("utf-8")))
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def artifact_hash(entries=None):
+    """载荷的内容寻址身份。返回 (总哈希, {rel: sha256})。
+
+    只有一件用途：让「这个宿主装的是哪个产物」可判。时间戳证明"装过"，
+    文件数证明"数量像"，都不证明"装的是同一版"。
+    """
+    entries = payload() if entries is None else entries
+    total = hashlib.sha256()
+    per = {}
+    for rel, data in entries:
+        d = hashlib.sha256(data).hexdigest()
+        per[rel] = d
+        total.update(rel.encode("utf-8"))
+        total.update(b"\0")
+        total.update(d.encode("ascii"))
+        total.update(b"\n")
+    return total.hexdigest(), per
+
+
 def build(out_dir=None, name=None):
     """产出 engine 包（zip）。返回 (path, n_files, bytes, skipped_state)。"""
-    eng, st = manifest()
+    ents = payload()
+    _, st = manifest()
     out_dir = Path(out_dir or (ENG / "dist"))
     out_dir.mkdir(parents=True, exist_ok=True)
     ver = _version()
     zp = out_dir / (name or ("cognition-plugin-%s.zip" % ver))
     n, size, proj = 0, 0, 0
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in eng:
-            rel = f.relative_to(ENG).as_posix()
-            z.write(f, "cognition/" + rel)
+        for rel, data in ents:
+            z.writestr("cognition/" + rel, data)
             n += 1
-            size += f.stat().st_size
-        for rel, fn in PROJECTIONS.items():
-            src = ENG / rel
-            if not src.is_file():
-                continue
-            data = fn(src)
-            if data is None:
-                continue
-            z.writestr("cognition/" + rel,
-                       json.dumps(data, ensure_ascii=False, indent=1))
-            proj += 1
+            size += len(data)
+            if rel in PROJECTIONS:
+                proj += 1
     return zp, n, size, [f.relative_to(ENG).as_posix() for f in st], proj
 
 

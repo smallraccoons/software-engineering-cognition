@@ -765,6 +765,80 @@ def placement_selftest(verbose=True):
     return 0 if not fails else 1
 
 
+def _h1_open(entries, bad_ids):
+    """H1 的物理量：**规范候选未落位**的条目集合。
+
+    R239：把它从 run() 的内联表达式提成可单测单元。理由不是"代码整洁"，而是
+    「无判别力用例」的成因就是判据不可单测——内联在长流程里的判据，改了实现
+    不会有任何东西变红，于是它存在与否只能靠读代码确认（存在≠在判）。
+
+    计入口径（R151/R152 两次修正后的定义，不是"status 写着 open 的条数"）：
+      · status=open 且 form=normative（叙述流水本就没有母规则可落，不进分母）
+      · 或 已存 landing 但解析不了（bad_ids）——"落位做过、指针已坏"也算未落位
+    无 form 字段者按 normative 保守计入（fail-closed，不静默排除欠账）。
+    """
+    return [e for e in entries
+            if (e.get('status') == 'open' and e.get('form', 'normative') == 'normative')
+            or (e.get('landing') and e.get('id') in bad_ids)]
+
+
+def _h4_gap(changed, added, newest_mtime, extracted_at):
+    """H4 的物理量：**源文件变了但认知没提炼**的条数（改文件未提炼 / 召回缺口）。
+
+    R239：从 run() 内联表达式提成可单测单元（同 H1：不可单测＝无判别力用例）。
+
+    判据三条件同时成立才算欠账：
+      · 有变更文件集（changed 非空）
+      · 本轮新增条目为 0（`added == 0`）——有人干活却没产出认知
+      · 最新变更时间 > 上次提炼时间 +1（时间容差，避免同秒误判）
+    三者缺一不计数：只看"文件变了"会把正常编辑报成欠账；只看"没新增"会把
+    不需要提炼的周期报成欠账。
+    """
+    if not changed or added != 0:
+        return 0
+    try:
+        if int(newest_mtime) <= int(extracted_at) + 1:
+            return 0
+    except (TypeError, ValueError):
+        return 0
+    return len(changed)
+
+
+def legacy_selftest(verbose=True):
+    """R239：H1/H3 的判别力用例。存在≠在判——改实现必须让这里变红。"""
+    bad = 0
+
+    def rep(ok, name, note=''):
+        nonlocal bad
+        bad += 0 if ok else 1
+        if verbose:
+            print('%s %-38s %s' % ('PASS' if ok else 'FAIL', name, note))
+
+    E = lambda **kw: dict({'id': 'x', 'status': 'open', 'form': 'normative',
+                           'text': 't'}, **kw)
+    # H1 三态：规范候选计入 / 叙述流水不计 / 坏指针计入
+    rep(len(_h1_open([E()], set())) == 1, 'H1 规范候选计入')
+    rep(len(_h1_open([E(form='narrative')], set())) == 0, 'H1 叙述流水不进分母')
+    rep(len(_h1_open([E(status='baseline', landing='doc:x', id='y')], {'y'})) == 1,
+        'H1 坏指针计入（状态字段脱钩）')
+    # H3 两态：可解析放行 / 不可解析判坏
+    _ok, _ = _landing_ok('skill:SKILL.md')
+    rep(_ok, 'H3 可解析落位放行')
+    _bad, _ = _landing_ok('doc:不存在的文件.md')
+    rep(not _bad, 'H3 文档不存在须判坏')
+    _bad2, _ = _landing_ok('garbage')
+    rep(not _bad2, 'H3 形态不合法须判坏')
+    # skill: 指向不存在文件时返回 ok=True（why=peer absent，本机无从核对）——
+    # 那是 UNPROVEN 而不是"已通过"，与判"坏"不同；此处如实只测可判坏的两态。
+    _peer, _w = _landing_ok('skill:不存在的文件.md')
+    rep(_peer and 'absent' in str(_w), 'H3 peer 不可核对按不可证明处理（不冒充通过）')
+    # H4 三态：三条件同时成立才算欠账
+    rep(_h4_gap(['a.py', 'b.py'], 0, 2000, 1000) == 2, 'H4 改文件未提炼须计数')
+    rep(_h4_gap(['a.py'], 1, 2000, 1000) == 0, 'H4 有新增则不计数')
+    rep(_h4_gap(['a.py'], 0, 1000, 1000) == 0, 'H4 未更新则不计数')
+    return bad
+
+
 def _landing_ok(spec):
     """落位能否解析到真实目标。解析不了就是"写了落位但落空"。
 
@@ -1086,9 +1160,7 @@ def run(project, land=None, to=None, hours=8, triage=None, tnext=None):
     # R152 修正：form 已改为**入口原生字段**（scan_logs 建条时即判，随条目落盘）。
     # 旧实现由 formclass.py 事后批处理，属"判定在载体产生处之外" ⇒ 判据双源。
     # 无 form 字段者保守计入 normative —— fail-closed，不静默排除欠账。
-    open_ = [e for e in q['entries']
-             if (e['status'] == 'open' and e.get('form', 'normative') == 'normative')
-             or (e.get('landing') and e['id'] in bad_ids)]
+    open_ = _h1_open(q['entries'], bad_ids)
     # 存量回填（两段都必须在统计之前）：① 流水分拣 ② 族候选与依据。
     # 词表升级后回填：family 是入库时算的，不重算的话补多少词都不动指标
     # （等于拿旧考卷给新题库打分）。只重算"未归类"，已归族的不动——
@@ -1182,7 +1254,7 @@ def run(project, land=None, to=None, hours=8, triage=None, tnext=None):
     # 第二次运行 added 当然是 0。改用时间戳对账——上次提炼之后又改过才报。
     _newest = max([mt for _r, mt in ch], default=0)
     _extracted_at = q.get('extracted_at') or 0
-    h4_n = len(ch) if (ch and added == 0 and _newest > _extracted_at + 1) else 0
+    h4_n = _h4_gap(ch, added, _newest, _extracted_at)
     h4 = (h4_n, [r for r, _m in ch][:8])
     if added:
         q['extracted_at'] = __import__('time').time()

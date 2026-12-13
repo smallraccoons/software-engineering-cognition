@@ -493,8 +493,69 @@ def _PEERS_HOW(name):
     return peers.how(name)
 
 
-REGISTRY = (MemorySource(), GitLogSource(), PeerLedgerSource(), ExternalDropSource())
-DEFAULT_SOURCES = ("memory",)
+# R228/#31：REGISTRY 由 sources/sources.json 声明式装载（A1 名单守卫律去硬编码）。
+# 加一类来源只改声明；audit_registry() 扫描本文件所有 Source 子类与声明表比对，
+# 未登记即报红——名单本身第一次有了守卫。
+_DECL = Path(__file__).resolve().parent / "sources" / "sources.json"
+
+
+def _load_registry():
+    """从声明表装载 REGISTRY；声明缺失/非法 fail-closed（不静默退回硬编码）。"""
+    try:
+        data = json.loads(_DECL.read_text(encoding="utf-8"))
+        entries = data.get("sources") or []
+    except (OSError, ValueError) as exc:
+        raise RuntimeError("sources 声明表不可读：%s" % exc)
+    out = []
+    for e in entries:
+        cls = globals().get(e.get("class"))
+        if cls is None or not isinstance(cls, type) or not issubclass(cls, Source):
+            raise RuntimeError("sources 声明表引用未知 Source 类：%s" % e.get("class"))
+        out.append(cls(**(e.get("args") or {})))
+    return tuple(out)
+
+
+REGISTRY = _load_registry()
+DEFAULT_SOURCES = ("memory",)  # 不改默认启用语义（R161：接入新来源须显式开关）
+
+
+def audit_registry(source_text=None, declared_names=None):
+    """名单守卫：AST 扫描本模块所有 Source 子类，未进声明表即报（可机检）。
+
+    source_text：可选，注入源码文本用于 selftest（不写盘、不改真实文件）。
+    declared_names：可选，覆盖声明表名用于 selftest。
+    返回 (missing, declared)：missing = 有子类但无声明的类名（真缺口）。
+
+    为什么用 AST 而非 globals()：函数内定义的子类不进模块 globals，运行期反射会漏；
+    「加一类来源」发生在源码层，守卫也必须扫源码层（缺陷量与判据量对齐）。
+    """
+    import ast
+    if source_text is None:
+        source_text = Path(__file__).resolve().read_text(encoding="utf-8")
+    subclasses = set()
+    try:
+        tree = ast.parse(source_text)
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.ClassDef):
+                continue
+            for base in node.bases:
+                bname = base.id if isinstance(base, ast.Name) else (
+                    base.attr if isinstance(base, ast.Attribute) else "")
+                if bname == "Source" and node.name != "Source":
+                    subclasses.add(node.name)
+    except SyntaxError:
+        pass
+    if declared_names is None:
+        declared = set()
+        try:
+            data = json.loads(_DECL.read_text(encoding="utf-8"))
+            declared = {e.get("class") for e in (data.get("sources") or [])}
+        except (OSError, ValueError):
+            pass
+    else:
+        declared = set(declared_names)
+    missing = sorted(subclasses - declared)
+    return missing, sorted(declared)
 
 
 def _probe_root(root, marker, max_up=4):
@@ -620,10 +681,49 @@ def collect(root, enabled=None):
     return out
 
 
+def _selftest():
+    """R228/#31 自证：4 源装载与硬编码逐字一致 + 名单守卫抓未登记子类。"""
+    checks = []
+
+    def rep(cond, name, detail=""):
+        checks.append(bool(cond))
+        print(("PASS" if cond else "FAIL"), name, ("| " + detail) if detail else "")
+
+    # S1: 声明装载得到 4 源，name/kind/顺序与硬编码基线逐字一致
+    baseline = [("memory", "workspace-log"), ("git-log", "vcs"),
+                ("peer-ledger", "peer-skill"), ("external-drop", "external-drop")]
+    got = [(s.name, s.kind) for s in REGISTRY]
+    rep(got == baseline, "S1 声明装载 4 源逐字一致", str(got))
+
+    # S2: DEFAULT_SOURCES 语义未被扩容（R161：接入新源须显式开关）
+    rep(DEFAULT_SOURCES == ("memory",), "S2 默认仍只开 memory", str(DEFAULT_SOURCES))
+
+    # S3: 名单守卫——注入一个未登记的 Source 子类源码必须被 missing 抓到（不改真实文件）
+    fake_src = source_text = Path(__file__).resolve().read_text(encoding="utf-8") + \
+        "\nclass _FakeSource(Source):\n    name = 'fake'\n"
+    declared = [e["class"] for e in json.loads(_DECL.read_text(encoding="utf-8"))["sources"]]
+    missing, declared = audit_registry(source_text=fake_src, declared_names=declared)
+    rep("_FakeSource" in missing, "S3 未登记子类被守卫报红", str(missing))
+    rep("MemorySource" in declared, "S3b 已登记子类在声明表中")
+    # S3c: 真实源码下守卫全绿（4 类全登记）
+    real_missing, _ = audit_registry()
+    rep(real_missing == [], "S3c 真实源码无漏登记", str(real_missing))
+
+    # S4: ExternalDropSource inbox 契约未变（_dir 仍指向 INBOX_REL）
+    eds = [s for s in REGISTRY if s.name == "external-drop"][0]
+    rep(isinstance(eds, ExternalDropSource), "S4 ExternalDropSource 契约类未变",
+        eds.kind)
+
+    print("selftest %d/%d" % (sum(checks), len(checks)))
+    return 0 if all(checks) else 1
+
+
 if __name__ == "__main__":
     import argparse
-    import json
     ap = argparse.ArgumentParser(description="认知来源三态自检")
     ap.add_argument("--root", default=".")
+    ap.add_argument("--selftest", action="store_true", help="名单守卫与装载一致性自证")
     a = ap.parse_args()
+    if a.selftest:
+        sys.exit(_selftest())
     print(json.dumps(report(a.root), ensure_ascii=False, indent=1))

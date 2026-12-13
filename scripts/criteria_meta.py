@@ -75,7 +75,31 @@ def _func_map(tree):
     return {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
 
 
-def gate_guard(gate_src, fn):
+def _body_has_errors(node):
+    """函数体内是否存在 errors 列表的出口（append/extend/+=）。
+
+    只看 `errors` 这个名字的写操作；`errors.extend(_x_err)` 透传调用点的返回值
+    不算——那是调用方消费，不是本函数产红。与 negderived._is_sink 同判据量。
+    """
+    if node is None:
+        return False
+    for sub in ast.walk(node):
+        if not isinstance(sub, (ast.Call, ast.AugAssign)):
+            continue
+        if isinstance(sub, ast.Call):
+            f = sub.func
+            if isinstance(f, ast.Attribute) and f.attr in ("append", "extend") \
+                    and isinstance(f.value, ast.Name) and f.value.id == "errors":
+                return True
+            if isinstance(f, ast.Name) and f.id in ("errors_append",):
+                return True
+        elif isinstance(sub, ast.AugAssign) and isinstance(sub.target, ast.Name) \
+                and sub.target.id == "errors":
+            return True
+    return False
+
+
+def gate_guard(gate_src, fn, fn_node=None):
     """从门禁调用点推 guard 形态。返回 (guard, 证据) 或 (None, 原因)。
 
     判据量是「红能不能阻断」——故读的是返回值被谁消费，不是函数里写没写 return。
@@ -83,6 +107,13 @@ def gate_guard(gate_src, fn):
     必须按**元组解包的全部目标**匹配：`_x_err, _x_warn, _x_rows = fn(...)` 之后
     消费的是 `_x_err`，若只取「紧邻 = 的那个变量名」（`_x_rows`）就永远找不到消费者，
     把真会阻断的判据误判成「未消费」——自证当场抓到过这一条。
+
+    R236/#44 产生层修复：调用点普遍是模板 `errors.extend(err); warnings.extend(warn)`，
+    但体检位函数体里 err 恒为空（只有 `warnings.append`）。旧版仅看调用点就把这类
+    体检位误标成「EXIT=1（部分）」，negderived 再把它们算进「会判红却无红形态」的
+    liar——**判据量错配**：读的是调用模板的出口形态，不是函数真实产红能力。
+    传入 fn_node 时对 err 出口做函数体核验：体内无 errors 出口则不认「部分」的
+    err 段，降为 WARN。fn_node 缺省时保持旧行为（兼容无函数体的纯调用点分析）。
     """
     m = re.search(r"^[ \t]*([^\n=]+?)\s*=\s*[^\n]*\b"
                   + re.escape(fn) + r"\s*\(", gate_src, re.M)
@@ -93,6 +124,9 @@ def gate_guard(gate_src, fn):
                   for t in targets)
     has_warn = any(re.search(r"warnings\.extend\(\s*" + re.escape(t) + r"\s*\)", gate_src)
                    for t in targets)
+    # R236/#44：err 出口须函数体也能产红，否则调用点的 errors.extend 是空转模板。
+    if fn_node is not None and has_err and not _body_has_errors(fn_node):
+        has_err = False
     if has_err and has_warn:
         return "EXIT=1（部分）/ WARN（部分）", "errors+warnings 双出口"
     if has_err:
@@ -217,14 +251,23 @@ def derive_one(name, ent, srcs, gate_src, trees):
             fname, node = cands[0][0], cands[0][1]
     out = {}
 
-    if not ent.get("born_from") and node is not None:
+    # R239 修：born_from 与 born_from_by 是**一对**（值 + 凭证），此前只在 born_from
+    # 缺失时才派生，于是「有值但凭证被写坏成 None」的条目永远补不上——OI 读凭证
+    # 判出处，18 条因此被判无出处，而它们其实有。凭证是独立字段，缺就补，
+    # 不能因兄弟字段有值而跳过（字段组只补一半＝留下一半假空）。
+    if node is not None and (not ent.get("born_from")
+                             or not ent.get("born_from_by")):
         m = _RS.search(ast.get_docstring(node) or "")
         if m:
-            out["born_from"] = ("R" + m.group(1),
-                                "docstring:%s" % fname.replace(".py", ""))
+            if not ent.get("born_from"):
+                out["born_from"] = ("R" + m.group(1),
+                                    "docstring:%s" % fname.replace(".py", ""))
+            if not ent.get("born_from_by"):
+                out["born_from_by"] = ("docstring:%s" % fname.replace(".py", ""),
+                                       "docstring:born_from 凭证（值已存在，凭证缺失）")
 
     if not ent.get("guard"):
-        g, why = gate_guard(gate_src, key)
+        g, why = gate_guard(gate_src, key, fn_node=node)
         if g:
             out["guard"] = (g, "gate:%s" % why)
         elif "#" in name:
@@ -333,7 +376,7 @@ def write_gaps(root=None, dry=False):
     return out
 
 
-def backfill(dry=False):
+def backfill(dry=False, correct_guards=None):
     a = audit()
     doc = _load_doc()
     idx = doc["criteria"]
@@ -343,9 +386,56 @@ def backfill(dry=False):
             idx[name][f] = v
             idx[name][f + "_by"] = by
             changed.append((name, f, str(v)[:56], by))
+    # R236/#44：陈旧 guard 纠正也走本写入器（唯一写盘入口），不另起写入器。
+    if correct_guards:
+        for name, old, new, new_by in guard_corrections(correct_guards, idx=idx):
+            idx[name]["guard"] = new
+            idx[name]["guard_by"] = new_by
+            changed.append((name, "guard", str(new)[:56], new_by))
     if changed and not dry:
         json.dump(doc, io.open(INDEX, "w", encoding="utf-8", newline=""),
                   ensure_ascii=False, indent=1)
+    return changed
+
+
+# ---------------------------------------------------------------- 陈旧 guard 纠正
+def guard_corrections(names, idx=None):
+    """R236/#44：对指定的陈旧 guard 计算纠正**建议**（纯函数，不写盘）。
+
+    写盘只走 backfill（criteria-index 的唯一写入器）——本函数若自己 json.dump，
+    就成了第二个写 guard/guard_by 的入口，WO 判「字段重叠＝真双源」当场红。
+    这里只产出建议 [(name, old, new, new_by, why)]，交给 backfill 统一落盘。
+
+    不覆盖人写的 guard，只纠正 guard_by 标记为 `gate:errors+warnings 双出口`
+    且经函数体核验后 err 出口不存在者（即调用模板空转）。其余一律拒绝，
+    避免借"纠正"之名手改判据声明。
+    """
+    idx = idx if idx is not None else audit()["idx"]
+    srcs = _srcs()
+    trees = {n: _parse(s) for n, s in srcs.items()}
+    gate_src = srcs.get("cognition_gate.py", "")
+    changed = []
+    for name in names:
+        if name not in idx:
+            continue
+        ent = idx[name]
+        if "gate:errors+warnings 双出口" not in str(ent.get("guard_by") or ""):
+            continue  # 不是模板派生的，无权纠正
+        key = name.split("#")[-1]
+        fname = name.split("#")[0] if "#" in name else None
+        node = _func_map(trees.get(fname)).get(key) if fname else None
+        if node is None:
+            cands = [(f, _func_map(t).get(key)) for f, t in trees.items()]
+            cands = [(f, nd) for f, nd in cands if nd is not None]
+            if len(cands) == 1:
+                fname, node = cands[0]
+        if node is None or _body_has_errors(node):
+            continue  # 解析不到或确有 err 出口：不擅自改
+        g, why = gate_guard(gate_src, key, fn_node=node)
+        if not g or g == ent.get("guard"):
+            continue
+        new_by = "gate:%s（R236 纠正：函数体无 err 出口，模板双 extend 空转）" % why
+        changed.append((name, ent.get("guard"), g, new_by))
     return changed
 
 
@@ -371,6 +461,17 @@ def selftest():
     rep(g == "WARN", "仅 warnings 须报 WARN，实得 %r" % g)
     g, why = gate_guard(gate, "check_gamma")
     rep(g is None and "无调用点" in why, "无调用点须返回 None 而非猜")
+    # R236/#44 负例：调用点双 extend，但函数体只 warnings.append ⇒ 体检位，不得标「部分」。
+    _warn_only = ast.parse("def check_warn_only(root):\n"
+                           "    warnings.append('x')\n").body[0]
+    g3, _ = gate_guard(gate, "check_alpha", fn_node=_warn_only)
+    rep(g3 == "WARN", "体检位函数体无 err 出口须降为 WARN，实得 %r" % g3)
+    _with_err = ast.parse("def check_with_err(root):\n"
+                          "    errors.append('x')\n"
+                          "    warnings.append('y')\n").body[0]
+    g4, _ = gate_guard(gate, "check_alpha", fn_node=_with_err)
+    rep(g4 == "EXIT=1（部分）/ WARN（部分）",
+        "函数体确有 err 出口须保留「部分」，实得 %r" % g4)
     # 关键负例：返回三元组但未被 errors/warnings 消费 ⇒ 不阻断，不得报 WARN/EXIT
     g2, why2 = gate_guard("    _z_err, _z_warn, _z = check_delta(root)\n    rows.extend(_z)\n",
                           "check_delta")
@@ -452,6 +553,19 @@ def main(argv):
         for name, f, v, by in ch:
             print("  %-32s %-12s ← %s（%s）" % (name[:32], f, v, by))
         print("回填 %d 字段%s" % (len(ch), "（演练，未写盘）" if "--dry" in argv else ""))
+        return 0
+    if "--rederive-guard" in argv:
+        # R236/#44：`--rederive-guard=N1,N2` 只纠正指定条目的陈旧 guard。
+        # 默认纠正已知 4 条体检位；按产生层现算，不手改声明。
+        arg = next((x for x in argv if x.startswith("--rederive-guard=")), None)
+        names = (arg.split("=", 1)[1].split(",") if arg and arg.split("=", 1)[1]
+                 else ["check_scope", "cogledger.py#check_scope",
+                       "check_signal_consumption", "check_transition_edges"])
+        ch = backfill(dry="--dry" in argv, correct_guards=[n for n in names if n])
+        for name, fld, val, by in ch:
+            print("  %-32s %-10s ← %s（%s）" % (name[:32], fld, val, by[:50]))
+        print("纠正/回填 %d 字段%s（guard 写入仍走唯一入口 backfill）"
+              % (len(ch), "（演练，未写盘）" if "--dry" in argv else ""))
         return 0
     tot = len(idx)
     print("判据 %d 条｜按 guard 形态分级（这才是要求的分母，不是一个总通过率）：" % tot)

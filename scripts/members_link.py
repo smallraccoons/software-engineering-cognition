@@ -101,17 +101,25 @@ def derive(root):
                      "members": mem, "n": len(mem), "drift": d,
                      "majority_diff": maj})
     total = len(idx)
+    # R238：覆盖率的分母不含 infra。判据有两种合法身份（R160）：member 是
+    # 可迁移机制的实例，infra 的对象是治理产物自身（台账/索引/收据）。
+    # 分母里混进 infra，就把"基础设施没有族"算成"族库覆盖不足"——那是量纲错配，
+    # 也正是持续挂着 WARN 的原因：它唯一能导向的动作是"把 infra 硬塞进族"（造假）。
+    # 判据量是「机制类判据有没有族」，故分母＝total − infra。
+    infra = [n for n, v in idx.items() if (v or {}).get("mech_role") == "infra"]
     cov = [n for n in idx if n in owner]
+    judged = max(0, total - len(infra))
+    _univ = {n: v for n, v in idx.items() if n not in set(infra)}
     return {"ok": not thin and not dangling,
-            "families": len(ents), "n_criteria": total,
+            "families": len(ents), "n_criteria": total, "n_infra": len(infra),
             "member_rate": round(len([r for r in rows if not r["drift"] and r["n"] >= MIN_MEMBERS])
                                  * 100.0 / len(ents), 1) if ents else 0.0,
-            "cover_rate": round(len(cov) * 100.0 / total, 1) if total else 0.0,
-            "covered": len(cov), "uncovered": len(idx) - len(cov),
+            "cover_rate": round(len(cov) * 100.0 / judged, 1) if judged else 0.0,
+            "covered": len(cov), "uncovered": max(0, judged - len(cov)),
             "drift": drift, "thin": thin, "dangling": dangling,
             "majority_diff": majority_diff,
             "rows": rows,
-            "uncovered_by_cell": _by_cell(idx, owner),
+            "uncovered_by_cell": _by_cell(_univ, owner),
             "multi_owner": {k: v for k, v in owner.items() if len(v) > 1}}
 
 

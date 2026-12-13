@@ -177,15 +177,21 @@ def probe(project, skill, gate_json=None):
         trend = sa["correction_frequency"]["trend"]
         _ew = sa["correction_frequency"].get("equal_window") or {}
         if trend == "NOT_DOWN":
-            gaps.append({"id": "G5_CORRECTION_TREND", "severity": "medium",
-                         "evidence": "AΩ 同类纠正未下降（等长窗口 W=%s：recent=%s ≥ prior=%s，"
-                                     "区间 %s vs %s；累计 recent=%s/prior=%s 仅观测）" % (
-                             _ew.get("width", "?"), _ew.get("recent", "?"),
-                             _ew.get("prior", "?"), _ew.get("recent_range", "?"),
-                             _ew.get("prior_range", "?"),
-                             sa["correction_frequency"]["recent_ge_95"],
-                             sa["correction_frequency"]["prior_80_94"]),
-                         "action": "定位复发母题，做机制修复而非再纠正一次"})
+            # R217 用户裁定：G5 降为永久观测面（RUL-015）。
+            # 第一性：文本代理的"同类纠正频率"测的是长期母题复发分布，不是本轮缺陷增量；
+            # 每轮当 gap 重放＝用恒真告警训练人忽略（R167 同族），而"再纠正一次"本身
+            # 又抬高 next 窗口——修复动作与判据量反相关，是不可收敛的控制环。
+            # 降级≠达标：读数原样留在 observations（M6 诚实），不压成 DOWN、不删证据、不占缺陷槽位。
+            # 回退＝删 RUL-015 并把本段改回 gaps（见裁定 revert）。
+            observations.append(
+                "G5 纠正频率（永久观测面·RUL-015）：AΩ 同类纠正未下降"
+                "（等长窗口 W=%s：recent=%s ≥ prior=%s，区间 %s vs %s；"
+                "累计 recent=%s/prior=%s）；降级≠达标，读数如实保留、不占缺陷槽位"
+                % (_ew.get("width", "?"), _ew.get("recent", "?"),
+                   _ew.get("prior", "?"), _ew.get("recent_range", "?"),
+                   _ew.get("prior_range", "?"),
+                   sa["correction_frequency"]["recent_ge_95"],
+                   sa["correction_frequency"]["prior_80_94"]))
         elif trend == "INSUFFICIENT_BASELINE":
             observations.append(
                 "G5 纠正频率不可判：等长窗口覆盖不足（台账可见轮次不足以切两个等长窗口），"

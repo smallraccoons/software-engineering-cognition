@@ -976,16 +976,34 @@ def check_trigger_receipt(root):
     for f in r.get("failed") or []:
         errors.append("XD 触发凭据（%s %s）：%s" % (f["kind"], f["name"], f["why"]))
     if r.get("legacy"):
-        warns.append("XD 存量 %d 条无造前查凭据（不追溯：当时查没查无从复算；"
-                     "新条目自 %s 起强制）" % (r["legacy"], "R158"))
+        # R217：两个量分开陈述，不合并、不互相抵消（用户第 1/2 条质疑的第一性处置）。
+        # 历史量（当时查没查）仍如实保留为不可判观测；当前量（现在能否重走检索覆盖）
+        # 由 recheck_legacy 另算——「不可追溯」≠「实践不存在」。
+        warns.append("XD 存量 %d 条无造前查凭据（历史量不可判：当时查没查无从复算；"
+                     "新条目自 %s 起强制。当前可复核性见 XD-RECHECK 行，两者不消抵）"
+                     % (r["legacy"], "R158"))
     if not r.get("denom"):
         warns.append("XD 本轮无新增条目，凭据义务未被触发——判据空转不等于合规")
     row = {"item": "XD", "level": "体检位",
            "doc": "通过" if not errors else "未通过",
            "guard": "新增条目无凭据/凭据不可复算 → EXIT=1",
-           "note": "自报新增 %d 条：凭据通过 %d / 存量无凭据 %d"
+           "note": "自报新增 %d 条：凭据通过 %d / 存量无凭据 %d（历史量，不可判）"
                    % (r.get("denom") or 0, len(r.get("passed") or []), r.get("legacy") or 0)}
-    return errors, [row], warns
+    rows_out = [row]
+    # R217 当前可复核读数：把死结拆成可判量，孤立条目点名（不判红——孤立≠缺陷）。
+    try:
+        rc = xd.recheck_legacy(root)
+        if rc.get("ok"):
+            rows_out.append({"item": "XD-RECHECK", "level": "当前可复核（R217）", "doc": "观测",
+                "guard": "否（当前量，不判红；≠当时查过，不写回历史凭据）",
+                "note": "存量 %d 条现在重跑检索：%d 条有既有解覆盖（%.1f%%），"
+                        "孤立 %d 条 %s；不证明当时查过，不消历史 legacy"
+                        % (rc["total"], rc["covered"], rc["rate"],
+                           len(rc["orphan"]), rc["orphan"][:5])})
+    except Exception as _e:
+        rows_out.append({"item": "XD-RECHECK", "level": "当前可复核（R217）", "doc": "异常",
+                         "guard": "否", "note": str(_e)[:80]})
+    return errors, rows_out, warns
 
 
 def check_landing_link(root):
@@ -1927,7 +1945,18 @@ def check_self_awareness(root, project):
     if trend == "INSUFFICIENT_BASELINE":
         warnings.append("自觉性体检位：AΩ 纠正频率基线不足（prior=0 不判趋势，不造假达标）")
     elif trend == "NOT_DOWN":
-        warnings.append("自觉性体检位：AΩ 纠正频率未下降（同类外部纠正仍在复发）")
+        # R217 用户裁定（RUL-015）：G5 纠正频率降为永久观测面。
+        # 读数在下方 rows.note 原样保留（trend/等长窗口），但不报 WARN、不占缺陷槽位。
+        # 第一性：文本代理测的是长期母题复发分布，非本轮缺陷增量；恒真重放训练人忽略告警。
+        # 回退＝删 RUL-015 并恢复本 warning.append（见裁定 revert）。
+        obs = d["correction_frequency"].get("equal_window") or {}
+        rows.append({"item": "SC-G5-观测", "level": "永久观测面（RUL-015）", "doc": "观测",
+                     "guard": "否（降级为观测面，不判红、不计 WARN）",
+                     "note": "AΩ 纠正未下降：等长窗口 W=%s，recent=%s≥prior=%s，区间 %s vs %s；"
+                             "降级≠达标，读数如实保留" % (
+                                 obs.get("width", "?"), obs.get("recent", "?"),
+                                 obs.get("prior", "?"), obs.get("recent_range", "?"),
+                                 obs.get("prior_range", "?"))})
     s3 = d["level_evidence"].get("S3_autonomous_cross_source")
     if lv == "S3" and not s3:
         warnings.append("自觉性体检位：S3 档位缺跨源 autonomous 实证（不得自评自律）")

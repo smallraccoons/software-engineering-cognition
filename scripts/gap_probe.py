@@ -40,6 +40,13 @@ def _read_json(p, default=None):
         return {} if default is None else default
 
 
+# R225：账本轮次标题自 R214 起用三级 `### R#`，早期用 `## R#`。
+# 原正则只认 `##` → _ledger_titles 读到的是 R213，G1「账本滞后」恒误报，
+# 与 R224 取号器撞号同族（同一形态对象、两处实现漏同一切片）。一级收口。
+_RE_HEAD = re.compile(r"^#{2,3}\s*R(\d+)\b", re.M)
+_RE_HEAD_JR = re.compile(r"^#{2,3}\s*R(\d+)\s*/\s*JR-(\d+)", re.M)
+
+
 def _ledger_titles(skill):
     out = {}
     for book, name in (("growth-ledger.md", "L"), ("audit-log.md", "A"),
@@ -50,34 +57,68 @@ def _ledger_titles(skill):
             out[name] = None
             continue
         if name == "JR":
-            f = re.findall(r"^##\s*R\d+\s*/\s*JR-(\d+)", txt, re.M)
-            out[name] = int(f[-1]) if f else None
+            f = _RE_HEAD_JR.findall(txt)
+            out[name] = int(f[-1][1]) if f else None
         else:
-            f = [int(x) for x in re.findall(r"^##\s*R(\d+)\b", txt, re.M)]
+            f = [int(x) for x in _RE_HEAD.findall(txt)]
             out[name] = max(f) if f else None
     return out
 
 
-def _trace_gaps(project, current_turn):
-    """本轮产物变更但未登记：trace 最近窗口有非 gov PostToolUse 且无 gov。"""
-    p = Path(project) / ".workbuddy" / "cognition-hook-trace.jsonl"
-    if not p.exists():
+def _trace_gaps(project, skill):
+    """R225：本轮产物变更但未登记五类。
+
+    原判据读 `<project>/.workbuddy/cognition-hook-trace.jsonl` 里的 gov 标记，
+    是**恒真判据**：宿主 PostToolUse 不带 file_path，detail 恒为 '? '，
+    `_is_governance_write` 恒 False → 只要有 PostToolUse 就报「未登记」，
+    与 R133 修掉的 G3 同族（恒真＝不存在）。R225 起不再读该 trace——
+    非零散删除检测对象：trace 仍由 hook_adapter/self_awareness 消费，
+    此处仅把「本轮登记与否」的真相源换成账本链锚（见下）。
+    更深一层是量错配：缺陷量是「产物改了但账没记」，代理量却是「用什么工具
+    写的」——后者在跨工具/脚本写入路径上根本不可观测。
+
+    改判真相源：账本 append-chain 末次登记时间 vs 产物（scripts/*.py、
+    references/*.md、archive 根 *.json）mtime。登记晚于产物 → 已登记不报；
+    产物晚于登记 → 真缺登记，报。排除 trace/state/快照/日志与本脚本自身
+    （它们由钩子/门禁自产，不是待登记产物）。skill 路径显式传入，避免
+    在 project 里猜 skill 位置（R223「不猜路径」同律）。
+    """
+    if skill is None:
         return False
+    skill = Path(skill)
+    chain = lp.resolve(skill, ".append-chain.jsonl")
     try:
-        lines = p.read_text(encoding="utf-8").splitlines()[-120:]
+        rows = [json.loads(l) for l in chain.read_text(encoding="utf-8").splitlines() if l.strip()]
+        stamp = datetime.fromisoformat(rows[-1]["at"]).timestamp()
     except Exception:
+        # 无链锚＝无从判断「登记过没有」——不可判不判红（A0 信息差律），
+        # 但不能假装登记过。交 G1 账本滞后位去报，这里不重复报。
         return False
-    has_change, has_gov = False, False
-    for line in lines:
-        try:
-            r = json.loads(line)
-        except Exception:
+
+    # 待登记产物：真实产生层的三类载体；mtime 用 st_mtime（本地文件系统）。
+    candidates = []
+    for sub, exts in (("scripts", (".py",)), ("references", (".md",))):
+        base = skill / sub
+        if base.is_dir():
+            for f in base.iterdir():
+                if f.is_file() and f.suffix in exts:
+                    candidates.append(f)
+    abase = skill / "archive"
+    if abase.is_dir():
+        for f in abase.glob("*.json"):
+            if f.is_file():
+                candidates.append(f)
+    # 判据脚本改动同样须登记（R225 自我适用：不给自己开豁免）。
+    # 唯一排除以 . 开头的临时/状态文件（非产生层产物）。
+    newest = 0.0
+    for f in candidates:
+        if f.name.startswith("."):
             continue
-        if r.get("event") == "PostToolUse" and not r.get("gov"):
-            has_change = True
-        if r.get("gov"):
-            has_gov = True
-    return bool(has_change and not has_gov)
+        try:
+            newest = max(newest, f.stat().st_mtime)
+        except OSError:
+            continue
+    return bool(newest > stamp + 1.0)  # 1s 容差：同批写入的亚秒抖动不算缺登记
 
 
 def probe(project, skill, gate_json=None):
@@ -98,9 +139,9 @@ def probe(project, skill, gate_json=None):
                      "action": "收尾按 token 写三本台账并 release"})
 
     # G2 五类待登记：本轮有产物变更但无治理写入
-    if _trace_gaps(project, turns):
+    if _trace_gaps(project, skill):
         gaps.append({"id": "G2_UNLOGGED_CHANGE", "severity": "high",
-                     "evidence": "本轮有非治理产物变更，trace 未见 gov 写入",
+                     "evidence": "本轮产物(scripts/references/archive根)mtime 晚于账本链锚末次登记，五类未落账",
                      "action": "显式登记 N/M/D/C/R 五类（无成长记静默检视标记）"})
 
     # G3 双 state 源分离（R133 改判据形态）
@@ -177,15 +218,21 @@ def probe(project, skill, gate_json=None):
         trend = sa["correction_frequency"]["trend"]
         _ew = sa["correction_frequency"].get("equal_window") or {}
         if trend == "NOT_DOWN":
-            gaps.append({"id": "G5_CORRECTION_TREND", "severity": "medium",
-                         "evidence": "AΩ 同类纠正未下降（等长窗口 W=%s：recent=%s ≥ prior=%s，"
-                                     "区间 %s vs %s；累计 recent=%s/prior=%s 仅观测）" % (
-                             _ew.get("width", "?"), _ew.get("recent", "?"),
-                             _ew.get("prior", "?"), _ew.get("recent_range", "?"),
-                             _ew.get("prior_range", "?"),
-                             sa["correction_frequency"]["recent_ge_95"],
-                             sa["correction_frequency"]["prior_80_94"]),
-                         "action": "定位复发母题，做机制修复而非再纠正一次"})
+            # R217 用户裁定：G5 降为永久观测面（RUL-015）。
+            # 第一性：文本代理的"同类纠正频率"测的是长期母题复发分布，不是本轮缺陷增量；
+            # 每轮当 gap 重放＝用恒真告警训练人忽略（R167 同族），而"再纠正一次"本身
+            # 又抬高 next 窗口——修复动作与判据量反相关，是不可收敛的控制环。
+            # 降级≠达标：读数原样留在 observations（M6 诚实），不压成 DOWN、不删证据、不占缺陷槽位。
+            # 回退＝删 RUL-015 并把本段改回 gaps（见裁定 revert）。
+            observations.append(
+                "G5 纠正频率（永久观测面·RUL-015）：AΩ 同类纠正未下降"
+                "（等长窗口 W=%s：recent=%s ≥ prior=%s，区间 %s vs %s；"
+                "累计 recent=%s/prior=%s）；降级≠达标，读数如实保留、不占缺陷槽位"
+                % (_ew.get("width", "?"), _ew.get("recent", "?"),
+                   _ew.get("prior", "?"), _ew.get("recent_range", "?"),
+                   _ew.get("prior_range", "?"),
+                   sa["correction_frequency"]["recent_ge_95"],
+                   sa["correction_frequency"]["prior_80_94"]))
         elif trend == "INSUFFICIENT_BASELINE":
             observations.append(
                 "G5 纠正频率不可判：等长窗口覆盖不足（台账可见轮次不足以切两个等长窗口），"

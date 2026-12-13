@@ -123,6 +123,7 @@ def _run(script, args, root, timeout=900):
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     try:
         p = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True,
+                           encoding="utf-8", errors="replace",
                            env=env, timeout=timeout)
         return p.returncode, p.stdout or "", p.stderr or ""
     except subprocess.TimeoutExpired:

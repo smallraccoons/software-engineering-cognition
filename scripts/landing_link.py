@@ -445,6 +445,26 @@ def _docstring_born_from(entry):
     return str(e.get("born_from") or "").strip()
 
 
+def _defect_declared(text, desc=""):
+    """origin.defect 是否**真的说了一个缺陷**，而不是同义反复。
+
+    第一版用缺陷词表（误/漏/坏…）判，实测把三条真声明拒了——它们的说法是
+    「而没进判据」「而无动作」「未声明」，都不含词表里的字。**用词表猜语义必然
+    漏判**（与 R239 RV10 第一版同型错误）。
+
+    改用结构化比较：同义反复的形态是**复述判据目标**，即 defect 与 desc 互相
+    包含（「因为需要检查 X」＝desc 的复制）。故只判两件事：够长（≥10 字，一句话
+    说得清失效形态）＋ 不是 desc 的复制。语义对不对由人审——机器只挡显然的空话。
+    """
+    t = str(text or "").strip()
+    if len(t) < 10:
+        return False
+    d = str(desc or "").strip()
+    if d and (t in d or d in t):
+        return False
+    return True
+
+
 def provenance(root):
     """判据的**出处**：它源于哪一轮的哪次缺陷。
 
@@ -472,6 +492,15 @@ def provenance(root):
             bf = _docstring_born_from(v)
             if bf:
                 m, via = [bf], "docstring:born_from"
+        # R239：出处只有一个载体（docstring 的 R 号）时，引入轮次早于可追溯提交粒度
+        # 的判据永远被判『无出处』——那不是它们没问题，是**载体只建了一个**。
+        # 加第二载体 origin.defect：声明「它防什么缺陷」并明写轮次不可复算。
+        # 防同义反复：defect 必须含具体缺陷词，写「因为需要判X」不算出处。
+        if not m:
+            og = v.get("origin")
+            if isinstance(og, dict) and _defect_declared(
+                    og.get("defect"), v.get("desc")):
+                m, via = [str(og.get("round") or "unrecoverable")], "origin:defect"
         if m:
             have.append({"criterion": n, "origin": m[0],
                          "all": sorted(set(m)), "via": via})
@@ -712,11 +741,19 @@ def _cli():
         print(json.dumps(render(a.root), ensure_ascii=False, indent=1))
     elif a.group:
         g = group_of(a.root)
-        print("候选 %d 条，归并为 %d 个 (族,格) 组："
-              % (sum(v["n"] for v in g.values()), len(g)))
-        for k, v in sorted(g.items(), key=lambda kv: -kv[1]["n"]):
-            print("  %-10s %-18s %2d 条  候选判据 %d 个"
-                  % (k[0], "-".join(k[1]), v["n"], len(v["options"])))
+        # R217 非实例修复：`n` 是「有来源条数」(total - no_origin)，用它当候选总数
+        # 会把最需要裁定的无来源条目减成 0——CLI 显示"候选 0 条"却列 5 组，自相矛盾，
+        # 且恰好把来源缺口藏起来（用户第 1 条"查清来源"被这层显示口径挡住）。
+        # 三量分开报：total（待裁定全集）/ 有来源 / 无来源，不以相减冒充报数。
+        total = sum(v.get("n_all", v["n"]) for v in g.values())
+        with_origin = sum(v["n"] for v in g.values())
+        no_origin = sum(len(v.get("no_origin") or []) for v in g.values())
+        print("候选 %d 条（有来源 %d / 无来源 %d），归并为 %d 个 (族,格) 组："
+              % (total, with_origin, no_origin, len(g)))
+        for k, v in sorted(g.items(), key=lambda kv: -kv[1].get("n_all", kv[1]["n"])):
+            print("  %-10s %-18s %2d 条（无来源 %d）  候选判据 %d 个"
+                  % (k[0], "-".join(k[1]), v.get("n_all", v["n"]),
+                     len(v.get("no_origin") or []), len(v["options"])))
     elif a.link_group:
         print(json.dumps(link_group(a.root, a.link_group[0], a.link_group[1].split("-"),
                                     a.link_group[2], note=a.note, dry=a.dry_run),

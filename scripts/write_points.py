@@ -145,9 +145,35 @@ def _const_map(tree):
         if len(rets) != 1:
             continue
         v = _fold_str(rets[0].value, m)
+        if v is None:
+            v = _provider_via_const(rets[0].value, m)
         if v is not None:
             m.setdefault(node.name, v)
     return m
+
+
+def _provider_via_const(node, m):
+    """provider **经已知常量转发**：`def receipt_path(at): return _abs(RECEIPT_REL, at)`。
+
+    R239 第七次复现「载体形态多于尺子」。上面那轮 provider 识别只折
+    `_fold_str`（纯常量拼接），折不出**把已知路径常量交给另一个通用函数**的返回式：
+    `receipt_path` 返回 `_abs(RECEIPT_REL, at)`，`_abs` 自身有多个 return（自证分支）
+    因此也不是 provider。于是 `verdict.py#write` 明明写了收据，判据仍报
+    「archive/.gate-verdict.json 无写入器」——判的是载体布局，不是「这个源有没有写入口」。
+
+    判据量：返回式**整体**是一个函数调用，且它的某个实参是已知路径常量。
+    只认这一种形态（不认嵌在更大表达式里的调用），因为目标只是"这个函数返回的是
+    那条路径"，不是为了把任何沾边的调用都算成路径——假阳性会掩盖真缺陷。
+    """
+    if not isinstance(node, ast.Call):
+        return None
+    vals = set()
+    for a in list(node.args) + [k.value for k in node.keywords]:
+        if isinstance(a, ast.Name) and a.id in m:
+            vals.add(m[a.id])
+    if len(vals) == 1:
+        return vals.pop()
+    return None
 
 
 def _fold_str(node, m, depth=3):
@@ -677,6 +703,16 @@ def _scan(root):
             tree = ast.parse(f.read_text(encoding="utf-8", errors="ignore"))
         except SyntaxError:
             continue
+        # R239：造测试数据的函数不是真相源写入器。判据量是「谁能改这个源」，
+        # 不是「谁的代码里出现过这个文件名」——自证的负例必须在临时目录里造
+        # 同名文件（derive/apply 硬编码相对名），静态扫描会把它们误认成写入器，
+        # 于是门禁对自家测试代码报"绕过"。豁免按命名识别（_tmp/_test/selftest），
+        # 且**报数可见**：静默豁免等于把判据关掉。
+        _test_funcs = set()
+        for _n in ast.walk(tree):
+            if isinstance(_n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                if re.search(r"(^|_)(tmp|test)", _n.name, re.I) or "selftest" in _n.name.lower():
+                    _test_funcs.add(_n.name)
         generics = _generic_writers(tree)
         consts = _const_map(tree)          # R162：每文件一次，循环内复用
         al_cache = {}                      # R166：alias 同样每文件一次，跨 generic 复用
@@ -685,6 +721,10 @@ def _scan(root):
         for s in srcs:
             name = Path(s).name
             for func, mode in allhits.get(name, []):
+                if func in _test_funcs:
+                    idx[s].setdefault("test_only", []).append(
+                        {"file": "scripts/" + f.name, "func": func})
+                    continue
                 idx[s]["writers" if mode == "write" else "readers"].append(
                     {"file": "scripts/" + f.name, "func": func})
             # 二层：本模块的通用写/读函数的调用点（载体 D）

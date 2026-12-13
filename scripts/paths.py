@@ -56,6 +56,11 @@ ENGINE_ARCHIVE_ASSETS = (
     ".family-cell-map.json", ".landing-map.json", ".mechanism-map.json",
     ".mechanism-cases.json", ".specimens.json", ".cell-candidates.json",
     ".state-template.json",
+    # R238：欠账处置册。它决定「哪条告警属观测、哪条已挂账、挂到哪天」——
+    # 是规则不是数据，与 .gate-spec.json 同级。放进 archive/governance/ 会被
+    # 打包排除（那是台账真值），新宿主上欠账期限律就成了空转。按本清单自述的
+    # 判据「被判据读取且不含项目数据的，一律属引擎」，此处登记才自洽。
+    ".warn-disposition.json",
     # R174：族→律换算表是**规则**不是数据——它决定「这条判据守哪条律」如何推导，
     # 与判据登记（.criteria-index.json）同级。R173 建了表却没登记在此，
     # 结果包内没有它：新用户跑门禁 MT6 报 absent，纵轴在新宿主上等于不存在。
@@ -81,8 +86,34 @@ ENGINE_ARCHIVE_ASSETS = (
     # R210：跨项目引用回执。缺了它，外源认知只有「收进来」没有「回得去」，
     # 多项目共享退化为一次性复制（与 LC 同族：载体在场、消费边缺失）。
     ".cross-project-receipts.json",
+    # R239：轮号碰撞豁免登记簿。collision_scan.load_waivers 读它，且它同时是
+    # SIG-001 的消费产物。R239 建了文件**却没登记本清单**——包内缺它之后，
+    # 新宿主上 collision_scan 只能报"碰撞"不能报"已豁免"，而册子里 WD-26 的
+    # 可核证据也随包消失（PKA K1 实测抓到：证据路径不存在）。
+    # 「新增引擎资产忘了登记清单」这是第三次，故此处按同一判据登记：
+    # 被判据读取且不含项目数据 → 属引擎。
+    ".round-collisions-waived.json",
 )
 ENGINE_ARCHIVE = frozenset("archive/" + n for n in ENGINE_ARCHIVE_ASSETS)
+
+# R240：**零散 engine 文件**的唯一名单（不在 archive/ 下、也不属于整目录规则）。
+# 判据与上一常量相同：换成空，插件还能不能被理解或接入？
+#   README.md                        人读的用法与典型案例（换来的人不会用）
+#   inbox/README.md                  B 唯一可读的投递契约（缺了等于没有门牌）
+#   references/legacy-coverage-cases.json  旧判据覆盖用例＝**定义**不是运行结果
+# 为什么要在 paths 里声明：`references/*.json → state` 是按目录的批量规则，
+# 这三个是个例；若只在 pack 里列，scope_of 会给相反答案（M-05 双答案），
+# R239 已在 archive/ 上踩过一次（engine_asset 死声明），此处按同一判据收口。
+ENGINE_EXTRA = (
+    "README.md",
+    "inbox/README.md",
+    "references/legacy-coverage-cases.json",
+    # R240：寻址律的挂账表是**判据输入**，不是本项目队列。不随包时，对端只要
+    # 装了同辈 bid-tech-proposal（两插件本就配套），就会复现作者仓已挂账的 2 条红：
+    # 实测 fresh 安装 168 文件 + bootstrap 后门禁 1 ERR（basis.py:302 等）——
+    # 判据在跑，但它读不到自己需要的输入。同 R239「证据要在交付物内可核」。
+    "references/addr-waivers.json",
+)
 
 _TARGET = Path(".")
 _STATE = None  # None = 与 target 同根（自用/兼容形态）
@@ -160,6 +191,8 @@ def scope_of(rel: str) -> str:
     while rel.startswith("./"):
         rel = rel[2:]
     if rel == "SKILL.md":
+        return "engine"
+    if rel in ENGINE_EXTRA:      # R240：零散引擎文件的个例（见常量注释）
         return "engine"
     p = Path(rel)
     # R164：archive/ 里的**引擎资产**先于"archive→state"的目录规则判定。

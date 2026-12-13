@@ -264,7 +264,8 @@ def run_gate(root, timeout=None):
     t = timeout or GATE_TIMEOUT
     for attempt in (1, 2):
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=t)
+            r = subprocess.run(cmd, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=t)
             return r.returncode, r.stdout
         except subprocess.TimeoutExpired as exc:
             if attempt == 2:

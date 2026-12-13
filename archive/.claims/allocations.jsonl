@@ -914,3 +914,191 @@
 {"kind": "D", "num": 109, "domain": "cognition-core", "ts": 1796896751.5475392, "time": "2026-12-10T17:59:11", "session": "ledger_append-auto", "pid": 30200, "token": "f2dcc251", "event": "alloc"}
 {"kind": "C", "num": 182, "domain": "cognition-core", "ts": 1796896751.5693634, "time": "2026-12-10T17:59:11", "session": "ledger_append-auto", "pid": 30200, "token": "9cf99d74", "event": "alloc"}
 {"kind": "R", "num": 175, "domain": "cognition-core", "ts": 1796896751.5885558, "time": "2026-12-10T17:59:11", "session": "ledger_append-auto", "pid": 30200, "token": "bc522d08", "event": "alloc"}
+{"kind": "round", "num": 215, "domain": "software-engineering", "ts": 1797066213.9774706, "time": "2026-12-12T17:03:33", "session": "r224-three-upgrades", "pid": 18500, "token": "e32bbd9d", "event": "alloc"}
+{"kind": "N", "num": 211, "domain": "software-engineering", "ts": 1797066215.2087905, "time": "2026-12-12T17:03:35", "session": "r224-three-upgrades", "pid": 16948, "token": "b5595efc", "event": "alloc"}
+{"kind": "M", "num": 132, "domain": "software-engineering", "ts": 1797066216.7578413, "time": "2026-12-12T17:03:36", "session": "r224-three-upgrades", "pid": 19644, "token": "dd2a29d6", "event": "alloc"}
+{"kind": "D", "num": 120, "domain": "software-engineering", "ts": 1797066218.0816886, "time": "2026-12-12T17:03:38", "session": "r224-three-upgrades", "pid": 16896, "token": "b4a95ab9", "event": "alloc"}
+{"kind": "C", "num": 193, "domain": "software-engineering", "ts": 1797066218.8543963, "time": "2026-12-12T17:03:38", "session": "r224-three-upgrades", "pid": 15220, "token": "4d044e4a", "event": "alloc"}
+{"kind": "R", "num": 186, "domain": "software-engineering", "ts": 1797066220.153293, "time": "2026-12-12T17:03:40", "session": "r224-three-upgrades", "pid": 26528, "token": "7dd5482b", "event": "alloc"}
+{"kind": "JR", "num": 135, "domain": "software-engineering", "ts": 1797066221.7296877, "time": "2026-12-12T17:03:41", "session": "r224-three-upgrades", "pid": 24264, "token": "e3c88985", "event": "alloc"}
+{"event": "release", "kind": "round", "num": 215, "domain": "software-engineering", "token": "e32bbd9d", "ts": 1797067267.5266814, "time": "2026-12-12T17:21:07"}
+{"kind": "round", "num": 216, "domain": "software-engineering", "ts": 1797067268.021319, "time": "2026-12-12T17:21:08", "session": "r224-three-upgrades", "pid": 5880, "token": "3fcdd9a5", "event": "alloc"}
+{"event": "release", "kind": "round", "num": 216, "domain": "software-engineering", "token": "3fcdd9a5", "ts": 1797067292.4792686, "time": "2026-12-12T17:21:32"}
+{"kind": "round", "num": 224, "domain": "software-engineering", "ts": 1797067293.3029506, "time": "2026-12-12T17:21:33", "session": "r224-three-upgrades", "pid": 4592, "token": "964e2453", "event": "alloc"}
+{"event": "release", "kind": "round", "num": 224, "domain": "software-engineering", "token": "964e2453", "ts": 1797068388.4222994, "time": "2026-12-12T17:39:48"}
+{"event": "release", "kind": "N", "num": 211, "domain": "software-engineering", "token": "b5595efc", "ts": 1797068389.4037476, "time": "2026-12-12T17:39:49"}
+{"event": "release", "kind": "M", "num": 132, "domain": "software-engineering", "token": "dd2a29d6", "ts": 1797068390.4383938, "time": "2026-12-12T17:39:50"}
+{"event": "release", "kind": "D", "num": 120, "domain": "software-engineering", "token": "b4a95ab9", "ts": 1797068391.3099043, "time": "2026-12-12T17:39:51"}
+{"event": "release", "kind": "C", "num": 193, "domain": "software-engineering", "token": "4d044e4a", "ts": 1797068391.7574456, "time": "2026-12-12T17:39:51"}
+{"event": "release", "kind": "R", "num": 186, "domain": "software-engineering", "token": "7dd5482b", "ts": 1797068392.2380981, "time": "2026-12-12T17:39:52"}
+{"event": "release", "kind": "JR", "num": 135, "domain": "software-engineering", "token": "e3c88985", "ts": 1797068392.7016656, "time": "2026-12-12T17:39:52"}
+{"kind": "round", "num": 225, "domain": "software-engineering", "ts": 1797069497.8991992, "time": "2026-12-12T17:58:17", "session": "r225-g2-fix", "pid": 7348, "token": "61cc2f4e", "event": "alloc"}
+{"kind": "N", "num": 212, "domain": "software-engineering", "ts": 1797069498.541899, "time": "2026-12-12T17:58:18", "session": "r225-g2-fix", "pid": 19780, "token": "fae7e560", "event": "alloc"}
+{"kind": "M", "num": 133, "domain": "software-engineering", "ts": 1797069499.456219, "time": "2026-12-12T17:58:19", "session": "r225-g2-fix", "pid": 12124, "token": "ea6506b3", "event": "alloc"}
+{"kind": "D", "num": 121, "domain": "software-engineering", "ts": 1797069500.7181323, "time": "2026-12-12T17:58:20", "session": "r225-g2-fix", "pid": 26024, "token": "f43f420e", "event": "alloc"}
+{"kind": "C", "num": 194, "domain": "software-engineering", "ts": 1797069501.8181984, "time": "2026-12-12T17:58:21", "session": "r225-g2-fix", "pid": 10196, "token": "b24ca777", "event": "alloc"}
+{"kind": "R", "num": 187, "domain": "software-engineering", "ts": 1797069502.621832, "time": "2026-12-12T17:58:22", "session": "r225-g2-fix", "pid": 4652, "token": "e16cb972", "event": "alloc"}
+{"kind": "JR", "num": 136, "domain": "software-engineering", "ts": 1797069503.2466333, "time": "2026-12-12T17:58:23", "session": "r225-g2-fix", "pid": 12216, "token": "68ab4adf", "event": "alloc"}
+{"kind": "C", "num": 195, "domain": "software-engineering", "ts": 1797071746.2599602, "time": "2026-12-12T18:35:46", "session": "r225c", "pid": 5732, "token": "ffb481c0", "event": "alloc"}
+{"kind": "round", "num": 226, "domain": "software-engineering", "ts": 1797071762.8365982, "time": "2026-12-12T18:36:02", "session": "r226c", "pid": 25544, "token": "0e645ee3", "event": "alloc"}
+{"kind": "round", "num": 227, "domain": "software-engineering", "ts": 1797072913.782549, "time": "2026-12-12T18:55:13", "session": "r227-selfaudit", "pid": 18284, "token": "97b31d17", "event": "alloc"}
+{"kind": "N", "num": 213, "domain": "software-engineering", "ts": 1797072914.8643823, "time": "2026-12-12T18:55:14", "session": "r227-selfaudit", "pid": 23664, "token": "220e4b77", "event": "alloc"}
+{"kind": "M", "num": 134, "domain": "software-engineering", "ts": 1797072915.950915, "time": "2026-12-12T18:55:15", "session": "r227-selfaudit", "pid": 5760, "token": "a17c7bb7", "event": "alloc"}
+{"kind": "D", "num": 122, "domain": "software-engineering", "ts": 1797072916.665011, "time": "2026-12-12T18:55:16", "session": "r227-selfaudit", "pid": 1956, "token": "8bf26784", "event": "alloc"}
+{"kind": "C", "num": 196, "domain": "software-engineering", "ts": 1797072917.2001503, "time": "2026-12-12T18:55:17", "session": "r227-selfaudit", "pid": 24320, "token": "c553bc88", "event": "alloc"}
+{"kind": "R", "num": 188, "domain": "software-engineering", "ts": 1797072917.791004, "time": "2026-12-12T18:55:17", "session": "r227-selfaudit", "pid": 15648, "token": "e0f32c51", "event": "alloc"}
+{"kind": "JR", "num": 137, "domain": "software-engineering", "ts": 1797072918.8354688, "time": "2026-12-12T18:55:18", "session": "r227-selfaudit", "pid": 27092, "token": "ca8d579b", "event": "alloc"}
+{"event": "release", "kind": "round", "num": 227, "domain": "software-engineering", "token": "97b31d17", "ts": 1797073807.617337, "time": "2026-12-12T19:10:07"}
+{"event": "release", "kind": "N", "num": 213, "domain": "software-engineering", "token": "220e4b77", "ts": 1797073808.6325073, "time": "2026-12-12T19:10:08"}
+{"event": "release", "kind": "M", "num": 134, "domain": "software-engineering", "token": "a17c7bb7", "ts": 1797073809.6450408, "time": "2026-12-12T19:10:09"}
+{"event": "release", "kind": "D", "num": 122, "domain": "software-engineering", "token": "8bf26784", "ts": 1797073810.6469562, "time": "2026-12-12T19:10:10"}
+{"event": "release", "kind": "C", "num": 196, "domain": "software-engineering", "token": "c553bc88", "ts": 1797073811.2725875, "time": "2026-12-12T19:10:11"}
+{"event": "release", "kind": "R", "num": 188, "domain": "software-engineering", "token": "e0f32c51", "ts": 1797073811.9529054, "time": "2026-12-12T19:10:11"}
+{"event": "release", "kind": "JR", "num": 137, "domain": "software-engineering", "token": "ca8d579b", "ts": 1797073813.0942273, "time": "2026-12-12T19:10:13"}
+{"kind": "N", "num": 214, "domain": "software", "ts": 1797075966.2454944, "time": "2026-12-12T19:46:06", "session": "", "pid": 23416, "token": "7d3b440f", "event": "alloc"}
+{"kind": "M", "num": 135, "domain": "software", "ts": 1797075974.1834404, "time": "2026-12-12T19:46:14", "session": "", "pid": 29980, "token": "8029054a", "event": "alloc"}
+{"kind": "D", "num": 123, "domain": "software", "ts": 1797075974.8715286, "time": "2026-12-12T19:46:14", "session": "", "pid": 7084, "token": "960f3abc", "event": "alloc"}
+{"kind": "C", "num": 197, "domain": "software", "ts": 1797075976.0736659, "time": "2026-12-12T19:46:16", "session": "", "pid": 16200, "token": "9cc82431", "event": "alloc"}
+{"kind": "R", "num": 189, "domain": "software", "ts": 1797075977.1766992, "time": "2026-12-12T19:46:17", "session": "", "pid": 3728, "token": "215dd276", "event": "alloc"}
+{"kind": "JR", "num": 138, "domain": "software", "ts": 1797075978.2328026, "time": "2026-12-12T19:46:18", "session": "", "pid": 1132, "token": "c63a10c5", "event": "alloc"}
+{"kind": "round", "num": 228, "domain": "software", "ts": 1797075978.8985612, "time": "2026-12-12T19:46:18", "session": "", "pid": 24384, "token": "2b5389b1", "event": "alloc"}
+{"kind": "round", "num": 229, "domain": "cognition-core", "ts": 1797076539.1492295, "time": "2026-12-12T19:55:39", "session": "r229-autocognition", "pid": 21964, "token": "58bae84c", "event": "alloc"}
+{"kind": "N", "num": 215, "domain": "cognition-core", "ts": 1797077457.536454, "time": "2026-12-12T20:10:57", "session": "r229-five-class", "pid": 31596, "token": "af3e4bd8", "event": "alloc"}
+{"kind": "M", "num": 136, "domain": "cognition-core", "ts": 1797077459.3942099, "time": "2026-12-12T20:10:59", "session": "r229-five-class", "pid": 30528, "token": "b37ba587", "event": "alloc"}
+{"kind": "D", "num": 124, "domain": "cognition-core", "ts": 1797077460.7609804, "time": "2026-12-12T20:11:00", "session": "r229-five-class", "pid": 30116, "token": "68f551b0", "event": "alloc"}
+{"kind": "C", "num": 198, "domain": "cognition-core", "ts": 1797077462.3073013, "time": "2026-12-12T20:11:02", "session": "r229-five-class", "pid": 20308, "token": "953a6f2b", "event": "alloc"}
+{"kind": "R", "num": 190, "domain": "cognition-core", "ts": 1797077464.0489361, "time": "2026-12-12T20:11:04", "session": "r229-five-class", "pid": 11668, "token": "8f010caa", "event": "alloc"}
+{"kind": "JR", "num": 139, "domain": "cognition-core", "ts": 1797077465.0549595, "time": "2026-12-12T20:11:05", "session": "r229-five-class", "pid": 16244, "token": "599a414e", "event": "alloc"}
+{"kind": "round", "num": 230, "domain": "software", "ts": 1797079785.205065, "time": "2026-12-12T20:49:45", "session": "", "pid": 25724, "token": "f84d4cd1", "event": "alloc"}
+{"kind": "N", "num": 216, "domain": "software", "ts": 1797079786.3766515, "time": "2026-12-12T20:49:46", "session": "", "pid": 13884, "token": "305dcd70", "event": "alloc"}
+{"kind": "M", "num": 137, "domain": "software", "ts": 1797079787.1969252, "time": "2026-12-12T20:49:47", "session": "", "pid": 9112, "token": "81294c59", "event": "alloc"}
+{"kind": "D", "num": 125, "domain": "software", "ts": 1797079787.8793654, "time": "2026-12-12T20:49:47", "session": "", "pid": 22340, "token": "6678e84f", "event": "alloc"}
+{"kind": "C", "num": 199, "domain": "software", "ts": 1797079788.8884404, "time": "2026-12-12T20:49:48", "session": "", "pid": 28204, "token": "e8805dee", "event": "alloc"}
+{"kind": "R", "num": 191, "domain": "software", "ts": 1797079790.116533, "time": "2026-12-12T20:49:50", "session": "", "pid": 8136, "token": "ca7a6d6b", "event": "alloc"}
+{"kind": "JR", "num": 140, "domain": "software", "ts": 1797079791.3389564, "time": "2026-12-12T20:49:51", "session": "", "pid": 24584, "token": "20f7a3f5", "event": "alloc"}
+{"kind": "N", "num": 217, "domain": "software", "ts": 1797084168.7777755, "time": "2026-12-12T22:02:48", "session": "r231-g2-logging", "pid": 30216, "token": "95515f3a", "event": "alloc"}
+{"kind": "M", "num": 138, "domain": "software", "ts": 1797084169.7461755, "time": "2026-12-12T22:02:49", "session": "r231-g2-logging", "pid": 22128, "token": "44046bf1", "event": "alloc"}
+{"kind": "D", "num": 126, "domain": "software", "ts": 1797084170.6308894, "time": "2026-12-12T22:02:50", "session": "r231-g2-logging", "pid": 19512, "token": "dac2aeea", "event": "alloc"}
+{"kind": "C", "num": 200, "domain": "software", "ts": 1797084171.7626557, "time": "2026-12-12T22:02:51", "session": "r231-g2-logging", "pid": 15200, "token": "b5659978", "event": "alloc"}
+{"kind": "R", "num": 192, "domain": "software", "ts": 1797084172.8013628, "time": "2026-12-12T22:02:52", "session": "r231-g2-logging", "pid": 22740, "token": "8a38c056", "event": "alloc"}
+{"kind": "round", "num": 231, "domain": "software", "ts": 1797084173.9060426, "time": "2026-12-12T22:02:53", "session": "r231-g2-logging", "pid": 4564, "token": "3e9ed136", "event": "alloc"}
+{"event": "release", "kind": "N", "num": 217, "domain": "software", "token": "95515f3a", "ts": 1797084216.3714316, "time": "2026-12-12T22:03:36"}
+{"event": "release", "kind": "M", "num": 138, "domain": "software", "token": "44046bf1", "ts": 1797084217.2150488, "time": "2026-12-12T22:03:37"}
+{"event": "release", "kind": "D", "num": 126, "domain": "software", "token": "dac2aeea", "ts": 1797084217.9293444, "time": "2026-12-12T22:03:37"}
+{"event": "release", "kind": "C", "num": 200, "domain": "software", "token": "b5659978", "ts": 1797084218.65632, "time": "2026-12-12T22:03:38"}
+{"event": "release", "kind": "R", "num": 192, "domain": "software", "token": "8a38c056", "ts": 1797084219.67025, "time": "2026-12-12T22:03:39"}
+{"event": "release", "kind": "round", "num": 231, "domain": "software", "token": "3e9ed136", "ts": 1797084220.5627284, "time": "2026-12-12T22:03:40"}
+{"kind": "N", "num": 218, "domain": "software", "ts": 1797085811.6699433, "time": "2026-12-12T22:30:11", "session": "r231-ai-review", "pid": 30096, "token": "aa216bbe", "event": "alloc"}
+{"kind": "M", "num": 139, "domain": "software", "ts": 1797085812.3303308, "time": "2026-12-12T22:30:12", "session": "r231-ai-review", "pid": 30408, "token": "522e4f8f", "event": "alloc"}
+{"kind": "D", "num": 127, "domain": "software", "ts": 1797085813.1001084, "time": "2026-12-12T22:30:13", "session": "r231-ai-review", "pid": 27924, "token": "d356cc08", "event": "alloc"}
+{"kind": "C", "num": 201, "domain": "software", "ts": 1797085813.8466053, "time": "2026-12-12T22:30:13", "session": "r231-ai-review", "pid": 19892, "token": "ad74be65", "event": "alloc"}
+{"kind": "R", "num": 193, "domain": "software", "ts": 1797085814.5890617, "time": "2026-12-12T22:30:14", "session": "r231-ai-review", "pid": 13048, "token": "b54c1de0", "event": "alloc"}
+{"kind": "round", "num": 232, "domain": "software", "ts": 1797085815.0738528, "time": "2026-12-12T22:30:15", "session": "r231-ai-review", "pid": 24592, "token": "06ac2b6a", "event": "alloc"}
+{"kind": "R", "num": 194, "domain": "software", "ts": 1797085830.3102562, "time": "2026-12-12T22:30:30", "session": "r231-growth-title", "pid": 5624, "token": "f6751cd3", "event": "alloc"}
+{"event": "release", "kind": "N", "num": 218, "domain": "software", "token": "aa216bbe", "ts": 1797085835.5624902, "time": "2026-12-12T22:30:35"}
+{"event": "release", "kind": "M", "num": 139, "domain": "software", "token": "522e4f8f", "ts": 1797085835.848498, "time": "2026-12-12T22:30:35"}
+{"event": "release", "kind": "D", "num": 127, "domain": "software", "token": "d356cc08", "ts": 1797085836.1687393, "time": "2026-12-12T22:30:36"}
+{"event": "release", "kind": "C", "num": 201, "domain": "software", "token": "ad74be65", "ts": 1797085836.5250762, "time": "2026-12-12T22:30:36"}
+{"event": "release", "kind": "R", "num": 193, "domain": "software", "token": "b54c1de0", "ts": 1797085837.2508004, "time": "2026-12-12T22:30:37"}
+{"event": "release", "kind": "round", "num": 232, "domain": "software", "token": "06ac2b6a", "ts": 1797085838.0189898, "time": "2026-12-12T22:30:38"}
+{"event": "release", "kind": "R", "num": 194, "domain": "software", "token": "f6751cd3", "ts": 1797085838.6570187, "time": "2026-12-12T22:30:38"}
+{"kind": "N", "num": 219, "domain": "software", "ts": 1797087097.1289241, "time": "2026-12-12T22:51:37", "session": "r231-edit-discipline", "pid": 4716, "token": "d6cea407", "event": "alloc"}
+{"kind": "M", "num": 140, "domain": "software", "ts": 1797087097.8910413, "time": "2026-12-12T22:51:37", "session": "r231-edit-discipline", "pid": 4092, "token": "e8a88b8f", "event": "alloc"}
+{"kind": "D", "num": 128, "domain": "software", "ts": 1797087098.5882142, "time": "2026-12-12T22:51:38", "session": "r231-edit-discipline", "pid": 10416, "token": "455bfb31", "event": "alloc"}
+{"kind": "C", "num": 202, "domain": "software", "ts": 1797087098.990254, "time": "2026-12-12T22:51:38", "session": "r231-edit-discipline", "pid": 30580, "token": "5f58007a", "event": "alloc"}
+{"kind": "R", "num": 195, "domain": "software", "ts": 1797087099.3876605, "time": "2026-12-12T22:51:39", "session": "r231-edit-discipline", "pid": 300, "token": "76e497c5", "event": "alloc"}
+{"kind": "round", "num": 233, "domain": "software", "ts": 1797087099.8098474, "time": "2026-12-12T22:51:39", "session": "r231-edit-discipline", "pid": 12712, "token": "66fd8870", "event": "alloc"}
+{"kind": "R", "num": 196, "domain": "software", "ts": 1797087116.71938, "time": "2026-12-12T22:51:56", "session": "r232-growth-title", "pid": 26464, "token": "164563dc", "event": "alloc"}
+{"event": "release", "kind": "N", "num": 219, "domain": "software", "token": "d6cea407", "ts": 1797087118.2465758, "time": "2026-12-12T22:51:58"}
+{"event": "release", "kind": "M", "num": 140, "domain": "software", "token": "e8a88b8f", "ts": 1797087118.815172, "time": "2026-12-12T22:51:58"}
+{"event": "release", "kind": "D", "num": 128, "domain": "software", "token": "455bfb31", "ts": 1797087119.108495, "time": "2026-12-12T22:51:59"}
+{"event": "release", "kind": "C", "num": 202, "domain": "software", "token": "5f58007a", "ts": 1797087119.4581318, "time": "2026-12-12T22:51:59"}
+{"event": "release", "kind": "R", "num": 195, "domain": "software", "token": "76e497c5", "ts": 1797087119.7853982, "time": "2026-12-12T22:51:59"}
+{"event": "release", "kind": "round", "num": 233, "domain": "software", "token": "66fd8870", "ts": 1797087120.1457653, "time": "2026-12-12T22:52:00"}
+{"event": "release", "kind": "R", "num": 196, "domain": "software", "token": "164563dc", "ts": 1797087120.4840553, "time": "2026-12-12T22:52:00"}
+{"kind": "N", "num": 220, "domain": "software", "ts": 1797087973.0708332, "time": "2026-12-12T23:06:13", "session": "r233-audit-close", "pid": 31036, "token": "1a8abcc3", "event": "alloc"}
+{"kind": "M", "num": 141, "domain": "software", "ts": 1797087973.3877635, "time": "2026-12-12T23:06:13", "session": "r233-audit-close", "pid": 14920, "token": "e5b487ee", "event": "alloc"}
+{"kind": "D", "num": 129, "domain": "software", "ts": 1797087973.6714365, "time": "2026-12-12T23:06:13", "session": "r233-audit-close", "pid": 6828, "token": "bb652c25", "event": "alloc"}
+{"kind": "C", "num": 203, "domain": "software", "ts": 1797087973.9593463, "time": "2026-12-12T23:06:13", "session": "r233-audit-close", "pid": 19016, "token": "0b4bdc98", "event": "alloc"}
+{"kind": "R", "num": 197, "domain": "software", "ts": 1797087974.2523699, "time": "2026-12-12T23:06:14", "session": "r233-audit-close", "pid": 20172, "token": "55943dfa", "event": "alloc"}
+{"kind": "round", "num": 234, "domain": "software", "ts": 1797087974.5525343, "time": "2026-12-12T23:06:14", "session": "r233-audit-close", "pid": 28032, "token": "79736445", "event": "alloc"}
+{"kind": "R", "num": 198, "domain": "software", "ts": 1797087987.8358696, "time": "2026-12-12T23:06:27", "session": "r233-growth", "pid": 7900, "token": "6651c86a", "event": "alloc"}
+{"event": "release", "kind": "N", "num": 220, "domain": "software", "token": "1a8abcc3", "ts": 1797087988.474214, "time": "2026-12-12T23:06:28"}
+{"event": "release", "kind": "M", "num": 141, "domain": "software", "token": "e5b487ee", "ts": 1797087988.7410634, "time": "2026-12-12T23:06:28"}
+{"event": "release", "kind": "D", "num": 129, "domain": "software", "token": "bb652c25", "ts": 1797087989.0068188, "time": "2026-12-12T23:06:29"}
+{"event": "release", "kind": "C", "num": 203, "domain": "software", "token": "0b4bdc98", "ts": 1797087989.289283, "time": "2026-12-12T23:06:29"}
+{"event": "release", "kind": "R", "num": 197, "domain": "software", "token": "55943dfa", "ts": 1797087989.5541425, "time": "2026-12-12T23:06:29"}
+{"event": "release", "kind": "round", "num": 234, "domain": "software", "token": "79736445", "ts": 1797087989.82299, "time": "2026-12-12T23:06:29"}
+{"event": "release", "kind": "R", "num": 198, "domain": "software", "token": "6651c86a", "ts": 1797087990.082507, "time": "2026-12-12T23:06:30"}
+{"kind": "N", "num": 221, "domain": "software", "ts": 1797089359.199409, "time": "2026-12-12T23:29:19", "session": "r234-topology-portability", "pid": 30736, "token": "baccd250", "event": "alloc"}
+{"kind": "M", "num": 142, "domain": "software", "ts": 1797089359.8738394, "time": "2026-12-12T23:29:19", "session": "r234-topology-portability", "pid": 24992, "token": "138286b5", "event": "alloc"}
+{"kind": "D", "num": 130, "domain": "software", "ts": 1797089360.542903, "time": "2026-12-12T23:29:20", "session": "r234-topology-portability", "pid": 20728, "token": "94e74db9", "event": "alloc"}
+{"kind": "C", "num": 204, "domain": "software", "ts": 1797089361.3257964, "time": "2026-12-12T23:29:21", "session": "r234-topology-portability", "pid": 1504, "token": "73d4fe44", "event": "alloc"}
+{"kind": "R", "num": 199, "domain": "software", "ts": 1797089361.7691717, "time": "2026-12-12T23:29:21", "session": "r234-topology-portability", "pid": 26452, "token": "5c5d2ed0", "event": "alloc"}
+{"kind": "round", "num": 235, "domain": "software", "ts": 1797089362.0896115, "time": "2026-12-12T23:29:22", "session": "r234-topology-portability", "pid": 5680, "token": "804ac0b8", "event": "alloc"}
+{"kind": "R", "num": 200, "domain": "software", "ts": 1797089377.9852467, "time": "2026-12-12T23:29:37", "session": "r234-growth", "pid": 21984, "token": "a27ac310", "event": "alloc"}
+{"event": "release", "kind": "N", "num": 221, "domain": "software", "token": "baccd250", "ts": 1797089379.5067453, "time": "2026-12-12T23:29:39"}
+{"event": "release", "kind": "M", "num": 142, "domain": "software", "token": "138286b5", "ts": 1797089380.1426408, "time": "2026-12-12T23:29:40"}
+{"event": "release", "kind": "D", "num": 130, "domain": "software", "token": "94e74db9", "ts": 1797089380.639358, "time": "2026-12-12T23:29:40"}
+{"event": "release", "kind": "C", "num": 204, "domain": "software", "token": "73d4fe44", "ts": 1797089381.0297515, "time": "2026-12-12T23:29:41"}
+{"event": "release", "kind": "R", "num": 199, "domain": "software", "token": "5c5d2ed0", "ts": 1797089381.3552854, "time": "2026-12-12T23:29:41"}
+{"event": "release", "kind": "round", "num": 235, "domain": "software", "token": "804ac0b8", "ts": 1797089381.6954808, "time": "2026-12-12T23:29:41"}
+{"event": "release", "kind": "R", "num": 200, "domain": "software", "token": "a27ac310", "ts": 1797089382.041648, "time": "2026-12-12T23:29:42"}
+{"kind": "N", "num": 222, "domain": "software", "ts": 1797090141.1554494, "time": "2026-12-12T23:42:21", "session": "r234-audit-fix", "pid": 31156, "token": "bd699212", "event": "alloc"}
+{"kind": "M", "num": 143, "domain": "software", "ts": 1797090141.4744947, "time": "2026-12-12T23:42:21", "session": "r234-audit-fix", "pid": 31528, "token": "dae8fd7b", "event": "alloc"}
+{"kind": "D", "num": 131, "domain": "software", "ts": 1797090141.9698768, "time": "2026-12-12T23:42:21", "session": "r234-audit-fix", "pid": 25956, "token": "5a74a132", "event": "alloc"}
+{"kind": "C", "num": 205, "domain": "software", "ts": 1797090142.6225693, "time": "2026-12-12T23:42:22", "session": "r234-audit-fix", "pid": 14932, "token": "6c62b04e", "event": "alloc"}
+{"kind": "R", "num": 201, "domain": "software", "ts": 1797090143.2564251, "time": "2026-12-12T23:42:23", "session": "r234-audit-fix", "pid": 1668, "token": "6342b1cb", "event": "alloc"}
+{"kind": "round", "num": 236, "domain": "software", "ts": 1797090143.8926919, "time": "2026-12-12T23:42:23", "session": "r234-audit-fix", "pid": 22684, "token": "7ff7a545", "event": "alloc"}
+{"kind": "R", "num": 202, "domain": "software", "ts": 1797090158.1219401, "time": "2026-12-12T23:42:38", "session": "r235-growth", "pid": 15196, "token": "f37af090", "event": "alloc"}
+{"event": "release", "kind": "N", "num": 222, "domain": "software", "token": "bd699212", "ts": 1797090158.8010914, "time": "2026-12-12T23:42:38"}
+{"event": "release", "kind": "M", "num": 143, "domain": "software", "token": "dae8fd7b", "ts": 1797090159.1126838, "time": "2026-12-12T23:42:39"}
+{"event": "release", "kind": "D", "num": 131, "domain": "software", "token": "5a74a132", "ts": 1797090159.5226803, "time": "2026-12-12T23:42:39"}
+{"event": "release", "kind": "C", "num": 205, "domain": "software", "token": "6c62b04e", "ts": 1797090160.0644433, "time": "2026-12-12T23:42:40"}
+{"event": "release", "kind": "R", "num": 201, "domain": "software", "token": "6342b1cb", "ts": 1797090160.6804874, "time": "2026-12-12T23:42:40"}
+{"event": "release", "kind": "round", "num": 236, "domain": "software", "token": "7ff7a545", "ts": 1797090161.278731, "time": "2026-12-12T23:42:41"}
+{"event": "release", "kind": "R", "num": 202, "domain": "software", "token": "f37af090", "ts": 1797090161.8597975, "time": "2026-12-12T23:42:41"}
+{"kind": "round", "num": 237, "domain": "cognition-core", "ts": 1797092261.91165, "time": "2026-12-13T00:17:41", "session": "R236-WARN收敛", "pid": 22736, "token": "6faf2185", "event": "alloc"}
+{"kind": "C", "num": 206, "domain": "cognition-core", "ts": 1797092266.4670696, "time": "2026-12-13T00:17:46", "session": "R237-WARN收敛", "pid": 11068, "token": "e6799bd1", "event": "alloc"}
+{"kind": "M", "num": 144, "domain": "cognition-core", "ts": 1797092267.2113402, "time": "2026-12-13T00:17:47", "session": "R237-WARN收敛", "pid": 19384, "token": "a24ffce0", "event": "alloc"}
+{"kind": "D", "num": 132, "domain": "cognition-core", "ts": 1797092267.954882, "time": "2026-12-13T00:17:47", "session": "R237-WARN收敛", "pid": 18604, "token": "36f6161f", "event": "alloc"}
+{"kind": "N", "num": 223, "domain": "cognition-core", "ts": 1797092268.4454625, "time": "2026-12-13T00:17:48", "session": "R237-WARN收敛", "pid": 26172, "token": "6633000a", "event": "alloc"}
+{"kind": "R", "num": 203, "domain": "cognition-core", "ts": 1797092268.7969723, "time": "2026-12-13T00:17:48", "session": "R237-WARN收敛", "pid": 16768, "token": "1514b254", "event": "alloc"}
+{"kind": "JR", "num": 141, "domain": "cognition-core", "ts": 1797092269.3131247, "time": "2026-12-13T00:17:49", "session": "R237-WARN收敛", "pid": 26388, "token": "c6352a74", "event": "alloc"}
+{"kind": "round", "num": 238, "domain": "cognition-core", "ts": 1797120024.0826442, "time": "2026-12-13T08:00:24", "session": "R238-欠账期限律", "pid": 7760, "token": "b05952ae", "event": "alloc"}
+{"kind": "C", "num": 207, "domain": "cognition-core", "ts": 1797120030.4308739, "time": "2026-12-13T08:00:30", "session": "R238-欠账期限律", "pid": 16568, "token": "5893f4b5", "event": "alloc"}
+{"kind": "M", "num": 145, "domain": "cognition-core", "ts": 1797120031.1369436, "time": "2026-12-13T08:00:31", "session": "R238-欠账期限律", "pid": 22584, "token": "4eb7a65f", "event": "alloc"}
+{"kind": "D", "num": 133, "domain": "cognition-core", "ts": 1797120031.847536, "time": "2026-12-13T08:00:31", "session": "R238-欠账期限律", "pid": 1012, "token": "b3cc9e31", "event": "alloc"}
+{"kind": "N", "num": 224, "domain": "cognition-core", "ts": 1797120032.5435088, "time": "2026-12-13T08:00:32", "session": "R238-欠账期限律", "pid": 24292, "token": "eeb7e739", "event": "alloc"}
+{"kind": "R", "num": 204, "domain": "cognition-core", "ts": 1797120033.253621, "time": "2026-12-13T08:00:33", "session": "R238-欠账期限律", "pid": 26352, "token": "5d7ce32e", "event": "alloc"}
+{"kind": "JR", "num": 142, "domain": "cognition-core", "ts": 1797120033.926544, "time": "2026-12-13T08:00:33", "session": "R238-欠账期限律", "pid": 25140, "token": "4ab0cac3", "event": "alloc"}
+{"kind": "round", "num": 239, "domain": "cognition-core", "ts": 1797135003.5137963, "time": "2026-12-13T12:10:03", "session": "R239-分发包适用性分流", "pid": 30004, "token": "a7a56e34", "event": "alloc"}
+{"kind": "N", "num": 225, "domain": "cognition-core", "ts": 1797135003.673308, "time": "2026-12-13T12:10:03", "session": "R239-分发包适用性分流", "pid": 27832, "token": "18b8dd82", "event": "alloc"}
+{"kind": "N", "num": 226, "domain": "cognition-core", "ts": 1797135003.82407, "time": "2026-12-13T12:10:03", "session": "R239-分发包适用性分流", "pid": 25340, "token": "56b500a5", "event": "alloc"}
+{"kind": "M", "num": 146, "domain": "cognition-core", "ts": 1797135003.9915102, "time": "2026-12-13T12:10:03", "session": "R239-分发包适用性分流", "pid": 16872, "token": "6ed08f8b", "event": "alloc"}
+{"kind": "D", "num": 134, "domain": "cognition-core", "ts": 1797135004.1442165, "time": "2026-12-13T12:10:04", "session": "R239-分发包适用性分流", "pid": 19208, "token": "bf16cc94", "event": "alloc"}
+{"kind": "C", "num": 208, "domain": "cognition-core", "ts": 1797135004.2920077, "time": "2026-12-13T12:10:04", "session": "R239-分发包适用性分流", "pid": 16244, "token": "d7b4d6ef", "event": "alloc"}
+{"kind": "R", "num": 205, "domain": "cognition-core", "ts": 1797135004.4439716, "time": "2026-12-13T12:10:04", "session": "R239-分发包适用性分流", "pid": 15472, "token": "b4a2712b", "event": "alloc"}
+{"kind": "R", "num": 206, "domain": "cognition-core", "ts": 1797135004.592818, "time": "2026-12-13T12:10:04", "session": "R239-分发包适用性分流", "pid": 8844, "token": "c8840305", "event": "alloc"}
+{"kind": "JR", "num": 143, "domain": "cognition-core", "ts": 1797135004.7420065, "time": "2026-12-13T12:10:04", "session": "R239-分发包适用性分流", "pid": 13196, "token": "e9c6d13c", "event": "alloc"}
+{"kind": "round", "num": 240, "domain": "cognition-core", "ts": 1797135900.1966577, "time": "2026-12-13T12:25:00", "session": "R240-多宿主统一安装器", "pid": 24488, "token": "9accf7d2", "event": "alloc"}
+{"kind": "N", "num": 227, "domain": "cognition-core", "ts": 1797135900.4149356, "time": "2026-12-13T12:25:00", "session": "R240-多宿主统一安装器", "pid": 30356, "token": "8aad33a2", "event": "alloc"}
+{"kind": "N", "num": 228, "domain": "cognition-core", "ts": 1797135900.624891, "time": "2026-12-13T12:25:00", "session": "R240-多宿主统一安装器", "pid": 32396, "token": "c2cb0f16", "event": "alloc"}
+{"kind": "M", "num": 147, "domain": "cognition-core", "ts": 1797135900.8417356, "time": "2026-12-13T12:25:00", "session": "R240-多宿主统一安装器", "pid": 5516, "token": "1bebce28", "event": "alloc"}
+{"kind": "D", "num": 135, "domain": "cognition-core", "ts": 1797135901.065489, "time": "2026-12-13T12:25:01", "session": "R240-多宿主统一安装器", "pid": 11812, "token": "f444945c", "event": "alloc"}
+{"kind": "C", "num": 209, "domain": "cognition-core", "ts": 1797135901.2784503, "time": "2026-12-13T12:25:01", "session": "R240-多宿主统一安装器", "pid": 11920, "token": "d4b5f7ac", "event": "alloc"}
+{"kind": "R", "num": 207, "domain": "cognition-core", "ts": 1797135901.5021844, "time": "2026-12-13T12:25:01", "session": "R240-多宿主统一安装器", "pid": 30284, "token": "2f510112", "event": "alloc"}
+{"kind": "R", "num": 208, "domain": "cognition-core", "ts": 1797135901.7136617, "time": "2026-12-13T12:25:01", "session": "R240-多宿主统一安装器", "pid": 21472, "token": "1efbb50c", "event": "alloc"}
+{"kind": "JR", "num": 144, "domain": "cognition-core", "ts": 1797135901.9293807, "time": "2026-12-13T12:25:01", "session": "R240-多宿主统一安装器", "pid": 14572, "token": "d66e342a", "event": "alloc"}
+{"event": "release", "kind": "JR", "num": 144, "domain": "cognition-core", "token": "d66e342a", "ts": 1797135908.466969, "time": "2026-12-13T12:25:08"}
+{"kind": "JR", "num": 145, "domain": "cognition-core", "ts": 1797135908.7092917, "time": "2026-12-13T12:25:08", "session": "R240-多宿主统一安装器", "pid": 11568, "token": "b912bd0d", "event": "alloc"}
+{"event": "release", "kind": "JR", "num": 145, "domain": "cognition-core", "token": "b912bd0d", "ts": 1797135908.9096997, "time": "2026-12-13T12:25:08"}
+{"kind": "JR", "num": 146, "domain": "cognition-core", "ts": 1797135909.1103976, "time": "2026-12-13T12:25:09", "session": "R240-多宿主统一安装器", "pid": 14356, "token": "f20cae5a", "event": "alloc"}
+{"kind": "round", "num": 241, "domain": "cognition-core", "ts": 1797137070.1216261, "time": "2026-12-13T12:44:30", "session": "R241-挂账消解与版本轨迹", "pid": 23316, "token": "68358925", "event": "alloc"}
+{"kind": "N", "num": 229, "domain": "cognition-core", "ts": 1797137070.3468976, "time": "2026-12-13T12:44:30", "session": "R241-挂账消解与版本轨迹", "pid": 26996, "token": "c228cfad", "event": "alloc"}
+{"kind": "M", "num": 148, "domain": "cognition-core", "ts": 1797137070.5851645, "time": "2026-12-13T12:44:30", "session": "R241-挂账消解与版本轨迹", "pid": 29844, "token": "2fb57fbf", "event": "alloc"}
+{"kind": "D", "num": 136, "domain": "cognition-core", "ts": 1797137070.815577, "time": "2026-12-13T12:44:30", "session": "R241-挂账消解与版本轨迹", "pid": 16592, "token": "45dfa558", "event": "alloc"}
+{"kind": "C", "num": 210, "domain": "cognition-core", "ts": 1797137071.0313177, "time": "2026-12-13T12:44:31", "session": "R241-挂账消解与版本轨迹", "pid": 18032, "token": "2677f127", "event": "alloc"}
+{"kind": "R", "num": 209, "domain": "cognition-core", "ts": 1797137071.2433314, "time": "2026-12-13T12:44:31", "session": "R241-挂账消解与版本轨迹", "pid": 26240, "token": "959c6f9d", "event": "alloc"}
+{"kind": "JR", "num": 147, "domain": "cognition-core", "ts": 1797137071.4537513, "time": "2026-12-13T12:44:31", "session": "R241-挂账消解与版本轨迹", "pid": 8824, "token": "7daa4a3a", "event": "alloc"}
+{"kind": "R", "num": 210, "domain": "cognition-core", "ts": 1797138383.3211787, "time": "2026-12-13T13:06:23", "session": "R241-audit", "pid": 20852, "token": "bb39e5f5", "event": "alloc"}

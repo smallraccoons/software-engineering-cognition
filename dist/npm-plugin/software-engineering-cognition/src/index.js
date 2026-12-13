@@ -7,18 +7,31 @@
 //   3. fail-closed：bridge 未就绪时显错，不注册空工具冒充成功。
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { createRequire } from 'node:module';
 import { McpBridge } from './bridge.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SCRIPT = join(HERE, '..', 'python', 'scripts', 'mcp_server.py');
 export const name = '@coco_water/dsh-plugin';
 export const inject = ['tools'];
-export const Config = {
-    python: 'python',
-    moduleArgs: [],
-    root: '',
-    tools: 'all',
-    enabled: true,
-};
+// cordis 4.1.0 resolveConfig() 对「导出了 Config 的插件」强制读
+//   runtime.Config["~standard"].validate(config)
+// （cordis/lib/index.js:246）。普通对象字面量没有 ~standard → undefined.validate
+// TypeError（用户 desktop 档实测）。故 Config 必须是 schemastery schema：
+// schema 原型带字符串键 ~standard（object，含 validate fn），cordis 才能校验。
+// peer 由宿主提供（本机与 npx 缓存均为 schemastery 3.19.0），用 createRequire
+// 同步解析——Config 须在模块顶层求值，不能像 dsh-tools 那样惰性 await import。
+const require = createRequire(import.meta.url);
+// 运行期由宿主提供 schemastery（本机/npx 缓存均 3.19.0）；用 any 形状避免
+// 本地无该 peer 时的编译期类型解析，行为由 selftest 与 cordis resolveConfig 判据保证。
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const Schema = require('@deepseek-ai/schemastery');
+export const Config = Schema.object({
+    python: Schema.string().default('python'),
+    moduleArgs: Schema.array(Schema.string()).default([]),
+    root: Schema.string().default(''),
+    tools: Schema.any().default('all'),
+    enabled: Schema.boolean().default(true),
+}).loose();
 export async function apply(ctx, config = Config) {
     if (config.enabled === false) {
         ctx.logger?.warn?.('sec-cognition: enabled=false，工具未注册（fail-closed，不冒充就绪）');

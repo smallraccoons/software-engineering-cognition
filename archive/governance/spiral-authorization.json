@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "principle": "D-03 消融裁定：插件不自主决定何时启动；触发必须由用户/宿主显式发起。本文件把「发起」显式化为可复算授权门，不改变原判例。",
+  "granted_by": "user:2026-12-12-conversation（用户明确要求实现『可以授权触发』且『不依赖任何 AI 工具』）",
+  "granted_at_round": 230,
+  "revoked": false,
+  "scopes": {
+    "observe": {
+      "allowed": true,
+      "actions": ["gate_read", "selftest", "warn_set_diff", "decision_plan", "mechanical_review", "topology_stats", "report_stdout"],
+      "note": "只读；任何机器未装 WorkBuddy 也能跑，不带任何 AI 调用。"
+    },
+    "govern": {
+      "allowed": true,
+      "actions": ["derived_rebuild", "review_carrier_mark", "report_write"],
+      "requires": "显式 --profile govern；仍不得改产生层源码、不得发包/提PR/改宿主profile。",
+      "note": "只重建派生产物与登记检视载体，防止无人值守时偷偷改判据源。"
+    },
+    "repair": {
+      "allowed": false,
+      "actions": ["allocate_token", "ledger_append"],
+      "requires": "需用户逐次显式授权：把本文件 scopes.repair.allowed 改 true 并写明 granted_by / mechanism / revert；运行还需 --mechanism 与 --revert。",
+      "note": "默认关闭。自动触发不得越权写五类账；账本写入仍守四要素写入器门禁。"
+    }
+  },
+  "ai_review": {
+    "enabled": false,
+    "provider": "",
+    "authorized_by": "",
+    "principle": "R231 用户澄清：不依赖 AI 编程工具 ≠ 拒绝使用 AI。本插件运行体不 import 任何 AI SDK、不自启（D-03/S10 不变）；语义真伪判断可作为**外部可配置能力**接入——由宿主/用户配置 provider 并显式授权，插件只产出标准审视请求载荷、消费带凭据的回填裁定，不感知 AI 是谁、不持有密钥。",
+    "enable_requires": ["provider 非空", "authorized_by 非空", "enabled=true 三者同时满足"],
+    "input": "spiral_run.py --emit-review-request 产出的 JSON（候选清单+判据+证据指针）",
+    "output": "--apply-review 接收的回填 JSON（每条 verdict: TRUE/FALSE/UNCERTAIN + reason + evidence + reviewer）",
+    "note": "默认 false＝L0 基线（体检报告+候选清单，不盖『语义已闭环』章）。配了且授权了＝L1 增强（外部 AI 证伪回填，来源可追溯）。不配不会影响任何 L0 能力。"
+  },
+  "external_actions": {
+    "allowed": false,
+    "list": ["npm publish", "git push", "PR create/merge", "host profile modify", "conflict ruling auto-merge"],
+    "note": "任何 profile 下均不执行，只产出载荷供人审。"
+  },
+  "revisit_if": "出现任何一次未经授权的写入、外部动作或假称『已裁定』的运行记录",
+  "revert": "把本文件 revoked 置 true；spiral_run.py 所有 profile 立即拒绝执行（仅保留 --emit-schedule/--selftest）"
+}

@@ -70,6 +70,9 @@ SELF_OUTPUTS = frozenset((
     ".specimens-state.json",
     ".session-state.json",
     ".rollback-state.json",
+    # R230：认知拓扑图由 8 个权威源每次 --build 重算，属派生产物而非认知源。
+    # 漏登记会自指漂移——重建图改变 impl_hash，使 26 例回归状态无端失配。
+    ".cognition-topology.json",
 ))
 
 _SKIP_DIRS = frozenset(("__pycache__", ".rollback", "negatives", ".git", "dist"))

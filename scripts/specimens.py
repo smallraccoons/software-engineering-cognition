@@ -291,6 +291,7 @@ def run_gate(tree, timeout=180):
     env["COGNITION_PORT_SELFTEST_RUNNING"] = "1"
     p = subprocess.run([sys.executable, os.path.join(tree, "scripts", "cognition_gate.py"),
                         "--json"], cwd=tree, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace",
                        timeout=timeout, env=env)
     raw = (p.stdout or "") + (p.stderr or "")
     try:

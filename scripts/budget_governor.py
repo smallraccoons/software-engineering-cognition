@@ -153,6 +153,14 @@ def _snapshot_inventory(root, pol):
 
 # ---------------------------------------------------------------- 分级与预测
 
+def _median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    if not n:
+        return 0
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2.0
+
+
 def rate(entries, pol):
     """Δpayload/轮：用台账最近 window 条算。
 
@@ -162,11 +170,59 @@ def rate(entries, pol):
     win = int(pol.get("rate", {}).get("window", 8))
     rows = [e for e in entries if e.get("readable_total") is not None]
     if len(rows) < 3:
-        return {"per_round": None, "n": len(rows), "verdict": "UNPROVEN"}
+        return {"per_round": None, "per_segment": {},
+                "per_segment_median": {}, "n": len(rows), "verdict": "UNPROVEN"}
     tail = rows[-min(win, len(rows)):]
     d = (tail[-1]["readable_total"] - tail[0]["readable_total"]) / max(1, len(tail) - 1)
-    return {"per_round": round(d, 1), "n": len(tail),
+    # R239 分段速率：全局斜率的分子是**所有段合起来的增长**，把它套到单段上就是
+    # 判据量错配——增长源不在同一段（skill 是入口摘要、references 是规范正文、
+    # archive 是历史、scripts 是判据体），全局 +N/轮 可能全部来自 archive，而
+    # skill 根本没长。实测后果：skill 余量 77.81%（远高于 target 10%）却因
+    # 「全局速率 7 轮用完」被判 WARN，进而触发下沉动作，而 SKILL.md 无候选
+    # → blocked sink_no_candidate，形成"有动作但动不了"的假欠账。
+    # 故每段用自己的斜率；该段无足够样本时不报速率（rl=None），宁可不报不猜。
+    seg, seg_med = {}, {}
+    names = set()
+    for e in tail:
+        names |= set((e.get("before") or {}).keys())
+    for n in names:
+        vals = []
+        for e in tail:
+            b = (e.get("before") or {}).get(n) or {}
+            if b.get("payload") is not None:
+                vals.append(b["payload"])
+        if len(vals) >= 3:
+            seg[n] = round((vals[-1] - vals[0]) / max(1, len(vals) - 1), 1)
+            # 稳健斜率：相邻差的中位数。首末差被单轮大动作（一次归档/一次重构）
+            # 拉到 10%+ 时，中位数仍读出常态——A8 要判的是"净增长率是否可控"，
+            # 可控与否是常态属性，不是某一轮的偶发。实测 archive 首末 4.50%/轮
+            # 而中位 0.33%/轮（单轮 +3.3MB 迁入那一下），首末差会误判失控。
+            _d = [vals[i + 1] - vals[i] for i in range(len(vals) - 1)]
+            seg_med[n] = round(float(_median(_d)), 1)
+    return {"per_round": round(d, 1), "per_segment": seg,
+            "per_segment_median": seg_med, "n": len(tail),
             "verdict": "MEASURED" if len(tail) >= 3 else "UNPROVEN"}
+
+
+def _ruling_active(pol, rid, seg):
+    """校验段级处置口径所援引的裁定确实存在且 active，且 obj 与该段对得上。
+
+    不做这一步，policy 里写一句 "mode":"observe_only" 就能让任何段逃避判红——
+    那是白名单压绿。裁定必须能被独立核验：存在 + active + obj 指该段容量。
+    """
+    if not rid:
+        return False
+    try:
+        root = Path(pol.get("_root") or ".") if isinstance(pol, dict) else Path(".")
+        rp = Path(__file__).resolve().parent.parent / "archive" / ".rulings.json"
+        doc = json.loads(rp.read_text(encoding="utf-8")) or {}
+    except (OSError, ValueError):
+        return False
+    r = (doc.get("rulings") or {}).get(rid) or {}
+    if str(r.get("state") or "") != "active":
+        return False
+    obj = str(r.get("obj") or "")
+    return seg in obj and str(r.get("decision") or "") == "observe_only"
 
 
 def grade(meas, pol, rt):
@@ -186,8 +242,11 @@ def grade(meas, pol, rt):
         pct = round(100.0 * head / cap, 2) if cap else 0.0
         target = conf.get("target_pct", 10.0)
         rl = None
-        if rt.get("per_round") and head > 0 and rt["per_round"] > 0:
-            rl = int(head / rt["per_round"])
+        # R239：剩余轮数只用**该段自己的**速率。该段无斜率数据（per_segment 缺该键）
+        # 时不报轮数——把全局速率冒充分段速率，会让"增长慢的段"被误判将满。
+        _sr = (rt.get("per_segment") or {}).get(name)
+        if _sr is not None and _sr > 0 and head > 0:
+            rl = int(head / _sr)
         level = "OK"
         if head < 0:
             level = "EXCEEDED"
@@ -200,10 +259,21 @@ def grade(meas, pol, rt):
                 level = "CRIT" if level != "EXCEEDED" else level
             elif rl < int(pol.get("rate", {}).get("warn_rounds", 8)) and level == "OK":
                 level = "WARN"
+        # R239 裁定消费：若该段的容量口径已有 active 裁定（如 RUL-005/RUL-012 降为
+        # 观测面），则绝对字节超标**不再判红、不再生成处置动作**——裁定有载体却
+        # 不被执行层消费，等于没裁定（A2 触发≠消费）。读数原样保留在 observed_level。
+        # fail-closed：裁定量不到、或不是 active、或不是 observe_only，一律按原级判，
+        # 不许因为"读不到裁定"就默认放行。
+        _disp = conf.get("disposition") or {}
+        _obs = None
+        if str(_disp.get("mode") or "") == "observe_only":
+            if _ruling_active(pol, str(_disp.get("by") or ""), name):
+                _obs, level = level, "OBSERVE"
         out[name] = {"payload": payload, "cap": cap, "headroom": head,
                      "headroom_pct": pct, "target_pct": target,
                      "soft": soft, "hard": hard, "rounds_left": rl,
-                     "level": level}
+                     "level": level, "observed_level": _obs,
+                     "disposition_by": _disp.get("by") if _obs else None}
     return out
 
 
@@ -603,7 +673,20 @@ def govern(root, dry=True, note=""):
                    "差额=口径差（计划删除 vs 实际快照降幅），非隐藏删除",
         }
 
-    rec = {"ts": _now(), "dry": dry, "policy": pol.get("_source"),
+    # R228/#33：round 是事件序（从 growth-ledger 末条 ### R# 取），不是墙钟。
+    # 容量新鲜度由「台账轮号 vs 当前轮号」判，不再用 now()-ts（母规则第4次复现）。
+    def _last_round_number():
+        try:
+            import re as _re
+            gl = Path(root) / "archive" / "governance" / "growth-ledger.md"
+            txt = gl.read_text(encoding="utf-8")
+            nums = [int(m) for m in _re.findall(r"^#{2,3}\s*R(\d+)\b", txt, _re.M)]
+            return max(nums) if nums else 0
+        except (OSError, ValueError):
+            return 0
+
+    rec = {"ts": _now(), "round": _last_round_number(), "dry": dry,
+           "policy": pol.get("_source"),
            "rate": rt, "before": g0, "after": g1,
            "payload_total": growth["payload_total"],
            "readable_total": readable_total(after),

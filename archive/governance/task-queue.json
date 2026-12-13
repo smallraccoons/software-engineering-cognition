@@ -1,0 +1,323 @@
+{
+  "schema": "task-priority-1",
+  "generated": "2026-12-12",
+  "source_triage": "R225 三证辨析 + R228 API 实证 + R229 自动体检自裁(#31 补 done source)",
+  "note": "has_precedent/mechanism 依据 R225 常驻裁定规则；done 必须带可复算 source；is_business_direction 仅在无判据且无第一性推荐时置真。",
+  "tasks": [
+    {
+      "id": "56",
+      "subject": "awesome-dsh-plugin catalog 条目 PR",
+      "is_external_irreversible": true,
+      "has_precedent": false,
+      "is_business_direction": false,
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "api:GET /repos/awesome-dsh-plugin/awesome-dsh-plugin/pulls/22388 state=closed merged=true merged_at=2026-12-11T16:24:36Z"
+        }
+      ],
+      "revisit_if": "若上游 PR 被 revert 或条目回滚"
+    },
+    {
+      "id": "25",
+      "subject": "A2 三域四格最小实验",
+      "has_precedent": true,
+      "mechanism": "R53§6 定义 P(x) 与四格落位法；只产证据不改判据",
+      "deps": [],
+      "revisit_if": "出现 TF 真反例却未补条件 C",
+      "revert": "archive/2026-12-12-R228-*.md 对应实验节",
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:archive/2026-12-12-R228-*.md + gate:PASS/0ERR/55WARN + specimens:26/26"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "subject": "补齐 M1–M7/M-05 作用域与可判否谓词",
+      "has_precedent": true,
+      "mechanism": "R172 对 A 律同构修复路径；migrate_methods.parse_metas 解析",
+      "deps": [],
+      "revisit_if": "8 条中仍无 asserted/witnessed 或 scope_asserted 非空无说明",
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:archive/2026-12-12-R228-*.md + gate:PASS/0ERR/55WARN + specimens:26/26"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "subject": "来源注册表去硬编码（REGISTRY 声明装载）",
+      "has_precedent": true,
+      "mechanism": "A1 名单守卫律第7处活样本；sources.json 声明式装载+未登记报红",
+      "deps": [],
+      "revisit_if": "隔离副本重报 sources 声明表不可读 / 新增 scripts 下非 .py 引擎数据文件又未登记",
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/pack.py#ENGINE_FILES(scripts/sources/sources.json)+cmd:pack.py --verify 初始化后 rc=0 err=0+growth-ledger.md#R229-C-198"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "subject": "判据诞生即带溯源 born_from（部分完成）",
+      "has_precedent": true,
+      "mechanism": "R225 辨析为部分完成；born_from 写入侧已有载体",
+      "deps": [],
+      "revisit_if": "新判据仍可无 born_from 通过门禁",
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:archive/2026-12-12-R228-*.md + gate:PASS/0ERR/55WARN + specimens:26/26"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "subject": "时间类判据提级 now() 不进判定条件",
+      "has_precedent": true,
+      "mechanism": "母规则『判据只依赖已发生事件及其序』（第4次复现）；任务已给验收",
+      "deps": [],
+      "revisit_if": "同一 source_hash 连跑两次 WARN 集合不同 / now() 出现在条件分支未报红",
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:archive/2026-12-12-R228-*.md + gate:PASS/0ERR/55WARN + specimens:26/26"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "subject": "建轨迹判据 TR",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成：traj.py 存在且入 gate",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/traj.py + gate:check_trajectory + growth-ledger.md#R225"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "subject": "建实例泄漏元判据 HC",
+      "has_precedent": true,
+      "mechanism": "R217 外部实测已建 HC 双宿主",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/host_capability.py + growth-ledger.md#R217"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "subject": "非实例修复 infra 路径由解析得",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/paths.py + growth-ledger.md#R225"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "subject": "建触发凭据机制 XD + receipt 可复算",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成；R227 RV9 再强化",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/xdomain.py + rulings.py#RV9 + growth-ledger.md#R227"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "subject": "建格缺候选聚合器 cell_synth",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/cell_synth.py + growth-ledger.md#R225"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "subject": "落位锚点解耦 + consumes 反向回填",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/landing_link.py + growth-ledger.md#R225"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "subject": "建减法轮审计 reduce_audit",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/reduce_audit.py + growth-ledger.md#R225"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "subject": "真减法：修45号结构伤并压 §13–15",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "growth-ledger.md#R225 三证辨析"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "subject": "建真相源三件套判据 WO",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/write_points.py + growth-ledger.md#R225"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "subject": "建族名命名规范机检 NL",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成（gate 报 NL 族名形态）",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/naming_lint.py + gate:check_naming_lint"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "subject": "修 cell_synth 状态锁死并二分解格缺",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/cell_synth.py + growth-ledger.md#R225"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "subject": "落位形态合法化 + H-0177 归因",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "growth-ledger.md#R225 三证辨析"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "subject": "恢复判据出处并建反向回填候选",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "growth-ledger.md#R225 三证辨析"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "subject": "判据↔方法论纵轴由族→律桥派生",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/method_index.py + growth-ledger.md#R225"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "subject": "L3 入口 inbox 最小契约+脱敏+幂等去重",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:inbox/ + scripts/redact.py + growth-ledger.md#R225"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "subject": "WO 写入器检测射程 path provider 多 return + 跨模块解析",
+      "has_precedent": true,
+      "mechanism": "R225 三证已辨完成",
+      "deps": [],
+      "evidence": [
+        {
+          "verified": true,
+          "proves": "complete",
+          "source": "file:scripts/write_points.py + growth-ledger.md#R225"
+        }
+      ]
+    }
+  ]
+}
