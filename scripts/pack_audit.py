@@ -109,9 +109,13 @@ def check_pack(root=None, force=False):
     n_src, n_proj = _project_count_ok()
     if n_src >= 0 and n_proj != n_src:
         errors.append("PKA K3 知识投影丢条目：原 %d 条 / 投影 %d 条" % (n_src, n_proj))
-    zp, n_files, _sz, _sk, _proj = _PACK.build()
+    # R242：构建到临时产物目录。`build()` 缺省写 `ENG/dist/cognition-plugin-<ver>.zip`，
+    # 而门禁每跑一次就覆盖同一个文件——于是"dist 里有张过期 zip"这件事**永远无法被
+    # 检出**（它总被刷新成当下内容），观察物被观察动作改写。dist/ 只收显式发布产物；
+    # 门禁只验证「包能不能装、装上能不能跑」，不需要留下 zip。
     tmp = Path(tempfile.mkdtemp(prefix="cog_pka_"))
     try:
+        zp, n_files, _sz, _sk, _proj = _PACK.build(out_dir=tmp / "dist")
         with zipfile.ZipFile(zp) as z:
             z.extractall(tmp)
         pkg = tmp / "cognition"

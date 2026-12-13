@@ -233,12 +233,14 @@
     },
     {
       "id": "WD-27",
-      "class": "debt",
+      "class": "closed",
       "match": "个候选条件字段未生成",
-      "why": "匹配串原为「8 个候选条件字段未生成」——把会变的计数写进 match，处置掉 1 条就脱钩误判。改为不含数字的稳定串；真实进展：A8 接真实消费点 check_capacity_rate 后已出列，余 7 条无任何判据援引",
-      "owner": "作者(R238裁定)",
-      "due": "2026-12-31",
-      "action": "接 feeder"
+      "why": "R242 接上 feeder：candidate_feed 从 criteria[*].method 派生消费点（唯一可核来源），gate 的 TR 位由单一读数 unfed 改为三态（已消费 / 在期承接 / 脱钩）＋派生滞后。7 条无判据援引的候选改由 WD-32（6 条）与 WD-39（1 条）在期承接（pending_ref+pending_due，指针须在处置册且未逾期才计数）；脱钩＝既无消费点也无在期承接，仍判 WARN。边界：字段本身仍未生成——生成前提是实现（WD-32/39），本轮关的是「没有生成路径且无人认账」，不是「已实现」。",
+      "owner": "作者(R242裁定)",
+      "due": "2027-03-31",
+      "action": "接 feeder",
+      "closed_at": "R242",
+      "evidence": "scripts/candidate_feed.py#derive"
     },
     {
       "id": "WD-28",

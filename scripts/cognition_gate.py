@@ -4145,23 +4145,75 @@ def check_transition_edges(root):
     if retire_edges and not retire_detector:
         warnings.append("迁移边体检位：%d 条退役边声明但主流程无独立检测位（边悬空，A2 复发）" % len(retire_edges))
 
-    # 晋级边 feeder：候选对象无 gate_consumer 且无 decision_diffs 字段 = 条件生成器缺席
+    # 晋级边 feeder（R242 改判据量）：把"消费边是否断"与"候选是否已实现"分成三态。
+    # R242 前这里只有一条读数 unfed（无 gate_consumer 且无 decision_diffs），于是
+    # 7 条 R21–R25 登记、从未有判据援引的候选与"消费边断了"混成同一个数（WD-27），
+    # 只能靠人手一条条填字段来降数——填的是空值，不是消费边。
+    # 现在的三态各自有可核来源：
+    #   已消费：gate_consumer / decision_diffs 非空；
+    #   在期承接：pending_ref 指向处置册里**未逾期**的 debt（无 owner/due 的挂账不算）；
+    #   脱钩：两者皆无——这才是缺陷（既没接线也没人认账）。
+    # 另有第四态：判据 method 已援引、fields 还没写 = feeder 滞后（由 candidate_feed
+    # 派生对账，真缺陷，可一条命令修）。
     auto_guard = "auto_promotion_R41" in src or "promoted_to" in src
     candidates = [o for o in state.get("objects", []) if o.get("state") == "candidate"]
-    unfed = [o.get("id") for o in candidates
-             if not o.get("gate_consumer") and not o.get("decision_diffs")]
-    if unfed and not auto_guard:
-        warnings.append("迁移边体检位：%d 个候选无 feeder 且 gate 无晋级守卫" % len(unfed))
-    elif unfed:
-        warnings.append("迁移边体检位：%d 个候选条件字段未生成（gate 守卫在位，feeder 待接）" % len(unfed))
+    try:
+        disp = {e.get("id"): e for e in
+                (json.loads((Path(root) / "archive" / ".warn-disposition.json")
+                             .read_text(encoding="utf-8")).get("entries") or [])}
+    except Exception as _exc:  # noqa: BLE001
+        _swallow_trace("check_transition_edges", 4150, _exc)
+        disp = {}
+    today = _time.strftime("%Y-%m-%d")
+    fed, pend, dangling = [], [], []
+    for o in candidates:
+        oid = str(o.get("id") or "?")
+        if o.get("gate_consumer") or o.get("decision_diffs"):
+            fed.append(oid)
+            continue
+        ref = str(o.get("pending_ref") or "").strip()
+        if not ref:
+            dangling.append(oid)
+            continue
+        e = disp.get(ref) or {}
+        due = str(e.get("due") or "")[:10]
+        if not e:
+            warnings.append("候选 %s 的承接指针 %s 不在处置册（挂账不存在）" % (oid, ref))
+        elif e.get("class") != "debt":
+            warnings.append("候选 %s 的承接指针 %s 不是债务（class=%s）"
+                            % (oid, ref, e.get("class")))
+        elif not due or due < today:
+            warnings.append("候选 %s 的承接指针 %s 不可核：%s"
+                            % (oid, ref, "无期限" if not due else "已逾期 %s" % due))
+        else:
+            pend.append(oid)
+    try:
+        import candidate_feed as _CF
+        lag = [r["id"] for r in _CF.audit(root)
+               if r["state"] in ("cited-missing", "cited-mismatch")]
+    except Exception as exc:  # noqa: BLE001
+        lag = []
+        warnings.append("候选 feeder 派生不可执行（%s）——不可用不得默认通过"
+                        % str(exc)[:60])
+    if lag:
+        warnings.append("候选 feeder 滞后：%d 条已被判据 method 援引但 gate_consumer "
+                        "未写/不一致（%s）——跑 candidate_feed.py --apply"
+                        % (len(lag), "、".join(lag[:4])))
+    if dangling:
+        warnings.append("候选脱钩：%d 条既无消费点也无在期承接（%s）——"
+                        "接线、挂债（owner+due）或转 deprecation_eval"
+                        % (len(dangling), "、".join(dangling[:4])))
+    if candidates and not auto_guard:
+        warnings.append("迁移边体检位：%d 个候选但 gate 无晋级守卫" % len(candidates))
 
     rows.append({
         "item": "TR",
         "level": "体检位（迁移边可执行性）",
         "doc": "通过" if not warnings else "有缺口",
         "guard": "WARN（晋级/退役真伪属 R2，机器只报边是否可机检）",
-        "note": "退役边%d/晋级守卫%s/无feeder候选%d" % (
-            len(retire_edges), "在场" if auto_guard else "缺失", len(unfed)),
+        "note": "退役边%d/晋级守卫%s/候选%d：已消费%d·在期承接%d·脱钩%d" % (
+            len(retire_edges), "在场" if auto_guard else "缺失", len(candidates),
+            len(fed), len(pend), len(dangling)),
     })
     return errors, warnings, rows
 

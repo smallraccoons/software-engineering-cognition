@@ -1,7 +1,7 @@
 {
  "_derived": true,
  "why": "判据红形态的派生清单。守卫表达式即「什么输入会让它红」的机读形态。本文件不得手改：改判据 → 重扫；清单与源码不同源即失效。",
- "src_hash": "3692ef241cda6fab",
+ "src_hash": "98cefa788915e49a",
  "n_criteria": 89,
  "n_forms": 154,
  "criteria": {
@@ -556,7 +556,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4187,
+     "line": 4239,
      "guard": "ops.get('rejected', 0) > 0"
     }
    ],
@@ -997,7 +997,7 @@
   "check_transition_edges": {
    "file": "cognition_gate.py",
    "forms": [],
-   "delegated": false
+   "delegated": true
   },
   "check_trigger_receipt": {
    "file": "cognition_gate.py",
@@ -1015,7 +1015,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4525,
+     "line": 4577,
      "guard": "_rc == 0"
     }
    ],
@@ -1193,27 +1193,27 @@
     },
     {
      "kind": "cond",
-     "line": 124,
+     "line": 128,
      "guard": "leaked"
     },
     {
      "kind": "cond",
-     "line": 129,
+     "line": 133,
      "guard": "pre['rc'] != 2 or pre['err'] != 0"
     },
     {
      "kind": "cond",
-     "line": 134,
+     "line": 138,
      "guard": "rb.returncode != 0"
     },
     {
      "kind": "cond",
-     "line": 138,
+     "line": 142,
      "guard": "post['rc'] != 0 or post['err'] != 0"
     },
     {
      "kind": "cond",
-     "line": 144,
+     "line": 148,
      "guard": "stale['rc'] == 0 or stale['err'] < 1"
     }
    ],
@@ -1224,17 +1224,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 277,
+     "line": 283,
      "guard": "hits"
     },
     {
      "kind": "cond",
-     "line": 293,
+     "line": 299,
      "guard": "d['rc'] != 0"
     },
     {
      "kind": "cond",
-     "line": 298,
+     "line": 304,
      "guard": "d['n_criteria_self'] != d['n_criteria_copy']"
     }
    ],

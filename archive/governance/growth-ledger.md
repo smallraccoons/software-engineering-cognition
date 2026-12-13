@@ -2572,3 +2572,19 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 **JR-147（R241 螺旋三问）**：①修正＝把「装好却报未部署」从环境变量问题修正为判定入口未接线；把 A8 从"永远挂着的 WARN"修正为有期限债务＋可做的减法；②新增＝`_dsh_install_target`、迁移器退场、WD-24/49 账、版本 checkpoint；③上轮判据复跑＝见收口段（门禁/specimens/三宿主 verify/fresh 安装）。收敛＝未收敛：A8 中位需窗口翻页；WD-27（候选 feeder，due 2026-12-31）与 WD-21/22/39/42 等仍在期；本轮只做可核的两项，不宣布整体清零。
 
 **收口（R241）**：更正 R-209 的一处读数——79,473 是写入 R241 记录**前**的中位；记录写入后窗口前移，实测中位 +26,267 B/轮＝1.64%，A8 告警消失，WD-49 转 closed（证据 `scripts/.budget-ledger.jsonl#1895334`）。另：`check_skill_distribution` 的 `universe.kind` 经唯一写入器 `registry.sync_universe` 由 declared 更正为 derived（R6 实测 kinds 不相交），R6 告警消失。全量门禁 0 ERR / 0 WARN（6 观测 / 22 已挂账 / 20 已处置）；三宿主 `--verify` 全 in-sync（artifact `a721383fcff8`，167 文件）；空目录 fresh 安装 167 文件、bootstrap rc=0、门禁 rc=0。边界：WD-27（候选 feeder，due 2026-12-31）仍在期未动；A8 若回涨会以新 WARN 出现（closed 不自动重开，如实重报）；版本轨迹本轮以 R217–R241 单次 checkpoint 补齐，R242 起恢复逐轮提交。
+
+## R242 候选供料接线 · 门禁隔离与产物副作用修复
+
+**R-211（R242）**：三项实跑。①候选 feeder：新增 `scripts/candidate_feed.py`——消费点只从 `.criteria-index.json` 的 `criteria[*].method` 派生（判据自报实现哪条律），`--check` 对账、`--apply` 写回 `gate_consumer`；TR 位由单一读数 unfed 改为三态（已消费 2 / 在期承接 7 / 脱钩 0）＋派生滞后；7 条无判据援引的候选挂到 WD-32（6 条）与 WD-39（1 条）名下（`pending_ref`+`pending_due`），WD-27 转 closed。②隔离修复：`port_audit._copy_plugin` 剔除 `.workbuddy/`——此前整目录复制，副本仍读开发者机器的 `hosts.local.json`，P1 里的 DS 检查去验真实安装点，裁定依赖外部安装态而 P1 缓存键只含源哈希，DS 补齐后重跑仍报旧红。③产物副作用：`pack_audit` 改为 `build(out_dir=临时目录)`，不再覆盖 `dist/cognition-plugin-<日期>.zip`；实测同一轮门禁前后 zip 哈希 `1E3D8AFB6A495EF5`、mtime 13:47:45 均不变。
+
+**N-230（R242）**：把「候选未实现」与「消费边断了」合成一个数，就必然只能靠填字段来降数；填的是空值，不是边。判据量要能被可核来源分开：有援引＝已消费，无援引但挂到在期债务＝承接，两者皆无＝脱钩（缺陷）。同理，「隔离副本」若仍读宿主接线，它测的就不是隔离，而是本机安装了没有；「门禁顺手重建产物」则让过期产物永不可见——观察动作改写观察物。
+
+**M-149（R242）**：①`candidate_feed.py`：derive/audit/apply 三段，`_` 前缀与空值不当援引；gate TR 位接入，挂账指针须在处置册且未逾期才计数，`pending_ref` 不可核即 WARN。②`_copy_plugin`：`skip_names = {".workbuddy"}`，理由写明「机器本地宿主接线，不属插件认知状态」，且该目录不入 `pack.payload()`，剔除不影响载荷/回执哈希。③`check_pack`：构建路径改临时目录，`dist/` 只收显式发布产物。
+
+**D-137（R242）**：缺陷载体与证据——①`gate_consumer` 无生成路径，TR 位对所有候选喊「条件字段未生成」，把存量与断边混成一个数（WD-27）；实测 `criteria[*].method` 中 A8/A11 已有援引、7 条为零援引。②P1 隔离副本：`.workbuddy/hosts.local.json` 被复制后，副本 DS 检查解析到真实 DSH 安装点；DS 重装前缓存 `src_hash=df175bda6d13、rc=1`，重装后源未变仍返回该缓存 ⇒ 修复被缓存吃掉（R170 同族）。③`pack_audit.py:112` 每轮覆盖 dist zip，导致「dist 有过期包」不可检出。修复证据分别锚 `scripts/candidate_feed.py#derive`、`scripts/port_audit.py#_copy_plugin`、`scripts/pack_audit.py#check_pack`。层＝L2 工程执行。
+
+**C-211（R242）**：①候选消费点只有一个可核来源（判据 method 自报），不从文件名/描述猜；②「在期承接」必须指向处置册里未逾期的 debt，无 owner/due 的挂账不算承接；③隔离副本不得携带机器本地接线，缓存键必须覆盖裁定的全部输入；④门禁不得写发布产物——验证「包能装」不需要在 dist 留 zip；⑤关闭的是「没有生成路径且无人认账」，不是「已实现」：字段仍空，实现仍由 WD-32/39 承接。
+
+**JR-148（R242 螺旋三问）**：①修正＝把 WD-27 从「逐条填字段」修正为「先建立派生路径，再把未实现部分交给在期债务」；把 P1 报旧红从「DS 又坏了」修正为「隔离不真＋缓存键窄于对象」；把 dist 过期包检不出修正为「门禁不得重建产物」。②新增＝candidate_feed 派生器、TR 三态、`.workbuddy` 剔除、临时构建路径。③上轮判据复跑＝negderived 89 判据/154 红形态（src_hash `98cefa788915e49a`）→ specimens 26/26 → 全量门禁 PASS 0 ERR / 0 WARN（6 观测 / 21 已挂账 / 21 已处置）；三宿主 `install_hosts --apply/--verify` 载荷 168 文件、artifact `4534312df8e4`。收敛＝未收敛：7 条候选仍未实现（WD-32/39 在期，due 2027-03-31）；WD-19/21/22/37/38/40/41/42 仍在期；M3（开发根移出 `.workbuddy`）未动。
+
+**收口（R242）**：全量门禁 PASS 0 ERR / 0 WARN；三宿主 verify 全 in-sync（opencode 回执与载荷同 `4534312df8e4`，DSH 同 artifact、仅 SKILL.md frontmatter 变换不同）；门禁前后 dist zip 哈希不变（`1E3D8AFB6A495EF5`）。边界：本轮的「承接」不等于「解决」——7 条候选要真正出列仍须实现判据并接消费点；P1 修复后副本内 DS 报「未部署（undecidable）」属声明的隔离态，不计通过也不判红；`.workbuddy/memory` 等本机记忆不再进入隔离副本，若未来判据需要它，必须显式声明输入并进缓存键。
