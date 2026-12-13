@@ -165,14 +165,23 @@ def tgt(*parts) -> Path:
 #   台账指针必然在 archive/governance/ 有同名真值；知识文本没有。
 # 这是对「是否 append-only 记录」的**可判定代理**，不是等价判据——
 # 如实标注：新增一本台账若未先建 governance 真值，会被误判为 engine。
-_LEDGERS = ("audit-log.md", "growth-ledger.md", "joint-reviews.md")
+# R246：台账**类成员名单**的唯一声明。此前本文件只列 3 项（L/A/JR），
+# ledger_paths 另列 5 项（多 contradictions/cases），pack.manifest 用的是后者。
+# 于是同一份 `references/cases.md`：分发包说「不是载荷」，归属判定说「是引擎资产」，
+# `clean_state` 于是永不清理它。台账是一个**类**，不是三个名字；名单只允许一份。
+LEDGER_NAMES = ("audit-log.md", "growth-ledger.md", "joint-reviews.md",
+                "contradictions.md", "cases.md")
 
 
 def _is_ledger_pointer(rel: str) -> bool:
+    """references/<ledger>.md 是指向 archive/governance 的指针——**按类判定**。
+
+    R246：旧实现还要求「状态根下确实存在 governance 副本」。这让归属判定依赖
+    运行位置（在安装点判成 engine、在源仓判成 state），而归属必须对**同一路径**
+    给出同一答案。台账名在册即是 state；副本在不在是另一个量（由 G3/回执判）。
+    """
     p = Path(rel)
-    if p.parent != Path("references") or p.name not in _LEDGERS:
-        return False
-    return (state() / "archive" / "governance" / p.name).exists()
+    return p.parent == Path("references") and p.name in LEDGER_NAMES
 
 
 def scope_of(rel: str) -> str:
@@ -184,7 +193,7 @@ def scope_of(rel: str) -> str:
       2. 其余 archive/**、state.json         → state
       3. references/**/*.json(l)            → state（队列是流水不是知识）
       4. references/signoffs/**             → state（签收记录，本项目所有）
-      5. references/<ledger>.md 且真值外置 → state（指针跟着台账走）
+      5. references/<ledger>.md 台账指针   → state（R246：按类判定，不看副本是否存在）
       6. references/**.md                   → engine（认知知识）
       7. 其余                               → target（被审计代码）
     """

@@ -1,7 +1,7 @@
 {
  "_derived": true,
  "why": "判据红形态的派生清单。守卫表达式即「什么输入会让它红」的机读形态。本文件不得手改：改判据 → 重扫；清单与源码不同源即失效。",
- "src_hash": "054796786e207b37",
+ "src_hash": "a9794ae34aa9fb92",
  "n_criteria": 89,
  "n_forms": 156,
  "criteria": {
@@ -1156,7 +1156,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 107,
+     "line": 110,
      "guard": "rows >= 3"
     }
    ],

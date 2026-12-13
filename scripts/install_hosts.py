@@ -52,16 +52,33 @@ MANAGED_ROOTS = ("scripts", "references", "archive", "inbox")
 
 
 def clean_state(dst, dry_run=True):
-    """迁移用：删掉安装点里**不属于载荷**的状态/历史文件。
+    """迁移用：删掉安装点里**不属于载荷**的文件。
 
-    判据不是"看着像状态"，而是 `paths.scope_of`（归属的唯一判定点）：
-      · 载荷内的文件一个不动（哪怕 scope_of 说 state，载荷说它是引擎就保）；
-      · 载荷外、且在 managed roots 内、scope_of == state 的才删。
-    这样作者仓的私有历史（别名表、迁移表、台账、签收、运行缓存）不会随安装
-    带到别人机器上——这是隐私边界，不是整理癖。
+    判据（R246 改写）不是"看着像状态"，而是**两问**：
+      1. 它在载荷里吗？在 → 不动（载荷是引擎真值，任何 scope 判断都不得推翻它）。
+      2. 它所在目录是**本安装点的状态根**吗？
+
+    第 2 问是 R246 修的口径缺口。旧实现用 `paths.scope_of(rel) == "state"` 决定
+    删不删，而 scope_of 是**按路径模式**判归属的：
+      · `scripts/.gate-status.json` 这类运行产物在 scripts/ 下 → 被判 engine → 永不删；
+      · `scripts/*.bak-*`、`scripts/<项目>/archive/*` 同理；
+      · 反过来，`archive/` 下任何东西都判 state，若安装点本身就是状态根，会连用户
+        台账一起删。
+    同一份文件因此得到「引擎资产 / 状态」两个答案（与 pack.payload 的 9 处冲突
+    就是它的实测），而**归属不能靠猜目录名**（AD-1）。
+
+    正确的不变量只有一条：**一个安装点 = 载荷 + 回执**。状态允许存在，但只允许
+    存在于**声明的状态根**（`paths.state_root`，回执的 `source_root` 或自身）。
+    于是：
+      · state_root(dst) == dst        → 本目录就是状态根，无法区分「用户台账」与
+        「运行残渣」，一律保留（宁可留脏，不可误删）。
+      · state_root(dst) != dst        → 本目录只是安装点，载荷外的一律是带过来的
+        作者私有物，删之（隐私边界，不是整理癖）。
     """
     dst = Path(dst)
     pay = {rel for rel, _ in pack.payload()}
+    sr, _basis = _P.state_root(dst)
+    is_state_root = sr.resolve() == dst.resolve()
     victims = []
     for root, dirnames, filenames in os.walk(dst):
         dirnames[:] = [d for d in dirnames
@@ -70,8 +87,9 @@ def clean_state(dst, dry_run=True):
             rel = Path(os.path.relpath(os.path.join(root, fn), dst)).as_posix()
             if rel in pay or rel.split("/")[0] not in MANAGED_ROOTS:
                 continue
-            if _P.scope_of(rel) == "state":
-                victims.append(rel)
+            if is_state_root:
+                continue
+            victims.append(rel)
     if not dry_run:
         for rel in victims:
             try:
@@ -136,13 +154,67 @@ def verify(hosts):
         rows.append({"host": name, "mode": r.get("mode") or host_mode(name),
                      "state": r["state"],
                      "artifact": str(r.get("artifact_hash") or "")[:12],
+                     "envelope": r.get("envelope"),
+                     "n_extras": r.get("n_extras") or 0,
                      "extras": r.get("extras") or [],
                      "note": r.get("note") or ""})
         if r["state"] != "in-sync":
             errs.append("%s：%s（%s）" % (name, r["state"], r.get("note") or ""))
             for d in (r.get("drift") or [])[:5]:
                 errs.append("  - " + d)
+        # R246：包络是安装器的责任，故由安装器 fail-closed。此前 extras 只在
+        # note 里出现、rc 仍为 0——「可见」不等于「可判」，安装点照旧带杂质上岸。
+        if r.get("extras"):
+            errs.append("%s：包络不干净，含 %d 个非载荷文件（%s%s）"
+                        % (name, len(r["extras"]), ", ".join(r["extras"][:5]),
+                           " …" if len(r["extras"]) > 5 else ""))
     return rows, errs
+
+
+def selftest():
+    """三例：非载荷残渣删 / 载荷不删 / 状态根自身不删。
+
+    R246：`clean_state` 从「看目录名猜归属」改为「安装点 = 载荷 + 回执」，
+    这条改写必须带负例——否则"删得对"只是"这台机器恰好没有台账"的观测。
+    """
+    import shutil
+    import tempfile
+    tmp = Path(tempfile.mkdtemp(prefix="hosts_self_"))
+    checks = []
+    try:
+        host = tmp / "host"
+        IR.install(host)
+        (host / "scripts" / "__residue__.json").write_text("{}", encoding="utf-8")
+        (host / "notes").mkdir()
+        (host / "notes" / "top.txt").write_text("x", encoding="utf-8")
+        dry = clean_state(host, dry_run=True)
+        checks.append(("S1 dry-run 只报不删",
+                       "scripts/__residue__.json" in dry
+                       and (host / "scripts" / "__residue__.json").is_file()))
+        v = clean_state(host, dry_run=False)
+        checks.append(("S2 非载荷残渣被删",
+                       "scripts/__residue__.json" in v
+                       and not (host / "scripts" / "__residue__.json").exists()))
+        checks.append(("S3 载荷文件不动",
+                       (host / "scripts" / "paths.py").is_file()
+                       and "scripts/paths.py" not in v))
+        checks.append(("S4 managed roots 之外不碰",
+                       (host / "notes" / "top.txt").is_file()))
+        # 状态根自身：无回执 ⇒ state_root(dst)==dst，一律保留（宁可留脏不可误删）
+        own = tmp / "own"
+        (own / "scripts").mkdir(parents=True)
+        (own / "scripts" / "paths.py").write_text("#", encoding="utf-8")
+        (own / "scripts" / "private.json").write_text("{}", encoding="utf-8")
+        v2 = clean_state(own, dry_run=False)
+        checks.append(("S5 状态根自身不删", v2 == []
+                       and (own / "scripts" / "private.json").is_file()))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    for name, ok in checks:
+        print(("PASS " if ok else "FAIL ") + name)
+    n_ok = sum(1 for _, ok in checks if ok)
+    print("安装器自检：%d/%d" % (n_ok, len(checks)))
+    return 0 if n_ok == len(checks) else 1
 
 
 def main(argv=None):
@@ -154,10 +226,14 @@ def main(argv=None):
     ap.add_argument("--apply", action="store_true", help="执行安装")
     ap.add_argument("--verify", action="store_true", help="只对账")
     ap.add_argument("--prune-state", action="store_true",
-                    help="迁移：删除安装点里非载荷的状态/历史（判据 paths.scope_of）")
+                    help="迁移：删除安装点里非载荷文件（判据：不在 pack.payload 且"
+                         "安装点不是状态根）")
     ap.add_argument("--dry-run", action="store_true", help="只列出将发生什么")
+    ap.add_argument("--selftest", action="store_true", help="删/留三例自检")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
     if a.hosts_file:
         try:
             hosts = json.loads(Path(a.hosts_file).read_text(encoding="utf-8"))

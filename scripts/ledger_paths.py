@@ -27,10 +27,13 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths as _P         # noqa: E402
 import peers as _PEER      # noqa: E402
 
-LEDGERS = ("audit-log.md", "growth-ledger.md", "joint-reviews.md",
-           "contradictions.md", "cases.md")
+# R246：台账类成员名单只有一份，声明在 paths.LEDGER_NAMES（归属判定要用的那份）；
+# 本层只负责物理位置解析。此前两处各写一份且项数不同（3 vs 5），
+# 同一份 references/cases.md 因此得到「引擎资产 / 非载荷」两个答案。
+LEDGERS = tuple(_P.LEDGER_NAMES)
 GOV_REL = Path("archive") / "governance"
 
 # 台账标题 → 最新号：**唯一解析实现**（R245）。

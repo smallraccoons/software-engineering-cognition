@@ -1,16 +1,1 @@
-{
-  "schema": "cognition-gaps-v1",
-  "at": "2026-12-12 23:02:55",
-  "turns": 2,
-  "ledger_titles": {
-    "L": 232,
-    "A": 232,
-    "JR": 77
-  },
-  "gaps": [],
-  "observations": [
-    "G8 存量 146 条未落位（新增 0 / 期限 2027-03-31 / 未到期）：外域实践认知待归纳建律，非本轮新增缺口，不占缺陷槽位（R211）",
-    "G5 纠正频率（永久观测面·RUL-015）：AΩ 同类纠正未下降（等长窗口 W=15：recent=9 ≥ prior=3，区间 [199, 213] vs [184, 198]；累计 recent=84/prior=7）；降级≠达标，读数如实保留、不占缺陷槽位"
-  ],
-  "note": "缺口来自权威源差异，非常量清单；无缺口须静默（A0 信息差律）。observations 是数据不足/不可判项，不是缺陷，不进 gaps"
-}
+{"schema": "cognition-gaps-v1", "at": "2026-12-13 16:09:29", "turns": 2, "ledger_titles": {"L": 246, "A": 246, "JR": 152}, "state_root": "D:\\pythonWorkSpace\\software-engineering-cognition", "state_basis": "self", "gaps": [], "observations": ["G8 存量 146 条未落位（新增 0 / 期限 2027-03-31 / 未到期）：外域实践认知待归纳建律，非本轮新增缺口，不占缺陷槽位（R211）", "G5 纠正频率（永久观测面·RUL-015）：AΩ 同类纠正未下降（等长窗口 W=15：recent=5 ≥ prior=0，区间 [232, 246] vs [217, 231]；累计 recent=89/prior=7）；降级≠达标，读数如实保留、不占缺陷槽位"], "note": "缺口来自权威源差异，非常量清单；无缺口须静默（A0 信息差律）。observations 是数据不足/不可判项，不是缺陷，不进 gaps"}

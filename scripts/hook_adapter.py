@@ -267,7 +267,7 @@ def _project_state(project):
         return "不可判"
 
 
-def _gate_probe(project):
+def _gate_probe():
     """读门禁裁定收据 + 校源哈希；**不 shell 出去**。
 
     R170 根因修复。原实现 `subprocess(GATE, timeout=6)` 跑一个实测 11~128 s 的门禁：
@@ -335,7 +335,7 @@ def _ledger_status():
 
 
 def _session_start(project, data):
-    status, gate_why, _gkey = _gate_probe(project)
+    status, gate_why, _gkey = _gate_probe()
     # R102：会话首轮刷新缺口文件（不每轮跑子进程，R33 合规）。
     # 缺口驱动注入替代常量清单；无缺口则后续轮静默。
     try:
@@ -402,7 +402,7 @@ def _user_prompt(project, data):
     n = int(state.get("turns", 0)) + 1
     # R33：不再每轮跑子进程；只读 SessionStart 缓存。慢盘上 subprocess 启动
     # 或 gate 自检是 30s 超时最常见来源，且自检结果在会话内不会逐轮变化。
-    status, gate_why, gate_key = _gate_probe(project)
+    status, gate_why, gate_key = _gate_probe()
     # R58：有效轮次只由真实认知增量推进（Stop 产物变更 / 五类登记），
     # 发言轮次 turns 仅用于定位，不再驱动注入。
     effective = int(state.get("effective_turns", 0))
@@ -601,7 +601,7 @@ def _stop(project, data):
     # R50：本轮无实质产物变更 → 写静默检视标记，不写台账、不注入长文。
     # 输出优先纪律：_out 先于写盘。
     _out(event="Stop")
-    _round_state(project, "mark_silent", gate_status=_gate_probe(project)[0])
+    _round_state(project, "mark_silent", gate_status=_gate_probe()[0])
 
 
 KNOWN_EVENTS = ("SessionStart", "SessionEnd", "UserPromptSubmit", "PreToolUse",

@@ -304,6 +304,25 @@ def verify(zp, python=None):
             z.extractall(tmp)
         root = tmp / "cognition"
         out = {"files": sum(1 for _ in root.rglob("*") if _.is_file())}
+        # R246：发布版的第一不变量是「解包即载荷」。把解包目录按**安装动作**
+        # 落地一次（幂等，应 0 变更）并写回执，再对账——zip 与安装点从此用同一条
+        # 判据（artifact_hash），而不是「zip 能解压」这种弱代理。
+        try:
+            import install_receipt as _IR
+            _ins = _IR.install(root)
+            _rv = _IR.verify(root)
+            out["receipt_state"] = _rv["state"]
+            out["receipt_extras"] = len(_rv["extras"])
+            out["receipt_changed"] = _ins.get("changed")
+            # R246：回执的 `source_root` 指向**作者开发根**。留在解包目录里，后面
+            # 两段门禁就会把作者仓库当状态根读（R163 同一坑：验证环境不严，测的
+            # 不是包而是作者机器）。回执已对账完毕，此处删掉，让后续两段仍是
+            # 「真陌生环境」——解包目录只代表它自己。
+            (root / ".install-receipt.json").unlink(missing_ok=True)
+        except Exception as _exc:  # noqa: BLE001
+            out["receipt_state"] = "error:%s" % str(_exc)[:60]
+            out["receipt_extras"] = -1
+            out["receipt_changed"] = -1
         # R163：验证必须在**真陌生环境**里跑。首版直接继承 os.environ，于是
         # `peers` 的 host 兜底命中了作者机器上真实存在的 peer，寻址律报 2 处挂账失效
         # ——那不是包的问题，是验证环境不严（本会话第二次踩同一个坑：
@@ -370,8 +389,10 @@ if __name__ == "__main__":
     print("  未打包的状态（用户自己长）：%s" % ", ".join(skipped[:6]))
     if a.verify:
         v = res["verify"]
-        print("  解包文件 %d｜未初始化 rc=%s err=%s｜bootstrap rc=%s｜初始化后 rc=%s err=%s"
-              % (v["files"], v["pre_init_rc"], v["pre_init_err"],
+        print("  解包文件 %d｜回执 %s（变更 %s，非载荷 %s）｜未初始化 rc=%s err=%s｜"
+              "bootstrap rc=%s｜初始化后 rc=%s err=%s"
+              % (v["files"], v.get("receipt_state"), v.get("receipt_changed"),
+                 v.get("receipt_extras"), v["pre_init_rc"], v["pre_init_err"],
                  v["bootstrap_rc"], v["post_init_rc"], v["post_init_err"]))
         if v.get("post_init_first"):
             print("  首条：%s" % v["post_init_first"])

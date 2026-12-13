@@ -140,11 +140,16 @@ def verify(target):
     target = Path(target)
     old = read(target)
     if old is None:
-        return {"state": "absent", "drift": [], "extras": [],
+        return {"state": "absent", "drift": [], "extras": [], "n_extras": 0,
+                "envelope": "clean",
                 "note": "无回执（从未按本机制安装）"}
     cur, _ = pack.artifact_hash()
     known = set(old.get("files") or {})
     extras = _extras(target, known)
+    # R246：包络是**独立量**——「一致」（回执内文件对得上）与「干净」（没有
+    # 载荷外文件）必须分开报。此前 extras 只进 note，调用方拿到 in-sync 就
+    # 收工，安装点的合法包络（载荷 + 回执）无人裁。现给出可机判字段。
+    envelope = "clean" if not extras else "extra"
     ex_note = ("；另含 %d 个非载荷文件（%s%s）" % (
         len(extras), ", ".join(extras[:3]), " …" if len(extras) > 3 else "")
         if extras else "")
@@ -158,25 +163,72 @@ def verify(target):
     if drift:
         return {"state": "drifted", "artifact_hash": old["artifact_hash"],
                 "drift": drift, "extras": extras,
+                "n_extras": len(extras), "envelope": envelope,
                 "note": "落地文件与回执不一致（派生层禁手改）" + ex_note}
     if old["artifact_hash"] != cur:
         return {"state": "stale", "artifact_hash": old["artifact_hash"],
                 "current": cur, "drift": [], "extras": extras,
+                "n_extras": len(extras), "envelope": envelope,
                 "note": "回执产物 %s ≠ 当前载荷 %s（源已前进）"
                         % (old["artifact_hash"][:12], cur[:12]) + ex_note}
     return {"state": "in-sync", "artifact_hash": cur, "drift": [],
             "files": len(known), "extras": extras,
+            "n_extras": len(extras), "envelope": envelope,
             "mode": old.get("mode"), "at": old.get("at"),
             "note": "一致" + ex_note}
 
 
+def selftest():
+    """四个可复算用例：新装自洽 / 杂质可见但不改态 / 手改判漂移 / 回执坏判 absent。
+
+    R246：`extras` 从「note 里的一句话」升为可机判字段，就必须有负例——
+    没有负例的判据只是「当前这个安装点恰好干净」的观测。
+    """
+    import shutil
+    import tempfile
+    tmp = Path(tempfile.mkdtemp(prefix="receipt_self_"))
+    checks = []
+    try:
+        host = tmp / "host"
+        install(host)
+        r = verify(host)
+        checks.append(("S1 新装 in-sync", r["state"] == "in-sync"))
+        checks.append(("S1 包络 clean", r["envelope"] == "clean"
+                       and r["n_extras"] == 0))
+        (host / "stray.txt").write_text("x", encoding="utf-8")
+        r = verify(host)
+        checks.append(("S2 杂质可见且不改一致态",
+                       r["state"] == "in-sync" and r["envelope"] == "extra"
+                       and "stray.txt" in r["extras"]))
+        files = sorted((read(host) or {}).get("files") or {})
+        victim = host / files[0]
+        victim.write_bytes(victim.read_bytes() + b"\n")
+        r = verify(host)
+        checks.append(("S3 手改 = drifted", r["state"] == "drifted"))
+        (host / RECEIPT).write_text("{bad", encoding="utf-8")
+        checks.append(("S4 回执损坏 = absent",
+                       verify(host)["state"] == "absent"))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    for name, ok in checks:
+        print(("PASS " if ok else "FAIL ") + name)
+    n_ok = sum(1 for _, ok in checks if ok)
+    print("回执自检：%d/%d" % (n_ok, len(checks)))
+    return 0 if n_ok == len(checks) else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="载荷落地 / 安装回执对账（R240）")
-    ap.add_argument("--target", required=True)
+    ap.add_argument("--target", default="", help="安装点路径")
     ap.add_argument("--mode", default="mirror")
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    if not a.target:
+        ap.error("除 --selftest 外须给 --target")
     if a.verify:
         r = verify(a.target)
         if a.json:

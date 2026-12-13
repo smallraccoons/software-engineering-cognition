@@ -1,20 +1,36 @@
 {
-  "source_hash": "5227b9407d00c1fdbea12d9dbd75407cc0912580edeb78f74b41bc4941a65beb",
+  "source_hash": "059043fc5dfcb08e5515a2d365179df6fa7d6051ea0fe989674075fab1682c5e",
   "n_sources": 191,
   "status": "PASS",
-  "at": "2026-12-13 15:14:54",
+  "at": "2026-12-13 16:09:24",
   "exit_code": 0,
   "n_err": 0,
   "n_warn": 0,
   "n_matrix": 107,
-  "elapsed_ms": 59314,
+  "elapsed_ms": 14682,
   "errs": [],
   "warns": [],
   "prev": {
-    "source_hash": "095d432b8faf41642d2f2ca01b47a6e7138161059fda41e559c38267b4a8d38e",
+    "source_hash": "059043fc5dfcb08e5515a2d365179df6fa7d6051ea0fe989674075fab1682c5e",
     "status": "PASS",
-    "at": "2026-12-13 15:05:39",
-    "n_warn": 0,
-    "warns": []
+    "at": "2026-12-13 16:01:17",
+    "n_warn": 3,
+    "warns": [
+      {
+        "h": "987900367794",
+        "k": "容量治理台账落后当前轮 # 轮（台账 R# / 当前 R#）——控制器未按轮运行",
+        "m": "容量治理台账落后当前轮 2 轮（台账 R244 / 当前 R246）——控制器未按轮运行"
+      },
+      {
+        "h": "3bb6f099c17c",
+        "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
+        "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
+      },
+      {
+        "h": "97cb485aded1",
+        "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
+        "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
+      }
+    ]
   }
 }
