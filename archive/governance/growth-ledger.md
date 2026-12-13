@@ -2588,3 +2588,19 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 **JR-148（R242 螺旋三问）**：①修正＝把 WD-27 从「逐条填字段」修正为「先建立派生路径，再把未实现部分交给在期债务」；把 P1 报旧红从「DS 又坏了」修正为「隔离不真＋缓存键窄于对象」；把 dist 过期包检不出修正为「门禁不得重建产物」。②新增＝candidate_feed 派生器、TR 三态、`.workbuddy` 剔除、临时构建路径。③上轮判据复跑＝negderived 89 判据/154 红形态（src_hash `98cefa788915e49a`）→ specimens 26/26 → 全量门禁 PASS 0 ERR / 0 WARN（6 观测 / 21 已挂账 / 21 已处置）；三宿主 `install_hosts --apply/--verify` 载荷 168 文件、artifact `4534312df8e4`。收敛＝未收敛：7 条候选仍未实现（WD-32/39 在期，due 2027-03-31）；WD-19/21/22/37/38/40/41/42 仍在期；M3（开发根移出 `.workbuddy`）未动。
 
 **收口（R242）**：全量门禁 PASS 0 ERR / 0 WARN；三宿主 verify 全 in-sync（opencode 回执与载荷同 `4534312df8e4`，DSH 同 artifact、仅 SKILL.md frontmatter 变换不同）；门禁前后 dist zip 哈希不变（`1E3D8AFB6A495EF5`）。边界：本轮的「承接」不等于「解决」——7 条候选要真正出列仍须实现判据并接消费点；P1 修复后副本内 DS 报「未部署（undecidable）」属声明的隔离态，不计通过也不判红；`.workbuddy/memory` 等本机记忆不再进入隔离副本，若未来判据需要它，必须显式声明输入并进缓存键。
+
+## R243 M3：开发根移出 `.workbuddy`，WorkBuddy 降为 mirror
+
+**R-213（R243）**：把开发根从 `C:\Users\small\.workbuddy\skills\software-engineering-cognition` 迁到 `D:\pythonWorkSpace\software-engineering-cognition`，WorkBuddy 由 `source(self)` 改为 `mirror`。实测：robocopy `/E` 整盘复制（exit=1），新根 `git log -1` = `c9b0b52`、26 次提交、`git fsck` 无输出、`pack.artifact_hash()=4534312df8e4/168 文件` 与旧根安装点一致；`install_hosts --apply` 三宿主重装后 `--verify` 全部 `in-sync`（workbuddy 行由 `source self` 变为 `mirror in-sync`）；新根门禁 PASS 0 ERR / 0 WARN（14:03:09，191 源，7 观测 / 21 挂账 / 21 已处置）。镜像点清理：原目录先尝试整体改名，被占用拒绝（`WinError 5`，宿主正在监视该 skill 目录），改为原地按载荷清单清理——两遍共删除 1,889 个非载荷文件、剪除 351 个空目录，最终 WB 安装点 169 文件（168 载荷 + `.install-receipt.json`）。
+
+**N-231（R243）**：开发根放在安装点里，等于让「源」与「某宿主的副本」共用同一个地址；这时「这个宿主是否最新」没有独立凭据（verify 只能报 `absent`），而「改源」与「改该宿主看到的文件」是同一个动作。把开发根外置后，源只有一份、三个宿主都是它的安装点，四态判据对三个宿主都成立。迁移动作的判据不是「新路径存在」，而是三件事同时可核：同一 git 头、同一载荷哈希、同一门禁结论。
+
+**M-150（R243）**：①整盘复制到 D: 并核验（HEAD/fsck/payload）；②`install_hosts --apply` 重装三宿主（WB 目标 != 引擎根 ⇒ 自动 mirror；opencode/DSH 回执的 `source_root` 随之改为新根）；③清理旧开发根的非载荷残留（`.git`/`dist`/`.workbuddy`/`state.json`/`.bak*` 等）；④以新根为工作目录重跑门禁并提交；⑤`.workbuddy/hosts.local.json` 路径映射不变（canonical 路径未改，仍是三个绝对路径），只是它现在只存在于开发根，不再随镜像分发。
+
+**D-138（R243）**：缺陷载体与证据——①`self` 模式的结构性缺口：WB 安装点即开发根，`install_receipt.verify` 无回执可读，只能报 `absent`，因此「WB 是否最新」在机制上不可判（R241 收口时已如实写明）。②迁移后证据：新根 `pack.artifact_hash()=4534312df8e4` 与三宿主回执同值；`install_hosts --verify` 三行 `in-sync`；门禁 PASS 14:03:09；WB 安装点 169 文件。③过程证据：整体改名失败 `WinError 5`（占用来源是宿主对 skill 目录的监视，属环境约束不是缺陷），故采用「原地覆盖安装 + 按载荷清单清理」，清理前先有 D: 完整副本，删除对象仅限非载荷文件。层＝L2 工程执行。
+
+**C-212（R243）**：①开发根不得位于任何宿主的安装点内——否则「源」与「副本」同址，新鲜度不可判；②迁移判据 = 同 git 头 + 同载荷哈希 + 同门禁结论，三者缺一不算迁移成功；③安装点只应含载荷 + 回执，开发产物（`.git`/`dist`/`.workbuddy`/运行态）不得随镜像分发；④目录被占用时不得强删，先复制、再原地安装、最后按清单清理，且清理对象必须可枚举（非载荷差集）；⑤回执的 `source_root` 必须随迁移更新，否则引用解析会退化成「全部外部依赖」而 verify 仍可能报绿。
+
+**JR-149（R243 螺旋三问）**：①修正＝把「WB 即开发根所以最新成立」修正为「WB 无独立凭据，必须外置开发根才能判」；把「迁移 = 换个路径」修正为「同头 + 同哈希 + 同门禁」三证。②新增＝D: 开发根、WB mirror 回执、旧根按载荷清单清理、三宿主回执 `source_root` 更新。③上轮判据复跑＝R242 的 candidate_feed/T R 三态/P1 隔离/产物副作用在迁移后仍通过（门禁 0/0；`install_hosts --verify` 三宿主 in-sync；载荷哈希未变）。收敛＝未收敛：旧根清理依赖宿主释放目录句柄才可整体删除（本轮绕过而非消除占用）；镜像点运行门禁时 `DS` 会报「未部署——不可机检」（镜像不带机器接线，属声明态）；`state.json` 等运行态不再进任何安装点，若宿主需要在安装点跑自审，须显式声明状态根。
+
+**收口（R243）**：新开发根 `D:\pythonWorkSpace\software-engineering-cognition`；三宿主 `install_hosts --verify` 全 in-sync（artifact `4534312df8e4`，168 文件；WB 为 mirror）；新根门禁 PASS 0 ERR / 0 WARN。边界：WB 的「最新」现在有回执可核（不再 `absent`），但镜像点自身跑门禁时 DS/HPEER 为 undecidable——这不是回归，是「安装点不带机器本地接线」的声明结果；旧开发根已按载荷差集清理，但目录整体改名仍受宿主监视占用限制，故未删除该目录本身（它现在就是 WB 安装点）。
