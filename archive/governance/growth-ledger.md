@@ -2653,3 +2653,190 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 **收口（R246）**：写账前回归已跑——`negderived --scan` 89 判据 / 156 红形态（src_hash `553956762bf2c860`）、`specimens --run` 26/26、`install_receipt --selftest` 5/5、`install_hosts --selftest` 5/5、三宿主 `--apply/--verify` in-sync（artifact `35ed0efc4c10`，168 文件、包络 clean）；`pack --verify` 解包 168 文件、回执 in-sync（变更 0、非载荷 0）、未初始化 rc=2、bootstrap rc=0、初始化后 rc=0 err=0；三宿主 hook 实测 rc=0（状态根均解析回源仓）。全量门禁结论**以 `archive/.gate-verdict.json` 为准**（其时间必晚于本账行；本轮不把易变数字抄进 append-only 账）。边界：未新增门禁级包络判据（宿主映射是本机私产，入 gate 即机器态依赖）；`scope_of` 与载荷的 9 处冲突降级为诊断，删除侧已不依赖它；`pack --verify` 未含 hook 冒烟段；WD-19/21/22/32/37/38/39/40/41/42 在期未动。
 
 **M-155**（R246 补记）：最终凭据以本行之后的门禁为准。`pack.py` 在首轮回归之后又改过一次（发布验证里对账后删回执，保持"真陌生环境"），故红形态清单与载荷哈希各前进一次：重扫后 `src_hash a9794ae34aa9fb92`，载荷 `f42fc8cb6ac3`（168 文件），三宿主 `--apply/--verify` 均 in-sync 且包络 clean；容量治理 `budget_action` 已按 R246 记账（12 条触发记录），`scripts.policy_soft/hard` 仍报 1928999 B 超阈——属既有容量债，本轮未处理，如实保留。前文所记 `553956762bf2c860` / `35ed0efc4c10` 是首轮读数，若与本行不一致以后者为准：那不是矛盾，是同一轮内改了两次载荷、每次重跑。
+
+**N-235（R247）**：①判据若只在源根可跑、在隔离副本/发布包就崩，它不是判据是在场依赖——读态工具必须区分「有内容 / 台账缺失 / 空骨架」三态，把合法的不可读当故障会逼新装用户伪造 JR 才能过自证；②同一载荷条目只允许一个入口，清单登记与投影两条路径重叠时须按 rel 去重，zip 的 Duplicate name 是双入口的物理痕迹；③认知工作台该补的是可查询性（MCP 读态），不是 UI 外壳；④认知轨迹的正确载体是 decision_diff/basis/螺旋三问，思维流水是过程不是证据。
+
+**M-156（R247）**：①`mcp_server.py` 增 `disposition_list`/`rulings_pending`/`jr_latest` 三个只读工具，`TOOL_NAME_POLICY.canonical`/`_tools`/`TOOLS` 三处逐字同源；`selftest` 6→9 项（分档合计＝total、复用 rulings.pending、JR 含螺旋三问与收敛判定）。②`jr_latest` 三态返回：真实内容 / unavailable（台账未随载荷分发）/ 空骨架 total=0；S9 对应三态断言，真崩溃仍 fail-closed。③`pack.verify` 增 hook 冒烟段：未初始化解包目录喂 SessionStart，断言 rc=0/continue/报 INSTALLED。④`paths.ENGINE_ARCHIVE_ASSETS` 登记 `.method-index.json`（scope_of 与载荷同判 engine）；`pack.payload()` 增按 rel 去重不变量，消除载荷双入口。
+
+**D-142（R247）**：①载体＝MCP 工具表/自证、`pack.verify`、`paths` 归属清单与`pack.payload`。②证据实测：源根 selftest 9/9；解包未 bootstrap 的 unavailable 态、bootstrap 后空骨架态 selftest 均 9/9（修复前 PKA K1 S9 FAIL）；`pack --verify` hook 冒烟 rc=0/continue=True/INSTALLED=True；scope_split engine_hits 0；载荷 168 唯一条目无重复（修复前 `.method-index.json` 双入口触发 zip Duplicate name）；JR-152 所称「9 处归属冲突」实测为 2 处，其中 `harvest-queue.json` 是状态根可写队列判 state 本就正确，真冲突仅 `.method-index.json` 一处。③改动：三个读态工具+三态自证、hook 冒烟、归属单源、载荷去重。④层＝L2 工程执行（判据/工具改动属产生层）。
+
+**C-216（R247）**：①「可见」不等于「可查询」——翻文件能看到不等于能力在场；②自证的判别力要覆盖环境差异，同一 selftest 必须在源根/隔离副本/发布包三态都判对，否则它只证明了作者机器能跑；③一个 rel 一个载荷入口是不变量，不是给某个文件打补丁；④目录名不是归属证据，`.method-index.json` 在 archive/ 下却是引擎资产（换成空拓扑即失效），`harvest-queue.json` 在 references/ 下却是可写状态（state_root 语义由 R245 明确）。
+
+**收口（R247）**：写账前回归收敛链——`negderived --scan` 89 判据 / 156 红形态（src_hash `23e94a149a499c3f`）→ `specimens --run` 全命中 → `mcp_server --selftest` 9/9（源根/解包未 boot/解包 boot 后三态）→ `install_hosts --apply/--verify` 三宿主 in-sync（artifact `a9cfa7203592`，168 文件）→ `pack --verify` hook 冒烟 rc=0/continue=True/INSTALLED=True → 全量门禁 **PASS 0 ERR / 0 WARN（收据 archive/.gate-verdict.json，at 见文件）**（易变结论以 `archive/.gate-verdict.json` 为准，其时间晚于本账行）。边界：`INSTALLED` 仍是声明的不可检，发布版无法自检（只是不再崩）；包络未进门禁；认知工作台仅补读态 CLI/MCP，UI 属取向留人裁；WD-19/21/22/32/37/38/39/40/41/42 在期未动。
+
+## R248 cold 知识随包 · 量纲逐条裁定 · 边界四元收敛
+
+**R-222（R248）**：五项实跑。①**cold 按消费边分而非按目录分**：`references/*.md` 有 17 条冷存指针指向 16 份知识正文，旧发布包把整个 `archive/cold` 排除，fresh 安装里 17 条全悬空；现把这 16 份登记进 `paths.ENGINE_ARCHIVE_ASSETS`（`cold/…` 相对 archive 路径），其余 cold（旧全文、game-cognition、cold/references 历史副本、月度轮转块）仍属 state 不随包。②**边界返回形状统一**：`ledger_paths.conservation` 的两条早退分支原返回 5 元组、正常分支返回 4 元组，fresh 安装（bootstrap 只建账本骨架、无 `.governance-state.json`）按四元解包抛 `too many values to unpack`，被吞后 `P_resolvable=None`——边界态把判据变成盲点；现统一四元，fresh 实测 `P=17/17`。③**发布包增 K5 冷存判据**：`pack_audit` 在包副本里解暖层指针→冷存块，任一不命中即 EXIT=1；selftest 3 项含「删冷存即红」负例。④**WD-19 逐条定量纲**：27 条 `quantum=unknown` 按实现所测物理量改为结构 15 / 覆盖 6 / 消费 4 / 守恒 2，每条写 `quantum_by=author:R248` 判据理由，不用词表猜、不代判 META 真伪；WD-19 转 closed，evidence 锚点为文件内可核字面量 `author:R248`（首版写 `quantum_by:R248` 因非字面量被 `_verify_closed` 判红，已修）。⑤**回归链**：`negderived --scan` 89 判据 / 157 红形态（src_hash `fc1395abbbcee899`）→ `specimens --run` 全命中 → `mcp_server --selftest` 9/9 → `pack_audit --selftest` 3/3 → `install_hosts --apply/--verify` 三宿主 in-sync（artifact `b913c5647ff7`，184 文件）→ `pack --verify` 解包 184、回执 in-sync、未初始化 rc=2 err=0、bootstrap rc=0、初始化后 rc=0 err=0、hook 冒烟 rc=0/continue=True/INSTALLED=True → 全量门禁以 `archive/.gate-verdict.json` 为准。
+
+**N-236（R248）**：①「冷存」是层级位置，不是归属判据——问「它在哪一层」得不到答案，问「暖层是否真指向它、换成空会不会断掉渐进披露」才有。②判据返回形状是接口契约，不能随内部分支变长；边界态（未迁移/fresh）恰恰最需要判据，最容易因异常被吞成盲点。③`unknown` 不是不可判的同义词，而是「还没人按实现所测的量逐条说清」；把 27 条按结构/覆盖/消费/守恒分开后，JQ 的 unknown 归零不是放宽判据，是把裁定落到载体上。④证据锚点必须是文件里的字面量，「字段名+轮号」拼接出来的字符串不算证据。
+
+**M-157（R248）**：①`paths.ENGINE_ARCHIVE_ASSETS` 增 16 条 `cold/…` 知识正文，`pack.manifest` 派生命中后 `STATE_PATHS` 的 `archive/cold` 宽规则自动排除 engine 集，不产生双答案。②`ledger_paths.conservation` 两条早退分支改四元并在 detail 标明 fresh 骨架；`cognition_gate.capacity_metrics` 无需改调用即可在 fresh 态算出 `P`。③`pack_audit.py` 增 `_cold_resolve(root)` 与 K5（含 selftest 正负例），PKA guard/note 同步。④`archive/.criteria-index.json` 27 条 `quantum`/`quantum_by` 逐条落值；`archive/.warn-disposition.json` WD-19 转 `closed` 并附可核 evidence。
+
+**D-143（R248）**：①载体＝发布包载荷清单、`pack_audit` K5 及其 selftest、`ledger_paths.conservation` 返回形状、27 条 `quantum_by` 与 WD-19 处置册。②证据/实测：修复前 fresh 包 168 文件、cold 0、17 条暖层指针全悬空，`P_resolvable` 因解包异常为 null；修复后 184 文件（+16 冷知识）、cold 指针 17/17 可解析、P 20/20（归档 17/17 + 治理账本 3/3）、K5 selftest 正例命中负例判红、WD-19 由 debt 转 closed（closed 21→22、waived 21→20）。③改动：cold 知识入引擎载荷、守恒返回四元、K5 发布态判据、量纲逐条裁定。④层＝L2 工程执行（产生层：判据/清单/处置册改动，非下游补数）。
+
+**C-217（R248）**：①归属要看「缺了它会不会断掉判据/认知链」，不能看目录名——`archive/cold` 里既有引擎正文也有项目历史，一刀切必错一边。②异常路径与正常路径必须同一返回形状，fail-closed 要先保证判据能跑；被吞掉的异常不是没有异常。③发布验证必须覆盖「暖层摘要能否取回冷层正文」，否则 E1 渐进披露只剩上半截。④「不可机判」要拆成「机器无法代判真伪」与「人还没说清量纲」两类，前者挂账、后者可裁定；裁定须写进每条载体而不是汇总成一个数。
+
+**收口（R248）**：写账前回归收敛链见 R-222；全量门禁 **PASS 0 ERR / 0 WARN**（收据 `archive/.gate-verdict.json`，其时间晚于本账行，易变读数以文件为准）。边界：`INSTALLED` 仍是声明的不可检，发布版不能自检；包络仍未进门禁；认知工作台仅读态 CLI/MCP，UI 属取向留人裁；WD-21/22/32/37/38/39/40/41/42 在期未动；cold 中未被引用的历史文本仍属 state，不随包——不是漏打。
+
+
+## R249 满足关系收敛 · 发布链同源 · 0.1.9 发版
+
+**R-223（R249）**：①WD-38 关闭：`criteria_sv` 从"只有返回型归一 N"补出 `satisfies` 三态（sat / unsat / undetermined），判据未登记或观测为异常对象一律 undetermined，不把空 errors 与"判据没跑"混成一档；合成五例 + 索引逐条实跑（空 errors→sat、单条 error→unsat）接入 `index_audit.check_satisfaction_relation` 并由门禁消费，不可执行即 ERROR。②顺带修一个长期未执行的判据：`criteria_sv.extract` 把引擎根目录当文件 `io.open(ENG)`，CLI 一跑就 PermissionError；据 R45 分类学孤儿位反查才暴露。③S 维弱档由 10/29 降到 1/29：10 条靠入参判据在各自 docstring 写 `SCOPE:`，`extract` 读它并落 `scope_from=ast:declared`，不靠索引另填一份。④新判据登记时首版写 `universe.kind=derived`、`infra_by=author:R249`，门禁分别判"声明与实测 delegated 不符""infra 声明无载体"，改为实测 delegated 与 `scripts/index_audit.py:R249` 后归零——不是放宽判据。⑤发布链：三宿主副本从 12-11 的 155 文件过期状态重建为 184 文件；`build_plugin.py --check` 旧版只与自身 manifest 对账（自洽即 PASS），改为与当前 `pack.payload()` 逐文件核；`build()` 不再 `shutil.rmtree` 整目录，改为载荷覆盖写 + 载荷外逐个剔除（本次仅 2 个历史迁移器）。⑥npm selftest C4/C5 写死 5 工具、服务端已有 8 个读态工具，改为从 `TOOL_NAME_POLICY["canonical"]` 解析；解析失败即 FAIL。⑦版本号单一真相源：SKILL.md frontmatter `version: 0.1.9`，`pack._version()` 与 `mcp_server.SERVER_VERSION` 同读它，npm package.json/lock 同步 0.1.9。README 与 catalog 条目中"5 工具 / 53 WARN / 301·277 drifted"等过期陈述按实测改写。
+
+**N-237（R249）**：①"归一返回型"不等于"定义了满足关系"——V 维只说值长什么样，S/V 之外还缺一个 `实例 ⊨ 判据` 的三态关系；缺它时机器只能列 errors，不能说某实例是否满足。②"声明在场"与"判据能跑"是两件事：`criteria_sv --check` 从写出之日起就因把目录当文件而崩，门禁里只被当存在引用，直到分类学孤儿位把它逼出来。③判据的作用域应由判据自己在代码里声明，不能由索引代填；靠调用方传参的"射程=全集"若无载体，就是在场依赖。④发布物新鲜度不能由上次构建留下的清单自证——内部哈希一致与"是当前源"是两回事。⑤版本是跨宿主同一性的一部分：工具名禁前缀已同源，版本号也必须同源，否则同一交付物在不同入口报不同版本。
+
+**M-158（R249）**：①`criteria_sv.py` 增 `satisfies` / `selftest_satisfies` / `SCOPE:` docstring 读取，`extract` 读引擎侧 `cognition_gate.py` 而非目录；`check()` 增 satisfaction 自检与逐条实跑读数。②`index_audit.py` 增 `check_satisfaction_relation` 并进汇总，`archive/.criteria-index.json` 登记该判据、同步 10 条 `scope`。③`cognition_gate.py` 十处判据 docstring 补 `SCOPE:`。④`archive/.warn-disposition.json` WD-38 转 closed，evidence=`scripts/criteria_sv.py#satisfies`。⑤`scripts/mcp_server.py` `SERVER_VERSION` 由 SKILL.md frontmatter 派生。⑥`dist/npm-plugin/.../build_plugin.py` 构建改逐文件收敛、check 改与当前源包对账；`scripts/selftest.mjs` 工具数/名字从引擎源码派生；package.json/lock、README、catalog yml、PR-SUBMISSION.md 同步 8 工具与当前边界。⑦SKILL.md 增 `version: 0.1.9`。
+
+**D-144（R249）**：①载体＝`archive/.warn-disposition.json`（WD-38）、`criteria_sv.py`/`index_audit.py`/`cognition_gate.py` 源码、`.criteria-index.json` 登记、`dist/cognition-plugin-0.1.9.zip`、`dist/npm-plugin/.../coco_water-dsh-plugin-0.1.9.tgz`、三宿主安装回执。②实测：修复前 npm python 引擎 155 文件、`source_package=cognition-plugin-20261211.zip`、selftest 断言 5 工具而服务端 8 工具；`criteria_sv --check` 直接 PermissionError；WD-38 为 debt。修复后 negderived 90 判据 / 158 红形态（src_hash `1d709fde6408f550`）→ specimens 全命中 → MCP 9/9 → DSH 派生 184 文件（artifact `c57b633210ad`）→ 三宿主 in-sync 184 文件 → pack 解包 184、回执 in-sync、未初始化 rc=2/err=0、bootstrap rc=0、初始化后 rc=0/err=0、hook rc=0/continue/INSTALLED → npm build check 184 文件同源、selftest 6/6（8 工具）→ npm pack 199 文件 → 全量门禁 PASS 0 ERR / 0 WARN（closed 23 / waived 19 / obs 7）。③改动＝满足关系与作用域声明、判据登记、发布链同源与版本升级。④层＝L2 工程执行（产生层改动）；账本为 L3 登记，非代判。
+
+**C-218（R249）**：①"证据充分"不能替代"判据可执行"：一个从写出起就崩的判据，在仪表盘上仍显示为在场，只有让它被分类学消费才暴露。②机器不能替人做的裁定（候选链接、格命名）与机器还没定义的语义关系（⊨）必须分开；后者可以而且应该落进代码。③构建的自证必须指向当前源，不能指向自己上一次的快照；否则过期副本会一路绿灯到用户手里。④版本号、工具名、载荷清单都是跨宿主同一性的组成部分，任一处双源都会在实际分发中变成两个答案。
+
+**收口（R249）**：全量门禁 **PASS 0 ERR / 0 WARN**，收据以 `archive/.gate-verdict.json` 为准（本账行写入后会刷新，易变读数以文件为准）。已发本地发布物：`dist/cognition-plugin-0.1.9.zip`（184 文件）与 `dist/npm-plugin/software-engineering-cognition/coco_water-dsh-plugin-0.1.9.tgz`（199 文件）。边界：`INSTALLED` 发布版仍不可自检；npm registry / GitHub 发布需凭据（`npm whoami` 返回 ENEEDAUTH），本轮只产本地可核发布物；包络已由 install_hosts/receipt 守但尚未单独进门禁主表；WD-21/22/32/37/39/40/41/42 仍在期；未被引用的 cold 历史文本仍属 state 不随包；多用户协议层与 UI 工作台仍属未建/人裁。
+
+
+## R250 挂账收敛 · 判据读对载体 · 开发根迁移作用域修复 · 0.1.10 发版
+
+**R-224（R250）**：五项实跑。①**盘点规划全集**：`archive/governance/task-queue.json` 22 项全部 verified=complete（R225 三证+R228+R229），无遗留规划；剩余全集＝挂账册 closed 23/waived 11/debt 8/obs 6 + 联合评审未收敛边界。②**8 条 debt 逐条裁定可机修性**：WD-21/22/32/37/39/40/41 经核验为真缺口或人裁（候选链接/格命名/升层查重律 A5 仍 candidate 2/3、¬∧∨∀ 算子集确未独立、LC 71 条 rule/gate 声明代码里无同名判据），保持 debt 且理由成立；WD-42 裁定为**可机修的识别层欠账**。③**WD-42 根因**：R213 判「元层 95%>70%＝向内坍缩」建立在只读 `.criteria-index.json` 上，而真正的域层判据在 `archive/.closure-domains.json`（delivery 12/prd 28/bid 13/topology 11 共 64 条，30 MACHINE 带正负 probe，由 closure_gate.py 执行并挂载 cognition_gate.check_closure_domains:5558）——DG 判据读错载体（R245 同族），把「域层判据在另一处」误报成「零域层/坍缩」。修 `index_audit.domain_ratio` 纳入第二载体 + `selftest_dg` 判别力三态；修复后域层 68（索引 4+closure 64）/元层 86＝56%，DG 由「有提示」转「通过」。④**closure_gate 委托解析失效**：`--selftest` 70 断言 fail 1（源树真实委托目标判 unverifiable）；根因是开发根外置到 `D:/pythonWorkSpace` 后 `ENGINE_ROOT.parent` 下无兄弟插件（真身在 `~/.workbuddy/skills`）——开发根迁移丢失的不是 cold 正文（R248 已修）而是「位置假设」。修 `_resolve_target/_has_peers` 收敛到 `peers.locate` 单一出口（sibling→host→env），并加可注入 `_peer_locate` 让 selftest 三态判别力不依赖机器真实布局；70/70 通过。⑤**AD-1 回归**：selftest 初版用 `"D%d" % i` / `"check_" + str(i)` 合成 id，被寻址律（序号当身份）判红；改语义化 id 后归零。⑥**回归链**：negderived 90 判据/158 形态（src_hash `835c34443dad1a0e`）→ specimens 全命中（含 SP-CLG-BADTARGET 覆盖委托负例）→ mcp 9/9 → DSH 派生 184 文件（artifact `9095480bd654`）→ 三宿主 in-sync → pack 0.1.10 解包 184、未初始化 rc=2/err=0、bootstrap rc=0、初始化后 rc=0/err=0、hook 冒烟 rc=0/continue/INSTALLED → npm build check 184 同源 + selftest 6/6（8 工具）+ tgz 199 文件 → 全量门禁 **PASS 0 ERR / 0 WARN**（收据 `PASS@f3662213`，191 源；closed 24 / waived 18 / obs 6）。
+
+**N-238（R250）**：①「挂账」与「不处置」的差别不在时间，在**处置动作是否留下机器可核痕迹**；8 条 debt 里 7 条理由成立、1 条（WD-42）其实是事实前提错误，逐条核验才能分开。②「元层占比过高＝向内坍缩」这个诊断本身也可能是**判据读错载体**——域层判据不在索引里不等于不存在；R245「判据要读对它该读的位置」在本轮第三次复现（cold 载荷、scope 归属、DG 载体）。③开发根外置会同时丢两类认知：正文（cold，R248 已修）与**位置解析假设**（委托目标，本轮修）——后者更隐蔽，因为它让判据在源树形态下静默失明而不是报错。④判据自检的判别力必须**不依赖机器真实布局**：注入恒 absent 的 peer 解析来测隔离三态，比改一个全局路径更可靠；顺带发现自造样本 id 也会触发 AD-1 序号当身份——判据对自己产出的合成数据同样生效。⑤A11 实践：WD-42 更正的是事实前提（判据是否存在），不是推翻「取向裁定」，因此 compliant；取向层（要不要更多域层判据）仍属人裁，机器只纠正读数。
+
+**M-159（R250）**：①`scripts/index_audit.py` 抽 `domain_ratio` 纯函数＋`selftest_dg`＋`_closure_domain_items` 第二载体，`check_domain_meta_ratio` 复用纯函数消双源，main 加 `--selftest`。②`scripts/closure_gate.py` 引入 `peers` 出口＋可注入 `_peer_locate`，`_resolve_target/_has_peers` 收敛，selftest 隔离用例注入恒 absent。③`archive/.warn-disposition.json` WD-42 转 closed，evidence=`scripts/index_audit.py#_closure_domain_items`，basis=A11。④版本单源 0.1.10：SKILL.md frontmatter 升级，pack._version()/mcp_server.SERVER_VERSION 自动派生，npm package.json/lock 手工同步，catalog PR 陈述更新。
+
+**D-145（R250）**：①载体＝`index_audit.py`/`closure_gate.py` 源码、`.warn-disposition.json`（WD-42）、`SKILL.md` 版本行、`.criteria-index.json`（未改，域层判据在 closure-domains）、`dist/cognition-plugin-0.1.10.zip`、`coco_water-dsh-plugin-0.1.10.tgz`、三宿主回执。②实测：修复前 DG「有提示·元层 96%」、closure_gate selftest 70 断言 fail 1、pack 初始化后 rc=1/err=1（AD-1 回归）、门门禁 3 ERR/2 WARN（DS/PORT/红形态陈旧）；修复后 DG「通过·56%」、closure_gate 70/70、index_audit selftest PASS、pack rc=0/err=0、全量门禁 PASS 0/0。③改动＝DG 双载体+判别力自检、委托解析收敛到 peers、AD-1 语义 id、WD-42 闭合、版本 0.1.10。④层＝L2 工程执行（产生层：判据/清单/处置册改动）；账本为 L3 登记，非代判。
+
+**C-219（R250）**：①「系统向内坍缩」这种结构性诊断必须由**完整载体集**支撑；只读一处载体就下结论，诊断本身可能就是缺陷。②迁移不只搬文件，还要搬「到哪儿找」的知识；位置假设散落在各判据里，比正文更难清点。③判据的负例/自检要用可注入依赖构造，别用真实文件系统状态——否则自检结果随机器环境漂移，判别力不可复核。④closed 的 evidence 必须是文件内字面量（`_verify_closed` 已守），本轮 WD-42 锚点 `scripts/index_audit.py#_closure_domain_items` 逐字命中。
+
+**收口（R250）**：全量门禁 **PASS 0 ERR / 0 WARN**（收据以 `archive/.gate-verdict.json` 为准，本账行写入后会刷新，易变读数以文件为准）。本地发布物：`dist/cognition-plugin-0.1.10.zip`（184 文件）与 `dist/npm-plugin/.../coco_water-dsh-plugin-0.1.10.tgz`（199 文件）。边界：npm registry/GitHub 未实际发布（`npm whoami` ENEEDAUTH，凭据为 agent 不可自取的密钥，非延后）；`INSTALLED` 发布版不可自检；WD-21/22/32/37/39/40/41/42 仍在期（7 条真缺口/人裁，理由逐条成立）；未被引用的 cold 历史文本仍属 state；多用户协议层与 UI 工作台属未建/人裁。
+
+
+
+**N-239（R251）**：①新增可执行判据：授权触发器 `spiral_run.py` 必须在解析后的状态根上运行，而非脚本所在的引擎目录（`ENG`）。判例＝R244/R245 的 `paths.state_root()` 单源解析（`hook_adapter`/`harvest`/`gap_probe`/`install_hosts` 已遵循）；本轮把该判例补到唯一遗漏的 straggler 上。②判据形态：安装镜像无状态，`ENG≠STATE` 时若仍以 `ENG` 读 `specimens-state/授权/收据`，产出的是假 RV-M0 error 并让 `--selftest` 直接崩溃——这是"判据读错载体"（R245 母题）在触发器上的第 N 次复现，非环境问题。
+
+
+
+**M-160（R251）**：①修 `scripts/spiral_run.py` 产生层：模块级解析 `STATE, STATE_BASIS = paths.state_root(ENG)`；`AUTH/VERDICT/REPORT` 改从 `STATE` 读；`mechanical_review` 的 `verdict.probe(at=state_root)` 显式传状态根，消除"派生产物从 state 读、收据从 eng 读"的双源；6 处 `mechanical_review(ENG)→(STATE)`、selftest 拓扑路径同步；gate 调用补 `--state STATE`。②镜像安装点用 `install_receipt` 的字节回流语义最小同步该文件（创作层→安装点，非手改派生产物）。③源仓与镜像 hash 一致 `6eb3d4a7…`。
+
+
+
+**D-146（R251）**：①**缺陷载体**＝`scripts/spiral_run.py` 模块级 `ENG=_ENGINE_ROOT` 与 6 处 `mechanical_review(ENG)`、`AUTH/VERDICT/REPORT`；判据测的是"机械审视能否在当前磁盘状态复算候选"，实际测的是"脚本所在目录的资产"，缺陷量＝安装镜像无状态时假 RV-M0 error + selftest 崩溃。②**证据载体**＝本轮实测可复现：从镜像跑 observe 报 RV-M0（FileNotFoundError）、`--selftest` 崩；从源仓跑 RV-M0 消失、27/27；两处样本对照坐实是绑定缺陷而非环境。③**修复**＝改产生层为 `ENG`/`STATE` 双作用域，补 `paths.state_root` 解析与 `verdict.probe(at=state_root)`，镜像字节回流同文件；非实例补丁。④**层**＝L2 工程执行（判据实现载体改动），账本 L3 登记非代判。⑤消融对象＝"RV-M0 是环境阻断、不是缺陷"的误判，被证伪实验当场消融。
+
+
+
+**C-220（R251）**：①修正认知："全量门禁 rc" 与 "机械审视候选" 是两个独立量，不可用一个的绿掩盖另一个的红。②修正："不发包"边界下，DS stale（源前进、派生未跟）是真实未收敛项，不得通过伪造安装回执或跳过检查消警；gate 从源仓正确运行只剩 DS stale 1 条真错，其余 6 条 WD 假阳性来自 `cognition_gate.py` 自身 ENG 绑定（镜像当引擎根），影响面大、未在无人值守下擅自扩大修复范围。③任何"已修复"须本轮磁盘证据：selftest 27/27、hash 一致、RV-M0 差集消失均有实跑凭据。
+
+
+
+**R-225（R251）**：①反馈回流产生层：改的是 `scripts/spiral_run.py`（产生层），派生产物（`.neg-forms/.specimens/.cognition-topology`）只经正规入口重建，未手改。②诚实边界：`semantic_review=NOT_PERFORMED`、`external_actions=NONE`，本宿主补做的语义审视不冒充脚本自证。③失败回流：首次从镜像跑 `--selftest` 崩溃（FileNotFoundError 授权文件）被保留为根因证据，不是被抹掉的中间失败。
+
+## R252 认知登记（第35-36轮实证回填 · G2 载体错配修复）
+
+**N-240（R252）**：①新增可机检判据三件套——`narrate_criteria.json`（narrate.md §四 六门禁判据真源，阈值零硬编码）+ `narrate_gate.py`（写后守卫，G3/G6 各自真源正则，10 负例）+ `narrate_prompt_counter.py`（E2-b 跨轮可算计数，委托 xdomain 不重实现匹配，7 负例）。②新增架构质量评价维度：essence_contract 展示层一致性（guard 须从判定状态派生，不得硬编码 EXIT=1）。载体＝项目层脚本（不进插件目录）+ 插件 scripts/essence_contract.py；机检＝narrate_gate 10/10、counter 7/7、essence selftest 9/9。
+
+**D-147（R252）**：①**缺陷载体**＝`scripts/essence_contract.py` 三处 `rows.append` 的 `guard` 字段为硬编码常量 `"EXIT=1（...）"`，无条件拼在每一行；②判据测的是"每条体检是否满足契约"，实际展示的是"每行 EXIT=1"，缺陷量＝通过行也挂 EXIT=1，输出自相矛盾（恒真展示字段，软件质量"输出一致性/可理解性"缺陷），判据本体（ok 由 errs 决定）未坏；③**证据载体**＝修复前 audit 九行全挂 `EXIT=1（缺定义/载体不可解析）` 而总判定 PASS，自相矛盾可复现；④**修复**＝改为从判定状态派生 `EXIT=0（已满足）`/`EXIT=1（...）`，加 2 负例（缺口行 EXIT=1、通过行 EXIT=0），selftest 9/9，两副本字节回流同哈希；⑤**层**＝L2 判据实现载体（展示层），非实例补丁。消融＝回退硬编码即判红（负例 1b）。
+另：第35轮回填 D 类三处——`self_awareness.py` selftest 写死宿主绝对路径（H1）→ ledger_paths 可注入根 + SKIP 三态；`seed_writing_domain_mechanisms.py` MM-15/16 填项目产物名致 6 条悬空→检索轴 cell + 域外零成员；narrate G3/G6 判据量错位→各自真源正则。
+
+**C-221（R252）**：①修正"登记载体"认知：改 skill 自身产物须登 skill 权威账本，写项目 hook state 不算登记——G2 判据量是"账本链锚 at vs 产物 mtime"，非"某处有无声明"；第35轮把五类记进 hook state 是载体错配，故本轮经正规入口回填。②修正 essence_contract 展示语义：guard 是"该行判据结论"不是"全局退出码"，须随 doc 派生。③(JR 每轮) 对表 bid-tech-proposal 18/19/20/22/23：四层归层模型（L0 元律/L1 规律/L2 参数/L3 实例）、认知准入 ρ 向量、螺旋 S9 三问与本插件五类生长 N/M/D/C/R 同构，不重复造轮子；三清单机检＝重复 0/缺失 0 FAIL（2 WARN 存量 LC 欠账）/矛盾 chain_bad 0。
+
+**R-226（R252）**：①声明级→机械守卫回流产生层：narrate.md §四人工表格→`narrate_criteria.json`+`narrate_gate.py`，同一样本复验 6/6；追问计数回流 hook state 可复算。②G2 修复回流权威账本：五类从项目 hook state 迁回 skill 三本台账，链锚前进；同一样本（gap_probe）复验须 G2 消失。③essence_contract guard 修复从产生层脚本改，两副本同源，非结局实例补丁。
+
+## R253 认知登记（第37轮 · JR入口校验 + evidence作用域）
+
+**D-148（R253）**：①**缺陷载体**＝`scripts/ledger_append.py` 的 append() 对 joint-reviews.md 无内容校验（对比 D 类有 check_attribution 入口强制），`scripts/cognition_gate.py` 的 `_verify_closed` 用 `Path(ENG)/evidence` 硬编码引擎根；②判据测的是"JR 三问齐全/closed 证据可核"，实际测的是"JR 块写进去就算数/证据在引擎根下"，缺陷量＝JR-158 缺「螺旋判定」跨轮才报 E3、三条 state 证据在装机副本 C 上永久误判不可核；③**证据载体**＝gate 实跑 E3 + E4-E7；两源对账证实 .budget-ledger.jsonl/state.json/.method-baseline.json 仅在 D 源存在且锚点命中，C 源无；④**修复**＝ledger_append.check_jr_blocks 委托 cognition_gate.check_joint_reviews（单一真源，零双源），写入口缺 token 拒写；_verify_closed 改 paths.get 按作用域解析，state 证据从状态根读；⑤**层**＝L2 判据实现载体（写入口/证据解析），非实例补丁。消融＝删 check_jr_blocks 挂载即放缺 token 块入库、回退 Path(ENG) 即 E4-E7 复现。
+
+**C-222（R253）**：①修正"登记入口只管鉴权与号码外键"认知——内容齐全性也须入口强制（与 D 类归因四要素对称），事后 gate 抽查=在场依赖；②修正"证据路径=引擎根相对路径"认知——evidence 的作用域由 paths.scope_of 唯一决定，state 类从状态根解析，硬编码 ENG 是 A2 载体在场消费边缺失在证据维度的复现；③三问齐全性校验委托既有 gate 判据，不本地重实现 token 表与三问计数（避免判据双源）。
+
+**R-227（R253）**：①入口校验回流产生层：ledger_append.append 挂 check_jr_blocks，同一样本（缺 token 块）复验入口即拒；②证据解析回流产生层：_verify_closed 走 paths.get，同一样本（D源 state 证据）复验由红转可核、真缺路径仍判红；③改判据源码触发红形态清单 src_hash 失效，须走 negderived --scan 正规重扫（派生跟源，非手改）。
+
+## R254 认知登记（第38轮 · JR Xn-E 补正闭环 + 裁定收束）
+
+**N-241（R254）**：新增判据 `cognition_gate.jr_errata_ok(text, base_id)`——JR 维度的 Xn-E 补正块有效性判定。三条件：补正块真实存在、自身通过全部 JR 结构校验（语义 token 锚标题 + 三问 3 标记 + 未收敛判定）、显式 `补正 base_id`（负向不许 -E，防 JR-900 子串伪装）。check_joint_reviews 对"非补正块且有有效补正"跳过结构校验，补正块自身仍全量校验（防合法假证）。负例 4/4：孤立缺 token 红、齐全补正绿、补正缺 token 红、悬空补正红。
+
+**M-161（R254）**：迁移/推广律——contradictions 的 Xn-E 补正、rulings 的 superseded_by、JR 归档指针三处已用"不改原块、追加显式补正覆盖缺陷"消融 append-only 与闭环的冲突，R37 漏接 JR token 维度。本轮把该律迁移到 JR 维度：同一结构（补正块须自身齐 + 显式指向 + 原文不改），不新造机制。母题＝"历史不可变 × 缺陷必闭环"的第三条原则，反复出现于归因越界（Xn-E）、裁定推翻（superseded）、冷存归档（JR 指针）、token 缺失（本轮 JR-E）。
+
+**D-149（R254）**：①**缺陷载体**＝R37 的 cognition_review_37.reason 与审视文档"append-only 不改写旧行，消除须走 rotate_archive 容量轮转 MANUAL"；②判据测的是"JR 块三问齐全"，实际测的是"历史块能否被改写"，缺陷量＝把可自决的补正通道误判为需人裁的容量策略，制造永久挂账（伪阻断 D4/D6）；③**证据载体**＝gate E2/E3 JR-158 缺 token 跨两处（主仓+PORT），且三处既有补正机制可查；④**修复**＝补 jr_errata_ok 判据 + JR-158-E 补正块，真实文本复验 JR-158 相关错误 1→0、总错误 1→0；⑤**层**＝L2 判据实现载体，非实例补丁。消融＝删 jr_errata_ok 挂载即 E2/E3 复现。
+
+**C-223（R254）**：①修正"append-only 与缺陷闭环互斥"的错误认知——二者不互斥，补正块是第三条原则（原文不动 + 显式补正 + 补正自身齐全），与 Xn-E/superseded/归档指针同构；②修正"挂账=如实不造假达标"的误用——挂账是暂存不是免处置，真裁定须收束成提问、可自决项须当场做掉，永久挂账即伪阻断；③裁定收束原则：先判性质（策略参数/资源偏好才人裁；机械格式/正规入口/既有律推广均自决），真裁定一次性提问，其余收束裁定。
+
+**R-228（R254）**：①补正判据回流产生层：jr_errata_ok 挂载 check_joint_reviews，同一样本（JR-158 真实文本 + JR-158-E）复验由红转绿、真缺 token 仍红；②裁定收束回流：DS 过期走 dsh_skill_adapter 正规重装、缺口镜像项核实已由 R245 修复、容量轮转保留期收束为一次性提问；③本轮一次走完"改判据→登账推进链锚"，不复 R37 登账后再改产物致 G2 复发的时序错。
+
+## R256 认知登记（第39轮 · 合法闭环检索 + pending-rule 兑现执行器）
+
+**N-243（R256）**：新增判据/执行器 `scripts/rule_redemption.py`——pending-rule 兑现执行器。三条件：①映射从权威源派生（ratified族→method锚点、unmapped族→waive、C键→increment裁定），不猜族名；②**替换** pending-rule 指针而非追加（apply_landing 只追加故 H7 不降）；③目标过 cogledger.resolve + 顶层 due 双写 + 幂等 + dry-run + H7 守恒断言。负例 6/6：追加不兑现/替换守恒/幂等/unmapped转waive/无目标留pending/不可解析拒写。新增机制族 MM-17「补正覆盖」（格 LEDGER×COVER，成员 check_joint_reviews + ledger_append#check_jr_blocks）+ 5 条真值 case。
+
+**M-163（R256）**：迁移/推广律——"历史不可变 × 缺陷必闭环"的第三通路（不改原块、追加显式补正覆盖）已在三处实现（Xn-E / superseded_by / JR归档冷存指针），R37 漏接 JR 维度（R38 补）、R39 补检索登记。本轮把两次顿悟识别为同一检测：**守恒对账 + 落位语义分离**（读实现代码与读判据对同一字段的语义差），从 JR-158（append-only vs 闭环）迁移到 apply_landing（status=landed vs pending 未删）。母题＝M1 量错位 + MM-13 双表征互证。
+
+**D-151（R256）**：①**缺陷载体1**＝`.mechanism-map.json` 无"补正覆盖"族 + `jr_errata_ok` docstring 的洞察只在注释不在索引 → 检索"补正块"0 命中，JR-158 被误判只能容量轮转 MANUAL（R37）；②**缺陷载体2**＝`harvest.apply_landing` 追加不替换 + `_pending_rules` 只认 pending 前缀 → G8 165 条 H7 长期不降，被读成"须逐条人工语义"；③判据测的是"status 是否 landed/pending 是否存在"，实际缺陷是"pending 是否被真实载体替换"，缺陷量＝落位≠兑现；④**修复**＝MM-17 检索登记 + rule_redemption 替换执行器，实测 H7 165→10、H1 158→3（真实下降）；⑤**层**＝L2 机制索引 + L2 执行器，非实例补丁。消融＝删 MM-17 则"补正块"检索复归 0 命中；删 rule_redemption 则 H7 停 165。
+
+**C-225（R256）**：①修正"156 条须逐条人工语义"的错误认知——表象是语义，根因是缺兑现执行器；②修正"顿悟不可提炼"——它是可复算的守恒对账检测，已固化为负例断言 + 机制族；③修正"挂账=留着不管"——10 条 C 键保留 pending 但附可执行建律计划（判据量逐条写明），61 条 unmapped 转带期限 waive（R174 裁定方向），均非永久不处置；④裁定收束：真裁定（建律内容真伪、容量保留期）不代做，可自决项（检索登记/执行器/映射/waive 处置）当场做掉。
+
+**R-230（R256）**：①补正判据回流产生层：rule_redemption 经 registry --add-writer 登记为 harvest-queue 合法写入器，MM-17 经 registry --add-family 入口登记，真值 case/neg-forms 正规重扫；②执行中被自身门禁抓出三缺陷并修（SS 作用域用 paths.get、61 条 waive 补顶层 due、写入器申报），fail-closed 有效；③产物先落、登账最后走，一次走完避免 G2；④DS/C 镜像正规重装（artifact ae9250d38355）。
+
+## R258 认知登记（第40轮 · 兑现完整性审计 + 假闭环回退 + 顿悟机制提炼）
+
+**N-245（R258）**：新增判据 `scripts/redemption_integrity.py#check_redemption`（cell LEDGER×COVER，接入 gate 主流程）。三判据：①币种守恒——`machine:rule_redemption` 产出 status=landed 却只有 doc:/skill: 无 rule:/sample: 即判"欠提级还落位"；②裁定权威——waive 理由引用 R\d+ 必须在 .rulings.json 存在且格式为 RUL-\d+，轮次号不能冒充裁定号；③语义承载——同一 doc 锚点被 >6 条机器落位共用即判批量套锚点。判别力自证 6/6（含 3 条不误报反例）。新增逆操作 `scripts/undo_redemption.py`（精确撤销机器兑现，自证 5/5，幂等）。
+
+**M-165（R258）**：迁移/推广律——顿悟＝量纲分离 + 双源对账 + 语义承载三检测的合取，不是灵感。第39轮"append-only 冲突虚假"与本轮"巨大闭环是假的"是同一检测两次触发。推广为通用排查式：**任何兑现/落位/提级动作都查"承诺与兑付同币种、依据权威、落点真承载"**，写成纯函数 + 判别力用例，不依赖记忆复现。母题＝M1 量错位（落位≠提级）+ MM-05 复述漂移（声明≠机检）+ MM-13 双表征互证。
+
+**D-153（R258）**：缺陷载体＝第39轮 `rule_redemption.py` 把 155 条 pending-rule 批量兑付为 doc: 泛化锚点（判据形态族 47 条全落 #M1）/ R174 虚构 waive（R174 是轮次号非裁定号，权威表无此号）。缺陷量＝H1/H7 靠改 status + 套锚点下降 155，而 promoted 8→8、H2 欠账 5→5 纹丝不动——认知一条没被提炼成律。层＝L2 执行器误用真机制做假兑现，非缺判据本身。消融＝删三判据则假兑现复发无门禁；**实测**证据：喂含假兑现备份报红 159 / 干净队列 0 红，证明判据有判别力。
+
+**C-227（R258）**：①诚实裁定——用户直觉属实，第39轮"机制真、实例假"：机制层（执行器守恒/幂等、MM-17 检索、gate 抓 3 缺陷）真实保留，实例层 155 条是形式兑现，撤销而非辩护；②"闭环"重定义——数字下降必须与提级同币种才算闭环，H1/H7 与 promoted 脱钩即假；③回退＝undo_redemption 精确撤销 155 条（只动 machine:rule_redemption 标记，C 键 10 条真边界与存量落位不碰），H7 回 165/H1 回 158（诚实起点）；④真裁定不代做——165 条建律内容真伪属 R2 人判，语义承载判据只是机械代理（一锚多义），不冒充真语义理解。
+
+**R-232（R258）**：①补正判据回流产生层——check_redemption 经 registry --add-criterion 登记、universe 声明经 scope_check --sync 从实测派生（不手填避免复述漂移）、neg-forms 正规重扫、DS/C 镜像正规重装；②执行中被 gate 自身抓出并修 4 缺陷（中文边界正则漏匹配、币种判据不自足、辅助 check_* 被 CT 误扫、universe 声明 declared≠实测 derived），fail-closed 有效；③产物先落登账最后走，无 G2；④终验 gate PASS@cc50d2f7（195 源 0 error）、selftest 6/6+5/5、反向验证 159/0、SC OK 92/ERROR 0。
+
+## R260 认知登记（第41轮 · 养律机制 + H7实降 + 元机制完善）
+
+**N-247（R260）**：新增养律执行器 `scripts/law_cultivation.py`（law 源对账/impl 委托 registry 硬校验/≥2强特征词唯一命中回填/守恒/幂等/dry-run，判别力自证 10/10）；新增权威律清单 `archive/.law-cultivation-map.json`（manual 人工权威源，13条律 law 逐字摘自 references/28 与 references/44，记 source_anchor）；新增逐族归纳队列 `archive/governance/law-cultivation-backlog-R41.json`（剩余145条按族给下一批方向）。新增检测判据 `check_cultivation`（C1空壳律/C2伪证据/C3批量哨兵，合入 check_redemption 单一入口，自证10/10）。
+
+**M-167（R260）**：迁移/推广律——H1/H7 的"待建律"不等于"认知不可提炼"：本轮实测 158 条 H1 中 154 条自带可判定结构、13 条已正式化律躺在 references/28、44 却没进 .rules.json。推广律：**认知体系的欠账先查"已提炼未建载体"，再查"未提炼"**——前者是养律可执行动作，后者才需逐族归纳。承接 H-0476/H-0477（正向落位不可自动、反向回填可机检、LLM 输出禁作门禁）、H-0687（逐族语义归纳、禁机械批量替换 landing）、A3 生长出口"复用≥3次转正"。母题＝M1 量错位（落位≠提级）在第39轮回退后的正解：不造假、不推脱，把已提炼的律建成载体。
+
+**D-155（R260）**：缺陷载体＝第40轮回退后停在"165条属R2人判、机器不代做"即收手，把未知推回用户。缺陷量＝H1=158⊂H7=165 全是 pending-rule，154条自带可判定结构，13条正式律未建载体却未登记——欠的是养律机制不是人判。层＝L2 收到 unknown 就退回人判，未先查"已提炼未建载体"，非缺判据本身。修复＝新增 law_cultivation 养律执行器，登记13条正式律 + ≥2强特征唯一命中回填13条。**实测**证据：promoted 8→21、H1 158→145、H7 165→152，13条 rule 全部 resolve=OK，与回填数守恒。消融＝不放宽强特征双词判据（实测放宽后"实测/余"单词套章＝第39轮同型，dry-run 当场拦截并收紧）。
+
+**C-229（R260）**：①诚实裁定——用户批评成立，回退后停在人判边界＝抗拒未知；改用收束把未知具象化：13条正式律建载体 + 逐条可溯源回填；②不造假——law 逐字取自已签字文档（非临场生成）、impl 经 registry 硬校验、归属须≥2律特有强特征词且唯一命中，单词命中不回填；③不推脱——剩余145条不写"人判边界"，落逐族归纳队列（判据形态42/未归类60/作用域19等，附高频主题方向）；④边界——13条律非本轮新造，剩余145条真实归纳仍需逐族语义劳动，本轮把未知变成可执行队列而非假装清零；specimens 长时窗口如实标注不冒充通过。
+
+**R-234（R260）**：①补正回流产生层——13律经 registry --add-rule 正规登记、律清单经 set_store 登记为 manual 权威源（声明 manual_by）、执行器经 registry --add-writer 申报、养律执行器与判据经 neg-forms 重扫 + DS/C 镜像正规重装；②执行中被自身门禁抓出并修 4 缺陷（law被改写与源脱钩/对账截在标记中间/单词套章/新增权威源无写入器与CT误扫），fail-closed 有效；③产物先落、登账最后走，无 G2；④终验 gate PASS@681655c5（197源 0error），两套判据各 10/10，养律13条 rule 全 resolve=OK，DS verify PASS、C镜像 in-sync。
+
+## R261 认知登记（第42轮 · 元机制提炼 + 养律择胜 + 哨兵精化）
+
+**N-248（R261）**：新增元机制扫描器 `scripts/meta_gap.py`——把"发现缺失机制"从偶发顿悟变成可复算定期扫描：历史真值认知词（R38–R41 审视文档/memory 真值）回测 xdomain 检索，mode∈{heuristic,none} 或 0 命中报匿名认知 WARN，判别力退化（恒真/恒假摆设）报 ERROR，selftest 7/7。新增 `registry.add_aliases`（既有族补别名的唯一写入口：族存在/检索键唯一/幂等/必给理由留痕），登记为 mechanism-map 合法写入器，给 MM-10 补6别名（收束未知/具象化未知等）。新增 `law_cultivation --repair-evidence` 幂等补写 evidence.margin。新增 R-RULE-17「裁定受认知约束律」（A11，law 逐字取自 references/28，impl 真实）。
+
+**M-168（R261）**：迁移/推广律——辨析出两层认知机制：①认知机制（MM-NN 族，解决某类问题的可迁移方法）；②认知机制的元机制（meta_gap，检测哪些实践认知还没长成可检索机制）。R38–R41 四次顿悟全是"人先质疑、后顿悟"，根因＝机制生产（写执行器/判据）与机制登记（检索承接）之间无门禁对账，机制是"哑"的。推广律：**认知沉淀的闭环不只看"机制有没有产出"，还要看"机制生产是否回流检索索引"**——元机制就是把这条回流做成可回测判据。承接 H-0476/H-0477（反向回填可机检）、MM-07（匿名机制＝跨域去重失效）、MM-13（双表征互证）、xdomain R160（噪声命中挤掉正确项）。
+
+**D-156（R261）**：缺陷载体＝两层。其一，meta 层缺"新实践认知是否被机制承接"的检测——实测 R41「收束未知·具象化」检索 heuristic 0 命中，R38–R40 已沉淀认知却 alias 强命中，说明扫描器有判别力但从未被接进门禁。其二，养律归属算法 `_assign`"任一歧义即跳过"产生假阴性——H-0419 命中 M1「对齐+物理量」2词，却因同时提「阈值」「fail-closed」各1词被判 ambiguous 漏掉（xdomain R160 同型）。层＝L2 机制回流无门禁 + 归属算法把噪声命中当真歧义，非缺判据本身。修复＝新增 meta_gap 接 gate fail-closed + registry.add_aliases 补盲区 + `_assign` 改按命中强度择胜（胜者≥2词且 margin≥1，平局不回填）。**实测**证据：R41 认知从 heuristic 0 命中→alias 命中 MM-10；promoted 21→33、H1 145→133、H7 152→140、rules 16→17，12条全部 margin≥1 且 rule 可解析守恒。消融＝selftest 覆盖恒真/恒假摆设、平局不回填、强度择胜消假阴性，防套章底线不放松。
+
+**C-230（R261）**：①诚实裁定——用户问"关键认知能批量找到机制吗"，答能：把顿悟固化为真值回测扫描器，不靠人记得；②不造假——补别名走 registry 唯一入口（非手改 authoritative JSON）、养律 law 逐字取自已签字文档、margin 落盘可复算；③全力推进——再养12条真提级 + 精化检测元机制（哨兵从数量判据改为同质性判据）；④边界——元机制只做 MACHINE 级召回对账，升格属 R2 人判；"检索0命中"≠"机制不存在"故报 WARN 不报 ERROR；剩余 H1 133 条仍需逐族归纳，本轮不伪造建律；specimens 长时窗口如实标注。
+
+**R-235（R261）**：①补正回流产生层——meta_gap 判据经 registry --add-criterion 登记、add_aliases 经 --add-writer 申报、养律执行器变更经 neg-forms 重扫 + scope_check --sync + DS/C 镜像正规重装；②执行中被自身门禁抓出并修 5 缺陷（selftest 未隔离真实基准/判别力用族在场误判/scan解包顺序反/evidence漏margin/哨兵数量误报套章）逐项修复，fail-closed 有效；③产物先落、登账最后走，无 G2；④终验 gate PASS@2cf3ad99（198源 0error，4warning 全存量观测面），三套判据 selftest 全绿，DS verify PASS、C 镜像 in-sync（artifact 449960c79f91）。
+
+**N-249（R262）**：新增 `scripts/semantic_alignment.py` 与权威 `archive/.law-semantic-map.json`：14 条律的结构化认知签名（S/O/R/V、七类关系、四种算子、强特征词均锚到源文档，45+ 别名锚到机制族或实践认知原文），`align()` 按 O/R/V 三槽齐备＋算子线索＋负例否决＋margin≥1 择胜；`audit_alignment()` 接 meta_gap 与 gate，固定真值回测防退化。新增 `archive/governance/cognitive-alignment-disposition-R43.json`：137 条剩余 pending 逐条带原因/域/下一步/期限，3 组 ≥3 次复现候选律标注 candidate_not_ratified。`redemption_integrity` 新增批量哨兵复核执行器（`cultivation-bulk-review-R43.json` 集合哈希绑定），补 A7「检测器无执行器」缺口。
+
+**M-169（R262）**：迁移律——「语义」不是字符串相似度，而是「一条律在什么 J 结构下可被证伪」。LLM/embedding 只做候选召回（提案器），权威判据必须是可复算的结构证据；认知对齐＝把认知文本投影到 J=<S,O,R,V>、匹配递归/遍历/循环/复合算子、再由强证据择胜，与 references/45 的算子层直接挂接。推广到跨宿主：同一套签名可在无大模型环境运行，避免把语义能力绑死在外部模型上。承接 H-0302/H-0595（判据量对齐缺陷量）、MM-06（射程声明）、MM-10（声明未消费）与 xdomain R160（噪声命中挤掉正确项）。
+
+**D-157（R262）**：缺陷载体＝归属判据量错配。词表命中数（泛词与强特征等权）冒充「认知与律同源」的缺陷量，导致真同源认知 140 条实测回填 0；放宽阈值又会重演第39轮批量套章。层＝L2 判据量纲错配（M1 实例）＋L2 检测器无执行器（A7 实例），非缺数据。修复＝结构化 J 对齐签名 + 别名出处校验 + 负例否决 + margin 择胜，批量哨兵补集合哈希绑定的复核执行器。**实测**证据：14 条签名源对账全过，固定真值回测 3/3，真实回填 3 条（H-0496/H-0595/H-0668，margin=3，evidence.semantic_alignment 逐词可复算），pending 140→137、rule兑现 33→36、rules 仍 17；redemption errors=0/warnings=0（R10 10 条异质批量经逐条复核转观测），gate PASS@ec66978d（200 源 0 error，4 存量 warning）。消融＝selftest semantic_alignment 9/9、law_cultivation 13/13、meta_gap 7/7、redemption_integrity 13/13；复核记录集合变更即恢复 WARN。
+
+**C-231（R262）**：①诚实裁定——明确回答 LLM/embedding 不是语义本身，只做提案器；脚本不自裁语义真伪，只产窄候选＋可复算证据；②不造假——签名强特征词逐词锚源文档、别名锚机制族/实践原文，兑现只 3 条不强凑，剩余 137 条逐条处置而非永久挂账；③全力推进——把「批量套章哨兵」从只有检测器的 WARN 升级为有复核执行器的闭环（集合哈希绑定、增删即失效），执行中 gate 首跑抓出「兑现后全 abstain 被误判判别力退化」，改为固定真值回测而非当前分布；④边界——3 组候选律未达 R301 不进 .rules.json；specimens 长时窗口未跑，如实标注。
+
+**收口（R262）**：写账前回归收敛链——`scope_check --sync` + `negderived --scan`（93 判据 / 164 红形态，src_hash `e054c8c882a268ec`）→ 三宿主 `install_hosts --apply/--verify` 全 in-sync（artifact `7b293819ca72218ee4b73faf5a08db9efe51f965d16c97e1ddf5c245bb4b3bdd`）→ 四套判据 selftest 全绿 → 全量门禁 **PASS@ec66978d（200 源 0 error / 4 warning 存量观测面）**。边界：specimens 长时窗口未跑；MM-15/16 无 case、容量台账落后 8 轮仍为存量观测面，不冒充通过。
+
+**N-250（R264）**：新增权威 `archive/.coordinate-authority.json`（5 域含 API/结构/泛词三级权重、6 条角色消歧、10 条关系同义、5 条算子线索、1 条粒度规则、内嵌候选律预留表），`semantic_alignment.py` 增加坐标归一化层与 `check_coordinate_authority` 执行器，registry 登记 MM-18「坐标口径声明」与其真值 case；`archive/governance/cognitive-alignment-disposition-R44.json` 对 136 条剩余 pending 逐条带坐标族/下一步/队列/期限；`candidate-law-r301-R44.json` 完成 3 组候选律三阶段核验。`cultivation-bulk-review-R44.json` 绑定 11 条 R10 复核集合，旧 R43 记录保留。
+
+**M-170（R264）**：迁移律——「坐标系选取」先于 J 投影，是比 meta_gap 更上一层的元机制：选择哪套格决定哪些同义词/角色/算子可比，选错则真认知大面积 abstain 或靠泛词假命中。正解不是扩词表，而是把坐标口径载体化：归一化每条带出处（mechanism/practice/law）、律射程限定、预算上限、候选律预留；LLM/embedding 仍只做提案器，不得自选坐标写账本。跨宿主可复算：权威源与签名同进发布包，PKA 隔离副本缺一即 fail-closed。
+
+**D-158（R264）**：缺陷载体＝坐标口径未载体化（M1 同型：域/角色/关系/算子坐标 != 认知同源判据）。层＝L2 量纲错配（同词跨律落 S/O/V 不同槽）＋L2 检测器无执行器（MM-07 明标未机检），非缺数据。修复＝权威坐标源 + 受控同义 + 语境消歧 + 候选律预留 + MM-18 执行器。**实测**证据：坐标源出处/射程/预算对账全过，selftest 21/21（3 正 3 负 + 域权重 + 自证循环 + 预留），真实救回 2 条（H-0402→R-RULE-10、H-0467→R-RULE-14，margin=3，evidence.coord_rules 逐词可核），pending 138→136、rule 兑现 36→38、律数仍 17；redemption errors=0/warnings=0（R10 11 条异质批量经哈希绑定复核转观测）。消融＝去掉坐标层真实回填退回 0；预留实例（H-0632/H-0635 等 9 条）不得借 R13 换皮套章。
+
+**C-232（R264）**：①诚实裁定——坐标系问题确证但只救回 2 条，不虚报 136 条全部对齐；②不造假——候选律未裁定前不写 .rules.json，9 条实例预留不借既有律收编，3 组候选给可证伪签名与辨析建议；③全力推进——把 R43 的「人判边界」收束成 R301 三阶段 + 三选一窄问，外域/混合粒度/J槽缺失分别落队列；④边界——剩余 136 条是逐条处置队列，不是永久挂账；容量台账落后属存量观测面。
+
+**收口（R264）**：写账前回归收敛链——`scope_check --sync` + `negderived --scan`（94 判据 / 166 红形态，src_hash `fe6627f57991c62d`）→ 三宿主 `install_hosts --apply/--verify` 全 in-sync（artifact `a5b9907429b36153d469dc3937c1b593a755f8e32710d17b16059cf53db4e0a4`）→ 四套判据 selftest 全绿 → 全量门禁 **PASS@ea3b0b44（201 源 0 error / 4 warning 存量观测面）**。执行中门禁两次抓真缺陷：PKA 缺权威源指向的处置账（改为预留表内嵌）、红形态 src_hash 漂移（重扫后转 PASS），fail-closed 有效。
+
+## R266 认知登记（第45轮 · 律可判否结构通道 + 冲突归并收束）
+
+**N-251（R266）**：新增权威 `archive/.law-falsifier-map.json`（15 条有效律的可判否三问 + 关系核 must_q，257 个结构词逐条带 derived_from，predicate 逐字对账源文档/律原文，manual 人工权威源）；`scripts/semantic_alignment.py` 增 `struct_project`/`struct_align` 换域结构通道（O 槽豁免，只比 S/R/V 三问；n_q≥2 ∧ core 词 ∧ must_q 关系核 ∧ 负例否决 ∧ margin≥1 择胜）与 `check_struct_alignment` 执行器（谓词源体检 + 正负固定回放）；`audit_alignment` 证据复算按产出通道分别重放（词表/结构同源）；`law_cultivation._assign_semantic` 已签名律禁回退关键词表（H-0380 仅 O 槽两词被旧词表回填的绕过口）。冲突归并与收束：`.law-semantic-map.json` 记 `merged` 指针 R-RULE-01→R-RULE-10、R-RULE-02→R-RULE-16（`.rules.json` append-only 保留原条目；语义有效律 17→15，物理条数仍 17），补 R-RULE-03 签名；6 个跨律共享手法词标 `layer=craft` 观测面（分母对全集/逐条处置/显式豁免/射程外通过/门禁/待判），异槽冲突由 R44 角色消歧按语境消解、无语境撤词；X16 矛盾登记入账（归因口径漂移，复判触发=craft 异槽无消歧/单词兑现）。新增 `archive/governance/cognitive-alignment-disposition-R45.json`（132 条逐条带坐标族/下一步/队列/期限）并纳入发布资产。
+
+**M-171（R266）**：迁移律——律的语义不是名词词表，而是「可判否谓词的三问结构」：判该律是否适用，是问文本里是否呈示了谓词三问所指的事实结构（判定/接受集/不报错；转换层/静默失败；只增出口；权威源/复述…），词表只是佐证。换域只换 O，S/R/V 结构判据不变（references/45 §三）；故跨域对齐必须用「三问投影 ≥2 问 + 关系核 must_q + 负例否决 + 强度择胜」，而不是给外域再抄一份同义词表；LLM/embedding 仍只做候选召回，不过结构核验不得写账本。
+
+**D-159（R266）**：缺陷载体＝对齐判据量仍错配：过去只按插件域名词词表取证据，外域真认知（PPT/加密/政策）即使三问结构同构也判 abstain；同时词表 fallback 可绕过 J 闸门（H-0380 仅命中两个 O 槽关键词就被回填）。层＝L2 判据量纲错配（M1）+ 检测器无执行器（A7 结构通道缺检查器）。修＝可判否谓词源 + 换域结构通道 + 通道同源复算 + 已签名律禁词表回退。实测：真实兑现 5 条（H-0220/H-0223→R-RULE-04、H-0308→R-RULE-12、H-0519→R-RULE-11、H-0601→R-RULE-04，n_q=2、margin=4–5、evidence.semantic_alignment.via=struct_predicate 逐词可复算），pending 137→132、rule 兑现 35→40、律数 17（语义有效 15）；剥离结构通道/回退旧词表兑现即退回 0 或假阳性（selftest 固定真值 31/31、law_cultivation 14/14 含「已签名律禁回退词表」负例）。
+
+**C-233（R266）**：①诚实裁定——承认上一轮止步于「扩词表+坐标消歧」仍是同域名词匹配，换域结构未动；本轮改为三问谓词结构投影，但只兑现 5 条，不虚报 132 条清零；②不造假——谓词逐字取自 28/44/律原文、结构词全带派生出处、`.rules.json` append-only 不改写只加 merged 指针、候选律 6 条保持预留不借槽收编；③全力推进——把执行中自查与门禁抓到的 4 个产生层缺陷当轮修掉（审计证据跨通道复算误红、词表 fallback 绕闸、判据改名后索引 stale、registry 改名 CLI KeyError）；④边界——剩余 132 条逐条带族/队列/期限，结构不足 16、J槽缺失 76、缺律窄问 34、候选预留 6，均非永久挂账；容量台账落后、MM-15/16 无 case 属存量观测面，不冒充通过。
+
+**R-242（R266）**：①补正回流产生层——新权威源与判据经 registry 登记（`semantic_alignment.py#check_struct_alignment` 改名承接 + 源体检执行器）、`paths.ENGINE_ARCHIVE_ASSETS` 纳入谓词源与 R45 处置账、scope_check --sync 自证 95/95、negderived --scan 174 形态（src_hash bd2d541ecd87fd53）、specimens 长窗复跑 26/26（20m45s）、三宿主 install_hosts in-sync（artifact d037bee8cdf0，workbuddy 另含 29 非载荷历史文件）、DS dsh_skill_adapter verify PASS；②执行中被自身门禁抓出并修 4 缺陷：PORT P1 判据索引 stale（struct_align 非 check_ 前缀→实现 check_struct_alignment 并 registry 改名承接）、审计证据复算误用词表通道（改为按 via 同源重放）、已签名律词表 fallback 绕过 J 闸门（禁回退）、registry 改名 CLI 缺键（.get 修）；fail-closed 有效；③产物先落、登账最后走，无 G2 未落账；④终验复验 gate PASS@b8fd618a（202 源 0 error / 2 warning 存量观测面），四套判据 selftest 全绿（semantic 31/31、law_cultivation 14/14、meta_gap 7/7、redemption 13/13）。
+
+**收口（R266）**：写账前回归收敛链——`scope_check --sync`（95 判据 / 495 扫描位 OK 95）→ `negderived --scan`（95 判据 / 174 红形态，src_hash `bd2d541ecd87fd53`）→ `specimens --run` 26/26（src_hash `09bdde0397b92ab9`，20m45s）→ 三宿主 in-sync（artifact `d037bee8cdf0`）→ DS verify PASS → 全量门禁 **PASS@b8fd618a（202 源 0 error / 2 warning 存量观测面）**。

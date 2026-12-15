@@ -445,6 +445,26 @@ def _docstring_born_from(entry):
     return str(e.get("born_from") or "").strip()
 
 
+def _defect_declared(text, desc=""):
+    """origin.defect 是否**真的说了一个缺陷**，而不是同义反复。
+
+    第一版用缺陷词表（误/漏/坏…）判，实测把三条真声明拒了——它们的说法是
+    「而没进判据」「而无动作」「未声明」，都不含词表里的字。**用词表猜语义必然
+    漏判**（与 R239 RV10 第一版同型错误）。
+
+    改用结构化比较：同义反复的形态是**复述判据目标**，即 defect 与 desc 互相
+    包含（「因为需要检查 X」＝desc 的复制）。故只判两件事：够长（≥10 字，一句话
+    说得清失效形态）＋ 不是 desc 的复制。语义对不对由人审——机器只挡显然的空话。
+    """
+    t = str(text or "").strip()
+    if len(t) < 10:
+        return False
+    d = str(desc or "").strip()
+    if d and (t in d or d in t):
+        return False
+    return True
+
+
 def provenance(root):
     """判据的**出处**：它源于哪一轮的哪次缺陷。
 
@@ -472,6 +492,15 @@ def provenance(root):
             bf = _docstring_born_from(v)
             if bf:
                 m, via = [bf], "docstring:born_from"
+        # R239：出处只有一个载体（docstring 的 R 号）时，引入轮次早于可追溯提交粒度
+        # 的判据永远被判『无出处』——那不是它们没问题，是**载体只建了一个**。
+        # 加第二载体 origin.defect：声明「它防什么缺陷」并明写轮次不可复算。
+        # 防同义反复：defect 必须含具体缺陷词，写「因为需要判X」不算出处。
+        if not m:
+            og = v.get("origin")
+            if isinstance(og, dict) and _defect_declared(
+                    og.get("defect"), v.get("desc")):
+                m, via = [str(og.get("round") or "unrecoverable")], "origin:defect"
         if m:
             have.append({"criterion": n, "origin": m[0],
                          "all": sorted(set(m)), "via": via})

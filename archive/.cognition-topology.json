@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "role": "派生产物：由权威源重算，禁手改；手改下次 --build 即冲掉",
-  "source_hash": "81a11a9a51f3e435e8f1f120c7dcc5bde3ac4fb79c1b3aa41a6a33d514e4695a",
+  "source_hash": "07cc37a37cc0c21290143182502d76da616cf0a08758e5e3c2bf6eb5b975efc7",
   "sources": {
-    "archive/.criteria-index.json": "50126bd4f9b8bc2bad5c72bd3e5792faec7bfadbdcaef754711ca6112e266aaf",
+    "archive/.criteria-index.json": "2d577442a4a7f820de9b8ccc1935feb2619da6b451a091503fd5bfedde2f54e6",
     "archive/.method-index.json": "6c39238d35c3b878967bfce63e8300987a4cd45fa2de7f7585a79275175a29ad",
     "archive/.landing-map.json": "cb877f60f54e2f28636ba6dd2e065668969d1dc8846225d89fcfd9a25bd6207a",
-    "archive/.rulings.json": "972f7519d0e2bf0807c373d43ad49cfbcffe99386b976d40e9dede617c041dd6",
-    "archive/governance/growth-ledger.md": "a78b83a1835986a94b7779294c65959ea0c0bfedced2a3ba13ad3da4f3edc362",
+    "archive/.rulings.json": "20dd0e60f3532e88cdf60559064d10bceb61fc73cee322055fe1df857e69cb45",
+    "archive/governance/growth-ledger.md": "daef2cdf80a0a5343d09110d6f12378893dcdb1892723882010310bf3a780161",
     "archive/governance/contradictions.md": "8d6eff756df4e2b0ee6677e11fae74ebb7c02f0b5d51f03f8aea87ef8338fe54",
     "archive/governance/task-queue.json": "77476305ee67bd63bafe0a5a111cc65e0572265a933f4d5bf6e9350deb58273c",
     "archive/governance/pr-22388-evidence.json": "b43271b813921de52b970ba509ebe2d0dafa70cbc1e70a752ed1f0d1f2578257"
@@ -269,6 +269,11 @@
       "text": "R189"
     },
     {
+      "id": "anchor:R239-b5aeea",
+      "kind": "anchor",
+      "text": "R239"
+    },
+    {
       "id": "anchor:R51_R53_三轮缺陷的合并上游_律此前不是可寻址_可-8066d2",
       "kind": "anchor",
       "text": "R51-R53 三轮缺陷的合并上游：律此前不是可寻址/可判定/可校验的对象 ⇒ 74 条判据仅 1 条声明服务的方法论、539 条条目无此维度、迁移负例 0 条、5 条 A 律作用域全为枚举名单致反例无处落入。"
@@ -282,6 +287,11 @@
       "id": "anchor:ae93121512",
       "kind": "anchor",
       "text": "check:check_host_sync 出现有声明宿主在同步态却判红，或无声明副本被判红"
+    },
+    {
+      "id": "anchor:author_R249-8ae5e1",
+      "kind": "anchor",
+      "text": "author:R249"
     },
     {
       "id": "anchor:ba520b8809",
@@ -344,6 +354,11 @@
       "text": "gate:absent"
     },
     {
+      "id": "anchor:gate_active_cognition_gate_i-f847fc",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→index_audit.check"
+    },
+    {
       "id": "anchor:gate_body-c65d4c",
       "kind": "anchor",
       "text": "gate:body"
@@ -399,9 +414,24 @@
       "text": "gate:warnings.extend（目标 rc_warn,rc_rows）"
     },
     {
+      "id": "anchor:gate_warnings_extend_目标_sc_e-54752f",
+      "kind": "anchor",
+      "text": "gate:warnings.extend（目标 _sc_err,_sc_warn,_sc_rows）（R236 纠正：函数体无 err 出口，调用模板误标）"
+    },
+    {
       "id": "anchor:gate_warnings_extend_目标_sc_w-8b320e",
       "kind": "anchor",
       "text": "gate:warnings.extend（目标 sc_warn,sc_rows）"
+    },
+    {
+      "id": "anchor:gate_warnings_extend_目标_sig-74beb9",
+      "kind": "anchor",
+      "text": "gate:warnings.extend（目标 _sig_err,_sig_warn,_sig_rows）（R236 纠正：函数体无 err 出口，调用模板误标）"
+    },
+    {
+      "id": "anchor:gate_warnings_extend_目标_tr_e-a5c85a",
+      "kind": "anchor",
+      "text": "gate:warnings.extend（目标 _tr_err,tr_warn,tr_rows）（R236 纠正：函数体无 err 出口，调用模板误标）"
     },
     {
       "id": "anchor:legacy_R155_backfill-75bda7",
@@ -670,6 +700,15 @@
       ]
     },
     {
+      "id": "crit:check_capacity_rate",
+      "kind": "criterion",
+      "desc": "A8 容量治理律的真判据量：每段净增长率（相邻差中位/容量）是否可控。绝对字节是否越线不判红——持续长出判据的系统用静态常数判，越线是必然",
+      "cell": [
+        "CAPACITY",
+        "CONSERVE"
+      ]
+    },
+    {
       "id": "crit:check_cases",
       "kind": "criterion",
       "desc": "案例指针在场",
@@ -730,6 +769,24 @@
       "cell": [
         "CRITERION",
         "REFER"
+      ]
+    },
+    {
+      "id": "crit:check_family_cap",
+      "kind": "criterion",
+      "desc": "MM-01 家族上限：单族成员数 > FAMILY_CAP(12) 即判红。下界(MIN_MEMBERS=2)防「单判据冒充机制」，上界防「什么都叫机制」——族过胖则成员不再共享同一机理，族退化为分类标签，召回靠标签巧合而非机理",
+      "cell": [
+        "CRITERION",
+        "CONTAIN"
+      ]
+    },
+    {
+      "id": "crit:check_family_exclusive",
+      "kind": "criterion",
+      "desc": "MM-01 家族上限（边界面）：同一判据被 >2 个族收录即判红。两族共用合法（一条判据可同时实现两个机理），超过 2 个归属时族边界已糊——「某族能召回某缺陷」不再由机理决定，而由登记顺序决定",
+      "cell": [
+        "CRITERION",
+        "CONTAIN"
       ]
     },
     {
@@ -1309,6 +1366,15 @@
       ]
     },
     {
+      "id": "crit:index_audit.py#check_satisfaction_relation",
+      "kind": "criterion",
+      "desc": "R249/WD-38 满足关系 SV：sat/unsat/undetermined 三态；未登记判据与异常观测不得冒充满足；对索引判据逐条实跑空 errors→sat、单条 error→unsat",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
       "id": "crit:ledger_append.py#check_attribution",
       "kind": "criterion",
       "desc": "入口归因：每个 D 条目四要素（文件/项目/位置/证据）齐全，缺失即拒写（载体产生处判定）",
@@ -1595,6 +1661,76 @@
       "inferred": true
     },
     {
+      "id": "growth:C-206",
+      "kind": "growth",
+      "round": "237"
+    },
+    {
+      "id": "growth:C-207",
+      "kind": "growth",
+      "round": "238"
+    },
+    {
+      "id": "growth:C-208",
+      "kind": "growth",
+      "round": "239"
+    },
+    {
+      "id": "growth:C-209",
+      "kind": "growth",
+      "round": "240"
+    },
+    {
+      "id": "growth:C-210",
+      "kind": "growth",
+      "round": "241"
+    },
+    {
+      "id": "growth:C-211",
+      "kind": "growth",
+      "round": "242"
+    },
+    {
+      "id": "growth:C-212",
+      "kind": "growth",
+      "round": "243"
+    },
+    {
+      "id": "growth:C-213",
+      "kind": "growth",
+      "round": "244"
+    },
+    {
+      "id": "growth:C-214",
+      "kind": "growth",
+      "round": "245"
+    },
+    {
+      "id": "growth:C-216",
+      "kind": "growth",
+      "round": "247"
+    },
+    {
+      "id": "growth:C-217",
+      "kind": "growth",
+      "round": "248"
+    },
+    {
+      "id": "growth:C-218",
+      "kind": "growth",
+      "round": "249"
+    },
+    {
+      "id": "growth:C-219",
+      "kind": "growth",
+      "round": "250"
+    },
+    {
+      "id": "growth:C-220",
+      "kind": "growth",
+      "round": "251"
+    },
+    {
       "id": "growth:D-03",
       "kind": "growth",
       "inferred": true
@@ -1685,6 +1821,76 @@
       "inferred": true
     },
     {
+      "id": "growth:D-132",
+      "kind": "growth",
+      "round": "237"
+    },
+    {
+      "id": "growth:D-133",
+      "kind": "growth",
+      "round": "238"
+    },
+    {
+      "id": "growth:D-134",
+      "kind": "growth",
+      "round": "239"
+    },
+    {
+      "id": "growth:D-135",
+      "kind": "growth",
+      "round": "240"
+    },
+    {
+      "id": "growth:D-136",
+      "kind": "growth",
+      "round": "241"
+    },
+    {
+      "id": "growth:D-137",
+      "kind": "growth",
+      "round": "242"
+    },
+    {
+      "id": "growth:D-138",
+      "kind": "growth",
+      "round": "243"
+    },
+    {
+      "id": "growth:D-139",
+      "kind": "growth",
+      "round": "244"
+    },
+    {
+      "id": "growth:D-140",
+      "kind": "growth",
+      "round": "245"
+    },
+    {
+      "id": "growth:D-142",
+      "kind": "growth",
+      "round": "247"
+    },
+    {
+      "id": "growth:D-143",
+      "kind": "growth",
+      "round": "248"
+    },
+    {
+      "id": "growth:D-144",
+      "kind": "growth",
+      "round": "249"
+    },
+    {
+      "id": "growth:D-145",
+      "kind": "growth",
+      "round": "250"
+    },
+    {
+      "id": "growth:D-146",
+      "kind": "growth",
+      "round": "251"
+    },
+    {
       "id": "growth:M-124",
       "kind": "growth",
       "round": "216"
@@ -1770,6 +1976,76 @@
       "inferred": true
     },
     {
+      "id": "growth:M-144",
+      "kind": "growth",
+      "round": "237"
+    },
+    {
+      "id": "growth:M-145",
+      "kind": "growth",
+      "round": "238"
+    },
+    {
+      "id": "growth:M-146",
+      "kind": "growth",
+      "round": "239"
+    },
+    {
+      "id": "growth:M-147",
+      "kind": "growth",
+      "round": "240"
+    },
+    {
+      "id": "growth:M-148",
+      "kind": "growth",
+      "round": "241"
+    },
+    {
+      "id": "growth:M-149",
+      "kind": "growth",
+      "round": "242"
+    },
+    {
+      "id": "growth:M-150",
+      "kind": "growth",
+      "round": "243"
+    },
+    {
+      "id": "growth:M-151",
+      "kind": "growth",
+      "round": "244"
+    },
+    {
+      "id": "growth:M-152",
+      "kind": "growth",
+      "round": "245"
+    },
+    {
+      "id": "growth:M-156",
+      "kind": "growth",
+      "round": "247"
+    },
+    {
+      "id": "growth:M-157",
+      "kind": "growth",
+      "round": "248"
+    },
+    {
+      "id": "growth:M-158",
+      "kind": "growth",
+      "round": "249"
+    },
+    {
+      "id": "growth:M-159",
+      "kind": "growth",
+      "round": "250"
+    },
+    {
+      "id": "growth:M-160",
+      "kind": "growth",
+      "round": "251"
+    },
+    {
       "id": "growth:N-203",
       "kind": "growth",
       "round": "216"
@@ -1853,6 +2129,86 @@
       "id": "growth:N-219",
       "kind": "growth",
       "inferred": true
+    },
+    {
+      "id": "growth:N-223",
+      "kind": "growth",
+      "round": "237"
+    },
+    {
+      "id": "growth:N-224",
+      "kind": "growth",
+      "round": "238"
+    },
+    {
+      "id": "growth:N-225",
+      "kind": "growth",
+      "round": "239"
+    },
+    {
+      "id": "growth:N-226",
+      "kind": "growth",
+      "round": "239"
+    },
+    {
+      "id": "growth:N-227",
+      "kind": "growth",
+      "round": "240"
+    },
+    {
+      "id": "growth:N-228",
+      "kind": "growth",
+      "round": "240"
+    },
+    {
+      "id": "growth:N-229",
+      "kind": "growth",
+      "round": "241"
+    },
+    {
+      "id": "growth:N-230",
+      "kind": "growth",
+      "round": "242"
+    },
+    {
+      "id": "growth:N-231",
+      "kind": "growth",
+      "round": "243"
+    },
+    {
+      "id": "growth:N-232",
+      "kind": "growth",
+      "round": "244"
+    },
+    {
+      "id": "growth:N-233",
+      "kind": "growth",
+      "round": "245"
+    },
+    {
+      "id": "growth:N-235",
+      "kind": "growth",
+      "round": "247"
+    },
+    {
+      "id": "growth:N-236",
+      "kind": "growth",
+      "round": "248"
+    },
+    {
+      "id": "growth:N-237",
+      "kind": "growth",
+      "round": "249"
+    },
+    {
+      "id": "growth:N-238",
+      "kind": "growth",
+      "round": "250"
+    },
+    {
+      "id": "growth:N-239",
+      "kind": "growth",
+      "round": "251"
     },
     {
       "id": "growth:R-178",
@@ -1963,6 +2319,71 @@
       "id": "growth:R-202",
       "kind": "growth",
       "round": "235"
+    },
+    {
+      "id": "growth:R-203",
+      "kind": "growth",
+      "round": "237"
+    },
+    {
+      "id": "growth:R-204",
+      "kind": "growth",
+      "round": "238"
+    },
+    {
+      "id": "growth:R-205",
+      "kind": "growth",
+      "round": "239"
+    },
+    {
+      "id": "growth:R-207",
+      "kind": "growth",
+      "round": "240"
+    },
+    {
+      "id": "growth:R-209",
+      "kind": "growth",
+      "round": "241"
+    },
+    {
+      "id": "growth:R-211",
+      "kind": "growth",
+      "round": "242"
+    },
+    {
+      "id": "growth:R-213",
+      "kind": "growth",
+      "round": "243"
+    },
+    {
+      "id": "growth:R-215",
+      "kind": "growth",
+      "round": "244"
+    },
+    {
+      "id": "growth:R-217",
+      "kind": "growth",
+      "round": "245"
+    },
+    {
+      "id": "growth:R-222",
+      "kind": "growth",
+      "round": "248"
+    },
+    {
+      "id": "growth:R-223",
+      "kind": "growth",
+      "round": "249"
+    },
+    {
+      "id": "growth:R-224",
+      "kind": "growth",
+      "round": "250"
+    },
+    {
+      "id": "growth:R-225",
+      "kind": "growth",
+      "round": "251"
     },
     {
       "id": "meth:A1",
@@ -2221,6 +2642,62 @@
       "kind": "round"
     },
     {
+      "id": "round:R237",
+      "kind": "round"
+    },
+    {
+      "id": "round:R238",
+      "kind": "round"
+    },
+    {
+      "id": "round:R239",
+      "kind": "round"
+    },
+    {
+      "id": "round:R240",
+      "kind": "round"
+    },
+    {
+      "id": "round:R241",
+      "kind": "round"
+    },
+    {
+      "id": "round:R242",
+      "kind": "round"
+    },
+    {
+      "id": "round:R243",
+      "kind": "round"
+    },
+    {
+      "id": "round:R244",
+      "kind": "round"
+    },
+    {
+      "id": "round:R245",
+      "kind": "round"
+    },
+    {
+      "id": "round:R247",
+      "kind": "round"
+    },
+    {
+      "id": "round:R248",
+      "kind": "round"
+    },
+    {
+      "id": "round:R249",
+      "kind": "round"
+    },
+    {
+      "id": "round:R250",
+      "kind": "round"
+    },
+    {
+      "id": "round:R251",
+      "kind": "round"
+    },
+    {
       "id": "rul:RUL-001",
       "kind": "ruling",
       "cls": "derivable",
@@ -2302,7 +2779,7 @@
       "kind": "ruling",
       "cls": "external_spec",
       "state": "active",
-      "decision": "rebaseline_threshold"
+      "decision": "observe_only"
     },
     {
       "id": "rul:RUL-013",
@@ -2684,10 +3161,10 @@
     },
     {
       "src": "crit:check_transition_edges",
-      "dst": "anchor:gate_errors_warnings_双出口-ffe379",
+      "dst": "anchor:gate_warnings_extend_目标_tr_e-a5c85a",
       "type": "GUARDED_BY",
       "source": "archive/.criteria-index.json",
-      "note": "gate:errors+warnings 双出口"
+      "note": "gate:warnings.extend（目标 _tr_err,tr_warn,tr_rows）（R236 纠正：函数体无 err 出口，调用模板误标）"
     },
     {
       "src": "crit:check_retirement_edges",
@@ -2705,10 +3182,10 @@
     },
     {
       "src": "crit:check_signal_consumption",
-      "dst": "anchor:gate_errors_warnings_双出口-ffe379",
+      "dst": "anchor:gate_warnings_extend_目标_sig-74beb9",
       "type": "GUARDED_BY",
       "source": "archive/.criteria-index.json",
-      "note": "gate:errors+warnings 双出口"
+      "note": "gate:warnings.extend（目标 _sig_err,_sig_warn,_sig_rows）（R236 纠正：函数体无 err 出口，调用模板误标）"
     },
     {
       "src": "crit:check_role_guard",
@@ -3020,10 +3497,10 @@
     },
     {
       "src": "crit:cogledger.py#check_scope",
-      "dst": "anchor:gate_errors_warnings_双出口-ffe379",
+      "dst": "anchor:gate_warnings_extend_目标_sc_e-54752f",
       "type": "GUARDED_BY",
       "source": "archive/.criteria-index.json",
-      "note": "gate:errors+warnings 双出口"
+      "note": "gate:warnings.extend（目标 _sc_err,_sc_warn,_sc_rows）（R236 纠正：函数体无 err 出口，调用模板误标）"
     },
     {
       "src": "crit:index_audit.py#check_landing_consume",
@@ -3570,6 +4047,41 @@
       "type": "GUARDED_BY",
       "source": "archive/.criteria-index.json",
       "note": "gate:errors+warnings 双出口"
+    },
+    {
+      "src": "crit:check_family_cap",
+      "dst": "anchor:R239-b5aeea",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "R239"
+    },
+    {
+      "src": "crit:check_family_exclusive",
+      "dst": "anchor:R239-b5aeea",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "R239"
+    },
+    {
+      "src": "crit:check_capacity_rate",
+      "dst": "anchor:R239-b5aeea",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "R239"
+    },
+    {
+      "src": "crit:index_audit.py#check_satisfaction_relation",
+      "dst": "anchor:author_R249-8ae5e1",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R249"
+    },
+    {
+      "src": "crit:index_audit.py#check_satisfaction_relation",
+      "dst": "anchor:gate_active_cognition_gate_i-f847fc",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→index_audit.check"
     },
     {
       "src": "meth:A1",
@@ -4988,6 +5500,503 @@
     {
       "src": "growth:R-202",
       "dst": "round:R235",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-203",
+      "dst": "round:R237",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-144",
+      "dst": "round:R237",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-132",
+      "dst": "round:R237",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-206",
+      "dst": "round:R237",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-223",
+      "dst": "round:R237",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-204",
+      "dst": "round:R238",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-145",
+      "dst": "round:R238",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-133",
+      "dst": "round:R238",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-207",
+      "dst": "round:R238",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-224",
+      "dst": "round:R238",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-205",
+      "dst": "round:R239",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-225",
+      "dst": "round:R239",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-146",
+      "dst": "round:R239",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-226",
+      "dst": "round:R239",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-134",
+      "dst": "round:R239",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-208",
+      "dst": "round:R239",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-207",
+      "dst": "round:R240",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-227",
+      "dst": "round:R240",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-228",
+      "dst": "round:R240",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-147",
+      "dst": "round:R240",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-135",
+      "dst": "round:R240",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-209",
+      "dst": "round:R240",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-209",
+      "dst": "round:R241",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-229",
+      "dst": "round:R241",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-148",
+      "dst": "round:R241",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-136",
+      "dst": "round:R241",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-210",
+      "dst": "round:R241",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-211",
+      "dst": "round:R242",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-230",
+      "dst": "round:R242",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-149",
+      "dst": "round:R242",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-137",
+      "dst": "round:R242",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-211",
+      "dst": "round:R242",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-213",
+      "dst": "round:R243",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-231",
+      "dst": "round:R243",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-150",
+      "dst": "round:R243",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-138",
+      "dst": "round:R243",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-212",
+      "dst": "round:R243",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-215",
+      "dst": "round:R244",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-232",
+      "dst": "round:R244",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-151",
+      "dst": "round:R244",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-139",
+      "dst": "round:R244",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-213",
+      "dst": "round:R244",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-217",
+      "dst": "round:R245",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-233",
+      "dst": "round:R245",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-152",
+      "dst": "round:R245",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-140",
+      "dst": "round:R245",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-214",
+      "dst": "round:R245",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-235",
+      "dst": "round:R247",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-156",
+      "dst": "round:R247",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-142",
+      "dst": "round:R247",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-216",
+      "dst": "round:R247",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-222",
+      "dst": "round:R248",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-236",
+      "dst": "round:R248",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-157",
+      "dst": "round:R248",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-143",
+      "dst": "round:R248",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-217",
+      "dst": "round:R248",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-223",
+      "dst": "round:R249",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-237",
+      "dst": "round:R249",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-158",
+      "dst": "round:R249",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-144",
+      "dst": "round:R249",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-218",
+      "dst": "round:R249",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-224",
+      "dst": "round:R250",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-238",
+      "dst": "round:R250",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-159",
+      "dst": "round:R250",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-145",
+      "dst": "round:R250",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-219",
+      "dst": "round:R250",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-239",
+      "dst": "round:R251",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-160",
+      "dst": "round:R251",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-146",
+      "dst": "round:R251",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-220",
+      "dst": "round:R251",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-225",
+      "dst": "round:R251",
       "type": "GROWS_IN",
       "source": "archive/governance/growth-ledger.md",
       "note": ""

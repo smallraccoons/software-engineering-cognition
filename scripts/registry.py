@@ -138,6 +138,51 @@ def add_family(root, spec):
             "cross": len(cnt) > 1}
 
 
+def add_aliases(root, fid, aliases, why=""):
+    """给**已存在**的机制族补检索别名（别名的唯一写入口，R42）。
+
+    为什么单独入口：meta_gap 扫出"认知有判据载体但别名召回不到"时，正解是补别名，
+    不是造新族（造族会凑 members＝造假达标）。但 add_family 是整条覆盖语义，
+    用它补别名要重传全部字段，漏一个就静默丢字段——别名的增量写入必须有专用入口。
+
+    判据量：
+      ① 目标族必须已存在（补别名不是建族）；
+      ② 新别名不得与**其它**族的族名/别名冲突（检索键唯一，与 add_family 同律）；
+      ③ 幂等：已存在的别名不重复写；
+      ④ 留痕：写 alias_by（人判理由），无理由拒收（防悄悄改检索键）。
+    """
+    root = Path(root)
+    if not why:
+        raise SystemExit("补别名须给理由（--why）：检索键是人判语义，不可静默改")
+    new = [str(a).strip() for a in aliases if str(a).strip()]
+    if not new:
+        raise SystemExit("别名集为空")
+    p = root / MAP_REL
+    d = _load(p, {}) or {"entries": []}
+    ents = d.setdefault("entries", [])
+    ent = next((e for e in ents if e.get("id") == fid), None)
+    if not ent:
+        raise SystemExit("族 %s 不存在（补别名不是建族，先 add_family）" % fid)
+    # 检索键唯一：与其它族的族名/别名不得冲突
+    clash = []
+    for e in ents:
+        if e is ent:
+            continue
+        pool = [e.get("family")] + list(e.get("aliases") or [])
+        for a in new:
+            if a in pool:
+                clash.append("%s↔%s" % (a, e.get("id")))
+    if clash:
+        raise SystemExit("新别名与既有族冲突（检索键必须唯一）：%s" % clash[:3])
+    cur = list(ent.get("aliases") or [])
+    added = [a for a in new if a not in cur]
+    ent["aliases"] = cur + added
+    ent["alias_by"] = why
+    if added:
+        _save(p, d)
+    return {"id": fid, "added": added, "total": len(ent["aliases"])}
+
+
 def add_rule(root, rid, name, law, impl, note="", append=False):
     """登记一条母规则。id 必须形如 R-RULE-NN，且不可含中文（中文是名字，不是 id）。
 
@@ -553,6 +598,7 @@ def _cli():
     ap.add_argument("--fields", help="逗号分隔")
     ap.add_argument("--why", default="")
     ap.add_argument("--add-family", help="族登记 JSON（内联或文件路径）")
+    ap.add_argument("--add-aliases", help="给既有族补别名：族id|别名1,别名2（R42 meta_gap 补盲区用）")
     a = ap.parse_args()
     if a.add_rule:
         add_rule(a.root, a.add_rule, a.name, a.law,
@@ -571,7 +617,7 @@ def _cli():
                           universe=universe, applies_to=applies,
                           rename_from=a.rename_from)
         print("已登记判据 %s → cell=%s applies_to=%s" %
-              (r["name"], r["cell"], r["applies_to"]))
+              (r["name"], r["cell"], r.get("applies_to")))
         if a.derive:
             # 登记后自动派生：调已实现的 criteria_meta.backfill，而不是另写一套字段补全。
             # 这样新判据的 born_from/guard/method 当场补齐，不再等下一轮人工跑回填。
@@ -602,6 +648,12 @@ def _cli():
         else:
             spec = json.loads(raw)
         print(json.dumps(add_family(a.root, spec), ensure_ascii=False))
+    elif a.add_aliases:
+        parts = a.add_aliases.split("|")
+        if len(parts) != 2:
+            raise SystemExit("--add-aliases 格式：族id|别名1,别名2")
+        al = [x.strip() for x in parts[1].split(",") if x.strip()]
+        print(json.dumps(add_aliases(a.root, parts[0].strip(), al, a.why), ensure_ascii=False))
     else:
         raise SystemExit("需 --add-rule / --store / --add-family")
 

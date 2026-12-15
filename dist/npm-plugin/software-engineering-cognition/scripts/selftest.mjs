@@ -32,13 +32,18 @@ try {
   await b.start()
   const tools = await b.listTools()
   const names = tools.map((t) => t.name)
-  // C4 协议链：initialize + tools/list 真跑通
-  chk('C4', tools.length === 5, `bridge→mcp_server 发现 ${tools.length} 个工具`)
-  // C5 工具名口径：逐字等于 canonical，无前缀（吸收灵枢 ADR / R194 S6）
-  const canonical = ['gate', 'harvest_status', 'harvest_promote', 'criteria_list', 'selftest']
-  chk('C5', canonical.every((n) => names.includes(n))
+  // C4/C5：工具数/名字从引擎源码的 TOOL_NAME_POLICY["canonical"] 派生。
+  // R249：旧断言写死 5 个工具，而服务端已扩到 8 个读态工具，npm 自证从此必红；
+  // 写死数字是双源，解析同一份源码才是同源。解析不到就判 FAIL（fail-closed）。
+  const engineSrc = readFileSync(SCRIPT, 'utf-8')
+  const cm = engineSrc.match(/"canonical"\s*:\s*\(([^)]*)\)/)
+  const canonical = cm ? [...cm[1].matchAll(/["']([a-z_]+)["']/g)].map((x) => x[1]) : []
+  chk('C4', canonical.length > 0 && tools.length === canonical.length,
+      `bridge→mcp_server 发现 ${tools.length} 个工具，引擎声明 ${canonical.length} 个`)
+  chk('C5', canonical.length > 0 && canonical.every((n) => names.includes(n))
+      && names.length === canonical.length
       && !names.some((n) => /^(lingshu_|mdcg_|sec_|software-engineering-cognition_)/.test(n)),
-      '工具名逐字同源且无宿主前缀')
+      `工具名逐字同源且无宿主前缀（${canonical.join(' / ')}）`)
   // C6 真实只读调用
   const r = await b.callTool('criteria_list', { limit: 1 })
   const txt = r?.content?.map((c) => c.text || '').join('') || ''

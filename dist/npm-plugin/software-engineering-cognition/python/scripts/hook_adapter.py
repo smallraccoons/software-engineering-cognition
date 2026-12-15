@@ -218,7 +218,56 @@ def _round_state(project, op, gate_status=None, kind=None):
     return state
 
 
-def _gate_probe(project):
+def _resolve_state():
+    """(状态根, 依据) —— 唯一解析入口；判据在 paths.state_root，不在此另立一份。
+
+    R245：R244 在 hook 里自建了一份「回执 source_root + 有状态」判据，
+    而 gap_probe/harvest 仍在各自的 `__file__` 父目录上读状态——同一个物理量
+    两处实现，正是 M-05 复述漂移的形态。现统一由 paths.state_root 回答。
+    """
+    try:
+        here = str(Path(__file__).resolve().parent)
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import paths as _paths
+        return _paths.state_root(PLUGIN)
+    except Exception:
+        return PLUGIN, "self"
+
+
+def _state_root():
+    return _resolve_state()[0]
+
+
+def _install_key():
+    """安装点标识：回执 artifact 前 8 位；无回执则 no-receipt。"""
+    try:
+        rec = json.loads((PLUGIN / ".install-receipt.json").read_text(encoding="utf-8"))
+        return str(rec.get("artifact_hash") or "")[:8] or "no-hash"
+    except Exception:
+        return "no-receipt"
+
+
+def _project_state(project):
+    """当前工作项目是否接入认知状态（与插件引擎健康**不是同一量**）。
+
+    `自检` 回答的是"插件引擎在这个源状态下的裁定"；`本项目` 回答的是
+    "这次工作的目录有没有认知状态"。两者在自宿形态下重合，在镜像/客户项目里
+    不重合——合成一个读数会让用户以为"引擎 PASS ⇒ 本项目也接入了"。
+    """
+    try:
+        here = str(Path(__file__).resolve().parent)
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import bootstrap as _bs
+        st = _bs.status(str(project))
+        return {"initialized": "已接入", "legacy": "历史态",
+                "uninitialized": "未接入"}.get(st.get("state"), str(st.get("state")))
+    except Exception:
+        return "不可判"
+
+
+def _gate_probe():
     """读门禁裁定收据 + 校源哈希；**不 shell 出去**。
 
     R170 根因修复。原实现 `subprocess(GATE, timeout=6)` 跑一个实测 11~128 s 的门禁：
@@ -233,12 +282,20 @@ def _gate_probe(project):
     严格性 PASS < STALE < MISSING < FAIL：旧 PASS 绝不沿用到新源。
     """
     try:
-        import sys as _sys
         here = str(Path(__file__).resolve().parent)
-        if here not in _sys.path:
-            _sys.path.insert(0, here)
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import paths as _paths
         import verdict as _vd
-        st, why, key = _vd.probe()
+        root, basis = _resolve_state()
+        if not _paths.has_state(root):
+            # 无可检状态（纯安装点/未初始化的分发包）：自检没有对象。
+            # 报 INSTALLED 而不是 MISSING——「不可检」不是「从未跑过」，
+            # 提示用户跑门禁只会得到 rc=2，属不可执行建议。
+            return ("INSTALLED",
+                    "无可检状态（依据=%s）：自检与台账在源仓，本位置不可自检" % basis,
+                    "installed@" + _install_key())
+        st, why, key = _vd.probe(str(root))
         return st, why, key
     except Exception as e:  # noqa: BLE001
         return "MISSING", "裁定收据不可读：" + str(e)[:80], "unreadable"
@@ -260,24 +317,25 @@ def _ledger_status():
         import ledger_paths as _lp
     except Exception:
         _lp = None
-    for name, book in (("L", "growth-ledger.md"), ("A", "audit-log.md"),
-                       ("JR", "joint-reviews.md")):
-        path = _lp.resolve(PLUGIN, book) if _lp else PLUGIN / "references" / book
+    state_root = _state_root()
+    # R245：标题解析只能在 ledger_paths.latest_titles 一处（R244 的
+    # JR 正则只修了本文件，gap_probe 仍读到 JR-77——同一文件两个读数）。
+    ttl = None
+    if _lp is not None:
         try:
-            txt = path.read_text(encoding="utf-8")
-            if name == "JR":
-                found = re.findall(r"^##\s*R\d+\s*/\s*JR-(\d+)", txt, re.M)
-                out.append(name + "=" + ("JR-" + found[-1] if found else "?"))
-            else:
-                found = [int(x) for x in re.findall(r"^##\s*R(\d+)\b", txt, re.M)]
-                out.append(name + "=" + ("R" + str(max(found)) if found else "?"))
+            ttl = _lp.latest_titles(state_root)
         except Exception:
-            out.append(name + "=?")
-    return " ".join(out)
+            ttl = None
+    if ttl is not None:
+        for name, pre in (("L", "R"), ("A", "R"), ("JR", "JR-")):
+            n = ttl.get(name)
+            out.append(name + "=" + (str(pre) + str(n) if n is not None else "?"))
+        return " ".join(out)
+    return "L=? A=? JR=?"
 
 
 def _session_start(project, data):
-    status, gate_why, _gkey = _gate_probe(project)
+    status, gate_why, _gkey = _gate_probe()
     # R102：会话首轮刷新缺口文件（不每轮跑子进程，R33 合规）。
     # 缺口驱动注入替代常量清单；无缺口则后续轮静默。
     try:
@@ -288,9 +346,11 @@ def _session_start(project, data):
             json.dumps(_d, ensure_ascii=False), encoding="utf-8")
     except Exception:
         pass  # fail-open：缺口文件缺失时 hook 退守 gate 状态判据
+    _note = "" if status != "INSTALLED" else "（无可检状态，自检在源仓）"
     ctx = (
         "[认知钩子·会话级] 认知插件已自动就位（被动文档，本钩子负责触发）。"
-        "自检=" + status + "；台账=" + _ledger_status() + "。"
+        "引擎=" + status + _note + "；本项目=" + _project_state(project)
+        + "；台账=" + _ledger_status() + "。"
         "召唤 software-engineering-cognition 的起手三动作："
         "①读 SKILL.md 的 M1–M7 + 五类定义；"
         "②判定本轮触发 N新增/M归并/D消融/C修正/R失败回流 哪几类（无也显式记）；"
@@ -328,9 +388,11 @@ def injection_decision(turns, effective_turns, status, gaps=None):
     gaps = gaps or []
     if gaps:
         return "gap", "n_gaps=%d" % len(gaps)
-    if status != "PASS":
+    # INSTALLED = 安装点无可检对象（引擎/状态分离）。它是**声明的不可检**，
+    # 不是缺口：提示"去跑门禁"在安装点只会得到 rc=2，属不可执行建议。
+    if status not in ("PASS", "INSTALLED"):
         return "gap", "gate=" + str(status)
-    return "silent", "turn=%s/effective=%s/PASS/no-gap" % (turns, effective_turns)
+    return "silent", "turn=%s/effective=%s/%s/no-gap" % (turns, effective_turns, status)
 
 
 def _user_prompt(project, data):
@@ -340,7 +402,7 @@ def _user_prompt(project, data):
     n = int(state.get("turns", 0)) + 1
     # R33：不再每轮跑子进程；只读 SessionStart 缓存。慢盘上 subprocess 启动
     # 或 gate 自检是 30s 超时最常见来源，且自检结果在会话内不会逐轮变化。
-    status, gate_why, gate_key = _gate_probe(project)
+    status, gate_why, gate_key = _gate_probe()
     # R58：有效轮次只由真实认知增量推进（Stop 产物变更 / 五类登记），
     # 发言轮次 turns 仅用于定位，不再驱动注入。
     effective = int(state.get("effective_turns", 0))
@@ -372,7 +434,7 @@ def _user_prompt(project, data):
     jr_note = " 本轮达 3 轮节点：做一次 JR 三问。" if effective % 3 == 0 else ""
     # R102：注入内容＝当轮真实缺口项，不再是每轮重放的硬编码清单。
     # 缺口消失即静默（上方 silent 分支），这是 AΩ「外部纠正频率下降」的机械载体。
-    parts = ["[认知钩子·缺口驱动] 第 %d 轮（有效 %d）；自检 %s（%s）；检出 %d 项：" %
+    parts = ["[认知钩子·缺口驱动] 第 %d 轮（有效 %d）；引擎 %s（%s）；检出 %d 项：" %
              (n, effective, status, str(gate_why)[:60], len(gaps))]
     for g in gaps:
         if not isinstance(g, dict):
@@ -383,9 +445,11 @@ def _user_prompt(project, data):
     if gate_gap_only:
         # 门禁自身就是缺口时，必须说「下一步做什么」，不能沿用"无缺口即静默"那句
         # ——那会读成"没有事要做"，而事实是本轮裁定不可信。
-        parts.append("本次唯一缺口是自检状态本身（%s）。处置："
+        # R245：门禁必须跑在**状态根**上；在别的目录跑只会得到 rc=2。
+        parts.append("本次唯一缺口是引擎裁定状态本身（%s）。处置：在状态根 %s "
                      "跑一次 scripts/cognition_gate.py 刷新裁定收据；"
-                     "同因不重报，状态 key 变了才会再提示。" % status)
+                     "同因不重报，状态 key 变了才会再提示。"
+                     % (status, _state_root()))
     else:
         parts.append("无缺口时本钩子静默，不再重放清单。")
     parts.append(jr_note)
@@ -537,7 +601,7 @@ def _stop(project, data):
     # R50：本轮无实质产物变更 → 写静默检视标记，不写台账、不注入长文。
     # 输出优先纪律：_out 先于写盘。
     _out(event="Stop")
-    _round_state(project, "mark_silent", gate_status=_gate_probe(project)[0])
+    _round_state(project, "mark_silent", gate_status=_gate_probe()[0])
 
 
 KNOWN_EVENTS = ("SessionStart", "SessionEnd", "UserPromptSubmit", "PreToolUse",

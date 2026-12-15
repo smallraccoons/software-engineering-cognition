@@ -4784,8 +4784,9 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 2, 'sample': 0, 'ledger': 0}，最高=config(2)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "triage_next": "land",
+   "triage_by": "cli:2026-12-14"
   },
   {
    "id": "H-0214",
@@ -4884,11 +4885,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "对齐",
+      "物理量"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:须应",
    "locus": "mechanism",
@@ -4896,8 +4907,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0219",
@@ -4920,7 +4931,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 3, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -4932,11 +4942,53 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-04",
+     "law_src": "## A1 · 名单守卫律（Guard-the-guard）",
+     "hits": [
+      "只",
+      "整",
+      "留旧"
+     ],
+     "margin": 4,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-04",
+     "n_q": 2,
+     "margin": 4,
+     "questions": {
+      "2": [
+       "只"
+      ],
+      "3": [
+       "整",
+       "留旧"
+      ]
+     },
+     "core_hits": [
+      "只",
+      "留旧"
+     ],
+     "must_core": [
+      "只"
+     ],
+     "hits": [
+      "只",
+      "整",
+      "留旧"
+     ],
+     "operator_hit": false,
+     "via": "struct_predicate",
+     "runner_up": "-",
+     "domain": "ppt",
+     "by": "machine:semantic_alignment"
+    }
    },
    "family": "未归类",
-   "landing": "pending-rule:fam:未归类@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-04",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:必须",
    "locus": "config",
@@ -4944,8 +4996,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0221",
@@ -4990,7 +5042,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -5002,11 +5053,56 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-04",
+     "law_src": "## A1 · 名单守卫律（Guard-the-guard）",
+     "hits": [
+      "只",
+      "所有",
+      "残留",
+      "叠加"
+     ],
+     "margin": 5,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-04",
+     "n_q": 2,
+     "margin": 5,
+     "questions": {
+      "2": [
+       "只"
+      ],
+      "3": [
+       "叠加",
+       "所有",
+       "残留"
+      ]
+     },
+     "core_hits": [
+      "只",
+      "残留"
+     ],
+     "must_core": [
+      "只"
+     ],
+     "hits": [
+      "只",
+      "所有",
+      "残留",
+      "叠加"
+     ],
+     "operator_hit": true,
+     "via": "struct_predicate",
+     "runner_up": "-",
+     "domain": "ppt",
+     "by": "machine:semantic_alignment"
+    }
    },
    "family": "未归类",
-   "landing": "pending-rule:fam:未归类@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-04",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:必须",
    "locus": "mechanism",
@@ -5014,8 +5110,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0224",
@@ -5060,7 +5156,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:造假",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -5293,11 +5388,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "对齐",
+      "物理量"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 2
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:禁止须",
    "locus": "mechanism",
@@ -5305,8 +5410,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 10, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(10)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0237",
@@ -5537,11 +5642,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-13",
+     "law_src": "### M4 边际人力趋零",
+     "hits": [
+      "边际人力",
+      "手工"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "未归类",
-   "landing": "pending-rule:fam:未归类@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-13",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:须",
    "locus": "undecidable",
@@ -5549,8 +5664,8 @@
    "locus_by": "machine:R156",
    "locus_why": "位特征并列 ['config', 'sample']（不得靠猜，须人工定）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0248",
@@ -5618,7 +5733,6 @@
    "locus_by": "machine:R156",
    "locus_why": "位特征并列 ['config', 'sample']（不得靠猜，须人工定）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -5687,7 +5801,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -5711,7 +5824,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 2, 'sample': 0, 'ledger': 0}，最高=config(2)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -5735,7 +5847,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -5857,11 +5968,22 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "缺陷量",
+      "对齐",
+      "物理量"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 3
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:必须",
    "locus": "mechanism",
@@ -5869,8 +5991,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0262",
@@ -5903,11 +6025,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "对齐",
+      "物理量"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 2
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:必须",
    "locus": "mechanism",
@@ -5915,8 +6047,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0264",
@@ -5986,7 +6118,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6032,7 +6163,6 @@
    "locus_by": "machine:R156",
    "locus_why": "无任何位特征（既无普适量词、也无实例/配置/台账线索）",
    "family_by": "backfill:vocab:名词",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6167,7 +6297,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 3, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6302,7 +6431,6 @@
    "locus_by": "machine:R156",
    "locus_why": "无任何位特征（既无普适量词、也无实例/配置/台账线索）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6370,7 +6498,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:vocab:回流",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6549,7 +6676,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 0, 'config': 0, 'sample': 0, 'ledger': 2}，最高=ledger(2)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6628,11 +6754,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-13",
+     "law_src": "### M4 边际人力趋零",
+     "hits": [
+      "人工",
+      "门禁"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 2
+    }
    },
    "family": "自证",
-   "landing": "pending-rule:fam:自证@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-13",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:必须",
    "locus": "mechanism",
@@ -6640,8 +6776,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:达标",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0296",
@@ -6708,7 +6844,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6776,7 +6911,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:命名",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6800,7 +6934,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6834,11 +6967,23 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "对齐",
+      "错配",
+      "维度",
+      "物理量"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 4
+    }
    },
    "family": "作用域",
-   "landing": "pending-rule:fam:作用域@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:须",
    "locus": "mechanism",
@@ -6846,8 +6991,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 3, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:召回",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0305",
@@ -6914,7 +7059,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 2, 'ledger': 0}，最高=sample(2)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -6926,11 +7070,55 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-12",
+     "law_src": "### M3 反馈回流产生层",
+     "hits": [
+      "产生层",
+      "根因",
+      "补丁"
+     ],
+     "margin": 4,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-12",
+     "n_q": 2,
+     "margin": 4,
+     "questions": {
+      "2": [
+       "产生层",
+       "根因"
+      ],
+      "3": [
+       "补丁"
+      ]
+     },
+     "core_hits": [
+      "产生层",
+      "根因",
+      "补丁"
+     ],
+     "must_core": [
+      "产生层",
+      "根因"
+     ],
+     "hits": [
+      "产生层",
+      "根因",
+      "补丁"
+     ],
+     "operator_hit": false,
+     "via": "struct_predicate",
+     "runner_up": "-",
+     "domain": "ppt",
+     "by": "machine:semantic_alignment"
+    }
    },
    "family": "未归类",
-   "landing": "pending-rule:fam:未归类@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-12",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:不可",
    "locus": "undecidable",
@@ -6938,8 +7126,8 @@
    "locus_by": "machine:R156",
    "locus_why": "无任何位特征（既无普适量词、也无实例/配置/台账线索）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0309",
@@ -7016,11 +7204,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-04",
+     "law_src": "## A1 · 名单守卫律（Guard-the-guard）",
+     "hits": [
+      "白名单",
+      "名单外"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-04",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:必须",
    "locus": "mechanism",
@@ -7028,8 +7226,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0313",
@@ -7537,7 +7735,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -7605,7 +7802,6 @@
    "locus_by": "machine:R156",
    "locus_why": "无任何位特征（既无普适量词、也无实例/配置/台账线索）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -7629,7 +7825,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 0, 'config': 0, 'sample': 2, 'ledger': 0}，最高=sample(2)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -7965,7 +8160,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 0, 'config': 0, 'sample': 3, 'ledger': 0}，最高=sample(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8277,7 +8471,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:自证",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8377,11 +8570,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-11",
+     "law_src": "### M2 派生与创作显式分离",
+     "hits": [
+      "派生",
+      "缓存"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 2
+    }
    },
    "family": "派生",
-   "landing": "pending-rule:fam:派生@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-11",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:必须",
    "locus": "ledger",
@@ -8389,8 +8592,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 3}，最高=ledger(3)",
    "family_by": "backfill:vocab:派生",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0374",
@@ -8413,7 +8616,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 5, 'ledger': 0}，最高=sample(5)",
    "family_by": "backfill:vocab:样本",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8437,7 +8639,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 2, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8483,7 +8684,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:vocab:自证",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8555,7 +8755,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8579,7 +8778,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 2, 'ledger': 0}，最高=sample(2)",
    "family_by": "backfill:vocab:恒真",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8669,7 +8867,6 @@
    "locus_by": "machine:R156",
    "locus_why": "位特征并列 ['mechanism', 'ledger']（不得靠猜，须人工定）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8681,11 +8878,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-11",
+     "law_src": "### M2 派生与创作显式分离",
+     "hits": [
+      "派生",
+      "缓存"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "自证",
-   "landing": "pending-rule:fam:自证@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-11",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:须必须",
    "locus": "mechanism",
@@ -8693,8 +8900,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:造假",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0387",
@@ -8717,7 +8924,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8763,7 +8969,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 0, 'config': 0, 'sample': 2, 'ledger': 0}，最高=sample(2)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8787,7 +8992,6 @@
    "locus_by": "machine:R156",
    "locus_why": "位特征并列 ['mechanism', 'config']（不得靠猜，须人工定）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8811,7 +9015,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 2, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:口径",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8923,7 +9126,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -8969,7 +9171,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 6, 'config': 0, 'sample': 3, 'ledger': 0}，最高=mechanism(6)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9037,7 +9238,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9049,11 +9249,54 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "物理量",
+      "判据作用域",
+      "不可测"
+     ],
+     "margin": 3,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-10",
+     "score": 3,
+     "margin": 3,
+     "roles": {
+      "O": [
+       "物理量"
+      ],
+      "R": [
+       "判据作用域"
+      ],
+      "V": [
+       "不可测"
+      ]
+     },
+     "operator": "递归",
+     "hits": [
+      "物理量",
+      "判据作用域",
+      "不可测"
+     ],
+     "coord_rules": [
+      {
+       "t": "不可测",
+       "role": "V",
+       "via": "practice:H-0408",
+       "kind": "relation_synonym"
+      }
+     ],
+     "runner_up": "-",
+     "by": "machine:semantic_alignment"
+    }
    },
    "family": "作用域",
-   "landing": "pending-rule:fam:作用域@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:须不可",
    "locus": "mechanism",
@@ -9061,8 +9304,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 2, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:作用域",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0403",
@@ -9107,7 +9350,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 5, 'ledger': 0}，最高=sample(5)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9119,11 +9361,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-08",
+     "law_src": "## A6 · 余量律（Report headroom, not just threshold compliance）",
+     "hits": [
+      "阈值",
+      "margin"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-08",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:必须只能须",
    "locus": "config",
@@ -9131,8 +9383,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0406",
@@ -9199,7 +9451,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 0, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9223,7 +9474,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9269,7 +9519,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 4, 'ledger': 0}，最高=sample(4)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9325,11 +9574,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-11",
+     "law_src": "### M2 派生与创作显式分离",
+     "hits": [
+      "派生",
+      "缓存"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 2
+    }
    },
    "family": "派生",
-   "landing": "pending-rule:fam:派生@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-11",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:必须",
    "locus": "ledger",
@@ -9337,8 +9596,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 3}，最高=ledger(3)",
    "family_by": "backfill:vocab:派生",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0415",
@@ -9361,7 +9620,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 3, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:样本",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9385,7 +9643,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9431,7 +9688,6 @@
    "locus_by": "machine:R156",
    "locus_why": "无任何位特征（既无普适量词、也无实例/配置/台账线索）",
    "family_by": "backfill:vocab:自证",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9443,11 +9699,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "对齐",
+      "物理量"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:不得",
    "locus": "mechanism",
@@ -9455,8 +9721,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 6, 'config': 3, 'sample': 2, 'ledger': 0}，最高=mechanism(6)",
    "family_by": "backfill:vocab:物理量",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0420",
@@ -9571,7 +9837,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9583,11 +9848,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-11",
+     "law_src": "### M2 派生与创作显式分离",
+     "hits": [
+      "派生",
+      "缓存"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "自证",
-   "landing": "pending-rule:fam:自证@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-11",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:须必须",
    "locus": "mechanism",
@@ -9595,8 +9870,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:造假",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0426",
@@ -9619,7 +9894,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9643,7 +9917,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9755,7 +10028,6 @@
    "locus_by": "machine:R156",
    "locus_why": "位特征并列 ['mechanism', 'config']（不得靠猜，须人工定）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9779,7 +10051,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -9827,7 +10098,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10215,11 +10485,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "origin-source",
-    "project_why": "由采集来源唯一推出（机制事实）"
+    "project_why": "由采集来源唯一推出（机制事实）",
+    "law_cultivation": {
+     "rule": "R-RULE-05",
+     "law_src": "## A2 · 触发≠消费律（Trigger ≠ Delivery ≠ Consumption）",
+     "hits": [
+      "触发",
+      "消费"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-05",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:不可",
    "locus": "config",
@@ -10227,8 +10507,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 0, 'config': 3, 'sample': 2, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0454",
@@ -10283,11 +10563,21 @@
     "project_missing": true,
     "project": "bid:zero-carbon-freight",
     "project_by": "file-exists",
-    "project_why": "relpath 拼回后文件存在"
+    "project_why": "relpath 拼回后文件存在",
+    "law_cultivation": {
+     "rule": "R-RULE-12",
+     "law_src": "### M3 反馈回流产生层",
+     "hits": [
+      "回流",
+      "产生层"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 2
+    }
    },
    "family": "作用域",
-   "landing": "pending-rule:fam:作用域@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-12",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:R151:须",
    "locus": "mechanism",
@@ -10295,8 +10585,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:作用域",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0457",
@@ -10393,11 +10683,21 @@
     "file": ".workbuddy\\memory\\2026-12-07.md",
     "line": 44,
     "project": "traffic:1",
-    "project_by": "redact:R174"
+    "project_by": "redact:R174",
+    "law_cultivation": {
+     "rule": "R-RULE-13",
+     "law_src": "### M4 边际人力趋零",
+     "hits": [
+      "每轮",
+      "手工"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "自证",
-   "landing": "pending-rule:fam:自证@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-13",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:entry:必须",
    "at": "2026-12-07 14:01",
@@ -10406,8 +10706,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 2, 'ledger': 0}，最高=sample(2)",
    "family_by": "backfill:vocab:自证",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0462",
@@ -10429,7 +10729,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:射程",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10523,11 +10822,54 @@
     "file": ".workbuddy\\memory\\2026-12-07.md",
     "line": 77,
     "project": "traffic:1",
-    "project_by": "redact:R174"
+    "project_by": "redact:R174",
+    "law_cultivation": {
+     "rule": "R-RULE-14",
+     "law_src": "### M5 准入门槛",
+     "hits": [
+      "自证",
+      "负例",
+      "样本"
+     ],
+     "margin": 3,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-14",
+     "score": 3,
+     "margin": 3,
+     "roles": {
+      "R": [
+       "自证"
+      ],
+      "V": [
+       "负例"
+      ],
+      "O": [
+       "样本"
+      ]
+     },
+     "operator": "复合",
+     "hits": [
+      "自证",
+      "负例",
+      "样本"
+     ],
+     "coord_rules": [
+      {
+       "t": "样本",
+       "role": "O",
+       "via": "practice:H-0129",
+       "kind": "relation_synonym"
+      }
+     ],
+     "runner_up": "-",
+     "by": "machine:semantic_alignment"
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-14",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:entry:不可",
    "at": "2026-12-07 15:07",
@@ -10536,8 +10878,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 0, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0468",
@@ -10601,7 +10943,6 @@
    "locus_by": "machine:R156",
    "locus_why": "位特征并列 ['mechanism', 'config']（不得靠猜，须人工定）",
    "family_by": "backfill:vocab:别名",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10624,7 +10965,6 @@
    "locus_by": "machine:R156",
    "locus_why": "位特征并列 ['mechanism', 'config', 'sample']（不得靠猜，须人工定）",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10647,7 +10987,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 2, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10670,7 +11009,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 6, 'config': 3, 'sample': 5, 'ledger': 0}，最高=mechanism(6)",
    "family_by": "backfill:vocab:召回",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10735,7 +11073,6 @@
    "locus_by": "machine:R156",
    "locus_why": "无任何位特征（既无普适量词、也无实例/配置/台账线索）",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10745,11 +11082,21 @@
     "file": ".workbuddy\\memory\\2026-12-07.md",
     "line": 121,
     "project": "traffic:1",
-    "project_by": "redact:R174"
+    "project_by": "redact:R174",
+    "law_cultivation": {
+     "rule": "R-RULE-17",
+     "law_src": "## A11 · 裁定受认知约束律（Ruling binds to cognition, not to rank）",
+     "hits": [
+      "裁定",
+      "可证伪"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "派生",
-   "landing": "pending-rule:fam:派生@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-17",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:entry:不可",
    "at": "2026-12-07 16:08",
@@ -10758,8 +11105,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:vocab:派生",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0478",
@@ -10781,7 +11128,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 3, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:量纲",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10825,7 +11171,6 @@
    "locus_by": "manual:R158",
    "locus_why": "R158 人工裁定：规范句+要求门禁/审计，属跨对象不变量（机判本期只给词频特征，不用它定这条）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10848,7 +11193,6 @@
    "locus_by": "manual:R158",
    "locus_why": "R158 人工裁定：规范句+要求门禁/审计，属跨对象不变量（机判本期只给词频特征，不用它定这条）",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10871,7 +11215,6 @@
    "locus_by": "manual:R158",
    "locus_why": "R158 人工裁定：规范句+要求门禁/审计，属跨对象不变量（机判本期只给词频特征，不用它定这条）",
    "family_by": "backfill:vocab:分母",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10894,7 +11237,6 @@
    "locus_by": "manual:R158",
    "locus_why": "R158 人工裁定：规范句+判定门槛，属跨对象不变量",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10917,7 +11259,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10941,7 +11282,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10965,7 +11305,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 3, 'ledger': 0}，最高=sample(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -10989,7 +11328,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11013,7 +11351,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 0, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11169,7 +11506,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:射程",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11180,11 +11516,52 @@
     "line": 206,
     "source": "memory",
     "project": "traffic:1",
-    "project_by": "redact:R174"
+    "project_by": "redact:R174",
+    "law_cultivation": {
+     "rule": "R-RULE-14",
+     "law_src": "### M5 准入门槛",
+     "hits": [
+      "分母",
+      "误报",
+      "自证",
+      "正例",
+      "负例"
+     ],
+     "margin": 3,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-14",
+     "score": 3,
+     "margin": 3,
+     "roles": {
+      "O": [
+       "分母",
+       "正例"
+      ],
+      "V": [
+       "误报",
+       "负例"
+      ],
+      "R": [
+       "自证"
+      ]
+     },
+     "operator": "复合",
+     "hits": [
+      "分母",
+      "误报",
+      "自证",
+      "正例",
+      "负例"
+     ],
+     "runner_up": "-",
+     "by": "machine:semantic_alignment"
+    }
    },
    "family": "自证",
-   "landing": "pending-rule:fam:自证@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-14",
+   "status": "landed",
    "form": "normative",
    "form_by": "modality:entry:必须",
    "at": "2026-12-07",
@@ -11193,8 +11570,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:自证",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0497",
@@ -11239,7 +11616,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 2, 'ledger': 0}，最高=sample(2)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11307,7 +11683,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 2, 'ledger': 3}，最高=ledger(3)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11337,7 +11712,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "form_mod": "须",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11367,7 +11741,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "form_mod": "须",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11397,7 +11770,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "form_mod": "须",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11427,7 +11799,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 6, 'config': 0, 'sample': 5, 'ledger': 0}，最高=mechanism(6)",
    "form_mod": "永不",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11457,7 +11828,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 6, 'config': 0, 'sample': 4, 'ledger': 0}，最高=mechanism(6)",
    "form_mod": "永不",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11487,7 +11857,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 5, 'ledger': 0}，最高=sample(5)",
    "form_mod": "不可永不",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11545,7 +11914,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "form_mod": "须",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11575,7 +11943,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "form_mod": "须",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11605,7 +11972,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 6, 'config': 0, 'sample': 5, 'ledger': 0}，最高=mechanism(6)",
    "form_mod": "永不",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11635,7 +12001,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 5, 'ledger': 0}，最高=sample(5)",
    "form_mod": "须永不",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11693,7 +12058,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 3}，最高=mechanism(4)",
    "form_mod": "须",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11788,7 +12152,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11799,11 +12162,50 @@
     "line": 278,
     "source": "memory",
     "project": "traffic:1",
-    "project_by": "redact:R174"
+    "project_by": "redact:R174",
+    "law_cultivation": {
+     "rule": "R-RULE-11",
+     "law_src": "### M2 派生与创作显式分离",
+     "hits": [
+      "派生",
+      "可机检"
+     ],
+     "margin": 4,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-11",
+     "n_q": 2,
+     "margin": 4,
+     "questions": {
+      "1": [
+       "派生"
+      ],
+      "3": [
+       "可机检"
+      ]
+     },
+     "core_hits": [
+      "派生",
+      "可机检"
+     ],
+     "must_core": [
+      "派生"
+     ],
+     "hits": [
+      "派生",
+      "可机检"
+     ],
+     "operator_hit": false,
+     "via": "struct_predicate",
+     "runner_up": "-",
+     "domain": "crypto",
+     "by": "machine:semantic_alignment"
+    }
    },
    "family": "派生",
-   "landing": "pending-rule:fam:派生@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-11",
+   "status": "landed",
    "origin": "memory",
    "form": "normative",
    "form_by": "modality:entry:不可必须",
@@ -11813,8 +12215,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 2, 'ledger': 0}，最高=sample(2)",
    "family_by": "backfill:vocab:派生",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0520",
@@ -11838,7 +12240,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 6, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(6)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11863,7 +12264,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 2, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:参数错",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -11911,7 +12311,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 2, 'ledger': 0}，最高=mechanism(4)",
    "family_by": "backfill:vocab:射程",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -12006,7 +12405,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -12040,11 +12438,21 @@
     "line": 325,
     "source": "memory",
     "project": "traffic:1",
-    "project_by": "redact:R174"
+    "project_by": "redact:R174",
+    "law_cultivation": {
+     "rule": "R-RULE-06",
+     "law_src": "## A3 · 生长出口律（Growth needs an exit）",
+     "hits": [
+      "候选",
+      "轮转"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "派生",
-   "landing": "pending-rule:fam:派生@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-06",
+   "status": "landed",
    "origin": "memory",
    "form": "normative",
    "form_by": "modality:entry:须",
@@ -12054,8 +12462,8 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 3, 'sample': 0, 'ledger': 0}，最高=config(3)",
    "family_by": "backfill:vocab:落位",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0530",
@@ -12125,7 +12533,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -12173,7 +12580,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:vocab:分母",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -12244,7 +12650,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -12292,7 +12697,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:no-hit",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -12340,7 +12744,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(3)",
    "family_by": "backfill:vocab:作用域",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -12434,7 +12837,6 @@
    "locus_by": "machine:R156",
    "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(1)",
    "family_by": "backfill:vocab:判据",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -12520,7 +12922,6 @@
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
    "family_by": "backfill:vocab:射程",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -12974,7 +13375,6 @@
    "at": "2026-12-09",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -13076,7 +13476,6 @@
    "at": "2026-12-09",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -13238,7 +13637,6 @@
    "at": "2026-10-22",
    "locus": "ledger",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -13260,7 +13658,6 @@
    "at": "2026-10-22",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -13302,7 +13699,6 @@
    "at": "2026-10-28",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -13344,7 +13740,6 @@
    "at": "2026-10-28",
    "locus": "config",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -13366,7 +13761,6 @@
    "at": "2026-10-28",
    "locus": "undecidable",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -13428,7 +13822,6 @@
    "at": "2026-10-28",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -13478,11 +13871,46 @@
     "file": ".workbuddy/memory/2026-12-11.md",
     "line": 58,
     "source": "memory",
-    "project": "x-2b0d8f91:1"
+    "project": "x-2b0d8f91:1",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "物理量",
+      "错位",
+      "判据作用域"
+     ],
+     "margin": 3,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-10",
+     "score": 3,
+     "margin": 3,
+     "roles": {
+      "O": [
+       "物理量"
+      ],
+      "V": [
+       "错位"
+      ],
+      "R": [
+       "判据作用域"
+      ]
+     },
+     "operator": "递归",
+     "hits": [
+      "物理量",
+      "错位",
+      "判据作用域"
+     ],
+     "runner_up": "-",
+     "by": "machine:semantic_alignment"
+    }
    },
    "family": "作用域",
-   "landing": "pending-rule:fam:作用域@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "origin": "memory",
    "family_by": "vocab:作用域",
    "form": "normative",
@@ -13490,8 +13918,8 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0596",
@@ -13552,7 +13980,6 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -13602,11 +14029,49 @@
     "file": ".workbuddy/memory/2026-12-11.md",
     "line": 89,
     "source": "memory",
-    "project": "x-2b0d8f91:1"
+    "project": "x-2b0d8f91:1",
+    "law_cultivation": {
+     "rule": "R-RULE-04",
+     "law_src": "## A1 · 名单守卫律（Guard-the-guard）",
+     "hits": [
+      "只",
+      "全部"
+     ],
+     "margin": 4,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-04",
+     "n_q": 2,
+     "margin": 4,
+     "questions": {
+      "2": [
+       "只"
+      ],
+      "3": [
+       "全部"
+      ]
+     },
+     "core_hits": [
+      "只"
+     ],
+     "must_core": [
+      "只"
+     ],
+     "hits": [
+      "只",
+      "全部"
+     ],
+     "operator_hit": false,
+     "via": "struct_predicate",
+     "runner_up": "-",
+     "domain": "crypto",
+     "by": "machine:semantic_alignment"
+    }
    },
    "family": "未归类",
-   "landing": "pending-rule:fam:未归类@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-04",
+   "status": "landed",
    "origin": "memory",
    "family_by": "no-hit",
    "form": "normative",
@@ -13614,8 +14079,8 @@
    "at": "2026-12-11",
    "locus": "config",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0602",
@@ -14076,7 +14541,6 @@
    "at": "2026-12-11",
    "locus": "undecidable",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14118,7 +14582,6 @@
    "at": "2026-12-11",
    "locus": "undecidable",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14208,11 +14671,21 @@
     "file": ".workbuddy/memory/2026-12-11.md",
     "line": 364,
     "source": "memory",
-    "project": "x-2b0d8f91:1"
+    "project": "x-2b0d8f91:1",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "对齐",
+      "物理量"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 2
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "origin": "memory",
    "family_by": "vocab:判据",
    "form": "normative",
@@ -14220,8 +14693,8 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0632",
@@ -14242,7 +14715,6 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14284,7 +14756,6 @@
    "at": "2026-12-11",
    "locus": "config",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14306,7 +14777,6 @@
    "at": "2026-12-11",
    "locus": "config",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14368,7 +14838,6 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14390,7 +14859,6 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14412,7 +14880,6 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14434,7 +14901,6 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14516,7 +14982,6 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14566,11 +15031,23 @@
     "file": ".workbuddy/memory/2026-12-11.md",
     "line": 470,
     "source": "memory",
-    "project": "x-2b0d8f91:1"
+    "project": "x-2b0d8f91:1",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "量纲",
+      "对齐",
+      "错配",
+      "物理量"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 3
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
    "origin": "memory",
    "family_by": "vocab:判据",
    "form": "normative",
@@ -14578,8 +15055,8 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0649",
@@ -14608,11 +15085,21 @@
     "file": ".workbuddy/memory/2026-12-11.md",
     "line": 478,
     "source": "memory",
-    "project": "x-2b0d8f91:1"
+    "project": "x-2b0d8f91:1",
+    "law_cultivation": {
+     "rule": "R-RULE-13",
+     "law_src": "### M4 边际人力趋零",
+     "hits": [
+      "复发",
+      "门禁"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
    },
    "family": "判据形态",
-   "landing": "pending-rule:fam:判据形态@2027-06-30",
-   "status": "open",
+   "landing": "rule:R-RULE-13",
+   "status": "landed",
    "origin": "memory",
    "family_by": "vocab:判据",
    "form": "normative",
@@ -14620,8 +15107,8 @@
    "at": "2026-12-11",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
-   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
   },
   {
    "id": "H-0651",
@@ -14662,7 +15149,6 @@
    "at": "2026-12-12",
    "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
-   "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   },
   {
@@ -14812,7 +15298,121 @@
     "file": ".workbuddy/memory/2026-12-12.md",
     "line": 84,
     "source": "memory",
-    "project": "traffic:1"
+    "project": "traffic:1",
+    "law_cultivation": {
+     "rule": "R-RULE-10",
+     "law_src": "### M1 判据物理量须对齐缺陷物理量",
+     "hits": [
+      "判据量",
+      "缺陷量",
+      "对齐"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 3
+    }
+   },
+   "family": "判据形态",
+   "landing": "rule:R-RULE-10",
+   "status": "landed",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "normative",
+   "form_by": "modality:entry:不可",
+   "at": "2026-12-12",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
+  },
+  {
+   "id": "H-0661",
+   "text": "粒度：章=一个论断；节=一个可判定命题；段=结论句+依据+证据锚点+失效条件。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 21,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0662",
+   "text": "**子代理读回延迟**：最终复核子代理读到的是旧版快照(6条主表/3条追溯)，与磁盘实测(5条/4条)矛盾；直接解析磁盘xlsx确认交付文件正确。**教训：子代理读回结论必须与磁盘实测交叉验证，尤其在文件刚重建后；\"子代理说对\"不等于产物真对。**",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 21,
+    "source": "memory",
+    "project": "x-69342b47:1"
+   },
+   "family": "未归类",
+   "landing": "pending-rule:fam:未归类@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "normative",
+   "form_by": "modality:entry:必须",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0663",
+   "text": "**\"政策单位肯定与重视\"落位**：原第5章取消后，发改委加持在第1章总论点一次、数智/零碳走廊分别在第2、3章开头点明为国家层面对一网四化方向的背书，不单列。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 54,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:落位",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0664",
+   "text": "C 归位逻辑宣称与实操不一致：\"创作源唯一\"宣称一对象一源，实操按\"政策侧/公司侧\"切分，导致数智/绿色各跨第2/3章与第4章两处，读者需跨章拼接；根因是\"信息对象粒度\"从未定义。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 62,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0665",
+   "text": "**机械审计结果**：正例 4/4 PASS；负例自证——首两次负例构造无效（/tmp路径不可见→实审原文件；\"删除回收钩3\"仍含子串\"回收钩3\"），如实纠正后第三次负例（真删\"回收钩3\"→\"回收钩X\"＋删[待核-05]）C1/C2/C3 全判红，证明判据非恒假。**先证伪自己、再报全绿的实证**。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 75,
+    "source": "memory",
+    "project": "x-06dca756:1"
    },
    "family": "判据形态",
    "landing": "pending-rule:fam:判据形态@2027-06-30",
@@ -14821,16 +15421,867 @@
    "family_by": "vocab:判据",
    "form": "normative",
    "form_by": "modality:entry:不可",
-   "at": "2026-12-12",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0666",
+   "text": "**处置**：用户级 MEMORY.md 该条改写——前两步（双向对账、负例自证）标注为既有认知复用，真正增量收窄为③信息对象归位（先定义粒度）④宿主维度齐一＋钩子机械化；并写入防重复造轮子判据（R154 筛＋历史全射程检索）。未删条目，只纠偏表述。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 84,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:射程",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
    "locus": "sample",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0667",
+   "text": "**三处断链已修进大纲**（`一网四化报告大纲（定稿·总分总钩子版）.md`）：A＝1.4加\"政策递进前提vs稳盘配置\"语境标签；B＝5.1加\"投资强度输入依赖[待核-01]、失败转三档定性不得沿用未核数\"+5.4登记失败传导；C＝5.1加等权1/3权重来源与逐维回指节号。评价闭环新增独立节（双时点双分数/五维评分卡/闭环方程/回流单）。均未动章节骨架。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 93,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:回流",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0668",
+   "text": "**双向自证（含一次纠错）**：正例5/5 PASS；首次负例构造失败——把关键词替换成\"【已删除:原词】\"仍含原词子串，负例没造出缺失形态、仍全绿（重犯上一轮\"删除回收钩3仍含子串\"错）。改为替换成不含原词的串后，负例C5判红（5子规则全失败），正例复核5/5。**教训：负例构造须验证\"原词确已不存在于负例文本\"，这是防止自证恒假的机械前提。**",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 95,
+    "source": "memory",
+    "project": "x-06dca756:1",
+    "law_cultivation": {
+     "rule": "R-RULE-14",
+     "law_src": "### M5 准入门槛",
+     "hits": [
+      "自证",
+      "正例",
+      "负例"
+     ],
+     "margin": 3,
+     "by": "machine:law_cultivation"
+    },
+    "semantic_alignment": {
+     "rule": "R-RULE-14",
+     "score": 3,
+     "margin": 3,
+     "roles": {
+      "R": [
+       "自证"
+      ],
+      "O": [
+       "正例"
+      ],
+      "V": [
+       "负例"
+      ]
+     },
+     "operator": "复合",
+     "hits": [
+      "自证",
+      "正例",
+      "负例"
+     ],
+     "runner_up": "-",
+     "by": "machine:semantic_alignment"
+    }
+   },
+   "family": "判据形态",
+   "landing": "rule:R-RULE-14",
+   "status": "landed",
+   "origin": "memory",
+   "family_by": "vocab:恒假",
+   "form": "normative",
+   "form_by": "modality:entry:须",
+   "at": "2026-12-14",
+   "locus": "config",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
+  },
+  {
+   "id": "H-0669",
+   "text": "根因不是\"没冻结取向\"（proposal-first-draft 已有前置三问六参数，含读者/结构契约），而是**目的层判错**——把\"政策复述完整度\"当判据，领导要\"决策可用性\"；且没识别\"要求散落多轮补充、需先全量收集再定纲\"这一前置动作。这是\"判据物理量对齐\"在需求层复现，非新机制。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 97,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0670",
+   "text": "**重点显性化辨析（用户第2问）**：根因＝\"重点\"被当成我脑中隐性判断，用户无法逐条核对是否偏离；机制＝重点须外显为**可判定断言**（每条带对象+判据+证据锚点+失效条件），使用户能逐条勾选\"对/偏\"。这是\"在场性剥离\"在需求确认环节的复用——隐性判断依赖我在场解释，显性断言换人可核。不是新机制。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 108,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": "pending-rule:fam:判据形态@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "normative",
+   "form_by": "modality:entry:须",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0671",
+   "text": "**两问同一母题**：来源被绑定在\"物理载体/目录/宿主\"（R161 只批判了一半——批判了\"来源=目录\"，但新加源仍按载体类型分，L1/L2/L4 无类）；检索绑定在\"已落位编号\"、聚合 `ITEM` 正则+中文关键词表＝词表实例集（违反\"按信息对象/关系归类而非词表实例集\"母规则）。第一性：认知最小契约（R161 可定位+结论性+可判归属）与\"存哪里/哪个宿主\"无关。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 113,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "派生",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:落位",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0672",
+   "text": "**非实例修复形态**：不擅自改认知插件核心/不并队列（跨项目污染风险＋影响面大须请示），做独立\"射程对账器\" `memory_source_bridge.py`（个人档），把 L1-L4 射程缺口可见化，负例自证；是否真接入三类记忆列为请示项。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 114,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": "pending-rule:fam:作用域@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:射程",
+   "form": "normative",
+   "form_by": "modality:entry:须",
+   "at": "2026-12-14",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0673",
+   "text": "**前提纠正**：三类记忆是**宿主数据**、不是插件机制；插件已有吸收机制（上轮查证 sources/harvest/host_sync）。用户说\"其他编辑器没有这些\"——对，但由此推出\"加入插件即可让它们无缝收到\"是**维度错配**：数据不在那些宿主的载体上，插件带得走机制、带不走数据。把\"机制可移植\"误当\"数据可移植\"。这是\"判据物理量对齐\"在可移植性上的变体。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 119,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0674",
+   "text": "**正确形态**：机制（记忆层契约＋来源三契约 R161＋提炼/负例自证流程）进**宿主无关核心**；实例（三类记忆如何映射到各宿主）进**per-host adapter**（R198 三态）。\"无缝\"的对象须重定义＝**机制/契约无缝，数据各归各宿主**；跨宿主搬记忆会造成归属不可判＋跨项目污染。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 121,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": "pending-rule:fam:作用域@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:跨项目",
+   "form": "normative",
+   "form_by": "modality:entry:须不可",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0675",
+   "text": "**真实缺口＝个人档对账器不可移植且有恒真 fail-open**：`memory_source_bridge.py` 把有价值的\"外部记忆层射程对账\"方法锁在个人工具；`_conv_tool_evidenced()` docstring 写\"不得恒真\"却结尾 `return True` 并用注释自开豁免——典型 D11 自拟豁免+恒真判据，且把 L4 存在性焊死本宿主。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 126,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": "pending-rule:fam:作用域@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:射程",
+   "form": "normative",
+   "form_by": "modality:entry:不可",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0676",
+   "text": "**评估实测**：outline_audit.py 对定稿大纲 5/5 PASS（钩子配对/锚点闭环/改动落盘/创作源标记/判定传播闭包）。结构＝摘要＋5章＋附录A(A1-A6)，总分总+三钩闭环，判据物理量＝决策可用性。用户10条约束逐条落位：发改委/两走廊/六张网按网型拆挂/双碳降级制度牵引/第4章公司侧/凝练有高度/4.4关系图/双主线/四化递进/投资结构→均已映射，无遗漏。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 131,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0677",
+   "text": "**项3评分与观感分**：实测分82/100(预测78，差4<12)，提升+8全来自锚点收敛(论据13→17、主次配比口径重述)；观感分明确**不属AI欠账**——决策层主观输入，AI代打即造假，列为决策层动作而非报告缺陷。回流单分\"AI已闭环\"(锚点核验/权重分析)与\"待决策层输入\"(权重数值/观感分)。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 147,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:造假",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0678",
+   "text": "**非实例修复动作**：①本轮呈报稿＝生产稿的派生交付件，沿用 bid 既有\"非正文信息归零\"判据，固化成 `deliverable_sanitize.py`（判据 JSON 单一真源＋负例自证＋挂在 Word 生成前唯一执行点），不新造机制；②生产稿保留全部审计脚手架，呈报稿只留决策信息；③将\"读者分层\"登记进认知机制全表，使下次按症状词也能召回。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 158,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:召回",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0679",
+   "text": "**可提炼的母规则**：**同一内容对象按读者分层时，创作源唯一＋交付件净化＋执行点不可绕过**——读者是信息的\"作用域\"，不同作用域不是两份独立文档而是同一真源的派生视图；过程信息在创作层合法、在交付层是缺陷（bid 原文：\"产生层文档里的同类术语是合法追溯信息\"）。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 159,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": "pending-rule:fam:作用域@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:作用域",
+   "form": "normative",
+   "form_by": "modality:entry:不可",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0680",
+   "text": "**呈报稿口吻转换**：实质结论全保留，只做三件事——①剥四类非决策信息；②失效条件→\"风险与应对\"经营语言（风险/经营含义/应对）；③新增\"决策请求\"页（3事项：数智专项、跨主体协同机制、绿色预留额度，各给建议+理由+待明确项）。建成率口径以经营语言写进第1章（95%是基本成网封顶、增量在四车道存量扩容＋数智改造）。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 161,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "口径",
+   "landing": "pending-rule:fam:口径@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:口径",
+   "form": "normative",
+   "form_by": "modality:entry:应",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0681",
+   "text": "**修复过程中揪出并机制修复的两处判据自身缺陷**：①样式级字号被 run 级写死10.5覆盖（h1实测=10.5）→标题run只设字体名、字号交样式阶梯；审计_sz回退读样式级；②段距判据 fail-open（段落级None时空列表all()=True判绿）→回退读样式级18/12pt，补\"段距倒挂判红\"负例。**又是一次\"先怀疑尺子\"**。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 168,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0682",
+   "text": "**母规则提炼**：**\"用户提醒才发现\"的病根不是能力缺失，是检索边未接——症状词必须与机制/技能能力登记在同一张可寻址表上，且检索器须开箱可用（默认路径不漂移）；补条目须固化为幂等脚本而非手改，否则换人即回退。** 这条与 R157\"检索走格不靠词\"、R158\"载体可用≠被用\"、A2\"触发≠消费\"同族，非新造。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 176,
+    "source": "memory",
+    "project": "x-06dca756:1",
+    "law_cultivation": {
+     "rule": "R-RULE-05",
+     "law_src": "## A2 · 触发≠消费律（Trigger ≠ Delivery ≠ Consumption）",
+     "hits": [
+      "触发",
+      "消费"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 1
+    }
+   },
+   "family": "派生",
+   "landing": "rule:R-RULE-05",
+   "status": "landed",
+   "origin": "memory",
+   "family_by": "vocab:手改",
+   "form": "normative",
+   "form_by": "modality:entry:必须须",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
+  },
+  {
+   "id": "H-0683",
+   "text": "**根因**：上轮迁移靠\"凭记忆抽样裁剪\"（自称复用 F01/02/03/04/05/08+G24 六条），没有把源域判据全集逐条处置、没有显式标\"不适用+理由\"、没有对\"已声明但未落实\"做机械检查。与第31轮\"检索边未接\"同族，但发生在**迁移环节**。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 181,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:全集",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0684",
+   "text": "**共同母题**：本轮再次印证——缺陷不是\"缺机制\"而是\"环节未接\"：判据在场未执行(Gate)、派生未跟源(neg-forms/receipt)、跨域族载体错配(members)、位置起点绑宿主(H1)、场景判据量错位(G6)。全部按第一性补环节。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 206,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0685",
+   "text": "**用户三问**：①真裁定通过提问、其余收束后裁定，不挂着；②JR-158 历史块缺陷按第一性修复，不许\"放着不管\"；③挂账要处置，不做永久不处置问题。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 226,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "ledger",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0686",
+   "text": "**核心第一性发现**：R37 把 JR-158 判成\"append-only 不可改 vs 必闭环\"互斥而挂容量轮转 MANUAL＝**虚假冲突**。插件早有第三条原则[补正块]（contradictions Xn-E / rulings superseded_by / JR归档指针三处已用），只因 JR 维度没接这条律。缺陷量＝律漏接 JR，不是历史不可改。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 227,
+    "source": "memory",
+    "project": "x-06dca756:1",
+    "law_cultivation": {
+     "rule": "R-RULE-06",
+     "law_src": "## A3 · 生长出口律（Growth needs an exit）",
+     "hits": [
+      "轮转",
+      "归档"
+     ],
+     "by": "machine:law_cultivation",
+     "margin": 0
+    }
+   },
+   "family": "未归类",
+   "landing": "rule:R-RULE-06",
+   "status": "landed",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "normative",
+   "form_by": "modality:entry:不可",
+   "at": "2026-12-14",
+   "locus": "ledger",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）",
+   "landing_by": "machine:law_cultivation"
+  },
+  {
+   "id": "H-0687",
+   "text": "**挂账处置**：7项闭环；G8 156条H7待建律用户裁定提前处理、已启动族级归纳（family:未归类60/判据形态48/作用域20/自证11等；harvest源码明确'脚本不猜族名，猜＝自造真值'，故禁止机械批量替换landing，逐族语义归纳）；specimens单次>6min需独立长时窗口，不冒充通过。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 230,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": "pending-rule:fam:作用域@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:作用域",
+   "form": "normative",
+   "form_by": "modality:entry:禁止",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0688",
+   "text": "**门禁抓出并修的三缺陷**：①SS作用域错配(root拼引擎资产→改paths.get)；②61条waive只写landing内期限漏顶层due(check_term读顶层→加--repair-due补61条)；③新写入器未申报(registry --add-writer登记)。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 239,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:作用域",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "config",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0689",
+   "text": "**顿悟机制提炼**：两次顿悟同一检测=守恒对账+落位语义分离（读实现代码 vs 读判据对同字段语义差，M1量错位+MM-13双表征互证）。三层固化：MM-17可检索 + 负例N1/N2可复算 + 建律计划可回流。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 240,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0690",
+   "text": "**诚实回退**：新增 scripts/undo_redemption.py(自证5/5,幂等),精确撤销155条(只动landing_by=machine:rule_redemption),H7回165/H1回158。备份_bak_queue_before_undo_*.json。C键10条真边界+存量合法落位不碰。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 248,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "自证",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:自证",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "config",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0691",
+   "text": "**gate抓4缺陷并修**：①\\bR\\d+\\b中文边界漏匹配(R174裁定)→负向前瞻;②币种判据依赖外部before→改自足(执行器契约即可判);③辅助check_*被CT扫为未登记判据→改私有_currency+入口check_redemption;④universe声明declared≠实测derived→scope_check --sync正规刷新。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 250,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0692",
+   "text": "**元机制**：redemption_integrity 新增check_cultivation三判据（C1空壳律/C2伪证据/C3批量哨兵>8 WARN）合入check_redemption单一入口，自证10/10；反向空壳律报红、真养律放行、当前队列0error。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 260,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0693",
+   "text": "**gate抓4缺陷并修**：law被改写与源脱钩→逐字摘自文档；对账[:24]截在**标记→去标记取12字；单词套章→强特征双词；新增权威源无写入器(WO)+辅助函数被CT误扫→律清单改manual声明manual_by+退役伪写入器+check_cultivation改私有_cultivation。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 261,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0694",
+   "text": "**元机制辨析**：认知机制（MM-NN族=解决某类问题的方法）vs 认知机制的元机制（检测哪些实践认知还没长成可检索机制）。R38-R41四次顿悟全靠人质疑，根因=机制生产（执行器/判据）与机制登记（检索承接）无门禁对账，机制\"哑\"。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 268,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0695",
+   "text": "**检测元机制精化**：gate抓R-RULE-10回填9条>8疑似套章,逐条复核发现全真含M1母命题(母规则多实例非套章)→哨兵从数量判据改为同质性判据(共享核心词+margin≥1转观测cult_bulk_homogeneous),新增--repair-evidence幂等补25条evidence.margin。selftest新增\"同质多实例不误报\"用例。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 271,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "config",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0696",
+   "text": "**gate抓5缺陷并修**：selftest未隔离真实基准/判别力用族在场误判(通用族MM-10永远在场)/scan_anon_signals解包顺序反/evidence漏margin/哨兵数量误报套章——逐项fail-closed修复。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 272,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判别力",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0697",
+   "text": "**第一性结论**：词表匹配的缺陷是 M1 量纲错配——判据量「词命中数」≠缺陷量「律是否适用」。强度择胜只是止血；正解把律语义写成 J=<S,O,R,V>+递归/遍历/循环/复合算子+带出处强特征+判否反例。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 279,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0698",
+   "text": "**LLM/embedding 定位**：只做提案/召回，不做权威；向量余弦不测可证伪性，LLM 无来源不可复算。权威核验必须是离线可复算结构证据（与 cognition_topology 的 L1 窄候选纪律一致）。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 280,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": "pending-rule:fam:作用域@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:召回",
+   "form": "normative",
+   "form_by": "modality:entry:不可必须",
+   "at": "2026-12-14",
+   "locus": "mechanism",
    "locus_by": "harvest._append_entries:auto",
    "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0699",
+   "text": "**门禁教训**：直写 governance md 触发链锚断裂+未取号硬红；撤销后走 alloc_round→ledger_append 正规入口。判别力判据误用「兑现后分布」被 gate 当场抓出，改固定真值回测。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 283,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-14",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0700",
+   "text": "**门禁教训**：PKA 隔离副本不读 state/governance → 候选律预留表必须内嵌权威源；红形态 src_hash 漂移必须重扫；JR 轮次标注不一致按 MM-17 追加补正块而非回改；域分类须 API 结构词权重高于内容词。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 292,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "未归类",
+   "landing": "pending-rule:fam:未归类@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "normative",
+   "form_by": "modality:entry:必须须",
+   "at": "2026-12-14",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto",
+   "landing_by": "rule:R181 族级待建律兜底",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0701",
+   "text": "工具观测：`cognition_gate.py` 默认文本模式在 `print_matrix` 处 `KeyError:'item'` 崩溃，`--json` 分支正常。未修脚本（根因在认知工具自身，非本项目），记为观测。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-15.md",
+    "line": 24,
+    "source": "memory",
+    "project": "x-8b8e93f0:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-15",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0702",
+   "text": "**门禁教训**：执行中抓修 4 产生层缺陷——审计证据跨通道复算误红（按 via 同源重放）、词表 fallback 绕 J 闸门（H-0380 仅两 O 词；已签名律禁回退）、判据改名后索引 stale（需 check_ 执行器）、registry 改名 CLI 缺键（.get 修）；PORT P1 由 stale 转 PASS。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-14.md",
+    "line": 305,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-15",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0703",
+   "text": "色彩审计报紫色 1.00:1 经核实为误报：彩色文字是浅底 #F5F8FC 上的卡片标题，工具把同色描边误当叠底。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-15.md",
+    "line": 38,
+    "source": "memory",
+    "project": "x-8b8e93f0:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-15",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto"
+  },
+  {
+   "id": "H-0704",
+   "text": "根因发现：slidep 的 insertShape 仅支持 RECTANGLE，工具层锁死了直角；改用 python-pptx 改 prstGeom + add_shape 绕开。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-15.md",
+    "line": 46,
+    "source": "memory",
+    "project": "x-8b8e93f0:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-15",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto"
   }
  ],
- "baseline_unclassified_rate": 0.316,
+ "baseline_unclassified_rate": 0.313,
  "last_run_added": 0,
- "extracted_at": 1797078567.302833,
+ "extracted_at": 1797298549.4935384,
  "schema": {
   "required": [
    "id",
@@ -14917,7 +16368,7 @@
   "new_total": 383,
   "why": "基线无样本量或样本量不足当前一半 ⇒ 基线不可比，按当前重建"
  },
- "baseline_unclassified_total": 383,
+ "baseline_unclassified_total": 518,
  "escalation_baseline": {
   "at": "2026-12-08 22:38",
   "deadline": "2027-03-31",

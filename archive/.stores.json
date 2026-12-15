@@ -110,9 +110,13 @@
     ],
     "scripts/registry.py#set_declared_cell": [
      "entries[].cell_declared"
+    ],
+    "scripts/registry.py#add_aliases": [
+     "entries[].aliases",
+     "entries[].alias_by"
     ]
    },
-   "writers_by": "R160：族手填格声明的修正入口（须理由+留 legacy）",
+   "writers_by": "R190:兑现已实现入口",
    "baseline": true,
    "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
   },
@@ -459,7 +463,7 @@
      "rules"
     ]
    },
-   "writers_by": "R166 补申报：母规则登记的唯一入口（此前申报缺失，被 WO 计为新增无写入器）",
+   "writers_by": "R190:兑现已实现入口",
    "writers_retired": [
     {
      "writer": "scripts/registry.py#append_rule_impl",
@@ -560,9 +564,20 @@
    "writers": {
     "scripts/harvest.py#_append_entries": [
      "entries"
+    ],
+    "scripts/rule_redemption.py#redeem": [
+     "landing",
+     "status",
+     "landing_by"
+    ],
+    "scripts/law_cultivation.py#run": [
+     "landing",
+     "status",
+     "landing_by",
+     "evidence"
     ]
    },
-   "writers_by": "R166：run 与 promote 共用单点追加，两个入口不再各写一份",
+   "writers_by": "R190:兑现已实现入口",
    "baseline": true,
    "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
   },
@@ -835,6 +850,79 @@
    ],
    "why": "轮号碰撞豁免：是否豁免是人的判断（同一轮次块被合法续写 vs 真冲突），机器只报碰撞不代裁。故本文件人工维护、不得被程序改写；collision_scan.load_waivers 读它，豁免项单列 waived 不计入冲突数。",
    "added_at": "R239"
+  },
+  "archive/.redemption-map.json": {
+   "role": "state",
+   "fields": [
+    "families",
+    "c_keys",
+    "due",
+    "plan_tasklist"
+   ],
+   "why": "R39新增：pending-rule兑现映射（人裁定分支），state资产随项目裁定不随包分发"
+  },
+  "archive/.law-cultivation-map.json": {
+   "role": "manual",
+   "fields": [
+    "laws",
+    "min_hits"
+   ],
+   "why": "R41养律律清单：人工归纳自 references/28、44 的已正式化律，非程序产出；程序只读",
+   "writers": {},
+   "writers_by": "R190:兑现已实现入口",
+   "writers_retired": [
+    {
+     "writer": "scripts/law_cultivation.py#run",
+     "fields": [
+      "laws",
+      "min_hits"
+     ],
+     "why": "R41更正：养律执行器只读律清单(map)，不写它；map 是人工从正式律文档归纳的权威真值",
+     "by": "R161"
+    }
+   ],
+   "manual_by": "author:R41（逐条摘自 references/28-通用认知律.md 与 references/44-SKILL载荷下沉存档.md 的正式律条文，source_anchor 可核）"
+  },
+  "archive/.law-semantic-map.json": {
+   "role": "manual",
+   "fields": [
+    "signatures",
+    "relation_vocab",
+    "operator_vocab",
+    "role_vocab",
+    "required_roles",
+    "min_margin",
+    "operator_cues"
+   ],
+   "why": "R43：认知签名的权威真源，人工从正式律文档+J定义+机制族别名归纳；执行器只读，禁止程序改",
+   "manual_by": "author:R43（结构化认知对齐签名；每条强特征词锚到源文档，别名锚到机制族或实践认知原文）"
+  },
+  "archive/.coordinate-authority.json": {
+   "role": "manual",
+   "fields": [
+    "domains",
+    "role_disambiguation",
+    "relation_synonyms",
+    "operator_cues_ext",
+    "granularity_rules",
+    "limits",
+    "meta_mechanism",
+    "basis",
+    "candidate_reservation"
+   ],
+   "why": "R44 坐标口径权威真源（含 API/结构/泛词三级权重与候选律预留），人工归纳；执行器只读",
+   "manual_by": "author:R44（从 MM-07 格坐标检索、MM-06 射程声明、MM-08 判据自指体检、references/45 坐标变换表与实践认知 H-0477/H-0065/H-0402 归纳；执行器只读，禁止程序自选取舍）"
+  },
+  "archive/.law-falsifier-map.json": {
+   "role": "manual",
+   "fields": [
+    "laws",
+    "discipline",
+    "authority",
+    "manual_by"
+   ],
+   "why": "R45：律的可判否三问权威源，逐字抽自 references/28、44 的「可判否谓词」段；结构通道据此换域投影，执行器只读",
+   "manual_by": "author:R45（逐字抽取，predicate 与 derived_from 由脚本对账；不自编谓词）"
   }
  }
 }

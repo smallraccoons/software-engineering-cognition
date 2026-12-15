@@ -40,6 +40,7 @@ R161 实测：把引擎复制到空目录、`--root` 指向一个只有 `src/app
 """
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -56,6 +57,11 @@ ENGINE_ARCHIVE_ASSETS = (
     ".family-cell-map.json", ".landing-map.json", ".mechanism-map.json",
     ".mechanism-cases.json", ".specimens.json", ".cell-candidates.json",
     ".state-template.json",
+    # R238：欠账处置册。它决定「哪条告警属观测、哪条已挂账、挂到哪天」——
+    # 是规则不是数据，与 .gate-spec.json 同级。放进 archive/governance/ 会被
+    # 打包排除（那是台账真值），新宿主上欠账期限律就成了空转。按本清单自述的
+    # 判据「被判据读取且不含项目数据的，一律属引擎」，此处登记才自洽。
+    ".warn-disposition.json",
     # R174：族→律换算表是**规则**不是数据——它决定「这条判据守哪条律」如何推导，
     # 与判据登记（.criteria-index.json）同级。R173 建了表却没登记在此，
     # 结果包内没有它：新用户跑门禁 MT6 报 absent，纵轴在新宿主上等于不存在。
@@ -81,8 +87,64 @@ ENGINE_ARCHIVE_ASSETS = (
     # R210：跨项目引用回执。缺了它，外源认知只有「收进来」没有「回得去」，
     # 多项目共享退化为一次性复制（与 LC 同族：载体在场、消费边缺失）。
     ".cross-project-receipts.json",
+    # R239：轮号碰撞豁免登记簿。collision_scan.load_waivers 读它，且它同时是
+    # SIG-001 的消费产物。R239 建了文件**却没登记本清单**——包内缺它之后，
+    # 新宿主上 collision_scan 只能报"碰撞"不能报"已豁免"，而册子里 WD-26 的
+    # 可核证据也随包消失（PKA K1 实测抓到：证据路径不存在）。
+    # 「新增引擎资产忘了登记清单」这是第三次，故此处按同一判据登记：
+    # 被判据读取且不含项目数据 → 属引擎。
+    ".round-collisions-waived.json",
+    # R247（JR-152「scope_of 与载荷 9 处口径冲突」收口，实测收敛至 2 处）：
+    # .method-index.json 被 cognition_topology 当方法→判据拓扑输入读取，
+    # 换成空则 MT/拓扑纵轴失效；与 .criteria-index.json 同级，属引擎。
+    # 此前只在 pack 载荷里、未登记本清单，scope_of 按「archive→state」目录规则
+    # 判成 state，与 pack 给出相反答案（M-05 双答案，同 R239 三次前科）。
+    ".method-index.json",
+    # R248：cold 不是整体 state，也不是整体 engine——按「暖层是否真指向它」分。
+    # 实测：references/*.md 有 17 条冷存指针指向下面 16 份知识正文；发布包把整个
+    # archive/cold 排除后，fresh 安装里这 17 条指针全悬空（P_resolvable 无判据、
+    # reduce_audit 报「知识移走了但拿不回来」）。这些文件是 E1 渐进披露的**下半截**：
+    # 暖层只留摘要，正文在冷层；正文不在包里，披露链就断了。换空则 45/57 号知识卷
+    # 成为只指不达的目录。判据不变：被暖层指针消费且不含项目私有数据 ⇒ engine。
+    # 其余 cold（R158/R159 旧全文、game-cognition、cold/references 历史副本、
+    # 月度轮转块）仍属 state，不随包走——不是漏打，是它们本来就不是知识载体。
+    "cold/36-R156-容量自动处置-三量纲常驻控制器.md",
+    "cold/45-R151-R151-实测回填-完备性四问与-μ.md",
+    "cold/45-R151-三空间-四元组-完备性的完整形态.md",
+    "cold/45-R151-缺陷同型-闭环完备性-完备性的合法声.md",
+    "cold/45-R152-载体律与-该不该建-的判定.md",
+    "cold/45-R153-射程自检-ν-形式化与收敛层.md",
+    "cold/45-R154-实例与机制的边界-轨迹与宿主耦合.md",
+    "cold/45-R155-决策参照物-向内坍缩-算子载体.md",
+    "cold/45-R156-CAP-SUB-减法档与跨域检索.md",
+    "cold/45-R158-触发边-五张脸一张母题.md",
+    "cold/45-R159-裁定写进了没有入口的表.md",
+    "cold/57-R178-七之二-读数不得进入判据的键.md",
+    "cold/57-R178-三态分离-None-不是-没有出口.md",
+    "cold/57-R178-恒真判据-存量不得进退出码.md",
+    "cold/57-R179-缺的不是数据-是连接.md",
+    "cold/57-R179-裁定没有载体-就会每轮重问.md",
 )
 ENGINE_ARCHIVE = frozenset("archive/" + n for n in ENGINE_ARCHIVE_ASSETS)
+
+# R240：**零散 engine 文件**的唯一名单（不在 archive/ 下、也不属于整目录规则）。
+# 判据与上一常量相同：换成空，插件还能不能被理解或接入？
+#   README.md                        人读的用法与典型案例（换来的人不会用）
+#   inbox/README.md                  B 唯一可读的投递契约（缺了等于没有门牌）
+#   references/legacy-coverage-cases.json  旧判据覆盖用例＝**定义**不是运行结果
+# 为什么要在 paths 里声明：`references/*.json → state` 是按目录的批量规则，
+# 这三个是个例；若只在 pack 里列，scope_of 会给相反答案（M-05 双答案），
+# R239 已在 archive/ 上踩过一次（engine_asset 死声明），此处按同一判据收口。
+ENGINE_EXTRA = (
+    "README.md",
+    "inbox/README.md",
+    "references/legacy-coverage-cases.json",
+    # R240：寻址律的挂账表是**判据输入**，不是本项目队列。不随包时，对端只要
+    # 装了同辈 bid-tech-proposal（两插件本就配套），就会复现作者仓已挂账的 2 条红：
+    # 实测 fresh 安装 168 文件 + bootstrap 后门禁 1 ERR（basis.py:302 等）——
+    # 判据在跑，但它读不到自己需要的输入。同 R239「证据要在交付物内可核」。
+    "references/addr-waivers.json",
+)
 
 _TARGET = Path(".")
 _STATE = None  # None = 与 target 同根（自用/兼容形态）
@@ -133,14 +195,23 @@ def tgt(*parts) -> Path:
 #   台账指针必然在 archive/governance/ 有同名真值；知识文本没有。
 # 这是对「是否 append-only 记录」的**可判定代理**，不是等价判据——
 # 如实标注：新增一本台账若未先建 governance 真值，会被误判为 engine。
-_LEDGERS = ("audit-log.md", "growth-ledger.md", "joint-reviews.md")
+# R246：台账**类成员名单**的唯一声明。此前本文件只列 3 项（L/A/JR），
+# ledger_paths 另列 5 项（多 contradictions/cases），pack.manifest 用的是后者。
+# 于是同一份 `references/cases.md`：分发包说「不是载荷」，归属判定说「是引擎资产」，
+# `clean_state` 于是永不清理它。台账是一个**类**，不是三个名字；名单只允许一份。
+LEDGER_NAMES = ("audit-log.md", "growth-ledger.md", "joint-reviews.md",
+                "contradictions.md", "cases.md")
 
 
 def _is_ledger_pointer(rel: str) -> bool:
+    """references/<ledger>.md 是指向 archive/governance 的指针——**按类判定**。
+
+    R246：旧实现还要求「状态根下确实存在 governance 副本」。这让归属判定依赖
+    运行位置（在安装点判成 engine、在源仓判成 state），而归属必须对**同一路径**
+    给出同一答案。台账名在册即是 state；副本在不在是另一个量（由 G3/回执判）。
+    """
     p = Path(rel)
-    if p.parent != Path("references") or p.name not in _LEDGERS:
-        return False
-    return (state() / "archive" / "governance" / p.name).exists()
+    return p.parent == Path("references") and p.name in LEDGER_NAMES
 
 
 def scope_of(rel: str) -> str:
@@ -152,7 +223,7 @@ def scope_of(rel: str) -> str:
       2. 其余 archive/**、state.json         → state
       3. references/**/*.json(l)            → state（队列是流水不是知识）
       4. references/signoffs/**             → state（签收记录，本项目所有）
-      5. references/<ledger>.md 且真值外置 → state（指针跟着台账走）
+      5. references/<ledger>.md 台账指针   → state（R246：按类判定，不看副本是否存在）
       6. references/**.md                   → engine（认知知识）
       7. 其余                               → target（被审计代码）
     """
@@ -160,6 +231,8 @@ def scope_of(rel: str) -> str:
     while rel.startswith("./"):
         rel = rel[2:]
     if rel == "SKILL.md":
+        return "engine"
+    if rel in ENGINE_EXTRA:      # R240：零散引擎文件的个例（见常量注释）
         return "engine"
     p = Path(rel)
     # R164：archive/ 里的**引擎资产**先于"archive→state"的目录规则判定。
@@ -217,6 +290,55 @@ def load_json(rel: str, default=None):
         return json.loads(t)
     except ValueError:
         return default
+
+
+# ── 状态根解析（R245）──────────────────────────────────────────────
+# 引擎/状态分离（R243）后「我被装在哪」不再是「状态在哪」：安装点是载荷副本，
+# 台账/裁定收据/采集队列都在源仓。故状态根必须由**回执声明的源**解析，
+# 而不是每个消费者各自假定「__file__ 的父目录即状态根」。
+#
+# 判据（与 bootstrap 同一口径）：状态就位 ≠ archive/ 目录存在，而是
+#   `.cognition-init.json` 存在，或 archive/governance/ 下有台账真值。
+# 只有归档表（判据索引等）而没有台账，是"分发包"，不是"状态史"。
+INIT_MARK = ".cognition-init.json"
+
+
+def gov_books(root) -> dict:
+    """治理台账真值在位情况。台账集合取 ledger_paths.LEDGERS（唯一声明源）。"""
+    from ledger_paths import LEDGERS
+    gov = Path(root) / "archive" / "governance"
+    return {b: (gov / b).exists() for b in LEDGERS}
+
+
+def has_state(root) -> bool:
+    """状态是否就位：初始化标记或台账真值，任一成立即可。"""
+    root = Path(root)
+    return (root / INIT_MARK).exists() or any(gov_books(root).values())
+
+
+def state_root(plugin=None):
+    """返回 (状态根, 依据)；依据 ∈ self / receipt / declared-unreachable。
+
+    - self：无回执（开发/自用形态），插件目录即状态根；
+    - receipt：回执 `source_root` 可达且确有状态，状态在源仓；
+    - declared-unreachable：回执声明了源但源不可达/无状态（分发包换机），
+      回落到插件目录，由调用方按 has_state 判「不可检」——
+      **不得**把不可达读成「从未执行」。
+    """
+    plugin = Path(plugin) if plugin is not None else ENGINE_ROOT
+    rec = plugin / ".install-receipt.json"
+    if rec.is_file():
+        try:
+            d = json.loads(rec.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            d = {}
+        sr = d.get("source_root")
+        if sr:
+            cand = Path(str(sr)).expanduser()
+            if cand.is_dir() and has_state(cand):
+                return cand, "receipt"
+            return plugin, "declared-unreachable"
+    return plugin, "self"
 
 
 def _ref_sample():

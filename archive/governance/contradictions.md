@@ -190,3 +190,14 @@
 - **落点**：29 §四 补正-1（append，原句保留不删）；`state.json transition_fail_policy.status = RESOLVED_R2_B`；transitions 中 `evaluation→candidate` 迁移标注废止。
 - **同批裁定**：§一.4「计数不变」→「无有效复用 + 决策差异指针」（补正-2）；基线 63.6% > 50% 通过；A4 据 B 方复判 stage2→PASS；A6/A7 R2 签字转正。
 - **不复判触发**：X15 已消融。若 29 补正节被覆盖或 state 状态回退为 CONFLICT_PENDING_R2，则本消融失效、重开 X15。
+
+
+## X16 · 跨律共享手法词冲突：同一词在不同律签名落不同槽
+
+- **A 方原文**：`archive/.law-semantic-map.json`——R-RULE-04 别名「分母对全集」role=S，R-RULE-14 别名「分母对全集」role=O；「门禁」在 R-RULE-13 为 R、在 R-RULE-16 为 O；「待判」在 R-RULE-15 为 V、在 R-RULE-16 为 O；另有「逐条处置/显式豁免/射程外通过」跨律同槽复制（6 个词均标 `layer=craft`，5 个以 `via=mechanism:MM-09/MM-06` 锚到机制族）。
+- **B 方原文**：`references/45-最小问题基J与六套定义投影表.md` §三——换域只换 O，S/R/V 结构判据不随域变；同一词在不同律坐标系必须按该律声明的 J 槽取值，不得一处命中多律冒充同源证据。
+- **归域**：机制层（律签名与坐标口径的跨权威源冲突，非纯词表问题）。
+- **归因**：口径漂移（跨权威源：同一手法词在律签名与坐标权威源落不同角色槽）。
+- **消融裁定**：R45 不改计算、不删词：6 个共享手法词标 `layer=craft` 作观测面；异槽冲突（分母对全集 S/O、门禁 R/O、待判 V/O）由 R44 `role_disambiguation` 按语境消解、无语境即撤词，禁止跨槽计分；同槽共享（逐条处置/显式豁免/射程外通过）保留观测。另将同义重复的 R-RULE-01 并入 R-RULE-10、R-RULE-02 并入 R-RULE-16，`.rules.json` 为 append-only 保留原条目，由 `.law-semantic-map.json#merged` 指针机检（语义有效律 17→15）。
+- **落点守卫**：`scripts/semantic_alignment.py#project`（坐标归一化 + 同词消歧）与 `#selftest`；`archive/.coordinate-authority.json#role_disambiguation`；`archive/.law-semantic-map.json#craft_note`。
+- **复判触发**：任一 craft 词在新签名中出现异槽冲突却无 `role_disambiguation` 条目；或共享手法词被单次命中直接兑现（绕过 J 三角色/结构三问）即重开本条。

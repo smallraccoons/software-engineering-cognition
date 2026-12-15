@@ -110,8 +110,16 @@ def judge_inv(state):
     errs, warns = [], []
     # N2 边一致性：同一 (from,to) 同时有 AUTO 与 MANUAL 边 ⇒ MANUAL 边被 AUTO 边架空，
     # 人工门槛在结构上失效。这不是 ν 本身，但同属"路径级安全"，单步判据看不见。
+    # R236/#37：只把 ACTIVE 边纳入 N2。带 status=LEGACY_*/RETIRED_* 的边是
+    # 历史留痕（例 candidate→evaluation 的 LEGACY_R41 手动通道，note 明写
+    # "保留作历史、与 ACTIVE 并存"），它不参与现行门槛判定。旧版不读 status，
+    # 把历史边当 ACTIVE 通道 → 假报"MANUAL 门槛被绕过"。判据量对齐"现行通道"
+    # 而非"表里出现过".
     pair_judges = {}
     for t in trs:
+        st = str(t.get("status") or "")
+        if st.startswith("LEGACY_") or st.startswith("RETIRED_"):
+            continue
         pair_judges.setdefault((t.get("from"), t.get("to")), set()).add(
             str(t.get("judge", "")).upper())
     for (f, t), js in sorted(pair_judges.items()):
@@ -162,11 +170,55 @@ def run(root):
     return {"mu": r1, "nu": r2, "idem": r3, "errors": errs, "warns": warns}
 
 
+def selftest():
+    """判据 M/N 必须能失败：可达性、不变集、N2 历史边豁免。"""
+    checks = []
+
+    def rep(ok, name):
+        checks.append(bool(ok))
+        print(("PASS" if ok else "FAIL"), name)
+
+    st = {"transitions": [
+        {"from": "a", "to": "b", "judge": "AUTO"},
+        {"from": "b", "to": "formal", "judge": "MANUAL"},
+    ], "objects": [{"state": "formal"}]}
+    r = judge_reach(st)
+    rep("formal" in r["reachable"], "M: 有入边则状态可达")
+    unreach = {"transitions": [{"from": "a", "to": "b", "judge": "AUTO"}],
+               "objects": [{"state": "formal"}]}
+    rep(any("formal" in w for w in judge_reach(unreach)["warns"]),
+        "M: 对象在无入边状态须报")
+    r2 = judge_inv(st)
+    rep(not any("formal" in e for e in r2["errors"]), "N: formal 入边全 MANUAL 则在不变集")
+    bad = {"transitions": [
+        {"from": "a", "to": "b", "judge": "AUTO"},
+        {"from": "b", "to": "formal", "judge": "AUTO"},
+    ], "objects": [{"state": "formal"}]}
+    rep(any("formal" in e for e in judge_inv(bad)["errors"]),
+        "N: formal 入边含 AUTO 须判红")
+    # R236/#37：LEGACY 边不参与 N2 通道冲突判定。
+    legacy = {"transitions": [
+        {"from": "a", "to": "b", "judge": "AUTO", "status": "ACTIVE"},
+        {"from": "a", "to": "b", "judge": "MANUAL", "status": "LEGACY_R41"},
+    ], "objects": []}
+    rep(not judge_inv(legacy)["warns"], "N2: LEGACY 边不得报 MANUAL 被绕过")
+    both = {"transitions": [
+        {"from": "a", "to": "b", "judge": "AUTO"},
+        {"from": "a", "to": "b", "judge": "MANUAL"},
+    ], "objects": []}
+    rep(len(judge_inv(both)["warns"]) == 1, "N2: 双边均 ACTIVE 须报一次")
+    print("selftest %d/%d" % (sum(checks), len(checks)))
+    return 0 if all(checks) else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=DEFAULT_ROOT)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    if a.selftest:
+        return selftest()
     r = run(a.root)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))

@@ -106,9 +106,10 @@ def audit(root: Path | str = ROOT):
             errs.append("%s 消费载体不可解析：%s" % (e, rec.get("criterion", "")[:80]))
         elif carrier_ok is None:
             warns.append("%s 未给出可解析的路径型载体（须人工确认消费边）" % e)
+        _pass = not miss and carrier_ok
         rows.append({"item": "ESS", "level": "体检位",
-                     "doc": "通过" if not miss and carrier_ok else "有缺口",
-                     "guard": "EXIT=1（缺定义/载体不可解析）",
+                     "doc": "通过" if _pass else "有缺口",
+                     "guard": "EXIT=0（已满足）" if _pass else "EXIT=1（缺定义/载体不可解析）",
                      "note": "%s %s｜机检=%s｜载体=%s" % (
                          e, rec.get("name", "?"), rec.get("machine_checkable", "?"),
                          "可解析" if carrier_ok else ("未定位" if carrier_ok is None else "不可解析"))})
@@ -124,9 +125,10 @@ def audit(root: Path | str = ROOT):
         ok = _resolve_carrier(root, it.get("existing_carrier", ""))
         if ok is False:
             errs.append("吸收项 %s 载体不可解析" % it.get("id", "?"))
+        _pass = not miss and ok
         rows.append({"item": "ESS-A2", "level": "体检位",
-                     "doc": "通过" if not miss and ok else "有缺口",
-                     "guard": "EXIT=1（吸收项缺载体/字段）",
+                     "doc": "通过" if _pass else "有缺口",
+                     "guard": "EXIT=0（已满足）" if _pass else "EXIT=1（吸收项缺载体/字段）",
                      "note": "%s %s" % (it.get("id", "?"), it.get("status", "?"))})
 
     # ④ 接口声明三层
@@ -140,9 +142,10 @@ def audit(root: Path | str = ROOT):
         ok = _resolve_carrier(root, lay.get("carrier", ""))
         if ok is False:
             errs.append("接口层 %s 的 carrier 不可解析" % lay.get("layer", "?"))
+    _if_pass = len(layers) >= 3 and bool(idecl.get("answer"))
     rows.append({"item": "ESS-IF", "level": "体检位",
-                 "doc": "通过" if len(layers) >= 3 and idecl.get("answer") else "有缺口",
-                 "guard": "EXIT=1（身份未分层声明/载体不可解析）",
+                 "doc": "通过" if _if_pass else "有缺口",
+                 "guard": "EXIT=0（已满足）" if _if_pass else "EXIT=1（身份未分层声明/载体不可解析）",
                  "note": "宿主编译单元=skill 目录（装载接口）；认知本体=E1–E5（本契约）"})
 
     return {"ok": not errs, "errs": errs, "warns": warns, "rows": rows,
@@ -169,6 +172,15 @@ def _selftest():
         del bad["essence"]["E3"]
         p.write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
         ck(not audit(td)["ok"], "删 E3 应判红")
+        # 负例 1b（输出一致性）：通过行须 EXIT=0，E3 缺口行须 EXIT=1——
+        # 修复前 guard 是硬编码常量，所有行恒显示 EXIT=1（含"通过"行），
+        # 判据虽对、展示自相矛盾。此断言证明 guard 从判定状态派生而非恒真。
+        _r = audit(td)["rows"]
+        _e3 = [x for x in _r if x["item"] == "ESS" and "E3" in x["note"]]
+        ck(bool(_e3) and _e3[0]["doc"] == "有缺口" and _e3[0]["guard"].startswith("EXIT=1"),
+           "缺口的 E3 行须标'有缺口'+EXIT=1")
+        ck(all(x["guard"].startswith("EXIT=0") for x in _r if x["doc"] == "通过"),
+           "所有'通过'行 guard 须 EXIT=0（不得恒挂 EXIT=1）")
         # 负例 2：载体改成不存在的文件
         bad = json.loads(json.dumps(base))
         bad["essence"]["E1"]["criterion"] = "no_such_guard_xyz.py"

@@ -88,7 +88,7 @@ ATTRIBUTION_CLASSES = ("域混用", "口径漂移", "状态轴错位", "指针�
 # 五类认知状态生长（references/growth-ledger.md）：N新增/M归并/D消融/C修正/R失败回流
 GROWTH_TYPES = ("N 新增", "M 归并", "D 消融", "C 修正", "R 失败回流")
 REFLUX_REQUIRED_TOKENS = ("产生层", "复验")
-JR_HEAD_RE = r"^##\s*(JR-\d+)\b"
+JR_HEAD_RE = r"^##\s*(JR-\d+(?:-E)?)\b"
 X_HEAD_RE = r"^##\s*(X\d+(?:-E)?)\b"
 LOAD_WARN_BYTES = 20000  # 载荷体检位（22 §6 体检位 5）：超限只 WARN，不硬阻断
 # references 总量闸门（继承游戏 R359 + 22 §6-5 体检位语义）：软线 WARN 不阻断，硬线 fail-closed。
@@ -631,6 +631,7 @@ def check_landing_forms(root):
 
 def check_origin(root):
     """OI 判据出处：provenance 与 consumption 是两个量，不得合成一个。
+    SCOPE: archive/.criteria-index.json#criteria[*].desc / scope × by_round（排除词表冒充出处）
 
     原 LC 报「判据侧 54/58 不消费任何认知」。这个量把两件事混在一起：
       consumption  判据落到哪个**机制族**（防「沉淀无人执行」）→ 由 ML 判
@@ -769,6 +770,7 @@ def check_source_coverage(root, project=None):
 
 def check_scope_split(root):
     """SS 作用域分档：引擎资产不得从状态根解析。
+    SCOPE: scripts/**.py 中 Path(root)/… 与 os.path.join(root,…) 拼接 × paths.scope_of 归属
 
     缺陷（R161 实测，非推断）
     -------------------------
@@ -1601,6 +1603,7 @@ def check_metacognitions(skill_text):
 def check_skill_exit_conservation(root, skill_text, skill_bytes, fresh=False,
                                   warns=None):
     """A3 生长出口律 · SKILL.md 反向出口是否可复判（R151 落地）。
+    SCOPE: references/44 下沉账本 × archive/.sink-ledger.json
 
     A3 的判据物理量是「状态迁移四通」——入口与出口**双向可达且可复判**，
     不是「新增条目数」。对载荷而言：入口＝追加 `##` 节；出口＝下沉到
@@ -1756,7 +1759,9 @@ def check_status_axis(root, skill_text):
 
 
 def check_semantic_drift(skill_text):
-    """防复述漂移：M5 门槛口径、M6 域边界必须保留。"""
+    """防复述漂移：M5 门槛口径、M6 域边界必须保留。
+        SCOPE: SKILL.md#§M5 权威口径 / §M6 域边界 token
+        """
     errors = []
     m5 = subsection(skill_text, r"^###\s*M5\b")
     if m5 is None:
@@ -1809,6 +1814,65 @@ def _cold_jr_verify(root, jr_id, cold_name, nbytes):
 JR_REQUIRED_TOKENS = ("螺旋三问", "1.", "2.", "3.", "螺旋判定", "收敛判定", "未收敛")
 
 
+def jr_errata_ok(text, base_id):
+    """JR 维度的 Xn-E 补正块有效性判定（与 contradictions.check_contradictions 同构）。
+
+    第一性：append-only（历史原文不可改写）与"缺陷必须闭环"不是互斥命题——
+    插件早有第三条原则消融二者：**补正块**。contradictions 的 Xn-E、
+    rulings 的 superseded_by、JR 的归档指针，都是"不改原块、追加短链/补正块
+    显式覆盖原块缺陷"的同一律在不同维度的实例。R37 把 JR 缺 token 误判成
+    "只能改写历史或容量轮转 MANUAL"，制造了虚假冲突并挂账 = 该律漏接 JR 维度。
+
+    本函数判 base_id 是否有**有效**补正块 base_id-E：
+      1. 补正块必须真实存在（found）
+      2. 补正块自身必须通过全部 JR 结构校验（token 齐 + 三问逐条 + 收敛如实）——
+         否则补正块自己是"合法假证"，等于把缺陷挪了个位置，不是消除。
+      3. 补正块须显式声明它补正的目标（含 base_id 字面），防悬空补正。
+
+    返回 (ok, errata_block_text)。判据只认结构与显式指针，不替人作答三问内容。
+    """
+    errata_id = base_id + "-E"
+    heads = list(re.finditer(JR_HEAD_RE, text, re.M))
+    found = {h.group(1) for h in heads}
+    if errata_id not in found:
+        return False, ""
+    # 抽取补正块 sec（标题到下一个 JR 块）
+    sec = ""
+    for i, h in enumerate(heads):
+        if h.group(1) == errata_id:
+            end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+            sec = text[h.start():end]
+            break
+    if not sec:
+        return False, ""
+    # 补正块自身的语义 token 须齐。注意不查 JR_REQUIRED_TOKENS 里的字面
+    # "1./2./3."——那是 R154 已废弃的旧量纲，三问逐条由下方 MARK 判据核，
+    # 用字面编号会把 ①②③ 写法的合规补正误判为无效（与 R154 同型回归）。
+    # token 必须锚**标题**（加粗或行首），不能用裸子串：正文"缺螺旋判定"
+    # 这类提及会伪装成 token 在场——与主判据 R37 边界锚定同型，防合法假证。
+    _heading_tokens = ("螺旋判定", "收敛判定", "螺旋三问")
+    if any(not re.search(r"\*\*%s\*\*|^\s*%s" % (tok, tok), sec, re.M)
+           for tok in _heading_tokens):
+        return False, sec
+    # "未收敛"是判定词（行内「未收敛＝…」），不是标题，不能锚行首。
+    if "未收敛" not in sec:
+        return False, sec
+    # 补正块须显式指向原块（防悬空补正）。不能用裸 `base_id in sec`——
+    # 标题「JR-900-E」本身就含「JR-900」子串，悬空补正也会自证通过。
+    # 必须命中独立的补正声明（正文行「补正 JR-900」，后缀不得是 -E）。
+    if not re.search(r"补正\s*{}(?!-E)".format(re.escape(base_id)), sec):
+        return False, sec
+    # 补正块自身三问须逐条作答（3 个可区分标记），复用主判据的标记集
+    marks = set()
+    for pat in (r"(?<![0-9])1\s*[.、)）](?![0-9])", r"(?<![0-9])2\s*[.、)）](?![0-9])",
+                r"(?<![0-9])3\s*[.、)）](?![0-9])", r"①", r"②", r"③"):
+        for m in re.finditer(pat, sec):
+            marks.add(m.start())
+    if len(marks) < 3:
+        return False, sec
+    return True, sec
+
+
 def check_joint_reviews(text, audit_log_text="", root=None, fresh=False, warns=None):
     """每条 JR 三问逐条作答；轮次须覆盖 audit-log 中全部 R 轮（历史轮可追溯补记）。
 
@@ -1855,6 +1919,15 @@ def check_joint_reviews(text, audit_log_text="", root=None, fresh=False, warns=N
         # R36：sec 须含标题本身——归档标记「已归档，见 …」写在标题行里。
         # 原实现从 h.end() 起截，归档块永远解析不到文件名，属作用域错位复发。
         sec = text[h.start():h.end() + (nxt.start() if nxt else len(rest))]
+        # R38：历史块缺陷走 Xn-E 补正闭环（与 contradictions 同构），不改原文。
+        # 只对"非补正块 且 有有效补正块"跳过结构校验；补正块自身(-E)仍全量校验，
+        # 因为补正之所以有效，正因它自身齐全——跳过补正块自己=制造合法假证。
+        _covered = False
+        if not jr_id.endswith("-E"):
+            _cov, _ = jr_errata_ok(text, jr_id)
+            _covered = _cov
+        if _covered:
+            continue
         for token in ("螺旋判定", "收敛判定"):
             if token not in sec:
                 errors.append("{}：缺少「{}」".format(jr_id, token))
@@ -1863,8 +1936,15 @@ def check_joint_reviews(text, audit_log_text="", root=None, fresh=False, warns=N
         # 切分，不能取整个容器 —— 否则"收敛判定"段里的 ①②③ 列举会被算成三问作答
         # （实测：JR-105 末段的四条挂账列举让"漏答一问"的样本仍通过）。
         # 容器(sec) ⊋ 三问区(zone)，这个差集就是射程外，射程外一律通过正是 R102 的老毛病。
-        _a = re.search(r"螺旋三问|三问\s*[①②③1-3]", sec)
-        _b = re.search(r"螺旋判定", sec)
+        # R37：边界必须锚**标题**，不能拿裸子串。原实现 `_b = re.search("螺旋判定", sec)`
+        # 取首次出现，而正文里"缺螺旋判定""名义-应用一致＝…螺旋判定"这类提及会先于
+        # 真正的「**螺旋判定**：」标题出现，于是 zone = sec[a:b] 被切空，三问标记数=0，
+        # 一条三问齐全的 JR 块被误报「未逐条作答」（实测 JR-159）。与 narrate G3
+        # 「判据边界锚 heading 而非子串」同型：边界量错位，不是内容缺失。
+        # 锚定加粗标题或行首，正文提及不再能伪装成边界；不改变"必须有螺旋判定"的
+        # 硬要求（has_head/token 检查仍在，且对真缺该节的块仍判红）。
+        _a = re.search(r"\*\*螺旋三问\*\*|^\s*螺旋三问|三问\s*[①②③1-3]", sec, re.M)
+        _b = re.search(r"\*\*螺旋判定\*\*|^\s*螺旋判定", sec, re.M)
         zone = sec[_a.start():_b.start()] if (_a and _b) else sec
         # **计数单位**：一处标记算一次，不同模式命中同一处不得计两次。
         # 原实现按"模式"计数，而 `三问①` 同时被 `三问\s*①` 与裸 `①` 命中
@@ -1913,6 +1993,7 @@ def check_joint_reviews(text, audit_log_text="", root=None, fresh=False, warns=N
 
 def check_general_layer(root, skill_text, ref28_text, ref29_text):
     """L2 通用认知律 A1–A3 + 退役出口。判据输入走 spec（A1–A3 声明）＋
+    SCOPE: archive/.gate-spec.json#spec.general_layer × SKILL.md#通用认知律 × references/28·29
     references/28·29（定义位，仍是真相源）。
 
     加一条**双向对账**（用户既有命题）：spec 声明 ⊇ ref28 定义，
@@ -1962,7 +2043,9 @@ def check_general_layer(root, skill_text, ref28_text, ref29_text):
 
 
 def check_promoted_principles(skill_text, ref28_text):
-    """M-05 转正后的消费层守卫：L1 条款与 L2 完整定义须双向在场（R301 阶段③）。"""
+    """M-05 转正后的消费层守卫：L1 条款与 L2 完整定义须双向在场（R301 阶段③）。
+        SCOPE: SKILL.md#M-05 L1 条款 × references/28#L2 完整定义
+        """
     errors = []
     m05_l1 = "M-05 复述回权威源" in (skill_text or "")
     m05_l2 = "M-05 复述回权威源" in (ref28_text or "") and "有效作用域" in (ref28_text or "")
@@ -1982,6 +2065,7 @@ def check_promoted_principles(skill_text, ref28_text):
 
 def check_self_awareness(root, project):
     """R100 认知自觉性取证体检位：S0–S3 证据链 + AΩ 纠正频率读数。
+    SCOPE: scripts/self_awareness.py#S0–S3 证据链与纠正频率读数
 
     只取证据、不代判档位（META 属 R2）；档位与趋势均来自 self_awareness.py。
     WARN 级——升硬门禁、认定 S3、把代理量当真值均属 R2，脚本不越权。
@@ -2954,6 +3038,7 @@ FAMILY_CAP = 12
 
 def check_family_cap(root):
     """MM-01 家族上限：单族成员数超过 FAMILY_CAP 即判红。
+    SCOPE: archive/.mechanism-map.json#entries[].members 计数 × FAMILY_CAP
 
     R239：MM-01「家族上限」在 R238 时 0 成员——表里自述"有机制"，本仓却**没有
     任何判据在判族规模**（members_link 里只有 MIN_MEMBERS=2 管下限）。
@@ -3436,6 +3521,7 @@ def check_cognition_ledger(root, project):
 
 def check_review_carrier(project):
     """R50 检视载体双向判据：每轮须有且仅有一个可审计载体。
+    SCOPE: <project>/.workbuddy/cognition-hook-state.json#last_review / last_silent_check
 
     双载体：有成长→台账登记行（hook 侧 last_review.kind=ledger）；
     无新证据→静默检视标记（last_silent_check，references/25 §4）。
@@ -4257,6 +4343,7 @@ def _lo_hard_enabled():
 
 def check_layer_ops_hard(root):
     """R49 硬门禁：账本出现 REJECTED = 有人试图越界写入（即使被拦也须人工介入）。
+    SCOPE: archive/.layer-ops.jsonl#REJECTED 越界事件
 
     判据量对齐缺陷量：不是"契约拦了多少"（那是守卫绩效），而是"越界尝试发生了"；
     被拦下的越界写入仍是治理事件，须让 gate EXIT=1 强制人工复核。
@@ -4331,6 +4418,12 @@ def gate_selftest():
     import shutil as _sh
     _tmp = _tf.mkdtemp()
     _old_eng = globals().get("ENG")
+    # R37：_verify_closed 改走 paths.get 单一权威后，测试装置必须同步配置作用域根，
+    # 否则造在临时树里的证据（ev.txt）会被 paths 解析到真实 target 而"找不到"。
+    # 实现走 paths、装置却注入 ENG=旧全局＝判据双源；这里让装置与实现同源，
+    # 且 finally 恢复，绝不污染后续真实判定。
+    _old_target, _old_state = _P.target(), _P.state()
+    _P.configure(target=Path(_tmp), state=Path(_tmp))
     try:
         os.makedirs(os.path.join(_tmp, "archive"))
         open(os.path.join(_tmp, "ev.txt"), "w", encoding="utf-8").write(
@@ -4378,6 +4471,7 @@ def gate_selftest():
              "宿主态样 J"], _tmp, fresh=True)
     finally:
         globals()["ENG"] = _old_eng
+        _P.configure(target=_old_target, state=(_old_state if str(_old_state) != str(_old_target) else None))
         _sh.rmtree(_tmp, ignore_errors=True)
     _e = ' '.join(_r["errors"])
     _ef = ' '.join(_rf["errors"])
@@ -4669,9 +4763,23 @@ def _verify_closed(ev):
 
     第一性：处置是一个**留下机器可核痕迹**的动作，不是一句声明。故 closed 必须
     带 `evidence`（`相对路径` 或 `相对路径#锚点字符串`），核验三件事：
-      1. 路径在引擎根下真实存在（防"填个不存在的路径"）
+      1. 路径在**其作用域根下**真实存在（防"填个不存在的路径"）
       2. 给了锚点时，该文件内容含此锚点（防"文件在但内容是别的东西"）
       3. 锚点不得是空串或纯标点（防"锚点恒真"）
+
+    作用域必须由 paths 唯一权威解析，不得硬编码引擎根
+    --------------------------------------------------------
+    R37 实测：evidence 里三类路径（scripts/.budget-ledger.jsonl、state.json、
+    archive/.method-baseline.json）在 paths.scope_of 里全部归 **state**，实体只在
+    状态根（回执 source_root）存在。原实现用 `Path(ENG) / path` 解析——装机副本 C
+    只有载荷、没有状态史，于是这三条 closed 证据在 C 上永远"路径不存在"被判红，
+    而它们在状态根 D 完整存在且锚点命中。这是 A2「载体在场、消费边缺失」在证据
+    核验维度的复现：判据在跑，却用错了根。
+
+    修法不是给每条证据加 engine 回退（那会让"真缺证据"在 engine 有同名文件时假绿），
+    而是让归属由 paths.get 单一决定：state 类从状态根读、engine 类从引擎根读，
+    与全仓其余消费者同一机制（paths.py 文档禁令："禁止再写 Path(root)/... 字面量，
+    绕过本文件＝作用域未定"）。判据强度不降：路径真不存在、锚点真不在仍判红。
 
     核验不过一律判红，而不是静默放过——**声称已处置而证据不存在，比不处置更坏**，
     因为它会让人以为这件事不存在了。
@@ -4685,9 +4793,11 @@ def _verify_closed(ev):
         return False, "evidence 缺路径"
     if anchor and not any(ch.isalnum() for ch in anchor):
         return False, "evidence 锚点无效（无字母数字，等于恒真）"
-    f = Path(ENG) / path
+    # R37：按 paths 唯一权威解析作用域（state 证据在状态根、engine 证据在引擎根）。
+    # 不再硬编码 Path(ENG)：那会让 state 类证据在装机副本上永久误判"不可核"。
+    f = _P.get(path)
     if not f.exists():
-        return False, "evidence 路径不存在：%s" % path
+        return False, "evidence 路径不存在：%s（作用域根=%s）" % (path, _P.scope_of(path))
     if anchor:
         try:
             body = f.read_text(encoding="utf-8", errors="replace")
@@ -5423,6 +5533,34 @@ def main():
     errors.extend(_cl_err)
     warnings.extend(_cl_warn)
     rows.extend(_cl_rows)
+    # R40 兑现完整性体检位：消费 redemption_integrity 的三判据（币种错配 /
+    # 裁定外推 / 批量套锚点）。第39轮 155 条假兑现的 fail-closed 守卫；
+    # 不复用 harvest 口径，独立复证「承诺→兑付」的币种与语义承载。
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import redemption_integrity as _ri
+        _ri_err, _ri_warn, _ri_rows = _ri.check_redemption(root)
+        errors.extend(_ri_err)
+        warnings.extend(_ri_warn)
+        rows.extend(_ri_rows)
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("兑现完整性体检位不可执行：%s" % str(_e)[:80])
+    # R42 元机制体检位：把"发现缺失机制"从偶发顿悟变成可复算扫描。
+    # 消费 meta_gap 的两判据（匿名认知信号 + 判别力回测）：历史真值认知词
+    # 若召回不到 → WARN（候选，升格属 R2 人判）；判别力退化 → ERROR。
+    # 与 XD/ML/xdomain--audit 分工：它们管检索通道/判据归属/机制表五要素，
+    # 本体检位管"新实践认知是否被机制承接"的 meta 层，不重复。
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import meta_gap as _mg
+        _mg_err, _mg_warn, _mg_rows = _mg.check_meta_gap(root)
+        errors.extend(_mg_err)
+        warnings.extend(_mg_warn)
+        rows.extend(_mg_rows)
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("元机制体检位不可执行：%s" % str(_e)[:80])
     # R138 断言-载体绑定体检位：文档声称"经验证"，载体必须存在。
     _ab_err, _ab_warn, _ab_rows = check_assert_bind(root)
     errors.extend(_ab_err)

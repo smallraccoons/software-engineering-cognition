@@ -47,7 +47,36 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
-QUEUE = os.path.join(SKILL, 'references', 'harvest-queue.json')
+sys.path.insert(0, HERE)
+import paths as _paths  # noqa: E402
+
+
+def queue_path():
+    """采集队列的物理位置：**状态根**下的 references/，不是安装点。
+
+    R245：旧实现 `QUEUE = <本文件父目录>/references/harvest-queue.json`。
+    引擎/状态分离后，从 WorkBuddy 安装点跑 hook 会把队列写进安装点——
+    既是「钩子写发布产物」的同类缺陷（R242 已禁止门禁写 dist），
+    也让镜像各自长出一份互不同步的队列，读到的未落位数是按安装位置分裂的。
+    状态根由回执声明（paths.state_root），唯一实现。
+    """
+    root, _ = _paths.state_root(SKILL)
+    return os.path.join(str(root), 'references', 'harvest-queue.json')
+
+
+def run_state_path():
+    """运行时刻的落点：状态根 `.workbuddy/`，**不在载荷里**。
+
+    R245：`last_run_at` 此前写在队列文件内，而队列是载荷的一部分 ⇒
+    每跑一次 hook（会话首轮刷新缺口），载荷字节就变一次，三个宿主的回执
+    立刻 stale。一次**读取动作**改写了被观察的交付物，与 R242「门禁每轮
+    覆盖 dist」同族。运行时刻是状态不是认知，故移出载荷。
+    """
+    root, _ = _paths.state_root(SKILL)
+    return os.path.join(str(root), '.workbuddy', 'harvest-run.json')
+
+
+QUEUE = queue_path()
 # 未归类存量的基线期限（R177）。到期后 `_untriaged` 全量判红——
 # 基线是"承认存量"，不是"永久豁免"（R135：无期限挂账就是豁免）。
 # 选一个季度而不是"永不到期"，是为了让这条判据本身有到期日可被追问。
@@ -381,6 +410,22 @@ def _save(q):
     if not os.path.isdir(d):
         os.makedirs(d)
     json.dump(q, io.open(QUEUE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def _load_run():
+    try:
+        return json.load(io.open(run_state_path(), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def _save_run(d):
+    p = run_state_path()
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        json.dump(d, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    except OSError:
+        pass
 
 
 def _next_id(q):
@@ -765,6 +810,80 @@ def placement_selftest(verbose=True):
     return 0 if not fails else 1
 
 
+def _h1_open(entries, bad_ids):
+    """H1 的物理量：**规范候选未落位**的条目集合。
+
+    R239：把它从 run() 的内联表达式提成可单测单元。理由不是"代码整洁"，而是
+    「无判别力用例」的成因就是判据不可单测——内联在长流程里的判据，改了实现
+    不会有任何东西变红，于是它存在与否只能靠读代码确认（存在≠在判）。
+
+    计入口径（R151/R152 两次修正后的定义，不是"status 写着 open 的条数"）：
+      · status=open 且 form=normative（叙述流水本就没有母规则可落，不进分母）
+      · 或 已存 landing 但解析不了（bad_ids）——"落位做过、指针已坏"也算未落位
+    无 form 字段者按 normative 保守计入（fail-closed，不静默排除欠账）。
+    """
+    return [e for e in entries
+            if (e.get('status') == 'open' and e.get('form', 'normative') == 'normative')
+            or (e.get('landing') and e.get('id') in bad_ids)]
+
+
+def _h4_gap(changed, added, newest_mtime, extracted_at):
+    """H4 的物理量：**源文件变了但认知没提炼**的条数（改文件未提炼 / 召回缺口）。
+
+    R239：从 run() 内联表达式提成可单测单元（同 H1：不可单测＝无判别力用例）。
+
+    判据三条件同时成立才算欠账：
+      · 有变更文件集（changed 非空）
+      · 本轮新增条目为 0（`added == 0`）——有人干活却没产出认知
+      · 最新变更时间 > 上次提炼时间 +1（时间容差，避免同秒误判）
+    三者缺一不计数：只看"文件变了"会把正常编辑报成欠账；只看"没新增"会把
+    不需要提炼的周期报成欠账。
+    """
+    if not changed or added != 0:
+        return 0
+    try:
+        if int(newest_mtime) <= int(extracted_at) + 1:
+            return 0
+    except (TypeError, ValueError):
+        return 0
+    return len(changed)
+
+
+def legacy_selftest(verbose=True):
+    """R239：H1/H3 的判别力用例。存在≠在判——改实现必须让这里变红。"""
+    bad = 0
+
+    def rep(ok, name, note=''):
+        nonlocal bad
+        bad += 0 if ok else 1
+        if verbose:
+            print('%s %-38s %s' % ('PASS' if ok else 'FAIL', name, note))
+
+    E = lambda **kw: dict({'id': 'x', 'status': 'open', 'form': 'normative',
+                           'text': 't'}, **kw)
+    # H1 三态：规范候选计入 / 叙述流水不计 / 坏指针计入
+    rep(len(_h1_open([E()], set())) == 1, 'H1 规范候选计入')
+    rep(len(_h1_open([E(form='narrative')], set())) == 0, 'H1 叙述流水不进分母')
+    rep(len(_h1_open([E(status='baseline', landing='doc:x', id='y')], {'y'})) == 1,
+        'H1 坏指针计入（状态字段脱钩）')
+    # H3 两态：可解析放行 / 不可解析判坏
+    _ok, _ = _landing_ok('skill:SKILL.md')
+    rep(_ok, 'H3 可解析落位放行')
+    _bad, _ = _landing_ok('doc:不存在的文件.md')
+    rep(not _bad, 'H3 文档不存在须判坏')
+    _bad2, _ = _landing_ok('garbage')
+    rep(not _bad2, 'H3 形态不合法须判坏')
+    # skill: 指向不存在文件时返回 ok=True（why=peer absent，本机无从核对）——
+    # 那是 UNPROVEN 而不是"已通过"，与判"坏"不同；此处如实只测可判坏的两态。
+    _peer, _w = _landing_ok('skill:不存在的文件.md')
+    rep(_peer and 'absent' in str(_w), 'H3 peer 不可核对按不可证明处理（不冒充通过）')
+    # H4 三态：三条件同时成立才算欠账
+    rep(_h4_gap(['a.py', 'b.py'], 0, 2000, 1000) == 2, 'H4 改文件未提炼须计数')
+    rep(_h4_gap(['a.py'], 1, 2000, 1000) == 0, 'H4 有新增则不计数')
+    rep(_h4_gap(['a.py'], 0, 1000, 1000) == 0, 'H4 未更新则不计数')
+    return bad
+
+
 def _landing_ok(spec):
     """落位能否解析到真实目标。解析不了就是"写了落位但落空"。
 
@@ -1032,7 +1151,10 @@ def apply_landing(q, land, to):
 
 def run(project, land=None, to=None, hours=8, triage=None, tnext=None):
     q = _load()
-    prev_run = q.get('last_run_at')      # 先取旧值：本轮变更集的截止点
+    # R245：运行时刻从队列文件（载荷）移到状态文件；旧值兜底读一次以兼容迁移。
+    _run_st = _load_run()
+    prev_run = _run_st.get('last_run_at') or q.get('last_run_at')  # 先取旧值：本轮变更集的截止点
+    q.pop('last_run_at', None)          # 载荷内不留每轮必变的字段
     fresh = q.get('baseline_at') is None
     added, _skipped = _append_entries(q, scan_logs(project), origin='memory')
     if fresh:
@@ -1086,9 +1208,7 @@ def run(project, land=None, to=None, hours=8, triage=None, tnext=None):
     # R152 修正：form 已改为**入口原生字段**（scan_logs 建条时即判，随条目落盘）。
     # 旧实现由 formclass.py 事后批处理，属"判定在载体产生处之外" ⇒ 判据双源。
     # 无 form 字段者保守计入 normative —— fail-closed，不静默排除欠账。
-    open_ = [e for e in q['entries']
-             if (e['status'] == 'open' and e.get('form', 'normative') == 'normative')
-             or (e.get('landing') and e['id'] in bad_ids)]
+    open_ = _h1_open(q['entries'], bad_ids)
     # 存量回填（两段都必须在统计之前）：① 流水分拣 ② 族候选与依据。
     # 词表升级后回填：family 是入库时算的，不重算的话补多少词都不动指标
     # （等于拿旧考卷给新题库打分）。只重算"未归类"，已归族的不动——
@@ -1182,11 +1302,12 @@ def run(project, land=None, to=None, hours=8, triage=None, tnext=None):
     # 第二次运行 added 当然是 0。改用时间戳对账——上次提炼之后又改过才报。
     _newest = max([mt for _r, mt in ch], default=0)
     _extracted_at = q.get('extracted_at') or 0
-    h4_n = len(ch) if (ch and added == 0 and _newest > _extracted_at + 1) else 0
+    h4_n = _h4_gap(ch, added, _newest, _extracted_at)
     h4 = (h4_n, [r for r, _m in ch][:8])
     if added:
         q['extracted_at'] = __import__('time').time()
-    q['last_run_at'] = __import__('time').time()
+    _run_st['last_run_at'] = __import__('time').time()
+    _save_run(_run_st)
     _save(q)
     # R152：H1 三态分档。缺陷量是"**本域应有载体而未落位**的规范"，
     # 存量条目的定域信息在入库时被 relpath 压掉，**不可恢复** ⇒ 属"不可判定",

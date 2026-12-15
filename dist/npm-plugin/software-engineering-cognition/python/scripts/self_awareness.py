@@ -35,23 +35,19 @@ def _read_json(p):
 
 
 def _ledger_titles(root):
-    """权威账本最新条目标题轮次（与 hook _ledger_status 同口径，避免两源漂移）。"""
-    out = {}
-    for book, name in (("growth-ledger.md", "L"), ("audit-log.md", "A"),
-                       ("joint-reviews.md", "JR")):
-        p = lp.resolve(root, book)
-        try:
-            txt = p.read_text(encoding="utf-8")
-        except Exception:
-            out[name] = None
-            continue
-        if name == "JR":
-            found = re.findall(r"^##\s*R\d+\s*/\s*JR-(\d+)", txt, re.M)
-            out[name] = "JR-" + found[-1] if found else None
-        else:
-            found = [int(x) for x in re.findall(r"^##\s*R(\d+)\b", txt, re.M)]
-            out[name] = "R" + str(max(found)) if found else None
-    return out
+    """权威账本最新条目标题轮次：委托 `ledger_paths.latest_titles`（R245 唯一实现）。
+
+    旧实现自建一份正则，JR 只认 `## R<n> / JR-<m>`；本仓实际格式是
+    `## JR-<n> · 日期 · R<轮>`，于是同一份文件在这里读到 None。docstring 当时
+    已写「与 hook 同口径」，但口径靠人手对齐＝没有口径。
+    """
+    ttl = lp.latest_titles(root)
+
+    def fmt(n, pre):
+        return None if n is None else pre + str(n)
+
+    return {"L": fmt(ttl.get("L"), "R"), "A": fmt(ttl.get("A"), "R"),
+            "JR": fmt(ttl.get("JR"), "JR-")}
 
 
 def _trace_counts(project):

@@ -28,7 +28,9 @@ VALID_BOOKS = ("growth-ledger.md", "audit-log.md", "joint-reviews.md")
 # 为什么不是"事后扫描"：collision_scan 的 unregistered 是**写完之后**才发现的，
 # 而事后发现的代价是"已经写进真值"。外键把约束前移到写入点——不允许发生，
 # 而不是发生后再报告。这是"唯一入口"与"事后体检"的差别。
-NUM_RE_ROUND = re.compile(r'(?m)^##\s*R(\d+)\s*\S')
+# R224 非实例修复：与 alloc_round.KIND_PATTERNS["round"] 同口径收三级标题，
+# 否则写入器看不见 `### R###`，会把已占用轮号当新号写进真值（撞号）。
+NUM_RE_ROUND = re.compile(r'(?m)^#{2,3}\s*R(\d+)\s*\S')
 NUM_RE_ITEM = re.compile(r'\*\*([NMDCR])-(\d+)\*\*')
 
 

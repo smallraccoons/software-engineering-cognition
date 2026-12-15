@@ -26,11 +26,13 @@ import argparse
 import json
 import re
 import sys
+import time as _time
 from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ledger_paths as lp
+import paths as _paths
 
 
 def _read_json(p, default=None):
@@ -40,67 +42,150 @@ def _read_json(p, default=None):
         return {} if default is None else default
 
 
+# R225：账本轮次标题自 R214 起用三级 `### R#`，早期用 `## R#`。
+# R245：本文件不再自带标题正则——两处实现曾让同一份 joint-reviews.md
+# 同时读出 JR-77（此处）与 JR-151（hook）。解析已收口到 ledger_paths。
+
+
 def _ledger_titles(skill):
-    out = {}
-    for book, name in (("growth-ledger.md", "L"), ("audit-log.md", "A"),
-                       ("joint-reviews.md", "JR")):
-        try:
-            txt = lp.resolve(skill, book).read_text(encoding="utf-8")
-        except Exception:
-            out[name] = None
-            continue
-        if name == "JR":
-            f = re.findall(r"^##\s*R\d+\s*/\s*JR-(\d+)", txt, re.M)
-            out[name] = int(f[-1]) if f else None
-        else:
-            f = [int(x) for x in re.findall(r"^##\s*R(\d+)\b", txt, re.M)]
-            out[name] = max(f) if f else None
-    return out
+    """台账最新号：委托 ledger_paths.latest_titles（唯一解析实现，R245）。
+
+    旧实现自带两份正则，JR 只认 `## R<n> / JR-<m>`，与 hook 的读数分裂
+    （同一文件 gap_probe 读 JR-77、hook 读 JR-151）。
+    """
+    return lp.latest_titles(skill)
 
 
-def _trace_gaps(project, current_turn):
-    """本轮产物变更但未登记：trace 最近窗口有非 gov PostToolUse 且无 gov。"""
-    p = Path(project) / ".workbuddy" / "cognition-hook-trace.jsonl"
-    if not p.exists():
+def _trace_gaps(project, skill):
+    """R225：本轮产物变更但未登记五类。
+
+    原判据读 `<project>/.workbuddy/cognition-hook-trace.jsonl` 里的 gov 标记，
+    是**恒真判据**：宿主 PostToolUse 不带 file_path，detail 恒为 '? '，
+    `_is_governance_write` 恒 False → 只要有 PostToolUse 就报「未登记」，
+    与 R133 修掉的 G3 同族（恒真＝不存在）。R225 起不再读该 trace——
+    非零散删除检测对象：trace 仍由 hook_adapter/self_awareness 消费，
+    此处仅把「本轮登记与否」的真相源换成账本链锚（见下）。
+    更深一层是量错配：缺陷量是「产物改了但账没记」，代理量却是「用什么工具
+    写的」——后者在跨工具/脚本写入路径上根本不可观测。
+
+    改判真相源：账本 append-chain 末次登记时间 vs 产物（scripts/*.py、
+    references/*.md、archive 根 *.json）mtime。登记晚于产物 → 已登记不报；
+    产物晚于登记 → 真缺登记，报。排除 trace/state/快照/日志与本脚本自身
+    （它们由钩子/门禁自产，不是待登记产物）。skill 路径显式传入，避免
+    在 project 里猜 skill 位置（R223「不猜路径」同律）。
+    """
+    if skill is None:
         return False
+    skill = Path(skill)
+    chain = lp.resolve(skill, ".append-chain.jsonl")
     try:
-        lines = p.read_text(encoding="utf-8").splitlines()[-120:]
+        rows = [json.loads(l) for l in chain.read_text(encoding="utf-8").splitlines() if l.strip()]
+        stamp = datetime.fromisoformat(rows[-1]["at"]).timestamp()
     except Exception:
+        # 无链锚＝无从判断「登记过没有」——不可判不判红（A0 信息差律），
+        # 但不能假装登记过。交 G1 账本滞后位去报，这里不重复报。
         return False
-    has_change, has_gov = False, False
-    for line in lines:
+
+    # 待登记产物：真实产生层的三类载体；mtime 用 st_mtime（本地文件系统）。
+    candidates = []
+    for sub, exts in (("scripts", (".py",)), ("references", (".md",))):
+        base = skill / sub
+        if base.is_dir():
+            for f in base.iterdir():
+                if f.is_file() and f.suffix in exts:
+                    candidates.append(f)
+    abase = skill / "archive"
+    if abase.is_dir():
+        for f in abase.glob("*.json"):
+            if f.is_file():
+                candidates.append(f)
+    # 判据脚本改动同样须登记（R225 自我适用：不给自己开豁免）。
+    # 唯一排除以 . 开头的临时/状态文件（非产生层产物）。
+    newest = 0.0
+    for f in candidates:
+        if f.name.startswith("."):
+            continue
         try:
-            r = json.loads(line)
+            newest = max(newest, f.stat().st_mtime)
+        except OSError:
+            continue
+    return bool(newest > stamp + 1.0)  # 1s 容差：同批写入的亚秒抖动不算缺登记
+
+
+_CLAIM_TTL = 7200   # 与 alloc_round.py --ttl 默认同值：过期声明视为死锁残留
+
+
+def _open_round(sroot):
+    """在期轮次（未 release 的 alloc 声明）的最大轮号。
+
+    R245 量纲修正：G1 的缺陷量是「已开轮但台账未记」，两端必须同为**轮号**。
+    旧判据拿 `turns`（项目内发言计数，与轮号无关）去比台账 R 号——两个量纲，
+    结果恒不成立（或在项目发言数偶然超过 R 号时误报）。在期声明是同一量纲的
+    另一真值源：alloc_round 取号后写入 archive/.claims/，release 即删除。
+    过期声明（> TTL）不参与判定：那是死锁残留，不是"在期"。
+    """
+    d = Path(sroot) / "archive" / ".claims"
+    if not d.is_dir():
+        return None
+    now = _time.time()
+    best = None
+    for f in d.glob("*.json"):
+        try:
+            rec = json.loads(f.read_text(encoding="utf-8"))
+            if rec.get("kind") != "round":
+                continue
+            if now - float(rec.get("ts", 0)) > _CLAIM_TTL:
+                continue
+            n = int(rec.get("num"))
+            best = n if best is None else max(best, n)
         except Exception:
             continue
-        if r.get("event") == "PostToolUse" and not r.get("gov"):
-            has_change = True
-        if r.get("gov"):
-            has_gov = True
-    return bool(has_change and not has_gov)
+    return best
 
 
 def probe(project, skill, gate_json=None):
     project, skill = Path(project), Path(skill)
+    # R245：`skill` 是「插件装在哪」，不是「状态在哪」。引擎/状态分离后，
+    # 台账、链锚与 hook 状态都在回执声明的源仓。直接读 skill 的后果实测为：
+    # G3 恒报「缺 generated」、G5 抛 KeyError（两者都是假缺口），G1 恒不触发。
+    sroot, sroot_basis = _paths.state_root(skill)
     wb = project / ".workbuddy"
     state = _read_json(wb / "cognition-hook-state.json")
-    skill_state = _read_json(skill / ".workbuddy" / "cognition-hook-state.json")
-    titles = _ledger_titles(skill)
+    titles = _ledger_titles(sroot)
     turns = int(state.get("turns", 0))
     gaps = []
     observations = []          # R133：数据不足类，不占缺陷槽位（A0 信息差律）
 
-    # G1 账本滞后：权威账本最新轮次落后于当前发言轮次
+    if not _paths.has_state(sroot):
+        # 前提不成立：状态根不可达/未接入。账本滞后、投影、纠正频率都无从判，
+        # 但**也不得**报"通过"——如实报不可判（M6 诚实）。
+        return {
+            "schema": "cognition-gaps-v1",
+            "at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "turns": turns,
+            "ledger_titles": {},
+            "state_root": str(sroot),
+            "state_basis": sroot_basis,
+            "gaps": [],
+            "observations": [
+                "状态根 %s 无状态（依据=%s）：账本/口径缺口的前提不成立，"
+                "不判红，也不代表通过" % (sroot, sroot_basis)],
+            "note": "缺口来自权威源差异，非常量清单；无缺口须静默（A0 信息差律）。"
+                    "observations 是数据不足/不可判项，不是缺陷，不进 gaps",
+        }
+
+    # G1 账本滞后：在期轮次（已取号未 release）晚于权威账本最新轮次
     l = titles.get("L")
-    if l is not None and turns - l >= 2:
+    _r = _open_round(sroot)
+    if l is not None and _r is not None and _r > l:
         gaps.append({"id": "G1_LEDGER_LAG", "severity": "high",
-                     "evidence": "权威账本L=R%s，本轮turn=%s，滞后%s轮" % (l, turns, turns - l),
+                     "evidence": "权威账本L=R%s，在期轮次R%s（已取号未入账）" % (l, _r),
                      "action": "收尾按 token 写三本台账并 release"})
 
     # G2 五类待登记：本轮有产物变更但无治理写入
-    if _trace_gaps(project, turns):
+    if _trace_gaps(project, sroot):
         gaps.append({"id": "G2_UNLOGGED_CHANGE", "severity": "high",
-                     "evidence": "本轮有非治理产物变更，trace 未见 gov 写入",
+                     "evidence": "本轮产物(scripts/references/archive根)mtime 晚于账本链锚末次登记，五类未落账",
                      "action": "显式登记 N/M/D/C/R 五类（无成长记静默检视标记）"})
 
     # G3 双 state 源分离（R133 改判据形态）
@@ -110,10 +195,13 @@ def probe(project, skill, gate_json=None):
     # 这个真问题淹没了。
     # 判据形态错在"比相等"：快照与活体本来就该不同（同 R130 修的 G3 前身）。
     # 改判派生指针：投影必须声明它生成于何时。有则通过；无则告警（无法溯源）。
-    _sk_gen = skill_state.get("generated")
-    if not _sk_gen:
+    # R245 修输入对象：判据说"在 state.json 写 generated"，读的却是
+    # `.workbuddy/cognition-hook-state.json`——证据与处置指向两个文件。
+    # 冷投影就是 `state.json`（bootstrap 建它并写 generated），故读它。
+    _proj = _read_json(sroot / "state.json")
+    if not _proj.get("generated"):
         gaps.append({"id": "G3_DUAL_STATE", "severity": "low",
-                     "evidence": "skill 冷副本缺 generated 字段，无法追溯到它派生自哪一版",
+                     "evidence": "状态投影 state.json 缺 generated 字段，无法追溯到它派生自哪一版",
                      "action": "在 state.json 写 generated（投影生成日期）；快照与活体不等不是缺陷"})
 
     # G8 实践认知未落位（R134）：认知插件的职责是"自动提取一切实践的认知"，
@@ -173,7 +261,7 @@ def probe(project, skill, gate_json=None):
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from self_awareness import audit as _sa
-        sa = _sa(str(project), str(skill))
+        sa = _sa(str(project), str(sroot))
         trend = sa["correction_frequency"]["trend"]
         _ew = sa["correction_frequency"].get("equal_window") or {}
         if trend == "NOT_DOWN":
@@ -207,7 +295,7 @@ def probe(project, skill, gate_json=None):
     # 四类自检句定义在 hook_adapter 的 ROLE_GUARD_CHECKS，这里从权威源判定。
     try:
         from self_awareness import audit as _sa2
-        _sa2doc = _sa2(str(project), str(skill))
+        _sa2doc = _sa2(str(project), str(sroot))
         _lv = _sa2doc["level_machine_read"]
         _claim = _sa2doc["level_evidence"]["S3_sources"].get("self_claim_not_trusted")
         if _claim:
@@ -231,6 +319,8 @@ def probe(project, skill, gate_json=None):
         "at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "turns": turns,
         "ledger_titles": titles,
+        "state_root": str(sroot),
+        "state_basis": sroot_basis,
         "gaps": gaps,
         "observations": observations,
         "note": "缺口来自权威源差异，非常量清单；无缺口须静默（A0 信息差律）。"

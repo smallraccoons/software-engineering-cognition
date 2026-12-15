@@ -88,6 +88,35 @@ def _project_count_ok():
     return n_src, n_proj
 
 
+def _cold_resolve(root):
+    """K5：暖层冷存指针的可解析率。返回 (指针数, 命中数, 未命中文件列表)。
+
+    R248：此前冷层只在作者仓（有完整 archive/cold）被 reduce_audit 观察，
+    发布包把 cold 整目录排除后，17 条暖层指针全部悬空却无人判——K1～K4
+    全绿也照样能交付一份「45/57 号知识卷只指不达」的插件。判据量必须与
+    E1 渐进披露的物理量一致：暖层留摘要，冷层正文必须可取回。
+    """
+    import archive_lookup as _al
+    root = Path(root)
+    ptrs = _al.warm_pointers(root)
+    by_cold = {}
+    for ptr in ptrs:
+        by_cold.setdefault(ptr["cold"], []).append(ptr)
+    ok, missing = 0, []
+    for cold, group in by_cold.items():
+        path = root / "archive" / cold
+        if not path.exists():
+            missing.extend(group)
+            continue
+        blocks = _al.cold_blocks(path)
+        for ptr in group:
+            if _al.resolve(ptr, blocks):
+                ok += 1
+            else:
+                missing.append(ptr)
+    return len(ptrs), ok, sorted({p["cold"] for p in missing})
+
+
 def check_pack(root=None, force=False):
     """PKA 判据本体。返回 (errors, rows, warns)。"""
     errors, warns = [], []
@@ -109,9 +138,13 @@ def check_pack(root=None, force=False):
     n_src, n_proj = _project_count_ok()
     if n_src >= 0 and n_proj != n_src:
         errors.append("PKA K3 知识投影丢条目：原 %d 条 / 投影 %d 条" % (n_src, n_proj))
-    zp, n_files, _sz, _sk, _proj = _PACK.build()
+    # R242：构建到临时产物目录。`build()` 缺省写 `ENG/dist/cognition-plugin-<ver>.zip`，
+    # 而门禁每跑一次就覆盖同一个文件——于是"dist 里有张过期 zip"这件事**永远无法被
+    # 检出**（它总被刷新成当下内容），观察物被观察动作改写。dist/ 只收显式发布产物；
+    # 门禁只验证「包能不能装、装上能不能跑」，不需要留下 zip。
     tmp = Path(tempfile.mkdtemp(prefix="cog_pka_"))
     try:
+        zp, n_files, _sz, _sk, _proj = _PACK.build(out_dir=tmp / "dist")
         with zipfile.ZipFile(zp) as z:
             z.extractall(tmp)
         pkg = tmp / "cognition"
@@ -139,6 +172,12 @@ def check_pack(root=None, force=False):
             errors.append("PKA K1 初始化后仍有缺口：rc=%s err=%s%s"
                           % (post["rc"], post["err"],
                              ("（首条：%s）" % post["first"]) if post["err"] else ""))
+        # K5：冷层知识可取回。它不靠门禁 WARN（fresh 态 WARN 会被当成"首次接入噪声"），
+        # 也不靠作者仓的 reduce_audit（那里 cold 全在），只在**发布包副本**里判。
+        n_ptr, n_ok, miss = _cold_resolve(pkg)
+        if n_ptr and n_ok != n_ptr:
+            errors.append("PKA K5 冷存知识断链：%d/%d 可解析，缺 %s"
+                          % (n_ok, n_ptr, ", ".join(miss[:3]) or "块身份不符"))
         # K4：观察态必须可失效。把 mark 拨到 30 天前，重判须转红。
         stale = _age_gate(pkg, env, days=30)
         if stale["rc"] == 0 or stale["err"] < 1:
@@ -146,12 +185,12 @@ def check_pack(root=None, force=False):
                           "——新装免检，比直接判红更坏" % (stale["rc"], stale["err"]))
         rows = [{"item": "PKA", "level": "体检位",
                  "doc": "通过" if not errors else "未通过",
-                 "guard": "包内含状态 / 首接不干净 / 知识丢条 / 超期不转红 → EXIT=1",
+                 "guard": "包内含状态 / 首接不干净 / 知识丢条 / 冷存断链 / 超期不转红 → EXIT=1",
                  "note": "包 %d 文件·%d B｜首接 rc=%s err=%s｜初始化后 rc=%s err=%s｜"
-                         "投影 %d/%d｜超期30天 rc=%s err=%s"
+                         "投影 %d/%d｜冷存 %d/%d｜超期30天 rc=%s err=%s"
                          % (n_files, zp.stat().st_size, pre["rc"], pre["err"],
                             post["rc"], post["err"], n_proj, n_src,
-                            stale["rc"], stale["err"])}]
+                            n_ok, n_ptr, stale["rc"], stale["err"])}]
         if key:
             try:
                 cache.write_text(json.dumps({"key": key, "errors": errors,
@@ -183,8 +222,22 @@ def _age_gate(pkg, env, days):
     return out
 
 
+def _cold_fixture(base, keep=True):
+    """最小冷存样本：一指针 + 一正文节；keep=False 时刻意删正文。"""
+    (base / "references").mkdir(parents=True, exist_ok=True)
+    cold = base / "archive" / "cold"
+    cold.mkdir(parents=True, exist_ok=True)
+    (base / "references" / "x.md").write_text(
+        "> **压缩态**。全文逐字见 `archive/cold/k.md` §2\n", encoding="utf-8")
+    body = cold / "k.md"
+    body.write_text("# K\n\n## 2\n\n正文\n", encoding="utf-8")
+    if not keep:
+        body.unlink()
+    return _cold_resolve(base)
+
+
 def selftest():
-    """判别力：投影必须保留知识、剥离进度；包内不得含状态。"""
+    """判别力：投影保知识剥进度；包内无状态；冷存断链须被 K5 抓出。"""
     bad = 0
     src = ENG / "references" / "harvest-queue.json"
     p = _PACK.project_queue(src)
@@ -201,6 +254,22 @@ def selftest():
             bad += 1
         else:
             print("  %-24s → OK（文字在、进度归零）" % "知识/进度分离")
+    tmp = Path(tempfile.mkdtemp(prefix="pka_cold_"))
+    try:
+        n, ok, miss = _cold_fixture(tmp / "good")
+        if (n, ok, miss) != (1, 1, []):
+            print("  %-24s → FAIL（在册冷存未解析：%d/%d %s）" % ("K5 冷存可取回", ok, n, miss))
+            bad += 1
+        else:
+            print("  %-24s → OK（暖层指针命中冷存节）" % "K5 冷存可取回")
+        n, ok, miss = _cold_fixture(tmp / "bad", keep=False)
+        if not (n == 1 and ok == 0 and miss == ["cold/k.md"]):
+            print("  %-24s → FAIL（删冷存后未判断链：%d/%d %s）" % ("K5 负例", ok, n, miss))
+            bad += 1
+        else:
+            print("  %-24s → OK（冷存被删即判红）" % "K5 负例")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     print("结论：%s 分发包判据有判别力" % ("PASS" if bad == 0 else "FAIL %d 项" % bad))
     return bad
 

@@ -587,9 +587,11 @@ def check_family_members(root):
                         ", ".join("%s(%d)" % (x["family"], x["n"])
                                   for x in r["thin"][:5])))
     if r.get("uncovered"):
-        warns.append("ML 判据覆盖率 %d/%d＝%.1f%%：未归属 %d 条按格聚合 Top3 %s——"
+        warns.append("ML 判据覆盖率 %d/%d＝%.1f%%（分母已排除 infra %d 条：基础设施不属于"
+                     "族覆盖缺口）：未归属 %d 条按格聚合 Top3 %s——"
                      "裁定动作是「收成员」，不是「给格起名」"
-                     % (r["covered"], r["n_criteria"], r["cover_rate"],
+                     % (r["covered"], max(1, r["n_criteria"] - r.get("n_infra", 0)),
+                        r["cover_rate"], r.get("n_infra", 0),
                         r["uncovered"],
                         [(k, len(v)) for k, v in
                          list(r["uncovered_by_cell"].items())[:3]]))
@@ -629,6 +631,7 @@ def check_landing_forms(root):
 
 def check_origin(root):
     """OI 判据出处：provenance 与 consumption 是两个量，不得合成一个。
+    SCOPE: archive/.criteria-index.json#criteria[*].desc / scope × by_round（排除词表冒充出处）
 
     原 LC 报「判据侧 54/58 不消费任何认知」。这个量把两件事混在一起：
       consumption  判据落到哪个**机制族**（防「沉淀无人执行」）→ 由 ML 判
@@ -684,10 +687,20 @@ def check_source_coverage(root, project=None):
         return ["SC：来源适配层不可加载（来源未定，不得计通过）"], [], []
     proj = Path(project) if project else Path.cwd()
     warns, errors = [], []
+    # R228/#31：名单守卫——Source 子类未登记进声明表即判红（A1 名单守卫律）。
+    # 判据量=源码层子类集合，缺陷量=声明表漏登记，二者对齐；只查声明存在性会失效。
+    if hasattr(src, "audit_registry"):
+        try:
+            _missing, _declared = src.audit_registry()
+            if _missing:
+                errors.append("SC 来源名单漏登记：%s 未进 sources/sources.json——"
+                              "加子类不改声明表＝名单守卫律失效" % ", ".join(_missing))
+        except Exception as exc:
+            errors.append("SC 名单守卫异常：%s" % exc)
     try:
         rep = src.report(proj)
     except Exception as exc:                 # 判据自身异常不得静默通过
-        return ["SC 异常：%s" % exc], [], []
+        return errors + ["SC 异常：%s" % exc], [], []
     avail = rep.get("n_available", 0)
     if avail == 0:
         warns.append(
@@ -757,6 +770,7 @@ def check_source_coverage(root, project=None):
 
 def check_scope_split(root):
     """SS 作用域分档：引擎资产不得从状态根解析。
+    SCOPE: scripts/**.py 中 Path(root)/… 与 os.path.join(root,…) 拼接 × paths.scope_of 归属
 
     缺陷（R161 实测，非推断）
     -------------------------
@@ -907,12 +921,41 @@ def check_mech_attribution(root):
     return errors, [row], warns
 
 
+def _dsh_install_target(root):
+    """派发目标解析（R241）：环境 → 宿主映射 → 无默认。
+
+    R240 之前只认 `$DSH_SKILLS_DIR`，于是 `install_hosts --apply` 刚把 DSH 装好，
+    门禁仍在报「未部署」——判据看不见已经完成的事实。这是 A2（触发≠消费）在
+    交付链上的形态：装是装了，判定入口不知道自己该看哪。
+    解析只用可核来源：环境变量，或安装器自己读的那份宿主映射（路径不硬编码，
+    文件缺/坏即视为未部署——「我不知道」不得读成「没装」）。
+    """
+    for var in ("DSH_SKILLS_DIR", "DSH_SKILLS_ROOT"):
+        v = os.environ.get(var)
+        if v:
+            return Path(v) / "software-engineering-cognition"
+    cands = []
+    hf = os.environ.get("COGNITION_HOSTS_FILE")
+    if hf:
+        cands.append(Path(hf))
+    cands.append(Path(root) / ".workbuddy" / "hosts.local.json")
+    for p in cands:
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        v = (d or {}).get("deepseek-harness")
+        if v:
+            return Path(v)
+    return None
+
+
 def check_skill_distribution(root):
     """DS 知识态分发：派生物与源**两侧**都要对账，缺一侧即半量。
 
-    缺陷（R160 实测）：`dsh_skill_adapter.py` 从 R60 起就声明"写 .dsh-sync.json 使
-    「源改了但没重新派生」可机器判定"，但 manifest 只记**目标端**哈希，verify 只比
-    目标端——它证明的是"派生物没被人改"，不是它自己声称的那件事。
+    缺陷（R160 实测）：适配器从 R60 起就声明"写 manifest 使「源改了但没重新派生」
+    可机器判定"，但旧 manifest 只记**目标端**哈希，verify 只比目标端——它证明的
+    是"派生物没被人改"，不是它自己声称的那件事。
     实测落差：源端 12-07（SKILL 18140B / references 45 / scripts 60+），
     DSH 目标端 12-02（SKILL 20054B / references 30 / scripts 5），**verify 仍报 PASS**。
     这是 MM-13 双表征互证在分发层的缺席：只测一侧等于没对账。
@@ -922,22 +965,19 @@ def check_skill_distribution(root):
       source 漂移 → 源已前进、派生物过期（判红：知识态陈旧且无人重派生）
       未部署     → 无目标端（SKIP，报"未部署"，**不得计通过**——undecidable 不是 pass）
     """
-    target = None
-    for var in ("DSH_SKILLS_DIR", "DSH_SKILLS_ROOT"):
-        v = os.environ.get(var)
-        if v:
-            target = Path(v) / "software-engineering-cognition"
-            break
+    target = _dsh_install_target(root)
     if target is None or not target.is_dir():
         row = {"item": "DS", "level": "体检位", "doc": "不可机检",
-               "guard": "无派发目标（$DSH_SKILLS_DIR 未设或目标未部署）",
+               "guard": "无派发目标（$DSH_SKILLS_DIR / 宿主映射均无，或目标未部署）",
                "note": "未部署——三态里的 undecidable，不得计通过"}
         return [], [row], ["DS 无知识态派发目标：跨宿主分发边未接线（报未部署，不判红）"]
     ap = Path(root) / "scripts" / "dsh_skill_adapter.py"
     try:
         r = subprocess.run([sys.executable, str(ap), "--verify-only"],
-                           capture_output=True, text=True, timeout=40,
-                           env=dict(os.environ, DSH_SKILLS_DIR=str(target.parent)))
+                           capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=40,
+                           env=dict(os.environ, DSH_SKILLS_DIR=str(target.parent),
+                                    PYTHONIOENCODING="utf-8"))
     except Exception as exc:
         return (["DS 校验器异常：%s（判据自身异常不得静默通过）" % exc], [], [])
     out = (r.stdout or "") + (r.stderr or "")
@@ -1390,8 +1430,11 @@ def check_host_sync(root):
     判的是「源自身能否被投影」：SKILL.md 引用的内部 references 在场、入口脚本
     在场、config 真相源在场。引用按 dsh_skill_adapter.resolve_ref 的前缀口径，
     外部 peer 依赖（bid-tech-proposal/*）不判悬空。
-    只验源侧（可在任何副本跑）；跨宿主对账依赖真机安装点，由命令行 --verify-hosts
-    单独执行，不进 gate——隔离副本里没有其它宿主，塞进来必误报。
+    只验源侧（可在任何副本跑）；跨宿主对账依赖真机安装点，由
+    `python scripts/host_sync.py --verify-hosts --hosts <map>` 单独执行（R222 纠正：
+    此前文档误写为 cognition_gate.py --verify-hosts，该参数并不存在），不进 gate——
+    隔离副本里没有其它宿主，塞进来必误报。R223 起 host_sync 跨宿主对账已 fail-closed：
+    drifted/stale/absent 进 errors、退出码非 0。
     """
     try:
         import host_sync as _hs
@@ -1405,7 +1448,32 @@ def check_host_sync(root):
            "guard": "内部引用悬空/入口脚本缺/config 源缺 ⇒ 报红",
            "note": "refs=%d dangling=%d" % (
                r["refs"], sum(1 for e in r["errors"] if "引用不可解析" in e))}
-    return list(r["errors"]), list(r["warns"]), [row]
+    rows = [row]
+    errs = list(r["errors"])
+    warns = list(r["warns"])
+    # R225 裁定接入（判例可依即自裁，见 archive/2026-12-12-R225-裁定记录-判例可依即自裁.md）：
+    # R223 已把 host_sync 跨宿主对账判为 fail-closed（drifted/stale/absent → ERR）。
+    # 这里接入同一判据的可选面：无 .host-map.json 声明 → observation，不判红、不朗读；
+    # 有声明且声明宿主漂移 → ERR。消除「隔离副本没有其它宿主，塞进来必误报」的顾虑。
+    try:
+        import peer_gate as _pg
+        pe = _pg.verify_peers(root, strict=True)
+        if pe.get("mode") == "observation":
+            rows.append({"item": "HPEER", "level": "观测面（R225）", "doc": "观测",
+                         "guard": "否（无宿主声明；零宿主不判绿也不判红）",
+                         "note": pe.get("note", "")[:160]})
+        else:
+            errs.extend(pe.get("errors") or [])
+            warns.extend(pe.get("warns") or [])
+            rows.append({"item": "HPEER", "level": "fail-closed（R225）",
+                         "doc": "通过" if pe.get("ok") else "缺口",
+                         "guard": "是（有声明宿主的 drifted/stale/absent → ERR）",
+                         "note": "宿主 %d：%s" % (pe.get("hosts") or 0,
+                                                 (pe.get("note") or "")[:120])})
+    except Exception as _e:  # noqa: BLE001
+        # 判据不可用不得默认通过（与同一函数导入 host_sync 失败的处置同构）。
+        errs.append("跨宿主对账判据未执行（%s）——判据不可用不得默认通过" % str(_e)[:60])
+    return errs, warns, rows
 
 
 def check_bak_recursion(root):
@@ -1535,6 +1603,7 @@ def check_metacognitions(skill_text):
 def check_skill_exit_conservation(root, skill_text, skill_bytes, fresh=False,
                                   warns=None):
     """A3 生长出口律 · SKILL.md 反向出口是否可复判（R151 落地）。
+    SCOPE: references/44 下沉账本 × archive/.sink-ledger.json
 
     A3 的判据物理量是「状态迁移四通」——入口与出口**双向可达且可复判**，
     不是「新增条目数」。对载荷而言：入口＝追加 `##` 节；出口＝下沉到
@@ -1690,7 +1759,9 @@ def check_status_axis(root, skill_text):
 
 
 def check_semantic_drift(skill_text):
-    """防复述漂移：M5 门槛口径、M6 域边界必须保留。"""
+    """防复述漂移：M5 门槛口径、M6 域边界必须保留。
+        SCOPE: SKILL.md#§M5 权威口径 / §M6 域边界 token
+        """
     errors = []
     m5 = subsection(skill_text, r"^###\s*M5\b")
     if m5 is None:
@@ -1847,6 +1918,7 @@ def check_joint_reviews(text, audit_log_text="", root=None, fresh=False, warns=N
 
 def check_general_layer(root, skill_text, ref28_text, ref29_text):
     """L2 通用认知律 A1–A3 + 退役出口。判据输入走 spec（A1–A3 声明）＋
+    SCOPE: archive/.gate-spec.json#spec.general_layer × SKILL.md#通用认知律 × references/28·29
     references/28·29（定义位，仍是真相源）。
 
     加一条**双向对账**（用户既有命题）：spec 声明 ⊇ ref28 定义，
@@ -1896,7 +1968,9 @@ def check_general_layer(root, skill_text, ref28_text, ref29_text):
 
 
 def check_promoted_principles(skill_text, ref28_text):
-    """M-05 转正后的消费层守卫：L1 条款与 L2 完整定义须双向在场（R301 阶段③）。"""
+    """M-05 转正后的消费层守卫：L1 条款与 L2 完整定义须双向在场（R301 阶段③）。
+        SCOPE: SKILL.md#M-05 L1 条款 × references/28#L2 完整定义
+        """
     errors = []
     m05_l1 = "M-05 复述回权威源" in (skill_text or "")
     m05_l2 = "M-05 复述回权威源" in (ref28_text or "") and "有效作用域" in (ref28_text or "")
@@ -1916,6 +1990,7 @@ def check_promoted_principles(skill_text, ref28_text):
 
 def check_self_awareness(root, project):
     """R100 认知自觉性取证体检位：S0–S3 证据链 + AΩ 纠正频率读数。
+    SCOPE: scripts/self_awareness.py#S0–S3 证据链与纠正频率读数
 
     只取证据、不代判档位（META 属 R2）；档位与趋势均来自 self_awareness.py。
     WARN 级——升硬门禁、认定 S3、把代理量当真值均属 R2，脚本不越权。
@@ -1958,16 +2033,20 @@ def check_self_awareness(root, project):
                                  obs.get("prior", "?"), obs.get("recent_range", "?"),
                                  obs.get("prior_range", "?"))})
     s3 = d["level_evidence"].get("S3_autonomous_cross_source")
-    if lv == "S3" and not s3:
-        warnings.append("自觉性体检位：S3 档位缺跨源 autonomous 实证（不得自评自律）")
-    # R101 授权启用：只授权「机制在场」，不授权「状态已达」；缺源如实 WARN。
+    # R101 授权启用：只授权「机制在场」，不授权「状态已达」；缺源如实报。
     src = d["level_evidence"].get("S3_sources", {})
     if not src.get("mechanism_enabled"):
         warnings.append("自觉性体检位：S3 自主取证机制未启用（授权启用须落 state.autonomous_growth_enabled）")
-    elif not s3:
-        warnings.append("自觉性体检位：S3 三源未齐（trace候选=%s/台账标记=%s/频率=%s）——授权≠达标"
-                        % (src.get("trace_autonomous_candidates"),
-                           src.get("ledger_autonomous_marks"), trend))
+    elif lv == "S3" and not s3:
+        # R239：三源只在**机读档位已是 S3** 时才作为"达标条件"判。
+        # 原实现无条件报"三源未齐"：实测 lv=S2 时也报——于是"还不是 S3"成了
+        # 一条永远消不掉的告警（要消掉它得先变成 S3，而变成 S3 又要求三源齐，
+        # 循环依赖）。判据量错配：缺陷量是「自称 S3 却无实证」，不是「尚未到 S3」。
+        # 未到 S3 时三源读数仍在下方 rows 原样可见（观测，不判红）。
+        warnings.append(
+            "自觉性体检位：S3 档位缺跨源 autonomous 实证（trace候选=%s/台账标记=%s/频率=%s）"
+            "——不得自评自律" % (src.get("trace_autonomous_candidates"),
+                                src.get("ledger_autonomous_marks"), trend))
     rows.append({
         "item": "SC",
         "level": "体检位（取证）",
@@ -2090,6 +2169,34 @@ def check_gap_injection_hard(root):
             errors.append("缺口注入硬门禁：%s 期望 %s 实得 %s（reason=%s）"
                           % (name, exp, level, reason))
 
+    # R245 可执行回归：镜像安装点不得把自己的目录当状态根。
+    # 缺陷来源（实测）：引擎/状态分离后，hook 在安装点仍探 archive/.gate-verdict.json
+    # → 恒 MISSING；gap_probe/harvest 在安装点读台账与队列 → 假缺口 + 写安装点。
+    # 故此处真的造一个"只有载荷 + 回执"的安装点，断言解析回执声明的源。
+    try:
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp(prefix="gi_state_")
+        try:
+            inst = Path(tmp) / "inst"
+            (inst / "scripts").mkdir(parents=True)
+            shutil.copy(str(hook_path), str(inst / "scripts" / "hook_adapter.py"))
+            (inst / ".install-receipt.json").write_text(json.dumps(
+                {"artifact_hash": "0" * 64, "source_root": str(ENG),
+                 "mode": "mirror"}), encoding="utf-8")
+            mir = {"__name__": "_gi_hook_mirror",
+                   "__file__": str(inst / "scripts" / "hook_adapter.py")}
+            exec(compile(hsrc, str(inst / "scripts" / "hook_adapter.py"), "exec"), mir)
+            got = Path(mir["_state_root"]()).resolve()
+            if got != Path(ENG).resolve():
+                errors.append("缺口注入硬门禁：镜像安装点未解析回执 source_root"
+                              "（实得 %s，应为 %s）——状态根被写死为安装点"
+                              % (got, Path(ENG).resolve()))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    except Exception as e:
+        errors.append("缺口注入硬门禁：状态根解析用例执行异常（%s）" % str(e)[:90])
+
     # 静态契约：检测恒真判据回归（effective_turns>0 → delta 分支）
     if "return \"delta\"" in hsrc and "effective_turns > 0" in hsrc:
         errors.append("缺口注入硬门禁：检测到恒真判据 effective_turns>0→delta 回归（他律堆积复发）")
@@ -2100,16 +2207,20 @@ def check_gap_injection_hard(root):
         errors.append("缺口注入硬门禁：gap_probe.py 缺失（无权威源缺口）")
     else:
         for token in ("_ledger_titles", "cognition-hook-trace.jsonl", "self_awareness",
-                      "cognition-gaps-v1"):
+                      "cognition-gaps-v1", "state_root"):
             if token not in psrc:
                 errors.append("缺口注入硬门禁：gap_probe 缺权威源 token「%s」" % token)
+    # R245：状态根只能由 paths.state_root 解析；hook 自建一份 = 双源。
+    if "paths.state_root" not in hsrc:
+        errors.append("缺口注入硬门禁：hook_adapter 未走 paths.state_root"
+                      "（自建状态根判据 = 与 gap_probe/harvest 双源）")
 
     rows.append({
         "item": "GI",
         "level": "硬门禁（可执行行为）",
         "doc": "通过" if not errors else "有缺口",
         "guard": "是（fail-closed，R2 授权升格）",
-        "note": "行为用例 %d 组；判据量=无缺口是否静默（对齐他律堆积缺陷量）" % len(cases),
+        "note": "行为用例 %d 组＋状态根镜像 1 例；判据量=无缺口是否静默（对齐他律堆积缺陷量）" % len(cases),
     })
     return errors, rows
 
@@ -2231,18 +2342,29 @@ def check_capacity_governance(root):
     if g.get("only_add_streak"):
         warnings.append("容量只加不减：连续 3 轮零回收/零迁移而可读载荷递增（缺反向出口）")
 
-    # A 台账新鲜度（>24h 视为本轮未跑；周期任务允许至少每日一次）
-    age_ok = True
+    # A 台账新鲜度（R228/#33：事件序判据，不用墙钟）。
+    # 母规则第4次复现：now()-ts 使同一 source_hash 在一天前后 WARN 集合不同，
+    # 违反「实践检验确定性=射程内可复算」。改为「当前轮号 − 台账轮号 > 容差」判，
+    # 容差=1 轮（允许台账晚于账本一轮写入的抖动）。
+    import re as _re
     try:
-        from datetime import datetime as _dt
-        ts = str(last.get("ts", ""))
-        age = (_dt.now() - _dt.strptime(ts, "%Y-%m-%dT%H:%M:%S")).total_seconds()
-        age_ok = age <= 86400
-        if not age_ok:
-            warnings.append("容量治理台账过期：最后一条 %s 距今 %.1f h（控制器未按轮运行）"
-                            % (ts, age / 3600.0))
-    except (ValueError, TypeError):
-        warnings.append("容量治理台账时间戳不可解析：%r" % last.get("ts"))
+        gl = Path(root) / "archive" / "governance" / "growth-ledger.md"
+        cur_round = max([int(m) for m in
+                         _re.findall(r"^#{2,3}\s*R(\d+)\b",
+                                     gl.read_text(encoding="utf-8"), _re.M)] or [0])
+    except (OSError, ValueError):
+        cur_round = 0
+    led_round = int(last.get("round") or 0)
+    if led_round == 0:
+        # 旧台账无轮号：不可判，交观测面（不伪造新鲜度，也不判红）。
+        warnings.append(
+            "容量治理台账无轮号字段（旧格式）：无法按事件序判新鲜度；"
+            "跑 budget_governor.py --auto 生成带 round 的新记录。最后 ts=%s"
+            % last.get("ts"))
+    elif cur_round and (cur_round - led_round) > 1:
+        warnings.append(
+            "容量治理台账落后当前轮 %d 轮（台账 R%d / 当前 R%d）——控制器未按轮运行"
+            % (cur_round - led_round, led_round, cur_round))
 
     return errors, warnings, [{
         "item": "CAP", "level": "体检位",
@@ -2836,6 +2958,137 @@ def check_silence_and_fail_open(root):
     return errors, warnings, rows
 
 
+FAMILY_CAP = 12
+
+
+def check_family_cap(root):
+    """MM-01 家族上限：单族成员数超过 FAMILY_CAP 即判红。
+    SCOPE: archive/.mechanism-map.json#entries[].members 计数 × FAMILY_CAP
+
+    R239：MM-01「家族上限」在 R238 时 0 成员——表里自述"有机制"，本仓却**没有
+    任何判据在判族规模**（members_link 里只有 MIN_MEMBERS=2 管下限）。
+
+    为什么"上限"是独立的判据量而不是风格偏好：机制族的可迁移性来自"成员共享
+    同一机理"。一个族把什么判据都收进来时，成员之间不再共享机理，族就退化成
+    分类标签——此时"该族召回某缺陷"靠的是标签巧合，不是机理。膨胀与编号膨胀
+    （条款爆炸）是同一个物理量的两个方向：下界防"单判据冒充机制"，上界防
+    "什么都叫机制"。
+
+    上限取 12：实测最大族 MM-08/MM-10 各 8 条，留 50% 余量不误伤；BREACH 时
+    动作是拆分或说明为何该族需 >12 成员（说明不能替代拆分，故仍判红）。
+    """
+    ml = _mod("members_link")
+    r = ml.derive(root)
+    errors, warns = [], []
+    for row in r.get("rows") or []:
+        n = row.get("n") or 0
+        if n > FAMILY_CAP:
+            errors.append(
+                "ML 家族上限：%s 有 %d 条成员 > 上限 %d——族过胖则成员不再共享"
+                "同一机理，族退化为分类标签（召回靠标签巧合而非机理）"
+                % (row.get("family"), n, FAMILY_CAP))
+    tot = sum((x.get("n") or 0) for x in (r.get("rows") or []))
+    fam = len(r.get("rows") or [])
+    _avg = (tot / float(fam)) if fam else 0.0
+    # 族均密度只作观测：它"报数不判红"。按 R238 的判据量，观测不占告警通道——
+    # 否则每加一条观测判据就多几条 WARN，又回到"告警里混着不要紧的数"。
+    row = {"item": "ML-CAP", "level": "体检位",
+           "doc": "通过" if not errors else "未通过",
+           "guard": "单族成员 > %d → EXIT=1" % FAMILY_CAP,
+           "note": "族 %d｜成员合计 %d｜族均 %.1f（上限 %d 的 %.0f%%，观测不判红）"
+                   % (fam, tot, _avg, FAMILY_CAP, _avg * 100.0 / FAMILY_CAP)}
+    return errors, [row], warns
+
+
+def check_family_exclusive(root):
+    """MM-01 家族上限（边界面）：一个判据被多个族收录时须说明，>EXCL_CAP 判红。
+
+    与 check_family_cap 同一母题的两个方向：cap 管"一个族太胖"（纵向），本判据
+    管"一个判据到处挂"（横向）。多归属本身不是错——同一条判据可以同时是
+    「全集对账」和「守恒对账」的实现；但超过 2 个归属时，族与族之间的边界
+    已经糊了，此时"某族能召回某缺陷"不再由机理决定，而由登记顺序决定。
+    """
+    ml = _mod("members_link")
+    r = ml.derive(root)
+    errors, warns = [], []
+    _two = []
+    for name, fams in (r.get("multi_owner") or {}).items():
+        if len(fams) > 2:
+            errors.append(
+                "ML 族边界：判据 %s 同时被 %d 个族收录（%s）——超过 2 个归属时族"
+                "边界已糊，召回由登记顺序决定而非机理" % (name, len(fams), ", ".join(fams)))
+        else:
+            _two.append("%s(%s)" % (name, ",".join(fams)))
+    row = {"item": "ML-EXCL", "level": "体检位",
+           "doc": "通过" if not errors else "未通过",
+           "guard": "单判据归属 > 2 族 → EXIT=1",
+           "note": "两族共用 %d 条（合法，观测不判红）：%s"
+                   % (len(_two), "；".join(_two[:5]))}
+    return errors, [row], warns
+
+
+CAP_RATE_WARN_PCT = 3.0
+CAP_RATE_CRIT_PCT = 5.0
+
+
+def check_capacity_rate(root):
+    """A8 容量治理律的真判据量：净增长率是否可控，**不是绝对字节是否越线**。
+
+    A8 原文写着「判据物理量是『净增长率是否可控』，不是『是否越线』」。而本仓
+    BAC/治理器此前一直用绝对字节（hard cap）判红——于是判一个持续长出判据的
+    系统，用的是一个静态常数：判据从 60 条长到 88 条、语料从 41 篇长到 42 篇，
+    越线是必然，红也必然。这不是缺陷，是把尺子当被测物（M-06 同族）。
+
+    两件事分开判：
+      绝对字节超标  → 若该段已有 active 裁定降为观测面（RUL-005/RUL-012），只报数
+      净增长率超标  → **判红**。这是 A8 的真量：一系统每轮都在长，且长的速度
+                       接近容量，才是"越治越涨"；绝对值大但增速趋零是稳定态。
+
+    速率取**相邻差的中位数**而非首末差：首末差被单轮大动作（一次归档/一次重构）
+    拉爆，实测 archive 首末 4.50%/轮 而中位 0.33%/轮。判"是否可控"问的是常态，
+    偶发不是常态。样本 <3 轮一律不判（禁报速率，同 rate() 的 n<3 规则）。
+    """
+    bg = _mod("budget_governor")
+    errors, warns, rows = [], [], []
+    try:
+        pol = bg.load_policy(root)
+        ent = bg.read_ledger(root)
+        rt = bg.rate(ent, pol)
+    except Exception as exc:  # noqa: BLE001
+        return (["容量速率判据不可执行（%s）——不可用时不得默认通过"
+                 % str(exc)[:60]], [], [])
+    med = rt.get("per_segment_median") or {}
+    segs = pol.get("segments") or {}
+    if int(rt.get("n") or 0) < 3:
+        rows.append({"item": "CAP-RATE", "level": "体检位", "doc": "未判定",
+                     "guard": "样本 <3 轮禁报速率",
+                     "note": "台账仅 %d 条可比记录，速率不可判（不猜）" % int(rt.get("n") or 0)})
+        return errors, rows, warns
+    for seg, conf in segs.items():
+        cap = conf.get("hard") or conf.get("cap") or 0
+        if not cap or seg not in med:
+            continue
+        pct = 100.0 * med[seg] / cap
+        if pct > CAP_RATE_CRIT_PCT:
+            errors.append(
+                "容量净增长率失控：%s 中位 +%.0f B/轮＝容量的 %.2f%%/轮 > %.0f%%——"
+                "A8 判的是这个量（越治越涨），绝对字节是否越线不判红"
+                % (seg, med[seg], pct, CAP_RATE_CRIT_PCT))
+        elif pct > CAP_RATE_WARN_PCT:
+            warns.append(
+                "容量净增长率偏高：%s 中位 +%.0f B/轮＝容量的 %.2f%%/轮"
+                % (seg, med[seg], pct))
+    rows.append({"item": "CAP-RATE", "level": "体检位",
+                 "doc": "通过" if not errors else "未通过",
+                 "guard": "任一段中位净增 > %.0f%% 容量/轮 → EXIT=1；> %.0f%% → WARN"
+                          % (CAP_RATE_CRIT_PCT, CAP_RATE_WARN_PCT),
+                 "note": "中位净增/轮：" + "｜".join(
+                     "%s %.2f%%" % (k, 100.0 * v / (segs.get(k, {}).get(
+                         "hard") or segs.get(k, {}).get("cap") or 1))
+                     for k, v in sorted(med.items()))})
+    return errors, rows, warns
+
+
 def check_scope(root):
     """射程自检体检位（R153）：每条判据的覆盖依据与 role 声明是否自洽。
 
@@ -2921,7 +3174,8 @@ def check_mcp_dispatch(root):
     try:
         import subprocess as _sp
         p = _sp.run([sys.executable, str(script), "--selftest"], cwd=str(root),
-                    capture_output=True, text=True, timeout=180,
+                    capture_output=True, text=True, encoding="utf-8",
+                    errors="replace", timeout=180,
                     env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         rc, out = p.returncode, (p.stdout or "") + (p.stderr or "")
     except Exception as exc:
@@ -3192,6 +3446,7 @@ def check_cognition_ledger(root, project):
 
 def check_review_carrier(project):
     """R50 检视载体双向判据：每轮须有且仅有一个可审计载体。
+    SCOPE: <project>/.workbuddy/cognition-hook-state.json#last_review / last_silent_check
 
     双载体：有成长→台账登记行（hook 侧 last_review.kind=ledger）；
     无新证据→静默检视标记（last_silent_check，references/25 §4）。
@@ -3229,10 +3484,20 @@ def check_review_carrier(project):
                           "无检视结论（R50 双向判红，防不写台账逃避检视）")
         else:
             warnings.append("检视载体：首轮尚无载体，观察期不判红")
+    # R227 量纲修正：过期检查只针对"本轮未被选中、但仍是最近登记"的那一类载体。
+    # 双载体互斥——本轮由 ledger 承载时，历史的静默标记 turn 停在旧轮次是**正常留痕**，
+    # 不是缺口（append-only 不改旧标记）。对两个载体都报过期＝把"历史痕迹"当缺陷，
+    # 与 G2 用 trace 代理"是否登记"同族（判据量错配）。
+    # 只有当某类是"本应承担本轮却陈旧"时才报：即两者皆无有效载体（已在上文判红），
+    # 或该类是唯一登记类型却陈旧。互斥双方各有各的 turn，不要求同步刷新。
     for name, rec in (("静默标记", silent), ("台账载体", review)):
-        if isinstance(rec, dict) and rec.get("turn") not in valid:
-            warnings.append("检视载体：%s turn=%s 已过期（当前 turns=%s）" %
-                            (name, rec.get("turn"), turns))
+        if not isinstance(rec, dict) or rec.get("turn") in valid:
+            continue
+        # 本轮已由另一载体有效承载 → 本载体是历史留痕，不报（非本轮缺陷）
+        if has_ledger or has_silent:
+            continue
+        warnings.append("检视载体：%s turn=%s 已过期（当前 turns=%s，且无有效载体）" %
+                        (name, rec.get("turn"), turns))
     rows.append({
         "item": "RV", "level": "人工登记",
         "doc": "通过" if not errors else "有缺口",
@@ -3354,10 +3619,26 @@ def check_signal_consumption(project):
         hp = Path(project) / ".workbuddy" / "cognition-hook-state.json"
         if hp.exists():
             texts.append(hp.read_text(encoding="utf-8"))
+        # R239：射程补全。消费边不止「治理账本 + hook-state」——处置登记簿同样
+        # 是下游产物（信号报「同号异主题」，处置写进豁免册）。原射程漏了它，
+        # 于是「处置得很干净」反而被判「无一被援引」（判据量错配：测的是
+        # 载体清单，不是消费事实）。此处按处置登记簿补射程，且不静默：
+        # 缺失时照旧只算账本与 hook-state。
+        for _rel in ("archive/.round-collisions-waived.json",):
+            _wp = Path(__file__).resolve().parent.parent / _rel
+            if _wp.exists():
+                try:
+                    texts.append(_wp.read_text(encoding="utf-8"))
+                except OSError:
+                    pass
         blob = "\n".join(texts)
         for sig in signals:
             src, ev = str(sig.get("source", "")), str(sig.get("evidence", ""))
-            if (src and src in blob) or (ev and ev[:40] in blob):
+            sid = str(sig.get("id") or "")
+            # id 优先：source 是机器标签（"gate.warn"），不是可援引的身份。
+            # 处置记录写的是 `consumed_signal: SIG-001`，故先按 id 认。
+            if (sid and sid in blob) or (src and src in blob) \
+                    or (ev and ev[:40] in blob):
                 cited += 1
             dd = sig.get("decision_diff")
             if isinstance(dd, dict) and dd.get("type") and dd.get("evidence") and dd.get("pointer"):
@@ -3715,6 +3996,10 @@ def check_generalized_mechanisms(root):
                             % len(cols))
         else:
             collision_note = "；轮次号碰撞 0 处"
+            if _col.get("waived_n"):
+                collision_note += "（豁免 %d 处，人工确认，见 archive/.round-collisions-waived.json：%s）" % (
+                    _col["waived_n"],
+                    "、".join("%s/%s" % (w["round"], w["file"]) for w in _col.get("waived") or []))
         collision_note += "；未取号写入 %d 处；注册表重复分配 %d 处" % (len(unreg), len(idup))
         if unreg:
             _msg = ("取号消费体检位：%d 处台账行未先取号（复合索引域+号码被绕过）" % len(unreg))
@@ -3903,23 +4188,75 @@ def check_transition_edges(root):
     if retire_edges and not retire_detector:
         warnings.append("迁移边体检位：%d 条退役边声明但主流程无独立检测位（边悬空，A2 复发）" % len(retire_edges))
 
-    # 晋级边 feeder：候选对象无 gate_consumer 且无 decision_diffs 字段 = 条件生成器缺席
+    # 晋级边 feeder（R242 改判据量）：把"消费边是否断"与"候选是否已实现"分成三态。
+    # R242 前这里只有一条读数 unfed（无 gate_consumer 且无 decision_diffs），于是
+    # 7 条 R21–R25 登记、从未有判据援引的候选与"消费边断了"混成同一个数（WD-27），
+    # 只能靠人手一条条填字段来降数——填的是空值，不是消费边。
+    # 现在的三态各自有可核来源：
+    #   已消费：gate_consumer / decision_diffs 非空；
+    #   在期承接：pending_ref 指向处置册里**未逾期**的 debt（无 owner/due 的挂账不算）；
+    #   脱钩：两者皆无——这才是缺陷（既没接线也没人认账）。
+    # 另有第四态：判据 method 已援引、fields 还没写 = feeder 滞后（由 candidate_feed
+    # 派生对账，真缺陷，可一条命令修）。
     auto_guard = "auto_promotion_R41" in src or "promoted_to" in src
     candidates = [o for o in state.get("objects", []) if o.get("state") == "candidate"]
-    unfed = [o.get("id") for o in candidates
-             if not o.get("gate_consumer") and not o.get("decision_diffs")]
-    if unfed and not auto_guard:
-        warnings.append("迁移边体检位：%d 个候选无 feeder 且 gate 无晋级守卫" % len(unfed))
-    elif unfed:
-        warnings.append("迁移边体检位：%d 个候选条件字段未生成（gate 守卫在位，feeder 待接）" % len(unfed))
+    try:
+        disp = {e.get("id"): e for e in
+                (json.loads((Path(root) / "archive" / ".warn-disposition.json")
+                             .read_text(encoding="utf-8")).get("entries") or [])}
+    except Exception as _exc:  # noqa: BLE001
+        _swallow_trace("check_transition_edges", 4150, _exc)
+        disp = {}
+    today = _time.strftime("%Y-%m-%d")
+    fed, pend, dangling = [], [], []
+    for o in candidates:
+        oid = str(o.get("id") or "?")
+        if o.get("gate_consumer") or o.get("decision_diffs"):
+            fed.append(oid)
+            continue
+        ref = str(o.get("pending_ref") or "").strip()
+        if not ref:
+            dangling.append(oid)
+            continue
+        e = disp.get(ref) or {}
+        due = str(e.get("due") or "")[:10]
+        if not e:
+            warnings.append("候选 %s 的承接指针 %s 不在处置册（挂账不存在）" % (oid, ref))
+        elif e.get("class") != "debt":
+            warnings.append("候选 %s 的承接指针 %s 不是债务（class=%s）"
+                            % (oid, ref, e.get("class")))
+        elif not due or due < today:
+            warnings.append("候选 %s 的承接指针 %s 不可核：%s"
+                            % (oid, ref, "无期限" if not due else "已逾期 %s" % due))
+        else:
+            pend.append(oid)
+    try:
+        import candidate_feed as _CF
+        lag = [r["id"] for r in _CF.audit(root)
+               if r["state"] in ("cited-missing", "cited-mismatch")]
+    except Exception as exc:  # noqa: BLE001
+        lag = []
+        warnings.append("候选 feeder 派生不可执行（%s）——不可用不得默认通过"
+                        % str(exc)[:60])
+    if lag:
+        warnings.append("候选 feeder 滞后：%d 条已被判据 method 援引但 gate_consumer "
+                        "未写/不一致（%s）——跑 candidate_feed.py --apply"
+                        % (len(lag), "、".join(lag[:4])))
+    if dangling:
+        warnings.append("候选脱钩：%d 条既无消费点也无在期承接（%s）——"
+                        "接线、挂债（owner+due）或转 deprecation_eval"
+                        % (len(dangling), "、".join(dangling[:4])))
+    if candidates and not auto_guard:
+        warnings.append("迁移边体检位：%d 个候选但 gate 无晋级守卫" % len(candidates))
 
     rows.append({
         "item": "TR",
         "level": "体检位（迁移边可执行性）",
         "doc": "通过" if not warnings else "有缺口",
         "guard": "WARN（晋级/退役真伪属 R2，机器只报边是否可机检）",
-        "note": "退役边%d/晋级守卫%s/无feeder候选%d" % (
-            len(retire_edges), "在场" if auto_guard else "缺失", len(unfed)),
+        "note": "退役边%d/晋级守卫%s/候选%d：已消费%d·在期承接%d·脱钩%d" % (
+            len(retire_edges), "在场" if auto_guard else "缺失", len(candidates),
+            len(fed), len(pend), len(dangling)),
     })
     return errors, warnings, rows
 
@@ -3931,6 +4268,7 @@ def _lo_hard_enabled():
 
 def check_layer_ops_hard(root):
     """R49 硬门禁：账本出现 REJECTED = 有人试图越界写入（即使被拦也须人工介入）。
+    SCOPE: archive/.layer-ops.jsonl#REJECTED 越界事件
 
     判据量对齐缺陷量：不是"契约拦了多少"（那是守卫绩效），而是"越界尝试发生了"；
     被拦下的越界写入仍是治理事件，须让 gate EXIT=1 强制人工复核。
@@ -3997,6 +4335,153 @@ def gate_selftest():
         bad += 0 if ok else 1
         print('  %-14s → %-14s %s' % (label, '报红' if got else '放行',
                                       'OK' if ok else 'FAIL(应%s)' % ('报红' if want_err else '放行')))
+    print('结论：%s' % ('PASS 门禁有自证' if bad == 0 else 'FAIL %d 项' % bad))
+
+    # R239：欠账处置律四态必须能判死。用临时引擎根造册，**不碰真仓**。
+    # 负例的意义：若 closed 只凭一句"已处置"就消失，那它就是新的不处置。
+    import tempfile as _tf
+    import shutil as _sh
+    _tmp = _tf.mkdtemp()
+    _old_eng = globals().get("ENG")
+    try:
+        os.makedirs(os.path.join(_tmp, "archive"))
+        open(os.path.join(_tmp, "ev.txt"), "w", encoding="utf-8").write(
+            "DONE-MARK 处置痕迹\n")
+        _doc = {"entries": [
+            {"id": "T-OBS", "class": "obs", "match": "观测样", "why": "x"},
+            {"id": "T-OK", "class": "waived", "match": "在期样", "owner": "o",
+             "due": "2099-01-01", "why": "x", "action": "y"},
+            {"id": "T-DUE", "class": "waived", "match": "逾期样", "owner": "o",
+             "due": "2000-01-01", "why": "x", "action": "y"},
+            {"id": "T-NOWN", "class": "waived", "match": "无主样",
+             "due": "2099-01-01", "why": "x", "action": "y"},
+            {"id": "T-CLOK", "class": "closed", "match": "已处置样",
+             "evidence": "ev.txt#DONE-MARK", "closed_at": "R239"},
+            {"id": "T-CNOEV", "class": "closed", "match": "无证据样"},
+            {"id": "T-CMISS", "class": "closed", "match": "路径假样",
+             "evidence": "nope.txt#X"},
+            {"id": "T-CANC", "class": "closed", "match": "锚点假样",
+             "evidence": "ev.txt#NOT-THERE"},
+            # R239：宿主态证据（.workbuddy/）在 fresh 安装内不可核，记 SKIP；
+            # 但命中告警时必须保留告警——"作者已处置"不能替新宿主吞掉现场。
+            {"id": "T-CHOST", "class": "closed", "match": "宿主态样 J",
+             "evidence": ".workbuddy/run.json#SIG", "closed_at": "R239"},
+            {"id": "T-ORPHAN", "class": "debt", "match": "永不出现的样",
+             "owner": "o", "due": "2099-01-01", "why": "x", "action": "y"},
+            # R239：requires 不得变成脱钩豁免的白名单——依赖在场时仍须判脱钩，
+            # 只有依赖不在场（判据真的不适用）才允许 SKIP。
+            {"id": "T-PEEROK", "class": "debt", "match": "依赖在场样",
+             "owner": "o", "due": "2099-01-01", "why": "x", "action": "y",
+             "requires": "peer:bid-tech-proposal"},
+            {"id": "T-PEERNO", "class": "debt", "match": "依赖缺席样",
+             "owner": "o", "due": "2099-01-01", "why": "x", "action": "y",
+             "requires": "peer:__no_such_peer__"},
+        ]}
+        open(os.path.join(_tmp, "archive", ".warn-disposition.json"),
+             "w", encoding="utf-8").write(json.dumps(_doc, ensure_ascii=False))
+        globals()["ENG"] = Path(_tmp)
+        _r = _apply_disposition(
+            ["观测样 A", "在期样 B", "逾期样 C", "无主样 D", "未入册样 E",
+             "已处置样 F", "无证据样 G", "路径假样 H", "锚点假样 I"], _tmp)
+        # R239 负例：fresh 态只豁免**宿主态**证据与休眠欠账，不豁免假路径/逾期。
+        _rf = _apply_disposition(
+            ["观测样 A", "在期样 B", "逾期样 C", "无主样 D", "未入册样 E",
+             "已处置样 F", "无证据样 G", "路径假样 H", "锚点假样 I",
+             "宿主态样 J"], _tmp, fresh=True)
+    finally:
+        globals()["ENG"] = _old_eng
+        _sh.rmtree(_tmp, ignore_errors=True)
+    _e = ' '.join(_r["errors"])
+    _ef = ' '.join(_rf["errors"])
+    _sf = ' '.join(_rf.get("skips") or [])
+    _d = [
+        ("观测移出告警", "观测样 A" not in _r["warnings"] and len(_r["observations"]) == 1),
+        ("在期须挂账", len(_r["waived"]) == 1 and "T-OK" in _r["waived"][0]),
+        ("逾期须判红", "T-DUE" in _e and "逾期" in _e),
+        ("无 owner 判红", "T-NOWN" in _e),
+        ("未入册保持 WARN", "未入册样 E" in _r["warnings"]),
+        ("证据可核即收口", any("T-CLOK" in c for c in _r["closed"])
+         and "已处置样 F" not in _r["warnings"]),
+        ("无证据须判红", "T-CNOEV" in _e and "无证据样 G" in _r["warnings"]),
+        ("证据路径假须判红", "T-CMISS" in _e),
+        ("证据锚点假须判红", "T-CANC" in _e),
+        ("无告警仍核证据", "T-CMISS" in _e),
+        ("债务脱钩须判红", "T-ORPHAN" in _e),
+        ("依赖在场不得豁免脱钩", "T-PEEROK" in _e),
+        ("依赖缺席须 SKIP 不脱钩", any("T-PEERNO" in s for s in (_r.get("skips") or []))
+         and "T-PEERNO" not in _e),
+        # R239 fresh 分流：证据豁免与告警保留分属两个量，必须同时成立。
+        ("fresh 宿主态证据记 SKIP", "T-CHOST" in _sf and "T-CHOST" not in _ef),
+        ("fresh 宿主态不吞告警", "宿主态样 J" in _rf["warnings"]),
+        ("fresh 休眠项记 SKIP", "T-ORPHAN" in _sf and "T-ORPHAN" not in _ef),
+        ("fresh 逾期仍判红", "T-DUE" in _ef),
+        ("fresh 假路径仍判红", "T-CMISS" in _ef),
+    ]
+    # R239：MM-01 家族上限必须能判死。12 条=通过、13 条=判红，中间不模糊。
+    _tmp2 = _tf.mkdtemp()
+    try:
+        os.makedirs(os.path.join(_tmp2, "archive"))
+        def _mk_tmpdata(n):
+            # R239：成员 id 用**名字**而不是序号（`m0..m11`）。两件事一次修：
+            # ① AD-1 寻址律——序号当身份，判据若悄悄依赖 id 的顺序/可解析性就看不出；
+            # ② 判别力——用命名 id 才能证明上限判的是"成员条数"而不是 `range(n)`。
+            _ids = ["chk_%s" % _c for _c in "abcdefghijklm"][:n]
+            _idx = {"criteria": {"%s" % k: {"cell": ["CRITERION", "JUDGE"]}
+                                 for k in _ids}}
+            _mm = {"entries": [{"id": "T1", "family": "测试族",
+                                "members": list(_ids)}]}
+            open(os.path.join(_tmp2, "archive", ".criteria-index.json"), "w",
+                 encoding="utf-8").write(json.dumps(_idx, ensure_ascii=False))
+            open(os.path.join(_tmp2, "archive", ".mechanism-map.json"), "w",
+                 encoding="utf-8").write(json.dumps(_mm, ensure_ascii=False))
+            return check_family_cap(_tmp2)
+        _ok12 = _mk_tmpdata(12)
+        _bad13 = _mk_tmpdata(13)
+    finally:
+        _sh.rmtree(_tmp2, ignore_errors=True)
+    _d += [
+        ("12 成员应通过", not _ok12[0]),
+        ("13 成员应判红", bool(_bad13[0])),
+    ]
+    # R239：A8 净增长率判据必须能判死——造 4 条台账，某段每轮 +6% 容量。
+    _tmp3 = _tf.mkdtemp()
+    try:
+        os.makedirs(os.path.join(_tmp3, "archive"))
+        _pol = {"segments": {"t": {"path": "t", "hard": 100000, "cap": 100000}},
+                "rate": {"window": 8}}
+        open(os.path.join(_tmp3, "scripts", "x"), "w") if False else None
+        os.makedirs(os.path.join(_tmp3, "scripts"), exist_ok=True)
+        open(os.path.join(_tmp3, "scripts", ".budget-policy.json"), "w",
+             encoding="utf-8").write(json.dumps(_pol, ensure_ascii=False))
+        # R239：台账行按**真实形态**造（ts 是 ISO 时间戳，不是 "t0"/"t1"）。
+        # 用序号当 ts 既踩 AD-1（序号当身份），也让用例失去真实性——真实台账
+        # 的时间戳是时间，不是位次；若哪天速率按 ts 排序，假 ts 会把缺陷盖住。
+        _ts = ["2026-12-01T08:00:00", "2026-12-02T08:00:00",
+               "2026-12-03T08:00:00", "2026-12-04T08:00:00"]
+        _rows = [{"ts": t, "readable_total": i * 6000,
+                  "before": {"t": {"payload": i * 6000}}} for i, t in enumerate(_ts)]
+        open(os.path.join(_tmp3, "scripts", ".budget-ledger.jsonl"), "w",
+             encoding="utf-8").write(
+            "\n".join(json.dumps(r, ensure_ascii=False) for r in _rows) + "\n")
+        _cr = check_capacity_rate(_tmp3)
+    finally:
+        _sh.rmtree(_tmp3, ignore_errors=True)
+    _d += [("净增 6%/轮 应判红", bool(_cr[0]))]
+    # R239：G1（A4 守卫）的判别力用例。legacy-coverage 的 note 此前写着
+    # 「G1 不声明：gate_selftest 不测 A4，指过去就是造假覆盖」——那就真把它测了。
+    _tmp4 = _tf.mkdtemp()
+    try:
+        open(os.path.join(_tmp4, "state.json"), "w", encoding="utf-8").write(
+            json.dumps({"objects": [{"id": "A4",
+                                     "gate_consumer": "wrong_consumer"}]}))
+        _a4e, _a4w, _a4r = check_a4_self_audit(_tmp4)
+    finally:
+        _sh.rmtree(_tmp4, ignore_errors=True)
+    _d += [("A4 消费边断须判红",
+            any("gate_consumer" in str(x) for x in (_a4e or [])))]
+    for _label, _ok in _d:
+        bad += 0 if _ok else 1
+        print('  %-18s → %s' % (_label, 'OK' if _ok else 'FAIL'))
     print('结论：%s' % ('PASS 门禁有自证' if bad == 0 else 'FAIL %d 项' % bad))
     return 0 if bad == 0 else 1
 
@@ -4144,6 +4629,229 @@ def check_verdict(root):
         "note": "自证 %s（收据机制本身可判；现行裁定由 verdict --probe 单独查）"
                 % ("PASS" if _rc == 0 else "FAIL"),
     }]
+
+
+def _store_roles():
+    """读 .stores.json 的 role 声明（唯一源），失败按"未声明"处理。
+
+    只用于判断证据是否属宿主态；读不到时返回空表，调用方按**非宿主态**处理
+    （fail-closed：不能因为登记表坏了就放过一条不可核证据）。
+    """
+    try:
+        d = json.loads((Path(ENG) / "archive" / ".stores.json")
+                       .read_text(encoding="utf-8"))
+        st = d.get("stores") or {}
+        return st if isinstance(st, dict) else {}
+    except Exception as _exc:  # noqa: BLE001
+        _swallow_trace("_store_roles", 4494, _exc)
+        return {}
+
+
+def _host_state_evidence(ev, stores=None):
+    """证据路径是否属**宿主态**（项目自己长、不进分发包）。
+
+    判定只用两件物理事实，不猜：
+      1. `.workbuddy/` 前缀——打包清单显式排除的宿主目录；
+      2. `.stores.json` 里 role ∈ {state, ledger, derived}——项目自长的量。
+    `manual`（如 .warn-disposition 本身）与 `config/authoritative` 不算宿主态：
+    它们是引擎资产，证据必须能在包内核。
+    """
+    # R239 删掉原 `try/except: return False`：`ev` 来自处置册 JSON，只可能是
+    # str/None，`str()/split()` 没有可失败的物理路径。留着它既不防任何真实故障，
+    # 又会被"静默吞异常"判据抓成一条无定性痕迹——**为不存在的失败写兜底＝假防线**。
+    path = str(ev or "").split("#", 1)[0].strip().replace("\\", "/")
+    if not path:
+        return False
+    if path == ".workbuddy" or path.startswith(".workbuddy/"):
+        return True
+    if stores is None:
+        stores = _store_roles()
+    rec = (stores or {}).get(path) or {}
+    return str(rec.get("role") or "") in ("state", "ledger", "derived")
+
+
+def _verify_closed(ev):
+    """核验"已处置"的证据指针。返回 (ok, 说明)。
+
+    R239 追加态 `closed` 的判据量
+    ----------------------------
+    R238 的册子只有 obs/waived/debt 三态。三态里**没有"已处置"这个物理状态**，
+    于是做完的活和没做的活在册子上长得一样——挂账到期前，谁也不知道哪些已经
+    真被处置过。用户当场指出：这等于把挂账变成另一种不处置。
+
+    第一性：处置是一个**留下机器可核痕迹**的动作，不是一句声明。故 closed 必须
+    带 `evidence`（`相对路径` 或 `相对路径#锚点字符串`），核验三件事：
+      1. 路径在引擎根下真实存在（防"填个不存在的路径"）
+      2. 给了锚点时，该文件内容含此锚点（防"文件在但内容是别的东西"）
+      3. 锚点不得是空串或纯标点（防"锚点恒真"）
+
+    核验不过一律判红，而不是静默放过——**声称已处置而证据不存在，比不处置更坏**，
+    因为它会让人以为这件事不存在了。
+    """
+    ev = str(ev or "").strip()
+    if not ev:
+        return False, "closed 无 evidence（处置必须有可核痕迹）"
+    path, _, anchor = ev.partition("#")
+    path, anchor = path.strip(), anchor.strip()
+    if not path:
+        return False, "evidence 缺路径"
+    if anchor and not any(ch.isalnum() for ch in anchor):
+        return False, "evidence 锚点无效（无字母数字，等于恒真）"
+    f = Path(ENG) / path
+    if not f.exists():
+        return False, "evidence 路径不存在：%s" % path
+    if anchor:
+        try:
+            body = f.read_text(encoding="utf-8", errors="replace")
+        except OSError as exc:
+            return False, "evidence 不可读：%s（%s）" % (path, str(exc)[:40])
+        if anchor not in body:
+            return False, "evidence 锚点在文件中不存在：%s#%s" % (path, anchor[:40])
+    return True, ""
+
+
+def _apply_disposition(warns, root, fresh=False):
+    """R238 欠账期限律：观测分流 + 挂账期限化 + 逾期判红。R239 追加 closed 可核态。
+
+    R239 补：分发包与作者仓的**适用性**不同
+    ----------------------------------------
+    欠账册随包分发（它是规则），但册子里写着作者仓的处置证据与休眠欠账：
+    新装宿主没有 `.workbuddy/` 运行态、没有预算台账、没有历史链锚，
+    于是 PKA K1 在隔离包里把 9 条"证据不可核/挂账脱钩"判红——不是造假，
+    是把"本环境无从判"误判成"声明是假的"。
+
+    两件事分开：
+      · fresh 宿主（bootstrap.maturity=fresh）：宿主态证据 → SKIP；从未命中的
+        debt/waived → SKIP（休眠，不是脱钩）。跳过**必须报出来**，不静默关判据。
+      · mature 宿主（作者仓 / 已长出历史）：照旧逐条核验、脱钩判红。
+    `fresh` 由调用方显式传入，默认 False（fail-closed，自证负例仍按 mature 判）。
+
+    缺陷（用户质询「说不造假的就不处理了？一直挂着？」）
+    --------------------------------------------------
+    全仓只有寻址律有 `owner + due + 逾期判红` 的契约，其余 48 条裸 WARN 共用
+    一个没有任何期限的通道。后果：告警可以无限期存在而**不构成任何人的义务**——
+    "报数不判红"被写成了"永远不用处置"。这不是谨慎，是把欠账记成常态。
+
+    第一性：一条告警只有四种物理去向，没有第五种
+      obs     它不是告警量（文案自己写着"不判红/已分判/观测面"）→ 进观测通道，
+              照常打印、不占告警计数；**不是删**，是恢复"告警通道只装必须处置的量"
+      waived  真欠账且当前不可消除（跨宿主/历史不可复算）→ 必须带 owner+due+action，
+              显示为"已挂账（至 X）"，逾期由本函数判红
+      closed  真被处置完了（R239 追加）→ 必须带 `evidence` 可核指针，
+              由 _verify_closed 核验路径存在 + 锚点命中；核验不过判红
+      （default）未入册 → 保持 WARN。入册才予挂账：无册＝无限期＝未处置。
+
+    判据量是「告警背后有没有人承接、有没有到期日」，不是「数字小不小」。
+    """
+    import datetime as _dt
+    p = Path(ENG) / "archive" / ".warn-disposition.json"
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8")) or {}
+    except (OSError, ValueError) as exc:
+        return {"warnings": list(warns), "observations": [], "waived": [],
+                "closed": [],
+                "errors": ["欠账期限律不可执行（%s）：%d 条告警未分流、无期限"
+                           % (str(exc)[:60], len(warns))]}
+    ents = doc.get("entries") or []
+    today = _dt.date.today().isoformat()
+    kept, obs, waived, errs, closed, skips = [], [], [], [], [], []
+    _stores = _store_roles()
+
+    # R239 独立核验：closed 是"已处置"，它的证据必须**每轮都核**，与告警是否
+    # 出现无关。若只在命中告警时核验，则那条告警一消失（往往正是因为已被处置），
+    # closed 就永远不再被检查——一句声明躺进册子，谁也发现不了它是假的。
+    _closed_bad = set()
+    for e in ents:
+        if e.get("class") != "closed":
+            continue
+        ok, why = _verify_closed(e.get("evidence"))
+        if not ok:
+            if fresh and _host_state_evidence(e.get("evidence"), _stores):
+                # 证据不可核 ≠ 告警不复存在：fresh 宿主真触发同类告警时保留它。
+                _closed_bad.add(e.get("id"))
+                skips.append("SKIP %s（closed 证据属宿主态，fresh 安装内不可核：%s）"
+                             % (e.get("id"), why))
+                continue
+            _closed_bad.add(e.get("id"))
+            errs.append("欠账处置律：%s 标记已处置但证据不可核（%s）——"
+                        "处置须留痕，声明不算处置" % (e.get("id"), why))
+            continue
+        closed.append("%s 已处置（%s｜%s）" % (e.get("id"), e.get("closed_at") or "-",
+                                            str(e.get("evidence"))[:56]))
+
+    hit_ids = set()
+    for w in warns:
+        hit = None
+        for e in ents:
+            m = e.get("match") or ""
+            if m and m in w:
+                hit = e
+                break
+        if hit is None:
+            kept.append(w)
+            continue
+        hit_ids.add(hit.get("id"))
+        if hit.get("class") == "closed":
+            if hit.get("id") in _closed_bad:
+                kept.append(w)  # 证据不可核＝实际未处置，告警不得就此消失
+            continue
+        if hit.get("class") == "obs":
+            obs.append("%s ｜ %s" % (hit.get("id"), w))
+            continue
+        due, owner = str(hit.get("due") or ""), hit.get("owner") or ""
+        if len(due) < 10 or not owner:
+            errs.append("欠账期限律：%s 无 owner/due——挂账不是处置" % hit.get("id"))
+            kept.append(w)
+            continue
+        if due < today:
+            errs.append("欠账期限律：%s 逾期未处置（due %s｜%s）——动作：%s"
+                        % (hit.get("id"), due, (hit.get("why") or "")[:28],
+                           (hit.get("action") or "")[:36]))
+            kept.append(w)
+            continue
+        waived.append("%s 至 %s ｜ %s" % (hit.get("id"), due, w))
+
+    # R239 脱钩检测：册子里的 debt/waived 若一条告警都命中不到，只有两种可能，
+    # 两种都必须由人收口，不许躺着：
+    #   a) 已被真处置，告警消失 —— 应转 closed 并给出可核证据
+    #   b) 告警文案漂移，match 失效 —— 应修正 match
+    # 躺着不动＝欠账册与现况脱钩＝"挂账"退化成"不处置"。
+    for e in ents:
+        c = e.get("class")
+        if c not in ("debt", "waived"):
+            continue
+        if e.get("id") in hit_ids:
+            continue
+        # R239：fresh 宿主的"没命中"不等于"挂着不处置"——它还没有长出会触发
+        # 该类告警的历史。休眠项报 SKIP，不判红；成熟宿主的未命中仍是脱钩。
+        if fresh:
+            skips.append("SKIP %s（%s 休眠：fresh 态尚无此类告警，不判脱钩）"
+                         % (e.get("id"), c))
+            continue
+        # R239：告警之所以可能"不出现"，还有第三种与处置无关的原因——**判据在本环境
+        # 不适用**。隔离副本（PORT）里没有 peer skill，寻址律、跨域召回这些判据
+        # 一律 NA，于是依赖 peer 的条目一条告警也命中不到。此时判"挂着不处置"是
+        # 判错了物理量：不是没人处置，是此处无从判。
+        # 故册子条目可声明 `requires`（如 peer:bid-tech-proposal）；依赖不在场时
+        # 单列 SKIP 并**报出来**（静默跳过＝把判据关掉），不计脱钩。
+        _req = str(e.get("requires") or "").strip()
+        if _req.startswith("peer:"):
+            _pn = _req.split(":", 1)[1]
+            try:
+                sys.path.insert(0, str(Path(__file__).resolve().parent))
+                import peers as _pe
+                _here = _pe.root(_pn)
+            except Exception as _exc:  # noqa: BLE001
+                _swallow_trace("_apply_disposition", 4703, _exc)
+                _here = None
+            if not _here:
+                skips.append("SKIP %s（%s 不在本机，判据不适用）" % (e.get("id"), _pn))
+                continue
+        errs.append("欠账脱钩：%s（%s）未命中任何告警——已处置须转 closed 并附可核"
+                    "证据；match 漂移须修正 match。躺着不动＝挂着不处置"
+                    % (e.get("id"), c))
+    return {"warnings": kept, "observations": obs, "waived": waived,
+            "closed": closed, "skips": skips, "errors": errs}
 
 
 def main():
@@ -4349,6 +5057,30 @@ def main():
             _e, _rows, _w = check_family_members(root)
         except Exception as _exc:            # 判据自身异常不得静默通过
             _e, _rows, _w = (["ML 异常：%s" % _exc], [], [])
+        errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
+        # R239：MM-01「家族上限」在 R238 时 0 成员（表里自称有机制、无判据在判族规模）。
+        # 补的是两条真判据而非凑成员：纵向防族过胖、横向防族边界糊。
+        # R239：这三条**不得写成循环**。原写法 `for _cf in (...)` 有两个实测代价：
+        # ① 三条判据共用 `ML-CAP/EXCL 异常` 一个前缀，谁坏分不出来（归属丢失＝
+        #    告警没法挂到具体判据上，等于三条判据只有一条的处置粒度）；
+        # ② 消费层静态判据（CT M-13）按直接调用点核对"登记判据是否被主流程消费"，
+        #    元组遍历里的名字看不见，于是 check_family_exclusive 被报"无调用点"。
+        # ②是判据量的错配（消费是语义事实，不是语法形态），但把循环展开**不是**
+        # 为了讨好扫描器——展开同时修掉①这个真缺陷：每条判据的错误前缀必须能指认它自己。
+        try:
+            _e, _rows, _w = check_family_cap(root)
+        except Exception as _exc:            # 判据自身异常不得静默通过
+            _e, _rows, _w = (["ML-CAP 异常：%s" % _exc], [], [])
+        errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
+        try:
+            _e, _rows, _w = check_family_exclusive(root)
+        except Exception as _exc:            # 判据自身异常不得静默通过
+            _e, _rows, _w = (["ML-EXCL 异常：%s" % _exc], [], [])
+        errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
+        try:
+            _e, _rows, _w = check_capacity_rate(root)
+        except Exception as _exc:            # 判据自身异常不得静默通过
+            _e, _rows, _w = (["ML-RATE 异常：%s" % _exc], [], [])
         errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
         try:
             _e, _rows, _w = check_landing_forms(root)
@@ -4760,6 +5492,26 @@ def main():
     warnings.extend(_rul_warn)
     rows.extend(_rul_rows)
 
+    # R228/#33：时间依赖体检（母规则第4次复现提级）。
+    # 条件分支里的 now()/time() 报观测，打时间戳位置放行；检测器自身 selftest 3/3。
+    try:
+        _td = _mod("time_dependence")
+        if _td is not None:
+            _td_rows = _td.scan_tree(str(ENG / "scripts"))
+            _td_n = sum(len(r["hits"]) for r in _td_rows)
+            if _td_n:
+                warnings.append(
+                    "时间依赖体检：%d 处 now()/time() 进入条件分支（%s）——"
+                    "母规则要求判据只依赖事件及其序，须改为轮号/事件比较"
+                    % (_td_n, "; ".join("%s:%s" % (r["file"],
+                       ",".join(str(h["line"]) for h in r["hits"])) for r in _td_rows[:5])))
+            rows.append({"item": "TD", "level": "体检位",
+                         "doc": "通过" if _td_n == 0 else "有缺口",
+                         "guard": "条件分支 now()→WARN；打时间戳放行（AST 分流）",
+                         "note": "条件分支 now() %d 处" % _td_n})
+    except Exception as exc:
+        warnings.append("时间依赖体检不可执行：%s" % str(exc)[:80])
+
     # R189：底座契约 E1–E5 结构体检（显式声明 + 消费载体可解析）。
     _ess_err, _ess_warn, _ess_rows = check_essence_contract(root)
     errors.extend(_ess_err)
@@ -4869,6 +5621,14 @@ def main():
     warnings.extend(_mt_warn)
     rows.extend(_mt_rows)
 
+    # R238 欠账期限律：在收据之前分流——收据里的 n_warn 必须是**处置后**的量，
+    # 否则"挂账 48 条"会被记成"48 条待处置"，收据本身在说谎。
+    _wd = _apply_disposition(warnings, root, fresh=_fresh)
+    errors.extend(_wd["errors"])
+    warnings = _wd["warnings"]
+    _wd_obs = _wd["observations"]
+    _wd_waived = _wd["waived"]
+
     # R170：裁定收据体检位。放在最后一组——它读的是"门禁自己的裁定能否被钩子安全消费"，
     # 只有前面全部判据跑完、`errors` 定型，它测的那句话才有意义。
     _vd_err, _vd_warn, _vd_rows = check_verdict(root)
@@ -4943,6 +5703,16 @@ def main():
             "environment_errors": env_errors,
             "errors": errors,
             "warnings": warnings,
+            # R238：与被处置的量分列输出。观测与已挂账**不消失**，只是不再冒充
+            # "待处置的告警"——把三类量合成一个数是量纲错配（R237 同型）。
+            "observations": _wd_obs,
+            "waived": _wd_waived,
+            # R239：已处置（证据可核）。第四态必须与被处置的量分列——把
+            # closed 混回 warnings 消失，就又要靠人记"这条到底做完没有"。
+            "closed": _wd["closed"],
+            # R239：fresh 态 SKIP 也必须进机读出口——"跳过要报出来"。
+            # 只印 stdout 不进 JSON，等价于对只读 JSON 的消费者静默关判据。
+            "skips": _wd.get("skips") or [],
             "e_axis_rho_conclusion": "NOT_EVALUATED_BY_SCRIPT_HUMAN_REGISTERS",
             "matrix": rows,
             "budget": budget,
@@ -4990,6 +5760,14 @@ def main():
             print("警告差集：读取失败（{}）".format(str(_de)[:60]))
         for w in warnings:
             print("  WARN {}".format(w))
+        for w in _wd_waived:
+            print("  OPEN {}".format(w))
+        for w in _wd["closed"]:
+            print("  DONE {}".format(w))
+        for w in _wd_obs:
+            print("  OBS  {}".format(w))
+        for w in _wd.get("skips") or []:
+            print("  SKIP {}".format(w))
         if env_errors:
             print("结果：ERROR（目录/脚本错误，fail-closed 阻断，退出码 2）")
             for e in env_errors:

@@ -47,10 +47,26 @@ from pathlib import Path
 # R161/R164 作用域：引擎资产只在引擎根，不从状态根拼。
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths as _P  # noqa: E402
+import re as _re  # noqa: E402
+
+
+def _server_version():
+    """版本单一真相源＝SKILL.md frontmatter；读不到才回退 1.1（不虚构版本）。
+
+    R249：此前这里硬编码 1.1，而发布包版本号由 pack._version() 从 SKILL.md
+    取，同一份交付物两处报不同版本。工具名可以逐字同源，版本号也必须同源。
+    """
+    try:
+        txt = _P.eng("SKILL.md").read_text(encoding="utf-8")[:800]
+        m = _re.search(r"^version:\s*([0-9][0-9.\-]*)", txt, _re.M)
+        return m.group(1) if m else "1.1"
+    except (OSError, ValueError):
+        return "1.1"
+
 
 PROTOCOL = "2024-11-05"
 SERVER_NAME = "software-engineering-cognition"
-SERVER_VERSION = "1.1"
+SERVER_VERSION = _server_version()
 
 # 工具名唯一口径（R194 · 吸收灵枢 ADR）：同一 MCP 服务在所有宿主必须逐字同名。
 # 灵枢曾因 toolPrefix 把 cg 注册成 lingshu_cg，造成"同一服务、不同端看到不同名"的
@@ -61,8 +77,30 @@ TOOL_NAME_POLICY = {
     "rule": "工具名＝裸名，逐字同源；server_name 不得作为前缀",
     "forbidden_prefixes": ("lingshu_", "mdcg_", "sec_", "sec_", SERVER_NAME + "_"),
     "canonical": ("gate", "harvest_status", "harvest_promote",
-                  "criteria_list", "selftest"),
+                  "criteria_list", "disposition_list", "rulings_pending",
+                  "jr_latest", "selftest"),
 }
+
+
+def _read_json(path):
+    """读引擎侧 JSON：文件缺失/损坏一律抛错（fail-closed），不返回空集冒充成功。"""
+    if not path.exists():
+        raise IOError("引擎资产缺失：%s" % path)
+    return json.loads(io.open(str(path), encoding="utf-8").read())
+
+
+def _gov_file(name, root=None):
+    """治理台账路径：优先状态根（项目侧），回退引擎 archive/governance。
+
+    R247：隔离副本/发布包不含治理台账（台账是状态，不随载荷分发）。读态工具
+    在两种环境都要能给出结构化结果，不得因文件缺失崩溃——那会把「合法的
+    不可读」误判成「工具坏了」。调用方据返回值区分 unavailable 与真内容。
+    """
+    if root is not None:
+        candidate = Path(root) / "archive" / "governance" / name
+        if candidate.is_file():
+            return candidate
+    return _P.eng("archive", "governance", name)
 
 
 # ---------------------------------------------------------------- 工具表
@@ -108,6 +146,28 @@ def _tools():
                 "limit": {"type": "integer", "description": "缺省 200"}}},
         },
         {
+            "name": "disposition_list",
+            "description": "欠账处置册现状：按 obs/waived/debt/closed 分档统计，"
+                           "可按 class 过滤列明细（含 owner/due/evidence）。只读。",
+            "inputSchema": {"type": "object", "properties": {
+                "class": {"type": "string", "description": "缺省全档；可选 obs/waived/debt/closed"},
+                "overdue_only": {"type": "boolean", "description": "仅列逾期 waived/debt"},
+            }},
+        },
+        {
+            "name": "rulings_pending",
+            "description": "显式未决裁定清单（不再用问句把活推回去）：id/对象/理由/裁定期限/默认动作。"
+                           "只读，不代裁。",
+            "inputSchema": {"type": "object", "properties": {}},
+        },
+        {
+            "name": "jr_latest",
+            "description": "最近一条联合审查（JR）的螺旋三问与螺旋/收敛判定原文。"
+                           "认知轨迹的正确载体——决策差异，不是思维流水。只读。",
+            "inputSchema": {"type": "object", "properties": {
+                "n": {"type": "integer", "description": "取最近 n 条，缺省 1"}}},
+        },
+        {
             "name": "selftest",
             "description": "跑判据自身的反向自证（SC 5 项），返回是否仍抓得住缺陷。",
             "inputSchema": {"type": "object", "properties": {
@@ -123,6 +183,7 @@ def _run(script, args, root, timeout=900):
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     try:
         p = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True,
+                           encoding="utf-8", errors="replace",
                            env=env, timeout=timeout)
         return p.returncode, p.stdout or "", p.stderr or ""
     except subprocess.TimeoutExpired:
@@ -187,6 +248,79 @@ def t_criteria_list(args, default_root):
     return {"total": len(items), "returned": len(items[:limit]), "criteria": items[:limit]}
 
 
+def t_disposition_list(args, default_root):
+    """欠账处置册读态。逾期口径＝due < today（ISO 字符串可比，与 gate 同口径）。"""
+    d = _read_json(_P.eng("archive", ".warn-disposition.json"))
+    ents = d.get("entries") or []
+    a = args or {}
+    cls = str(a.get("class") or "").strip()
+    today = __import__("datetime").date.today().isoformat()
+    dist = {}
+    for e in ents:
+        c = e.get("class")
+        dist[c] = dist.get(c, 0) + 1
+
+    def overdue(e):
+        due = str(e.get("due") or "")
+        return e.get("class") in ("waived", "debt") and bool(due) and due < today
+
+    rows = []
+    for e in ents:
+        if cls and e.get("class") != cls:
+            continue
+        if a.get("overdue_only") and not overdue(e):
+            continue
+        rows.append({k: e.get(k) for k in
+                     ("id", "class", "match", "owner", "due", "evidence", "why")
+                     if e.get(k) is not None})
+    return {"total": len(ents), "by_class": dist, "today": today,
+            "overdue": sum(1 for e in ents if overdue(e)),
+            "returned": len(rows), "entries": rows}
+
+
+def t_rulings_pending(args, default_root):
+    """未决裁定读态：直接复用 rulings.pending()——不另写一份解析逻辑（单一真相源）。"""
+    sys.path.insert(0, str(_P.eng("scripts")))
+    import rulings as _R
+    rows = _R.pending()
+    return {"total": len(rows), "pending": rows,
+            "note": "显式未决清单；裁定属取向决策，本工具只读不代裁"}
+
+
+def _jr_blocks(text):
+    """按 '## JR-<n>' / '## R<n> / JR-<m>' 切块（与 gate latest_titles 同正则口径）。"""
+    import re
+    pat = re.compile(r"^##\s+(?:JR-\d+|R\d+\s*/\s*JR-\d+)", re.M)
+    marks = list(pat.finditer(text or ""))
+    out = []
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        out.append({"title": m.group(0).strip(" #"), "body": text[m.end():end].strip()})
+    return out
+
+
+def t_jr_latest(args, default_root):
+    """联合审查读态：螺旋三问 + 螺旋/收敛判定原文（认知＝决策差异，非思维流水）。
+
+    治理台账不随载荷分发（它是状态）：隔离副本/发布包读不到时返回 unavailable，
+    不抛异常——「不可读」是环境事实，不是工具故障。fail-closed 仍在 S9：
+    工具崩（非结构化返回）才判红。
+    """
+    a = args or {}
+    p = _gov_file("joint-reviews.md", _root(a, default_root))
+    if not p.is_file():
+        return {"total": 0, "returned": 0, "latest": [],
+                "unavailable": "治理台账未随载荷分发（joint-reviews.md 是状态）；"
+                               "请在状态根读取",
+                "note": "unavailable 是合法环境态，不是工具故障"}
+    txt = io.open(str(p), encoding="utf-8").read()
+    blocks = _jr_blocks(txt)
+    n = max(1, int(a.get("n") or 1))
+    return {"total": len(blocks), "returned": min(n, len(blocks)),
+            "latest": blocks[-n:][::-1],
+            "note": "螺旋三问/收敛判定是可证伪的认知轨迹；不含思考流水"}
+
+
 def t_selftest(args, default_root):
     rc, out, err = _run("scope_check.py", ["--selftest"], _root(args, default_root), timeout=120)
     if rc == -1:
@@ -196,7 +330,8 @@ def t_selftest(args, default_root):
 
 TOOLS = {"gate": t_gate, "harvest_status": t_harvest_status,
          "harvest_promote": t_harvest_promote, "criteria_list": t_criteria_list,
-         "selftest": t_selftest}
+         "disposition_list": t_disposition_list, "rulings_pending": t_rulings_pending,
+         "jr_latest": t_jr_latest, "selftest": t_selftest}
 
 
 def _log_call(root, tool, args, result):
@@ -294,6 +429,9 @@ def selftest():
     S4 未知方法 → 错误对象
     S5 tools/call 真跑通一个只读工具（criteria_list），且不写盘
     S6 工具名唯一口径：声明/实现/canonical 三处逐字一致，无宿主前缀（R194）
+    S7 disposition_list 真跑通：分档计数合计＝total（读态自洽，空集不得判通过）
+    S8 rulings_pending 真跑通：字段来自 rulings.pending()，不另写解析器
+    S9 jr_latest 真跑通：最近块含螺旋三问与收敛判定（认知轨迹非空）
     """
     ok = True
     root = Path.cwd()
@@ -314,16 +452,48 @@ def selftest():
     names_ok = (canonical and canonical == decl == set(TOOLS)
                 and not any(n.startswith(prefixes) for n in decl))
     c6 = bool(names_ok)
+
+    def call(name, arguments=None):
+        r = handle({"id": 99, "method": "tools/call",
+                    "params": {"name": name, "arguments": arguments or {}}}, root)
+        if "result" not in r:
+            return None
+        return json.loads(r["result"]["content"][0]["text"])
+
+    d7 = call("disposition_list")
+    c7 = bool(d7 and d7.get("total", 0) > 0
+              and sum(d7.get("by_class", {}).values()) == d7["total"])
+    d8 = call("rulings_pending")
+    c8 = bool(d8 and isinstance(d8.get("pending"), list)
+              and all("id" in x for x in d8["pending"]))
+    d9 = call("jr_latest")
+    # S9 分三态（R247）：①源根有真实 JR → 断言螺旋三问与收敛判定；
+    # ②发布包无台账 → unavailable；③bootstrap 后空骨架（合法初始态，
+    # 新装用户尚未写 JR）→ total=0/latest 空且无 unavailable。三态都要求
+    # 工具返回结构化 dict（call 成功即不含 error）；真崩溃 call 返回 None，
+    # 照判红（fail-closed）。把「空骨架」当失败＝逼新装用户伪造 JR 才能过自证。
+    c9 = bool(d9) and (
+        (bool(d9.get("latest")) and "螺旋三问" in d9["latest"][0]["body"]
+         and "收敛判定" in d9["latest"][0]["body"])
+        or
+        (d9.get("total") == 0 and bool(d9.get("unavailable")))
+        or
+        (d9.get("total") == 0 and d9.get("latest") == [])
+    )
     for tag, v, why in (("S1", c1, "initialize 回协议版本"),
                         ("S2", c2, "tools/list 与实现同源"),
                         ("S3", c3, "未知工具 fail-closed"),
                         ("S4", c4, "未知方法 fail-closed"),
                         ("S5", c5, "真实调用可跑通（只读工具）"),
-                        ("S6", c6, "工具名逐字同源且无宿主前缀（R194）")):
+                        ("S6", c6, "工具名逐字同源且无宿主前缀（R194）"),
+                        ("S7", c7, "欠账处置册读态自洽（分档合计＝total）"),
+                        ("S8", c8, "未决裁定读态复用 rulings.pending"),
+                        ("S9", c9, "JR 读态含螺旋三问与收敛判定")):
         print("  %s %s %s" % ("PASS" if v else "FAIL", tag, why))
         ok = ok and bool(v)
-    passed = sum(1 for v in (c1, c2, c3, c4, c5, c6) if v)
-    print("自证：%s" % ("PASS（%d/6）" % passed if ok else "FAIL"))
+    checks = (c1, c2, c3, c4, c5, c6, c7, c8, c9)
+    passed = sum(1 for v in checks if v)
+    print("自证：%s" % ("PASS（%d/9）" % passed if ok else "FAIL（%d/9）" % passed))
     return 0 if ok else 1
 
 

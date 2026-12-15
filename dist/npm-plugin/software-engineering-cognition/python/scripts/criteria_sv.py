@@ -29,6 +29,11 @@ import os, re, sys, ast, json, io, argparse
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
+IDX_P = str(paths.eng("archive", ".criteria-index.json"))
+# R249：ENG 是引擎**根**目录；这里要解析的是写有 check_* 函数的门禁源码。
+# 旧代码 io.open(ENG) 把目录当文件读，criteria_sv --check 从来跑不起来
+# （只在门禁里作为"存在"被引用，没被真调用），属于典型的声明≠执行。
+GATE_PY = os.path.join(SCRIPT_DIR, "cognition_gate.py")
 
 SITER = (ast.For, ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)
 # 读取源：open(...) / read_text(...) / glob(...) / .get(...) —— 也是作用域来源
@@ -77,11 +82,17 @@ def extract(root):
        都取不到则 undetermined（fail-closed，不以空串冒充齐全）。
        关键词字面量元组**不算** S：它是判定依据（属 R 的实现），不是被判定对象。
     """
-    src = io.open(ENG, encoding="utf-8").read()
+    src = io.open(GATE_PY, encoding="utf-8").read()
     tree = ast.parse(src)
     out = {}
     for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name.startswith("check_")]:
         reads, iters = [], []
+        # R249：函数可用 docstring 的 `SCOPE:` 行声明自己扫什么（单一真相源在
+        # 判据本体，不在索引里另填一份）。此前 10 条判据只靠调用方入参，
+        # S 维导出一律记 param → 报"射程=全集无载体"的弱档告警；
+        # 声明后由本处读取并消费，不是拿注释充数。
+        doc = ast.get_docstring(fn) or ""
+        dm = re.search(r"^\s*SCOPE:\s*(.+?)\s*$", doc, re.M)
         for n in ast.walk(fn):
             if isinstance(n, ast.Call):
                 f = ast.unparse(n.func)
@@ -100,7 +111,9 @@ def extract(root):
                     if re.search(r"\b" + re.escape(mod) + r"\.\w+\(", ast.unparse(fn)):
                         deleg = mod
                         break
-        if reads:
+        if dm:
+            S, frm = dm.group(1).strip(), "ast:declared"
+        elif reads:
             S, frm = reads[0], "ast:read"
         elif container:
             S, frm = container[0], "ast:iter"
@@ -162,9 +175,67 @@ def selftest_normalize():
     return ok, rows
 
 
+# ---------------- 满足关系 S：实例 × 判据 → 三态 ----------------
+# R249 / WD-38：此前这里只有 V（返回型形状）的归一函子 N，
+# 没有定义「这个实例是否满足这条判据」。只有 error 列表时，
+# 空列表既可以表示"满足"也可以表示"判据没跑"——两者必须分开。
+# 三态是 fail-closed 的最小形态：sat 须有归一后的空 errors；
+# 异常对象与未登记判据一律 undetermined，不得靠"没看到反例"冒充通过。
+SAT = "sat"
+UNSAT = "unsat"
+UNDETERMINED = "undetermined"
+
+
+def satisfies(criterion, observed, strict_warn=False, index=None):
+    """实例满足关系。返回 {value, errors, warns[, why, by]}。
+
+    criterion：索引里的判据 id（或含 id 的 dict）；observed：判据在该实例上的
+    原始返回。strict_warn=True 时把 warns 也计为不满足（用于硬判档，不默认开启）。
+    判据未登记 / 观测为异常对象 → undetermined，且给出 why，不静默降级为 sat。
+    """
+    if isinstance(observed, BaseException):
+        return {"value": UNDETERMINED, "why": "观测为异常对象，不吞异常冒充通过",
+                "errors": [str(observed)], "warns": [], "by": "criteria_sv.py:satisfies"}
+    if index is None:
+        try:
+            index = json.load(io.open(IDX_P, encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            return {"value": UNDETERMINED, "why": "判据索引不可读：%s" % exc,
+                    "errors": [], "warns": [], "by": "criteria_sv.py:satisfies"}
+    cid = criterion if isinstance(criterion, str) else (criterion or {}).get("id")
+    if not cid or cid not in (index.get("criteria") or {}):
+        return {"value": UNDETERMINED, "why": "判据未登记：%s" % cid,
+                "errors": [], "warns": [], "by": "criteria_sv.py:satisfies"}
+    e, w = normalize(observed)
+    e, w = list(e), list(w)
+    bad = e + (w if strict_warn else [])
+    return {"value": UNSAT if bad else SAT, "errors": e, "warns": w,
+            "by": "criteria_sv.py:satisfies"}
+
+
+def selftest_satisfies(index=None):
+    """满足关系的判别力自检：sat / unsat / 异常 / 未登记 / 严格档五例。"""
+    idx = index or {"criteria": {"check_probe": {}}}
+    cases = [
+        ("check_probe", ([], []), False, SAT),
+        ("check_probe", (["e1"], ["w1"]), False, UNSAT),
+        ("check_probe", RuntimeError("boom"), False, UNDETERMINED),
+        ("check_not_registered", [], False, UNDETERMINED),
+        ("check_probe", ([], ["w1"]), True, UNSAT),
+    ]
+    rows, ok = [], True
+    for cid, observed, strict, want in cases:
+        got = satisfies(cid, observed, strict_warn=strict, index=idx)["value"]
+        good = got == want
+        ok = ok and good
+        rows.append({"criterion": cid, "observed": repr(observed)[:36],
+                     "strict": strict, "want": want, "got": got, "pass": good})
+    return ok, rows
+
+
 def check(root, data=None, emit=False):
     d = data or extract(root)
-    idx_p = str(paths.eng("archive", ".criteria-index.json"))
+    idx_p = IDX_P
     idx = json.load(io.open(idx_p, encoding="utf-8"))
     und = [k for k, v in d.items() if not v["scope"]]
     deleg = [k for k, v in d.items() if v["scope_from"] == "ast:delegate"]
@@ -175,10 +246,24 @@ def check(root, data=None, emit=False):
     for v in d.values():
         shapes[v["value"]] = shapes.get(v["value"], 0) + 1
     okn, rows = selftest_normalize()
+    # 合成用例用自带的小索引（真实索引里没有 check_probe 这个探针 id）；
+    # 真实索引的覆盖由下面的 live_sat/live_unsat 逐条实跑负责。
+    oks, srows = selftest_satisfies()
+    # 对索引里每条已登记判据实跑两态，而不是只跑合成样本：
+    # 空 errors 须判 sat，一条 error 须判 unsat，不许把二者合并成"读过返回型"。
+    live_sat = sum(1 for cid in (idx.get("criteria") or {})
+                   if satisfies(cid, ([], []), index=idx)["value"] == SAT)
+    live_unsat = sum(1 for cid in (idx.get("criteria") or {})
+                     if satisfies(cid, (["e"], []), index=idx)["value"] == UNSAT)
     res = {"criteria": len(d), "undetermined_S": und, "delegate_S": deleg,
            "scope_from_dist": by_src,
            "shape_dist": shapes, "normalize_idempotent": okn,
            "normalize_samples": rows,
+           "satisfaction_ok": oks and live_sat == len(idx.get("criteria") or {})
+                              and live_unsat == live_sat and live_sat > 0,
+           "satisfaction_samples": srows,
+           "satisfaction_live": {"sat": live_sat, "unsat": live_unsat,
+                                 "registered": len(idx.get("criteria") or {})},
            "sv_registered_before": sum(1 for v in idx["criteria"].values()
                                        if isinstance(v, dict) and "scope" in v)}
     if emit:
@@ -208,6 +293,9 @@ def main():
         print("判据 S/V 两维导出（R151）：")
         print("  判据 %d 条；返回型分布 %s" % (r["criteria"], r["shape_dist"]))
         print("  归一函子 N 幂等(样本): %s" % ("成立" if r["normalize_idempotent"] else "不成立"))
+        print("  满足关系 S(三态/实跑): %s｜%s" %
+              ("成立" if r["satisfaction_ok"] else "不成立",
+               r["satisfaction_live"]))
         print("  S 未定: %d 条 %s" % (len(r["undetermined_S"]), r["undetermined_S"][:6]))
         if a.emit:
             print("  已回填 %d 条 scope/value" % r.get("emitted", 0))

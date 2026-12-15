@@ -83,17 +83,32 @@ python scripts/registry.py --add-writer "archive/x.json|scripts/y.py#fn|field1,f
 |---|---|---|---|
 | WorkBuddy | `~/.workbuddy/skills/software-engineering-cognition/` | ✅ **实测加载**（当前会话）。 | **auto**：5 个 hook（SessionStart/UserPromptSubmit/PreToolUse/PostToolUse/Stop）调 `hook_adapter.py`，会话开始自动注入。 |
 | OpenCode | `~/.agents/skills/software-engineering-cognition/`（配置 `skills.paths`，也认 `~/.claude/skills`、`.opencode/skills`） | ✅ **实测通过**：`opencode api skill.list` 从 8→9 发现本插件，`name`/`description`(282 字符)/`content` 全部正确解析，SKILL.md 路径正确。 | **passive**：**无 hook 自动注入**——`~/.config/opencode/` 无对应 plugin，只有模型主动 `skill()` 才装载。**"列得出"≠"会自动生效"**。 |
-| DeepSeek Harness | `<workspace>/.agents/skills/software-engineering-cognition/` | ⚠️ **不可裸拷**：必须走 `dsh_skill_adapter.py` 派生知识闭包。实测旧版漂移 36 项，重派生 114 文件后 `verify PASS`。见下。 | **adapter**：经派生器改写 frontmatter，非原生拷贝；无 hook。 |
+| DeepSeek Harness | `<workspace>/.agents/skills/software-engineering-cognition/` | ⚠️ **不可裸拷**：走 `install_hosts.py`（derive 模式）。R240 实测旧适配器闭包 118 文件缺 `archive/`，装完门禁 `exit=2`；统一载荷 168 文件装完可判。 | **adapter**：经派生器改写 frontmatter，非原生拷贝；无 hook。 |
 | Claude Code | `~/.claude/skills/software-engineering-cognition/` 或项目 `.claude/skills/` | 规范符合（agentskills.io 标准），本机未装 CLI，未实测。 | 未声明（无本机证据，不臆断）。 |
 
 > **能力边界真相源（R197）**：上表 `claim` 列的唯一权威源是 `archive/.host-capability.json`（config 角色，人写禁程序改），体检 `python scripts/host_capability.py`，自证 `python scripts/host_capability.py --selftest`（4 负例）。它只判"声明与证据结构自洽"，**不判运行时是否真生效**——opencode/DSH 的模型触发仍属 `unverified`，如实挂账。此表的散文是渲染态；改能力事实须走 config 源，不得只改这张表。
 
-**多宿主认知对账（R198）**：三处 skill 目录是**独立拷贝、非链接**——改真相源不会自动传播。统一对账器 `python scripts/host_sync.py`：
-- `--verify-source` 验源侧知识闭包完整性（引用/入口脚本/config 源），进全量门禁，可在任何副本跑；自证 `--selftest`（3 负例）。
-- `--verify-hosts --hosts '{"opencode":"/abs/path", ...}'` 在真机逐文件哈希对账各安装点（`claim=passive` 比闭包、`claim=adapter` 委托 DSH 校验器、`claim=auto` 报 self）。**不猜路径**——无安装点即报 `absent`，不以零条目判通过。
-- 关键口径：只看 `SKILL.md` 单文件哈希会把陈旧快照误判为已同步（实测 opencode 149 文件旧快照 SKILL.md 哈希与源相同，但知识闭包缺 286 文件）；必须逐文件比。此命令是**只读对账**，"一键同步"刻意不做——对其它宿主目录的写操作须人工确认目标后单独执行，避免误写用户盘。
+**多宿主安装与对账（R240）**：三处 skill 目录是**独立拷贝、非链接**——改真相源不会自动传播。R240 起统一为一个动作：
 
-**DSH 专用入口**：`python scripts/dsh_skill_adapter.py --target <DSH skill 目录>`。它派生 `SKILL.md` + `references/` 全树 + 脚本 import 闭包，自动补 DSH 特有 frontmatter 字段（`agent_created`/`user-invocable`/`disable-model-invocation`），写 `.dsh-sync.json`（逐文件 sha256）；`--verify-only` 检漂移。**裸分发包缺这些字段、且 references 悬空，不能直接用**。
+```bash
+# 推荐：宿主映射写进 JSON 文件（Windows shell 会吞掉 --hosts 里的引号）
+python scripts/install_hosts.py --hosts-file hosts.local.json --apply
+python scripts/install_hosts.py --hosts-file hosts.local.json --verify
+
+# 也支持内联 JSON（POSIX shell）
+python scripts/install_hosts.py --hosts '{"opencode":"<abs>","deepseek-harness":"<abs>"}' --apply
+```
+
+- **载荷唯一**：`pack.payload()`（engine 文件 + 知识投影，169 文件）是 zip 与所有安装点的同一份定义。旧 DSH 适配器自算闭包（118 文件、不含 `archive/`）与它并存过，实测装完门禁 `exit=2「状态根未初始化」`——那是「装什么」有两个答案，不是同步晚了。
+- **回执即身份**：每个安装点写 `.install-receipt.json`（`artifact_hash` + 逐文件哈希 + 应用的 transform）。`--verify` 四态：`in-sync / drifted / stale / absent`；"没有回执"不等于"已同步"。
+- **宿主差异声明化**：模式由 `archive/.host-capability.json#hosts.<name>.load` 决定（`native-skill-dir→mirror`、`derived-skill-dir→derive`）。derive 只改 SKILL.md frontmatter（补 `user-invocable`/`disable-model-invocation`），差异哈希进回执。
+- **迁移**：`--prune-state` 按 `paths.scope_of` 删除安装点里非载荷的状态/历史（作者私有别名表、旧台账、签收记录、运行缓存）。它只对"曾经是作者仓镜像"的旧副本用，装完就别再带。
+- **路径必须显式注入**（R154）：本工具向别的目录写文件，不猜绝对路径；无 `--hosts`/`--hosts-file` 不动作。映射里 `_` 开头的键是注释（如 `_note`），不当作宿主名。
+- **门禁怎么知道装到哪**（R241）：DS 判据按 `$DSH_SKILLS_DIR` → `$COGNITION_HOSTS_FILE` → `<engine>/.workbuddy/hosts.local.json` 的顺序解析派发目标；都缺才报「未部署」。装完却报未部署，是判定入口没接线，不是没装。
+
+**只读对账仍保留**：`python scripts/host_sync.py --verify-hosts --hosts '<json map>'`（`claim=passive` 读回执、`claim=adapter` 委托 DSH 校验器、`claim=auto` 报 self）。`--verify-source` 验源侧闭包完整性，进全量门禁。关键口径不变：只看 `SKILL.md` 单文件哈希会把陈旧快照误判为已同步（R198 实测），必须逐文件比。
+
+**DSH 专用入口**：`python scripts/dsh_skill_adapter.py --target <DSH skill 目录>`。R240 起它只是 `install_hosts` 的 derive 模式实现：载荷同源，只多 frontmatter 补键；`--verify-only` 三态（stale/drifted/absent）。**裸分发包缺调用策略键，不能直接用**；旧 `.dsh-sync.json` 已废弃，重装时自动删除。
 
 **诚实边界**：本轮实测到"列得出、字段解析正确"这一层；**"模型实际按 name 触发并正确执行脚本"** 只在 WorkBuddy 有完整闭环证据，opencode/DSH 的模型触发属浅层验证。规范出处见 `agentskills.io/specification`、`opencode.ai/docs/skills`、DSH `docs/subsystems/skills.zh.md`。
 

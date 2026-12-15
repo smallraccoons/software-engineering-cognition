@@ -84,7 +84,7 @@ STATE_PATHS = (
     "state.json", ".cognition-init.json", ".sink-ledger.json",
     "references/*.json",                   # harvest-queue / coverage / 各类队列（判据输入见 ENGINE_EXTRA）
     "archive/governance",                  # 台账真值（append-only 的落点）
-    "archive/cold",                        # 历史轮次
+    "archive/cold",                        # 历史轮次（被暖层指针消费的知识正文已在 paths.ENGINE_ARCHIVE 登记，manifest 按 engine 优先排除）
     "archive/*.bak*", "archive/.bak*",     # 备份
     "archive/.port-state.json",            # 运行缓存（可重建）
     "archive/.rotate-state.json",
@@ -238,7 +238,16 @@ def payload():
             continue
         out.append((rel, json.dumps(data, ensure_ascii=False,
                                     indent=1).encode("utf-8")))
-    out.sort(key=lambda x: x[0])
+    # R247：同一 rel 只允许一个载荷条目。archive/.method-index.json 既被登记为
+    # ENGINE_ARCHIVE（让 scope_of 判 engine，消除归属双答案），又在 PROJECTIONS
+    # 里投影（给它看的正确形态）——两条路径都合法，但 zip 里同名条目重复会
+    # 触发 Duplicate name 且解压顺序隐式决定内容。投影版是设计意图，故按 rel
+    # 去重并保留后者（dict 保序，投影在 manifest 之后追加）。这是不变量，不是
+    # 为某一个文件打补丁：任何未来的清单重叠都不得产出双入口。
+    seen = {}
+    for rel, data in out:
+        seen[rel] = data
+    out = sorted(seen.items(), key=lambda x: x[0])
     return out
 
 
@@ -337,6 +346,34 @@ def verify(zp, python=None):
             if k.startswith("COGNITION_PEER_"):
                 env.pop(k)
         (tmp / "fakehome").mkdir(exist_ok=True)
+        # R247（JR-152 挂账收口）：hook 冒烟段。发布态最后一公里——
+        # 在「未初始化的陌生解包目录」喂 SessionStart 给 hook_adapter，验证：
+        # ① 进程不崩（rc=0）② 输出合法 JSON 且 continue:true
+        # ③ 无状态根时报 INSTALLED 而非 MISSING（R244 回归点）。
+        # 只验协议与状态判定，不验注入语义（那是宿主侧 MANUAL）。
+        try:
+            _hook_in = json.dumps({"hook_event_name": "SessionStart"}).encode("utf-8")
+            # 刻意从解包产物取脚本（不是 paths.eng()）：冒烟的对象是**这份发布包**，
+            # 用作者开发根的脚本就变成"测源不测包"（R163 同一坑）。expr 是解包副本，
+            # 语义与 scope_split 判据假设的"目标项目状态根 root"不同，故变量名不叫 root。
+            _unpacked_hook = root.joinpath("scripts", "hook_adapter.py")
+            rh = subprocess.run([py, str(_unpacked_hook)],
+                                input=_hook_in, cwd=str(root), env=env,
+                                capture_output=True, timeout=60)
+            out["hook_rc"] = rh.returncode
+            try:
+                _hj = json.loads(rh.stdout.decode("utf-8", "replace"))
+                out["hook_continue"] = bool(_hj.get("continue"))
+                _ctx = ((_hj.get("hookSpecificOutput") or {}).get("additionalContext") or "")
+                out["hook_installed"] = ("引擎=INSTALLED" in _ctx)
+            except Exception:
+                out["hook_continue"] = False
+                out["hook_installed"] = False
+        except Exception as _exc:  # noqa: BLE001
+            out["hook_rc"] = -1
+            out["hook_continue"] = False
+            out["hook_installed"] = False
+            out["hook_err"] = str(_exc)[:60]
         # 第一段：未初始化 → 应「一条首次接入」而非崩溃/伪缺陷
         r0 = subprocess.run([py, "scripts/cognition_gate.py", "--json"],
                             cwd=str(root), env=env, capture_output=True, timeout=600)
@@ -394,5 +431,7 @@ if __name__ == "__main__":
               % (v["files"], v.get("receipt_state"), v.get("receipt_changed"),
                  v.get("receipt_extras"), v["pre_init_rc"], v["pre_init_err"],
                  v["bootstrap_rc"], v["post_init_rc"], v["post_init_err"]))
+        print("  hook 冒烟 rc=%s｜continue=%s｜无状态报INSTALLED=%s"
+              % (v.get("hook_rc"), v.get("hook_continue"), v.get("hook_installed")))
         if v.get("post_init_first"):
             print("  首条：%s" % v["post_init_first"])

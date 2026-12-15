@@ -247,13 +247,21 @@ def _funcs(srcs):
     return out
 
 
-def _resolve(name, funcs):
-    """判据名 → (文件, 函数节点)。与 criteria_meta 同规则：唯一命中才采用。"""
+def _resolve(name, funcs, exclude_files=None):
+    """判据名 → (文件, 函数节点)。与 criteria_meta 同规则：唯一命中才采用。
+
+    R236/#44 消歧：索引里 `cogledger.py#check_scope` 这类带前缀条目，已声明该文件
+    的同名函数归它所有。裸名 `check_scope` 再解析时应**排除**这些被占用的文件，
+    否则两个候选并存 → 返回 None → 真判据被误记「guard 说谎」。这是索引自身
+    提供的消歧证据，不是猜测：前缀条目存在即证明裸名指的是另一个函数。
+    """
     key = name.split("#")[-1]
     fname = name.split("#")[0] if "#" in name else None
     cands = funcs.get(key) or []
     if fname:
         cands = [(f, nd) for f, nd in cands if f == fname]
+    elif exclude_files:
+        cands = [(f, nd) for f, nd in cands if f not in exclude_files]
     return cands[0] if len(cands) == 1 else (None, None)
 
 
@@ -285,9 +293,11 @@ def scan(write=True):
         idx = json.load(io.open(INDEX, encoding="utf-8"))["criteria"]
     except (OSError, ValueError):
         idx = {}
+    # R236/#44：带前缀条目占用的文件，裸名解析时排除（同名不同物的消歧证据来自索引本身）。
+    occupied = {n.split("#", 1)[0] for n in idx if "#" in n}
     crit = {}
     for name in sorted(idx):
-        f, nd = _resolve(name, funcs)
+        f, nd = _resolve(name, funcs, exclude_files=occupied)
         fs = forms_of(nd) if nd is not None else []
         crit[name] = {"file": f, "forms": fs, "delegated": _delegated(nd)}
     doc = {"_derived": True,
@@ -451,6 +461,13 @@ def selftest():
         n[0] += 1
         if not ok:
             errs.append(msg)
+
+    # R236/#44：同名消歧——带前缀条目占用的文件须被裸名排除。
+    _fn = ast.parse("def ck(x):\n    return x\n").body[0]
+    _funcs = {"ck": [("a.py", _fn), ("b.py", _fn)]}
+    rep(_resolve("ck", _funcs) == (None, None), "重名无排除时须拒绝猜测")
+    rep(_resolve("ck", _funcs, exclude_files={"a.py"})[0] == "b.py",
+        "排除被占用文件后须唯一命中")
 
     t = ast.parse(
         'def ck(x):\n'

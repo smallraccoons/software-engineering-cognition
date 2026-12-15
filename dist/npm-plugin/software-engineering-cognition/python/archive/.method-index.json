@@ -248,21 +248,24 @@
   },
   "M-05": {
    "P": {
-    "checkable": false,
-    "kind": "enum",
-    "text": ""
+    "checkable": true,
+    "detection_level": "MANUAL（人工裁定）；定义见 references/28。",
+    "kind": "predicate",
+    "neg_example": "README 写死 WARN=53 而门禁现报 55 ⇒ P 假（复述漂移）。 - **检测级别**：`MANUAL`（人工裁定）；定义见 `references/28`。",
+    "predicate": "P(V,A) ≡ V 与 A 最新实测一致 ∧ 汇总值=明细求和。 - **判否示例**：README 写死 WARN=53 而门禁现报 55 ⇒ P 假（复述漂移）。 - **检测级别**：`MANUAL`（人工裁定）；定义见 `references/28`。",
+    "text": "一处复述值 V 与其权威源 A（最新实测/明细）。 - **可判否谓词**：P(V,A) ≡ V 与 A 最新实测一致 ∧ 汇总值=明细求和。 - **判否示例**：README 写死 WARN=53 而门禁现报 55 ⇒ P 假（复述漂移）。 - **检测级别**：`MANUAL`（人工裁定）；定义见 `references/28`。"
    },
    "Q": {
     "checkable": true,
     "text": "复述值回权威源最新实测；汇总数对明细求和。"
    },
-   "anchor": "SKILL.md#M-05",
+   "anchor": "references/44-SKILL载荷下沉存档.md#M-05",
    "name": "复述回权威源（R301）",
    "cells": [
     {
      "cell": "TT",
      "domain": "software",
-     "pointer": "SKILL.md#M-05"
+     "pointer": "references/44-SKILL载荷下沉存档.md#M-05"
     }
    ],
    "evidence": [
@@ -279,21 +282,24 @@
   },
   "M1": {
    "P": {
-    "checkable": false,
-    "kind": "enum",
-    "text": ""
+    "checkable": true,
+    "detection_level": "META（维度是否对齐是判断；机器只能查对齐表是否填写，不能裁定对齐是否正确）。",
+    "kind": "predicate",
+    "neg_example": "`q(C)=覆盖率%`、`q(D)=契约字段错位` ⇒ 量纲不可比 ⇒ P 假。 - **检测级别**：`META`（维度是否对齐是判断；机器只能查对齐表是否填写，不能裁定对齐是否正确）。",
+    "predicate": "P(C,D) ≡ C 的判据量 q(C) 与 D 的缺陷量 q(D) 可比（同量纲或明确映射） ∧ q(C) 非空。 - **判否示例**：`q(C)=覆盖率%`、`q(D)=契约字段错位` ⇒ 量纲不可比 ⇒ P 假。 - **检测级别**：`META`（维度是否对齐是判断；机器只能查对齐表是否填写，不能裁定对齐是否正确）。",
+    "text": "任一被称作「判据」的门禁/检查项 C 与其声称防的缺陷类 D，二者均可落到可读物理量。 - **可判否谓词**：P(C,D) ≡ C 的判据量 q(C) 与 D 的缺陷量 q(D) 可比（同量纲或明确映射） ∧ q(C) 非空。 - **判否示例**：`q(C)=覆盖率%`、`q(D)=契约字段错位` ⇒ 量纲不可比 ⇒ P 假。 - **检测级别**：`META`（维度是否对齐是判断；机器只能查对齐表是否填写，不能裁定对齐是否正确）。"
    },
    "Q": {
     "checkable": true,
     "text": "不能用「加严代码覆盖率检查」解决「需求理解错误」，不能用「增加单元测试数量」解决「接口契约字段错位」。判据量（覆盖率 / 测试数）≠ 缺陷量（语义理解 / 契约一致性），缺陷不会收敛，只会转入地下。"
    },
-   "anchor": "SKILL.md#M1",
+   "anchor": "references/44-SKILL载荷下沉存档.md#M1",
    "name": "判据物理量须对齐缺陷物理量",
    "cells": [
     {
      "cell": "TT",
      "domain": "software",
-     "pointer": "SKILL.md#M1"
+     "pointer": "references/44-SKILL载荷下沉存档.md#M1"
     }
    ],
    "evidence": [
@@ -310,21 +316,24 @@
   },
   "M2": {
    "P": {
-    "checkable": false,
-    "kind": "enum",
-    "text": ""
+    "checkable": true,
+    "detection_level": "MACHINE（生成文件带 generated-by 头 + 校验脚本比对源与产物，可机检手改；回流内容是否正确另属 MANUAL）。",
+    "kind": "predicate",
+    "neg_example": "手写 JSON 配置文件，无真相源 S、无 generated-by 头 ⇒ P(S,A) 前提不满足（无 S 可比）⇒ 不在本条作用域，P 假。 - **检测级别**：`MACHINE`（生成文件带 `generated-by` 头 + 校验脚本比对源与产物，可机检手改；回流内容是否正确另属 MANUAL）。",
+    "predicate": "P(S,A) ≡ A 带 generated-by 可解析头 ∧ 校验脚本可比对 S 与 A。 - **判否示例**：手写 JSON 配置文件，无真相源 S、无 generated-by 头 ⇒ P(S,A) 前提不满足（无 S 可比）⇒ 不在本条作用域，P 假。 - **检测级别**：`MACHINE`（生成文件带 `generated-by` 头 + 校验脚本比对源与产物，可机检手改；回流内容是否正确另属 MANUAL）。",
+    "text": "存在单一真相源 S 与由 S 派生的产物 A（生成文件/迁移/API 契约）。 - **可判否谓词**：P(S,A) ≡ A 带 generated-by 可解析头 ∧ 校验脚本可比对 S 与 A。 - **判否示例**：手写 JSON 配置文件，无真相源 S、无 generated-by 头 ⇒ P(S,A) 前提不满足（无 S 可比）⇒ 不在本条作用域，P 假。 - **检测级别**：`MACHINE`（生成文件带 `generated-by` 头 + 校验脚本比对源与产物，可机检手改；回流内容是否正确另属 MANUAL）。"
    },
    "Q": {
     "checkable": true,
     "text": "生成代码、数据库迁移、API 契约由 schema / IDL / 单一真相源派生，禁止在产物层手改；一切缺陷回流到 schema 层再重新生成。手改生成物的改动会在下次生成时全部丢失。"
    },
-   "anchor": "SKILL.md#M2",
+   "anchor": "references/44-SKILL载荷下沉存档.md#M2",
    "name": "派生与创作显式分离",
    "cells": [
     {
      "cell": "TT",
      "domain": "software",
-     "pointer": "SKILL.md#M2"
+     "pointer": "references/44-SKILL载荷下沉存档.md#M2"
     }
    ],
    "evidence": [
@@ -341,21 +350,24 @@
   },
   "M3": {
    "P": {
-    "checkable": false,
-    "kind": "enum",
-    "text": ""
+    "checkable": true,
+    "detection_level": "MANUAL（机器可查回流链接是否存在、是否指向产生层文件；\"产生层是否真的改对了\"须人工裁定）。",
+    "kind": "predicate",
+    "neg_example": "仅在产物层加 if 绕过失败用例、判据未更新 ⇒ 链接缺失 ⇒ P 假。 - **检测级别**：`MANUAL`（机器可查回流链接是否存在、是否指向产生层文件；\"产生层是否真的改对了\"须人工裁定）。",
+    "predicate": "P(F,T) ≡ 存在 F→T 的链接 ∧ T 是产生层文件（非产物层补丁）。 - **判否示例**：仅在产物层加 if 绕过失败用例、判据未更新 ⇒ 链接缺失 ⇒ P 假。 - **检测级别**：`MANUAL`（机器可查回流链接是否存在、是否指向产生层文件；\"产生层是否真的改对了\"须人工裁定）。",
+    "text": "一次生产/测试/评审缺陷 F 与其应回流的目标层 T（需求/契约/判据）。 - **可判否谓词**：P(F,T) ≡ 存在 F→T 的链接 ∧ T 是产生层文件（非产物层补丁）。 - **判否示例**：仅在产物层加 if 绕过失败用例、判据未更新 ⇒ 链接缺失 ⇒ P 假。 - **检测级别**：`MANUAL`（机器可查回流链接是否存在、是否指向产生层文件；\"产生层是否真的改对了\"须人工裁定）。"
    },
    "Q": {
     "checkable": true,
     "text": "生产缺陷、测试失败、评审意见必须回流到需求 / 契约 / 判据层（更新契约版本、禁区卡、门禁规则），不在产物层打补丁；让\"反馈报警、前馈不变\"的回路闭合。"
    },
-   "anchor": "SKILL.md#M3",
+   "anchor": "references/44-SKILL载荷下沉存档.md#M3",
    "name": "反馈回流产生层",
    "cells": [
     {
      "cell": "TT",
      "domain": "software",
-     "pointer": "SKILL.md#M3"
+     "pointer": "references/44-SKILL载荷下沉存档.md#M3"
     }
    ],
    "evidence": [
@@ -372,21 +384,24 @@
   },
   "M4": {
    "P": {
-    "checkable": false,
-    "kind": "enum",
-    "text": ""
+    "checkable": true,
+    "detection_level": "META（这是目标 / 经济属性，不可直接机判；可用\"同类缺陷复发次数\"作弱代理，脚本不报已守）。",
+    "kind": "predicate",
+    "neg_example": "同类字段错位每次都要人肉核对清单 ⇒ H 不趋零 ⇒ P 假。 - **检测级别**：`META`（这是目标 / 经济属性，不可直接机判；可用\"同类缺陷复发次数\"作弱代理，脚本不报已守）。",
+    "predicate": "P(R) ≡ 判据上线后 R 复发时无需逐实例人工 review 即可被拦截。 - **判否示例**：同类字段错位每次都要人肉核对清单 ⇒ H 不趋零 ⇒ P 假。 - **检测级别**：`META`（这是目标 / 经济属性，不可直接机判；可用\"同类缺陷复发次数\"作弱代理，脚本不报已守）。",
+    "text": "一类缺陷 R 在上线判据后多次复发，统计其逐实例人工投入 H。 - **可判否谓词**：P(R) ≡ 判据上线后 R 复发时无需逐实例人工 review 即可被拦截。 - **判否示例**：同类字段错位每次都要人肉核对清单 ⇒ H 不趋零 ⇒ P 假。 - **检测级别**：`META`（这是目标 / 经济属性，不可直接机判；可用\"同类缺陷复发次数\"作弱代理，脚本不报已守）。"
    },
    "Q": {
     "checkable": true,
     "text": "判据一次上线，同类缺陷永久拦截；靠门禁而非逐实例人工 review。多智能体作为不可靠元件，其可靠性只能来自控制机制，不能靠\"每个实例都盯一遍\"。"
    },
-   "anchor": "SKILL.md#M4",
+   "anchor": "references/44-SKILL载荷下沉存档.md#M4",
    "name": "边际人力趋零",
    "cells": [
     {
      "cell": "TT",
      "domain": "software",
-     "pointer": "SKILL.md#M4"
+     "pointer": "references/44-SKILL载荷下沉存档.md#M4"
     }
    ],
    "evidence": [
@@ -403,21 +418,24 @@
   },
   "M5": {
    "P": {
-    "checkable": false,
-    "kind": "enum",
-    "text": ""
+    "checkable": true,
+    "detection_level": "MACHINE（门槛判定逻辑可机算：已标注样本的合法率；样本的人工标注部分为 MANUAL，脚本只算已标注样本）。",
+    "kind": "predicate",
+    "neg_example": "合法率 60% 仍上线 ⇒ P 真（违规在场）；纯编号清单句混入分母 ⇒ 样本前提不满足，退出判定。 - **检测级别**：`MACHINE`（门槛判定逻辑可机算：已标注样本的合法率；样本的人工标注部分为 MANUAL，脚本只算已标注样本）。",
+    "predicate": "P(N,S) ≡ 已标注样本合法率 > 50% ⇒ 不得上线；误报比漏报贵。 - **判否示例**：合法率 60% 仍上线 ⇒ P 真（违规在场）；纯编号清单句混入分母 ⇒ 样本前提不满足，退出判定。 - **检测级别**：`MACHINE`（门槛判定逻辑可机算：已标注样本的合法率；样本的人工标注部分为 MANUAL，脚本只算已标注样本）。",
+    "text": "一条候选判据 N 与其合法样本集 S（人工已标注）。 - **可判否谓词**：P(N,S) ≡ 已标注样本合法率 > 50% ⇒ 不得上线；误报比漏报贵。 - **判否示例**：合法率 60% 仍上线 ⇒ P 真（违规在场）；纯编号清单句混入分母 ⇒ 样本前提不满足，退出判定。 - **检测级别**：`MACHINE`（门槛判定逻辑可机算：已标注样本的合法率；样本的人工标注部分为 MANUAL，脚本只算已标注样本）。"
    },
    "Q": {
     "checkable": true,
     "text": "新判据 / 新门禁上线前，须在合法样本上测基线；合法率 >50% 不得上线。误报比漏报贵——把对的改坏且不可逆。样本前提须先验证（源 `19 §4.4` 第五问）：纯编号清单句等不满足触发条件者不得混入分母。"
    },
-   "anchor": "SKILL.md#M5",
+   "anchor": "references/44-SKILL载荷下沉存档.md#M5",
    "name": "准入门槛",
    "cells": [
     {
      "cell": "TT",
      "domain": "software",
-     "pointer": "SKILL.md#M5"
+     "pointer": "references/44-SKILL载荷下沉存档.md#M5"
     }
    ],
    "evidence": [
@@ -434,21 +452,24 @@
   },
   "M6": {
    "P": {
-    "checkable": false,
-    "kind": "enum",
-    "text": ""
+    "checkable": true,
+    "detection_level": "MACHINE（机检退出码与状态映射、空规则表、声明启用但实际为空的判据）。",
+    "kind": "predicate",
+    "neg_example": "判据超时却输出 PASS ⇒ P 假；业务语义置信不足降级为待判属正常触发，不在本条射程。 - **检测级别**：`MACHINE`（机检退出码与状态映射、空规则表、声明启用但实际为空的判据）。",
+    "predicate": "P(E) ≡ 执行失败的退出码不映射为通过/待判 ∧ 空词表不标记已启用。 - **判否示例**：判据超时却输出 PASS ⇒ P 假；业务语义置信不足降级为待判属正常触发，不在本条射程。 - **检测级别**：`MACHINE`（机检退出码与状态映射、空规则表、声明启用但实际为空的判据）。",
+    "text": "任一 CI/门禁执行 E 与其状态映射（fail→红 / 异常→待判 / 空规则→未启用）。 - **可判否谓词**：P(E) ≡ 执行失败的退出码不映射为通过/待判 ∧ 空词表不标记已启用。 - **判否示例**：判据超时却输出 PASS ⇒ P 假；业务语义置信不足降级为待判属正常触发，不在本条射程。 - **检测级别**：`MACHINE`（机检退出码与状态映射、空规则表、声明启用但实际为空的判据）。"
    },
    "Q": {
     "checkable": true,
     "text": "CI 检查失败不得标绿；判据执行异常不得降级为「通过 / 待判」；空词表 / 空规则 / 配了不生效的判据不得标为「已启用」。"
    },
-   "anchor": "SKILL.md#M6",
+   "anchor": "references/44-SKILL载荷下沉存档.md#M6",
    "name": "fail-closed 不伪装",
    "cells": [
     {
      "cell": "TT",
      "domain": "software",
-     "pointer": "SKILL.md#M6"
+     "pointer": "references/44-SKILL载荷下沉存档.md#M6"
     }
    ],
    "evidence": [
@@ -465,21 +486,24 @@
   },
   "M7": {
    "P": {
-    "checkable": false,
-    "kind": "enum",
-    "text": ""
+    "checkable": true,
+    "detection_level": "MANUAL（\"待判清零 + 用户签收记录存在\"可机查；\"是否真完备\"须人工签收裁定）。",
+    "kind": "predicate",
+    "neg_example": "门禁全绿但用户未签收 ⇒ P 假（G≠完备）；真正的空格须使用者一句话戳破。 - **检测级别**：`MANUAL`（\"待判清零 + 用户签收记录存在\"可机查；\"是否真完备\"须人工签收裁定）。",
+    "predicate": "P(G,S) ≡ G 全绿 ∧ S 存在 ∧ 待判=0；三者缺一即不得称完备。 - **判否示例**：门禁全绿但用户未签收 ⇒ P 假（G≠完备）；真正的空格须使用者一句话戳破。 - **检测级别**：`MANUAL`（\"待判清零 + 用户签收记录存在\"可机查；\"是否真完备\"须人工签收裁定）。",
+    "text": "一次门禁/CI 全绿结论 G 与交付签收 S（待判清零 + 用户签收记录）。 - **可判否谓词**：P(G,S) ≡ G 全绿 ∧ S 存在 ∧ 待判=0；三者缺一即不得称完备。 - **判否示例**：门禁全绿但用户未签收 ⇒ P 假（G≠完备）；真正的空格须使用者一句话戳破。 - **检测级别**：`MANUAL`（\"待判清零 + 用户签收记录存在\"可机查；\"是否真完备\"须人工签收裁定）。"
    },
    "Q": {
     "checkable": true,
     "text": "门禁 / CI 全绿只证明「已定义判据通过」，不等于可交付；须用户签收 + 待判清零。真正的空格由使用者一句话戳破。签收执行器见仓库 `docs/signoffs/`。"
    },
-   "anchor": "SKILL.md#M7",
+   "anchor": "references/44-SKILL载荷下沉存档.md#M7",
    "name": "PASS ≠ 完备",
    "cells": [
     {
      "cell": "TT",
      "domain": "software",
-     "pointer": "SKILL.md#M7"
+     "pointer": "references/44-SKILL载荷下沉存档.md#M7"
     }
    ],
    "evidence": [

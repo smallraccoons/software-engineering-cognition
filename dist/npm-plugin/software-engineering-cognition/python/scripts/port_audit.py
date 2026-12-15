@@ -165,7 +165,13 @@ def _copy_plugin(dst):
     同一份东西搬走，判定应当相同。P3「无史可跑」由 bootstrap + uninit 短路另行覆盖，
     不在这里重测（否则两件事混在一个判据里，谁也说不清哪个红了）。
     """
-    skip_names = set()
+    # R242：`.workbuddy/` 是**本机宿主接线**（hosts.local.json、hooks、mcp 调用记录、
+    # tmp），不是插件认知状态。此前它被整目录复制，于是隔离副本仍读着开发者机器的
+    # 宿主映射 → 副本里的 DS 检查去验真实安装点，P1 的裁定结果就取决于外部安装态，
+    # 而缓存键只含源哈希：DS 补齐后重跑仍报旧红（缓存把修复吃掉，R170 同族）。
+    # 声明的隔离（空 home、peer 必须 absent）与实现不符——修法是让副本真的不含它。
+    # 该目录不入 `pack.payload()`，故剔除不影响载荷/回执哈希。
+    skip_names = {".workbuddy"}
     for item in ENG.iterdir():
         if item.name in skip_names or item.name.startswith(".bak"):
             continue

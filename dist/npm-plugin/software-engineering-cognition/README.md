@@ -22,7 +22,7 @@
 
 ### 它做什么（工具面）
 
-把「软件工程认知」判据体系从"人记得跑脚本"变成"协议保证可调用"。5 个工具：
+把「软件工程认知」判据体系从"人记得跑脚本"变成"协议保证可调用"。8 个工具（R247/R249 补读态三工具）：
 
 | 工具 | 作用 | 副作用 |
 |---|---|---|
@@ -30,7 +30,10 @@
 | `harvest_status` | 认知队列现状（未落位、可定域 / 不可判） | 只读 |
 | `harvest_promote` | 并入外源暂存（默认 dry-run，`apply=true` 才写盘） | 写（显式） |
 | `criteria_list` | 列出已登记判据（名 / 格位 / 射程 / 作用域） | 只读 |
-| `selftest` | 跑判据反向自证（SC 5 项） | 只读 |
+| `disposition_list` | 列出挂账四态与证据锚点（obs/waived/debt/closed） | 只读 |
+| `rulings_pending` | 列出在期裁定与 `observe_only` 状态 | 只读 |
+| `jr_latest` | 读最新联合评审三问与收敛判定（无台账时返回 unavailable） | 只读 |
+| `selftest` | 跑判据反向自证（内含 S6 工具名同源自证） | 只读 |
 
 工具名遵循**唯一口径**：所有宿主逐字同名，server 名不作前缀（吸收灵枢 toolPrefix 事故的教训）。包内 `scripts/selftest.mjs` 的 C5 位守这条。
 
@@ -40,7 +43,7 @@
 DSH (cordis)  →  src/index.js   ← ts/index.ts  插件入口（tsc 编译，注入 tools 服务）
                   src/bridge.js  ← ts/bridge.ts MCP stdio 桥（零依赖，2024-11-05 协议子集）
                   python/        引擎子目录（pack.py 产出的脱敏引擎包 + mcp_server.py）
-                       └─ scripts/mcp_server.py   5 工具 + S6 工具名口径自证
+                       └─ scripts/mcp_server.py   8 工具 + S6 工具名口径自证
 ```
 
 - **TS 是官方范式**：DSH 自身 packages 全是 `src/*.ts → lib/*.js`，本插件用 `tsconfig.json`（NodeNext + strict）+ `tsc` 编译，与灵枢一致。类型约束来自 `@types/node`；peerDependencies（cordis / dsh-tools / schemastery）由宿主提供——其中 `@deepseek-ai/schemastery` 是必需 peer：cordis 4.1.0 的 `resolveConfig` 读 `Config["~standard"].validate`，`Config` 必须是 schemastery schema（0.1.8 修复点）。
@@ -65,12 +68,12 @@ python audit_tarball.py <tgz>    # 解包审计：文件齐 / 私存零泄漏 / 
 
 ### 诚实边界
 
-- **分层可见面**：机制本体（E1–E5 / 86 判据 / 16 裁定）随包分发；项目实践正文（历史 R 轮记录、真实日志、客户数据）默认不进包——包内 `archive/` 只带 18 个机制 JSON、`references/` 34 篇，全量资产留在 WorkBuddy 主体。这是脱敏设计，不是缺件。
-- **私存零泄漏**：引擎子目录继承 pack.py 脱敏（alias 表、迁移映射不进包），`build_plugin.py --check` 机检。
-- **多宿主一致性是观测面，非门禁**：`host_sync.py --verify-hosts` 实测 opencode / DSH 投影 drifted（301 / 277 处），但总判定 PASS、退出码 0（fail-open）——**单机统一认知尚未 fail-closed**，不宣称已实现跨工具自动同步；机制本体本身宿主无关（纯文件 + 脚本），换工具拷走即可用。
+- **分层可见面**：机制本体随包分发（R249 起 184 文件，含 89 条登记判据与 16 份被暖层指针消费的 cold 知识正文）；项目历史正文（旧轮全文、历史副本、客户数据）属状态根，不进包。冷知识按“暖层是否真引用”裁定归属，不按目录名一刀切——R248 前曾把 17 条暖层指针打成悬空，已由发布态 K5 判据守住。
+- **私存零泄漏**：引擎子目录继承 pack.py 脱敏（alias 表、迁移映射不进包）；`build_plugin.py --check` 既核本地哈希，也核与当前源包载荷一致（R249 起），旧版只核自洽、放过过期副本。
+- **多宿主由安装器守，不由文档声明守**：`install_hosts.py --apply/--verify` 对三宿主逐字节对账并核包络干净；`host_sync.py` 的跨宿主语义映射仍属观测面，不宣称自动同步。发布版 `INSTALLED` 不可自检——这是声明的边界，不是已验证能力。
 - **多用户共享是设计，非能力**：署名 / 仲裁 / 回溯 / 脱敏四条件在单机各有载体，跨用户协议层（贡献者身份、判据订阅合并、冲突仲裁流程）尚未建立。
 - **AΩ 机制开关**：`mechanism_enabled=false` 时不产生自主候选，S3 跨源判据为 false；是否授权启用属人裁定，包内不自置 true。
-- **仓库认知仍挂账**：全量门禁 0 ERR / 53 WARN（存量 WARN 为第一性复审后的真实挂账，非造假清零）；MANUAL / META 项不自评已守。逐条处置见 `archive/governance/warn-disposition-R213.md`。
+- **仓库挂账按四态处置**：全量门禁处置后 0 ERR / 0 WARN；逐条状态（obs / waived / debt / closed）与证据锚点见 `archive/.warn-disposition.json`。仍有在期 human-judgment 项保持 debt，不以改标签冒充闭环。
 
 ### 关于「认知 harness」的说明（R224 裁定 B）
 

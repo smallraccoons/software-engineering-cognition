@@ -43,21 +43,28 @@ def _sha(p):
 def build():
     zp, n, size, skipped, proj = _PACK.build(out_dir=str(HERE / "_build"))
     target = HERE / "python"
-    if target.exists():
-        shutil.rmtree(str(target))
     target.mkdir(parents=True, exist_ok=True)
+    # R249：不再 shutil.rmtree 整棵 python/。整目录删除既触发批量删除保护，
+    # 也让"构建"变成不可逆动作；发布物只需要与当前载荷逐文件收敛：
+    # 载荷覆盖写，载荷外的历史文件逐个剔除（数量与清单都可见）。
     with zipfile.ZipFile(zp) as z:
         names = z.namelist()
+        kept = set()
         for entry in names:
             if not entry.startswith("cognition/"):
                 continue
             rel = entry[len("cognition/"):]
             if not rel:
                 continue
+            kept.add(rel)
             dest = target / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             with z.open(entry) as src, io.open(str(dest), "wb") as out:
                 shutil.copyfileobj(src, out)
+    for p in sorted(target.rglob("*")):
+        if p.is_file() and p.name != ".engine-manifest.json" \
+                and p.relative_to(target).as_posix() not in kept:
+            p.unlink()
     files = {}
     for p in sorted(target.rglob("*")):
         if p.is_file() and p.name != ".engine-manifest.json":
@@ -77,27 +84,49 @@ def build():
 
 
 def check():
+    """校验 python/ 是否等于**当前源包**，而不只是等于上次 manifest。
+
+    R249：旧实现只把 python/ 与自身 manifest 对账，于是 12-11 的旧引擎副本
+    在 12-13 仍报 check PASS——内部自洽但外部过期。发布物的"新鲜度"必须
+    由当前 pack.payload() 逐文件定，不能由上次构建留下的清单自证。
+    """
     if not MANIFEST.exists():
         print("check FAIL: 缺 %s（先跑 build）" % MANIFEST)
         return 1
     man = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    expected = {}
+    for rel, data in _PACK.payload():
+        expected[rel] = hashlib.sha256(data).hexdigest()
+    want_name = "cognition-plugin-%s.zip" % _PACK._version()
     problems = []
-    for rel, want in man.get("files", {}).items():
-        p = HERE / "python" / rel
-        if not p.exists():
+    if man.get("source_package") != want_name:
+        problems.append("源包过期: manifest=%s，当前=%s"
+                        % (man.get("source_package"), want_name))
+    if man.get("pack_files") != len(expected):
+        problems.append("载荷数不符: manifest=%s，当前=%s"
+                        % (man.get("pack_files"), len(expected)))
+    actual = {}
+    for p in sorted((HERE / "python").rglob("*")):
+        if p.is_file() and p.name != ".engine-manifest.json":
+            actual[p.relative_to(HERE / "python").as_posix()] = _sha(p)
+    for rel, want in expected.items():
+        if rel not in actual:
             problems.append("缺失: %s" % rel)
-        elif _sha(p) != want:
+        elif actual[rel] != want:
             problems.append("哈希漂移: %s" % rel)
+    for rel in sorted(set(actual) - set(expected)):
+        problems.append("多余文件: %s" % rel)
     # 私存不可泄漏（继承 pack.py 的脱敏契约）
     for bad in (".project-alias.json", ".game-migration-map.json"):
         if (HERE / "python" / "archive" / bad).exists():
             problems.append("私存泄漏: %s" % bad)
     if problems:
         print("check FAIL (%d)" % len(problems))
-        for x in problems[:10]:
+        for x in problems[:12]:
             print("  - " + x)
         return 1
-    print("check PASS: %d 文件哈希一致，私存零泄漏" % len(man.get("files", {})))
+    print("check PASS: %d 文件与当前源包逐字节一致（%s），私存零泄漏"
+          % (len(expected), want_name))
     return 0
 
 

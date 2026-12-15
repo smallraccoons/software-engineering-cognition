@@ -173,7 +173,13 @@ def external(root, name):
 
 
 def conservation(root):
-    """返回 (warm_bytes, gov_bytes, conserved, detail[, tamper])。
+    """返回固定 4 元组 (warm_bytes, gov_bytes, conserved, detail)。
+
+    R248：原实现在「治理目录缺失」「状态文件缺失」两条早退分支返回 5 元组，
+    正常分支返回 4 元组。调用方按四元解包，于 fresh 安装（bootstrap 只建账本
+    骨架、没有迁移状态）抛 `too many values to unpack`，被吞后冷层可解析率
+    直接变成 None——边界态把判据变成盲点。判据量不能因状态分支不同而换形状；
+    此处统一为四元，`tamper` 只在正常分支的 detail 文本里如实报告。
 
     **M1 拆分（R151 裁定）**：原实现把两件事压成一条判据，于是"合法追加"被误判为"藏字节"。
     两件事的物理量不同，必须分判：
@@ -193,7 +199,7 @@ def conservation(root):
     """
     gov = gov_dir(root)
     if not gov.exists():
-        return None, None, None, "治理账本目录不存在（未迁移/历史副本）", None
+        return None, None, None, "治理账本目录不存在（未迁移/历史副本）"
     warm_books = {b: (len(warm_path(root, b).read_bytes()) if warm_path(root, b).exists() else 0)
                   for b in LEDGERS}
     warm = sum(warm_books.values())
@@ -201,7 +207,7 @@ def conservation(root):
                if gov_path(root, b).exists())
     state = gov / ".governance-state.json"
     if not state.exists():
-        return warm, cold, None, "治理账本缺状态文件（迁移未提交）", None
+        return warm, cold, None, "治理账本缺状态文件（迁移未提交/fresh 骨架）"
     import hashlib
     import json
     try:

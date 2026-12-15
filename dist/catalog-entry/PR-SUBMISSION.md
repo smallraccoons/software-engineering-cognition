@@ -2,6 +2,8 @@
 
 ## 状态：条目已备齐，等待客观时间窗
 
+> R249 更新：本地已产出 `0.1.10` 的 zip / npm tgz，但 `npm whoami` 返回 ENEEDAUTH，**未向 registry 发布**；下表仍是 R217 当时的客观窗口记录，不表示 0.1.10 已上架。目录条目描述已同步为 8 个 MCP 工具。
+
 PR 提交受两个**客观门槛**约束，二者均非代码问题、不可机改：
 
 | 门槛 | 实测值 | 判定 |
@@ -27,7 +29,7 @@ name: smallraccoons/software-engineering-cognition#software-engineering-cognitio
 category: dev
 description:
   en: 'Software-engineering cognition DSH plugin: audits engineering-artifact closure and multi-agent collaboration via five MCP tools (gate, gap probe, scope, write-points, landing-link).'
-  zh: '软件工程认知 DSH 插件：以五个 MCP 工具审计工程产物闭环与多智能体协作纠偏（门禁、缺口探测、作用域、写入点、落位链接）。'
+  zh: '软件工程认知 DSH 插件：以八个 MCP 工具审计工程产物闭环与多智能体协作纠偏（门禁、认知队列读态/提升、判据列表、挂账列表、在期裁定、最新联合评审、自证）。'
 ```
 
 ## 前置自检（本地已过）
@@ -58,7 +60,7 @@ npm ci && node scripts/generate-readme.mjs   # 非 0 退出即打印问题
 1. 等至北京 15:42 后。
 2. fork `awesome-dsh-plugin/awesome-dsh-plugin`，把上述条目放到 `data/plugins/` 同名文件。
 3. 开 PR，标题建议：`Add software-engineering-cognition (dev)`。
-4. CI 自动检查通过 → 维护者人工核对描述属实与分类贴切（5 个 MCP 工具可由 `npm selftest` C4 复算）。
+4. CI 自动检查通过 → 维护者人工核对描述属实与分类贴切（8 个 MCP 工具可由 `npm selftest` C4/C5 从引擎源码派生后复算）。
 
 ## 诚实边界
 

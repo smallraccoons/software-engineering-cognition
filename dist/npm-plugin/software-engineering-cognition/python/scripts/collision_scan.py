@@ -28,6 +28,30 @@ import ledger_paths as _lp  # noqa: E402
 HDR = re.compile(r'^##\s*((?:JR-)?R\d+)(?:-([A-Z]))?(?=\s|[·:：]|$)[^\n]*$', re.M)
 
 
+WAIVE_REL = os.path.join('archive', '.round-collisions-waived.json')
+
+
+def load_waivers(root):
+    """已人工确认的碰撞豁免。返回 {(round, file): why}。
+
+    R239：机器能判「同号对应多个主题块」，判不了「是否同一会话续写」——
+    后者是不可机判的语义边界。把界限诚实地放在数据里（逐条写理由+证据），
+    比让扫描器猜（猜错就把真碰撞放走）或永久 WARN（WARN 等于没人看）都好。
+    豁免**每轮报数**（waived_n），不许静默放行。
+    """
+    p = os.path.join(root, WAIVE_REL)
+    try:
+        d = json.load(io.open(p, encoding='utf-8')) or {}
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for w in d.get('waivers') or []:
+        r, f = str(w.get('round') or ''), str(w.get('file') or '')
+        if r and f:
+            out[(r, f)] = str(w.get('why') or '')
+    return out
+
+
 def topic_of(line):
     """取标题里的主题描述：去掉轮次号/日期/append-only 标记后的关键词，用于判异。"""
     t = line.lstrip('#').strip()
@@ -99,7 +123,13 @@ def scan(root):
         if len(entries) >= 2 and len(topics) >= 2:
             collisions.append({'round': num, 'file': fname, 'count': len(entries),
                                'topics': sorted(topics)[:4]})
-    return {'collisions': collisions, 'unregistered': unregistered,
+    _wv = load_waivers(root)
+    _hit = [{'round': c['round'], 'file': c['file']} for c in collisions
+            if (c['round'], c['file']) in _wv]
+    collisions = [c for c in collisions
+                  if (c['round'], c['file']) not in _wv]
+    return {'collisions': collisions, 'waived': _hit, 'waived_n': len(_hit),
+            'unregistered': unregistered,
             'index_duplicates': index_dup, 'ledgers_scanned': list(LEDGERS)}
 
 

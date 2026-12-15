@@ -27,11 +27,38 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths as _P         # noqa: E402
 import peers as _PEER      # noqa: E402
 
-LEDGERS = ("audit-log.md", "growth-ledger.md", "joint-reviews.md",
-           "contradictions.md", "cases.md")
+# R246：台账类成员名单只有一份，声明在 paths.LEDGER_NAMES（归属判定要用的那份）；
+# 本层只负责物理位置解析。此前两处各写一份且项数不同（3 vs 5），
+# 同一份 references/cases.md 因此得到「引擎资产 / 非载荷」两个答案。
+LEDGERS = tuple(_P.LEDGER_NAMES)
 GOV_REL = Path("archive") / "governance"
+
+# 台账标题 → 最新号：**唯一解析实现**（R245）。
+# R244 只修了 hook 的 JR 正则（`## JR-<n>`），gap_probe 仍只认
+# `## R<n> / JR-<m>`，于是同一份 joint-reviews.md：hook 读到 JR-151、
+# 缺口探针读到 JR-77。同一个物理量两处实现，改一处另一处继续错——
+# 这正是 M-05 复述漂移，故解析上收到本层，消费者只允许调用 latest_titles。
+_HEAD_R = re.compile(r"(?m)^#{2,3}\s*R(\d+)\b")
+_HEAD_JR = re.compile(r"(?m)^#{2,3}\s*(?:R\d+\s*/\s*)?JR-(\d+)")
+
+
+def latest_titles(root):
+    """返回 {'L': int|None, 'A': int|None, 'JR': int|None}（台账最新号）。"""
+    out = {}
+    for book, name in (("growth-ledger.md", "L"), ("audit-log.md", "A"),
+                       ("joint-reviews.md", "JR")):
+        try:
+            txt = resolve(root, book).read_text(encoding="utf-8")
+        except Exception:
+            out[name] = None
+            continue
+        pat = _HEAD_JR if name == "JR" else _HEAD_R
+        nums = [int(m.group(1)) for m in pat.finditer(txt)]
+        out[name] = max(nums) if nums else None
+    return out
 
 # 自称 append-only 的判据只看**首个非空块**（标题 + 引言），不看正文里的引用与讨论：
 # 「提及」不等于「自称」，否则任何讨论 append-only 的文档都会被拉进账本类（射程过宽，
@@ -146,7 +173,13 @@ def external(root, name):
 
 
 def conservation(root):
-    """返回 (warm_bytes, gov_bytes, conserved, detail[, tamper])。
+    """返回固定 4 元组 (warm_bytes, gov_bytes, conserved, detail)。
+
+    R248：原实现在「治理目录缺失」「状态文件缺失」两条早退分支返回 5 元组，
+    正常分支返回 4 元组。调用方按四元解包，于 fresh 安装（bootstrap 只建账本
+    骨架、没有迁移状态）抛 `too many values to unpack`，被吞后冷层可解析率
+    直接变成 None——边界态把判据变成盲点。判据量不能因状态分支不同而换形状；
+    此处统一为四元，`tamper` 只在正常分支的 detail 文本里如实报告。
 
     **M1 拆分（R151 裁定）**：原实现把两件事压成一条判据，于是"合法追加"被误判为"藏字节"。
     两件事的物理量不同，必须分判：
@@ -166,7 +199,7 @@ def conservation(root):
     """
     gov = gov_dir(root)
     if not gov.exists():
-        return None, None, None, "治理账本目录不存在（未迁移/历史副本）", None
+        return None, None, None, "治理账本目录不存在（未迁移/历史副本）"
     warm_books = {b: (len(warm_path(root, b).read_bytes()) if warm_path(root, b).exists() else 0)
                   for b in LEDGERS}
     warm = sum(warm_books.values())
@@ -174,7 +207,7 @@ def conservation(root):
                if gov_path(root, b).exists())
     state = gov / ".governance-state.json"
     if not state.exists():
-        return warm, cold, None, "治理账本缺状态文件（迁移未提交）", None
+        return warm, cold, None, "治理账本缺状态文件（迁移未提交/fresh 骨架）"
     import hashlib
     import json
     try:

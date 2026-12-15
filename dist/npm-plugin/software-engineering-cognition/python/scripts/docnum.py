@@ -159,7 +159,8 @@ def verify():
         try:
             r = subprocess.run([sys.executable, os.path.join(HERE, m.group(1) + '.py')]
                                + h['cmd'].split()[2:],
-                               capture_output=True, text=True, timeout=120, cwd=HERE)
+                               capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=120, cwd=HERE)
         except Exception as exc:  # noqa: BLE001
             rows.append((h, 'FAIL', '复算未执行：%s' % str(exc)[:60]))
             ok = False

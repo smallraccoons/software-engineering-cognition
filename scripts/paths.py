@@ -94,6 +94,57 @@ ENGINE_ARCHIVE_ASSETS = (
     # 「新增引擎资产忘了登记清单」这是第三次，故此处按同一判据登记：
     # 被判据读取且不含项目数据 → 属引擎。
     ".round-collisions-waived.json",
+    # R43：养律的权威律清单与结构化认知签名。缺了它们，PKA 隔离副本上
+    # law_cultivation / semantic_alignment 的源对账即 FileNotFoundError，
+    # 养律在新宿主上退化成"判据在场但律源不可核"（同 R239/R247 三次前科）。
+    ".law-cultivation-map.json",
+    ".law-semantic-map.json",
+    # R44：坐标口径权威源（域信号/角色消歧/关系同义/算子线索/粒度规则）。
+    # semantic_alignment 在归一化前必读；缺了它，PKA 隔离副本会把 R44 救回的
+    # 4 条强证据重新判成 abstain（机制在、坐标不在＝在场依赖复发）。
+    ".coordinate-authority.json",
+    # R45：律的可判否三问权威源（结构通道 struct_align 唯一判据源）。
+    # 缺了它，换域投影在新宿主整体 fail-closed（返回 falsifier_unavailable），
+    # 所有外域认知退回 abstain。
+    ".law-falsifier-map.json",
+    # R44：候选律预留与批量复核在 PKA 隔离副本也必须可读；否则坐标源
+    # 因「处置账不在包里」fail-closed 成整批缺口（R43 三次前科同型）。
+    "governance/cognitive-alignment-disposition-R44.json",
+    "governance/candidate-law-r301-R44.json",
+    "governance/cultivation-bulk-review-R44.json",
+    "governance/cultivation-bulk-review-R43.json",
+    # R45：132 条剩余 pending 的逐条处置账（含律归并与 craft 层词账）。
+    "governance/cognitive-alignment-disposition-R45.json",
+    # R247（JR-152「scope_of 与载荷 9 处口径冲突」收口，实测收敛至 2 处）：
+    # .method-index.json 被 cognition_topology 当方法→判据拓扑输入读取，
+    # 换成空则 MT/拓扑纵轴失效；与 .criteria-index.json 同级，属引擎。
+    # 此前只在 pack 载荷里、未登记本清单，scope_of 按「archive→state」目录规则
+    # 判成 state，与 pack 给出相反答案（M-05 双答案，同 R239 三次前科）。
+    ".method-index.json",
+    # R248：cold 不是整体 state，也不是整体 engine——按「暖层是否真指向它」分。
+    # 实测：references/*.md 有 17 条冷存指针指向下面 16 份知识正文；发布包把整个
+    # archive/cold 排除后，fresh 安装里这 17 条指针全悬空（P_resolvable 无判据、
+    # reduce_audit 报「知识移走了但拿不回来」）。这些文件是 E1 渐进披露的**下半截**：
+    # 暖层只留摘要，正文在冷层；正文不在包里，披露链就断了。换空则 45/57 号知识卷
+    # 成为只指不达的目录。判据不变：被暖层指针消费且不含项目私有数据 ⇒ engine。
+    # 其余 cold（R158/R159 旧全文、game-cognition、cold/references 历史副本、
+    # 月度轮转块）仍属 state，不随包走——不是漏打，是它们本来就不是知识载体。
+    "cold/36-R156-容量自动处置-三量纲常驻控制器.md",
+    "cold/45-R151-R151-实测回填-完备性四问与-μ.md",
+    "cold/45-R151-三空间-四元组-完备性的完整形态.md",
+    "cold/45-R151-缺陷同型-闭环完备性-完备性的合法声.md",
+    "cold/45-R152-载体律与-该不该建-的判定.md",
+    "cold/45-R153-射程自检-ν-形式化与收敛层.md",
+    "cold/45-R154-实例与机制的边界-轨迹与宿主耦合.md",
+    "cold/45-R155-决策参照物-向内坍缩-算子载体.md",
+    "cold/45-R156-CAP-SUB-减法档与跨域检索.md",
+    "cold/45-R158-触发边-五张脸一张母题.md",
+    "cold/45-R159-裁定写进了没有入口的表.md",
+    "cold/57-R178-七之二-读数不得进入判据的键.md",
+    "cold/57-R178-三态分离-None-不是-没有出口.md",
+    "cold/57-R178-恒真判据-存量不得进退出码.md",
+    "cold/57-R179-缺的不是数据-是连接.md",
+    "cold/57-R179-裁定没有载体-就会每轮重问.md",
 )
 ENGINE_ARCHIVE = frozenset("archive/" + n for n in ENGINE_ARCHIVE_ASSETS)
 

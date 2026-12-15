@@ -83,7 +83,17 @@ def _correction_frequency(root):
     try:
         txt = p.read_text(encoding="utf-8")
     except Exception:
-        return {"available": False, "families": {}, "recent": 0, "prior": 0}
+        # 机制修复：不可用分支须与可用分支同 schema。原返回缺 trend/recent_ge_95/
+        # prior_80_94/equal_window，三个消费者(cognition_gate/gap_probe/main)读
+        # ["trend"] 直接 KeyError 崩——台账缺失本应 fail-closed 报"不可判"，
+        # 不是让健康监测器自己挂掉。补齐全键 + trend=INSUFFICIENT_BASELINE(不可判，
+        # 非 DOWN，不造假达标)，history 观测键给 0 并显式标 available=False。
+        return {"available": False, "families": {}, "recent": 0, "prior": 0,
+                "recent_ge_95": 0, "prior_80_94": 0, "prior_covered": False,
+                "equal_window": {"width": 0, "recent": 0, "prior": 0,
+                                 "recent_range": [], "prior_range": [], "covered": False},
+                "trend": "INSUFFICIENT_BASELINE",
+                "note": "账本不可读→趋势不可判(非 DOWN)，fail-closed 不造假达标"}
     families = {
         "复述/权威源": ("复述", "权威源", "M-05", "漂移"),
         "状态/台账": ("假状态", "状态", "台账", "同步"),
@@ -249,12 +259,69 @@ def audit(project, skill):
     }
 
 
+def selftest():
+    """负例自证：账本缺失时故障不崩、schema 齐全、trend 不可判且非 DOWN。
+    质量管理体系本身须能被证伪——健康监测器自己挂掉是最隐蔽的 fail-open。"""
+    import tempfile
+    checks = {}
+    with tempfile.TemporaryDirectory() as td:
+        # 账本不存在（skill 目录为空）→ 不可用分支
+        r = _correction_frequency(Path(td))
+        checks["N1_缺账本不崩"] = (r.get("available") is False)
+        checks["N2_schema齐全"] = all(k in r for k in
+                                    ("trend", "recent_ge_95", "prior_80_94", "equal_window"))
+        checks["N3_不可判非DOWN"] = (r.get("trend") == "INSUFFICIENT_BASELINE")
+        # 全链：audit 在账本缺失时也要能产出完整报告（原在此 KeyError 崩）
+        try:
+            d = audit(Path(td), Path(td))
+            checks["N4_audit全链不崩"] = ("trend" in d.get("correction_frequency", {}))
+        except Exception:
+            checks["N4_audit全链不崩"] = False
+    # 正例：真实账本可用时 trend 是可判枚举之一（非恒假）。
+    # 机制修复 H1：原写死宿主绝对路径作位置起点——换宿主即失效且失效形态
+    # 与"机制未实现"不可区分。改用 ledger_paths 解析层（与 produce 侧同源），
+    # 由 STATE_ROOT 可注入；解析不到则显式标 UNRESOLVED，不造假 P1 通过。
+    import os
+    root = Path(os.environ.get("WB_COGNITION_STATE_ROOT", "")) if os.environ.get(
+        "WB_COGNITION_STATE_ROOT") else None
+    if root is None:
+        try:
+            _here = Path(__file__).resolve().parent
+            _resolved = lp.resolve(_here.parent, "growth-ledger.md")
+            if _resolved and _resolved.exists():
+                root = _here.parent
+        except Exception:
+            root = None
+    if root is None:
+        checks["P1_真实账本可读"] = "SKIP_UNRESOLVED"  # 未定位≠缺件；显式不可判
+    else:
+        real = _correction_frequency(root)
+        checks["P1_真实账本可读"] = (real.get("available") is True and
+                                    real.get("trend") in
+                                    ("DOWN", "NOT_DOWN", "INSUFFICIENT_BASELINE"))
+    # skip 态不冒充通过也不冒充失败：pass 只对布尔项负责，skip 显式回报
+    boolean_vals = [v for v in checks.values() if isinstance(v, bool)]
+    return {"checks": checks, "pass": all(boolean_vals) and len(boolean_vals) >= 4,
+            "skipped": [k for k, v in checks.items() if isinstance(v, str)]}
+
+
 def main():
     ap = argparse.ArgumentParser(description="认知自觉性取证器（R100）")
     ap.add_argument("--project", required=True)
     ap.add_argument("--skill", required=True)
     ap.add_argument("--json", dest="json_out")
+    ap.add_argument("--selftest", action="store_true", help="负例自证：账本缺失不崩+schema齐全")
     a = ap.parse_args()
+    if a.selftest:
+        r = selftest()
+        for k, v in r["checks"].items():
+            tag = "[SKIP] " if isinstance(v, str) else ("[PASS] " if v else "[FAIL] ")
+            print(tag + k + ((" :: " + v) if isinstance(v, str) else ""))
+        nb = sum(1 for v in r["checks"].values() if isinstance(v, bool))
+        npass = sum(1 for v in r["checks"].values() if v is True)
+        print("SUMMARY: %d/%d passed, %d skipped" % (
+            npass, nb, len(r.get("skipped", []))))
+        return 0 if r["pass"] else 1
     d = audit(a.project, a.skill)
     if a.json_out:
         Path(a.json_out).write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")

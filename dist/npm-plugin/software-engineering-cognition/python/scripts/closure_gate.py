@@ -42,6 +42,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paths as _P  # noqa: E402
+import peers as _PEERS  # noqa: E402 · R250：委托目标解析收敛到唯一出口
+
+# R250：peer 解析的可注入出口。生产路径＝peers.locate（sibling→host→env 单源）；
+# selftest 注入「恒 absent」模拟隔离形态，使三态判别力不依赖机器真实布局。
+_peer_locate = _PEERS.locate
 
 SPEC_REL = "archive/.closure-domains.json"
 DETECTORS = ("forbid_patterns", "require_patterns",
@@ -67,10 +72,25 @@ def load(root=None):
 
 
 def _resolve_target(target):
-    """委托目标：绝对路径直接用，相对路径按 skills 根解析（本引擎的兄弟插件）。"""
+    """委托目标：绝对路径直接用；相对路径按 peers 唯一出口解析兄弟插件。
+
+    R250 修复：旧实现写死 `_P.ENGINE_ROOT.parent`。开发根外置到
+    `D:/pythonWorkSpace/software-engineering-cognition` 后，父目录下没有兄弟
+    插件（真身在 `~/.workbuddy/skills`），导致源树形态的合法委托被误判为
+    unverifiable、selftest 的 present 断言失败。位置解析必须收敛到 peers.locate
+    （sibling→host→env 单一出口），判据不再自持一套路径假设。
+    """
     p = Path(target)
     if p.is_absolute():
         return p
+    parts = str(target).replace("\\", "/").strip("/").split("/")
+    if not parts:
+        return p
+    name = parts[0]
+    base, _how, state = _peer_locate(name)
+    if state == "available" and base is not None:
+        return base.joinpath(*parts[1:]) if len(parts) > 1 else base
+    # 兄弟插件在任何根都缺席：回退旧候选，让 delegate_state 判 missing/unverifiable
     return _P.ENGINE_ROOT.parent / p
 
 
@@ -90,10 +110,18 @@ def _peer_names(d):
 
 
 def _has_peers(d):
-    """是否能看到兄弟插件根（=源树形态）。看不到即分发/隔离形态。"""
-    peer_root = _P.ENGINE_ROOT.parent
+    """是否能看到兄弟插件（=源树形态）。看不到即分发/隔离形态。
+
+    R250：同样收敛到 peers 出口——开发根外置后兄弟插件在宿主 skills 根，
+    不在 ENGINE_ROOT.parent。用 peers.locate 判 available，才与 _resolve_target
+    同一套位置假设，避免"解析得到却判未见"的双源矛盾。
+    """
     names = _peer_names(d)
-    return any((peer_root / n).exists() for n in names)
+    for n in names:
+        _base, _how, state = _peer_locate(n)
+        if state == "available":
+            return True
+    return False
 
 
 def delegate_state(target, d):
@@ -326,8 +354,11 @@ def selftest():
     import tempfile
     iso_root = Path(tempfile.gettempdir()) / "__cog_closure_iso__" / "cognition"
     orig = _P.ENGINE_ROOT
+    orig_locate = _peer_locate
     try:
         _P.ENGINE_ROOT = iso_root
+        # 隔离形态 = 任何 peers 根都看不到兄弟插件（不依赖机器真实布局）。
+        globals()["_peer_locate"] = lambda name: (None, "iso:absent", "absent")
         st_uv, _ = delegate_state(real, d)
         rep(st_uv == "unverifiable", "隔离形态无兄弟插件须判 unverifiable，实得 %s" % st_uv)
         e_iso, w_iso = spec_audit(d)
@@ -340,6 +371,7 @@ def selftest():
         rep(st_bad == "missing", "隔离形态下凭空委托仍须判 missing，实得 %s" % st_bad)
     finally:
         _P.ENGINE_ROOT = orig
+        globals()["_peer_locate"] = orig_locate
     # 未知检测器不得静默通过
     v, _ = run_item({"id": "X", "detector": "no_such_detector"}, {"text": ""})
     rep(v == "UNPROVEN", "未知检测器须 UNPROVEN，实得 %s" % v)

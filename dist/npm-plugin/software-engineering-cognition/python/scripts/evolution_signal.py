@@ -86,7 +86,8 @@ def _run_gate(project, gate=GATE):
         py = sys.executable
         out = subprocess.run(
             [py, str(gate), "--project", str(project), "--json"],
-            capture_output=True, text=True, timeout=120,
+            capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=120,
         )
         if out.returncode not in (0, 1, 2) or not out.stdout.strip().startswith("{"):
             return _env_error("gate 输出非法 JSON (exit=%d)" % out.returncode, project)

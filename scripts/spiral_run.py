@@ -36,11 +36,17 @@ from pathlib import Path
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths import ENGINE_ROOT as _ENGINE_ROOT  # noqa: E402,F401（SS/R161：引擎资产只从引擎解析）
+from paths import state_root as _state_root  # noqa: E402（R245：状态根唯一由 paths.state_root 解析）
 
 ENG = _ENGINE_ROOT
-AUTH = ENG / "archive" / "governance" / "spiral-authorization.json"
-VERDICT = ENG / "archive" / ".gate-verdict.json"
-REPORT = ENG / "archive" / "governance" / "spiral-last-run.json"
+# R161/R245：ENG=引擎资产（脚本所在），STATE=认知史/台账/收据（回执 source_root 或自身）。
+# 安装镜像无状态，此前把 ENG 当 STATE 读 specimens-state/授权/收据，直接产出 RV-M0 假 error，
+# 连 --selftest 都因读不到 ENG/archive/governance/spiral-authorization.json 而崩。
+# 判例：hook_adapter/harvest/gap_probe 早已走 paths.state_root，此处补齐 straggler。
+STATE, STATE_BASIS = _state_root(ENG)
+AUTH = STATE / "archive" / "governance" / "spiral-authorization.json"
+VERDICT = STATE / "archive" / ".gate-verdict.json"
+REPORT = STATE / "archive" / "governance" / "spiral-last-run.json"
 
 SELFTESTS = [
     ("decision_scope", "scripts/decision_scope.py"),
@@ -174,7 +180,10 @@ def mechanical_review(state_root=ENG):
         import verdict, specimens
         # 同源比较：收据 source_hash 是「认知源」口径，impl_hash 是「判据实现」口径，
         # 两者不同量纲——混比会造出永久假过期（R230 实跑抓出）。
-        stt, reason, key = verdict.probe()
+        # R245：收据必须与派生产物同根。此前 probe() 无参 → verdict 内部走 paths.eng()
+        # 读 ENGINE_ROOT，而 specimens-state 从 state_root 读，构成双源；镜像安装点下
+        # 两根分离即假 RV-M0/RV-M1。显式传 state_root 收束为单源。
+        stt, reason, key = verdict.probe(at=str(state_root))
         if stt != "PASS":
             cand.append({"id": "RV-M1", "level": "warn",
                          "claim": "收据非PASS（%s）" % stt, "evidence": reason,
@@ -337,8 +346,10 @@ def run_spiral(auth, profile, project=None, with_regression=False, mechanism=Non
     report = {"ok": True, "profile": profile, "why": why, "steps": []}
 
     # 1 门禁读取
+    # R245：全量门禁的「状态根」与「被审计项目」是两个作用域。此前只传 --project，
+    # 门禁在镜像安装点下把无状态的 ENG 当状态根 → rc=2 假阻断。显式传解析后的 STATE。
     gate = _run_py("scripts/cognition_gate.py", "--json", "--project",
-                   str(project or ENG), limit=400000)
+                   str(project or ENG), "--state", str(STATE), limit=400000)
     report["steps"].append({"step": "gate", "rc": gate["rc"], "err": gate["err"][:400]})
     if gate["rc"] == 0:
         try:
@@ -375,7 +386,7 @@ def run_spiral(auth, profile, project=None, with_regression=False, mechanism=Non
             pass
 
     # 5 机械审视（候选，不是结论）
-    report["review_candidates"] = mechanical_review(ENG)
+    report["review_candidates"] = mechanical_review(STATE)
     report["semantic_review"] = "NOT_PERFORMED：纯脚本不宣称语义证伪；由人/AI 异步补做。"
 
     # 6 授权档动作
@@ -513,10 +524,10 @@ def _selftest():
     _orig = _ndtest.audit
     try:
         _ndtest.audit = lambda: {"stale": True, "doc_hash": "old000000000", "cur": "new000000000"}
-        _c = mechanical_review(ENG)
+        _c = mechanical_review(STATE)
         rep(any(x["id"] == "RV-M8" for x in _c), "S19 源未收敛报RV-M8（消费层可见）")
         _ndtest.audit = lambda: {"stale": False, "doc_hash": "same00000000", "cur": "same00000000"}
-        _c2 = mechanical_review(ENG)
+        _c2 = mechanical_review(STATE)
         rep(not any(x["id"] == "RV-M8" for x in _c2), "S20 源已收敛不误报RV-M8")
     finally:
         _ndtest.audit = _orig
@@ -527,12 +538,12 @@ def _selftest():
         and "$ROOT" in _sched["cron"], "S21 三调度样例无本机绝对路径",
         str({k: len(_host_abs.findall(v)) for k, v in _sched.items()}))
     # S22（R234 拓扑语义证伪）：真实派生图若含强语义边，RV-T1 应入候选供 L1 审视。
-    _tp = ENG / "archive" / ".cognition-topology.json"
+    _tp = STATE / "archive" / ".cognition-topology.json"
     if _tp.exists():
         import cognition_topology as _CTselft
         _gs = json.loads(_tp.read_text(encoding="utf-8"))
-        _strong = _CTselft.semantic_edge_candidates(_gs, ENG)
-        _allc = mechanical_review(ENG)
+        _strong = _CTselft.semantic_edge_candidates(_gs, STATE)
+        _allc = mechanical_review(STATE)
         rep(all(any(x["id"] == s["id"] for x in _allc) for s in _strong)
             if _strong else True,
             "S22 强语义边RV-T1接入候选", "strong=%d" % len(_strong))
@@ -562,7 +573,7 @@ def main():
         return 0
     auth = json.loads(AUTH.read_text(encoding="utf-8")) if AUTH.exists() else default_authorization()
     if a.emit_review_request:
-        req = emit_review_request(mechanical_review(ENG), auth)
+        req = emit_review_request(mechanical_review(STATE), auth)
         print(json.dumps(req, ensure_ascii=False, indent=2))
         return 0
     if a.apply_review:
@@ -572,7 +583,7 @@ def main():
             print("回填文件不可解析：%s" % exc)
             return 2
         # 候选真相源＝当前机械审视结果，不信任回填文件里自带的候选列表。
-        accepted, rejected, why = apply_review_result(auth, mechanical_review(ENG), filled)
+        accepted, rejected, why = apply_review_result(auth, mechanical_review(STATE), filled)
         out = {"ai_review": ai_review_config(auth), "accepted": accepted,
                "rejected": rejected, "why": why}
         print(json.dumps(out, ensure_ascii=False, indent=2))

@@ -2,6 +2,7 @@
  "role": "authoritative",
  "_why": "19 个结构化真相源的元信息（角色/必填字段）自身必须有单一源。分散写进各文件不可行——jsonl 账本首行是数据，加不了元数据；且分散则改角色要动 19 处、必然漂移。",
  "_law": "角色决定要求：authoritative/ledger 须唯一写入器+字段+门禁；config 禁程序写入；derived/state 须可重建。；added_at 决定判决强度：新增源不受管判红（义务无处可挂是本轮引入的），存量欠账报数挂账待裁定。；writers 声明每个入口负责的字段：未申报的写入＝绕过；字段重叠＝双源。",
+ "_packing": "打包归属的声明源有两处且仅两处：paths.ENGINE_ARCHIVE_ASSETS（archive/ 下引擎资产）与 paths.ENGINE_EXTRA（零散引擎文件：README、inbox 契约、legacy-coverage-cases、addr-waivers），pack.ENGINE_FILES 由二者派生；STATE_PATHS 里的 `references/*.json` 是批量规则，ENGINE_EXTRA 的个例优先，本文件不再另设 engine_asset 字段。R239 删除 .method-index/.method-baseline 的 engine_asset=true：该字段全仓零消费者，且与 role=derived 矛盾（派生态由 method_index 重建，不随包分发），曾造成『声明是引擎资产却打不进包』的双源假象。处置册证据若指向宿主态/派生态，fresh 安装记 SKIP 而非判假（cognition_gate._host_state_evidence）。",
  "schema": {
   "required": [
    "role",
@@ -77,6 +78,15 @@
       "criteria"
      ],
      "why": "R213：repair 是 consumes 的清理器（回收 render 派生的非法值），非独立写入器；按 R161「清理器不作为独立写入器」撤回申报，由 audit 的清理器豁免识别",
+     "by": "R161"
+    },
+    {
+     "writer": "scripts/criteria_meta.py#rederive_guard",
+     "fields": [
+      "guard",
+      "guard_by"
+     ],
+     "why": "R236: 合并进唯一写入器 backfill，消除 guard/guard_by 字段双源",
      "by": "R161"
     }
    ],
@@ -595,7 +605,6 @@
    "manual_by": "R174：反例由人登记到 counters；映射增删由人提出。等级由机器算，不经人手"
   },
   "archive/.method-index.json": {
-   "engine_asset": true,
    "added_at": "R173",
    "writers_hint": {
     "scripts/method_index.py#save": [
@@ -621,7 +630,6 @@
    "baseline_by": "R213：存量派生态，真实写入者为 method_index.py/motif_mine.py（间接路径 os.path.join+provider，write_points AST 识别器不覆盖，非无写入器）；反向登记基线，非新增源"
   },
   "archive/.method-baseline.json": {
-   "engine_asset": true,
    "added_at": "R173",
    "writers_hint": {
     "scripts/method_index.py#save": [
@@ -782,6 +790,51 @@
     ]
    },
    "writers_by": "R190:兑现已实现入口"
+  },
+  "archive/.cognition-topology.json": {
+   "role": "derived",
+   "fields": [
+    "schema",
+    "role",
+    "source_hash",
+    "sources",
+    "nodes",
+    "edges"
+   ],
+   "why": "R230：认知拓扑图由 8 个权威源经 cognition_topology --build 每次重算，属派生视图非真相源；手改下次重建即冲掉。",
+   "added_at": "R230",
+   "writers": {
+    "scripts/cognition_topology.py#build": [
+     "schema",
+     "role",
+     "source_hash",
+     "sources",
+     "nodes",
+     "edges"
+    ]
+   },
+   "writers_by": "R230：唯一生成入口；禁手改派生图"
+  },
+  "archive/.warn-disposition.json": {
+   "role": "manual",
+   "fields": [
+    "entries"
+   ],
+   "why": "欠账处置册：决定哪条告警属观测、哪条已挂账、挂到哪天、逾期即判红。角色定 manual 而非 authoritative：它的每一次变更都是人的裁定动作（观测/挂账/期限都是判断），程序只能读不能改；若将来要机写，须先建唯一入口再升角色。",
+   "added_at": "R238",
+   "writers": {},
+   "manual_by": "人裁定（R238 用户逐条核对）；机器只读不写"
+  },
+  "archive/.round-collisions-waived.json": {
+   "role": "manual",
+   "manual_by": "作者（R238/R239 轮号碰撞豁免裁定）",
+   "fields": [
+    "round",
+    "why",
+    "at"
+   ],
+   "why": "轮号碰撞豁免：是否豁免是人的判断（同一轮次块被合法续写 vs 真冲突），机器只报碰撞不代裁。故本文件人工维护、不得被程序改写；collision_scan.load_waivers 读它，豁免项单列 waived 不计入冲突数。",
+   "added_at": "R239"
   }
  }
 }
