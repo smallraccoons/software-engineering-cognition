@@ -48,7 +48,8 @@
    "_sink_"
   ],
   "rollback_keep_dirs": 2,
-  "why": "快照只服务回滚：每组保最新 1 份 + 下沉锚 1 份；超 TTL 且非锚即回收"
+  "scattered_dir_keep": 2,
+  "why": "快照只服务回滚：每组保最新 1 份 + 下沉锚 1 份；超 TTL 且非锚即回收。散乱备份目录（.rollback 外）双闸更严：保最近 2 个，其余超 TTL 才回收（R45+ 格局治理 Stage D）"
  },
  "rate": {
   "window": 8,

@@ -11,7 +11,9 @@ const argv = process.argv.slice(2)
 const cmd = argv[0] || 'selftest'
 const root = argv.includes('--root') ? argv[argv.indexOf('--root') + 1] : process.cwd()
 
-const b = new McpBridge({ python: process.env.SEC_PYTHON || 'python', script: SCRIPT, root })
+const python = process.env.SEC_PYTHON
+  || (process.platform === 'win32' ? 'python' : 'python3')
+const b = new McpBridge({ python, script: SCRIPT, root })
 try {
   await b.start()
   const tools = await b.listTools()

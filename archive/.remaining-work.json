@@ -1,0 +1,84 @@
+{
+ "schema": 1,
+ "n": 9,
+ "items": [
+  {
+   "source": "jr_unclosed",
+   "text": "真实动机 E3 未达（须后续升级信号验证）",
+   "status": "open",
+   "priority": "p1",
+   "owner": "assistant",
+   "due": "2027-03-31"
+  },
+  {
+   "source": "jr_unclosed",
+   "text": "余数台账 7 项非阻塞",
+   "status": "open",
+   "priority": "p1",
+   "owner": "assistant",
+   "due": "2027-03-31"
+  },
+  {
+   "source": "jr_unclosed",
+   "text": "npm 重建与 git 提交终态以交付块为准",
+   "status": "open",
+   "priority": "p1",
+   "owner": "assistant",
+   "due": "2027-03-31"
+  },
+  {
+   "source": "jr_unclosed",
+   "text": "语义级越界（意图交叉）在 isolation_scan token 口径外，再现须复议 RUL-022",
+   "status": "open",
+   "priority": "p1",
+   "owner": "assistant",
+   "due": "2027-03-31"
+  },
+  {
+   "source": "jr_unclosed",
+   "text": "余数台账 6 项非阻塞",
+   "status": "open",
+   "priority": "p1",
+   "owner": "assistant",
+   "due": "2027-03-31"
+  },
+  {
+   "source": "jr_unclosed",
+   "text": "npm registry 发布待用户决策（外部动作）",
+   "status": "open",
+   "priority": "p1",
+   "owner": "assistant",
+   "due": "2027-03-31"
+  },
+  {
+   "source": "jr_unclosed",
+   "text": "32 件 .workbuddy/** 状态残留为工具有意保护、登记观测",
+   "status": "open",
+   "priority": "p1",
+   "owner": "assistant",
+   "due": "2027-03-31"
+  },
+  {
+   "source": "c_todo",
+   "text": "①真缺口还在（method 49/neg_example 89/guard 7/observable 13，会判红无负例 51）——载体未建；",
+   "status": "open",
+   "priority": "p2",
+   "owner": "assistant",
+   "due": "2027-06-30"
+  },
+  {
+   "source": "c_todo",
+   "text": "余数登记：①method 缺 48（UA-02 人裁；RUL-009 族命名不可派生）；②UA-01 FAMILY_CAP 裁定待决；③UA-05 DSH B' 指针；④D/E waive 到期 2027-03-31；⑤UA-03 三档现数",
+   "status": "open",
+   "priority": "p2",
+   "owner": "assistant",
+   "due": "2027-06-30"
+  }
+ ],
+ "by_source": {
+  "jr_unclosed": 7,
+  "task_queue": 0,
+  "c_todo": 2
+ },
+ "src_hash": "f708e380e20f031c"
+}

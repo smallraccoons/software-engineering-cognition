@@ -1,0 +1,112 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "联合审计：本仓×业界同构对照，落点可解析性+可失败判据",
+ "n_rows": 6,
+ "n_slogan": 0,
+ "rows": [
+  {
+   "industry": "**DreamCoder**（Ellis et al. 2020）",
+   "idea": "从具体程序归纳可复用「abstraction 库」，用**压缩增益**（MDL）选库成员，库再被复用",
+   "landing": "`scripts/operator_mine.py`：对 (r1,r2) 支持数 ≥3 且未声明 → 候选（`mdl_gain` = 支持×log2(#rel) − 成本）；`archive/.operator-candidates.json`",
+   "landing_paths": [
+    {
+     "path": "scripts/operator_mine.py",
+     "exists": true
+    },
+    {
+     "path": "archive/.operator-candidates.json",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**ILP / Metagol**（从样例学规则）",
+   "idea": "「具体样例 → 谓词模板」：head :- body；不可证伪的规则不入库",
+   "landing": "`scripts/operator_mine.py`：算子候选必带 `evidence`（支撑判据清单）与 `support` 计数；K=3 阈值（阈值驱动判别力，selftest 反证）；`scripts/criterion_synth.py`：判据矩阵空位候选（格缺/量子缺）",
+   "landing_paths": [
+    {
+     "path": "scripts/operator_mine.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/criterion_synth.py",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**operad / universal algebra**",
+   "idea": "算子的**复合律**（arity）：复合算子须有载体，空声明是空话",
+   "landing": "`scripts/lattice.py`（COMPOSITES + `_declared_composites` 读 operators.composite） + `scripts/operator_mine.py --adopt` 自动命名登记复合算子（R277）",
+   "landing_paths": [
+    {
+     "path": "scripts/lattice.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/operator_mine.py",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**Curry–Howard / combinatory logic**",
+   "idea": "算子做组合（S/K）可表达任意计算；闭包性（复合仍是算子）",
+   "landing": "`scripts/lattice.py` 复合闭包覆盖读数（`composite_closure`：声明复合 10 / 未声明覆盖 20 对）",
+   "landing_paths": [
+    {
+     "path": "scripts/lattice.py",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**Lean/Coq lemma 库**",
+   "idea": "从具体证明抽取通用 lemma，machine-check 后才能复用",
+   "landing": "`scripts/registry.py` 的 `add_operator` 为唯一写入口；R277 推翻「不自动命名」：名字=结构坐标 R1∘R2 由 `operator_mine --adopt` 自动登记",
+   "landing_paths": [
+    {
+     "path": "scripts/registry.py",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**形式方法（SAT/模型检测）**",
+   "idea": "判定靠可复算谓词，不靠概率",
+   "landing": "`scripts/lattice.py`（K3/复合/收敛）+ `scripts/cognition_ablation.py`（消融）+ `scripts/spaces.py` 性质类登记",
+   "landing_paths": [
+    {
+     "path": "scripts/lattice.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/cognition_ablation.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/spaces.py",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  }
+ ],
+ "boundary": [
+  "**不吸收的（诚实边界）**：不引入 LLM/embedding/梯度学习——判据须可复算、可证伪；LLM 只能做"
+ ],
+ "n_boundary": 1,
+ "src_hash": "3712cfedd79d23f4"
+}

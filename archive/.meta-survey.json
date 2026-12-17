@@ -1,0 +1,314 @@
+{
+ "schema": 1,
+ "at": "R53",
+ "content_hash": "105404b30a6faacb",
+ "note": "元机制普查地图（从实体派生，非手写）",
+ "mm_families": [
+  {
+   "kind": "mm_family",
+   "id": "MM-02",
+   "family": "分段预算",
+   "members": 2,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-03",
+   "family": "软引用解耦",
+   "members": 5,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-04",
+   "family": "生成器派生",
+   "members": 5,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-05",
+   "family": "冷热分层",
+   "members": 3,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-06",
+   "family": "射程声明",
+   "members": 6,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-07",
+   "family": "格坐标检索",
+   "members": 4,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-08",
+   "family": "判据自指体检",
+   "members": 11,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-09",
+   "family": "全集对账",
+   "members": 12,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-10",
+   "family": "消费守卫",
+   "members": 10,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-11",
+   "family": "迁移边闭合",
+   "members": 7,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-12",
+   "family": "入口落盘",
+   "members": 7,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-13",
+   "family": "双表征互证",
+   "members": 10,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-14",
+   "family": "守恒对账",
+   "members": 6,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-01",
+   "family": "家族上限",
+   "members": 4,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-15",
+   "family": "读者分层交付",
+   "members": 1,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-16",
+   "family": "方法论逆向归因",
+   "members": 0,
+   "status": "no_member"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-17",
+   "family": "补正覆盖",
+   "members": 2,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-18",
+   "family": "坐标口径声明",
+   "members": 2,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-19",
+   "family": "问题发现探针",
+   "members": 6,
+   "status": "has_executor"
+  }
+ ],
+ "mm_zero_member": [
+  "MM-16"
+ ],
+ "meta_criteria_names": [
+  "check_addr_law",
+  "check_assert_bind",
+  "check_ast_op_sem",
+  "check_bak_recursion",
+  "check_cell_gap_queue",
+  "check_cognition_ablation",
+  "check_cognition_graph",
+  "check_cognition_ledger",
+  "check_cognition_metabolism",
+  "check_counter_map",
+  "check_criterion_synth",
+  "check_dep_observe",
+  "check_dimension_map",
+  "check_disposition_matrix",
+  "check_error_traverse",
+  "check_essence_contract",
+  "check_family_cap",
+  "check_family_exclusive",
+  "check_family_members",
+  "check_family_split",
+  "check_gap_injection_hard",
+  "check_gate_sections",
+  "check_general_layer",
+  "check_generalized_mechanisms",
+  "check_generated_block",
+  "check_hardcode",
+  "check_host_capability",
+  "check_host_sync",
+  "check_human_bandwidth",
+  "check_joint_audit",
+  "check_judge_quantum",
+  "check_landing_forms",
+  "check_landing_link",
+  "check_lattice",
+  "check_legacy_coverage",
+  "check_mech_attribution",
+  "check_members_basis",
+  "check_meta_distill",
+  "check_meta_domain",
+  "check_meta_probe",
+  "check_metacognitions",
+  "check_motif_carrier",
+  "check_mu_nu",
+  "check_neg_forms",
+  "check_obs_disposition",
+  "check_operator_adopt",
+  "check_operator_mine",
+  "check_process_gates",
+  "check_remaining_work",
+  "check_role_guard",
+  "check_round_closure",
+  "check_rulings",
+  "check_scale_redline",
+  "check_scope",
+  "check_scope_split",
+  "check_self_awareness",
+  "check_self_health",
+  "check_self_outputs",
+  "check_semantic_drift",
+  "check_signal_consumption",
+  "check_silence_and_fail_open",
+  "check_skill_distribution",
+  "check_skill_exit_conservation",
+  "check_source_coverage",
+  "check_spaces",
+  "check_specimens",
+  "check_status_axis",
+  "check_threshold_basis",
+  "check_trajectory",
+  "check_trigger_receipt",
+  "check_user_actions",
+  "check_verdict",
+  "cogledger.py#check_consumption",
+  "cogledger.py#check_cross",
+  "cogledger.py#check_exit",
+  "cogledger.py#check_layers",
+  "cogledger.py#check_scope",
+  "cogledger.py#check_source_scope",
+  "cogledger.py#check_term",
+  "evolution_signal.py#check_no_auto_formal",
+  "index_audit.py#check_cross_project_reflow",
+  "index_audit.py#check_domain_meta_ratio",
+  "index_audit.py#check_landing_consume",
+  "index_audit.py#check_operators",
+  "index_audit.py#check_satisfaction_relation",
+  "meta_gap.py#check_meta_gap",
+  "meta_survey.py#check_meta_survey",
+  "semantic_alignment.py#check_coordinate_authority",
+  "semantic_alignment.py#check_struct_alignment",
+  "target_audit.py#check_target_selfproof"
+ ],
+ "meta_scripts": [
+  "cogledger.py",
+  "cognition_gate.py",
+  "evolution_signal.py",
+  "index_audit.py",
+  "meta_gap.py",
+  "meta_survey.py",
+  "semantic_alignment.py",
+  "target_audit.py"
+ ],
+ "operator_survey": {
+  "declared_relation": [
+   "CONTAIN",
+   "ALIGN",
+   "CONSERVE",
+   "COVER",
+   "REFER",
+   "JUDGE",
+   "ORDER"
+  ],
+  "declared_object": [
+   "CRITERION",
+   "LEDGER",
+   "OBJ",
+   "CAPACITY",
+   "ALLOC",
+   "FACT",
+   "SIGNOFF",
+   "ARTIFACT"
+  ],
+  "relation_usage": {
+   "JUDGE": 46,
+   "CONTAIN": 25,
+   "ALIGN": 17,
+   "REFER": 17,
+   "COVER": 14,
+   "CONSERVE": 6
+  },
+  "object_usage": {
+   "CRITERION": 90,
+   "LEDGER": 16,
+   "OBJ": 6,
+   "CAPACITY": 5,
+   "ARTIFACT": 5,
+   "FACT": 2,
+   "ALLOC": 1
+  },
+  "relation_dormant": [
+   "ORDER"
+  ],
+  "object_dormant": [
+   "SIGNOFF"
+  ],
+  "composite_declared": [
+   "ALIGN∘COVER",
+   "ALIGN∘REFER",
+   "COMPOSE",
+   "CONTAIN∘COVER",
+   "CONTAIN∘JUDGE",
+   "CONTAIN∘REFER",
+   "COVER∘JUDGE",
+   "CYCLE",
+   "ITER",
+   "JUDGE∘REFER",
+   "RECUR"
+  ]
+ },
+ "criteria_effectiveness": {
+  "audit_blocks": 133,
+  "has_criteria_effectiveness_ledger": true,
+  "note": "R49 已建 .criteria-effectiveness.json：judge 判据点名（命中/复发/修订）次数从 audit-log 现算，meta_survey --write 落盘；仍属从叙述派生，未接门禁判红"
+ },
+ "totals": {
+  "mm_families": 19,
+  "zero_member": 1,
+  "meta_scripts": 8,
+  "operators_dormant": 1
+ }
+}

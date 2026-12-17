@@ -39,7 +39,8 @@ export class McpBridge {
   private pending = new Map<number, PendingEntry>()
   readyState: 'idle' | 'ok' | 'failed' | 'stopped' = 'idle'
 
-  constructor({ python = 'python', script, root, timeoutMs = 90000 }: BridgeOptions = {}) {
+  constructor({ python = process.platform === 'win32' ? 'python' : 'python3',
+    script, root, timeoutMs = 90000 }: BridgeOptions = {}) {
     this.python = python
     this.script = script ?? null
     this.args = []
@@ -54,12 +55,17 @@ export class McpBridge {
     this.proc = spawn(this.python, argv, {
       cwd: this.root || process.cwd(),
       stdio: ['pipe', 'pipe', 'pipe'],
-      env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+      env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONDONTWRITEBYTECODE: '1' },
     })
     if (!this.proc.stdout) throw new Error('spawn 未给出 stdout')
     this.rl = createInterface({ input: this.proc.stdout })
     this.rl.on('line', (line: string) => this._onLine(line))
     this.proc.stderr?.on('data', () => { /* stderr 不污染协议通道 */ })
+    // spawn ENOENT/EACCES 以 'error' 事件到达；没有监听器时会变成未捕获异常，
+    // 把宿主进程一起带走（而 try/catch 接不到事件回调里的异步错误）。
+    this.proc.on('error', (err: Error) => this._onError(err))
+    // 子进程启动失败时 stdin 也可能报 EPIPE；错误走 _onError/_onExit，不重复抛。
+    this.proc.stdin?.on('error', () => { /* 由 error/exit 统一收口 */ })
     this.proc.on('exit', (code, signal) => this._onExit(code, signal))
     await this._request('initialize', {
       protocolVersion: '2024-11-05',
@@ -130,6 +136,16 @@ export class McpBridge {
     for (const [, entry] of this.pending) {
       clearTimeout(entry.timer)
       entry.reject(new Error(`mcp_server.py 退出（code=${code} signal=${signal ?? 'none'}）`))
+    }
+    this.pending.clear()
+  }
+
+  private _onError(err: Error): void {
+    this.readyState = 'failed'
+    const failure = new Error(`无法启动 ${this.python}：${err.message}`)
+    for (const [, entry] of this.pending) {
+      clearTimeout(entry.timer)
+      entry.reject(failure)
     }
     this.pending.clear()
   }

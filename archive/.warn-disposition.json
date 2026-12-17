@@ -122,21 +122,25 @@
   },
   {
    "id": "WD-16",
-   "class": "waived",
+   "class": "closed",
    "match": "HC opencode",
-   "why": "跨宿主闭环须在该宿主真机跑，本机不可代证",
+   "why": "R48 实测：opencode v2.2.6 @ ubuntu@100.120.159.31（Ubuntu 24.04）全局 skill 目录 ~/.config/opencode/skills/ 装 skill 0.1.11 + bootstrap；模型 skill 列表含该 skill；按 name 触发（Skill 工具）→ 读 SKILL.md → 跑 cognition_gate.py --json → EXIT_CODE=0 ok=true。",
    "owner": "作者(R238裁定)",
    "due": "2027-03-31",
-   "action": "复审期满前不改口径；逾期由门禁判红"
+   "action": "复审期满前不改口径；逾期由门禁判红",
+   "closed_at": "R48",
+   "evidence": "archive/.host-capability.json#verified_by"
   },
   {
    "id": "WD-17",
-   "class": "waived",
+   "class": "closed",
    "match": "HC deepseek-harness",
-   "why": "跨宿主闭环须在该宿主真机跑，本机不可代证",
+   "why": "R47/R48 实测：DS 0.1.0-rc.7（本机）用 r47-probe profile 装载 0.1.11 → 模型可见 8 工具并调 selftest 返回；DS 0.1.2-alpha.4（台式机）skill 目录派生。/ 0.1.11 npm latest；host-capability deepseek-harness verified_by 记录在案。",
    "owner": "作者(R238裁定)",
    "due": "2027-03-31",
-   "action": "复审期满前不改口径；逾期由门禁判红"
+   "action": "复审期满前不改口径；逾期由门禁判红",
+   "closed_at": "R48",
+   "evidence": "archive/.host-capability.json#verified_by"
   },
   {
    "id": "WD-18",
@@ -173,21 +177,25 @@
   },
   {
    "id": "WD-21",
-   "class": "debt",
+   "class": "closed",
    "match": "LL 待裁定候选链接",
-   "why": "候选链接须人裁",
+   "why": "R50：LL 候选链接 40 条经 adjudicate 裁定=否（族→格→同格判据粗筛，文本为域项目认知，与候选判据无对应）→ landing_link 增 rejected 否决态（唯一写入口 _save_map 保留、build 不重产）；候选池 40→0；links 18 不变",
    "owner": "作者(R238裁定)",
    "due": "2027-03-31",
-   "action": "逐条裁定建链或否决"
+   "action": "逐条裁定建链或否决",
+   "closed_at": "R50",
+   "evidence": "scripts/landing_link.py#def reject"
   },
   {
    "id": "WD-22",
-   "class": "debt",
+   "class": "closed",
    "match": "CGQ 裁定积压",
-   "why": "格命名是人的判断",
+   "why": "R50：CGQ 13 格假缺口根因=cell_synth.classify 不认 mech_role=infra（27 uncovered 全 infra）→ classify 认 infra 为已归属；state 按 kind 分流（partial 不是待命名）；队列 13→0",
    "owner": "作者(R238裁定)",
    "due": "2027-03-31",
-   "action": "逐格裁定命名"
+   "action": "逐格裁定命名",
+   "closed_at": "R50",
+   "evidence": "scripts/cell_synth.py#def classify"
   },
   {
    "id": "WD-23",
@@ -343,12 +351,14 @@
   },
   {
    "id": "WD-37",
-   "class": "debt",
+   "class": "closed",
    "match": "四元组 J.Omega 部分落地",
-   "why": "¬∧∨∀ 仍内联在判据体内",
+   "why": "R48：¬∧∨∀∃ 已抽为可独立调用的算子集（scripts/mu_nu.py#neg,conj,disj,forall,exists，13/13 自证）；.criteria-index.json 的 J.Omega names 增列 7 算子、partial 标注已撤 → spaces 复判 J.Omega 由 PARTIAL 转 VERIFIED（射程不全告警消失）。",
    "owner": "作者(R238裁定)",
    "due": "2027-06-30",
-   "action": "抽为可独立调用的算子集"
+   "action": "抽为可独立调用的算子集",
+   "closed_at": "R48",
+   "evidence": "scripts/mu_nu.py#def neg(p)"
   },
   {
    "id": "WD-38",
@@ -372,12 +382,14 @@
   },
   {
    "id": "WD-40",
-   "class": "debt",
+   "class": "closed",
    "match": "落位消费边 LC：机制位无着落",
-   "why": "不变量只沉淀不执行＝不可证伪",
+   "why": "R48：LC 无着落归零——① 65 条 bid:zero-carbon-freight 无着落机制位按 family 落 pending-rule:fam:<family>@2027-06-30；② 其余 18 条域内无着落同样按 family 落 pending-rule；③ LC 判据缺陷修复：rule:R-RULE-* 指向认知律（.rules.json）而旧 LC 只查 criteria-index → 错报 23 条无着落；已建 rules_blob 兜底，判据化 18→41（20.3%），无着落 0。",
    "owner": "作者(R238裁定)",
    "due": "2027-06-30",
-   "action": "逐条建律"
+   "action": "逐条建律",
+   "closed_at": "R48",
+   "evidence": "scripts/index_audit.py#rules_blob"
   },
   {
    "id": "WD-41",
@@ -472,6 +484,20 @@
    "match": "容量只加不减",
    "why": "观测面：连续 3 轮零 reclaim/migrate 而 readable 递增。R250 dry-run 实证 gc_snapshots 候选 0——archive/.snap 4 文件各成组保留最新 1 份、archive/.rollback 2 目录恰等 rollback_keep_dirs=2，均为回滚锚到保留下限；RUL-005 已裁定 references.capacity.budget=observe_only，迁移出口耗尽，强制外置违反 R180 D-76。零出口是设计状态，不是漏执行；删除锚点违反保留规则。不靠改判据消警，也不伪造回收。",
    "revisit_if": "出现可回收超期快照（gc_snapshots dry-run 候选>0）或新增合规迁移出口时，重判是否仍为观测面"
+  },
+  {
+   "id": "WD-51",
+   "class": "obs",
+   "match": "元机制普查：",
+   "why": "观测面：MM-16（方法论逆向归因）members=0——执行器在域外（proposal-first-draft 的 references），本插件不重复建判据（避免造轮子）；MM-15（读者分层交付）R49 起成员=meta_survey.py#check_meta_survey（元机制普查地图从实体派生，非手写——地图过期/缺失判 WARN）；判据有效性簿记 R49 已建（.criteria-effectiveness.json，由 meta_survey --write 写，门禁缺则 WARN）",
+   "revisit_if": "出现本仓库内可承担的 MM-16 执行器，或 0-member 族数变化时复核"
+  },
+  {
+   "id": "WD-52",
+   "class": "obs",
+   "match": "族名 读者分层交付",
+   "why": "R49 观测面：MM-15 成员 1 条（meta_survey.py#check_meta_survey）< 2，族未真正落到 ≥2 判据上——只判 WARN 不判红（为填格造族＝造假，不凑）；MM-15 的域外执行器仍在 bid-tech-proposal/references/deliverable_rules.json",
+   "revisit_if": "出现本仓库内第二个 MM-15 执行器时复核"
   }
  ]
 }

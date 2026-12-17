@@ -1,0 +1,1268 @@
+{
+ "schema": "law-semantic-map-v1",
+ "role": "manual",
+ "manual_by": "author:R43（从 references/28-通用认知律.md、references/44-SKILL载荷下沉存档.md 的正式律条文与 references/45-最小问题基J与六套定义投影表.md 的 J/算子定义归纳；不改 law 本体，只给可复算的认知签名）",
+ "why": "R43 非实例修复：养律的判据量过去是「平铺词表命中数」，缺陷量是「认知是否与律同源」——M1 量纲错配。本表把每条律的语义显式化为 J=<S,O,R,V>、认知算子、带角色的强特征词与判否反例；只允许结构化证据择胜，泛词与单词命中一律 abstain。脚本只产窄候选与可复算证据，不代判语义真伪（E4）。",
+ "basis": {
+  "j_definition": "references/45-最小问题基J与六套定义投影表.md#一、基的定义",
+  "operator_definition": "references/45-最小问题基J与六套定义投影表.md#三条组合算子",
+  "law_authority": "archive/.law-cultivation-map.json",
+  "law_sources": [
+   "references/28-通用认知律.md",
+   "references/44-SKILL载荷下沉存档.md"
+  ]
+ },
+ "relation_vocab": [
+  "REFER",
+  "CONSERVE",
+  "ORDER",
+  "ALIGN",
+  "COVER",
+  "JUDGE",
+  "CONTAIN"
+ ],
+ "operator_vocab": [
+  "递归",
+  "遍历",
+  "循环",
+  "复合"
+ ],
+ "role_vocab": [
+  "S",
+  "O",
+  "R",
+  "V"
+ ],
+ "required_roles": [
+  "O",
+  "R",
+  "V"
+ ],
+ "min_margin": 1,
+ "operator_cues": {
+  "递归": [
+   "递归",
+   "自指",
+   "自身",
+   "判据作用于判据"
+  ],
+  "遍历": [
+   "遍历",
+   "全量",
+   "所有",
+   "逐一",
+   "枚举",
+   "实际全集"
+  ],
+  "循环": [
+   "回流",
+   "闭环",
+   "不动点",
+   "循环",
+   "反馈"
+  ],
+  "复合": [
+   "三层",
+   "正交",
+   "同时",
+   "并且",
+   "缺一"
+  ]
+ },
+ "signatures": [
+  {
+   "id": "R-RULE-04",
+   "source_doc": "references/28-通用认知律.md",
+   "source_anchor": "## A1 · 名单守卫律（Guard-the-guard）",
+   "scope": "以字面量集合定义接受集的静态守卫",
+   "objects": [
+    "白名单",
+    "硬编码清单",
+    "接受集",
+    "实际全集"
+   ],
+   "relation": "COVER",
+   "value": {
+    "measure": "全集被名单覆盖 / 名单外穿透",
+    "domain": "覆盖=1 且 穿透=0"
+   },
+   "operator": "遍历",
+   "strong_terms": [
+    {
+     "t": "白名单",
+     "role": "O"
+    },
+    {
+     "t": "硬编码清单",
+     "role": "O"
+    },
+    {
+     "t": "枚举名单",
+     "role": "O"
+    },
+    {
+     "t": "字面量集合",
+     "role": "O"
+    },
+    {
+     "t": "独立守卫",
+     "role": "R"
+    },
+    {
+     "t": "名单本身",
+     "role": "R"
+    },
+    {
+     "t": "名单外",
+     "role": "V"
+    },
+    {
+     "t": "穿透",
+     "role": "V"
+    },
+    {
+     "t": "实际全集",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "从 schema 动态生成",
+    "遍历 AST 现算",
+    "注册表动态生成"
+   ],
+   "aliases": [
+    {
+     "t": "分母对全集",
+     "role": "S",
+     "via": "mechanism:MM-09",
+     "layer": "craft"
+    },
+    {
+     "t": "逐条处置",
+     "role": "R",
+     "via": "mechanism:MM-09",
+     "layer": "craft"
+    },
+    {
+     "t": "显式豁免",
+     "role": "R",
+     "via": "mechanism:MM-09",
+     "layer": "craft"
+    },
+    {
+     "t": "词表实例冒充规则",
+     "role": "O",
+     "via": "mechanism:MM-01"
+    },
+    {
+     "t": "枚举式作用域",
+     "role": "O",
+     "via": "practice:practice"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-05",
+   "source_doc": "references/28-通用认知律.md",
+   "source_anchor": "## A2 · 触发≠消费律（Trigger ≠ Delivery ≠ Consumption）",
+   "scope": "事件钩子/上下文注入/声称层到实际层的链路",
+   "objects": [
+    "触发",
+    "送达",
+    "消费",
+    "上下文注入"
+   ],
+   "relation": "ALIGN",
+   "value": {
+    "measure": "消费层动作是否发生",
+    "domain": "三层各自达成"
+   },
+   "operator": "复合",
+   "strong_terms": [
+    {
+     "t": "触发",
+     "role": "O"
+    },
+    {
+     "t": "送达",
+     "role": "O"
+    },
+    {
+     "t": "消费",
+     "role": "O"
+    },
+    {
+     "t": "事件名映射",
+     "role": "R"
+    },
+    {
+     "t": "上下文注入",
+     "role": "R"
+    },
+    {
+     "t": "三层",
+     "role": "R"
+    },
+    {
+     "t": "静默失败",
+     "role": "V"
+    },
+    {
+     "t": "空转",
+     "role": "V"
+    },
+    {
+     "t": "状态未推进",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "直接 return",
+    "同步强一致调用",
+    "同进程内调用"
+   ],
+   "aliases": [
+    {
+     "t": "声明未消费",
+     "role": "V",
+     "via": "mechanism:MM-10"
+    },
+    {
+     "t": "消费边在场",
+     "role": "V",
+     "via": "mechanism:MM-10"
+    },
+    {
+     "t": "写在真源但没消费",
+     "role": "V",
+     "via": "mechanism:MM-10"
+    },
+    {
+     "t": "有约束机制吗",
+     "role": "R",
+     "via": "mechanism:MM-10"
+    },
+    {
+     "t": "都没有约束",
+     "role": "R",
+     "via": "mechanism:MM-10"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-06",
+   "source_doc": "references/28-通用认知律.md",
+   "source_anchor": "## A3 · 生长出口律（Growth needs an exit）",
+   "scope": "有系统性新增路径的规则/候选系统",
+   "objects": [
+    "候选",
+    "正式化",
+    "退役",
+    "条目集合"
+   ],
+   "relation": "ORDER",
+   "value": {
+    "measure": "状态迁移四通可达数",
+    "domain": "候选↔正式↔退役双向可达"
+   },
+   "operator": "循环",
+   "strong_terms": [
+    {
+     "t": "候选",
+     "role": "O"
+    },
+    {
+     "t": "正式化",
+     "role": "O"
+    },
+    {
+     "t": "退役",
+     "role": "O"
+    },
+    {
+     "t": "降格",
+     "role": "O"
+    },
+    {
+     "t": "出口",
+     "role": "R"
+    },
+    {
+     "t": "反向出口",
+     "role": "R"
+    },
+    {
+     "t": "转正入口",
+     "role": "R"
+    },
+    {
+     "t": "只增不减",
+     "role": "V"
+    },
+    {
+     "t": "状态迁移",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "人工逐条编写",
+    "带 TTL 的规则引擎"
+   ],
+   "aliases": [
+    {
+     "t": "只加不减",
+     "role": "V",
+     "via": "mechanism:MM-05"
+    },
+    {
+     "t": "轮转",
+     "role": "V",
+     "via": "mechanism:MM-05"
+    },
+    {
+     "t": "归档",
+     "role": "V",
+     "via": "mechanism:MM-05"
+    },
+    {
+     "t": "晋级退役边",
+     "role": "R",
+     "via": "mechanism:MM-11"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-07",
+   "source_doc": "references/28-通用认知律.md",
+   "source_anchor": "## M-05 复述回权威源（软件域 L1 实例 · R301 转正）",
+   "scope": "跨文档/跨轮次复述的数值、状态与汇总统计",
+   "objects": [
+    "复述值",
+    "权威源",
+    "汇总值",
+    "明细"
+   ],
+   "relation": "REFER",
+   "value": {
+    "measure": "复述值与最新实测一致性",
+    "domain": "同源同轮且汇总=明细求和"
+   },
+   "operator": "递归",
+   "strong_terms": [
+    {
+     "t": "复述",
+     "role": "O"
+    },
+    {
+     "t": "权威源",
+     "role": "O"
+    },
+    {
+     "t": "汇总值",
+     "role": "O"
+    },
+    {
+     "t": "明细",
+     "role": "O"
+    },
+    {
+     "t": "旧轮次",
+     "role": "O"
+    },
+    {
+     "t": "回权威源",
+     "role": "R"
+    },
+    {
+     "t": "回对",
+     "role": "R"
+    },
+    {
+     "t": "最新实测",
+     "role": "V"
+    },
+    {
+     "t": "沿用",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "同源同轮生成",
+    "站点静态常量"
+   ],
+   "aliases": [
+    {
+     "t": "两源漂移",
+     "role": "V",
+     "via": "mechanism:MM-13"
+    },
+    {
+     "t": "声称与明细",
+     "role": "O",
+     "via": "mechanism:MM-13"
+    },
+    {
+     "t": "派生与手填互证",
+     "role": "R",
+     "via": "mechanism:MM-13"
+    },
+    {
+     "t": "契约实现双源",
+     "role": "R",
+     "via": "mechanism:MM-13"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-08",
+   "source_doc": "references/28-通用认知律.md",
+   "source_anchor": "## A6 · 余量律（Report headroom, not just threshold compliance）",
+   "scope": "带阈值/预算/上限且越线非立即中断的系统",
+   "objects": [
+    "阈值",
+    "当前值",
+    "预算",
+    "上限"
+   ],
+   "relation": "ORDER",
+   "value": {
+    "measure": "距失效的余量",
+    "domain": "贴边≠达标有余"
+   },
+   "operator": "复合",
+   "strong_terms": [
+    {
+     "t": "阈值",
+     "role": "O"
+    },
+    {
+     "t": "预算",
+     "role": "O"
+    },
+    {
+     "t": "上限",
+     "role": "O"
+    },
+    {
+     "t": "余量",
+     "role": "V"
+    },
+    {
+     "t": "headroom",
+     "role": "V"
+    },
+    {
+     "t": "贴边",
+     "role": "V"
+    },
+    {
+     "t": "距失效",
+     "role": "V"
+    },
+    {
+     "t": "渐变",
+     "role": "R"
+    },
+    {
+     "t": "越线",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "越线即中断",
+    "宿主硬杀"
+   ],
+   "aliases": [
+    {
+     "t": "余量告急",
+     "role": "V",
+     "via": "mechanism:MM-02"
+    },
+    {
+     "t": "载荷超限",
+     "role": "V",
+     "via": "mechanism:MM-02"
+    },
+    {
+     "t": "预算",
+     "role": "O",
+     "via": "mechanism:MM-02"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-09",
+   "source_doc": "references/28-通用认知律.md",
+   "source_anchor": "## A7 · 反馈执行器律（Detector needs an actuator）",
+   "scope": "系统写自己、有限容量、检测告警后须有执行动作的结构",
+   "objects": [
+    "检测器",
+    "执行器",
+    "容器",
+    "治理动作"
+   ],
+   "relation": "CONSERVE",
+   "value": {
+    "measure": "净增长率是否可控",
+    "domain": "守恒、幂等、可回滚"
+   },
+   "operator": "循环",
+   "strong_terms": [
+    {
+     "t": "检测器",
+     "role": "O"
+    },
+    {
+     "t": "执行器",
+     "role": "O"
+    },
+    {
+     "t": "治理动作",
+     "role": "O"
+    },
+    {
+     "t": "负反馈",
+     "role": "R"
+    },
+    {
+     "t": "自指写入",
+     "role": "R"
+    },
+    {
+     "t": "越治越涨",
+     "role": "V"
+    },
+    {
+     "t": "净增长率",
+     "role": "V"
+    },
+    {
+     "t": "守恒",
+     "role": "V"
+    },
+    {
+     "t": "幂等",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "外部强制清理",
+    "托管日志轮转"
+   ],
+   "aliases": [
+    {
+     "t": "越治越涨",
+     "role": "V",
+     "via": "mechanism:MM-14"
+    },
+    {
+     "t": "迁出未迁入",
+     "role": "V",
+     "via": "mechanism:MM-14"
+    },
+    {
+     "t": "声明未执行",
+     "role": "V",
+     "via": "mechanism:MM-10"
+    },
+    {
+     "t": "落位消费对账",
+     "role": "R",
+     "via": "mechanism:MM-10"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-10",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "source_anchor": "### M1 判据物理量须对齐缺陷物理量",
+   "scope": "门禁判据 C 与其声称防的缺陷类 D",
+   "objects": [
+    "判据量",
+    "缺陷量",
+    "物理量"
+   ],
+   "relation": "ALIGN",
+   "value": {
+    "measure": "判据量与缺陷量同量纲或明确映射",
+    "domain": "对齐/错位"
+   },
+   "operator": "递归",
+   "strong_terms": [
+    {
+     "t": "判据量",
+     "role": "O"
+    },
+    {
+     "t": "缺陷量",
+     "role": "O"
+    },
+    {
+     "t": "物理量",
+     "role": "O"
+    },
+    {
+     "t": "覆盖率",
+     "role": "O"
+    },
+    {
+     "t": "量纲",
+     "role": "R"
+    },
+    {
+     "t": "可比",
+     "role": "R"
+    },
+    {
+     "t": "明确映射",
+     "role": "R"
+    },
+    {
+     "t": "对齐",
+     "role": "R"
+    },
+    {
+     "t": "错位",
+     "role": "V"
+    },
+    {
+     "t": "量纲不可比",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "判据量=coverage 且缺陷量=语义理解",
+    "仅增加单元测试数量"
+   ],
+   "aliases": [
+    {
+     "t": "射程外通过",
+     "role": "V",
+     "via": "mechanism:MM-06",
+     "layer": "craft"
+    },
+    {
+     "t": "作用域漏报",
+     "role": "V",
+     "via": "mechanism:MM-06"
+    },
+    {
+     "t": "前置条件排除缺陷形态",
+     "role": "R",
+     "via": "mechanism:MM-06"
+    },
+    {
+     "t": "判据的判据",
+     "role": "O",
+     "via": "mechanism:MM-08"
+    },
+    {
+     "t": "判据自检",
+     "role": "R",
+     "via": "mechanism:MM-08"
+    },
+    {
+     "t": "判据作用域",
+     "role": "R",
+     "via": "mechanism:MM-06"
+    },
+    {
+     "t": "分区取证",
+     "role": "R",
+     "via": "practice:H-0638"
+    },
+    {
+     "t": "作用域错配",
+     "role": "V",
+     "via": "practice:H-0638"
+    },
+    {
+     "t": "局部外推全局",
+     "role": "V",
+     "via": "practice:H-0638"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-11",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "source_anchor": "### M2 派生与创作显式分离",
+   "scope": "存在单一真相源 S 与由其派生的产物 A",
+   "objects": [
+    "真相源",
+    "生成文件",
+    "产物",
+    "schema"
+   ],
+   "relation": "REFER",
+   "value": {
+    "measure": "产物是否由源派生且无手改",
+    "domain": "generated-by 可解析 ∧ 比对通过"
+   },
+   "operator": "递归",
+   "strong_terms": [
+    {
+     "t": "真相源",
+     "role": "O"
+    },
+    {
+     "t": "生成文件",
+     "role": "O"
+    },
+    {
+     "t": "产物",
+     "role": "O"
+    },
+    {
+     "t": "schema",
+     "role": "O"
+    },
+    {
+     "t": "generated-by",
+     "role": "R"
+    },
+    {
+     "t": "派生",
+     "role": "R"
+    },
+    {
+     "t": "回流到",
+     "role": "R"
+    },
+    {
+     "t": "手改",
+     "role": "V"
+    },
+    {
+     "t": "重新生成",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "手写 JSON 配置文件",
+    "无真相源"
+   ],
+   "aliases": [
+    {
+     "t": "派生层手改",
+     "role": "V",
+     "via": "mechanism:MM-04"
+    },
+    {
+     "t": "两份真相",
+     "role": "V",
+     "via": "mechanism:MM-04"
+    },
+    {
+     "t": "重复维护",
+     "role": "V",
+     "via": "mechanism:MM-04"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-12",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "source_anchor": "### M3 反馈回流产生层",
+   "scope": "生产/测试/评审缺陷与其应回流的目标层",
+   "objects": [
+    "生产缺陷",
+    "测试失败",
+    "评审意见",
+    "产生层"
+   ],
+   "relation": "REFER",
+   "value": {
+    "measure": "F→T 链接是否指向产生层",
+    "domain": "链接存在 ∧ 目标非产物补丁"
+   },
+   "operator": "循环",
+   "strong_terms": [
+    {
+     "t": "生产缺陷",
+     "role": "O"
+    },
+    {
+     "t": "测试失败",
+     "role": "O"
+    },
+    {
+     "t": "评审意见",
+     "role": "O"
+    },
+    {
+     "t": "产生层",
+     "role": "O"
+    },
+    {
+     "t": "产物层",
+     "role": "O"
+    },
+    {
+     "t": "回流",
+     "role": "R"
+    },
+    {
+     "t": "前馈",
+     "role": "R"
+    },
+    {
+     "t": "反馈",
+     "role": "R"
+    },
+    {
+     "t": "打补丁",
+     "role": "V"
+    },
+    {
+     "t": "契约版本",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "仅在产物层加 if",
+    "判据未更新"
+   ],
+   "aliases": [
+    {
+     "t": "入口归因",
+     "role": "R",
+     "via": "mechanism:MM-12"
+    },
+    {
+     "t": "产生处判定",
+     "role": "R",
+     "via": "mechanism:MM-12"
+    },
+    {
+     "t": "落盘前置",
+     "role": "R",
+     "via": "mechanism:MM-12"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-13",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "source_anchor": "### M4 边际人力趋零",
+   "scope": "判据上线后同类缺陷复发的人工投入统计",
+   "objects": [
+    "判据",
+    "同类缺陷",
+    "逐实例人工 review"
+   ],
+   "relation": "JUDGE",
+   "value": {
+    "measure": "复发时人工投入 H",
+    "domain": "H 趋零"
+   },
+   "operator": "复合",
+   "strong_terms": [
+    {
+     "t": "判据",
+     "role": "O"
+    },
+    {
+     "t": "同类缺陷",
+     "role": "O"
+    },
+    {
+     "t": "逐实例",
+     "role": "O"
+    },
+    {
+     "t": "门禁",
+     "role": "R",
+     "layer": "craft"
+    },
+    {
+     "t": "控制机制",
+     "role": "R"
+    },
+    {
+     "t": "边际人力",
+     "role": "V"
+    },
+    {
+     "t": "复发",
+     "role": "V"
+    },
+    {
+     "t": "人肉核对",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "每次都要人肉核对清单",
+    "逐实例人工 review"
+   ],
+   "aliases": [
+    {
+     "t": "方法论未显性化",
+     "role": "V",
+     "via": "mechanism:MM-16"
+    },
+    {
+     "t": "复盘怎么写的",
+     "role": "V",
+     "via": "mechanism:MM-16"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-14",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "source_anchor": "### M5 准入门槛",
+   "scope": "候选判据上线前的合法样本基线",
+   "objects": [
+    "候选判据",
+    "合法样本",
+    "分母"
+   ],
+   "relation": "JUDGE",
+   "value": {
+    "measure": "已标注样本合法率",
+    "domain": ">50% 否决"
+   },
+   "operator": "复合",
+   "strong_terms": [
+    {
+     "t": "候选判据",
+     "role": "O"
+    },
+    {
+     "t": "合法样本",
+     "role": "O"
+    },
+    {
+     "t": "分母",
+     "role": "O"
+    },
+    {
+     "t": "判据三件套",
+     "role": "O"
+    },
+    {
+     "t": "门槛",
+     "role": "R"
+    },
+    {
+     "t": "基线",
+     "role": "R"
+    },
+    {
+     "t": "合法率",
+     "role": "V"
+    },
+    {
+     "t": "误报",
+     "role": "V"
+    },
+    {
+     "t": "否决",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "纯编号清单句混入分母",
+    "未标注样本"
+   ],
+   "aliases": [
+    {
+     "t": "分母对全集",
+     "role": "O",
+     "via": "mechanism:MM-09",
+     "layer": "craft"
+    },
+    {
+     "t": "逐条处置",
+     "role": "R",
+     "via": "mechanism:MM-09",
+     "layer": "craft"
+    },
+    {
+     "t": "显式豁免",
+     "role": "R",
+     "via": "mechanism:MM-09",
+     "layer": "craft"
+    },
+    {
+     "t": "自证",
+     "role": "R",
+     "via": "mechanism:MM-08"
+    },
+    {
+     "t": "正例",
+     "role": "O",
+     "via": "practice:H-0665"
+    },
+    {
+     "t": "负例",
+     "role": "V",
+     "via": "practice:H-0665"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-15",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "source_anchor": "### M6 fail-closed 不伪装",
+   "scope": "CI/门禁执行与其状态映射",
+   "objects": [
+    "执行失败",
+    "空词表",
+    "空规则",
+    "退出码"
+   ],
+   "relation": "JUDGE",
+   "value": {
+    "measure": "失败→红的映射",
+    "domain": "空规则=未启用"
+   },
+   "operator": "递归",
+   "strong_terms": [
+    {
+     "t": "执行失败",
+     "role": "O"
+    },
+    {
+     "t": "空词表",
+     "role": "O"
+    },
+    {
+     "t": "空规则",
+     "role": "O"
+    },
+    {
+     "t": "退出码",
+     "role": "O"
+    },
+    {
+     "t": "标绿",
+     "role": "R"
+    },
+    {
+     "t": "降级",
+     "role": "R"
+    },
+    {
+     "t": "fail-closed",
+     "role": "R"
+    },
+    {
+     "t": "待判",
+     "role": "V",
+     "layer": "craft"
+    },
+    {
+     "t": "已启用",
+     "role": "V"
+    },
+    {
+     "t": "假证",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "业务语义置信不足",
+    "域边界"
+   ],
+   "aliases": [
+    {
+     "t": "判据自证",
+     "role": "R",
+     "via": "mechanism:MM-08"
+    },
+    {
+     "t": "清单陈旧",
+     "role": "O",
+     "via": "mechanism:MM-08"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-16",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "source_anchor": "### M7 PASS ≠ 完备",
+   "scope": "一次门禁/CI 全绿结论与交付签收",
+   "objects": [
+    "全绿",
+    "用户签收",
+    "待判"
+   ],
+   "relation": "JUDGE",
+   "value": {
+    "measure": "待判清零且签收存在",
+    "domain": "通过≠可交付"
+   },
+   "operator": "复合",
+   "strong_terms": [
+    {
+     "t": "全绿",
+     "role": "O"
+    },
+    {
+     "t": "签收",
+     "role": "O"
+    },
+    {
+     "t": "待判",
+     "role": "O",
+     "layer": "craft"
+    },
+    {
+     "t": "门禁",
+     "role": "O",
+     "layer": "craft"
+    },
+    {
+     "t": "可交付",
+     "role": "R"
+    },
+    {
+     "t": "完备",
+     "role": "R"
+    },
+    {
+     "t": "清零",
+     "role": "V"
+    },
+    {
+     "t": "未签收",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "业务判断的不确定性",
+    "已定义判据通过但未签收"
+   ],
+   "aliases": [
+    {
+     "t": "全绿但交付不合格",
+     "role": "V",
+     "via": "mechanism:MM-06"
+    },
+    {
+     "t": "射程外通过",
+     "role": "V",
+     "via": "mechanism:MM-06",
+     "layer": "craft"
+    }
+   ]
+  },
+  {
+   "id": "R-RULE-17",
+   "source_doc": "references/28-通用认知律.md",
+   "source_anchor": "## A11 · 裁定受认知约束律（Ruling binds to cognition, not to rank）",
+   "scope": "会改变既有口径的人或助手裁定",
+   "objects": [
+    "裁定",
+    "basis",
+    "认知 id"
+   ],
+   "relation": "REFER",
+   "value": {
+    "measure": "basis 指向被改认知且带 revisit_if",
+    "domain": "可证伪"
+   },
+   "operator": "递归",
+   "strong_terms": [
+    {
+     "t": "裁定",
+     "role": "O"
+    },
+    {
+     "t": "basis",
+     "role": "O"
+    },
+    {
+     "t": "位阶",
+     "role": "O"
+    },
+    {
+     "t": "可证伪",
+     "role": "R"
+    },
+    {
+     "t": "认知冲突",
+     "role": "R"
+    },
+    {
+     "t": "偏离",
+     "role": "V"
+    },
+    {
+     "t": "复审",
+     "role": "V"
+    },
+    {
+     "t": "revisit_if",
+     "role": "V"
+    }
+   ],
+   "negative_terms": [
+    "我觉得这样对",
+    "无先例放行"
+   ]
+  },
+  {
+   "id": "R-RULE-03",
+   "source_doc": "archive/.rules.json",
+   "source_anchor": "R-RULE-03",
+   "relation": "ALIGN",
+   "operator": "遍历",
+   "strong_terms": [
+    {
+     "t": "重复承载",
+     "role": "O"
+    },
+    {
+     "t": "同一角色",
+     "role": "O"
+    },
+    {
+     "t": "换说法",
+     "role": "V"
+    },
+    {
+     "t": "事实实体",
+     "role": "R"
+    },
+    {
+     "t": "字面",
+     "role": "V"
+    },
+    {
+     "t": "误报",
+     "role": "V"
+    }
+   ],
+   "aliases": [],
+   "negative_terms": [
+    "数据去重",
+    "重复提交"
+   ],
+   "note": "R45：从 .rules.json 的 law 字段补签名；此前 17 条律中唯 R01/R02/R03 无签名"
+  }
+ ],
+ "merged": {
+  "R-RULE-01": {
+   "into": "R-RULE-10",
+   "at": "R45",
+   "by": "author:R45",
+   "why": "「同一物理量换合法载体结论必须不变」是「判据量与缺陷量同量纲可比」的必要条件：量若随载体变，就说明测的是载体布局而非物理量。语义上是 R10 的子条件，独立成律会造成同族两条律抢命中。",
+   "evidence": "R-RULE-01.law 原文 vs R-RULE-10 predicate；两者共享「物理量/载体/不变」量纲，R10 已含「载体」强特征",
+   "disposition": "保留 .rules.json 条目（append-only），语义并入 R10；不再独立参与对齐"
+  },
+  "R-RULE-02": {
+   "into": "R-RULE-16",
+   "at": "R45",
+   "by": "author:R45",
+   "why": "「扫描对象集合须等于声称全集，射程外只报通过等于漏报」正是 M7「PASS≠完备」的射程维度：G 全绿但射程外未覆盖即不得称完备。",
+   "evidence": "R-RULE-02.law 原文与 R-RULE-16 predicate『G 全绿 ∧ S 存在 ∧ 待判=0』同构；R16 已有「射程外/未覆盖」泛词",
+   "disposition": "保留条目，语义并入 R16；不再独立参与对齐"
+  }
+ },
+ "merge_note": "物理条数不在本文件减少（.rules.json 为 append-only 权威）；语义有效律数 17→15，由 merged 指针可机检。",
+ "craft_note": "layer=craft：来自 MM 手法层的共享词，被多条律复制进签名（R45 实测 6 词中 5 词可在 MM 找到出处）。标注为观测面；槽位冲突由 R44 role_disambiguation 消融，不在此改计算。"
+}

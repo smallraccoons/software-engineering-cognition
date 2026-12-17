@@ -1,0 +1,85 @@
+{
+ "schema": 1,
+ "version": "R305",
+ "why": "4 套处置体系矛盾消融（R305）：不是简单归并——对象不同（告警/观测读数/认知条目/错误类型）；粒度/适用性各异；同义状态词冲突逐条消歧。",
+ "systems": [
+  {
+   "id": "warn-disposition",
+   "file": "archive/.warn-disposition.json",
+   "consumer": "cognition_gate check_warn_disposition / lattice",
+   "object": "WARN 告警（门禁报出的告警文本）",
+   "granularity": "一条告警（match 文本）",
+   "states": "closed(带证据) / obs(观测面不判红) / waived(owner+due+action) / debt(欠账 owner+due+action)",
+   "适用": "告警的有去向——不放着不管"
+  },
+  {
+   "id": "obs-disposition",
+   "file": "archive/.obs-disposition.json",
+   "consumer": "obs_disposition.py / check_obs_disposition",
+   "object": "观测读数（dep_observe 观测率/meta 盲区等指标值）",
+   "granularity": "一个观测名",
+   "states": "active / accept / resolve / waive / close",
+   "适用": "观测读数的生命周期（只增不减=空转）"
+  },
+  {
+   "id": "error-traverse-disposition",
+   "file": "archive/.error-traverse-disposition.json",
+   "consumer": "error_traverse.py / check_error_traverse",
+   "object": "错误类型（A-E 五类根因）",
+   "granularity": "一个错误类型",
+   "states": "复用 cogledger 7 态（landed/waived/open/retired）",
+   "适用": "错误类型的防复发/挂账"
+  },
+  {
+   "id": "cogledger-STATES",
+   "file": "archive/.criteria-index.json (cogledger 台账)",
+   "consumer": "cogledger.py / check_cogledger",
+   "object": "认知条目（H-#### 等）",
+   "granularity": "一个认知条目",
+   "states": "baseline / open / adjudicated / landed / verified / waived / retired",
+   "适用": "认知条目的落位/退役生命周期（带 due + 六判据）"
+  }
+ ],
+ "conflicts": [
+  {
+   "word": "waived",
+   "systems": [
+    "warn-disposition",
+    "cogledger",
+    "obs-disposition"
+   ],
+   "verdict": "同义一致（挂账带期限+owner）→ 统一为 waived"
+  },
+  {
+   "word": "closed",
+   "systems": [
+    "warn-disposition",
+    "obs-disposition"
+   ],
+   "verdict": "closed≈landed 但不等义：warn 的 closed=已关（带证据）≠ cogledger 的 landed=落位；**保留各自语境词，不硬归并**"
+  },
+  {
+   "word": "obs",
+   "systems": [
+    "warn-disposition(class值)",
+    "obs-disposition(对象名)"
+   ],
+   "verdict": "同名不同指（class 值 vs 对象名）→ 需消歧；不改名（历史账本）"
+  },
+  {
+   "word": "debt",
+   "systems": [
+    "warn-disposition"
+   ],
+   "verdict": "专语（欠账）→ cogledger 无对应，保留"
+  },
+  {
+   "word": "active",
+   "systems": [
+    "obs-disposition"
+   ],
+   "verdict": "观测有效 ≠ cogledger open → 保留"
+  }
+ ],
+ "conclusion": "4 套按**对象**分层（告警/观测读数/错误类型/认知条目）不可简单归并；**同义状态词**（waived）统一、**同名异指**（obs）消歧、**近似不等义**（closed vs landed）保留各自语境。粒度：告警=文本匹配 / 观测=观测名 / 错误类型=类型 / 认知条目=条目。"
+}

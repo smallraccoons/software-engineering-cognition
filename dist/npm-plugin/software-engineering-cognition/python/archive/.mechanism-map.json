@@ -143,7 +143,10 @@
    },
    "members": [
     "check_generated_block",
-    "check_neg_forms"
+    "check_neg_forms",
+    "check_operator_adopt",
+    "check_criterion_synth",
+    "check_self_outputs"
    ],
    "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口）",
    "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
@@ -211,7 +214,8 @@
     "射程外通过",
     "全绿但交付不合格",
     "前置条件排除缺陷形态",
-    "作用域漏报"
+    "作用域漏报",
+    "判据作用域"
    ],
    "solutions": [
     {
@@ -234,14 +238,16 @@
     "cogledger.py#check_scope",
     "check_cell_gap_queue",
     "check_scope_split",
-    "target_audit.py#check_target_selfproof"
+    "target_audit.py#check_target_selfproof",
+    "check_dimension_map"
    ],
    "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口） +R161：解析根须等于载体归属根——与 check_scope 同属 R-RULE-02（射程＝作用域的全集）",
    "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "cell_declared": [
     "CRITERION",
     "COVER"
-   ]
+   ],
+   "alias_by": "R43：射程声明族别名，供认知对齐器把判据作用域反射回 M1 量纲对齐律"
   },
   {
    "id": "MM-07",
@@ -271,13 +277,24 @@
    },
    "members": [
     "check_mechanism_map",
-    "check_naming_lint"
+    "check_naming_lint",
+    "check_meta_domain",
+    "check_gate_sections"
    ],
    "members_by": "author:R159（按 desc 是否描述该机制判定；不足不硬凑，缺即报缺口） +R160：族名是检索键——与 check_mechanism_map 同族（五要素/别名集/迁移边界）",
    "cell_by": "derived:R238（cell 由 members 派生，禁手填）",
    "cell_declared": [
     "FACT",
     "ALIGN"
+   ],
+   "member_moves": [
+    {
+     "member": "check_gate_sections",
+     "from": "MM-08",
+     "to": "MM-07",
+     "why": "gate_sections=大文件分区导航（格坐标检索同族：检索/定位）",
+     "by": "author:R291"
+    }
    ]
   },
   {
@@ -327,9 +344,13 @@
     "check_origin",
     "check_silence_and_fail_open",
     "check_legacy_coverage",
-    "check_motif_carrier"
+    "check_motif_carrier",
+    "check_lattice",
+    "check_operator_mine",
+    "check_members_basis",
+    "check_collision_selftest"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R306 碰撞自证体检位：对账逻辑本身的回归可检测性（R166 同构——声称自证的机制须 gate 跑其 --selftest；族属自证 [M7,A2]）",
    "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
   },
   {
@@ -352,7 +373,12 @@
     "差额须解释",
     "台账完备性",
     "漏记",
-    "账实不符"
+    "账实不符",
+    "逐条处置",
+    "显式豁免",
+    "全量对账台账",
+    "抽样裁剪",
+    "源域到目标域"
    ],
    "transfer": {
     "可迁移": "任何覆盖率声称都可对账三步：分母是否等于全集、差额是否每条有解释、解释是否可机检。",
@@ -372,7 +398,12 @@
     "check_growth_ledger",
     "cogledger.py#check_layers",
     "index_audit.py#check_cross_project_reflow",
-    "target_audit.py#check_target_contract"
+    "target_audit.py#check_target_contract",
+    "check_cognition_ablation",
+    "check_cognition_graph",
+    "check_meta_distill",
+    "check_counter_map",
+    "check_remaining_work"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
    "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
@@ -398,7 +429,17 @@
     "未使用登记",
     "执行载体",
     "域交付替代",
-    "只吸收认知未替执行"
+    "只吸收认知未替执行",
+    "声明未执行",
+    "写在真源但没消费",
+    "有约束机制吗",
+    "都没有约束",
+    "收束未知",
+    "具象化未知",
+    "把未知变队列",
+    "停在人判边界",
+    "抗拒未知",
+    "未知转可执行"
    ],
    "transfer": {
     "可迁移": "任何『声明-消费』结构都能判：声明侧有指针不等于消费侧有读取；须在消费侧找到可执行读取点，且能指出消费后行为有何差异。",
@@ -429,9 +470,12 @@
     "check_landing_link",
     "check_closure_domains",
     "check_gap_injection_hard",
-    "cogledger.py#check_consumption"
+    "cogledger.py#check_consumption",
+    "check_cognition_metabolism",
+    "check_obs_disposition"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R184 四域交付替代：声明的认知无执行载体，正是消费守卫缺陷 +R184 四域替代（declared→consumed）"
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R184 四域交付替代：声明的认知无执行载体，正是消费守卫缺陷 +R184 四域替代（declared→consumed）",
+   "alias_by": "R42 meta_gap扫出R41认知『收束未知具象化』检索heuristic0命中；该认知与MM-10『声明未执行/只吸收认知未替执行』语义同构（停在人判边界＝声明未兑现为队列），补别名非造族（check_cell_gap_queue/check_gap_injection_hard已为该族成员）"
   },
   {
    "id": "MM-11",
@@ -451,7 +495,12 @@
     "状态边闭合",
     "边两端在场",
     "晋级退役边",
-    "越界迁移"
+    "越界迁移",
+    "迁移机制闭环",
+    "迁移没把握住",
+    "重复犯错",
+    "凭记忆抽样裁剪",
+    "迁移对账"
    ],
    "transfer": {
     "可迁移": "任何状态机/生命周期都能判：边的两端可解析、进入该边有 feeder、边被违反时有检测位。三件缺一即边是装饰。",
@@ -574,10 +623,23 @@
     "check_semantic_drift",
     "cogledger.py#check_cross",
     "ledger_append.py#check_numbers",
-    "check_skill_distribution"
+    "check_skill_distribution",
+    "check_joint_audit",
+    "check_ast_op_sem",
+    "check_self_health",
+    "check_dep_observe"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R160：源与派生两侧哈希对账——MM-13 在分发层的落地（此前 verify 只测目标端一侧）",
-   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词",
+   "member_moves": [
+    {
+     "member": "check_dep_observe",
+     "from": "MM-08",
+     "to": "MM-13",
+     "why": "dep_observe=静态/运行时双表征互证（与双表征互证同构）",
+     "by": "author:R291"
+    }
+   ]
   },
   {
    "id": "MM-14",
@@ -622,7 +684,8 @@
     "check_capacity_governance",
     "check_reduce_audit",
     "check_specimens",
-    "cogledger.py#check_source_scope"
+    "cogledger.py#check_source_scope",
+    "check_human_bandwidth"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
    "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
@@ -665,14 +728,279 @@
    },
    "members": [
     "check_family_cap",
-    "check_family_exclusive"
+    "check_family_exclusive",
+    "check_family_split",
+    "check_scale_redline"
    ],
    "members_by": "author:R239（补两条真判据：纵向族过胖 / 横向族边界糊）",
    "cell_by": "derived:R159（cell 由 members 的 criteria.cell 派生，禁手填——手填必与实现漂移，实测 7 族中 6 族不符）",
    "cell_declared": [
     "CRITERION",
     "CONTAIN"
+   ],
+   "member_moves": [
+    {
+     "member": "check_scale_redline",
+     "from": "MM-08",
+     "to": "MM-01",
+     "why": "规模红线=规模上限类（与家族上限同机理：超限处置），非自指体检",
+     "by": "author:R291"
+    }
    ]
+  },
+  {
+   "id": "MM-15",
+   "family": "读者分层交付",
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "cell_declared": [
+    "OBJ",
+    "REFER"
+   ],
+   "cell_by": "retrieval_axis: 症状词(OBJ)×机制归位(REFER)检索轴坐标；成员在域外，cell 不由本插件判据派生",
+   "problem": "内容合格但口吻/脚手架错配读者；作者自检语言侵入呈报层；用户逐段点名才发现",
+   "aliases": [
+    "双稿分层",
+    "生产稿与呈报稿",
+    "呈报稿口吻",
+    "排版粗糙",
+    "口吻错配",
+    "非决策信息",
+    "用户逐段提醒",
+    "交付件净化",
+    "免责声明不该放",
+    "标题首行缩进",
+    "页首被缩进",
+    "标题缩进",
+    "封面",
+    "行距",
+    "markdown残留",
+    "是否要封面",
+    "段落行距约束"
+   ],
+   "transfer": {
+    "可迁移": "任何交付物按读者分层时：创作源唯一+交付件净化+执行点不可绕过；过程信息在创作层合法、交付层是缺陷",
+    "不可迁移": "具体读者（经营层/评审/公众）与其净化词表按项目定，不照搬"
+   },
+   "solutions": [
+    {
+     "where": "bid-tech-proposal/references/deliverable_rules.json",
+     "what": "非正文信息归零判据唯一真源+不可绕过执行点+负例回归",
+     "mech": "消减(净化)"
+    },
+    {
+     "where": "本项目 deliverable_rules.json + deliverable_sanitize.py",
+     "what": "判据JSON真源零正则副本；实扫生产稿154处/呈报稿0处证明区分力",
+     "mech": "消减(净化)"
+    },
+    {
+     "where": "本项目 docx_layout_rules.json + layout_audit.py",
+     "what": "排版物理量=落盘后Word是否按预期渲染；读回docx实测六判据+负例自证",
+     "mech": "对齐(落盘)"
+    },
+    {
+     "where": "scripts/meta_survey.py#check_meta_survey",
+     "what": "元机制普查地图从实体派生（registry/mechanism-map/criteria-index），非手写清单；过期判 WARN",
+     "mech": "对齐(归因)"
+    }
+   ],
+   "members": [
+    "meta_survey.py#check_meta_survey"
+   ],
+   "members_by": "cross_domain_retrieval_only: 实现为域外项目产物(deliverable_sanitize.py/layout_audit.py/build_docx.py)，非本插件 .criteria-index 判据；显式零成员避免悬空造假（第35轮修） +R49：元机制普查地图从实体派生（registry/mechanism-map/criteria-index），非手写——地图即面向读者的派生产物，地图过期/缺失会被 check_meta_survey 判 WARN；成员用登记键 meta_survey.py#check_meta_survey"
+  },
+  {
+   "id": "MM-16",
+   "family": "方法论逆向归因",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "cell_declared": [
+    "FACT",
+    "ALIGN"
+   ],
+   "cell_by": "retrieval_axis: 症状词(FACT)×机制归位(ALIGN)检索轴坐标；成员在域外，cell 不由本插件判据派生",
+   "problem": "用户追问「立意怎么提的/为什么用这个技能/以前有没有类似实践」＝方法论未显性化；临时手写一次是补丁",
+   "aliases": [
+    "立意拔高",
+    "立意怎么提的",
+    "参照系跃迁",
+    "方法论未显性化",
+    "以前写过一个实践",
+    "你为什么不记得技能",
+    "用户提醒才找到",
+    "为什么没考虑到",
+    "述",
+    "复盘怎么写的",
+    "自我反馈机制",
+    "产物思维链",
+    "认知聚类",
+    "skill共享",
+    "问题解读组织技能",
+    "有效组织已有技能",
+    "快速认知聚类"
+   ],
+   "transfer": {
+    "可迁移": "把「述」立为逆向归因操作（产物D→创作C→取向O）；每次跃迁说清换了什么参照系，禁空话「拔高了立意」；追问计数即skill空白探针",
+    "不可迁移": "四层模板内容（南宁中试基地实例）只作样例不照搬；E1成熟度未跨项目证实，不得声称可信"
+   },
+   "solutions": [
+    {
+     "where": "proposal-first-draft/references/narrate.md",
+     "what": "「述」操作四层模板（立意/骨架/血肉/衔接）+可复述性门禁+防呆；判据：每次跃迁说清换了什么参照系",
+     "mech": "对齐(归因)"
+    },
+    {
+     "where": "proposal-first-draft/SKILL.md §五操作",
+     "what": "述=逆向归因，与写正向派生方向相反，不可由写自动产生；补一次汇报是补丁，立操作才是根因修复",
+     "mech": "分层(方向)"
+    },
+    {
+     "where": "本项目 .workbuddy/memory/2026-12-14.md",
+     "what": "多轮「用户提醒才复用既有认知」根因=检索边未接，非无能力；已登记为在场依赖",
+     "mech": "入口(触发)"
+    }
+   ],
+   "members": [],
+   "members_by": "cross_domain_retrieval_only: 实现为域外产物(narrate.md/narrate_gate.py/narrate_prompt_counter.py)，非本插件判据；显式零成员避免悬空造假（第35轮修）"
+  },
+  {
+   "id": "MM-17",
+   "family": "补正覆盖",
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "cell_declared": [
+    "LEDGER",
+    "COVER"
+   ],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "append-only 要求历史块原文不可改，但历史块缺陷又必须闭环；二者看似冲突，实则插件早有第三通路：不改原块、追加显式补正块/指针覆盖原块缺陷（Xn-E、superseded_by、归档冷存指针）。缺该机制的检索登记时，遇到历史块缺陷会误判成只能改写历史或容量轮转 MANUAL，制造虚假冲突与永久挂账。",
+   "aliases": [
+    "补正块",
+    "显式覆盖",
+    "补正覆盖",
+    "Xn-E补正",
+    "superseded_by",
+    "历史块缺陷合法闭环",
+    "不改原块追加补正",
+    "append-only缺陷闭环",
+    "归档指针覆盖",
+    "合法闭环"
+   ],
+   "transfer": {
+    "可迁移": "凡『历史不可变 × 缺陷必闭环』的追加式系统（账本/裁定表/JR/代码提交），都可用『原文不动 + 追加显式补正 + 补正自身通过全部结构校验 + 显式指向原块』消融，无需改写历史或人工容量轮转。",
+    "不可迁移": "补正块的结构（token/三问/归因四类）依载体形态而定；补正块真伪仍须人判，机制只保证结构与指针可机检，不替人作答内容。"
+   },
+   "solutions": [
+    {
+     "where": "本插件 contradictions Xn-E",
+     "what": "归因越界的历史块追加 Xn-E 补正条目，原块不改",
+     "mech": "显式覆盖"
+    },
+    {
+     "where": "本插件 rulings RV6 superseded_by",
+     "what": "被推翻裁定 state=superseded 必填指向新裁定 id",
+     "mech": "显式覆盖"
+    },
+    {
+     "where": "本插件 JR 归档指针+冷存校验",
+     "what": "暖层留短指针，冷存原文经(编号,字节)唯一定位并全 token 校验",
+     "mech": "显式覆盖"
+    },
+    {
+     "where": "本插件 JR-158-E（R38）",
+     "what": "JR 缺 token 历史块追加 -E 补正块，自身结构齐全+显式指向原块",
+     "mech": "显式覆盖"
+    }
+   ],
+   "members": [
+    "check_joint_reviews",
+    "ledger_append.py#check_jr_blocks"
+   ],
+   "members_by": "author:R39（只收语义同构且非 infra 的『历史块显式覆盖』判据：JR 三问覆盖 + JR 补正写入口；check_contradictions 自称 infra 与 member 互斥，故不收）"
+  },
+  {
+   "id": "MM-18",
+   "family": "坐标口径声明",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "cell_declared": [
+    "CRITERION",
+    "REFER"
+   ],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "对齐前不声明域与角色/关系/算子的坐标口径，同一词在不同律里落不同槽，外域认知套插件律，造成大面积 abstain 或以假命中凑数。",
+   "aliases": [
+    "坐标口径",
+    "选格律",
+    "投影基准",
+    "口径先行",
+    "坐标选取标准"
+   ],
+   "transfer": {
+    "可迁移": "凡先选投影再匹配的检索/审计系统，坐标口径必须先于匹配可复算声明；归一化必须带出处且限定律射程。",
+    "不可迁移": "具体同义词表与域信号依赖本插件的 14 条律与宿主实践，换域须重新登记，不得整表照搬。"
+   },
+   "solutions": [
+    {
+     "where": "本插件 semantic_alignment#project",
+     "what": "先声明域/角色/关系/算子坐标，再按 J 投影；同词按语境消歧，关系/算子同坐标才注入",
+     "mech": "MM-18(1)"
+    }
+   ],
+   "members": [
+    "meta_gap.py#check_meta_gap",
+    "semantic_alignment.py#check_coordinate_authority"
+   ],
+   "members_by": "author:R44（两条真实执行器：元机制缺失扫描 + 坐标权威源体检，不足不硬凑）"
+  },
+  {
+   "id": "MM-19",
+   "family": "问题发现探针",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "cell_declared": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "cell_by": "author:R300",
+   "problem": "问题发现是被动的（级联=修A暴露B / 记错=用户追问才知 / 后靠=JR未收敛写下轮）；没有把『发现』提前的批量探针",
+   "aliases": [
+    "三类问题",
+    "级联/记错/后靠",
+    "问题发现探针",
+    "批量找出任务",
+    "meta_probe"
+   ],
+   "transfer": {
+    "可迁移": "凡有『修A暴露B』的依赖链 / 『断言无源』的结论 / 『上轮欠账』的清单，都可建批量探针提前发现",
+    "不可迁移": "具体探针读的账本结构（dep-observe/growth-ledger/joint-reviews）依赖本插件"
+   },
+   "solutions": [
+    {
+     "where": "scripts/meta_probe.py + gate check_meta_probe",
+     "what": "级联影响面(dep-observe 反查)/记错(强推测断言)/后靠(JR未收敛未驱动) 三探针",
+     "mech": "MM-19"
+    }
+   ],
+   "members": [
+    "check_meta_probe",
+    "check_round_closure",
+    "check_threshold_basis",
+    "check_error_traverse",
+    "check_user_actions",
+    "check_disposition_matrix"
+   ],
+   "members_by": "author:R300"
   }
  ],
  "used_cells": {
@@ -699,6 +1027,8 @@
   {
    "at": "R239",
    "change": "MM-01 由 0 成员补到 2 条真判据（check_family_cap / check_family_exclusive）。R238 曾试图退役该族，触发跨域召回回归后撤销；本轮改为补实现，因为本仓确实缺「族规模」这一判据量"
-  }
+  },
+  "R35 修 MM-15/16 悬空成员：跨域族显式零成员、空格坐标，保留别名检索；非造假填判据id",
+  "R35 修 MM-15/16 悬空成员：跨域族显式零成员、空格坐标，保留别名检索；非造假填判据id"
  ]
 }

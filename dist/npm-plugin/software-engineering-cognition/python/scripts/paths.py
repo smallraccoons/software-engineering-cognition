@@ -69,6 +69,10 @@ ENGINE_ARCHIVE_ASSETS = (
     # 读取器已写、资产未入册），故改为按角色判定：凡被判据读取且不含项目数据的，
     # 一律属引擎。
     ".family-method-map.json",
+    # R290：规模红线 XFAIL 白名单。被判据读取且不含项目数据（是规则不是数据）→
+    # 按本清单判据「被判据读取且不含项目数据，一律属引擎」归引擎；缺了它新宿主上
+    # check_scale_redline 会报「超硬线无白名单」（隔离副本实测）。
+    ".scale-waivers.json",
     # R179：治理裁定表。缺了它，判据仍能跑，但「为什么这样定 / 什么时候该推翻」
     # 没有载体——换人接手时只能重裁。故属引擎（同 .gate-spec.json 的归属判据：
     # 换成空，裁定史即归零）。
@@ -94,6 +98,27 @@ ENGINE_ARCHIVE_ASSETS = (
     # 「新增引擎资产忘了登记清单」这是第三次，故此处按同一判据登记：
     # 被判据读取且不含项目数据 → 属引擎。
     ".round-collisions-waived.json",
+    # R43：养律的权威律清单与结构化认知签名。缺了它们，PKA 隔离副本上
+    # law_cultivation / semantic_alignment 的源对账即 FileNotFoundError，
+    # 养律在新宿主上退化成"判据在场但律源不可核"（同 R239/R247 三次前科）。
+    ".law-cultivation-map.json",
+    ".law-semantic-map.json",
+    # R44：坐标口径权威源（域信号/角色消歧/关系同义/算子线索/粒度规则）。
+    # semantic_alignment 在归一化前必读；缺了它，PKA 隔离副本会把 R44 救回的
+    # 4 条强证据重新判成 abstain（机制在、坐标不在＝在场依赖复发）。
+    ".coordinate-authority.json",
+    # R45：律的可判否三问权威源（结构通道 struct_align 唯一判据源）。
+    # 缺了它，换域投影在新宿主整体 fail-closed（返回 falsifier_unavailable），
+    # 所有外域认知退回 abstain。
+    ".law-falsifier-map.json",
+    # R44：候选律预留与批量复核在 PKA 隔离副本也必须可读；否则坐标源
+    # 因「处置账不在包里」fail-closed 成整批缺口（R43 三次前科同型）。
+    "governance/cognitive-alignment-disposition-R44.json",
+    "governance/candidate-law-r301-R44.json",
+    "governance/cultivation-bulk-review-R44.json",
+    "governance/cultivation-bulk-review-R43.json",
+    # R45：132 条剩余 pending 的逐条处置账（含律归并与 craft 层词账）。
+    "governance/cognitive-alignment-disposition-R45.json",
     # R247（JR-152「scope_of 与载荷 9 处口径冲突」收口，实测收敛至 2 处）：
     # .method-index.json 被 cognition_topology 当方法→判据拓扑输入读取，
     # 换成空则 MT/拓扑纵轴失效；与 .criteria-index.json 同级，属引擎。

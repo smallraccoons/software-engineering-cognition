@@ -1,0 +1,1214 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "判据合成候选：矩阵 (对象×关系×量子) 的空位（由语料枚举，非手写）",
+ "n_criteria": 127,
+ "grid": 280,
+ "filled": 20,
+ "candidates": [
+  {
+   "name": "criterion:CRITERION×JUDGE×existence",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "quantum": "existence",
+   "gain": 40,
+   "why": "CRITERION×JUDGE 有 41 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_generalized_mechanisms",
+    "check_self_awareness",
+    "check_gap_injection_hard",
+    "check_mu_nu",
+    "check_silence_and_fail_open"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×CONTAIN×conserve",
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "quantum": "conserve",
+   "gain": 18,
+   "why": "CRITERION×CONTAIN 有 19 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_metacognitions",
+    "check_process_gates",
+    "check_status_axis",
+    "check_role_guard",
+    "check_cognition_ledger"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×CONTAIN×existence",
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "quantum": "existence",
+   "gain": 18,
+   "why": "CRITERION×CONTAIN 有 19 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_metacognitions",
+    "check_process_gates",
+    "check_status_axis",
+    "check_role_guard",
+    "check_cognition_ledger"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×REFER×conserve",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "quantum": "conserve",
+   "gain": 12,
+   "why": "CRITERION×REFER 有 13 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_general_layer",
+    "check_signal_consumption",
+    "index_audit.py#check_landing_consume",
+    "index_audit.py#check_cross_project_reflow",
+    "check_landing_link"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×REFER×coverage",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "quantum": "coverage",
+   "gain": 12,
+   "why": "CRITERION×REFER 有 13 条判据但无 coverage 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_general_layer",
+    "check_signal_consumption",
+    "index_audit.py#check_landing_consume",
+    "index_audit.py#check_cross_project_reflow",
+    "check_landing_link"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×REFER×existence",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "quantum": "existence",
+   "gain": 12,
+   "why": "CRITERION×REFER 有 13 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_general_layer",
+    "check_signal_consumption",
+    "index_audit.py#check_landing_consume",
+    "index_audit.py#check_cross_project_reflow",
+    "check_landing_link"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×ALIGN×coverage",
+   "cell": [
+    "CRITERION",
+    "ALIGN"
+   ],
+   "quantum": "coverage",
+   "gain": 9,
+   "why": "CRITERION×ALIGN 有 10 条判据但无 coverage 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_semantic_drift",
+    "cogledger.py#check_cross",
+    "index_audit.py#check_domain_meta_ratio",
+    "check_generated_block",
+    "check_family_members"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×ALIGN×existence",
+   "cell": [
+    "CRITERION",
+    "ALIGN"
+   ],
+   "quantum": "existence",
+   "gain": 9,
+   "why": "CRITERION×ALIGN 有 10 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_semantic_drift",
+    "cogledger.py#check_cross",
+    "index_audit.py#check_domain_meta_ratio",
+    "check_generated_block",
+    "check_family_members"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×COVER×conserve",
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "quantum": "conserve",
+   "gain": 7,
+   "why": "LEDGER×COVER 有 8 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_joint_reviews",
+    "check_contradictions",
+    "check_growth_escalation",
+    "check_growth_ledger",
+    "check_audit_log"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×COVER×consume",
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "quantum": "consume",
+   "gain": 7,
+   "why": "LEDGER×COVER 有 8 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_joint_reviews",
+    "check_contradictions",
+    "check_growth_escalation",
+    "check_growth_ledger",
+    "check_audit_log"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×COVER×existence",
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "quantum": "existence",
+   "gain": 7,
+   "why": "LEDGER×COVER 有 8 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_joint_reviews",
+    "check_contradictions",
+    "check_growth_escalation",
+    "check_growth_ledger",
+    "check_audit_log"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×COVER×conserve",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "quantum": "conserve",
+   "gain": 4,
+   "why": "CRITERION×COVER 有 5 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×COVER×consume",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "quantum": "consume",
+   "gain": 4,
+   "why": "CRITERION×COVER 有 5 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×COVER×existence",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "quantum": "existence",
+   "gain": 4,
+   "why": "CRITERION×COVER 有 5 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "cogledger.py#check_layers",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "check_source_coverage",
+    "target_audit.py#check_target_selfproof"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×CONTAIN×conserve",
+   "cell": [
+    "LEDGER",
+    "CONTAIN"
+   ],
+   "quantum": "conserve",
+   "gain": 3,
+   "why": "LEDGER×CONTAIN 有 4 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_intake_carrier",
+    "ledger_append.py#check_attribution",
+    "check_write_points",
+    "ledger_paths.py#check_ledger_class"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×CONTAIN×existence",
+   "cell": [
+    "LEDGER",
+    "CONTAIN"
+   ],
+   "quantum": "existence",
+   "gain": 3,
+   "why": "LEDGER×CONTAIN 有 4 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_intake_carrier",
+    "ledger_append.py#check_attribution",
+    "check_write_points",
+    "ledger_paths.py#check_ledger_class"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:OBJ×REFER×coverage",
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "quantum": "coverage",
+   "gain": 3,
+   "why": "OBJ×REFER 有 4 条判据但无 coverage 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_promoted_principles",
+    "check_state",
+    "check_a4_self_audit",
+    "check_closure_domains"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:OBJ×REFER×existence",
+   "cell": [
+    "OBJ",
+    "REFER"
+   ],
+   "quantum": "existence",
+   "gain": 3,
+   "why": "OBJ×REFER 有 4 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_promoted_principles",
+    "check_state",
+    "check_a4_self_audit",
+    "check_closure_domains"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×CONTAIN×conserve",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "conserve",
+   "gain": 2,
+   "why": "ARTIFACT×CONTAIN 有 3 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "port_audit.py#check_port",
+    "check_mcp_dispatch",
+    "check_layout_hygiene"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×CONTAIN×consume",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "consume",
+   "gain": 2,
+   "why": "ARTIFACT×CONTAIN 有 3 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "port_audit.py#check_port",
+    "check_mcp_dispatch",
+    "check_layout_hygiene"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×CONTAIN×coverage",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "coverage",
+   "gain": 2,
+   "why": "ARTIFACT×CONTAIN 有 3 条判据但无 coverage 类判据（该格量子类缺席）",
+   "evidence": [
+    "port_audit.py#check_port",
+    "check_mcp_dispatch",
+    "check_layout_hygiene"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×CONTAIN×existence",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "existence",
+   "gain": 2,
+   "why": "ARTIFACT×CONTAIN 有 3 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "port_audit.py#check_port",
+    "check_mcp_dispatch",
+    "check_layout_hygiene"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CAPACITY×CONSERVE×consume",
+   "cell": [
+    "CAPACITY",
+    "CONSERVE"
+   ],
+   "quantum": "consume",
+   "gain": 2,
+   "why": "CAPACITY×CONSERVE 有 3 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_capacity_governance",
+    "check_reduce_audit",
+    "check_capacity_rate"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CAPACITY×CONSERVE×coverage",
+   "cell": [
+    "CAPACITY",
+    "CONSERVE"
+   ],
+   "quantum": "coverage",
+   "gain": 2,
+   "why": "CAPACITY×CONSERVE 有 3 条判据但无 coverage 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_capacity_governance",
+    "check_reduce_audit",
+    "check_capacity_rate"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CAPACITY×CONSERVE×existence",
+   "cell": [
+    "CAPACITY",
+    "CONSERVE"
+   ],
+   "quantum": "existence",
+   "gain": 2,
+   "why": "CAPACITY×CONSERVE 有 3 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_capacity_governance",
+    "check_reduce_audit",
+    "check_capacity_rate"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CAPACITY×CONSERVE×structure",
+   "cell": [
+    "CAPACITY",
+    "CONSERVE"
+   ],
+   "quantum": "structure",
+   "gain": 2,
+   "why": "CAPACITY×CONSERVE 有 3 条判据但无 structure 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_capacity_governance",
+    "check_reduce_audit",
+    "check_capacity_rate"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×CONSERVE×consume",
+   "cell": [
+    "CRITERION",
+    "CONSERVE"
+   ],
+   "quantum": "consume",
+   "gain": 2,
+   "why": "CRITERION×CONSERVE 有 3 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_skill_exit_conservation",
+    "check_specimens",
+    "cogledger.py#check_source_scope"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×CONSERVE×coverage",
+   "cell": [
+    "CRITERION",
+    "CONSERVE"
+   ],
+   "quantum": "coverage",
+   "gain": 2,
+   "why": "CRITERION×CONSERVE 有 3 条判据但无 coverage 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_skill_exit_conservation",
+    "check_specimens",
+    "cogledger.py#check_source_scope"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:CRITERION×CONSERVE×existence",
+   "cell": [
+    "CRITERION",
+    "CONSERVE"
+   ],
+   "quantum": "existence",
+   "gain": 2,
+   "why": "CRITERION×CONSERVE 有 3 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_skill_exit_conservation",
+    "check_specimens",
+    "cogledger.py#check_source_scope"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ALLOC×ALIGN×structure",
+   "cell": [
+    "ALLOC",
+    "ALIGN"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ALLOC×ALIGN 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:ALLOC×CONSERVE×structure",
+   "cell": [
+    "ALLOC",
+    "CONSERVE"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ALLOC×CONSERVE 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:ALLOC×CONTAIN×structure",
+   "cell": [
+    "ALLOC",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ALLOC×CONTAIN 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:ALLOC×COVER×structure",
+   "cell": [
+    "ALLOC",
+    "COVER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ALLOC×COVER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:ALLOC×ORDER×structure",
+   "cell": [
+    "ALLOC",
+    "ORDER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ALLOC×ORDER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:ALLOC×REFER×structure",
+   "cell": [
+    "ALLOC",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ALLOC×REFER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×ALIGN×conserve",
+   "cell": [
+    "ARTIFACT",
+    "ALIGN"
+   ],
+   "quantum": "conserve",
+   "gain": 1,
+   "why": "ARTIFACT×ALIGN 有 2 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "target_audit.py#check_target_contract",
+    "check_docnum"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×ALIGN×consume",
+   "cell": [
+    "ARTIFACT",
+    "ALIGN"
+   ],
+   "quantum": "consume",
+   "gain": 1,
+   "why": "ARTIFACT×ALIGN 有 2 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "target_audit.py#check_target_contract",
+    "check_docnum"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×ALIGN×existence",
+   "cell": [
+    "ARTIFACT",
+    "ALIGN"
+   ],
+   "quantum": "existence",
+   "gain": 1,
+   "why": "ARTIFACT×ALIGN 有 2 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "target_audit.py#check_target_contract",
+    "check_docnum"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×ALIGN×structure",
+   "cell": [
+    "ARTIFACT",
+    "ALIGN"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "ARTIFACT×ALIGN 有 2 条判据但无 structure 类判据（该格量子类缺席）",
+   "evidence": [
+    "target_audit.py#check_target_contract",
+    "check_docnum"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×CONSERVE×structure",
+   "cell": [
+    "ARTIFACT",
+    "CONSERVE"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ARTIFACT×CONSERVE 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×JUDGE×structure",
+   "cell": [
+    "ARTIFACT",
+    "JUDGE"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ARTIFACT×JUDGE 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×ORDER×structure",
+   "cell": [
+    "ARTIFACT",
+    "ORDER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ARTIFACT×ORDER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×REFER×structure",
+   "cell": [
+    "ARTIFACT",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：ARTIFACT×REFER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:CAPACITY×CONTAIN×structure",
+   "cell": [
+    "CAPACITY",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：CAPACITY×CONTAIN 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:CAPACITY×COVER×structure",
+   "cell": [
+    "CAPACITY",
+    "COVER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：CAPACITY×COVER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:CAPACITY×ORDER×structure",
+   "cell": [
+    "CAPACITY",
+    "ORDER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：CAPACITY×ORDER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:CAPACITY×REFER×structure",
+   "cell": [
+    "CAPACITY",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：CAPACITY×REFER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:CRITERION×ORDER×structure",
+   "cell": [
+    "CRITERION",
+    "ORDER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：CRITERION×ORDER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:FACT×ALIGN×conserve",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "quantum": "conserve",
+   "gain": 1,
+   "why": "FACT×ALIGN 有 2 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_mechanism_map",
+    "check_naming_lint"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:FACT×ALIGN×consume",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "quantum": "consume",
+   "gain": 1,
+   "why": "FACT×ALIGN 有 2 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_mechanism_map",
+    "check_naming_lint"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:FACT×ALIGN×existence",
+   "cell": [
+    "FACT",
+    "ALIGN"
+   ],
+   "quantum": "existence",
+   "gain": 1,
+   "why": "FACT×ALIGN 有 2 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_mechanism_map",
+    "check_naming_lint"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:FACT×CONSERVE×structure",
+   "cell": [
+    "FACT",
+    "CONSERVE"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：FACT×CONSERVE 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:FACT×CONTAIN×structure",
+   "cell": [
+    "FACT",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：FACT×CONTAIN 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:FACT×COVER×structure",
+   "cell": [
+    "FACT",
+    "COVER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：FACT×COVER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:FACT×JUDGE×structure",
+   "cell": [
+    "FACT",
+    "JUDGE"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：FACT×JUDGE 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:FACT×ORDER×structure",
+   "cell": [
+    "FACT",
+    "ORDER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：FACT×ORDER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:FACT×REFER×structure",
+   "cell": [
+    "FACT",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：FACT×REFER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:LEDGER×ALIGN×conserve",
+   "cell": [
+    "LEDGER",
+    "ALIGN"
+   ],
+   "quantum": "conserve",
+   "gain": 1,
+   "why": "LEDGER×ALIGN 有 2 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "ledger_append.py#check_numbers",
+    "check_origin"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×ALIGN×consume",
+   "cell": [
+    "LEDGER",
+    "ALIGN"
+   ],
+   "quantum": "consume",
+   "gain": 1,
+   "why": "LEDGER×ALIGN 有 2 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "ledger_append.py#check_numbers",
+    "check_origin"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×ALIGN×existence",
+   "cell": [
+    "LEDGER",
+    "ALIGN"
+   ],
+   "quantum": "existence",
+   "gain": 1,
+   "why": "LEDGER×ALIGN 有 2 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "ledger_append.py#check_numbers",
+    "check_origin"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×CONSERVE×structure",
+   "cell": [
+    "LEDGER",
+    "CONSERVE"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：LEDGER×CONSERVE 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:LEDGER×JUDGE×conserve",
+   "cell": [
+    "LEDGER",
+    "JUDGE"
+   ],
+   "quantum": "conserve",
+   "gain": 1,
+   "why": "LEDGER×JUDGE 有 2 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_review_carrier",
+    "method_index.py#check_methods"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×JUDGE×consume",
+   "cell": [
+    "LEDGER",
+    "JUDGE"
+   ],
+   "quantum": "consume",
+   "gain": 1,
+   "why": "LEDGER×JUDGE 有 2 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_review_carrier",
+    "method_index.py#check_methods"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×JUDGE×coverage",
+   "cell": [
+    "LEDGER",
+    "JUDGE"
+   ],
+   "quantum": "coverage",
+   "gain": 1,
+   "why": "LEDGER×JUDGE 有 2 条判据但无 coverage 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_review_carrier",
+    "method_index.py#check_methods"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×JUDGE×existence",
+   "cell": [
+    "LEDGER",
+    "JUDGE"
+   ],
+   "quantum": "existence",
+   "gain": 1,
+   "why": "LEDGER×JUDGE 有 2 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_review_carrier",
+    "method_index.py#check_methods"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×ORDER×structure",
+   "cell": [
+    "LEDGER",
+    "ORDER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：LEDGER×ORDER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:LEDGER×REFER×structure",
+   "cell": [
+    "LEDGER",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：LEDGER×REFER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:OBJ×ALIGN×structure",
+   "cell": [
+    "OBJ",
+    "ALIGN"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：OBJ×ALIGN 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:OBJ×CONSERVE×structure",
+   "cell": [
+    "OBJ",
+    "CONSERVE"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：OBJ×CONSERVE 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:OBJ×CONTAIN×structure",
+   "cell": [
+    "OBJ",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：OBJ×CONTAIN 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:OBJ×COVER×structure",
+   "cell": [
+    "OBJ",
+    "COVER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：OBJ×COVER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:OBJ×JUDGE×conserve",
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "quantum": "conserve",
+   "gain": 1,
+   "why": "OBJ×JUDGE 有 2 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_transition_edges",
+    "check_retirement_edges"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:OBJ×JUDGE×consume",
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "quantum": "consume",
+   "gain": 1,
+   "why": "OBJ×JUDGE 有 2 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_transition_edges",
+    "check_retirement_edges"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:OBJ×JUDGE×coverage",
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "quantum": "coverage",
+   "gain": 1,
+   "why": "OBJ×JUDGE 有 2 条判据但无 coverage 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_transition_edges",
+    "check_retirement_edges"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:OBJ×JUDGE×existence",
+   "cell": [
+    "OBJ",
+    "JUDGE"
+   ],
+   "quantum": "existence",
+   "gain": 1,
+   "why": "OBJ×JUDGE 有 2 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "check_transition_edges",
+    "check_retirement_edges"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:OBJ×ORDER×structure",
+   "cell": [
+    "OBJ",
+    "ORDER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：OBJ×ORDER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:SIGNOFF×ALIGN×structure",
+   "cell": [
+    "SIGNOFF",
+    "ALIGN"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：SIGNOFF×ALIGN 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:SIGNOFF×CONSERVE×structure",
+   "cell": [
+    "SIGNOFF",
+    "CONSERVE"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：SIGNOFF×CONSERVE 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:SIGNOFF×CONTAIN×structure",
+   "cell": [
+    "SIGNOFF",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：SIGNOFF×CONTAIN 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:SIGNOFF×COVER×structure",
+   "cell": [
+    "SIGNOFF",
+    "COVER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：SIGNOFF×COVER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:SIGNOFF×JUDGE×structure",
+   "cell": [
+    "SIGNOFF",
+    "JUDGE"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：SIGNOFF×JUDGE 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:SIGNOFF×ORDER×structure",
+   "cell": [
+    "SIGNOFF",
+    "ORDER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：SIGNOFF×ORDER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  },
+  {
+   "name": "criterion:SIGNOFF×REFER×structure",
+   "cell": [
+    "SIGNOFF",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "gain": 1,
+   "why": "格局面空缺：SIGNOFF×REFER 无任何判据（该格的语义未判）",
+   "evidence": [],
+   "kind": "cell_gap"
+  }
+ ],
+ "stats": {
+  "n": 83,
+  "cell_gap": 36,
+  "quantum_gap": 47
+ },
+ "src_hash": "4dbe230a74c6fdd4"
+}

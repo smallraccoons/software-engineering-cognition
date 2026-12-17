@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "why": "R291 规模红线 XFAIL 白名单（游戏域 R359：不阻断 CI，拆一项移一项自动转正；阈值 1000/2000 按世界依据）",
+ "waivers": {
+  "scripts/cognition_gate.py": {
+   "lines": 6597,
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "split_plan": "按机制族分区→拆出 check_* 判据库（gate_sections 已有 16 分区地图作导航）；先拆 2-3 个低耦合族验证",
+   "why_waived": "超硬线 2000 但拆=共享 helper（_mod/_P）；入 XFAIL 不阻断，按 split_plan 拆一项移一项"
+  },
+  "scripts/harvest.py": {
+   "lines": 1791,
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "split_plan": "待评估（软线）"
+  },
+  "scripts/write_points.py": {
+   "lines": 1356,
+   "owner": "assistant",
+   "due": "2027-06-30",
+   "split_plan": "待评估（软线 1000–2000 之间；先观察，超硬线前拆）",
+   "why_waived": "超软线 1000（世界标准线）未达硬线 2000——入 XFAIL 白名单并跟踪"
+  }
+ }
+}

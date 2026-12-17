@@ -1,0 +1,347 @@
+{
+ "schema": "redemption-map-v1",
+ "built_at": "2026-12-14 18:27",
+ "authority": {
+  "fam": "archive/.family-method-map.json + archive/.method-index.json + method_index.family_grades()",
+  "C": "archive/.game-migration-map.json#decisions[decision=increment]",
+  "resolve": "cogledger.resolve（落位解析唯一实现）"
+ },
+ "due": "2027-06-30",
+ "families": {
+  "fam:判据形态": {
+   "kind": "rule",
+   "grade": "ratified",
+   "methods": [
+    "M1",
+    "A1"
+   ],
+   "anchors": [
+    "references/44-SKILL载荷下沉存档.md#M1",
+    "references/28-通用认知律.md#A1"
+   ],
+   "why": "M1：判据的量不是缺陷的量（覆盖率≠语义正确）；A1：以枚举名单实现守卫，名单内样本全绿而名单外穿透。判据形态族的缺陷正是「判据本身写错了形态」，两条律各管一半（量错位 / 名单穿透）。"
+  },
+  "fam:自证": {
+   "kind": "rule",
+   "grade": "ratified",
+   "methods": [
+    "M7",
+    "A2"
+   ],
+   "anchors": [
+    "references/44-SKILL载荷下沉存档.md#M7",
+    "references/28-通用认知律.md#A2"
+   ],
+   "why": "M7：完备性不可自证，全绿只证明已定义判据通过；A2：「模拟测试全绿」是触发层证据，不等于送达与消费，自证族大量样本属此类。"
+  },
+  "fam:作用域": {
+   "kind": "rule",
+   "grade": "ratified",
+   "methods": [
+    "A1",
+    "J"
+   ],
+   "anchors": [
+    "references/28-通用认知律.md#A1",
+    "references/45-最小问题基J与六套定义投影表.md#三、坐标变换"
+   ],
+   "why": "A1：判据物理量须是「实际全集被覆盖」，不是「名单内元素被正确处理」；J：作用域须可判否，枚举式作用域答不出「不满足前提」。"
+  },
+  "fam:派生": {
+   "kind": "rule",
+   "grade": "ratified",
+   "methods": [
+    "M2",
+    "M3"
+   ],
+   "anchors": [
+    "references/44-SKILL载荷下沉存档.md#M2",
+    "references/44-SKILL载荷下沉存档.md#M3"
+   ],
+   "why": "M2：派生与创作显式分离，派生件不得手改；M3：缺陷须回流产生层，不在产物层打补丁。派生族缺陷即这两条被违反（手改派生件 / 回流失效）。"
+  },
+  "fam:口径": {
+   "kind": "rule",
+   "grade": "ratified",
+   "methods": [
+    "M-05",
+    "M1"
+   ],
+   "anchors": [
+    "references/44-SKILL载荷下沉存档.md#M-05",
+    "references/44-SKILL载荷下沉存档.md#M1"
+   ],
+   "why": "M-05：复述值须回权威源最新实测，汇总数对明细求和；M1：同一概念两个口径即量错位。"
+  },
+  "fam:载体": {
+   "kind": "rule",
+   "grade": "ratified",
+   "methods": [
+    "A2",
+    "A7"
+   ],
+   "anchors": [
+    "references/28-通用认知律.md#A2",
+    "references/28-通用认知律.md#A7"
+   ],
+   "why": "A2：声明有而载体无＝送达层缺失（触发≠送达≠消费）；A7：只有检测器无执行器时，检测信号不形成负反馈。"
+  },
+  "fam:在场": {
+   "kind": "rule",
+   "grade": "ratified",
+   "methods": [
+    "M4",
+    "A7"
+   ],
+   "anchors": [
+    "references/44-SKILL载荷下沉存档.md#M4",
+    "references/28-通用认知律.md#A7"
+   ],
+   "why": "M4：边际人力趋零，可靠性须来自控制机制而非逐实例盯人；A7：执行器须与检测器分离且换人可复现。在场族缺陷即「正确性依赖某特定人在场」。"
+  },
+  "fam:名词": {
+   "kind": "waive",
+   "grade": "unmapped",
+   "methods": [],
+   "anchors": [],
+   "why": "名词族是术语命名与词义漂移，现有 16 条律中无一条以「命名/词形」为生成机制。强行映射到 J 或 M-05 都属凑数——J 管的是坐标变换（同对象不同定义域），M-05 管的是复述值回源，都不是命名形态。\n\nR174 处置（不再列为待裁定）：**承认该族不在方法论覆盖范围，只作分类用**。理由是第一性的：族是现象、律是机制，一个现象若找不到生成机制，要么是它由多条律共同作用（则映射到多条会失去区分力），要么它根本不是缺陷（是分类噪声）。为了覆盖率 9/9 而造一条「命名律」，等于把现象冒充机制——那是造假达标。故覆盖率的目标不是 100%，而是「已映射族的条目加权覆盖」+ 「未映射族有明确理由」。"
+  },
+  "fam:未归类": {
+   "kind": "waive",
+   "grade": "unmapped",
+   "methods": [],
+   "anchors": [],
+   "why": "「未归类」是分类器未命中的兜底桶，不是缺陷形态族；对它做映射等于把「我不知道」当成「属于某机制」。处置方向是提高分类器覆盖率，不是给它挂律。"
+  }
+ },
+ "c_keys": {
+  "C59": {
+   "kind": "increment",
+   "entry": "H-0553",
+   "family": "未归类",
+   "why": "『认知守门人自身也要验』不与任一既有律重合：本插件有自证（selftest 必含负例）这条实践，但无独立律名为它；可作为元门禁律的候选",
+   "target": null,
+   "plan": {
+    "rule_name": "元门禁自验律",
+    "quantum": "判据量=守门层自身是否被独立验证（验证非激活文件不算验守门人）",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  },
+  "C62": {
+   "kind": "increment",
+   "entry": "H-0554",
+   "family": "未归类",
+   "why": "陈旧缓存是隐性回滚：本插件无此律。派生缓存键须含源内容哈希，属跨域可迁移的派生层纪律",
+   "target": null,
+   "plan": {
+    "rule_name": "派生缓存回滚律",
+    "quantum": "判据量=修复后稍后复坏是否命中下游陈旧缓存；缓存键须含源内容哈希",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  },
+  "C64": {
+   "kind": "increment",
+   "entry": "H-0555",
+   "family": "未归类",
+   "why": "工具链膨胀是案例修复化石层：以『工具链行数 vs 产品代码行数』为物理量，本插件无",
+   "target": null,
+   "plan": {
+    "rule_name": "工具链膨胀律",
+    "quantum": "判据量=工具链行数/产品代码行数比值超阈值即红",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  },
+  "C65": {
+   "kind": "increment",
+   "entry": "H-0556",
+   "family": "判据形态",
+   "why": "业务物理量须声明式定义（只有 clamp 不算定义）：与 M1 相邻但不同——M1 管判据与缺陷同维，这条管『量本身有没有定义』",
+   "target": null,
+   "plan": {
+    "rule_name": "声明式量定义律",
+    "quantum": "判据量=业务物理量是否有声明式定义（仅 clamp 不算定义）",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  },
+  "C66": {
+   "kind": "increment",
+   "entry": "H-0557",
+   "family": "载体",
+   "why": "载体同构律：确定性契约是否用概率载体承载，本插件无对应律",
+   "target": null,
+   "plan": {
+    "rule_name": "载体同构律",
+    "quantum": "判据量=确定性契约是否被概率载体承载（同构性）",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  },
+  "C67": {
+   "kind": "increment",
+   "entry": "H-0558",
+   "family": "未归类",
+   "why": "规则是数据不是代码（结构相同只规则不同⇒规则应外提），本插件无对应律",
+   "target": null,
+   "plan": {
+    "rule_name": "规则数据化律",
+    "quantum": "判据量=结构相同仅规则不同时，规则是否外提为数据",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  },
+  "C68": {
+   "kind": "increment",
+   "entry": "H-0559",
+   "family": "未归类",
+   "why": "覆盖率问题要从结构解决（覆盖率低是否因每条都要手写造数），本插件仅有现象记录，无律",
+   "target": null,
+   "plan": {
+    "rule_name": "结构化覆盖率律",
+    "quantum": "判据量=覆盖率低是否源于每例手写造数；须从结构解决",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  },
+  "C69": {
+   "kind": "increment",
+   "entry": "H-0560",
+   "family": "未归类",
+   "why": "『没有定义』有两种（真空缺 vs 散落别处，后者更危险），本插件无对应律",
+   "target": null,
+   "plan": {
+    "rule_name": "定义缺失二分律",
+    "quantum": "判据量=区分真空缺与散落别处（后者更危险）",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  },
+  "C70": {
+   "kind": "increment",
+   "entry": "H-0561",
+   "family": "未归类",
+   "why": "聚合必须有歧义标注（定义能否被唯一上游确定），本插件无对应律",
+   "target": null,
+   "plan": {
+    "rule_name": "聚合歧义标注律",
+    "quantum": "判据量=聚合结果能否被唯一上游确定；不能则须标歧义",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  },
+  "C29": {
+   "kind": "increment",
+   "entry": "H-0552",
+   "family": "未归类",
+   "why": "交付素材三证+缓存破除（A索引/B时序/C同源/D存活）：四证结构跨域成立，本插件的 PKA 体检只覆盖其中一部分，缺『时序』与『存活』两项",
+   "target": null,
+   "plan": {
+    "rule_name": "交付四证律",
+    "quantum": "判据量=交付物是否同时具备 索引/时序/同源/存活 四证；缺任一即红",
+    "status": "planned",
+    "due": "2027-06-30",
+    "note": "RUL-003裁定increment；本插件无对应律。本计划给出判据量，待建判据后按 rule_redemption --build-map 重兑"
+   }
+  }
+ },
+ "_why": "映射从权威裁定源派生，执行器只消费不猜；unmapped 族只能 waive，C 键无目标载体则留 pending 并如实报数（R177/R174/R178）。",
+ "plan_tasklist": {
+  "schema": "redemption-plan-v1",
+  "at": "2026-12-14 18:27",
+  "why": "兑现执行器处置后剩余10条C键为RUL-003裁定increment待建律；列明判据量使挂账可执行，非永久不处置",
+  "items": [
+   {
+    "key": "C29",
+    "id": "H-0552",
+    "rule_name": "交付四证律",
+    "quantum": "判据量=交付物是否同时具备 索引/时序/同源/存活 四证；缺任一即红",
+    "why_src": "交付素材三证+缓存破除（A索引/B时序/C同源/D存活）：四证结构跨域成立，本插件的 PKA 体检只覆盖其中一部分，缺『时序』与『存活』两项",
+    "due": "2027-06-30"
+   },
+   {
+    "key": "C59",
+    "id": "H-0553",
+    "rule_name": "元门禁自验律",
+    "quantum": "判据量=守门层自身是否被独立验证（验证非激活文件不算验守门人）",
+    "why_src": "『认知守门人自身也要验』不与任一既有律重合：本插件有自证（selftest 必含负例）这条实践，但无独立律名为它；可作为元门禁律的候选",
+    "due": "2027-06-30"
+   },
+   {
+    "key": "C62",
+    "id": "H-0554",
+    "rule_name": "派生缓存回滚律",
+    "quantum": "判据量=修复后稍后复坏是否命中下游陈旧缓存；缓存键须含源内容哈希",
+    "why_src": "陈旧缓存是隐性回滚：本插件无此律。派生缓存键须含源内容哈希，属跨域可迁移的派生层纪律",
+    "due": "2027-06-30"
+   },
+   {
+    "key": "C64",
+    "id": "H-0555",
+    "rule_name": "工具链膨胀律",
+    "quantum": "判据量=工具链行数/产品代码行数比值超阈值即红",
+    "why_src": "工具链膨胀是案例修复化石层：以『工具链行数 vs 产品代码行数』为物理量，本插件无",
+    "due": "2027-06-30"
+   },
+   {
+    "key": "C65",
+    "id": "H-0556",
+    "rule_name": "声明式量定义律",
+    "quantum": "判据量=业务物理量是否有声明式定义（仅 clamp 不算定义）",
+    "why_src": "业务物理量须声明式定义（只有 clamp 不算定义）：与 M1 相邻但不同——M1 管判据与缺陷同维，这条管『量本身有没有定义』",
+    "due": "2027-06-30"
+   },
+   {
+    "key": "C66",
+    "id": "H-0557",
+    "rule_name": "载体同构律",
+    "quantum": "判据量=确定性契约是否被概率载体承载（同构性）",
+    "why_src": "载体同构律：确定性契约是否用概率载体承载，本插件无对应律",
+    "due": "2027-06-30"
+   },
+   {
+    "key": "C67",
+    "id": "H-0558",
+    "rule_name": "规则数据化律",
+    "quantum": "判据量=结构相同仅规则不同时，规则是否外提为数据",
+    "why_src": "规则是数据不是代码（结构相同只规则不同⇒规则应外提），本插件无对应律",
+    "due": "2027-06-30"
+   },
+   {
+    "key": "C68",
+    "id": "H-0559",
+    "rule_name": "结构化覆盖率律",
+    "quantum": "判据量=覆盖率低是否源于每例手写造数；须从结构解决",
+    "why_src": "覆盖率问题要从结构解决（覆盖率低是否因每条都要手写造数），本插件仅有现象记录，无律",
+    "due": "2027-06-30"
+   },
+   {
+    "key": "C69",
+    "id": "H-0560",
+    "rule_name": "定义缺失二分律",
+    "quantum": "判据量=区分真空缺与散落别处（后者更危险）",
+    "why_src": "『没有定义』有两种（真空缺 vs 散落别处，后者更危险），本插件无对应律",
+    "due": "2027-06-30"
+   },
+   {
+    "key": "C70",
+    "id": "H-0561",
+    "rule_name": "聚合歧义标注律",
+    "quantum": "判据量=聚合结果能否被唯一上游确定；不能则须标歧义",
+    "why_src": "聚合必须有歧义标注（定义能否被唯一上游确定），本插件无对应律",
+    "due": "2027-06-30"
+   }
+  ]
+ }
+}

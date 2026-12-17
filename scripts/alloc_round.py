@@ -20,6 +20,8 @@
     python alloc_round.py --kind round --list      # 列出存活声明
     python alloc_round.py --domain bid-hainan --kind round  # 带领域列的复合索引取号
     python alloc_round.py --index                 # 查 append-only 取号注册表
+    python alloc_round.py --kind N --receipt-gap 290 \
+        --root-cause "..." --fix-reference "..." --evidence "..."  # 开缺口消耗收据
 """
 import argparse
 import json
@@ -192,6 +194,51 @@ def release(root, kind, num, width=0):
     return True
 
 
+def receipt_gap(root, kind, num, root_cause, fix_reference, evidence,
+                session="", domain=DEFAULT_DOMAIN):
+    """R306 第一性改造：缺口消耗收据（gap_receipt 事件）。
+
+    条目号前沿缺口是不可逆历史事实：台账已消耗该号，注册表却无 alloc 事件。
+    收据诚实记录「发现并处置了该分歧」——不伪造 alloc 历史（伪造即污染唯一
+    事实源），也不藏进侧册豁免（R306 用户审视：侧册豁免无结构无代价＝需求
+    黑洞；缺口完全可知，属「可判但不可消除」而非「不可知」，不配豁免旗号）。
+
+    代价结构相对豁免反转（豁免的代价必须高于第一性解决的代价）：
+    - 收据是注册表一等公民：root_cause/fix_reference/evidence 三要素强制，缺一 raise；
+    - 已 alloc 的号拒绝开收据：已注册号无需收据（防滥用）；
+    - 同 (kind,num) 重复收据拒绝：一号一收据，不变量守恒。
+    """
+    num = int(num)
+    for _name, _val in (("root_cause", root_cause), ("fix_reference", fix_reference),
+                        ("evidence", evidence)):
+        if not (_val and str(_val).strip()):
+            raise ValueError("收据三要素不齐：%s 缺失——收据的代价不得低于第一性解决的代价" % _name)
+    for ev in read_events(root):
+        if ev.get("kind") != kind:
+            continue
+        try:
+            n = int(ev.get("num"))
+        except (TypeError, ValueError):
+            continue
+        if n != num:
+            continue
+        if ev.get("event") == "alloc":
+            raise ValueError("%s-%d 注册表已有 alloc 事件，无需收据（收据专供未注册号）" % (kind, num))
+        if ev.get("event") == "gap_receipt":
+            raise ValueError("%s-%d 已有 gap_receipt，不得重复开具（一号一收据）" % (kind, num))
+    append_event(root, {
+        "event": "gap_receipt", "kind": kind, "num": num,
+        "domain": domain or DEFAULT_DOMAIN,
+        "root_cause": str(root_cause).strip(),
+        "fix_reference": str(fix_reference).strip(),
+        "evidence": str(evidence).strip(),
+        "session": session or os.environ.get("WB_SESSION_ID", ""),
+        "ts": time.time(),
+        "time": datetime.now().isoformat(timespec="seconds"),
+    })
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser(description="多会话并发轮次/编号原子分配")
     ap.add_argument("--kind", choices=sorted(KIND_PATTERNS), default="round")
@@ -203,6 +250,11 @@ def main():
     ap.add_argument("--release", type=int, help="释放指定编号的声明")
     ap.add_argument("--list", action="store_true", help="列出存活声明")
     ap.add_argument("--index", action="store_true", help="输出 append-only 取号注册表（领域+号码复合索引）")
+    ap.add_argument("--receipt-gap", type=int, metavar="NUM",
+                    help="对指定编号开缺口消耗收据（R306：条目号前沿缺口的唯一处置通道；三要素强制）")
+    ap.add_argument("--root-cause", default="", help="收据三要素①：根因（为什么会发生）")
+    ap.add_argument("--fix-reference", default="", help="收据三要素②：修复引用（哪个机制变更防再犯）")
+    ap.add_argument("--evidence", default="", help="收据三要素③：证据（可核查的实测/核查记录）")
     args = ap.parse_args()
     root = Path(args.root).resolve()
     width = KIND_PATTERNS[args.kind][2]
@@ -224,6 +276,15 @@ def main():
         ok = release(root, args.kind, args.release, width)
         print("RELEASED" if ok else "NOT_FOUND")
         return 0 if ok else 1
+    if args.receipt_gap is not None:
+        try:
+            receipt_gap(root, args.kind, args.receipt_gap, args.root_cause,
+                        args.fix_reference, args.evidence, args.session, args.domain)
+        except ValueError as e:
+            print("RECEIPT_REFUSED: %s" % e, file=sys.stderr)
+            return 2
+        print("RECEIPTED %s-%d" % (args.kind, args.receipt_gap))
+        return 0
     n, w = alloc(root, args.kind, args.ttl, args.session, args.domain)
     print("%s-%s" % (args.kind, str(n).zfill(w)) if args.kind != "round" else str(n))
     return 0

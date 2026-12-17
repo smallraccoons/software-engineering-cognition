@@ -49,8 +49,16 @@ INDEX = _pp.eng("archive", ".criteria-index.json")
 OUT = ".neg-forms.json"
 
 # 错误出口的接收者名。只认这些——「随便一个 append」不是判红。
-_SINK_ATTR = {"errors", "errs", "bad", "fails", "msgs", "problems", "viol", "err"}
+# R305：加 issues——已核查全仓 issues.append/extend 全为红语义（拒绝/违规/
+# 重号/跳号消息，ledger_append/landing_link/layer_ops），非红不判。
+# check_attribution/check_numbers 曾因 issues 不在册被误判「无红形态」。
+_SINK_ATTR = {"errors", "errs", "bad", "fails", "msgs", "problems", "viol", "err",
+              "issues"}
 _SINK_FN = {"err", "bad", "fail", "fail_", "red"}
+
+# R305：return 式判决的红判常量（判决元组首元素）。只认「已证伪」判决：
+# UNPROVEN 不计——不可证≠已证伪（M1），计入会把「未证明」冒充「已证伪」。
+_RED_VERDICTS = {"BAD", "ERROR", "FAIL", "REJECT", "REJECTED", "MISS"}
 
 
 def _srcs():
@@ -91,13 +99,85 @@ def _is_sink(call):
     return False
 
 
+def _compact(s, n=120):
+    try:
+        return " ".join(str(s).split())[:n]
+    except (AttributeError, ValueError):
+        return "?"
+
+
+def _red_const(e):
+    """表达式是否为红判常量：_RED_VERDICTS 内字符串判决，或 False。"""
+    if not isinstance(e, ast.Constant):
+        return False
+    if isinstance(e.value, str):
+        return e.value.strip().upper() in _RED_VERDICTS
+    return e.value is False
+
+
+def _return_red_forms(stmt):
+    """Return 出口承载的红形态：[(kind, guard), …]，空列表=非红出口。
+
+    R305 非实例修复：红判决不一定长在本体 sink 上，可长在 return 出口。
+    四族（此前全部被误判「无红形态/guard 说谎」）：
+      a) 判决元组常量  return ('BAD'|'ERROR'|'FAIL'|'REJECT'|'REJECTED'|'MISS', …)
+      b) 失败出口      return False, …
+      c) 反守卫族      return (not issues), … —— issues 非空即红
+      d) fail-closed 字面  return [红_msg, …], …（模块不可加载/判据不可执行即红）
+         及其 IfExp 变体  return ([] if ok else [红_msg], …) —— ok 假即红
+    透传 return（return errors, warnings, rows）**不是**形态：errors 变量可为空，
+    计入等于「凡返回 errors 变量的函数」都有红形态——判据量丢失。
+    """
+    if not isinstance(stmt, ast.Return) or stmt.value is None:
+        return []
+    v = stmt.value
+    if _red_const(v):
+        return [("verdict", "return %s" % _compact(ast.unparse(v)))]
+    elts = list(v.elts) if isinstance(v, ast.Tuple) else [v]
+    first = elts[0] if elts else None
+    if first is not None:
+        if _red_const(first):
+            return [("verdict", "return %s" % _compact(ast.unparse(v)))]
+        if isinstance(first, ast.UnaryOp) and isinstance(first.op, ast.Not):
+            op = _compact(ast.unparse(first.operand))
+            return [("verdict", "return (not %s), …：%s 非空即红" % (op, op))]
+        if isinstance(first, ast.List) and first.elts:
+            return [("verdict", "return %s" % _compact(ast.unparse(v)))]
+    # IfExp 承载判红（单独或在元组元素里）：test 假且 else 支非空即红
+    for e in ([v] if isinstance(v, ast.IfExp) else elts):
+        if (isinstance(e, ast.IfExp) and isinstance(e.orelse, ast.List)
+                and e.orelse.elts):
+            return [("cond", "IfExp：%s 假即红" % _compact(ast.unparse(e.test)))]
+    return []
+
+
+def _exc_name(h):
+    """except 子句的异常名（fail-closed 形态的隐式守卫）。"""
+    t = getattr(h, "type", None)
+    if t is None:
+        return "Exception"
+    if isinstance(t, ast.Name):
+        return t.id
+    if isinstance(t, ast.Tuple):
+        names = [x.id for x in t.elts if isinstance(x, ast.Name)]
+        if names:
+            return "/".join(names)
+    try:
+        return _compact(ast.unparse(t), 40)
+    except (AttributeError, ValueError):
+        return "Exception"
+
+
 def _has_sink(stmts, depth=3):
-    """块内是否有错误出口（下钻到 depth 层，覆盖 for/if/with/try 的嵌套）。"""
+    """块内是否有错误出口（含 return 式红判决；下钻到 depth 层，
+    覆盖 for/if/with/try 的嵌套）。"""
     if depth <= 0:
         return False
     for st in stmts:
         for sub in ast.walk(st):
             if _is_sink(sub):
+                return True
+            if isinstance(sub, ast.Return) and _return_red_forms(sub):
                 return True
         if isinstance(st, (ast.For, ast.While, ast.If, ast.With, ast.Try)):
             for blk in ("body", "orelse", "finalbody"):
@@ -121,15 +201,43 @@ def _direct_if_with_sink(stmts):
     return False
 
 
-def forms_of(node):
-    """派生出该函数的红形态。**两种**守卫形态，不能只认 if：
+def _find_elif_sink(stmts, depth=4):
+    """elif 链中第一个带红出口的 If：返回 (条件表达式, 行号)，否则 None。
 
-    - `cond`：`if <守卫>: err.append(...)` —— 红在条件成立时
-    - `nonempty`：`for x in <集合>: err.append(...)` —— 红在**集合非空**时
+    R305：`if A: …(无红出口) elif B: errors.append(…)` 的红守卫是 B——
+    既有 suppressed 纪律把 orelse 整链压掉，这类判据（check_reduce_audit）
+    形态恒空。只探「本体无红出口」的 elif（调用方保证），不动 else 裸支。
+    """
+    if depth <= 0:
+        return None
+    for st in stmts:
+        if not isinstance(st, ast.If):
+            continue
+        if _has_sink(list(st.body)):
+            try:
+                return " ".join(ast.unparse(st.test).split())[:160], int(st.lineno)
+            except (AttributeError, ValueError):
+                return "?", int(getattr(st, "lineno", 0))
+        got = _find_elif_sink(list(st.orelse), depth - 1)
+        if got:
+            return got
+    return None
+
+
+def forms_of(node):
+    """派生出该函数的红形态。守卫形态**六族**，不能只认 if：
+
+    - `cond`：`if <守卫>: err.append(...)` / `if <守卫>: return ('BAD',…)` —— 红在条件成立时
+    - `nonempty`：`for x in <集合>: err.append(...)` / `errors.extend(r[…])` —— 红在集合非空时
+    - `comp`：`errs = [ … for x in <集合> if c ]` —— 红在推导式产出非空
+    - `verdict`：return 式判决（判决元组常量/False/(not X)/fail-closed 字面/except 异常路径）
+    - `cond`（IfExp 变体）：`return ([] if ok else [红_msg], …)` —— test 假即红
 
     第二形态是被首版漏掉的一整个家族：`for x in r.get("prose") or []: errors.append(...)`
     里根本没有 `if`，判红的物理量是「集合非空」。只认 if 会把 17 条集合型判据
     误判成「guard 字段在说谎」——那是派生器自己的射程缺陷，不是判据的缺陷。
+    R305 同理：委托 gate 函数（return 式判决）与独立执行器（verdict 元组）曾被
+    整个家族漏掉，17 条 neg_example 缺口全部源于此——修派生器射程，不逐条补数据。
     """
     out, seen = [], set()
 
@@ -141,6 +249,15 @@ def forms_of(node):
                     if g not in seen:
                         seen.add(g)
                         out.append({"kind": "cond", "line": ln, "guard": g})
+                elif not suppressed:
+                    # R305：本体无红出口而 elif 链有——红守卫是 elif 条件
+                    # （外层 test 之否定是隐式守卫；「elif 」前缀标明链位）。
+                    got = _find_elif_sink(list(st.orelse))
+                    if got:
+                        g = ("elif " + got[0])[:160]
+                        if g not in seen:
+                            seen.add(g)
+                            out.append({"kind": "cond", "line": got[1], "guard": g})
                 rec(list(st.body), True)
                 rec(list(st.orelse), True)
             elif isinstance(st, (ast.For, ast.AsyncFor, ast.While)):
@@ -201,9 +318,11 @@ def forms_of(node):
             elif isinstance(st, ast.Expr) and _is_sink(st.value):
                 # 第四形态：无条件 `errors.extend([ … for x in <集合> if c ])`。
                 # 没有 if 也没有 for 语句，红在**被 extend 的集合非空**。
+                got_comp = False
                 for a in (st.value.args or []):
                     if not isinstance(a, (ast.ListComp, ast.SetComp, ast.GeneratorExp)):
                         continue
+                    got_comp = True
                     g0 = a.generators[0] if a.generators else None
                     if g0 is None:
                         continue
@@ -219,10 +338,49 @@ def forms_of(node):
                         seen.add(g)
                         out.append({"kind": "comp",
                                     "line": int(getattr(st, "lineno", 0)), "guard": g})
+                if not got_comp:
+                    # R305：裸 extend 下游结果 `errors.extend(r["errors"])` —— 透传族，
+                    # 本体无守卫，红在被扩集合非空。**只认 extend**：裸 append 仍不造形
+                    # （无条件 append 是「恒红」，没有「什么输入会红」的条件量）。
+                    f = st.value.func
+                    if isinstance(f, ast.Attribute) and f.attr == "extend":
+                        for a in (st.value.args or []):
+                            if isinstance(a, ast.List) and not a.elts:
+                                continue  # 扩空字面不判红
+                            g = ("extend(%s) 非空即红"
+                                 % _compact(ast.unparse(a)))[:160]
+                            if g not in seen:
+                                seen.add(g)
+                                out.append({"kind": "nonempty",
+                                            "line": int(getattr(st, "lineno", 0)),
+                                            "guard": g})
+                            break
+            elif isinstance(st, ast.Return) and not suppressed:
+                # R305 第六族：return 式红判决（判决元组/False/(not X)/
+                # fail-closed 字面/IfExp）。被 if 守卫的 return 走上面 If 分支
+                # （_has_sink 已探红出口），此处只发**裸**红出口，避免双计。
+                for kind, g in _return_red_forms(st):
+                    if g not in seen:
+                        seen.add(g)
+                        out.append({"kind": kind,
+                                    "line": int(getattr(st, "lineno", 0)), "guard": g})
             elif isinstance(st, ast.Try):
                 rec(list(st.body), suppressed)
                 for h in st.handlers:
-                    rec(list(h.body), True)
+                    hb = list(h.body)
+                    # R305：fail-closed 异常路径也是红形态——「判据不可执行→红」，
+                    # 隐式守卫是异常本身。handler 内已有直接 if 带出口时不重复发
+                    # （if 守卫更具体；handler 内层守卫维持既有 suppressed 纪律）。
+                    if (not suppressed and not _direct_if_with_sink(hb)
+                            and _has_sink(hb)):
+                        g = ("except %s: fail-closed——判据不可执行即红"
+                             % _exc_name(h))[:160]
+                        if g not in seen:
+                            seen.add(g)
+                            out.append({"kind": "verdict",
+                                        "line": int(getattr(h, "lineno", 0)),
+                                        "guard": g})
+                    rec(hb, True)
                 rec(list(st.finalbody), True)
             elif isinstance(st, (ast.With, ast.AsyncWith)):
                 rec(list(st.body), suppressed)
@@ -276,6 +434,13 @@ def _delegated(node):
     判据自己不装配错误、只把下游返回的 errors 列表透传出去时，本体里根本没有守卫；
     形态在模块里。这一类不该记「guard 在说谎」，该记「须到委托目标派生」——
     两类混在一起报，人会以为 12 条判据都在撒谎，然后就不看了。
+
+    R305 强化：委托标记 alone 不足以洗白，须「红确实被委托」——本体把下游
+    errors 转发到红出口（errors 族 sink / 红 return / 承载红的推导式或三元赋值）。
+    教训（check_mu_nu，R305 实测）：它把下游 errors 全部转进 warnings（全 WARN、
+    不可证伪），本体不转发任何红，索引却登记 EXIT=1；`.run(` 委托标记把
+    「形态在委托目标」洗白成「它会判红」，lie 就此隐身。现在：有标记而不转发红
+    ⇒ 非 delegated ⇒ NF1 照实报「guard 在说谎」。
     """
     if node is None:
         return False
@@ -283,7 +448,20 @@ def _delegated(node):
         s = ast.unparse(node)
     except (AttributeError, ValueError):
         return False
-    return any(k in s for k in _DELEG)
+    if not any(k in s for k in _DELEG):
+        return False
+    for sub in ast.walk(node):
+        if isinstance(sub, ast.Call) and _is_sink(sub):
+            return True
+        if isinstance(sub, ast.Return) and _return_red_forms(sub):
+            return True
+        if isinstance(sub, (ast.Assign, ast.AugAssign)):
+            tgts = sub.targets if isinstance(sub, ast.Assign) else [sub.target]
+            if (any(isinstance(t, ast.Name) and t.id in _SINK_ATTR for t in tgts)
+                    and isinstance(sub.value, (ast.ListComp, ast.SetComp,
+                                               ast.GeneratorExp, ast.IfExp))):
+                return True
+    return False
 
 
 def scan(write=True):
@@ -528,6 +706,78 @@ def selftest():
     dup = ast.parse('def ck(x):\n    err = []\n    if x:\n        err.append("a")\n'
                     '    if x:\n        err.append("b")\n    return err\n')
     rep(len(forms_of(dup.body[0])) == 1, "同守卫重复须去重")
+    # ---- R305：return 式判决（第六族）+ fail-closed + issues sink ----
+    vd = ast.parse('def ck(x):\n    if x:\n'
+                   '        return ("BAD", "双轨")\n    return None\n')
+    vf = forms_of(vd.body[0])
+    rep(len(vf) == 1 and vf[0]["kind"] == "cond",
+        "if 守卫判决元组须派生 cond 形态，实得 %s" % vf)
+    vp = ast.parse('def ck(x):\n    if x:\n'
+                   '        return ("UNPROVEN", "不可证")\n    return None\n')
+    rep(forms_of(vp.body[0]) == [],
+        "UNPROVEN 不得当已证伪（不可证≠已证伪，M1）")
+    vt = ast.parse('def ck(issues):\n    return (not issues), issues\n')
+    tf = forms_of(vt.body[0])
+    rep(len(tf) == 1 and tf[0]["kind"] == "verdict" and "issues" in tf[0]["guard"],
+        "(not X), X 族须派生 verdict 形态，实得 %s" % tf)
+    vfb = ast.parse('def ck(x):\n    if x:\n'
+                    '        return False, ["违规"]\n    return True, []\n')
+    rep(len(forms_of(vfb.body[0])) == 1,
+        "(False, …) 失败出口须派生形态，实得 %s" % forms_of(vfb.body[0]))
+    vx = ast.parse('def ck(root):\n    errors = []\n    try:\n'
+                   '        import reflow\n    except Exception as exc:\n'
+                   '        errors.append("不可执行 %s" % exc)\n'
+                   '        return errors, [], []\n    return errors, [], []\n')
+    xf = forms_of(vx.body[0])
+    rep(any("fail-closed" in f["guard"] for f in xf),
+        "fail-closed 异常路径须派生形态，实得 %s" % xf)
+    ve = ast.parse('def ck(r):\n    errors = []\n'
+                   '    errors.extend(r["errors"])\n    return errors, [], []\n')
+    ef = forms_of(ve.body[0])
+    rep(len(ef) == 1 and ef[0]["kind"] == "nonempty",
+        "裸 extend 下游结果须派生 nonempty，实得 %s" % ef)
+    vpt = ast.parse('def ck():\n    errors, warnings, rows = [], [], []\n'
+                    '    return errors, warnings, rows\n')
+    rep(forms_of(vpt.body[0]) == [],
+        "透传 return 不得当红出口（否则凡返回 errors 变量的函数都有红形态）")
+    vi = ast.parse('def ck(d):\n'
+                   '    return ([] if d["ok"] else ["漂移"], [], [])\n')
+    inf = forms_of(vi.body[0])
+    rep(len(inf) == 1 and inf[0]["kind"] == "cond",
+        "IfExp 承载判红 return 须派生 cond，实得 %s" % inf)
+    vis = ast.parse('def ck(x):\n    issues = []\n    if x:\n'
+                    '        issues.append("重号")\n    return (not issues), issues\n')
+    rep(len(forms_of(vis.body[0])) >= 1,
+        "issues sink 须被识别（check_attribution 族）")
+    # 委托洗白强化：有委托标记而不转发红 ⇒ 非 delegated（check_mu_nu 教训）
+    dn1 = ast.parse('def ck(root):\n    import mu_nu as _mn\n'
+                    '    r = _mn.run(root)\n    warnings = []\n'
+                    '    for w in r.get("errors"):\n'
+                    '        warnings.append(w)\n    return [], [], warnings\n')
+    rep(_delegated(dn1.body[0]) is False,
+        "委托标记不得洗白不转发红的函数（check_mu_nu 教训）")
+    dn2 = ast.parse('def ck(root):\n    ss = _mod("x")\n    errors = []\n'
+                    '    errors.extend(ss.audit(root))\n    return errors, [], []\n')
+    rep(_delegated(dn2.body[0]) is True, "转发红到 sink 须认委托")
+    # elif 链：本体无红出口、elif 有——红守卫是 elif 条件（check_reduce_audit 族）
+    el = ast.parse('def ck(r):\n'
+                   '    if not r.get("readable"):\n'
+                   '        warns = 1\n'
+                   '    elif r["verdict"] == "fake":\n'
+                   '        errors.append("造假")\n'
+                   '    return [], [], []\n')
+    elf = forms_of(el.body[0])
+    rep(len(elf) == 1 and elf[0]["kind"] == "cond"
+        and "fake" in elf[0]["guard"],
+        "elif 链红出口须派生形态，实得 %s" % elf)
+    el2 = ast.parse('def ck(r):\n'
+                    '    if r:\n'
+                    '        errors.append("a")\n'
+                    '    elif r == 2:\n'
+                    '        errors.append("b")\n'
+                    '    return [], [], []\n')
+    rep(len(forms_of(el2.body[0])) == 1,
+        "本体已有红出口时 elif 不得重复发形态，实得 %s" % forms_of(el2.body[0]))
     # 哈希须随源码变化
     h1 = src_hash({"a.py": "x=1"})
     h2 = src_hash({"a.py": "x=2"})

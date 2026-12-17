@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "items": {
+  "dup_source": {
+   "status": "ratified",
+   "support": 9,
+   "evidence": [
+    {
+     "id": "M-160",
+     "round": "R251"
+    },
+    {
+     "id": "M-165",
+     "round": "R258"
+    },
+    {
+     "id": "M-172",
+     "round": "R267"
+    },
+    {
+     "id": "M-175",
+     "round": "R270"
+    },
+    {
+     "id": "M-181",
+     "round": "R275"
+    },
+    {
+     "id": "M-185",
+     "round": "R281"
+    }
+   ],
+   "since": "R283",
+   "hits": 3
+  },
+  "human_residual": {
+   "status": "ratified",
+   "support": 4,
+   "evidence": [
+    {
+     "id": "M-176",
+     "round": "R271"
+    },
+    {
+     "id": "M-182",
+     "round": "R276"
+    },
+    {
+     "id": "M-183",
+     "round": "R277"
+    },
+    {
+     "id": "M-186",
+     "round": "R282"
+    }
+   ],
+   "since": "R283",
+   "hits": 3
+  },
+  "level": {
+   "status": "ratified",
+   "support": 8,
+   "evidence": [
+    {
+     "id": "M-145",
+     "round": "R238"
+    },
+    {
+     "id": "M-172",
+     "round": "R267"
+    },
+    {
+     "id": "M-175",
+     "round": "R270"
+    },
+    {
+     "id": "M-179",
+     "round": "R273"
+    },
+    {
+     "id": "M-184",
+     "round": "R278"
+    },
+    {
+     "id": "M-186",
+     "round": "R282"
+    }
+   ],
+   "since": "R283",
+   "hits": 4
+  },
+  "carrier": {
+   "status": "ratified",
+   "support": 14,
+   "evidence": [
+    {
+     "id": "M-176",
+     "round": "R271"
+    },
+    {
+     "id": "M-177",
+     "round": "R272"
+    },
+    {
+     "id": "M-179",
+     "round": "R273"
+    },
+    {
+     "id": "M-184",
+     "round": "R278"
+    },
+    {
+     "id": "M-183",
+     "round": "R277"
+    },
+    {
+     "id": "M-186",
+     "round": "R282"
+    }
+   ],
+   "since": "R283",
+   "hits": 4
+  }
+ }
+}

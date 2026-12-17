@@ -13,14 +13,23 @@ __pycache__/
 archive/.project-alias.json
 **/.project-alias.json
 
+# 私存脱敏规则表（真名→占位映射，机制化脱敏通道 ledger_sanitize 专用；不进版本库与分发包）
+archive/.sanitize-rules.json
+**/.sanitize-rules.json
+
+# 私存隔离 token 清单（隔离元门禁：个人标识禁入共享面；收割入口过滤与共享面机检消费；不进版本库与分发包）
+archive/.private-tokens.json
+**/.private-tokens.json
+
 # 真实项目认知正文（四域吸收源，含招投标/游戏/零碳货运原文；机制已提炼进主仓，正文不外流）
 bid-tech-proposal/archive/
 game/archive/
 招投标/archive/
 
 # 运行态信号与调用留痕（每次会话产生，非认知本体）
-.workbuddy/cognition-signals.json
-.workbuddy/mcp-calls.jsonl
+# ** 前缀覆盖嵌套路径（如 dist/npm-plugin/**/.workbuddy/ 下的构建树运行态）
+**/.workbuddy/cognition-signals.json
+**/.workbuddy/mcp-calls.jsonl
 cognition-signals.json
 # 机器本地：安装映射（路径因机而异）与命令日志
 .workbuddy/hosts.local.json
@@ -28,11 +37,28 @@ cognition-signals.json
 .workbuddy/memory/
 
 # 备份套娃（R175 治理产物，非认知本体）——目录与文件形态都排
+# R45+ 格局治理：补全备份形态缺口（裸 .bak / 连字符 / 点后缀 / 下划线族），
+# 防「到处back」复发。注：.gitignore 不解已跟踪件，跟踪态清理靠 layout 健康判据（Stage D）。
 archive/.bak_*/
 archive/.rollback/
 archive/.snap/
+*.bak
 *.bak_*
 *.bak_*_*
+*.bak-*
+*.bak.*
+*_bak_*
+
+# 瞬态调试产物（R311 包络清理：根级 gate/law/meta/redeem 等运行输出，已备份删除）
+# 约定：根级下划线前缀＝瞬态产物，产生侧应写 .workbuddy/tmp/ 或 archive/ 状态件，不落根级
+/_*
+/gate_r*
+/.sc_dbg/
+
+# 瞬态取证与声明残留（alloc_round 设计：claim 文件 release 即删、TTL 自愈回收；
+# specimen 失败现场「只写失败、目录可重建」。均非认知本体，仅 allocations.jsonl 入库）
+archive/.claims/*.claim.json
+archive/.specimen-failures/
 
 # 编辑器/系统
 .DS_Store

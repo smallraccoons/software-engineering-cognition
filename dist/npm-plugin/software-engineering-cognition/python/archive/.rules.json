@@ -55,7 +55,161 @@
    "impl": [
     "check_motif_carrier"
    ],
-   "impl_by": "motif_mine:R183(MM-01,锚=事实实体)",
+   "impl_by": "law_cultivation:R41(src=R-RULE-03)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-04",
+   "name": "名单守卫律",
+   "law": "任何以「枚举名单 / 白名单 / 硬编码清单」实现的守卫，其名单本身必须有独立守卫机制；否则名单外元素穿透判据，而名单内样本测试全绿，形成\"可失败性幻觉\"。判据的物理量必须是「实际全集被名单覆盖」，不是「名单内元素被正确处理」。",
+   "impl": [
+    "check_promoted_principles",
+    "check_role_guard"
+   ],
+   "impl_by": "law_cultivation:R41(src=## A1 · 名单守卫律（Guard-the-guard）)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-05",
+   "name": "触发≠消费律",
+   "law": "事件链路分三层——**触发**（事件到达）→ **送达**（上下文/载荷被正确识别并注入）→ **消费**（接收方据此产生实际动作）。三层是正交判据，任一层通过不能替代另一层。用\"触发数\"论证\"消费发生\"是判据量错位（M1 的实例）。",
+   "impl": [
+    "check_signal_consumption",
+    "check_trigger_receipt",
+    "cogledger.py#check_consumption"
+   ],
+   "impl_by": "law_cultivation:R41(src=## A2 · 触发≠消费律（Trigger ≠ Delivery ≠ Consumption）)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-06",
+   "name": "生长出口律",
+   "law": "只有转正入口（候选复用≥3 次→正式）而无降格/废弃出口的认知系统，是单调膨胀系统，不是完整生命周期。完整生命周期须含**正向出口**（候选→正式化）与**反向出口**（候选→废弃评估→退役/保留观察），且两者都须可复判。判据的物理量是「状态迁移四通」（候选↔正式↔退役的双向可达），不是「新增条目数」。",
+   "impl": [
+    "check_skill_exit_conservation",
+    "cogledger.py#check_exit",
+    "check_transition_edges"
+   ],
+   "impl_by": "law_cultivation:R41(src=## A3 · 生长出口律（Growth needs an exit）)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-07",
+   "name": "复述回权威源律",
+   "law": "一切从文档/日志复述而来的值（数字、状态、快照、轮次、载荷、计数）必须以权威源的最新实测为唯一依据，不得沿用上一文档或旧轮次段落；汇总数须由程序对逐项明细求和，不得复制历史汇总值。",
+   "impl": [
+    "check_origin",
+    "check_verdict"
+   ],
+   "impl_by": "law_cultivation:R41(src=## M-05 复述回权威源（软件域 L1 实例 · R301 转正）)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-08",
+   "name": "余量律",
+   "law": "阈值型通过陈述必须同时报出**余量**（headroom），余量为 0 只能表述为\"未越线\"，不得表述为\"安全/达标有余\"。判据的物理量是\"距失效还有多远\"，不是\"当前是否越过阈值\"——二者非单调：贴边通过可以比中段失败更脆弱。",
+   "impl": [
+    "check_verdict"
+   ],
+   "impl_by": "law_cultivation:R41(src=## A6 · 余量律（Report headroom, not just threshold compliance）)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-09",
+   "name": "反馈执行器律",
+   "law": "自写、有限容量的系统若只有检测器（WARN/阈值）而无执行器（归档/轮转/降载），检测信号无法形成负反馈，系统进入\"越治越涨\"正反馈——治理动作本身写入同一容器，进一步推高被测量。判据物理量是\"净增长率是否可控\"，不是\"是否越线\"。执行器须与检测器分离，且满足：守恒（迁出＝迁入）、可回滚、幂等、gate 复跑通过。",
+   "impl": [
+    "check_budget_action",
+    "check_closure_domains"
+   ],
+   "impl_by": "law_cultivation:R41(src=## A7 · 反馈执行器律（Detector needs an actuator）)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-10",
+   "name": "判据对齐缺陷物理量律",
+   "law": "不能用「加严代码覆盖率检查」解决「需求理解错误」，不能用「增加单元测试数量」解决「接口契约字段错位」。判据量（覆盖率 / 测试数）≠ 缺陷量（语义理解 / 契约一致性），缺陷不会收敛，只会转入地下。",
+   "impl": [
+    "check_motif_carrier",
+    "check_scope_split"
+   ],
+   "impl_by": "law_cultivation:R41(src=### M1 判据物理量须对齐缺陷物理量)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-11",
+   "name": "派生创作分离律",
+   "law": "生成代码、数据库迁移、API 契约由 schema / IDL / 单一真相源派生，禁止在产物层手改；一切缺陷回流到 schema 层再重新生成。手改生成物的改动会在下次生成时全部丢失。",
+   "impl": [
+    "check_generated_block",
+    "check_origin"
+   ],
+   "impl_by": "law_cultivation:R41(src=### M2 派生与创作显式分离)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-12",
+   "name": "反馈回流产生层律",
+   "law": "生产缺陷、测试失败、评审意见必须回流到需求 / 契约 / 判据层（更新契约版本、禁区卡、门禁规则），不在产物层打补丁；让\"反馈报警、前馈不变\"的回路闭合。",
+   "impl": [
+    "check_signal_consumption",
+    "cogledger.py#check_consumption"
+   ],
+   "impl_by": "law_cultivation:R41(src=### M3 反馈回流产生层)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-13",
+   "name": "边际人力趋零律",
+   "law": "判据一次上线，同类缺陷永久拦截；靠门禁而非逐实例人工 review。多智能体作为不可靠元件，其可靠性只能来自控制机制，不能靠\"每个实例都盯一遍\"。",
+   "impl": [
+    "check_growth_escalation",
+    "check_budget_action"
+   ],
+   "impl_by": "law_cultivation:R41(src=### M4 边际人力趋零)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-14",
+   "name": "准入门槛律",
+   "law": "新判据 / 新门禁上线前，须在合法样本上测基线；合法率 >50% 不得上线。误报比漏报贵——把对的改坏且不可逆。样本前提须先验证（源 `19 §4.4` 第五问）：纯编号清单句等不满足触发条件者不得混入分母。",
+   "impl": [
+    "check_verdict",
+    "target_audit.py#check_target_selfproof"
+   ],
+   "impl_by": "law_cultivation:R41(src=### M5 准入门槛)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-15",
+   "name": "fail-closed不伪装律",
+   "law": "CI 检查失败不得标绿；判据执行异常不得降级为「通过 / 待判」；空词表 / 空规则 / 配了不生效的判据不得标为「已启用」。",
+   "impl": [
+    "check_silence_and_fail_open",
+    "check_verdict"
+   ],
+   "impl_by": "law_cultivation:R41(src=### M6 fail-closed 不伪装)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-16",
+   "name": "PASS不等于完备律",
+   "law": "门禁 / CI 全绿只证明「已定义判据通过」，不等于可交付；须用户签收 + 待判清零。真正的空格由使用者一句话戳破。签收执行器见仓库 `docs/signoffs/`。",
+   "impl": [
+    "cogledger.py#check_layers"
+   ],
+   "impl_by": "law_cultivation:R41(src=### M7 PASS ≠ 完备)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-17",
+   "name": "裁定受认知约束律",
+   "law": "裁定的效力不来自位阶（谁说的），来自可证伪性（凭什么）。当裁定与已验认知冲突时，先执行认知；偏离本身合法，但必须留下「偏离了哪条、为何、何时复审」的可核记录。无记录的偏离会把认知律降成可被位阶静默覆盖的装饰。",
+   "impl": [
+    "check_rulings",
+    "check_mech_attribution"
+   ],
+   "impl_by": "law_cultivation:R41(src=## A11 · 裁定受认知约束律（Ruling binds to cognition, not to rank）)",
    "status": "implemented"
   }
  ],

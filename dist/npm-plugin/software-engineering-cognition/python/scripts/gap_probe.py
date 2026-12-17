@@ -305,6 +305,53 @@ def probe(project, skill, gate_json=None):
     except Exception:
         pass
 
+    # G9 认知代谢：hungry（无消费者）且未处置 → 缺口驱动（R285）
+    try:
+        import json as _j
+        _met = _read_json(sroot / "archive" / ".cognition-metabolism.json") or {}
+        _uh = ((_met.get("hungry_disposition") or {}).get("unhandled")) or []
+        _hn = _met.get("n_hungry") or 0
+        if _uh:
+            gaps.append({"id": "G9_COGNITION_HUNGRY", "severity": "medium",
+                         "evidence": "hungry 认知 %d 条无出口（未 dispose）" % len(_uh),
+                         "action": "给 hungry 认知登记出口（consume/retire/waive+due）"
+                                   "：archive/.cognition-metabolism-disposition.json"})
+        elif _hn:
+            observations.append("G9 认知代谢：hungry %d 条（应已被消费/调用；若声明缺失请补 consumes）" % _hn)
+    except Exception as _e:
+        observations.append("G9 不可执行：%s" % str(_e)[:60])
+
+    # G11 陈旧链未自动重扫（rescan 无消费边）——R293 查漏：rescan 只产不销（无调用方）
+    try:
+        import json as _j11
+        _gs = _read_json(sroot / "archive" / ".gate-last.json") or {}
+        _gerr = _gs.get("errors") if isinstance(_gs, dict) else None
+        _stale = [e for e in (_gerr or []) if ("陈旧" in str(e)) or ("src_hash" in str(e))]
+        if _stale:
+            gaps.append({"id": "G11_RESCAN_STALE", "severity": "medium",
+                         "evidence": "门禁 %d 条陈旧错误（src_hash 不符）未自动重扫" % len(_stale),
+                         "action": "执行 python scripts/rescan.py --auto 按 stale 迭代重扫到收敛"})
+    except Exception as _e11:
+        observations.append("G11 不可执行：%s" % str(_e11)[:60])
+
+    # G10 state.json 快照陈旧（round 落后账本最新轮次）——R288（qwen 评价）
+    try:
+        import re as _re10
+        _proj10 = _read_json(sroot / "state.json") or {}
+        _pr = str(_proj10.get("round") or "")
+        _m = _re10.match(r"[Rr](\d+)", _pr)
+        _gl = (sroot / "archive" / "governance" / "growth-ledger.md")
+        _rs10 = []
+        if _gl.is_file():
+            _rs10 = [int(x) for x in _re10.findall(r"^##\s*R(\d+)", _gl.read_text(encoding="utf-8", errors="ignore"), _re10.M)]
+        if _m and _rs10 and int(_m.group(1)) < max(_rs10) - 2:
+            gaps.append({"id": "G10_STATE_STALE", "severity": "low",
+                         "evidence": "state.json round=%s 落后账本最新 R%d（差 %d）"
+                                     % (_pr, max(_rs10), max(_rs10) - int(_m.group(1))),
+                         "action": "刷新 state.json 的 round（快照与活体一致）；或显式挂债"})
+    except Exception as _e10:
+        pass
+
     # G6 gate WARN 未消化（从落盘快照读，不每轮子进程）
     if gate_json:
         gd = _read_json(gate_json)

@@ -1,15 +1,17 @@
-# 插件配置示例（复制到 <profile>/cordis.yml 的 plugins 段）
-# 物理基底是插件自带的 python 脚本 scripts/mcp_server.py（5 工具 + R194 S6 口径自证）。
-# 本插件与灵枢不同：不写认知图、不自动记忆，只在被显式调用时跑门禁/判据查询。
+# 插件配置示例（复制到 <profile>/cordis.yml 的 plugins 段；通常无需显式配置）
+# 物理基底是插件自带的 python/scripts/mcp_server.py（8 工具 + S1–S10 协议自证）。
+# 本插件不写认知图、不自动记忆，只在被显式调用时跑门禁/判据查询。
 - id: software-engineering-cognition
   name: '@coco_water/dsh-plugin'
   config:
-    # Python 解释器：Windows→python，Linux/macOS→python3；特殊版本用绝对路径。
-    # 与灵枢同纪律：写死 python 会在 PEP394 系统上 ENOENT。
+    # Python 解释器：留空由插件按平台选择（Windows→python，Linux/macOS→python3）。
     python: ''
-    # 入口脚本相对本包根；bridge 会拼成 [python, <script>, --root <状态根>]。
-    # 状态根不写死：由调用方/会话 cwd 决定（R161 宿主无关）。
-    serverScript: 'scripts/mcp_server.py'
-    # 工具名禁前缀（R194）：serverName 永不参与工具名；跨宿主逐字同名。
-    # 声明的 5 个工具：gate / harvest_status / harvest_promote / criteria_list / selftest
+    # 入口脚本：相对本包根或绝对路径；留空用默认 python/scripts/mcp_server.py。
+    script: ''
+    # 状态根：留空＝跟随 DSH 会话当前工作目录（经 workingDirectory 服务解析，
+    # 相对路径按会话目录解析）；显式写死则所有会话都用该根。
+    root: ''
+    # 注册哪些工具：'all' 或工具名数组（如 ['gate', 'selftest']）。
     tools: 'all'
+    # enabled=false 时不注册任何工具（fail-closed，不冒充就绪）。
+    enabled: true

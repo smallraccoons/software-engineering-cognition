@@ -1,0 +1,259 @@
+{
+ "schema": 1,
+ "why": "R302 错误类型遍历：错误类型→制度性缺陷→防复发状态",
+ "n_d": 72,
+ "classes": [
+  {
+   "class": "A",
+   "name": "判据量错配（代理量当物理量）",
+   "n_defects": 10,
+   "defects": [
+    {
+     "d": "112",
+     "round": "216"
+    },
+    {
+     "d": "113",
+     "round": "217"
+    },
+    {
+     "d": "123",
+     "round": "228"
+    },
+    {
+     "d": "133",
+     "round": "238"
+    },
+    {
+     "d": "157",
+     "round": "262"
+    },
+    {
+     "d": "158",
+     "round": "264"
+    },
+    {
+     "d": "159",
+     "round": "266"
+    },
+    {
+     "d": "160",
+     "round": "267"
+    }
+   ],
+   "guards": [
+    {
+     "criterion": "check_judge_quantum",
+     "guard": "EXIT=1（部分）/ WARN（部分）",
+     "exists": true,
+     "hard": true
+    },
+    {
+     "criterion": "check_threshold_basis",
+     "guard": "WARN（阈值无依据=拍数候选）",
+     "exists": true,
+     "hard": false
+    },
+    {
+     "criterion": "check_round_closure",
+     "guard": "WARN（近20轮缺步：无新判据）",
+     "exists": true,
+     "hard": false
+    }
+   ],
+   "源机制": "判据量↔物理量 无声明对账（量纲）",
+   "制度状态": "已补(判红)",
+   "制度已补": true
+  },
+  {
+   "class": "B",
+   "name": "数据-派生不同步（漏登记/漏刷新/全量）",
+   "n_defects": 8,
+   "defects": [
+    {
+     "d": "119",
+     "round": "223"
+    },
+    {
+     "d": "134",
+     "round": "239"
+    },
+    {
+     "d": "173",
+     "round": "281"
+    },
+    {
+     "d": "178",
+     "round": "286"
+    },
+    {
+     "d": "179",
+     "round": "287"
+    },
+    {
+     "d": "180",
+     "round": "288"
+    },
+    {
+     "d": "181",
+     "round": "289"
+    },
+    {
+     "d": "187",
+     "round": "295"
+    }
+   ],
+   "guards": [
+    {
+     "criterion": "check_self_outputs",
+     "guard": "ERROR（derived 未排除出 impl_hash）",
+     "exists": true,
+     "hard": true
+    },
+    {
+     "criterion": "check_dep_observe",
+     "guard": "WARN（缺/空）",
+     "exists": true,
+     "hard": false
+    }
+   ],
+   "源机制": "派生链对账不自动（源→派生 的对应没机检）",
+   "制度状态": "已补(判红)",
+   "制度已补": true
+  },
+  {
+   "class": "C",
+   "name": "口径不一致（同一物两个尺子）",
+   "n_defects": 7,
+   "defects": [
+    {
+     "d": "112",
+     "round": "216"
+    },
+    {
+     "d": "119",
+     "round": "223"
+    },
+    {
+     "d": "158",
+     "round": "264"
+    },
+    {
+     "d": "176",
+     "round": "284"
+    },
+    {
+     "d": "185",
+     "round": "293"
+    },
+    {
+     "d": "186",
+     "round": "294"
+    },
+    {
+     "d": "190",
+     "round": "298"
+    }
+   ],
+   "guards": [
+    {
+     "criterion": "check_members_basis",
+     "guard": "ERROR（有成员无依据/迁族缺依据）",
+     "exists": true,
+     "hard": true
+    },
+    {
+     "criterion": "check_counter_map",
+     "guard": "ERROR（无映射/自证失败）",
+     "exists": true,
+     "hard": true
+    }
+   ],
+   "源机制": "同一物两个尺子（口径声明无权威）",
+   "制度状态": "已补(判红)",
+   "制度已补": true
+  },
+  {
+   "class": "D",
+   "name": "发现被动（缺批量发现）",
+   "n_defects": 2,
+   "defects": [
+    {
+     "d": "187",
+     "round": "295"
+    },
+    {
+     "d": "192",
+     "round": "300"
+    }
+   ],
+   "guards": [
+    {
+     "criterion": "check_meta_probe",
+     "guard": "WARN（后靠/记错探针命中）",
+     "exists": true,
+     "hard": false
+    },
+    {
+     "criterion": "check_round_closure",
+     "guard": "WARN（近20轮缺步：无新判据）",
+     "exists": true,
+     "hard": false
+    }
+   ],
+   "源机制": "发现机制只在被动触发（探针不提前）",
+   "制度状态": "观测面(只WARN)",
+   "制度已补": false
+  },
+  {
+   "class": "E",
+   "name": "硬编码/拍数（无依据）",
+   "n_defects": 9,
+   "defects": [
+    {
+     "d": "147",
+     "round": "252"
+    },
+    {
+     "d": "148",
+     "round": "253"
+    },
+    {
+     "d": "156",
+     "round": "261"
+    },
+    {
+     "d": "157",
+     "round": "262"
+    },
+    {
+     "d": "183",
+     "round": "291"
+    },
+    {
+     "d": "184",
+     "round": "292"
+    },
+    {
+     "d": "185",
+     "round": "293"
+    },
+    {
+     "d": "192",
+     "round": "300"
+    }
+   ],
+   "guards": [
+    {
+     "criterion": "check_threshold_basis",
+     "guard": "WARN（阈值无依据=拍数候选）",
+     "exists": true,
+     "hard": false
+    }
+   ],
+   "源机制": "阈值无依据载体（阈值↔依据 的对应没机检）",
+   "制度状态": "观测面(只WARN)",
+   "制度已补": false
+  }
+ ]
+}

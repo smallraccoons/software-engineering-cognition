@@ -12,7 +12,7 @@
 
 **它明确不做的**：不自动替你合并有冲突的判断（判断权留给人）；不把项目真实正文 / 客户数据打包外传；不承诺"自动闭环、自我进化"。
 
-**状态与安装**：以 npm 官方 `@coco_water/dsh-plugin` 的 `dist-tags` 为准，版本与校验值请当场查询，本文件不写死快照数字。当前 `latest` 与 tarball 由官方 registry 提供；DeepSeek Harness 内用 `dsh plugin --profile <档名> add @coco_water/dsh-plugin` 安装，装后调用 `selftest` 六项自检确认生效。市场可见性以 catalog 实际收录为准，未收录不影响按包名直装。
+**状态与安装**：以 npm 官方 `@coco_water/dsh-plugin` 的 `dist-tags` 为准，版本与校验值请当场查询，本文件不写死快照数字。当前 `latest` 与 tarball 由官方 registry 提供；DeepSeek Harness 内用 `dsh plugin --profile <档名> add @coco_water/dsh-plugin` 安装，装后调用 `selftest` 确认可调用；完整协议自证是 `python python/scripts/mcp_server.py --selftest`（S1–S10），分发包自证是 `node scripts/selftest.mjs`（C1–C9）。市场可见性以 catalog 实际收录为准，未收录不影响按包名直装。
 
 ---
 
@@ -33,7 +33,7 @@
 | `disposition_list` | 列出挂账四态与证据锚点（obs/waived/debt/closed） | 只读 |
 | `rulings_pending` | 列出在期裁定与 `observe_only` 状态 | 只读 |
 | `jr_latest` | 读最新联合评审三问与收敛判定（无台账时返回 unavailable） | 只读 |
-| `selftest` | 跑判据反向自证（内含 S6 工具名同源自证） | 只读 |
+| `selftest` | 跑 scope_check 反向自证（5 项）；工具名同源由 mcp_server --selftest 的 S6 守 | 只读 |
 
 工具名遵循**唯一口径**：所有宿主逐字同名，server 名不作前缀（吸收灵枢 toolPrefix 事故的教训）。包内 `scripts/selftest.mjs` 的 C5 位守这条。
 
@@ -59,16 +59,23 @@ dsh plugin --profile <档名> add @coco_water/dsh-plugin   # 具体版本以官�
 
 npm run build                    # tsc 编译 TS 真源 → src/*.js（strict 零错误）
 python build_plugin.py --check   # 引擎哈希一致 + 私存零泄漏
-node scripts/selftest.mjs        # 结构 / 协议链 / 工具名 / 真实调用 六项
+node scripts/selftest.mjs        # 结构 / 协议链 / 工具名 / 真实调用 / 协议自证 / 会话根接线（C1–C9）
 npm pack                         # 出 tarball
 python audit_tarball.py <tgz>    # 解包审计：文件齐 / 私存零泄漏 / JS 可从 TS 复现
 ```
 
-配置见 `cordis.yml.example`。状态根不写死，跟随会话 cwd。
+### 在 DSH 中使用（0.3+ 会话根）
+
+- 工具调用的状态根按优先级取：**显式 `root` 参数** → **插件配置 `config.root`** → **DSH 会话当前工作目录**。会话根经 `ctx.get('workingDirectory').ensure(exec.agent, exec.signal)` 解析（0.3+ 的权威来源；旧宿主回退到 `exec.agent.session.header.cwd`），不再使用宿主进程的 `process.cwd()`。
+- `gate` 把解析后的根显式传给门禁 `--state <root>`，`json=true` 时同时传 `--json`。旧实现只改子进程 cwd 不传参数，门禁回退到引擎根，安装态（引擎在 `node_modules`）恒报「状态根未初始化」。
+- 从开发根改代码后，在包目录依次跑：`npm run build` → `python build_plugin.py` → `python build_plugin.py --check` → `node scripts/selftest.mjs`，然后让宿主重装/重载：实测 `dsh plugin --profile <档名> install` 或重复 `add` 同版本 `file:` 依赖不会重导入目录内容，须 `dsh plugin --profile <档名> remove @coco_water/dsh-plugin` 再 `dsh plugin --profile <档名> add file:<本地包路径>`；之后用 `plugin_manager set_plugin` 对 `include:software-engineering-cognition` 传 `enabled=true` 触发热重载（或重启 DSH）。
+- 配置键见 `cordis.yml.example`：`python`（留空按平台选 python/python3）、`script`（相对包根或绝对；留空用默认 `python/scripts/mcp_server.py`）、`root`（留空跟随会话）、`tools`、`enabled`。
+- 工具名与计数见上表；`cordis.patch.yml` 的条目 id 为 `software-engineering-cognition`。
+- **已知遗留（引擎/状态分离）**：引擎在 npm 包内、状态在项目根时，`gate` 的阻断项已对齐（GI 伪造镜像用例与 cogledger 状态根改走显式状态根）；但若若干**衍生地图**检查仍按引擎根解析（`.meta-survey.json`、`.neg-forms.json` 等），安装态会多出该类 WARN（不改 PASS/FAIL）。这是引擎/状态分离的独立遗留，不是本次 DSH 接线修复的未验证项。
 
 ### 诚实边界
 
-- **分层可见面**：机制本体随包分发（R249 起 184 文件，含 89 条登记判据与 16 份被暖层指针消费的 cold 知识正文）；项目历史正文（旧轮全文、历史副本、客户数据）属状态根，不进包。冷知识按“暖层是否真引用”裁定归属，不按目录名一刀切——R248 前曾把 17 条暖层指针打成悬空，已由发布态 K5 判据守住。
+- **分层可见面**：机制本体随包分发（文件数以 `python/.engine-manifest.json` 为准，含登记判据与 16 份被暖层指针消费的 cold 知识正文）；项目历史正文（旧轮全文、历史副本、客户数据）属状态根，不进包。冷知识按“暖层是否真引用”裁定归属，不按目录名一刀切——R248 前曾把 17 条暖层指针打成悬空，已由发布态 K5 判据守住。
 - **私存零泄漏**：引擎子目录继承 pack.py 脱敏（alias 表、迁移映射不进包）；`build_plugin.py --check` 既核本地哈希，也核与当前源包载荷一致（R249 起），旧版只核自洽、放过过期副本。
 - **多宿主由安装器守，不由文档声明守**：`install_hosts.py --apply/--verify` 对三宿主逐字节对账并核包络干净；`host_sync.py` 的跨宿主语义映射仍属观测面，不宣称自动同步。发布版 `INSTALLED` 不可自检——这是声明的边界，不是已验证能力。
 - **多用户共享是设计，非能力**：署名 / 仲裁 / 回溯 / 脱敏四条件在单机各有载体，跨用户协议层（贡献者身份、判据订阅合并、冲突仲裁流程）尚未建立。

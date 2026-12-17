@@ -106,10 +106,13 @@ def audit(root=".") -> dict:
         if py.name in SKIP_NAMES or ".bak" in py.name:
             continue
         try:
-            tree = ast.parse(py.read_text(encoding="utf-8"))
-        except (SyntaxError, UnicodeDecodeError) as exc:
+            import astindex as _ai
+            tree = _ai.get(str(py))
+        except Exception:
+            tree = None
+        if tree is None:
             warns.append("SS 无法解析 %s：%s（作用域不可判，不计通过）"
-                         % (rel_self, str(exc)[:50]))
+                         % (rel_self, "parse 失败"))
             continue
         scanned += 1
         for node in ast.walk(tree):

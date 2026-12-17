@@ -1160,3 +1160,444 @@ TRJ 轨迹 OK；HC H1 0；NV fail-open 0。**并且扩射程本身抓出 3 条�
 **收敛判定**：A（收敛）。
 
 **未收敛项**：6 条候选律预留与 132 条 pending 的逐族归纳仍需后续轮次/人判；MM-15/16 无 case、容量台账落后为存量观测面；specimens 长窗本轮已复跑 26/26。
+
+## JR-173（R267）· 133 条处置账续账与 H-0701..H-0704 人判分诊
+
+**螺旋三问**：①为什么 147 条条目缺 locus_why——产生层把「位判定」与「判定依据」拆开了：`_locus_of` 只回 locus，classify 的 why 与 falsifiable 被丢弃；判了位却不写依据，等于把判断压成不可复核的标量。给判别器补三元组返回、解包落盘并回填存量，是「判别器返回 (值, 依据)」约定在新字段上的复现（与 form→form_mod 同构）。②挂账期限为什么两侧打架——landing 文本的 `@` 期限与条目 `due` 字段是同一物理量的两个载体：`apply_landing` 只写前者，`check_term` 只读后者，waive 落位后即报「无期即永久豁免」；修法是在唯一写入实现里同步 due，不让下游两源对账。③是否真推进——R46 账 133 行续账（H-0705 新增行按 scan 实产分类），H-0701..H-0704 经 `--triage waive` 人判分诊并落位（带期限），三处产生层缺陷（locus_why/falsifiable、due 同步、waive 措辞）当轮修掉并有 selftest 自证。
+
+**螺旋判定**：三问全答，产生层修补有负例自证（selftest 全绿）；门禁抓出的「裁定外推/挂账无期限」两红当轮修复并复验通过。未把「人判边界」当拒答：133 条逐条带族/队列/期限，6 条候选律预留继续留人判。
+
+**收敛判定**：A（收敛）。
+
+**未收敛项**：H-0705（新待建律族级 pending）与 6 条候选律预留仍待后续轮次/人判；133 条 pending 的逐族归纳按期限推进；存量 warning（净增长为正、样本陈旧）待 specimens 复跑后复验。
+
+## JR-174（R268）· DSH rc.7 适配与 0.1.11 发版准备 + 多用户共享测试基座
+
+**螺旋三问**：①为什么 0.1.10 在 DS rc.7 上装不上——defineTool 契约从两参变成单 options（parameters 是参数名→字段映射，不再是 JSON Schema 包裹），Config 需 ~standard，无 schemastery peer 的 profile 要兜底。适配以真实宿主实测为准：定义 8/8 被接受、r47-probe 模型可见 8 工具、selftest 真调用。②发版准备还缺什么——npm python/ 引擎子目录过期（184 vs 199）、版本未单源升、zip/tgz 未重打、cordis.example 工具数过期（5→8）；全部当轮补齐（build_plugin check PASS、0.1.11 单源、zip 199、tgz 199）。③多用户共享测试基座是否成立——台式机 Ubuntu（DS 0.1.2-alpha.4 + opencode v2.2.6）装 skill+bootstrap 成第二节点；协议加 import（跨节点汇聚，hash 幂等、L3 拒收、署名保留、proposed、dry-run）后，两节点真实走通贡献→汇聚→冲突检出→未裁定拒导出→人裁→publish→export（bundle 91b976ad11a6dc75）。边界：跨节点靠人工 scp、无推送通道、contributor 是自声明字符串。
+
+**螺旋判定**：三问全答，契约适配有真实宿主证据（不是读文档猜）；跨节点测试是真数据真闭环（非 selftest 临时目录），失败路径（未裁定拒导出、L3 拒收、幂等）都实测触发。
+
+**收敛判定**：A（收敛）。
+
+**未收敛项**：npm registry/GitHub 发布（凭据 ENEEDAUTH）；WD-16/WD-17 跨宿主实测（DS rc.7 已完成工具注册+调用实测，人签收口径未变；opencode 未测）；台式机 DS 0.1.2-alpha.4 未实测插件加载；r217-isolated profile 无 headless startup 而挂起（profile 构造问题）；跨节点传输通道仍为人工 scp。
+
+## JR-175（R269）· npm 0.1.11 发布 / 跨节点身份与共享通道 / opencode 实测 / 元机制普查 / bid 域集中处置
+
+**螺旋三问**：①跨节点身份与通道能否做到不靠自声明？——Ed25519 节点身份（openssl），contribute --sign 签 id|contributor|hash，import/sync-from 用对端 node.json 公钥验签；双向实测 verified=1。共享目录（pull/push）作为汇点，无网络依赖。②opencode 能否不依赖任何 AI 编译器被认知插件覆盖？——是：opencode 全局 skill 目录 ~/.config/opencode/skills，0.1.11 装后模型列表含该 skill、按 name 触发、脚本执行 EXIT 0。③bid 域 65 条无着落怎么集中处置？——按 family 落 pending-rule（与 R181 规范同），另修 LC 对 .rules.json 的盲区（23 条 R-RULE 误报）。④元机制普查地图？——meta_survey.py 从实体派生（非手写），check_meta_survey 接 gate；MM-15/MM-16 members=0 属域外承载（obs）。⑤WD-37：mu_nu.py 补 ¬∧∨∀∃ 算子集 13/13 自证，J.Omega PARTIAL→VERIFIED。
+
+**螺旋判定**：三问逐条作答（见上）；**收敛判定**：本轮收敛（npm 发布 + 三项实测 + 集中处置 + 普查地图 + WD-37/40/16/17 closed）。
+
+**未收敛项**：万节点共享是设计（P2 起未实现）；LCD 65 条是 pending-rule 非真建律；跨节点汇点是共享目录（需人工 cpd/scp 同步）；WD-41 仍散文呈现。
+
+## JR-176（R270）· 性能同类问题非实例修复 + 元机制薄弱处补齐
+
+**螺旋三问**：①同类问题是什么——判据耗时热点与缺陷同构：每 (源×函数×节点) 重复 ast.walk 同一子树
+（write_points `_dump_has` 每源×每实参 re-walk；scope_check `local` 每 check_ 重建整树 69×）。非实例修复＝
+模式级等价加速（每节点指纹/预计算/候选剪枝），两处改前 JSON 逐字节相等，hot 门禁 sum 25.9s→16.7s。②剩余任务按第一性——
+MM-15 0 成员属域外承载（obs），但元机制普查地图本身正是「读者分层交付」的本插件执行形态，挂入后 0-member 2→1；
+判据有效性只叙述不表化＝元机制簿记缺口，建 .criteria-effectiveness.json 且门禁消费（缺即 WARN）。③门禁是否闭环——
+PASS（0 err / 0 warn）；specimens 26/26 复跑。
+
+**螺旋判定**：三问逐条作答（见上）；性能为同机同轮实测、等价性为机检基线。
+**收敛判定**：本轮收敛（性能 + 元机制补齐 + 门禁终验 PASS）。
+**未收敛项**：check_hardcode 未优化；万节点共享 P2 未实现；WD-21/22/32/39/41 仍人裁或长期建律；判据有效性簿记从叙述派生未判红。
+
+## JR-177（R271）· 裁定收束机制：从「须人裁」到「机制判」
+
+**螺旋三问**：①「须人裁」是什么——是缺机制/收敛不足的别名：判定=可复算函数+可逆+观测+期限；有则可机器裁，
+无则收束到可判（不是等人）。②本轮怎么收束——CGQ 假缺口（infra 被当 uncovered）→ classify 认 infra；
+MA orphan 2 条按 scope「对象=治理产物」判 infra + ruling 落账；LL 候选 40 条以「候选=粗筛、无语义对应」裁定=否 →
+新增 rejected 否决态（可逆、占唯一写入口、build 保留、重算不重产）。③结果——CGQ 13→0、MA orphan→0、
+LL 候选 40→0，debt 5→3；门禁终验 PASS。
+
+**螺旋判定**：三问逐条作答；每处判定有可核依据（scope/infra_by/revert 锚/可逆），非"人说了算"。
+**收敛判定**：本轮收敛（裁定机制建立+三假缺口消除+门禁 PASS）。
+**未收敛项**：WD-32（7 候选规范）、WD-39（母题 5 组）、WD-41（仅散文 20 条）；LL unresolved 24；万节点 P2。
+
+## JR-178（R272）· 否决依据防滥用 + infra 命名 + orphan 常态机裁 + 数学闭环辨析
+
+**螺旋三问**：①infra 有命名机制吗——R50 只有 infra_by 指针；R51 建 infra_name（有界枚举，从 infra_by 可复算）+ gate 机检。
+②orphan 有常态机制吗——R50 是手判；R51 加 adjudicate.auto_adjudge（scope→治理产物→infra 的可复算规则）+ writer 声明。
+③否决有理有据/防滥用吗——R50 全部否决是滥用（26 条高重叠被误否决）；R51 补 basis（可复算 overlap）+ 阈值（≥3 判红）+
+撤回 26 条回候选。④数学闭环充足吗——不足：PARTIAL 2 格、无收敛律、无复合闭包、三值语义未形式化、自指无层级上限。
+
+**螺旋判定**：三问逐条作答；滥用被自己抓出并订正（26/50 撤回），依据可复算+阈值可机检。
+**收敛判定**：本轮收敛（机制补缺+防滥用+math 辨析+门禁 PASS）。
+**未收敛项**：26 候选待裁；WD-32/39/41；数学缺口 3 断言未落；万节点 P2。
+
+
+## JR-179（R273）· 数学闭环三断言落地 + LL 规则级消费边
+
+**螺旋三问**：①同类数学缺口是什么——R51 辨析列 3 处：无收敛律（无单调量，比率只是快照）、关系算子无复合闭包
+（cell 是坐标不是推导）、不可判定三值语义未形式化（只有单点 sat/unsat/undetermined 无运算）。三者共性＝
+**「声明了数学对象但无运算/判据载体」**。非实例修复＝建 lattice.py 统一承载（K3 真值表 16 条 + 复合承载 +
+收敛序列）+ gate check_lattice 接入，不逐判据打补丁。②剩余项怎么收——LL unresolved 24 条是 rule:<id>→impl 的
+层级错配（规则已 implemented 却被当判据化 0）；修 build 产 rule_impl 边直入 links（既成事实同 author_declared），
+unresolved 24→0；四元组 J.models 声明滞后补 satisfies → VERIFIED 9/PARTIAL 1。③门禁是否闭环——PASS（0 err / 0 warn）；
+specimens 26/26；negderived 97/175；三宿主 in-sync。
+
+**螺旋判定**：三问逐条作答；三断言各有可失败判据（K3 真值表 / 复合 0 实例 WARN / 收敛 BROKEN）。
+**收敛判定**：本轮收敛（数学三断言落地 + 四元组 2→1 PARTIAL + LL 规则级边 + 门禁 PASS）。
+**未收敛项**：LL 26 候选待裁（语义对应）；WD-32/39/41 在期；A.Omega 存量 65/120；收敛序列仅 2 点。
+
+
+## JR-181（R274）· 收口后置变更（lattice --record CLI）与 G2 五类收口
+
+**螺旋三问**：①同类问题——收口后改产生层（lattice.py 加 --record CLI）未落账；根因是登账在 CLI 之前，
+G2 mtime 判据正好抓住它（「收口后还动产生层」）。修法：CLI 入 main + 本轮以增量块登记（重号被拒→取新轮号）。
+②剩余任务——无新增；R274 为增量收口。③门禁是否闭环——PASS（0 err / 0 warn）。
+**螺旋判定**：三问逐条作答；G2 真缺陷已处置。
+**收敛判定**：本轮增量收敛。
+**未收敛项**：LL 26 候选待裁；WD-32/39/41 在期；收敛序列 3 点。
+
+
+## JR-182（R275）· 算子认知链路辨析与算子元机制首载体
+
+**螺旋三问**：①同类问题是啥——「算子」在本仓只有声明无元机制（无准入/发现/升级/退役），且声明与关系枚举双源漂移
+（operators.relation 6 缺 ORDER、operators.object 5 缺 3 类）；辨析确认「具体→抽象→算子」只有 L1→L2 字段分类机制、
+归纳到算子层无机制（本体人写）。②剩余项——补 operators 声明（4 项）+ check_operators 双向对账 WARN + meta_survey operator_survey
+（cell 实算 usage/dormant）。③门禁是否闭环——PASS（0 err/0 warn/8 obs）；specimens 26/26；negderived 97/175；三宿主 in-sync。
+
+**螺旋判定**：三问逐条作答；辨析回答业界/GPU/科学计算/LLM/高维之问；算子元机制首载体落地并可复算。
+**收敛判定**：本轮收敛（辨析 + 双源归零 + 算子承载度读数 + 门禁 PASS）。
+**未收敛项**：算子发现/归纳机制未上（属 ILP/symbolic 路线，登记边界）；LL 26 候选待裁；WD-32/39/41 在期；
+OPERATORS 中 SIGNOFF/ORDER dormant 属正常观测（零判据承载）。
+
+
+## JR-183（R276）· 算子自动挖掘 + 算子准入 + 并行 + 认知空间 + 业界同构吸收
+
+**螺旋三问**：①同类问题是什么——「具体→抽象→算子」无自动产出边、算子无准入入口、无并行、J.Phi 标 NA；共性＝
+「有载体无产出边/无入口/无加速」。非实例修复＝operator_mine（从语料归纳候选）+ add_operator（准入）+ write_points 进程池 +
+J.Phi 性质类表 + references/58 吸收表。②剩余项怎么收——不硬自动裁 LL 26 候选（bigram≠语义）；不自动命名新关系（本体人写）；
+并行限于 write_points（GIL 瓶颈）。③门禁是否闭环——PASS（0 err / 1 warn J.Phi 诚实）；specimens 26/26；negderived 98/176。
+**螺旋判定**：三问逐条作答；候选支持数与 MDL 增益可复算；准入负例可拒收。
+**收敛判定**：本轮收敛（算子挖掘落地 + 准入入口 + 并行等价 + J.Phi 补充 + 吸收表）。
+**未收敛项**：新关系归纳未上（本体人写）；LL 26 候选待裁；J.Phi regular missing；并行收益有限。
+
+## JR-185（R278）· 镜像安装点 state 根解析 straggler 三处修正
+
+**螺旋三问**：①同类问题是什么——6 条门禁错误（WD-34/36/43/49 证据不可核、WD-32 脱钩、缺口注入）共性＝state 类资源从引擎根 C: 而非回执 source_root D: 解析；非实例修复＝三处改走 paths.state_root 单一权威 + save/restore 作用域，判据强度不降。②剩余项怎么收——DS 知识态过期须作者显式 reinstall（不发包边界，不自裁）；R277 在途 check_operator_adopt 索引登记属作者领地（不自动合并冲突判据）；RV-M1/4/T1 保留诚实未收敛。③门禁是否闭环——scope 6 条 ERR 全清；派生链 negderived 24a3b79a/specimens 26/26/topology 687-664 按正规入口重跑；决策收束 22/22 done、ask=0/defer=0。
+
+1. 三问对应证据：内存插桩（核验时 state=C:、证据文件在 D: 完整存在）；source-root 直接跑 gate PASS（0 err）对照。
+2. 回退路径：`scripts/*.py.bak-spiral-20261216-094135` 四份备份，镜像与源仓字节一致（sha256 aa6dd1b6/02b2233b）。
+3. 人工裁定项：DS reinstall、R277 索引收口、RV-T1/FALSE 语义边——脚本只报数，属 JR 裁定。
+
+**螺旋判定**：三问逐条作答；6→0 为同一样本复验；三处修复同源同判据；回退可复算。
+**收敛判定**：本轮部分收敛——scope 缺陷族归零，残余为他人领地/宿主授权项。
+**未收敛项**：DS 知识态过期（须显式 reinstall）；R277 check_operator_adopt 未登记（作者 R277 在途）；RV-M1 收据 STALE；RV-M4 孤儿 contr:X3（不造边）；RV-T1 语义边待外部证伪；实例泄漏 C:/D: 跨挂载不可执行。
+
+
+## JR-184（R277）· 推翻「不自动命名」+ 判据合成 + 认知消融 + 联合审计 + 架构加速
+
+**螺旋三问**：①同类问题是什么——「可复算的东西留人裁」（不自动命名）、「矩阵空位无人枚举」（判据合成）、
+「空转维度不可见」（消融）、「口号当吸收」（联合审计落点不可解析）、「重复遍历当并行」（ast.walk 二次遍历）；
+共性＝**有可复算的量却交给未知/没算**。非实例修法＝adopt/criterion_synth/cognition_ablation/joint_audit/架构改造。②剩余项怎么收——
+推翻不自动命名只到结构坐标名（新关系仍人写、无 ground truth）；LL 只做第一步自动 reject；性能等价靠逐字基线。
+③门禁是否闭环——PASS（0 err / 2 warn 观测）；specimens 26/26；negderived 102/180；三宿主 in-sync。
+**螺旋判定**：三问逐条作答；推翻有理由（可判定的事不留人裁）；吸收表口号归零可复算。
+**收敛判定**：本轮收敛（机制+元机制+消融+联合审计+架构）。
+**未收敛项**：新关系归纳；LL 自动 link 函数；J.Phi regular missing；并行只 write_points 一处。
+
+
+## JR-186（R281）· AST 共享索引 + AST 算子语义对账 + 自学习前路规划
+
+**螺旋三问**：①同类问题是什么——「同一份不可变输入被多个消费者各 parse 一遍」（674 次/门禁，7 消费者）
+是 R277「同子树被多次 walk」的**树间版**；缺「判据实现体→算子语义」载体（关系只有人写 cell[1]）。
+非实例修法＝进程级共享 AST 索引（按签名缓存、只读共享）+ ast_op_sem 行为签名对账。
+②剩余项怎么收——自学习前路是规划（三步：归因边/提案边/学习环闭合），本轮只落 AST 算子语义一块；
+ast_op_sem 的 23 条承载异常是报数不改声明；轮号跳至 281 如实记。
+③门禁是否闭环——PASS（0 err / 2 warn 观测）；specimens 26/26；negderived 103/181；三宿主 in-sync。
+**螺旋判定**：三问逐条作答；共享索引收益可复算（parse 计数 674→279）。
+**收敛判定**：本轮收敛（架构修复 + 抽象层级载体第一步 + 前路规划）。
+**未收敛项**：自学习三步（归因/提案/学习环）待建；共享索引只覆盖 6 消费者（criteria_sv/criteria_meta 仍自行 parse）；
+ast_op_sem 承载异常 23 待裁（不判红）；specimens 仍 11 分钟级。
+
+
+## JR-187（R282）· 点→线→面 认知关系网 + 元认知提炼 + 认知生长纲领
+
+**螺旋三问**：①同类问题是什么——「认知节点间无线」（cognition→cognition 边 0）与「元认知只有在场检查、
+无提炼环」是同一类：**关系/生长没有被机制化**（节点在，线不在；元认知在，飞轮不在）。
+非实例修法＝cognition_graph（4 类边+中心度）+ meta_distill（M→同构模式→候选元认知）+ 纲领 references/59。
+②剩余项怎么收——自学习三边（归因/提案/学习环）待建；共享 AST 索引待覆盖剩余消费者；候选元认知 4 条须人裁升格；
+边是弱语义关系不当等价。③门禁是否闭环——PASS（0 err / 2 warn 观测）；specimens 26/26；negderived 105/183；三宿主 in-sync。
+**螺旋判定**：三问逐条作答；点→线→面（756 边）与元认知提炼（4 候选）可复算。
+**收敛判定**：本轮收敛（拓扑+元认知+纲领）。
+**未收敛项**：自学习三边；候选元认知升格；共享 index 剩余消费者（criteria_sv/criteria_meta）；回归耗时 18m53s。
+
+
+## JR-188（R283）· 元层自动收束+人否决权 / 维度闭环机制 / 候选处置转正 / specimens 并行
+
+**螺旋三问**：①同类问题是什么——「元层由人守」把可复算的收束交给人（人成薄弱点）；候选元认知只有候选态
+（挂起）；维度地图被划成固定清单（分出=拆解被当权威）；16 核跑串行（默认不是理由）。共性＝**「把可复算/可分化
+的事留给不确定」**。非实例修法＝veto（人只保留否决权）+ dispose（试用→转正）+ dimension_map（观察角度+4件闭环）+
+specimens 默认并行。②剩余项怎么收——转正条件词簇 hits 弱；M8–M11 自动生成须用户复核；维度集是否用户认可待确认。
+③门禁是否闭环——PASS（0 err/4 warn 观测）；specimens 26/26（4m54s）；negderived 106/185；三宿主 in-sync。
+**螺旋判定**：三问逐条作答；veto 可逆、dispose 四步、维度闭环 8/8 可复算、并行 4×。
+**收敛判定**：本轮收敛（元层收敛+候选处置+维度机制+架构提速）。
+**未收敛项**：M8–M11 须用户复核；维度 5 示例是否固定/归并待用户确认；转正条件是弱 hits；共享 index 剩余消费者。
+
+
+## JR-189（R284）· 维度并列闭环 / 多域元认知产出 / 认知代谢 / 家族上限出口
+
+**螺旋三问**：①同类问题是什么——维度地图把示例当固定清单（Q1）；元机制只面向单域语料（Q2）；认知无生产者消费者（Q3）；
+家族上限只判红无出口（Q3 补充）。共性＝**「元机制缺了『代谢/出口』层」**（产生→消费→饥饿→矛盾→驱动）。
+②剩余项怎么收——hungry 77/107 的出口（消费/退役）待建；多域盲区 bidding:1；分流候选是启发式；M8–M11 待用户复核。
+③门禁是否闭环——PASS（0 err/5 warn 观测）；specimens 26/26（5m27s）；negderived 109/188；三宿主 in-sync。
+**螺旋判定**：三问逐条作答；维度 8 维闭环 8/8、多域 9 域 8 有候选、hungry 72%%、分流 23 候选可复算。
+**收敛判定**：本轮收敛（观察地图闭环+多域产出+认知代谢+家族出口）。
+**未收敛项**：hungry 出口；bidding:1 盲区；分流候选是 cell 启发式；维度闭环形式件；共享 index 剩余消费者。
+
+
+## JR-190（R285）· hungry 修正+出口驱动 / 自身健康视图 联合世界知识 / 代谢自主
+
+**螺旋三问**：①同类问题是什么——hungry 读数失真（只认声明漏调用）；hungry 无出口无驱动（只计数=死气沉沉）；无自身健康聚合
+（联合世界知识缺失）。共性＝「**代谢层只计数不驱动**」。非实例修法＝hungry 消费=声明∪调用、hungry_disposition、G9 缺口驱动、
+self_health 10 维对照业界。②剩余项怎么收——hungry 出口未实际触发（hungry=0）；耦合度 unknown；联合世界知识是对照表非完整业界形态；
+消费判定是文本调用匹配。③门禁是否闭环——PASS（0 err/7 warn 观测）；specimens 26/26；negderived 110/189；三宿主 in-sync；
+operator_mine 自动 adopt COVER∘JUDGE（机制产出）。
+**螺旋判定**：三问逐条作答；hungry 77→0 可复算（gate 调用 64 条）、健康 10 维、G9 驱动、COVER∘JUDGE 自动登记。
+**收敛判定**：本轮收敛（代谢修正+出口+驱动+健康视图）。
+**未收敛项**：hungry 出口实触；耦合度观测；联合世界知识深化；共享 index 剩余消费者。
+
+
+## JR-191（R286）· SELF_OUTPUTS 漏登记 → specimens 永久陈旧循环
+
+**螺旋三问**：①同类问题是什么——SELF_OUTPUTS 手写名单漏了 15 个新派生件 → 重扫即 impl_hash 变 → specimens 永远失配
+（与 R230 `.cognition-topology.json` 同型）；self_health 对缺失文件把 missing 计入 hash → 隔离副本永报陈旧。②剩余项——
+SELF_OUTPUTS 仍手写（未来仍可能漏，已有反向自检但不覆盖脚本写的派生件）。③门禁闭环——PASS（0 err/5 warn 观测）；
+specimens 26/26（src_hash 匹配 True）；negderived 110/189；三宿主 in-sync。
+**螺旋判定**：三问作答；循环切断可复算（重扫后 match True）。**收敛判定**：收敛（循环修复）。**未收敛**：SELF_OUTPUTS 自动登记；pack 缺派生件。
+
+
+## JR-192（R287）· .rulings.json 不在 SELF_OUTPUTS + archive 容量越线无裁定
+
+**螺旋三问**：①同类问题是什么——治理台账（.rulings.json）不在 SELF_OUTPUTS → 加裁定让 specimens 失效（与 R285/R286 同族：
+SELF_OUTPUTS 手写名单漏）；archive.policy_soft 越线触发无动作（无期限裁定）。②剩余项——archive 旧 bak 回收须人审
+（RUL-021 observe_only 到 2027-03-31）；SELF_OUTPUTS 仍手写。③门禁闭环——PASS（0 err/5 warn 观测）；specimens 26/26；
+negderived 110/189；三宿主 in-sync。
+**螺旋判定**：三问作答；循环切断可复算。**收敛判定**：收敛（补记修复）。**未收敛**：SELF_OUTPUTS 自动登记；bak 回收。
+
+
+## JR-193（R288）· specimens 增量 / SELF_OUTPUTS 元机制 / port 缓存 derived_sig / state.json 保鲜
+
+**螺旋三问**：①同类问题是什么——specimens 全量重跑（改任何 script 都跑 26 样本 7-9min）、SELF_OUTPUTS 手写名单漏 10 derived、
+PORT 缓存不随派生失效（source_hash 不含派生）、state.json 停在 R239。共性＝**「派生/缓存/快照的失效条件不完整」**（改了就
+该失效的没失效/不该全跑的跑了全量）。非实例修法＝增量 specimens、check_self_outputs、port derived_sig、G10。
+②剩余项——增量「受影响」粗糙（import 一层）；criteria-index 变更仍全量；人裁带宽未自动降级；qwen 的计数器归一/大文件拆分未做。
+③门禁闭环——PASS（0 err/5 warn 观测）；specimens 26/26（增量）；negderived 111/190；三宿主 in-sync。
+**螺旋判定**：三问作答；增量 56.3s vs 7m30s、SELF_OUTPUTS 漏 10→0、port 缓存清后 0 err、state.json R288 可复算。
+**收敛判定**：收敛（增量+元机制+缓存键+保鲜）。**未收敛**：人裁带宽降级、计数器归一、6428 行拆分。
+
+
+## JR-194（R289）· 函数级判据依赖 / 计数器归一 / 人裁带宽 / 大文件分区 / 剩余工作台账
+
+**螺旋三问**：①同类问题是什么——「增量粒度=文件级 → 改公共文件全量」（R288 遗留）、「计数器三套并行无映射」、
+「人裁带宽无可复算读数」、「6489 行无导航」、「剩余工作无聚合视图」。共性＝**「遗留项有产出无消费者（无台账/无地图/无读数）」**。
+非实例修法＝函数级依赖（criteria-index→3 样本）、counter_map、human_bandwidth、gate_sections、remaining_work。
+②剩余项怎么收——33 项剩余工作无 owner/due；数据依赖正则可能漏；人裁带宽未实证触发；分区只校验行号。
+③门禁是否闭环——PASS（0 err/7 warn 观测）；specimens 26/26（增量 3 样本 68s）；negderived 115/194；三宿主 in-sync。
+**螺旋判定**：三问作答；criteria-index→3 样本（原 19）、33 项台账、10 多段=append-only、分区 116/16 可复算。
+**收敛判定**：收敛（依赖精确化+三机制+台账）。**未收敛**：剩余工作 33 无 owner/due（规划待排）；数据依赖正则；人裁带宽未触发。
+
+
+## JR-195（R290）· 级联自动重扫 / 规模红线+白名单 / 运行时数据依赖 / 剩余工作规划
+
+**螺旋三问**：①同类问题是什么——「级联失效靠人按序手扫」「说行数无判据（未查世界知识）」「静态正则数据依赖漏 6」
+「剩余工作 36 无 owner/due/状态机」「MM-08 13>12」。共性＝**「机制只有静态声明，没有对现实的观测与迭代」**。
+非实例修法＝rescan（谁 stale 重扫谁迭代收敛）、scale_redline（XFAIL 白名单+拆分转正，游戏域先例）、
+dep_observe（audit hook 运行时实读）、remaining_work 状态机、MM-08 迁族。
+②剩余项怎么收——软线 1500 未确认；rescan 映射关键词；dep_observe 只直调；owner=assistant 默认。
+③门禁是否闭环——PASS（0 err/7 warn 观测）；specimens 26/26（增量）；negderived 117/195；三宿主 in-sync。
+**螺旋判定**：三问作答；rescan 收敛可复算、运行时漏 6 实测、规模红线入白名单、剩余工作 36 带 owner/due。
+**收敛判定**：收敛（四机制 + 世界知识审计）。**未收敛**：软线 1500 确认、rescan 关键词映射、人裁带宽降级实触。
+
+
+## JR-196（R291）· 规模红线世界标准 1000/2000 / rescan 自动推导 / dep_observe 签名适配
+
+**螺旋三问**：①同类问题是什么——「阈值拍的（1500/3000 无依据）」「映射手写（关键词表）」「观测假设同签名
+（27/90 空）」「无进度条」。共性＝**「阈值/映射/观测都在靠人拍而不是靠可复算的物理量」**。
+非实例修法＝世界标准阈值+进度条、rescan `_script_index` 自动推导、dep_observe 按签名适配。
+②剩余项怎么收——阈值未按文件类别；owner/due 未确认；rescan 文本扫描；dep_observe 未子进程。
+③门禁是否闭环——PASS（0 err/8 warn 观测）；specimens 26/26（增量）；negderived 117/195；三宿主 in-sync。
+**螺旋判定**：三问作答；1000/2000 有世界依据、映射 5 例对、观测 63→74、gate 调 90 check 0 漏。
+**收敛判定**：收敛（三处非实例修）。**未收敛**：阈值按类别、owner/due、子进程注入（判不必要）。
+
+
+## JR-197（R292）· 观测处置册 / 规模红线按类别 1500/3000 / no_schema 口径修 / state 刷新
+
+**螺旋三问**：①同类问题是什么——「观测读数只增不减（无去向）」「criteria 阈值 4000 离谱（博客非权威）」
+「no_schema 裸口径误报（R216 同族）」「state.json 落后」。共性＝**「只管产不管销：读数/阈值/口径有产生无消解」**。
+非实例修法＝obs-disposition（观测生命周期）、按类别阈值（撤 4000）、no_schema 按 lacks 口径。
+②剩余项怎么收——obs-disposition 未实证 resolve/close；criteria 1.5× 折中；manual 源字段无判据；state 刷新靠手。
+③门禁是否闭环——PASS（0 err/7 warn 观测）；specimens 26/26（增量）；negderived 118/196；三宿主 in-sync。
+**螺旋判定**：三问作答；观测册 4 入册、criteria 1500/3000、no_schema []、state R292。
+**收敛判定**：收敛（观测处置+类阈值+口径修）。**未收敛**：观测 resolve 实证、state 自动刷新。
+
+
+## JR-198（R293）· state.json 自愈 / 机制族成员依据 / Q3 查漏 G11
+
+**螺旋三问**：①同类问题是什么——「快照靠手刷（G10）」「迁族无依据（决策无依据）」「rescan 无消费边（只产不销）」
+「误插 target mode」。共性＝**「派生/决策/工具都缺『依据或消费边』」**。
+非实例修法＝_refresh_state_round（从账本派生）、check_members_basis（决策须有依据）、G11（rescan 消费边）。
+②剩余项怎么收——born_from 缺 31/scope_by 缺 85/mech_role 缺 50（大工程）；obs 无 resolve/close；判据无退役边；
+G11 只提示。③门禁是否闭环——PASS（0 err/9 warn 观测）；specimens 26/26（增量）；negderived 119/198；三宿主 in-sync。
+**螺旋判定**：三问作答；state R250→R292、members_by 缺 0、迁族 3、G11 接入。
+**收敛判定**：收敛（三处非实例修）。**未收敛**：判据依据缺失（born_from/scope_by/mech_role）、退役边、rescan 自动化。
+
+
+## JR-199（R294）· 判据依据分类处置 / DSH 能用≠有用 / 静默吞异常修
+
+**螺旋三问**：①同类问题是什么——「依据缺失混为一谈（未分类就称大工程）」「mech_role 空使 MA 多归属被跳过」
+「_refresh_state_round 静默吞异常」「DSH 能用（自证 9/9）与有用（mcp-calls 1）混淆」。共性＝**「只看自证不看量，或
+把可派生/无读者/真缺口混成一类」**。非实例修法＝分类处置（回填/收束/留数）、mech_role 派生、_swallow_trace、DSH 核查。
+②剩余项怎么收——真缺口 neg_example 89 载体未建；MA 多归属 6 条未处置；DSH 无实质调用（要加 hook 或引导）。
+③门禁是否闭环——PASS（0 err/13 warn 观测）；specimens 26/26（增量）；negderived 119/198；三宿主 in-sync。
+**螺旋判定**：三问作答；回填 57+50、DSH 自证 9/9 vs 调用 1、MA 多归属暴露 6。
+**收敛判定**：收敛（依据分类处置 + DSH 核查）。**未收敛**：neg_example 89、MA 多归属、DSH 有用性。
+
+
+## JR-200（R295）· 缺口建设 neg_example / MA 多归属收束 / DSH 现状规划 / scope_by 删
+
+**螺旋三问**：①同类问题是什么——「neg_example 89 缺被当载体未建（其实红形态可派生）」「MA 多归属 6 当未处置
+（其实 family_exclusive 自认合法）」「DSH 无现状规划」「scope_by 无读者却留 34」。共性＝**「缺口/未处置先查它是
+否合法、是否可派生——别当大工程」**。非实例修法＝neg_of 接 neg-forms 派生、family_exclusive 收束、dsh-status 观测、scope_by 删。
+②剩余项怎么收——red_gap 14/method 49（pending_ratify）；MA 未标主次族；DSH 规划 A/B/C/D 未执行；scope_by 删后无备注。
+③门禁是否闭环——PASS（0 err/14 warn 观测）；specimens 26/26（增量）；negderived 119/198；三宿主 in-sync。
+**螺旋判定**：三问作答；neg_example 81、red_gap 14、family_exclusive 收束、DSH 现状规划、scope_by 删 34。
+**收敛判定**：收敛（四处置）。**未收敛**：red_gap 14、method 49、DSH 规划执行、scope_by 备注。
+
+
+## JR-201（R296）· DSH 全状态辨析 / guard 7→1 / observable 7→0 / scope_by 备注
+
+**螺旋三问**：①同类问题是什么——「DSH 能用未用（缺指针）」「gate_guard 只取首个 match（selftest 先于主流程）」
+「observable 新字段无」「scope_by 删后无备注」。共性＝**「形态判断（哪个形态接近全状态）+派生器取 match 的射程」**。
+非实例修法＝DSH 辨析（npm-plugin=可调用全状态）、gate_guard 遍历 match + extend、observable 派生、scope_by 备注。
+②剩余项怎么收——method 49（pending_ratify）、neg_example 31、guard 1（bool 形态）、DSH B' 指针（不改外部仓）。
+③门禁是否闭环——PASS（0 err/13 warn 观测）；specimens 26/26（增量）；negderived 119/198；三宿主 in-sync。
+**螺旋判定**：三问作答；DSH 辨析、guard 7→1、observable 7→0、scope_by 备注。
+**收敛判定**：收敛（四处置）。**未收敛**：method 49、neg_example 31、DSH B' 指针。
+
+
+## JR-202（R297）· DSH 插件核查纠正：装好了、用起来了（R296 看错目录）
+
+**螺旋三问**：①同类问题是什么——「mcp-calls 是 per-cwd 的，R296 只看 deepseek-harness 目录 → 误判未被用」。共性＝**「抽样口径漏了会话根维度」**。
+非实例修法＝按会话根分开查（认知仓目录 114 次）、装全链路五处查、纠正留痕改文档。
+②剩余项怎么收——R296 规划 B'（AGENTS.md 指针）已不必要；specimens 未跑（aff 0 正常）。
+③门禁是否闭环——PASS（0 err/15 warn 观测）；三宿主 in-sync。
+**螺旋判定**：三问作答；结论=装好了、用起来了（114 次调用）；纠正 R296 误判。
+**收敛判定**：收敛（核查+纠正）。**未收敛**：无（B' 已不需要）。
+
+
+## JR-203（R298）· 剩余工作失真修（45→4）/ 四步闭环体检 / 20 轮问题来源辨析
+
+**螺旋三问**：①同类问题是什么——「remaining_work 三源抓旧账（task_queue 无 status 口径错 / c_todo 扫全账 /
+jr_unclosed 扫全部 JR）」「四步闭环只在账本手写无机器检」。共性＝**「历轮账与当前欠账不分」**。
+非实例修法＝三处口径限定（evidence / 近 20 轮 / 最近 3 JR）、check_round_closure 新判据。
+②剩余项怎么收——8 轮缺步（无规则区分需要/漏）；jr_unclosed 折中；4 条真未收敛；check 只 WARN。
+③门禁是否闭环——PASS（0 err/18 warn 观测）；specimens 26/26（增量 2 样本）；negderived 120/198；三宿主 in-sync。
+**螺旋判定**：三问作答；45→4、check_round_closure 建、20 轮来源辨析。
+**收敛判定**：收敛（三处置）。**未收敛**：8 轮缺步区分、4 条真未收敛。
+
+
+## JR-204（R299）· 八轮缺步分类 / check_round_closure 判据量修正 / neg_example 31→18
+
+**螺旋三问**：①同类问题是什么——「check_round_closure 只认 born_from 新判据（判据量太窄，8 轮误判缺步）」
+「derive_one 传裸名给 neg_of（全名 key 的 neg-forms 查不到）」「新判据自身四问缺」。共性＝**「判据量定义与真实物理量错配」**。
+非实例修法＝判据量改为「有无可复算处置」、derive_one 传全名、四问补。
+②剩余项怎么收——neg_example 18（forms 0/delegated）；method 49（pending_ratify）；guard 1（bool 形态）；
+分类清单 manual 未机检。
+③门禁是否闭环——PASS（0 err/16 warn 观测）；specimens 26/26（增量 11 样本）；negderived 120/198；三宿主 in-sync。
+**螺旋判定**：三问作答；8 轮分类、无处置 0 轮、neg_example 31→18（red_gap 14→10）。
+**收敛判定**：收敛（三处置）。**未收敛**：neg_example 18、method 49、guard 1。
+
+
+## JR-205（R300）· 三类问题元探针 meta_probe / FAMILY_CAP 制度审视 / 4 warn 修
+
+**螺旋三问**：①同类问题是什么——「级联/记错/后靠三类问题发现被动」「FAMILY_CAP 用计数代理机理且 12 是拍数」。
+共性＝**「发现问题靠被动触发；判据量化与物理量错配」**。非实例修法＝meta_probe 三探针、制度审视、MM-19 补 2。
+②剩余项怎么收——FAMILY_CAP 制度未改；级联影响面手传；mistake 噪声；MM-19 仅 2 条。
+③门禁是否闭环——PASS（0 err/17 warn 观测）；specimens 26/26（增量 21 样本）；negderived 121/198；三宿主 in-sync。
+**螺旋判定**：三问作答；meta_probe 三探针、FAMILY_CAP 审视、MM-19 新建。
+**收敛判定**：收敛（三处置）。**未收敛**：FAMILY_CAP 制度改动、级联自动进门禁、mistake 精化。
+
+
+## JR-206（R301）· 制度缺陷泛化（阈值无依据 41/49）/ threshold_basis / 余数
+
+**螺旋三问**：①同类问题是什么——「FAMILY_CAP=12 是拍数」→ 泛化：49 阈值 41 无依据（同一个制度缺陷类）。
+共性＝**「阈值/常数没有『依据』这个物理量」**。非实例修法＝threshold_basis 扫描 + check_threshold_basis 接入 gate + observable 补。
+②剩余项怎么收——41 无依据未逐个补（要人裁/算）；依据词是文本匹配；MM-19 3 条；method 49 / neg_example 18 / guard 1。
+③门禁是否闭环——PASS（0 err/18 warn 观测）；specimens 26/26（增量 21 样本）；negderived 122/198；三宿主 in-sync。
+**螺旋判定**：三问作答；制度缺陷泛化（41/49）；四问 observable 0。
+**收敛判定**：收敛（三处置）。**未收敛**：41 无依据逐个补、依据词文本匹配。
+
+
+## JR-207（R302）· 错误类型遍历（72 D→5 类→三态）/ error_traverse / 源机制
+
+**螺旋三问**：①同类问题是什么——「72 D 条无错误类型载体，每轮修完就忘，同类再犯（R291 vs R301 阈值无依据同形）」。
+共性＝**「错误没有『类型』这个载体（只有逐条症状）」**。非实例修法＝error_traverse（5 类根因 + 三态 + 源机制）+ check。
+②剩余项怎么收——D/E 只观测面（WARN 不是防复发）；聚类关键词非语义；error_traverse 只报数；method 49 / neg_example 18 / guard 1。
+③门禁是否闭环——PASS（0 err/20 warn 观测）；specimens 26/26（增量 21 样本）；negderived 123/198；三宿主 in-sync。
+**螺旋判定**：三问作答；错误类型遍历 5 类；hard 修正；源机制 5 条。
+**收敛判定**：收敛（三处置）。**未收敛**：D/E 观测面、聚类语义化、method 49。
+
+
+## JR-208（R303）· 错误类型生命周期处置（closed/waived/open+逾期）/ 用户待办账本
+
+**螺旋三问**：①同类问题是什么——「error_traverse 只判定不处置（无 owner/due/action）」「『留给你的』无载体（无期限/状态）」。
+共性＝**「判定≠处置；回复里的散文≠收口机制」**。非实例修法＝lifecycle+disposition、.user-actions.json + check_user_actions。
+②剩余项怎么收——D/E waive 到期（2027-03-31）需补；user-actions 5 open；waive 无 action 复算。
+③门禁是否闭环——PASS（0 err/21 warn 观测）；specimens 26/26（增量 21 样本）；negderived 124/200；三宿主 in-sync。
+**螺旋判定**：三问作答；lifecycle 三态（closed 3/waived 2/open 0/逾期 0）；用户待办 5 open。
+**收敛判定**：收敛（两处置）。**未收敛**：D/E waive 到期、user-actions 5 open。
+
+
+## JR-209（R304）· 复用 cogledger 7 态（不新造三态）/ 用户批评重造轮子
+
+**螺旋三问**：①同类问题是什么——「R303 造三态 closed/waived/open（本仓已有 cogledger 7 态/29 生命周期等）」= 重造轮子。
+共性＝**「新增状态机前未查已有」**。非实例修法＝error_traverse 显式 import cogledger.STATES、映射 7 态、check 改 7 态。
+②剩余项怎么收——4 套处置体系未统一；lifecycle 推非读；D/E waive 到期；user-actions 5 open。
+③门禁是否闭环——PASS（0 err/21 warn 观测）；specimens 26/26（增量 19 样本）；negderived 124/200；三宿主 in-sync。
+**螺旋判定**：三问作答；复用 7 态（landed 3/waived 2/open 0/逾期 0）；教训「不重造轮子先查已有」。
+**收敛判定**：收敛（两处置）。**未收敛**：4 套体系未统一、lifecycle 推非读。
+
+## JR-210（R305）· guard 声明-能力核验机制化 / observable 派生 / CLI 分发缺陷非实例修复
+
+**螺旋三问**：①同类问题是什么——「guard 登记 EXIT=1 / unknown 而函数体无 errors 出口」（声明-能力错配，虚报判红能力）、「4 条判据缺 observable / neg_example 用手填」（治标）。共性＝**能力核验未机制化到产生层、核验结果未回流派生**。非实例修法＝guard_corrections gate:absent 核验分支 + derive_one observable 保守派生 + 分发前缀判定修复。
+②剩余项怎么收——method 缺 48（UA-02 人裁）；UA-01 FAMILY_CAP；UA-03 三档真拍数 31；UA-05 DSH B' 指针；D/E waive 到期 2027-03-31。
+③门禁是否闭环——PASS（0 err / 23 warn 观测）；specimens 26/26（增量 21 样本 5m6s）；negderived 67/67；selftest 27 条全过。
+**螺旋判定**：三问作答；声明-能力核验已机制化（纠正 guard 2 + 派生 observable 4 + 6 字段零覆盖）；教训「核验必须机制化到产生层，不得手填字段」。
+**收敛判定**：收敛（机制化非实例修复）。**未收敛**：method 缺 48 为人裁余量；UA-01 / UA-03 / UA-05 余数；D/E waive 到期。
+
+## JR-211（R306）· 条目号缺口处置通道（侧册豁免→注册表收据）/ 可选宿主语义审视 / 认知螺旋体检
+
+**螺旋三问**：①同类问题是什么——R305 五号「台账已写、注册表无取号」不是新缺陷，而是与轮号碰撞共用了同一个「豁免」处置通道。共性＝**「豁免通道没有『可判性』门槛」**：轮号同号异主题是真不可知（信息不在可机判形态），条目号缺口却根因已定位、修复已完成、终态永久——可判但不可消除，不配豁免旗号；侧册无结构无代价＝需求黑洞。非实例修法＝注册表 `gap_receipt` 三要素强制 + 前沿对账 + 注入自证，而非把五号塞进侧册。审视结论自身亦过量纲一问：机制修的是「处置通道的判据量（可判性）」，对齐的缺陷量是「豁免无门槛」，不是加严号码精度。
+②剩余项怎么收——DS stale 须宿主显式 reinstall（不发包 / 不改宿主 profile 边界内不执行）；RV-M1/M2/M5 待账本落账后按正规入口重建派生链与重开收据，落账时不预先宣称收敛；RV-M4 `contr:X3` 孤儿历史已定性不造边；RV-T1 语义边经 C-195 原文证真但机械候选保留；`semantic_review=NOT_PERFORMED` 由宿主逐条证伪补做；method 缺 48 属 UA-02 人裁余量。
+③门禁是否闭环——落账前基线：gate rc=1（1 err：DS stale / 42 warn）、6 项 selftest rc=0、review_candidates 无 error 级、决策收束 active/ask/defer=0、`collision_scan` 0 gap / 5 收据、前沿注入 selftest PASS；落账后按「账本→派生链→observe」顺序重开收据，最终状态以重跑输出为准，不伪造 WARN 下降。
+**螺旋判定**：三问逐条作答；通道可判性判据已机制化（三要素收据 + 前沿对账 + 4 组注入自证）；审视结论自身通过「判据量↔缺陷量」对齐一问。
+**收敛判定**：机制缺陷收敛（豁免通道越权已撤销、五号以收据如实处置）。**未收敛**：DS stale 授权边界；RV-M1/M2/M5 派生快照待正规入口重建且与账本写入顺序耦合；RV-M4/RV-T1 机械候选保留；method 缺 48 人裁。
+
+## JR-212（R307）· R6 声明漂移非实例修复 / 派生链全量追赶 / 三宿主同步收口
+
+**螺旋三问**：①同类问题是什么——与 R166「声明落后于代码」同族：universe.kind 是可测字段（AST 扫描位直接查出 derived/delegated/declared/param），「可测的东西由人抄写，必然漂移」；R305 guard 声明-能力核验亦同族。本轮 R6 三条 WARN 根因＝R166 建立 --sync 机制通道后，R303/R305/R306 新判据登记未重跑同步；check_collision_selftest 原声明 derived 系手工登记抄错（实测 delegated+param，cognition_gate 经 subprocess 跑 collision_scan --selftest 判红形态证实）。非实例修法＝走机制通道 `scope_check.py --sync`（经 registry.sync_universe 写入口：只刷 kind 与依据，role/why/scope_note 原样保留，写 kind_by＋universe_history 留痕），不手改条目。审视结论自身过量纲一问：机制修的是「可测字段的人抄写通道被机制化同步取代」，对齐的缺陷量是「声明独立于机检」，不是加严单条声明精度。
+②剩余项怎么收——3 条 kind 声明已同步（scope_check 裁定 OK 126/WARN 0，selftest 5/5，universe_history 留痕）；--sync 改 criteria-index 字节触发 negderived src_hash 变化→派生链二次重建（topology→negderived→10 清单→specimens 26/26→DS 重派生 verify PASS→npm 重建→self-health 最后重写）；C-272 边界项①②（DS stale、RV-M1/M2/M5 正规入口重跑）已被本轮解决，③④已有归属（不造边/不手改），⑤semantic_review 宿主补做在期，⑥人裁余数（method 缺 48 等）不在本轮射程；21 条 WARN 均观测级（WD 系列，报数不判红）。
+③门禁是否闭环——第五轮终验 gate EXIT=0 PASS（0 err / 21 warn），R6 三条 WARN 已清零；三宿主 in-sync @6711262e2fd6（DS derive 0 变化/opencode 11/workbuddy 10，workbuddy 61 extras 合法非载荷）；observe 重开收据（observed 99，10:47）；重建顺序符合 R-281④「先账本→再正规入口重建派生链→最后重跑 observe」。并发事实：spiral-health 会话 10:02 修改 cognition_topology.py（S11-S13 引文剥离）并自行登账 D-199（R306），本轮验证其变更自洽（selftest 13/13）后追赶，不重复登账。
+**螺旋判定**：三问逐条作答；漂移修复经机制通道非实例修复；审视结论通过「判据量↔缺陷量」对齐一问。
+**收敛判定**：R6 声明漂移收敛（机制通道同步＋留痕）；派生链全量追赶收敛；三宿主同步收敛。未收敛：semantic_review 宿主补做在期；method 缺 48 人裁余量；21 条观测级 WARN 按既有口径持续报数。
+
+## JR-213（R309）· 跨域识人：判据通道错配 / 伪二分消融 / 身份对账前置
+
+**螺旋三问**：①同类问题是什么——四次结论推翻的根因同族于 M1「判据量≠缺陷量」：用可见行为量（发言多少/是否建群）判资源控制权，每次新事实都命中同一错配；且「受局 vs 主动」是伪二分（同 R 系列消融族）。共性＝**归因前未做实体与对象的同一性对账**。非实例修法＝把身份对账/说做分离/资源流向做成 skill 起手强制三动作（前置到产生层），非逐轮补结论。审视结论自身过量纲一问：修的是「判据通道」，对齐的缺陷量是「判据错配」，不是加严单轮观察精度。②剩余项怎么收——动机不可证实，须长期留 E1-E3 分级；升级信号（方案立项/实习生被派活）未出现前不定性；skill 伦理边界限定防御用途。③门禁是否闭环——cognition_gate rc=0 PASS（22 warn 观测）；skill quick_validate PASS；五类台账已登记（D 类四要素齐全）；STALE 已刷新。
+**螺旋判定**：三问逐条作答；失败回流到产生判据的那一层；审视结论通过判据量↔缺陷量对齐一问。
+**收敛判定**：机制层收敛（识人方法固化为 skill + 起手三动作）。**未收敛**：真实动机 E3 未达（须后续升级信号验证）。
+
+## JR-214（R310）· 格局体检机制化 + 两平面隔离边界 + 派生链全量追赶
+
+**螺旋三问**：①同类问题是什么——本轮三类缺陷（备份泄漏进 git index、isolation_scan home 硬编码绕过白名单、派生链陈旧 18 项门禁 FAIL）与 R307 R6 声明漂移、R166 声明落后于代码同根族：产生层产生变更，治理面（索引成员资格/静态扫描面/派生快照）无对账。共性＝**治理面只覆盖了判据层对账，没覆盖物理层对账**（index 成员、路径出口、派生快照新鲜度）。非实例修法＝LH index 成员资格判据＋peers 白名单唯一出口＋派生链顺序追赶流程。②剩余项怎么收——余数台账 n=7（jr_unclosed×5 p1／c_todo×2 p2）非阻塞穿插；MA 多归属×6、MM-19 无 case、(ARTIFACT,CONTAIN) 族缺口、WO 未声明角色 3 源属观测级 WARN 按既有口径持续报数；npm 重建与 git 提交在本轮收口段完成，终态以交付块实测为准，不预先宣称收敛。③门禁是否闭环——PASS@30d811d0（0 err／26 warn 观测）；rulings 22 条九问全过（--effective 含 RUL-022）；三宿主 in-sync（载荷 artifact d3dae2595f1a，232 文件，opencode 首次按本机制安装）；落账后门禁重跑确认，先账本后门禁。
+**螺旋判定**：三问逐条作答；格局体检与隔离边界均机制化（非逐实例修复）；审视结论自身过「判据量↔缺陷量」对齐一问——LH 修的是治理面污染的物理量（index 成员资格），不是文件数量或备份个数。
+**收敛判定**：收敛（LH 机制＋RUL-022 裁定落账＋isolation 修复＋派生链全量追赶＋三宿主同步）。**未收敛**：余数台账 7 项非阻塞；npm 重建与 git 提交终态以交付块为准；语义级越界（意图交叉）在 isolation_scan token 口径外，再现须复议 RUL-022。
+
+## JR-215（R311）· 发布链收口 + 宿主包络判据错位 + 派生链机制化实证
+
+**螺旋三问**：①同类问题是什么——本轮包络污染（R306 时代调试产物滞留宿主安装点）与 R310「目录里到处 back」（LH 格局体检）同根族：产生/调试过程的残留未回流治理面，宿主安装点是共享面但清理责任无闭环（工具只管载荷区，MANAGED_ROOTS 外永不被清）。共性＝**治理面只覆盖了载荷区对账，没覆盖包络区对账**（extras 分类、checker/repairer 边界）。非实例修法＝包络三态对账判据＋「工具先行→备份分批删→复检」流程固化。②剩余项怎么收——余数台账 n=6（jr_unclosed×4 p1／c_todo×2 p2）非阻塞穿插；MA 多归属×6、MM-19 无 case、(ARTIFACT,CONTAIN) 族缺口、WO 未声明角色 3 源属观测级 WARN 按既有口径持续报数；npm registry 发布终态由用户决策，32 件 .workbuddy/** 状态残留登记观测不硬删，不预先宣称收敛。③门禁是否闭环——G2 缺口 0（gap_probe 实测 cognition-gaps.json gaps=0）；三宿主 in-sync @7eda1877fc9a（232 文件）；R311 落账推进链锚后派生再陈旧，须 rescan --auto 再收敛＋门禁终验（先账本后门禁），终态以交付块实测为准。
+**螺旋判定**：三问逐条作答；包络维护机制化（三态对账＋清理流程固化，非逐实例删文件）；审视结论自身过「判据量↔缺陷量」对齐一问——包络判据修的是非载荷残留的治理面（extras 分类与 checker/repairer 边界），不是文件数量或残留个数。
+**收敛判定**：收敛（R311 落账＋宿主包络清理 29 件备份后删除＋三宿主 in-sync＋npm 0.1.12 产物审计 A1-A4 全 PASS＋G2 零缺口）。**未收敛**：余数台账 6 项非阻塞；npm registry 发布待用户决策（外部动作）；32 件 .workbuddy/** 状态残留为工具有意保护、登记观测；语义级越界（意图交叉）在 isolation_scan token 口径外，再现须复议 RUL-022。

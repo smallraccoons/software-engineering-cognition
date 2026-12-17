@@ -99,6 +99,59 @@ def _body_has_errors(node):
     return False
 
 
+def _top_stmts(node):
+    """函数体顶层作用域的语句序列：复合语句（if/for/with/try）展开子语句，
+    但**不进入嵌套函数定义**——嵌套闭包的 return 属于那个闭包，不属于本判据
+    （R305：check_landing_consume 的 `_vals` 里有 `return list(...)`，
+    ast.walk 会把它当本函数 return 而误拒纠正）。"""
+    out = []
+
+    def rec(body):
+        for sub in body:
+            out.append(sub)
+            if isinstance(sub, (ast.If, ast.For, ast.AsyncFor, ast.While,
+                                ast.With, ast.AsyncWith, ast.Try)):
+                rec(getattr(sub, "body", None) or [])
+                rec(getattr(sub, "orelse", None) or [])
+                rec(getattr(sub, "finalbody", None) or [])
+                for h in (getattr(sub, "handlers", None) or []):
+                    rec(getattr(h, "body", None) or [])
+    rec(getattr(node, "body", None) or [])
+    return out
+
+
+def _warn_only_no_red(node):
+    """独立执行器能力核验（R305）：该判据本体不会产红。两个量同时成立：
+
+    1) 函数体内无 errors 出口（_body_has_errors 为 False，含嵌套作用域——
+       嵌套闭包里给 errors 记账同样会产红）；
+    2) 顶层作用域的全部 Return 都是透明三元组 (errors, warnings, rows)
+       或无返回值，且体内无 sys.exit/exit/quit 调用。
+
+    return 带判决/常量（如 return "BAD"、return False）说明调用方可拿返回值
+    当红信号，不属于「不会产红」；嵌套闭包的 return 不属于本判据，不参与判定。
+    """
+    if node is None or _body_has_errors(node):
+        return False
+    _ok = {"errors", "warnings", "rows"}
+    for sub in _top_stmts(node):
+        if isinstance(sub, ast.Return):
+            v = sub.value
+            if v is None:
+                continue
+            els = v.elts if isinstance(v, ast.Tuple) else [v]
+            if not all(isinstance(e, ast.Name) and e.id in _ok for e in els):
+                return False
+        for call in (c for c in ast.walk(sub) if isinstance(c, ast.Call)):
+            f = call.func
+            if isinstance(f, ast.Attribute) and f.attr == "exit" \
+                    and isinstance(f.value, ast.Name) and f.value.id == "sys":
+                return False
+            if isinstance(f, ast.Name) and f.id in ("exit", "quit"):
+                return False
+    return True
+
+
 def gate_guard(gate_src, fn, fn_node=None):
     """从门禁调用点推 guard 形态。返回 (guard, 证据) 或 (None, 原因)。
 
@@ -115,9 +168,30 @@ def gate_guard(gate_src, fn, fn_node=None):
     传入 fn_node 时对 err 出口做函数体核验：体内无 errors 出口则不认「部分」的
     err 段，降为 WARN。fn_node 缺省时保持旧行为（兼容无函数体的纯调用点分析）。
     """
-    m = re.search(r"^[ \t]*([^\n=]+?)\s*=\s*[^\n]*\b"
-                  + re.escape(fn) + r"\s*\(", gate_src, re.M)
+    # R296：一个判据在 gate 里可能有多个调用点（selftest 里的 `errs, _rows = fn()`
+    # 先于主流程 `esc_err, esc_rows = fn()`）——旧版只取第一个 match，会拿 selftest 的
+    # 变量名去找 errors.extend（对不上）→ guard 空。改为**遍历全部 match**，取第一个
+    # 「有 errors.extend/warnings.extend 消费」的调用点；都不命中才落 extend 兜底。
+    _all = list(re.finditer(r"^[ \t]*([^\n=]+?)\s*=\s*[^\n]*\b"
+                            + re.escape(fn) + r"\s*\(", gate_src, re.M))
+    m = None
+    for _mm in _all:
+        _tg = [t.strip() for t in _mm.group(1).split(",") if t.strip()]
+        if any(re.search(r"errors\.extend\(\s*" + re.escape(t) + r"\s*\)", gate_src) for t in _tg) \
+           or any(re.search(r"warnings\.extend\(\s*" + re.escape(t) + r"\s*\)", gate_src) for t in _tg):
+            m = _mm
+            break
+    if m is None and _all:
+        m = _all[-1]
     if not m:
+        # R296：gate_guard 旧只认「x = fn(...)」；但常见调用形态是 **直接嵌进出口**：
+        #   errors.extend(fn(...))  → 必会判红（EXIT=1）
+        #   errs, _rows = fn(...)   → 已被上面匹配，但若是 「errors.extend(a, b)」之类？
+        # 其余形态：warnings.extend(fn(...)) → 只 WARN。补两种，否则 guard 空（7 条）。
+        if re.search(r"errors\.extend\(\s*[^\n]*\b" + re.escape(fn) + r"\s*\(", gate_src):
+            return "EXIT=1（直接 errors.extend(fn)）", "gate:extend-err"
+        if re.search(r"warnings\.extend\(\s*[^\n]*\b" + re.escape(fn) + r"\s*\(", gate_src):
+            return "WARN（直接 warnings.extend(fn)）", "gate:extend-warn"
         return None, "gate 主流程无调用点"
     targets = [t.strip() for t in m.group(1).split(",") if t.strip()]
     has_err = any(re.search(r"errors\.extend\(\s*" + re.escape(t) + r"\s*\)", gate_src)
@@ -149,6 +223,21 @@ def neg_of(fn, srcs):
             for nm in _NEG.finditer(body):
                 seg = body[max(0, nm.start() - 120):nm.end()]
                 return re.sub(r"\s+", " ", seg).strip()[-120:], "selftest:%s" % m.group(1)
+    # R295：selftest 无「必须被抓」断言时，从 neg-forms.json 的红形态派生「会红的条件」——
+    # 红形态（cond/guard/CALL 出口）就是该判据会红的代码入口=neg_example 的负例入口。
+    # 物理量：「该判据会红的可复现条件」；不编造，只摘它自己的条件表达式。
+    try:
+        import json as _j2
+        _nf = _j2.loads(io.open(_pp.eng("archive", ".neg-forms.json"),
+                                 encoding="utf-8").read())
+        _c = (_nf.get("criteria") or {}).get(fn) or (_nf.get("criteria") or {}).get(key) or {}
+        _forms = _c.get("forms") or []
+        if _forms:
+            _g = "; ".join(str(f.get("guard") or "") for f in _forms[:2])
+            if _g.strip():
+                return ("红形态: " + _g)[:160], "neg-forms:%s" % fn.split("#")[-1]
+    except Exception:
+        pass
     return None, ""
 
 
@@ -280,15 +369,47 @@ def derive_one(name, ent, srcs, gate_src, trees):
             out["consumes"] = (c, "body:常量")
 
     if not ent.get("neg_example"):
-        v, by = neg_of(key, srcs)
+        # R299：传全名 name（`xxx.py#fn`）——neg-forms.json 的 key 是全名；旧只传裸 key
+        # 查不到（gate 的裸名 key 除外）→ 13 条有 forms 的 neg_example 派不出来。
+        v, by = neg_of(name, srcs) or neg_of(key, srcs)
         if v:
             out["neg_example"] = (v, by)
+
+    # R294：mech_role 从 mechanism-map 的 members 派生（50 缺失全在 members → 应为 member；
+    # 不在任何族成员集 → 未归族，写 'unassigned' 不编造 infra）。
+    if not ent.get("mech_role"):
+        try:
+            _mm = json.load(io.open(_pp.eng("archive", ".mechanism-map.json"),
+                                    encoding="utf-8"))
+            _mem = set()
+            for _e in (_mm.get("entries") or []):
+                for _m in (_e.get("members") or []):
+                    _mem.add(_m)
+            if name in _mem or key in _mem:
+                out["mech_role"] = ("member", "mechanism-map:members")
+        except Exception:
+            pass
 
     if not (ent.get("method") or ent.get("methods")):
         c2f, f2m = _cell_maps()
         mv, _by, _why = method_of(ent, c2f, f2m)
         if mv:
             out["method"] = (mv, _by)
+
+    # R305：体检位（guard=WARN 且非 EXIT=1）的可证伪形态是 observable（什么观测下产出
+    # 记录），不是 neg_example——对只 WARN 的判据要求红样例只能编。既有 observable 由各轮
+    # 按 scope 人工派生（observable_by=derived:R<N> (scope)，14 条先例）；此处把该派生
+    # 机制化。仅当 observable 与 neg_example **都空**、scope 在、且 guard 判为体检位时才派生
+    # （已有 neg_example 的体检位不缺问，不无端加字段）。模板与 14 条先例一致。
+    _gd = out.get("guard")
+    _eff_guard = str((_gd[0] if isinstance(_gd, tuple) else _gd) or ent.get("guard") or "")
+    if "WARN" in _eff_guard and "EXIT=1" not in _eff_guard \
+            and not str(ent.get("observable") or "").strip() \
+            and not str(ent.get("neg_example") or "").strip() \
+            and str(ent.get("scope") or "").strip():
+        out["observable"] = ("scope 存在时审 %s → 产出 rows（体检位读数为观测面）"
+                             % str(ent["scope"]).strip(),
+                             "derived:R305 (scope)")
     return out
 
 
@@ -406,9 +527,14 @@ def guard_corrections(names, idx=None):
     就成了第二个写 guard/guard_by 的入口，WO 判「字段重叠＝真双源」当场红。
     这里只产出建议 [(name, old, new, new_by, why)]，交给 backfill 统一落盘。
 
-    不覆盖人写的 guard，只纠正 guard_by 标记为 `gate:errors+warnings 双出口`
-    且经函数体核验后 err 出口不存在者（即调用模板空转）。其余一律拒绝，
-    避免借"纠正"之名手改判据声明。
+    不覆盖人写的 guard，只纠正两类**派生标记**条目，其余一律拒绝，避免借
+    "纠正"之名手改判据声明：
+    1) guard_by 标记 `gate:errors+warnings 双出口` 且函数体核验后 err 出口
+       不存在者（调用模板空转，R236/#44）；
+    2) guard_by 标记 `gate:absent` 的独立执行器，经函数体核验本体不会产红
+       （无 errors 出口、return 全为透明三元组、无 exit 调用）者——登记成
+       unknown 是「判不了」，实际是「不会红」，应诚实降为体检位（R305）。
+       只对显式点名的名字生效（外科手术式），不波及其他独立执行器。
     """
     idx = idx if idx is not None else audit()["idx"]
     srcs = _srcs()
@@ -419,8 +545,7 @@ def guard_corrections(names, idx=None):
         if name not in idx:
             continue
         ent = idx[name]
-        if "gate:errors+warnings 双出口" not in str(ent.get("guard_by") or ""):
-            continue  # 不是模板派生的，无权纠正
+        gby = str(ent.get("guard_by") or "")
         key = name.split("#")[-1]
         fname = name.split("#")[0] if "#" in name else None
         node = _func_map(trees.get(fname)).get(key) if fname else None
@@ -429,13 +554,25 @@ def guard_corrections(names, idx=None):
             cands = [(f, nd) for f, nd in cands if nd is not None]
             if len(cands) == 1:
                 fname, node = cands[0]
-        if node is None or _body_has_errors(node):
-            continue  # 解析不到或确有 err 出口：不擅自改
-        g, why = gate_guard(gate_src, key, fn_node=node)
-        if not g or g == ent.get("guard"):
-            continue
-        new_by = "gate:%s（R236 纠正：函数体无 err 出口，模板双 extend 空转）" % why
-        changed.append((name, ent.get("guard"), g, new_by))
+        if "gate:errors+warnings 双出口" in gby:
+            if node is None or _body_has_errors(node):
+                continue  # 解析不到或确有 err 出口：不擅自改
+            g, why = gate_guard(gate_src, key, fn_node=node)
+            if not g or g == ent.get("guard"):
+                continue
+            new_by = "gate:%s（R236 纠正：函数体无 err 出口，模板双 extend 空转）" % why
+            changed.append((name, ent.get("guard"), g, new_by))
+        elif gby == "gate:absent":
+            if node is None or not _warn_only_no_red(node):
+                continue  # 解析不到或确有产红能力：不擅自改
+            new = "WARN（独立执行器：无 gate 调用点，函数体无错误出口）"
+            if new == ent.get("guard"):
+                continue
+            new_by = ("gate:absent（R305 能力核验：无 errors 出口、无红判决、"
+                      "降体检位）")
+            changed.append((name, ent.get("guard"), new, new_by))
+        else:
+            continue  # 非模板/absent 派生的，无权纠正
     return changed
 
 
@@ -520,6 +657,57 @@ def selftest():
     rep(list(gaps) == ["OBJ×ORDER"] and gaps["OBJ×ORDER"]["n"] == 2,
         "缺口须按格汇总，实得 %s" % gaps)
 
+    # R305：独立执行器能力核验——WARN-only 且 return 透明三元组才放行；
+    # 有 errors 出口 / return 带判决 / sys.exit 一律不放行（不擅自改）。
+    _wo = _parse("def f(root):\n"
+                 "    errors, warnings, rows = [], [], []\n"
+                 "    warnings.append('x')\n"
+                 "    return errors, warnings, rows\n").body[0]
+    rep(_warn_only_no_red(_wo) is True, "WARN-only 独立执行器须核验为真")
+    _nc = _parse("def f(root):\n"
+                 "    errors, warnings, rows = [], [], []\n"
+                 "    def _vals(e):\n"
+                 "        return list(e)\n"
+                 "    return errors, warnings, rows\n").body[0]
+    rep(_warn_only_no_red(_nc) is True,
+        "嵌套闭包的 return 不属于本判据，不得误拒（_vals 的 return 须被跳过）")
+    _re = _parse("def f(root):\n"
+                 "    errors, warnings, rows = [], [], []\n"
+                 "    errors.append('x')\n"
+                 "    return errors, warnings, rows\n").body[0]
+    rep(_warn_only_no_red(_re) is False, "有 errors 出口不得核验为真")
+    _rd = _parse("def f(root):\n"
+                 "    warnings, rows = [], []\n"
+                 "    return 'BAD'\n").body[0]
+    rep(_warn_only_no_red(_rd) is False,
+        "return 带判决不得核验为真（调用方可拿返回值当红信号）")
+    _se = _parse("def f(root):\n"
+                 "    errors, warnings, rows = [], [], []\n"
+                 "    import sys; sys.exit(1)\n"
+                 "    return errors, warnings, rows\n").body[0]
+    rep(_warn_only_no_red(_se) is False, "sys.exit 不得核验为真")
+
+    # R305：observable 派生机制化——体检位（只 WARN）observable/neg_example
+    # 双空且 scope 在 ⇒ 按 scope 模板派生；已有 neg_example 或会判红者不得加。
+    tree4 = _parse('def check_gamma2():\n    warnings.append("x")\n').body[0]
+    _gate4 = ("    _g_err, _g_warn, _g_rows = check_gamma2(root)\n"
+              "    warnings.extend(_g_warn)\n")
+    d4 = derive_one("check_gamma2", {"scope": "s.json"}, {}, _gate4, {"g.py": tree4})
+    rep(bool(d4.get("observable")) and "s.json" in str(d4["observable"][0])
+        and d4["observable"][1] == "derived:R305 (scope)",
+        "体检位双空且 scope 在须派生 observable，实得 %r" % (d4.get("observable"),))
+    d5 = derive_one("check_gamma2", {"scope": "s.json", "neg_example": "x"},
+                    {}, _gate4, {"g.py": tree4})
+    rep("observable" not in d5, "已有 neg_example 的体检位不得无端加 observable")
+    tree7 = _parse('def check_gamma3():\n    errors.append("x")\n').body[0]
+    _gate7 = ("    _h_err, _h_warn, _h_rows = check_gamma3(root)\n"
+              "    errors.extend(_h_err)\n"
+              "    warnings.extend(_h_warn)\n")
+    d7 = derive_one("check_gamma3", {"scope": "s.json"}, {}, _gate7, {"g.py": tree7})
+    rep("observable" not in d7, "会判红的判据不得以 observable 顶替 neg_example")
+    d8 = derive_one("check_gamma2", {}, {}, _gate4, {"g.py": tree4})
+    rep("observable" not in d8, "无 scope 不得编 observable（无观测面来源）")
+
     print("结论：%s（%d 条断言，失败 %d）"
           % ("PASS" if not errs else "FAIL", n[0], len(errs)))
     for x in errs:
@@ -554,7 +742,9 @@ def main(argv):
             print("  %-32s %-12s ← %s（%s）" % (name[:32], f, v, by))
         print("回填 %d 字段%s" % (len(ch), "（演练，未写盘）" if "--dry" in argv else ""))
         return 0
-    if "--rederive-guard" in argv:
+    # R305 修：`in argv` 是列表精确成员判定，而实参形态是 `--rederive-guard=N1,N2`
+    # （带 = 的整串）——旧写法永不命中，纠正分支形同虚设。改前缀判定。
+    if any(x.startswith("--rederive-guard") for x in argv):
         # R236/#44：`--rederive-guard=N1,N2` 只纠正指定条目的陈旧 guard。
         # 默认纠正已知 4 条体检位；按产生层现算，不手改声明。
         arg = next((x for x in argv if x.startswith("--rederive-guard=")), None)

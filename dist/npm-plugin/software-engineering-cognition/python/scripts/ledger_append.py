@@ -31,7 +31,14 @@ VALID_BOOKS = ("growth-ledger.md", "audit-log.md", "joint-reviews.md")
 # R224 非实例修复：与 alloc_round.KIND_PATTERNS["round"] 同口径收三级标题，
 # 否则写入器看不见 `### R###`，会把已占用轮号当新号写进真值（撞号）。
 NUM_RE_ROUND = re.compile(r'(?m)^#{2,3}\s*R(\d+)\s*\S')
-NUM_RE_ITEM = re.compile(r'\*\*([NMDCR])-(\d+)\*\*')
+# R305 非实例修复（残留双源 / 判据量错配）：原正则要求数字后紧跟闭合 `**`，
+# 对 R303 起的条目头形态 `**N-290（R305）**`（全角括号后缀在 `**` 内）不命中，
+# 号码外键对带后缀条目号静默空转——与取号器 `\bN-(\d+)\b` 宽正则构成
+# 「同一物理量两个实现两个读数」（R174 修过 _claimed 的双源，此处是漏网者）。
+# 修法：锚定行首条目头（容忍前导空白与 `-`/`*` 项目符号），不再要求闭合 `**`，
+# 兼容两代格式：R213 前 `**N-200**（R213-b）`（后缀在外）与 R303 起
+# `**N-290（R305）**`（后缀在内）；正文中段交叉引用不再误抓。
+NUM_RE_ITEM = re.compile(r'(?m)^[ \t]*(?:[-*][ \t]*)?\*\*([NMDCR])-(\d+)')
 
 
 def _claimed(root):
@@ -186,6 +193,28 @@ def check_attribution(text):
     return (not issues), issues
 
 
+# ---------------- JR 三问齐全性：入口强制（R37） ----------------
+# R37 实测：JR-158 上一轮只写「螺旋三问/收敛判定」，漏 cognition_gate 必需的
+# 精确 token「螺旋判定」，写入口放行、下一轮 gate 才报 E3——缺陷直到跨轮才暴露。
+# 与 D 类归因四要素同构：四要素在入口强制，JR 三问token却在事后抽查，不对称。
+# 修法=入口也强制，且**委托 cognition_gate.check_joint_reviews 单一真源**，
+# 不在本文件重实现 token 表/三问计数——重实现就是判据双源（本仓三处前科）。
+def check_jr_blocks(text):
+    """对 JR 块做三问齐全性校验。返回 (ok, issues)。
+
+    传空 audit_log_text：本函数只校验**本次写入的块**自身是否齐全，
+    不做"轮次覆盖全部 R 轮"的全仓对账（那是 gate 全量跑的职责，写入时尚未同步）。
+    """
+    try:
+        sys.path.insert(0, str(SCRIPT_DIR))
+        import cognition_gate as _gate
+        errs, _rows = _gate.check_joint_reviews(text, audit_log_text="")
+    except Exception as _e:  # noqa: BLE001
+        # 判据不可执行 → fail-closed：宁可拒写，不可放行一个未校验的 JR 块。
+        return False, ["JR 校验不可执行（fail-closed）：%s" % str(_e)[:80]]
+    return (not errs), list(errs)
+
+
 def append(root, book, text, token, actor="ledger_append", root_layer="L2",
            auto_claim=True):
     """经 LayerOps 鉴权 + 号码外键后 append-only 追加台账。返回 (是否写入, rec)。"""
@@ -196,6 +225,12 @@ def append(root, book, text, token, actor="ledger_append", root_layer="L2",
     _attr_ok, _attr_issues = check_attribution(text)
     if not _attr_ok:
         return False, {"issues": _attr_issues}
+    # R37：JR 块与 D 类同构——内容齐全性在写入口强制（委托 gate 判据，零双源）。
+    # 缺「螺旋判定/收敛判定」或三问未逐条作答的块在入口即拒，不等下一轮 gate 报 E3。
+    if book == "joint-reviews.md":
+        _jr_ok, _jr_issues = check_jr_blocks(text)
+        if not _jr_ok:
+            return False, {"issues": _jr_issues}
     from layer_ops import write as _write
     from ledger_paths import resolve as _resolve
     ok, rec = _write(

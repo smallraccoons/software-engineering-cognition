@@ -1,0 +1,4327 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "AST 算子语义签名对账：实现体是否承载声称关系（可复算，不猜分类）",
+ "n": 127,
+ "n_found": 127,
+ "n_anomaly": 23,
+ "anomaly": [
+  {
+   "name": "check_semantic_drift",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:subsection": 2,
+    "call:append": 4,
+    "call:format": 1,
+    "for": 1,
+    "none": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_general_layer",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 6,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_gate_spec": 1,
+    "call:section_between": 1,
+    "call:get": 5,
+    "call:append": 8,
+    "call:join": 1,
+    "call:format": 5,
+    "call:load": 1,
+    "for": 5,
+    "none": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_promoted_principles",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 2,
+    "call:join": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_references_budget",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_budget_observe_only": 1,
+    "call:sorted": 1,
+    "call:append": 3,
+    "call:format": 4,
+    "call:glob": 1,
+    "call:len": 1,
+    "call:read_bytes": 1,
+    "for": 1,
+    "ord_cmp": 2,
+    "len": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "cogledger.py#check_source_scope",
+   "rel": "CONSERVE",
+   "found": true,
+   "file": "cogledger.py",
+   "sig": {
+    "CONTAIN": 12,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_json": 5,
+    "call:append": 6,
+    "call:get": 7,
+    "call:len": 11,
+    "call:from_candidates": 1,
+    "call:from_harvest": 1,
+    "call:from_state": 1,
+    "call:from_escalation": 1,
+    "call:from_observations": 1,
+    "for": 1,
+    "ord_cmp": 1,
+    "len": 11
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "index_audit.py#check_cross_project_reflow",
+   "rel": "REFER",
+   "found": true,
+   "file": "index_audit.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 6,
+    "call:audit": 1,
+    "call:len": 6,
+    "call:join": 3,
+    "call:str": 1,
+    "call:map": 1,
+    "len": 6
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "index_audit.py#check_domain_meta_ratio",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "index_audit.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_load": 1,
+    "call:_closure_domain_items": 1,
+    "call:domain_ratio": 1,
+    "call:append": 5,
+    "ord_cmp": 2,
+    "none": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_generated_block",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:drift": 1,
+    "call:spec_from_file_location": 1,
+    "call:module_from_spec": 1,
+    "call:exec_module": 1,
+    "call:resolve": 1,
+    "call:Path": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_landing_link",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 3,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:audit": 1,
+    "call:get": 9,
+    "call:append": 6,
+    "call:len": 3,
+    "call:join": 1,
+    "for": 2,
+    "ord_cmp": 1,
+    "len": 3
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_family_members",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 4,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:derive": 1,
+    "call:get": 11,
+    "call:append": 6,
+    "call:join": 5,
+    "call:len": 3,
+    "call:max": 1,
+    "call:list": 1,
+    "call:items": 1,
+    "for": 3,
+    "ord_cmp": 1,
+    "len": 3
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_landing_forms",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:landing_forms": 1,
+    "call:get": 13,
+    "call:append": 3,
+    "call:len": 3,
+    "for": 2,
+    "len": 3
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_origin",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:provenance": 1,
+    "call:get": 2,
+    "call:append": 1,
+    "call:len": 1,
+    "len": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_scope_split",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:audit": 1,
+    "call:list": 1,
+    "call:extend": 1,
+    "call:get": 7,
+    "none": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_docnum",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:scan": 1,
+    "call:get": 1,
+    "call:len": 1,
+    "call:str": 1,
+    "len": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_closure_domains",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:list": 2,
+    "call:plan": 1,
+    "call:items": 1,
+    "call:get": 8,
+    "call:extend": 1,
+    "call:append": 1,
+    "call:str": 1,
+    "for": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_essence_contract",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:get": 3,
+    "call:list": 2,
+    "call:str": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_bak_recursion",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:is_dir": 2,
+    "call:sorted": 1,
+    "call:_P": 1,
+    "call:rglob": 1,
+    "call:set": 1,
+    "call:any": 1,
+    "call:append": 1,
+    "call:len": 2,
+    "call:startswith": 2,
+    "call:relative_to": 1,
+    "call:join": 3,
+    "for": 1,
+    "len": 2
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_host_capability",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:list": 2,
+    "call:join": 1,
+    "call:str": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_capacity_rate",
+   "rel": "CONSERVE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:items": 2,
+    "call:append": 4,
+    "call:load_policy": 1,
+    "call:read_ledger": 1,
+    "call:rate": 1,
+    "call:get": 10,
+    "call:int": 2,
+    "call:join": 1,
+    "call:str": 1,
+    "call:sorted": 1,
+    "for": 1,
+    "ord_cmp": 3
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "ledger_append.py#check_jr_blocks",
+   "rel": "COVER",
+   "found": true,
+   "file": "ledger_append.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:insert": 1,
+    "call:check_joint_reviews": 1,
+    "call:list": 1,
+    "call:str": 2
+   },
+   "rel_sig": 0,
+   "ok": false
+  }
+ ],
+ "rows": [
+  {
+   "name": "check_metacognitions",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 5,
+    "ALIGN": 7,
+    "CONSERVE": 4,
+    "COVER": 4,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:list": 1,
+    "call:range": 1,
+    "call:finditer": 1,
+    "call:group": 2,
+    "call:format": 8,
+    "call:search": 2,
+    "call:extend": 1,
+    "call:append": 8,
+    "call:start": 3,
+    "call:end": 1,
+    "call:len": 1,
+    "call:join": 1,
+    "call:count": 1,
+    "for": 3,
+    "eq": 3,
+    "len": 1
+   },
+   "rel_sig": 5,
+   "ok": true
+  },
+  {
+   "name": "check_process_gates",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 7,
+    "CONSERVE": 3,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_gate_spec": 1,
+    "call:audit": 1,
+    "call:range": 2,
+    "call:extend": 1,
+    "call:format": 3,
+    "call:append": 4,
+    "call:get": 4,
+    "call:str": 1,
+    "for": 2,
+    "eq": 3
+   },
+   "rel_sig": 4,
+   "ok": true
+  },
+  {
+   "name": "check_status_axis",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 7,
+    "CONSERVE": 4,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_gate_spec": 1,
+    "call:load": 1,
+    "call:strip": 2,
+    "call:get": 12,
+    "call:append": 8,
+    "call:len": 2,
+    "call:Path": 1,
+    "call:is_file": 1,
+    "call:join": 1,
+    "call:loads": 1,
+    "call:splitlines": 1,
+    "call:str": 1,
+    "call:read_text": 1,
+    "for": 1,
+    "eq": 3,
+    "len": 2
+   },
+   "rel_sig": 6,
+   "ok": true
+  },
+  {
+   "name": "check_semantic_drift",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:subsection": 2,
+    "call:append": 4,
+    "call:format": 1,
+    "for": 1,
+    "none": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_joint_reviews",
+   "rel": "COVER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 8,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:list": 1,
+    "call:finditer": 2,
+    "call:compile": 6,
+    "call:group": 3,
+    "call:search": 6,
+    "call:set": 3,
+    "call:len": 3,
+    "call:sorted": 1,
+    "call:append": 9,
+    "call:endswith": 1,
+    "call:jr_errata_ok": 1,
+    "call:bool": 1,
+    "call:findall": 2,
+    "call:join": 2,
+    "call:format": 8,
+    "call:end": 2,
+    "call:start": 5,
+    "call:add": 1,
+    "call:_cold_jr_verify": 1,
+    "for": 4,
+    "ord_cmp": 1,
+    "len": 3
+   },
+   "rel_sig": 8,
+   "ok": true
+  },
+  {
+   "name": "check_general_layer",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 6,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_gate_spec": 1,
+    "call:section_between": 1,
+    "call:get": 5,
+    "call:append": 8,
+    "call:join": 1,
+    "call:format": 5,
+    "call:load": 1,
+    "for": 5,
+    "none": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_promoted_principles",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 2,
+    "call:join": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_references_budget",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_budget_observe_only": 1,
+    "call:sorted": 1,
+    "call:append": 3,
+    "call:format": 4,
+    "call:glob": 1,
+    "call:len": 1,
+    "call:read_bytes": 1,
+    "for": 1,
+    "ord_cmp": 2,
+    "len": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_contradictions",
+   "rel": "COVER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 4,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:list": 1,
+    "call:finditer": 1,
+    "call:group": 4,
+    "call:search": 4,
+    "call:extend": 1,
+    "call:join": 1,
+    "call:append": 3,
+    "call:end": 2,
+    "call:any": 2,
+    "call:format": 4,
+    "call:endswith": 2,
+    "call:len": 1,
+    "call:start": 2,
+    "call:escape": 1,
+    "call:strip": 1,
+    "for": 3,
+    "len": 1
+   },
+   "rel_sig": 4,
+   "ok": true
+  },
+  {
+   "name": "check_growth_escalation",
+   "rel": "COVER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:list": 1,
+    "call:findall": 1,
+    "call:max": 1,
+    "call:end": 1,
+    "call:search": 2,
+    "call:finditer": 1,
+    "call:append": 4,
+    "call:bool": 1,
+    "call:items": 1,
+    "call:len": 5,
+    "call:int": 1,
+    "call:group": 3,
+    "call:start": 1,
+    "call:join": 2,
+    "ord_cmp": 2,
+    "len": 5
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_growth_ledger",
+   "rel": "COVER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 4,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:list": 1,
+    "call:items": 1,
+    "call:search": 2,
+    "call:finditer": 1,
+    "call:append": 4,
+    "call:join": 1,
+    "call:format": 4,
+    "call:end": 1,
+    "call:start": 1,
+    "for": 3
+   },
+   "rel_sig": 4,
+   "ok": true
+  },
+  {
+   "name": "check_audit_log",
+   "rel": "COVER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 9,
+    "call:search": 1,
+    "call:join": 1,
+    "call:format": 1,
+    "for": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_cases",
+   "rel": "COVER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:list": 1,
+    "call:enumerate": 1,
+    "call:finditer": 1,
+    "call:len": 2,
+    "call:format": 2,
+    "call:append": 2,
+    "call:search": 1,
+    "call:end": 1,
+    "call:start": 1,
+    "for": 2,
+    "ord_cmp": 1,
+    "len": 2
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_state",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 10,
+    "ALIGN": 13,
+    "CONSERVE": 7,
+    "COVER": 6,
+    "REFER": 2,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:set": 2,
+    "call:get": 35,
+    "call:loads": 1,
+    "call:append": 19,
+    "call:add": 1,
+    "call:match": 2,
+    "call:read_text": 2,
+    "call:split": 1,
+    "call:any": 1,
+    "call:exists": 2,
+    "call:dumps": 1,
+    "call:join": 1,
+    "call:format": 15,
+    "call:int": 3,
+    "call:isinstance": 3,
+    "call:len": 3,
+    "call:group": 3,
+    "for": 3,
+    "eq": 6,
+    "ord_cmp": 4,
+    "len": 3
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_generalized_mechanisms",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 25,
+    "ALIGN": 5,
+    "CONSERVE": 3,
+    "COVER": 2,
+    "REFER": 2,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 31,
+    "call:insert": 2,
+    "call:external": 1,
+    "call:str": 9,
+    "call:loads": 1,
+    "call:sum": 2,
+    "call:_col_scan": 1,
+    "call:get": 32,
+    "call:_tax_check": 1,
+    "call:ct_hard_enabled": 2,
+    "call:_ops_verify": 1,
+    "call:remove": 1,
+    "call:read_text": 1,
+    "call:g31_hard_enabled": 4,
+    "call:len": 22,
+    "call:self_reference_hard_enabled": 1,
+    "call:Path": 6,
+    "call:exists": 1,
+    "call:format": 1,
+    "call:join": 9,
+    "call:_lo_hard_enabled": 1,
+    "call:resolve": 3,
+    "call:items": 1,
+    "call:values": 1,
+    "ord_cmp": 1,
+    "eq": 2,
+    "for": 1,
+    "none": 1,
+    "len": 22
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_layer_ops_hard",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_lo_hard_enabled": 1,
+    "call:insert": 1,
+    "call:_v": 1,
+    "call:str": 3,
+    "call:get": 1,
+    "call:append": 2,
+    "call:remove": 1,
+    "call:resolve": 2,
+    "call:Path": 2,
+    "ord_cmp": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_review_carrier",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 5,
+    "CONSERVE": 2,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:int": 1,
+    "call:isinstance": 6,
+    "call:append": 9,
+    "call:loads": 1,
+    "call:get": 11,
+    "call:Path": 1,
+    "call:read_text": 1,
+    "call:join": 1,
+    "for": 1,
+    "set_lit": 1,
+    "eq": 2,
+    "ord_cmp": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_a4_self_audit",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 5,
+    "CONSERVE": 3,
+    "COVER": 2,
+    "REFER": 4,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:next": 1,
+    "call:append": 9,
+    "call:loads": 1,
+    "call:get": 9,
+    "call:is_absolute": 1,
+    "call:is_dir": 1,
+    "call:len": 1,
+    "call:startswith": 1,
+    "call:read_text": 1,
+    "call:isinstance": 1,
+    "call:split": 1,
+    "call:exists": 3,
+    "call:Path": 6,
+    "call:list": 1,
+    "call:glob": 1,
+    "call:str": 2,
+    "for": 1,
+    "eq": 2,
+    "ord_cmp": 1,
+    "len": 1
+   },
+   "rel_sig": 4,
+   "ok": true
+  },
+  {
+   "name": "check_transition_edges",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 12,
+    "ALIGN": 5,
+    "CONSERVE": 3,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 15,
+    "call:strftime": 1,
+    "call:append": 13,
+    "call:loads": 2,
+    "call:read_text": 3,
+    "call:str": 7,
+    "call:strip": 1,
+    "call:_swallow_trace": 2,
+    "call:resolve": 1,
+    "call:len": 9,
+    "call:audit": 1,
+    "call:join": 2,
+    "call:Path": 3,
+    "for": 1,
+    "eq": 2,
+    "ord_cmp": 1,
+    "len": 9
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_retirement_edges",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 6,
+    "call:any": 1,
+    "call:sum": 1,
+    "call:loads": 1,
+    "call:len": 1,
+    "call:read_text": 1,
+    "call:_swallow_trace": 1,
+    "call:bool": 1,
+    "call:str": 3,
+    "call:Path": 1,
+    "eq": 1,
+    "len": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_signal_consumption",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 5,
+    "CONSERVE": 3,
+    "COVER": 4,
+    "REFER": 4,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 8,
+    "call:loads": 1,
+    "call:get": 8,
+    "call:exists": 3,
+    "call:join": 1,
+    "call:Path": 6,
+    "call:read_text": 4,
+    "call:insert": 1,
+    "call:remove": 1,
+    "call:str": 6,
+    "call:gov_path": 1,
+    "call:_swallow_trace": 1,
+    "call:isinstance": 1,
+    "call:len": 3,
+    "call:resolve": 4,
+    "for": 3,
+    "eq": 2,
+    "len": 3
+   },
+   "rel_sig": 4,
+   "ok": true
+  },
+  {
+   "name": "check_role_guard",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 8,
+    "call:_read": 3,
+    "call:is_file": 4,
+    "call:insert": 1,
+    "call:payload_text": 1,
+    "call:str": 1,
+    "call:_swallow_trace": 1,
+    "call:read_text": 1,
+    "call:join": 1,
+    "call:len": 1,
+    "call:resolve": 1,
+    "call:Path": 1,
+    "for": 1,
+    "len": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_self_awareness",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 7,
+    "CONSERVE": 3,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 11,
+    "call:append": 10,
+    "call:is_file": 1,
+    "call:insert": 1,
+    "call:_sa_audit": 1,
+    "call:str": 5,
+    "eq": 3
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_gap_injection_hard",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 4,
+    "CONSERVE": 2,
+    "COVER": 3,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 14,
+    "call:is_file": 3,
+    "call:read_text": 2,
+    "call:exec": 2,
+    "call:mkdtemp": 1,
+    "call:str": 11,
+    "call:compile": 2,
+    "call:dec": 1,
+    "call:mkdir": 1,
+    "call:copy": 1,
+    "call:state": 1,
+    "call:write_text": 1,
+    "call:resolve": 3,
+    "call:rmtree": 1,
+    "call:Path": 4,
+    "call:has_state": 1,
+    "call:dumps": 1,
+    "call:len": 1,
+    "call:state_root": 1,
+    "for": 2,
+    "eq": 2,
+    "len": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_cognition_ledger",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 11,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 12,
+    "call:append": 16,
+    "call:insert": 1,
+    "call:audit": 1,
+    "call:remove": 1,
+    "call:str": 5,
+    "call:len": 10,
+    "call:resolve": 2,
+    "call:join": 1,
+    "call:dumps": 1,
+    "call:Path": 2,
+    "call:sorted": 1,
+    "call:sum": 1,
+    "call:items": 1,
+    "call:values": 1,
+    "len": 10
+   },
+   "rel_sig": 11,
+   "ok": true
+  },
+  {
+   "name": "check_assert_bind",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:insert": 1,
+    "call:scan": 1,
+    "call:sum": 1,
+    "call:remove": 1,
+    "call:append": 6,
+    "call:str": 4,
+    "call:probe_alive": 1,
+    "call:resolve": 2,
+    "call:len": 1,
+    "call:Path": 2,
+    "len": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_addr_law",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 2,
+    "call:append": 5,
+    "call:str": 3,
+    "call:insert": 1,
+    "call:scan": 1,
+    "call:remove": 1,
+    "call:resolve": 1,
+    "call:len": 3,
+    "call:join": 1,
+    "call:Path": 1,
+    "len": 3
+   },
+   "rel_sig": 4,
+   "ok": true
+  },
+  {
+   "name": "check_legacy_coverage",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 5,
+    "call:str": 3,
+    "call:insert": 1,
+    "call:probe": 1,
+    "call:remove": 1,
+    "call:resolve": 1,
+    "call:len": 2,
+    "call:join": 1,
+    "call:Path": 1,
+    "len": 2
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_skill_exit_conservation",
+   "rel": "CONSERVE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:len": 1,
+    "call:get": 6,
+    "call:findall": 1,
+    "call:is_file": 1,
+    "call:loads": 1,
+    "call:append": 4,
+    "call:read_text": 1,
+    "call:str": 1,
+    "call:int": 1,
+    "ord_cmp": 1,
+    "eq": 1,
+    "len": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_mu_nu",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 5,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 3,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 6,
+    "call:append": 5,
+    "call:insert": 1,
+    "call:run": 1,
+    "call:remove": 1,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:len": 4,
+    "call:Path": 2,
+    "for": 2,
+    "len": 4
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_intake_carrier",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 13,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:getattr": 2,
+    "call:append": 6,
+    "call:insert": 1,
+    "call:_load": 1,
+    "call:remove": 1,
+    "call:get": 12,
+    "call:str": 4,
+    "call:any": 3,
+    "call:len": 11,
+    "call:resolve": 2,
+    "call:join": 3,
+    "call:Path": 2,
+    "eq": 1,
+    "len": 11
+   },
+   "rel_sig": 13,
+   "ok": true
+  },
+  {
+   "name": "check_spaces",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 2,
+    "call:append": 4,
+    "call:insert": 1,
+    "call:run": 1,
+    "call:remove": 1,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:len": 1,
+    "call:Path": 2,
+    "for": 1,
+    "eq": 1,
+    "len": 1
+   },
+   "rel_sig": 3,
+   "ok": true
+  },
+  {
+   "name": "check_scope",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cogledger.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 3,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:check_source_scope": 1,
+    "call:sorted": 2,
+    "call:round": 1,
+    "call:get": 3,
+    "call:set": 1,
+    "call:append": 2,
+    "call:any": 1,
+    "call:len": 2,
+    "call:max": 1,
+    "for": 2,
+    "ord_cmp": 1,
+    "len": 2
+   },
+   "rel_sig": 3,
+   "ok": true
+  },
+  {
+   "name": "check_silence_and_fail_open",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 13,
+    "ALIGN": 7,
+    "CONSERVE": 4,
+    "COVER": 11,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:resolve": 1,
+    "call:append": 12,
+    "call:parse": 1,
+    "call:bool": 5,
+    "call:startswith": 1,
+    "call:set": 2,
+    "call:Path": 1,
+    "call:read_text": 1,
+    "call:walk": 4,
+    "call:isinstance": 5,
+    "call:search": 4,
+    "call:unparse": 4,
+    "call:strip": 6,
+    "call:any": 1,
+    "call:getattr": 3,
+    "call:issubset": 1,
+    "call:match": 3,
+    "call:split": 1,
+    "call:list": 1,
+    "call:add": 2,
+    "call:id": 3,
+    "call:len": 9,
+    "call:join": 1,
+    "call:str": 2,
+    "call:sorted": 1,
+    "call:replace": 4,
+    "for": 9,
+    "set_lit": 1,
+    "eq": 3,
+    "len": 9
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_specimens",
+   "rel": "CONSERVE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 8,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:loads": 3,
+    "call:get": 14,
+    "call:sorted": 2,
+    "call:is_file": 2,
+    "call:append": 7,
+    "call:read_text": 3,
+    "call:_mod": 1,
+    "call:Path": 3,
+    "call:items": 2,
+    "call:isinstance": 2,
+    "call:startswith": 1,
+    "call:src_hash": 1,
+    "call:len": 6,
+    "call:join": 1,
+    "call:str": 2,
+    "eq": 1,
+    "len": 6
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_trajectory",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 11,
+    "CONSERVE": 5,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:judge": 1,
+    "call:get": 15,
+    "call:append": 5,
+    "call:insert": 1,
+    "call:str": 4,
+    "call:remove": 1,
+    "call:_swallow_trace": 1,
+    "call:resolve": 2,
+    "call:load": 1,
+    "call:Path": 2,
+    "eq": 5
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_hardcode",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 4,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:get": 10,
+    "call:str": 4,
+    "call:remove": 1,
+    "call:resolve": 2,
+    "call:Path": 2,
+    "for": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "cogledger.py#check_consumption",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cogledger.py",
+   "sig": {
+    "CONTAIN": 5,
+    "ALIGN": 9,
+    "CONSERVE": 4,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 4,
+    "call:resolve": 2,
+    "call:_read": 1,
+    "call:join": 1,
+    "eq": 4
+   },
+   "rel_sig": 5,
+   "ok": true
+  },
+  {
+   "name": "cogledger.py#check_term",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cogledger.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 5,
+    "CONSERVE": 2,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 2,
+    "eq": 2,
+    "ord_cmp": 2
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "cogledger.py#check_exit",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cogledger.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 3,
+    "call:strptime": 2,
+    "ord_cmp": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "cogledger.py#check_cross",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cogledger.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 2,
+    "CONSERVE": 1,
+    "COVER": 4,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_bases": 2,
+    "call:isinstance": 1,
+    "call:get": 2,
+    "call:append": 1,
+    "call:_skill_base": 1,
+    "for": 4,
+    "eq": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "cogledger.py#check_layers",
+   "rel": "COVER",
+   "found": true,
+   "file": "cogledger.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:edge_instances": 1,
+    "call:EDGES_frozen": 1,
+    "call:len": 4,
+    "call:extend": 1,
+    "call:append": 8,
+    "for": 2,
+    "eq": 1,
+    "ord_cmp": 1,
+    "len": 4
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "cogledger.py#check_source_scope",
+   "rel": "CONSERVE",
+   "found": true,
+   "file": "cogledger.py",
+   "sig": {
+    "CONTAIN": 12,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_json": 5,
+    "call:append": 6,
+    "call:get": 7,
+    "call:len": 11,
+    "call:from_candidates": 1,
+    "call:from_harvest": 1,
+    "call:from_state": 1,
+    "call:from_escalation": 1,
+    "call:from_observations": 1,
+    "for": 1,
+    "ord_cmp": 1,
+    "len": 11
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "cogledger.py#check_scope",
+   "rel": "COVER",
+   "found": true,
+   "file": "cogledger.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 3,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:check_source_scope": 1,
+    "call:sorted": 2,
+    "call:round": 1,
+    "call:get": 3,
+    "call:set": 1,
+    "call:append": 2,
+    "call:any": 1,
+    "call:len": 2,
+    "call:max": 1,
+    "for": 2,
+    "ord_cmp": 1,
+    "len": 2
+   },
+   "rel_sig": 3,
+   "ok": true
+  },
+  {
+   "name": "index_audit.py#check_landing_consume",
+   "rel": "REFER",
+   "found": true,
+   "file": "index_audit.py",
+   "sig": {
+    "CONTAIN": 25,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 5,
+    "REFER": 2,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_load_queue": 1,
+    "call:_load": 1,
+    "call:items": 1,
+    "call:join": 5,
+    "call:_scripts_text": 1,
+    "call:get": 16,
+    "call:append": 14,
+    "call:values": 1,
+    "call:str": 5,
+    "call:exists": 2,
+    "call:load": 1,
+    "call:eng": 2,
+    "call:read": 1,
+    "call:OSError": 1,
+    "call:open": 2,
+    "call:isinstance": 1,
+    "call:list": 1,
+    "call:strip": 1,
+    "call:len": 23,
+    "call:setdefault": 2,
+    "call:_vals": 1,
+    "call:startswith": 4,
+    "for": 4,
+    "eq": 1,
+    "none": 1,
+    "len": 23
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "index_audit.py#check_cross_project_reflow",
+   "rel": "REFER",
+   "found": true,
+   "file": "index_audit.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 6,
+    "call:audit": 1,
+    "call:len": 6,
+    "call:join": 3,
+    "call:str": 1,
+    "call:map": 1,
+    "len": 6
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "index_audit.py#check_operators",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "index_audit.py",
+   "sig": {
+    "CONTAIN": 11,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 12,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_load": 1,
+    "call:get": 9,
+    "call:items": 2,
+    "call:set": 9,
+    "call:sorted": 4,
+    "call:append": 7,
+    "call:isinstance": 4,
+    "call:add": 4,
+    "call:update": 2,
+    "call:str": 5,
+    "call:keys": 3,
+    "call:len": 10,
+    "call:join": 4,
+    "for": 2,
+    "ord_cmp": 2,
+    "none": 1,
+    "len": 10
+   },
+   "rel_sig": 11,
+   "ok": true
+  },
+  {
+   "name": "index_audit.py#check_domain_meta_ratio",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "index_audit.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_load": 1,
+    "call:_closure_domain_items": 1,
+    "call:domain_ratio": 1,
+    "call:append": 5,
+    "ord_cmp": 2,
+    "none": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "ledger_append.py#check_attribution",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "ledger_append.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:iter_d_entries": 1,
+    "call:append": 1,
+    "call:items": 1,
+    "call:any": 1,
+    "call:join": 1,
+    "call:search": 1,
+    "call:strip": 1,
+    "for": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "ledger_append.py#check_numbers",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "ledger_append.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 4,
+    "CONSERVE": 2,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_claimed": 1,
+    "call:_numbers_in": 2,
+    "call:_next_num": 1,
+    "call:append": 6,
+    "call:insert": 1,
+    "call:alloc": 1,
+    "call:add": 1,
+    "call:str": 2,
+    "call:Path": 1,
+    "call:int": 2,
+    "call:get": 1,
+    "for": 1,
+    "eq": 2
+   },
+   "rel_sig": 4,
+   "ok": true
+  },
+  {
+   "name": "evolution_signal.py#check_no_auto_formal",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "evolution_signal.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 3,
+    "CONSERVE": 1,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:loads": 1,
+    "call:get": 5,
+    "call:read_text": 1,
+    "call:append": 2,
+    "call:upper": 1,
+    "call:str": 3,
+    "call:Path": 1,
+    "for": 1,
+    "eq": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_capacity_governance",
+   "rel": "CONSERVE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 14,
+    "ALIGN": 25,
+    "CONSERVE": 13,
+    "COVER": 4,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:items": 2,
+    "call:get": 42,
+    "call:int": 2,
+    "call:is_file": 1,
+    "call:append": 12,
+    "call:splitlines": 1,
+    "call:any": 2,
+    "call:max": 2,
+    "call:Path": 2,
+    "call:strip": 1,
+    "call:float": 3,
+    "call:read_text": 2,
+    "call:format": 1,
+    "call:_static_short": 1,
+    "call:_ok_action": 1,
+    "call:loads": 1,
+    "call:findall": 1,
+    "call:len": 1,
+    "call:str": 2,
+    "for": 3,
+    "eq": 12,
+    "ord_cmp": 4,
+    "len": 1
+   },
+   "rel_sig": 13,
+   "ok": true
+  },
+  {
+   "name": "check_generated_block",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:drift": 1,
+    "call:spec_from_file_location": 1,
+    "call:module_from_spec": 1,
+    "call:exec_module": 1,
+    "call:resolve": 1,
+    "call:Path": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_mechanism_map",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 8,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 4,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:recall": 1,
+    "call:cell_gap": 1,
+    "call:claim_rate": 1,
+    "call:get": 13,
+    "call:append": 10,
+    "call:spec_from_file_location": 1,
+    "call:module_from_spec": 1,
+    "call:exec_module": 1,
+    "call:len": 6,
+    "call:resolve": 1,
+    "call:join": 2,
+    "call:Path": 1,
+    "for": 3,
+    "eq": 1,
+    "ord_cmp": 2,
+    "len": 6
+   },
+   "rel_sig": 3,
+   "ok": true
+  },
+  {
+   "name": "check_judge_quantum",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 12,
+    "ALIGN": 5,
+    "CONSERVE": 3,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 5,
+    "call:items": 1,
+    "call:loads": 1,
+    "call:append": 7,
+    "call:read_text": 1,
+    "call:len": 9,
+    "call:join": 2,
+    "call:Path": 1,
+    "call:max": 1,
+    "for": 1,
+    "eq": 2,
+    "len": 9
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_trigger_receipt",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:receipts_audit": 1,
+    "call:get": 7,
+    "call:append": 5,
+    "call:recheck_legacy": 1,
+    "call:len": 2,
+    "call:str": 1,
+    "for": 1,
+    "len": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_landing_link",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 3,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:audit": 1,
+    "call:get": 9,
+    "call:append": 6,
+    "call:len": 3,
+    "call:join": 1,
+    "for": 2,
+    "ord_cmp": 1,
+    "len": 3
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_cell_gap_queue",
+   "rel": "COVER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 3,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:audit": 1,
+    "call:get": 17,
+    "call:isinstance": 1,
+    "call:append": 4,
+    "for": 2
+   },
+   "rel_sig": 3,
+   "ok": true
+  },
+  {
+   "name": "check_reduce_audit",
+   "rel": "CONSERVE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 5,
+    "CONSERVE": 2,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:audit": 1,
+    "call:get": 13,
+    "call:append": 3,
+    "call:abs": 1,
+    "call:join": 2,
+    "call:sorted": 1,
+    "eq": 2,
+    "ord_cmp": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_naming_lint",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 7,
+    "ALIGN": 9,
+    "CONSERVE": 5,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 2,
+    "call:_j": 3,
+    "call:tuple": 2,
+    "call:get": 26,
+    "call:lint": 1,
+    "call:append": 3,
+    "call:Path": 1,
+    "call:loads": 1,
+    "call:_swallow_trace": 1,
+    "call:read_text": 1,
+    "call:len": 2,
+    "call:derive": 1,
+    "call:str": 1,
+    "call:join": 2,
+    "for": 1,
+    "eq": 4,
+    "len": 2
+   },
+   "rel_sig": 9,
+   "ok": true
+  },
+  {
+   "name": "check_write_points",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 10,
+    "ALIGN": 2,
+    "CONSERVE": 1,
+    "COVER": 3,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:audit": 1,
+    "call:get": 11,
+    "call:StringIO": 1,
+    "call:append": 9,
+    "call:redirect_stdout": 1,
+    "call:selftest": 1,
+    "call:splitlines": 1,
+    "call:strip": 2,
+    "call:len": 8,
+    "call:join": 3,
+    "call:str": 1,
+    "call:getvalue": 1,
+    "for": 3,
+    "eq": 1,
+    "len": 8
+   },
+   "rel_sig": 10,
+   "ok": true
+  },
+  {
+   "name": "check_family_members",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 4,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:derive": 1,
+    "call:get": 11,
+    "call:append": 6,
+    "call:join": 5,
+    "call:len": 3,
+    "call:max": 1,
+    "call:list": 1,
+    "call:items": 1,
+    "for": 3,
+    "ord_cmp": 1,
+    "len": 3
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_landing_forms",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:landing_forms": 1,
+    "call:get": 13,
+    "call:append": 3,
+    "call:len": 3,
+    "for": 2,
+    "len": 3
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_origin",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:provenance": 1,
+    "call:get": 2,
+    "call:append": 1,
+    "call:len": 1,
+    "len": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_mech_attribution",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 16,
+    "ALIGN": 11,
+    "CONSERVE": 6,
+    "COVER": 5,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:items": 2,
+    "call:len": 10,
+    "call:get": 8,
+    "call:append": 13,
+    "call:Path": 2,
+    "call:str": 8,
+    "call:sorted": 1,
+    "call:search": 1,
+    "call:startswith": 6,
+    "call:setdefault": 2,
+    "call:max": 2,
+    "call:loads": 2,
+    "call:read_text": 2,
+    "call:join": 2,
+    "for": 4,
+    "eq": 5,
+    "ord_cmp": 1,
+    "len": 10
+   },
+   "rel_sig": 11,
+   "ok": true
+  },
+  {
+   "name": "check_skill_distribution",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 7,
+    "CONSERVE": 3,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_dsh_install_target": 1,
+    "call:run": 1,
+    "call:is_dir": 1,
+    "call:Path": 1,
+    "call:str": 2,
+    "call:dict": 1,
+    "call:strip": 4,
+    "call:join": 1,
+    "call:splitlines": 2,
+    "eq": 3,
+    "none": 1
+   },
+   "rel_sig": 7,
+   "ok": true
+  },
+  {
+   "name": "check_scope_split",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:audit": 1,
+    "call:list": 1,
+    "call:extend": 1,
+    "call:get": 7,
+    "none": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_source_coverage",
+   "rel": "COVER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 8,
+    "ALIGN": 7,
+    "CONSERVE": 4,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:hasattr": 1,
+    "call:get": 10,
+    "call:len": 4,
+    "call:sum": 2,
+    "call:Path": 1,
+    "call:cwd": 1,
+    "call:append": 5,
+    "call:loads": 2,
+    "call:round": 1,
+    "call:read_text": 3,
+    "call:audit_registry": 1,
+    "call:target": 1,
+    "call:state": 1,
+    "call:report": 1,
+    "call:configure": 1,
+    "call:sub": 1,
+    "call:_norm": 2,
+    "call:items": 3,
+    "call:dict": 2,
+    "call:startswith": 1,
+    "call:join": 1,
+    "call:sorted": 2,
+    "call:str": 3,
+    "for": 1,
+    "eq": 3,
+    "ord_cmp": 1,
+    "none": 1,
+    "len": 4
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "target_audit.py#check_target_contract",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "target_audit.py",
+   "sig": {
+    "CONTAIN": 8,
+    "ALIGN": 5,
+    "CONSERVE": 3,
+    "COVER": 7,
+    "REFER": 2,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:Path": 1,
+    "call:read_declarations": 1,
+    "call:append": 8,
+    "call:any": 1,
+    "call:sum": 1,
+    "call:exists": 1,
+    "call:is_dir": 1,
+    "call:is_file": 2,
+    "call:len": 5,
+    "call:rglob": 1,
+    "call:stat": 1,
+    "call:split": 2,
+    "call:join": 1,
+    "for": 6,
+    "eq": 2,
+    "len": 5
+   },
+   "rel_sig": 5,
+   "ok": true
+  },
+  {
+   "name": "target_audit.py#check_target_selfproof",
+   "rel": "COVER",
+   "found": true,
+   "file": "target_audit.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 7,
+    "CONSERVE": 3,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:Path": 1,
+    "call:_mk": 3,
+    "call:_run": 3,
+    "call:join": 2,
+    "call:get": 7,
+    "call:str": 2,
+    "call:mkdir": 2,
+    "call:write_text": 3,
+    "call:items": 1,
+    "call:run": 1,
+    "call:append": 5,
+    "call:rmtree": 1,
+    "call:eng": 1,
+    "call:mkdtemp": 1,
+    "call:dumps": 1,
+    "call:loads": 1,
+    "for": 1,
+    "eq": 3
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "port_audit.py#check_port",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "port_audit.py",
+   "sig": {
+    "CONTAIN": 7,
+    "ALIGN": 4,
+    "CONSERVE": 2,
+    "COVER": 3,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:scan_home_deps": 1,
+    "call:get": 1,
+    "call:dynamic": 1,
+    "call:append": 8,
+    "call:len": 4,
+    "call:list": 1,
+    "call:keys": 1,
+    "for": 2,
+    "eq": 2,
+    "ord_cmp": 2,
+    "len": 4
+   },
+   "rel_sig": 7,
+   "ok": true
+  },
+  {
+   "name": "pack_audit.py#check_pack",
+   "rel": "COVER",
+   "found": true,
+   "file": "pack_audit.py",
+   "sig": {
+    "CONTAIN": 10,
+    "ALIGN": 19,
+    "CONSERVE": 9,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 2,
+    "call:_src_hash": 1,
+    "call:_project_count_ok": 1,
+    "call:Path": 1,
+    "call:append": 7,
+    "call:mkdtemp": 1,
+    "call:build": 1,
+    "call:mkdir": 1,
+    "call:_env": 1,
+    "call:_gate": 2,
+    "call:run": 1,
+    "call:_cold_resolve": 1,
+    "call:_age_gate": 1,
+    "call:rmtree": 1,
+    "call:loads": 1,
+    "call:ZipFile": 1,
+    "call:extractall": 1,
+    "call:read_text": 1,
+    "call:rglob": 1,
+    "call:str": 1,
+    "call:write_text": 1,
+    "call:is_file": 1,
+    "call:join": 2,
+    "call:dumps": 1,
+    "call:sorted": 1,
+    "call:decode": 1,
+    "call:stat": 1,
+    "call:set": 1,
+    "ord_cmp": 2,
+    "eq": 9
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "ledger_paths.py#check_ledger_class",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "ledger_paths.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:sorted": 1,
+    "call:Path": 1,
+    "call:is_dir": 1,
+    "call:glob": 1,
+    "call:len": 1,
+    "call:read": 1,
+    "call:findall": 1,
+    "call:stat": 1,
+    "call:append": 2,
+    "call:_head_self_declares_append": 1,
+    "call:open": 1,
+    "call:str": 1,
+    "for": 1,
+    "ord_cmp": 1,
+    "len": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_mcp_dispatch",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 5,
+    "ALIGN": 7,
+    "CONSERVE": 4,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 6,
+    "call:is_file": 1,
+    "call:run": 1,
+    "call:len": 1,
+    "call:join": 2,
+    "call:_tools": 2,
+    "call:_swallow_trace": 1,
+    "call:strip": 2,
+    "call:str": 4,
+    "call:dict": 1,
+    "call:splitlines": 1,
+    "call:startswith": 1,
+    "eq": 3,
+    "len": 1
+   },
+   "rel_sig": 5,
+   "ok": true
+  },
+  {
+   "name": "check_verdict",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 5,
+    "CONSERVE": 2,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:StringIO": 1,
+    "call:redirect_stdout": 1,
+    "call:selftest": 1,
+    "call:strip": 1,
+    "call:getvalue": 1,
+    "call:str": 2,
+    "eq": 2
+   },
+   "rel_sig": 5,
+   "ok": true
+  },
+  {
+   "name": "method_index.py#check_methods",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "method_index.py",
+   "sig": {
+    "CONTAIN": 9,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:verify": 1,
+    "call:read_baseline": 1,
+    "call:insert": 1,
+    "call:append": 19,
+    "call:family_bridge": 1,
+    "call:sorted": 2,
+    "call:get": 12,
+    "call:invariant_holds": 1,
+    "call:compare_levels": 1,
+    "call:audit": 1,
+    "call:join": 10,
+    "call:load": 1,
+    "call:items": 1,
+    "call:str": 4,
+    "call:len": 8,
+    "call:_ids": 4,
+    "call:_lst": 6,
+    "for": 1,
+    "ord_cmp": 1,
+    "none": 1,
+    "len": 8
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_docnum",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:scan": 1,
+    "call:get": 1,
+    "call:len": 1,
+    "call:str": 1,
+    "len": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_rulings",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 8,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit_all": 1,
+    "call:get": 4,
+    "call:pending": 1,
+    "call:mine": 1,
+    "call:effective": 1,
+    "call:append": 4,
+    "call:items": 2,
+    "call:any": 1,
+    "call:join": 4,
+    "call:len": 7,
+    "call:startswith": 2,
+    "call:str": 1,
+    "for": 1,
+    "len": 7
+   },
+   "rel_sig": 8,
+   "ok": true
+  },
+  {
+   "name": "check_neg_forms",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:get": 5,
+    "call:append": 4,
+    "call:len": 3,
+    "call:join": 1,
+    "call:str": 1,
+    "len": 3
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_budget_action",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:list": 2,
+    "call:len": 4,
+    "call:str": 1,
+    "len": 4
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_motif_carrier",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 5,
+    "CONSERVE": 2,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:load": 1,
+    "call:list": 1,
+    "call:append": 2,
+    "call:sum": 1,
+    "call:get": 1,
+    "call:values": 1,
+    "call:str": 1,
+    "eq": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_closure_domains",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:list": 2,
+    "call:plan": 1,
+    "call:items": 1,
+    "call:get": 8,
+    "call:extend": 1,
+    "call:append": 1,
+    "call:str": 1,
+    "for": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_essence_contract",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:get": 3,
+    "call:list": 2,
+    "call:str": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_bak_recursion",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:is_dir": 2,
+    "call:sorted": 1,
+    "call:_P": 1,
+    "call:rglob": 1,
+    "call:set": 1,
+    "call:any": 1,
+    "call:append": 1,
+    "call:len": 2,
+    "call:startswith": 2,
+    "call:relative_to": 1,
+    "call:join": 3,
+    "for": 1,
+    "len": 2
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_host_capability",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:audit": 1,
+    "call:list": 2,
+    "call:join": 1,
+    "call:str": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_host_sync",
+   "rel": "REFER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 3,
+    "CONSERVE": 1,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:source_closure_audit": 1,
+    "call:list": 2,
+    "call:verify_peers": 1,
+    "call:get": 7,
+    "call:append": 3,
+    "call:extend": 2,
+    "call:sum": 1,
+    "call:str": 2,
+    "eq": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_family_cap",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:derive": 1,
+    "call:sum": 1,
+    "call:len": 1,
+    "call:get": 6,
+    "call:append": 1,
+    "call:float": 1,
+    "for": 1,
+    "ord_cmp": 1,
+    "len": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_family_exclusive",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:derive": 1,
+    "call:items": 1,
+    "call:len": 3,
+    "call:append": 2,
+    "call:get": 1,
+    "call:join": 3,
+    "for": 1,
+    "ord_cmp": 1,
+    "len": 3
+   },
+   "rel_sig": 4,
+   "ok": true
+  },
+  {
+   "name": "check_capacity_rate",
+   "rel": "CONSERVE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_mod": 1,
+    "call:items": 2,
+    "call:append": 4,
+    "call:load_policy": 1,
+    "call:read_ledger": 1,
+    "call:rate": 1,
+    "call:get": 10,
+    "call:int": 2,
+    "call:join": 1,
+    "call:str": 1,
+    "call:sorted": 1,
+    "for": 1,
+    "ord_cmp": 3
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "index_audit.py#check_satisfaction_relation",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "index_audit.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:bool": 1,
+    "call:append": 4,
+    "call:check": 1,
+    "call:get": 6,
+    "call:len": 1,
+    "call:str": 1,
+    "len": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "ledger_append.py#check_jr_blocks",
+   "rel": "COVER",
+   "found": true,
+   "file": "ledger_append.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:insert": 1,
+    "call:check_joint_reviews": 1,
+    "call:list": 1,
+    "call:str": 2
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "redemption_integrity.py#check_redemption",
+   "rel": "COVER",
+   "found": true,
+   "file": "redemption_integrity.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_load_ruling_ids": 1,
+    "call:_anchor_bulk": 1,
+    "call:_cultivation": 1,
+    "call:extend": 3,
+    "call:append": 8,
+    "call:get": 9,
+    "call:_currency": 1,
+    "call:_ruling_citation": 1,
+    "call:loads": 1,
+    "call:len": 1,
+    "call:read_text": 1,
+    "call:join": 1,
+    "call:Path": 1,
+    "for": 2,
+    "none": 1,
+    "len": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "meta_gap.py#check_meta_gap",
+   "rel": "REFER",
+   "found": true,
+   "file": "meta_gap.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_load_mm": 1,
+    "call:scan_anon_signals": 1,
+    "call:extend": 4,
+    "call:replay_discrimination": 1,
+    "call:append": 5,
+    "call:audit_alignment": 1,
+    "call:len": 1,
+    "call:dict": 1,
+    "call:startswith": 2,
+    "for": 1,
+    "len": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "semantic_alignment.py#check_coordinate_authority",
+   "rel": "REFER",
+   "found": true,
+   "file": "semantic_alignment.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:load_coord": 1,
+    "call:validate_coord": 1,
+    "call:append": 2,
+    "call:get": 11,
+    "call:len": 5,
+    "for": 1,
+    "ord_cmp": 1,
+    "len": 5
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "semantic_alignment.py#check_struct_alignment",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "semantic_alignment.py",
+   "sig": {
+    "CONTAIN": 7,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 4,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:load_falsifier": 1,
+    "call:load_map": 1,
+    "call:items": 1,
+    "call:struct_align": 2,
+    "call:get": 20,
+    "call:append": 9,
+    "call:len": 5,
+    "call:int": 2,
+    "call:sum": 1,
+    "call:read_text": 2,
+    "call:any": 1,
+    "call:loads": 1,
+    "call:_resolve": 2,
+    "call:values": 1,
+    "call:str": 2,
+    "for": 3,
+    "ord_cmp": 1,
+    "eq": 1,
+    "len": 5
+   },
+   "rel_sig": 3,
+   "ok": true
+  },
+  {
+   "name": "meta_survey.py#check_meta_survey",
+   "rel": "REFER",
+   "found": true,
+   "file": "meta_survey.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 4,
+    "CONSERVE": 2,
+    "COVER": 0,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:survey": 1,
+    "call:append": 5,
+    "call:get": 8,
+    "call:is_file": 1,
+    "call:loads": 1,
+    "call:read_text": 1,
+    "call:dumps": 1,
+    "call:len": 1,
+    "call:join": 1,
+    "eq": 2,
+    "none": 1,
+    "len": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_lattice",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:remove": 1,
+    "call:str": 5,
+    "call:append": 2,
+    "call:get": 3,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_operator_mine",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_operator_adopt",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 4,
+    "call:insert": 1,
+    "call:get": 3,
+    "call:remove": 1,
+    "call:str": 4,
+    "call:_load": 1,
+    "call:resolve": 2,
+    "call:len": 2,
+    "call:Path": 2,
+    "ord_cmp": 1,
+    "len": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_criterion_synth",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_cognition_ablation",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_joint_audit",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_ast_op_sem",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_cognition_graph",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_meta_distill",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_dimension_map",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 12,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 3,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:insert": 1,
+    "call:loads": 1,
+    "call:list": 1,
+    "call:range": 2,
+    "call:append": 7,
+    "call:remove": 1,
+    "call:str": 8,
+    "call:read_text": 1,
+    "call:get": 7,
+    "call:set": 1,
+    "call:len": 11,
+    "call:findall": 1,
+    "call:resolve": 2,
+    "call:join": 3,
+    "call:all": 1,
+    "call:Path": 3,
+    "call:strip": 2,
+    "call:split": 1,
+    "call:sorted": 1,
+    "for": 2,
+    "ord_cmp": 1,
+    "len": 11
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_meta_domain",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_cognition_metabolism",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_family_split",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_self_health",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_self_outputs",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 5,
+    "CONSERVE": 3,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:insert": 1,
+    "call:loads": 1,
+    "call:append": 4,
+    "call:remove": 1,
+    "call:str": 5,
+    "call:read_text": 1,
+    "call:get": 2,
+    "call:items": 1,
+    "call:resolve": 2,
+    "call:isinstance": 1,
+    "call:startswith": 1,
+    "call:count": 1,
+    "call:split": 1,
+    "call:len": 3,
+    "call:join": 1,
+    "call:Path": 3,
+    "eq": 2,
+    "len": 3
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_counter_map",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_human_bandwidth",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_gate_sections",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_remaining_work",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_scale_redline",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_dep_observe",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:loads": 1,
+    "call:get": 3,
+    "call:sum": 1,
+    "call:append": 4,
+    "call:read_text": 1,
+    "call:Path": 1,
+    "call:str": 3
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_obs_disposition",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_members_basis",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 3,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:loads": 1,
+    "call:append": 7,
+    "call:read_text": 1,
+    "call:get": 11,
+    "call:strip": 2,
+    "call:all": 1,
+    "call:len": 5,
+    "call:join": 2,
+    "call:sum": 2,
+    "call:str": 5,
+    "call:Path": 1,
+    "for": 3,
+    "len": 5
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_round_closure",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 8,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 5,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:read_text": 2,
+    "call:set": 1,
+    "call:values": 1,
+    "call:append": 5,
+    "call:is_file": 1,
+    "call:int": 1,
+    "call:max": 1,
+    "call:loads": 1,
+    "call:get": 2,
+    "call:search": 2,
+    "call:findall": 1,
+    "call:_swallow_trace": 1,
+    "call:add": 1,
+    "call:group": 1,
+    "call:Path": 2,
+    "call:upper": 1,
+    "call:str": 4,
+    "call:len": 7,
+    "call:join": 1,
+    "for": 3,
+    "ord_cmp": 1,
+    "len": 7
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_meta_probe",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:insert": 1,
+    "call:reload": 1,
+    "call:carry_forward": 1,
+    "call:mistake_claims": 1,
+    "call:append": 3,
+    "call:str": 2,
+    "call:resolve": 1,
+    "call:len": 3,
+    "call:Path": 1,
+    "call:join": 1,
+    "len": 3
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_threshold_basis",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 7,
+    "ALIGN": 5,
+    "CONSERVE": 3,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:insert": 1,
+    "call:scan": 1,
+    "call:sum": 2,
+    "call:append": 3,
+    "call:str": 2,
+    "call:resolve": 1,
+    "call:get": 2,
+    "call:len": 4,
+    "call:join": 1,
+    "call:Path": 1,
+    "eq": 2,
+    "len": 4
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_error_traverse",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 5,
+    "CONSERVE": 3,
+    "COVER": 3,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:insert": 1,
+    "call:scan": 1,
+    "call:sum": 2,
+    "call:isoformat": 1,
+    "call:append": 6,
+    "call:str": 2,
+    "call:get": 6,
+    "call:today": 1,
+    "call:resolve": 1,
+    "call:values": 2,
+    "call:join": 3,
+    "call:len": 3,
+    "call:Path": 1,
+    "call:__import__": 1,
+    "call:sorted": 1,
+    "call:set": 1,
+    "for": 1,
+    "eq": 2,
+    "ord_cmp": 1,
+    "len": 3
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_user_actions",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 6,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:isoformat": 1,
+    "call:append": 4,
+    "call:is_file": 1,
+    "call:loads": 1,
+    "call:get": 6,
+    "call:Path": 1,
+    "call:read_text": 1,
+    "call:today": 1,
+    "call:str": 4,
+    "call:join": 2,
+    "call:len": 4,
+    "eq": 1,
+    "ord_cmp": 1,
+    "len": 4
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_disposition_matrix",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 3,
+    "call:is_file": 1,
+    "call:loads": 1,
+    "call:get": 4,
+    "call:Path": 1,
+    "call:read_text": 1,
+    "call:str": 2,
+    "call:len": 2,
+    "eq": 1,
+    "len": 2
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_collision_selftest",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 7,
+    "CONSERVE": 3,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:append": 6,
+    "call:is_file": 1,
+    "call:run": 1,
+    "call:str": 4,
+    "call:dict": 1,
+    "eq": 3
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "check_layout_hygiene",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 2,
+    "call:layout_hygiene": 1,
+    "call:append": 1,
+    "call:_mod": 1,
+    "call:str": 2,
+    "call:len": 2,
+    "len": 2
+   },
+   "rel_sig": 3,
+   "ok": true
+  }
+ ],
+ "stats": {
+  "found": 127,
+  "anomaly": 23,
+  "total": 127
+ },
+ "src_hash": "4dbe230a74c6fdd4"
+}

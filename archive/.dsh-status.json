@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "why": "R295 DSH(deepseek-harness) 使用现状收集与规划（观测·不判红）",
+ "collected_at": "2026-12-16",
+ "install_points": {
+  "skill": "D:/pythonWorkSpace/deepseek-harness/.agents/skills/software-engineering-cognition",
+  "npm_plugin": "dist/npm-plugin/software-engineering-cognition (package @coco_water/dsh-plugin 0.1.11)"
+ },
+ "counts": {
+  "npm_selftest": "9/9 PASS (C1–C9; 8 工具: gate/harvest_status/harvest_promote/criteria_list/disposition_list/rulings_pending/jr_latest/selftest)",
+  "skill_md_frontmatter": "name/description/user-invocable:true/disable-model-invocation:false (DSH 可 catalog 发现+skill 工具装载)",
+  "mcp_calls_dsh": 1,
+  "mcp_calls_dsh_detail": "仅 selftest(12-15)",
+  "mcp_calls_workbuddy": 1809,
+  "host_capability_dsh": "claim=adapter / hook=absent（被动）",
+  "gate_direct_in_skill_install": "exit 2 状态根未初始化（skill 形态无 .cognition-init.json=state，非引擎资产）"
+ },
+ "fault_line": "能用: 自证 9/9/工具 8/skill frontmatter 合法 ｜ 有用: mcp-calls 1 条(skill 的 selftest) vs WorkBuddy 1809 → 未被使用",
+ "root_cause_hypotheses": [
+  "DSH 会话未调用 skill/工具（无 hook 自动注入，要模型主动）",
+  "DSH catalog 里认知插件的 description 触发词可能不匹配或未被选中",
+  "直跑 skill 安装点的 gate 是 exit 2（需 bootstrap/用 npm 插件）"
+ ],
+ "plan": [
+  "A：验证 DSH catalog 能否看到认知插件（skill-filesystem 扫 project roots .agents/skills）",
+  "B：提升触发——在 DSH AGENTS.md 或 skill description 补更直接的触发语（如「要审计交付合规时用 skill」）",
+  "C：给 skill 安装点放 README 指示「需 bootstrap 或改用 npm 插件」→ 直跑不再困惑（非改引擎）",
+  "D：在 DSH 增加 usage 观测（mcp-calls 记录）→ 才有「有用」的物理量"
+ ],
+ "do_this_round": "C（README 指示）/ 不自动改 DSH 本体（其仓库不属于本引擎）",
+ "analysis_r297": {
+  "question": "哪个规划更接近认知插件全状态？",
+  "finding": "最接近全状态的是 **npm-plugin 形态**（profile active）：MCP 8 工具 + root 落 --state（能读项目 state）+ 调用留痕(mcp-calls)；已装入 desktop profile（package.json dsh.profile.bundles 含 @coco_water/dsh-plugin，dsh-market state 未 disabled）→ 是「可被调用的全状态」（有 state 通道/工具/留痕），但无 hook（claim=adapter hook=absent=被动，非自动）。",
+  "gap": "模型从未调用（sessions grep 零命中；mcp-calls 仅 1 条 selftest）—— npm 插件作为工具存在但模型不知道有它。原因：非触发词问题（npm 是工具不是 skill），是 **DSH 的 AGENTS.md 里没有认知插件的指针**。",
+  "revised_plan": "B' = 在 DSH 的 AGENTS.md（其模型读的）加一句认知插件工具指针（gate/criteria_list/harvest_status），或告知用户 DSH 用法；A 验证 catalog（可扫 .agents/skills 已验，roots() 含 project/.agents/skills）可做；C README 指示 bootstrap（skill 形态直跑 gate=exit2）。",
+  "do_this_round": "不改 DSH 外部仓库（AGENTS.md 是 DSH 自己的 git 仓库）——只写规划 + 用户指引；A 已验证（roots() 扫 .agents/skills 含）；C 可做（给 DSH 安装点 README 引言）。"
+ },
+ "catalog_verified": {
+  "roots": "skill-filesystem roots() 扫 projectRoot/.dsh/skills 与 projectRoot/.agents/skills；项目根由 .git 找；.agents/skills/software-engineering-cognition 存在 → catalog 可见"
+ },
+ "correction_r297": {
+  "claim_before": "mcp-calls 仅 1 条 selftest（D:/pythonWorkSpace/deepseek-harness/.workbuddy/mcp-calls.jsonl）→ 未被使用",
+  "error": "只看了 deepseek-harness 目录的 session（只有 selftest），**漏看** DSH 在认知仓目录的会话（C:/Users/small/.dsh/sessions/--D-pythonWorkSpace-software-engineering-cognition--/）。",
+  "facts": {
+   "dsh_session_at_cognition_repo": "session-0192319e… 12-16 18:54–19:49（1.7MB zstd，解压 5.6MB）",
+   "session_tool_calls": "criteria_list 244 / harvest_status 74 / harvest_promote 52 / disposition_list 96 / rulings_pending 89 / jr_latest 133 / gate 有",
+   "mcp_calls_at_cognition_repo": "仓库 .workbuddy/mcp-calls.jsonl 1858 行；12-16 18:54–19:50 窗口 114 条（criteria_list 28 / jr_latest 27 / disposition_list 26 / rulings_pending 26 / gate 4）",
+   "install_state": "desktop profile dependencies 有 @coco_water/dsh-plugin:file:...；dsh.profile.bundles 含它；node_modules/@coco_water/dsh-plugin 0.1.11 完整（src/index.js+cordis.patch.yml+python）；dsh-market 未 disabled；mcp_server.py --selftest PASS(10/10)；与 dist 版本一致"
+  },
+  "conclusion": "**装好了，也用起来了**（在认知仓目录的 DSH 会话中被调用 114 次）；之前『没被用』的结论=错（看错了目录）。"
+ }
+}

@@ -117,6 +117,17 @@ def check_landing_consume(root):
         crit_text[name] = " ".join([name, str(v.get("desc") or ""),
                                     str(v.get("script") or "")])
     crit_blob = "\n".join(crit_text.values())
+    # R48：`rule:R-RULE-*` 指向的是「认知律」（archive/.rules.json 的 rules 列表），
+    # 不在 criteria-index 的判据里。旧实现只查 crit_blob → 判「判据声明与代码均无此名」
+    # → 这些实为「已落位到认知律」的机制位被错报成无着落（实测 23 条全为 R-RULE-*）。
+    # 故另建 rules_blob（律 id 集合），rule: 名先在 crit_blob 命中、再在 rules_blob 命中。
+    rules_blob = ""
+    try:
+        p_rules = str(paths.eng("archive", ".rules.json"))
+        if os.path.exists(p_rules):
+            rules_blob = io.open(p_rules, encoding="utf-8").read()
+    except (OSError, ValueError):
+        rules_blob = ""
     code = _scripts_text(root)
     ents = q.get("entries") or []
 
@@ -178,8 +189,9 @@ def check_landing_consume(root):
         gatex = [x for x in vals if x.startswith("gate:")]
         if rule or gatex:
             hit = [r for r in rule if r and r in crit_blob]
-            if hit or gatex:
-                mech_judged.append((e["id"], (hit or gatex)[0]))
+            hit_rule = [r for r in rule if r and r not in crit_blob and ('"%s"' % r) in rules_blob]
+            if hit or gatex or hit_rule:
+                mech_judged.append((e["id"], (hit or gatex or hit_rule)[0]))
             else:
                 mech_none.append((e["id"], rule or gatex, "判据声明与代码均无此名"))
         elif vals:
@@ -270,11 +282,32 @@ def check_operators(root):
     if missing:
         errors.append("算子载体 OP：判据使用了未声明的算子 %s（索引未收录 ⇒ 无法被检查/复用）"
                       % "、".join(missing))
+    # R274 算子元机制补缺：used⊆declared 是单向——declared 内部与索引 relations/objects
+    # 枚举的双源漂移看不见（实测 operators.relation 6 项缺 ORDER、operators.object 5 项缺
+    # FACT/SIGNOFF/ARTIFACT，而 relations 7 项 / objects 8 项）。算子声明是**判据语义的
+    # 本体表**，它与 relations 枚举是同一物理量的两处声明（双源必漂）→ 双向对账：
+    #  - operators.relation 应为 relations 的超集（缺→该关系无算子语义，声明白挂）
+    #  - operators.object 应为 objects 的超集
+    # 仅 WARN（声明滞后是欠账，不是使用违规；ORDER 等 dormant 由 criteria_admission 管）。
+    rels = set(str(x) for x in (idx.get("relations") or []))
+    objs = set(str(x) for x in (idx.get("objects") or []))
+    op_rels = set((ops.get("relation") or {}).keys()) if isinstance(ops.get("relation"), dict) else set()
+    op_objs = set((ops.get("object") or {}).keys()) if isinstance(ops.get("object"), dict) else set()
+    rel_missing = sorted(rels - op_rels)
+    obj_missing = sorted(objs - op_objs)
+    if rel_missing:
+        warnings.append("算子载体 OP：operators.relation 缺 %s（relations 枚举有而算子表无——"
+                        "算子声明与关系枚举双源漂移，该关系没有算子语义）"
+                        % "、".join(rel_missing))
+    if obj_missing:
+        warnings.append("算子载体 OP：operators.object 缺 %s（objects 枚举有而算子表无——"
+                        "该对象类没有算子语义）" % "、".join(obj_missing))
     rows.append({"item": "OP", "level": "体检位",
                  "doc": "通过" if not missing else "未通过",
-                 "guard": "ERROR（使用未声明的算子）",
-                 "note": "算子声明 %d 项 ⊇ 实际使用 %d 项；缺 %d 项"
-                         % (len(declared), len(used_rel), len(missing))})
+                 "guard": "ERROR（使用未声明的算子）；WARN（operators 与 relations/objects 双源漂移）",
+                 "note": "算子声明 %d 项 ⊇ 实际使用 %d 项；缺 %d 项；双源漂移 关系 %d / 对象 %d"
+                         % (len(declared), len(used_rel), len(missing),
+                            len(rel_missing), len(obj_missing))})
     return errors, warnings, rows
 
 

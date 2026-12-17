@@ -295,16 +295,28 @@ def _is_data_binding(val):
     别名闭包把 base 也当路径载体，于是"写 state.json"被判成"写 .state-template.json"
     ——**把'读过它'当成'写过它'**，与 R164「提及冒充承载」同族，这次栽在数据流上。
     故：只有路径表达式能进别名闭包，读取算子产出的绑定不进。
+
+    R49 性能：别名闭包每 (函数 × 源) 轮询 8 轮 × 全部赋值对，每对调一次本函数走
+    整棵值子树（cProfile 实测 9.9s）。值子树「是否含读取算子调用」与 (函数×源)
+    无关，下沉为每值节点一次缓存（id + 对象同一性复核；与 _PAIRS_CACHE 同纪律）。
     """
+    k = id(val)
+    hit = _IDB_CACHE.get(k)
+    if hit is not None and hit[0] is val:
+        return hit[1]
+    res = False
     for x in ast.walk(val):
         if isinstance(x, ast.Call):
             nm = getattr(x.func, "attr", None) or getattr(x.func, "id", "") or ""
             if nm in R_READ:
-                return True
-    return False
+                res = True
+                break
+    _IDB_CACHE[k] = (val, res)
+    return res
 
 
 _PAIRS_CACHE = {}          # id(fnode) -> (weakref(fnode), pairs)；跨文件清空
+_IDB_CACHE = {}            # R49: id(val) -> (val, 是否数据绑定)；与 (函数×源) 无关，可跨源复用
 
 
 def _assign_pairs(fnode):
@@ -361,9 +373,17 @@ def _aliases(fnode, path_name, const_names):
     """
     pairs = _assign_pairs(fnode)
     alias = set(const_names)
-    for _ in range(8):           # 8 轮足够：链长上限是函数内赋值条数，收敛即 break
+    # R49 性能：别名闭包原样是 8 轮 × 全部 pairs。第一性观察：一轮里只有「值子树
+    # 可能指向该路径」的 pairs 才会让 alias 增长；其余 pairs 每轮白走（含
+    # _is_data_binding + _refs_path_node 两次遍历）。且 **alias 只增不减**——
+    # 一旦某 pair 命中过，后续轮无需再判它（命中收益已兑现）。
+    # 等价改写：维护「剩余候选 pairs」，命中即整体移除；未命中者需保留（alias
+    # 会在下一轮变大后再尝试）。路径名与 const 名的首轮可判性不变。
+    rem = list(pairs)
+    for _ in range(8):
         grew = False
-        for tgts, val in pairs:
+        nxt = []
+        for tgts, val in rem:
             if _is_data_binding(val):
                 continue
             if _refs_path_node(val, path_name, alias):
@@ -371,7 +391,10 @@ def _aliases(fnode, path_name, const_names):
                     if t.id not in alias:
                         alias.add(t.id)
                         grew = True
-        if not grew:
+            else:
+                nxt.append((tgts, val))
+        rem = nxt
+        if not grew or not rem:
             break
     return alias
 
@@ -413,11 +436,46 @@ def _collect_funcs(tree):
     第二项是按被调函数名建的索引，供 `_calls_of` 不必「每个 fname 重走全树」。
     """
     out, call_index = [], {}
+    # R277 架构级：原实现 `for ch in ast.walk(tree): for sub in ast.walk(ch)` 是
+    # O(#函数 × 子树) 的二次遍历（实测每文件 12 函数 × 全树 ≈ 每树走两遍；全仓 96 嵌套）。
+    # 改「单次 DFS + 归属最近函数」：每个节点只归属其**最近** function 祖先；
+    # 需要「整棵函数子树（含嵌套后代）」时把 descendants 并按序合并。
+    # 等价性：calls 顺序只影响 any()（布尔 w/r），顺序不敏感；edges 同理（迭代合并）。
+    # 硬校验：改后 wp.audit('.') 与改前 JSON 逐字相同（r277_wp_audit_before.json）。
+    _own = {}
+    _kids = {}
+    def _walk_collect(t):
+        # 显式栈 DFS（前序），记录节点序 + 归属最近 function
+        stack = [(t, None)]
+        while stack:
+            n, owner = stack.pop()
+            cur = owner
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                _own.setdefault(n, [])
+                if owner is not None:
+                    _kids.setdefault(owner, []).append(n)
+                cur = n
+            if cur is not None:
+                _own.setdefault(cur, []).append(n)
+            for c in ast.iter_child_nodes(n):
+                stack.append((c, cur))
+    _walk_collect(tree)
+    # 每个函数合出「自己 + 全部后代」的节点列表（memo：避免每 ch 重复递归构造）
+    _memo = {}
+    def _full_nodes(fn):
+        hit = _memo.get(id(fn))
+        if hit is not None:
+            return hit
+        acc = list(_own.get(fn, []))
+        for k in _kids.get(fn, []):
+            acc.extend(_full_nodes(k))
+        _memo[id(fn)] = acc
+        return acc
     for ch in ast.walk(tree):
         if not isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
         edges, calls = [], []
-        for sub in ast.walk(ch):
+        for sub in _full_nodes(ch):
             if isinstance(sub, ast.Assign):
                 tg = [t.id for t in sub.targets if isinstance(t, ast.Name)]
                 if tg:
@@ -637,7 +695,57 @@ def nmm_ok(nm):
     return nm in W_WRITE or nm in R_READ
 
 
+# ---------------- R49 性能：每子树命名的共享指纹（等价加速，不改判据语义） ----------------
+_FP_CACHE = {}   # id(node) -> (weakref-ish id 校验, frozenset of names, names_set)
+
+
+def _fp_names(node):
+    """子树里出现的「文本名」集合：str 常量 / Attribute.attr / Name.id / def 名 / arg 名。
+
+    与 _dump_has 的两处覆盖（子串命中）等价但不构造字符串；调用形态是
+    「每源 × 每候选 Call × 每实参」——实参子树被重复走 O(源数) 次（cProfile 实测
+    36.7s ast.walk 的主因）。把「子树名集合」算一次、所有源复用：
+    命中判定由 O(节点数) 降为 O(1) 集合判断；子串（needle in 名）仍逐名检查，
+    但名集合已缩减到本子树去重后的名字（典型数十个），不再每次
+    re-walk 整棵子树。
+    """
+    key = id(node)
+    hit = _FP_CACHE.get(key)
+    if hit is not None and hit[0] is node:
+        return hit[1], hit[2]
+    texts = set()
+    names = set()
+    for x in ast.walk(node):
+        if isinstance(x, ast.Constant) and isinstance(x.value, str):
+            texts.add(x.value)
+        elif isinstance(x, ast.Attribute):
+            texts.add(x.attr)
+        elif isinstance(x, ast.Name):
+            texts.add(x.id)
+            names.add(x.id)
+        elif isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            texts.add(x.name)
+        elif isinstance(x, ast.arg):
+            texts.add(x.arg)
+    _FP_CACHE[key] = (node, texts, names)
+    return texts, names
+
+
 def _dump_has(node, needle):
+    """等价于 `needle in ast.dump(node)`，但不构造 dump 字符串。
+
+    R162 实测：`ast.dump()` 是本判据的真瓶颈……（原注释见 git）。
+    R49：改为查「每子树名集合」指纹（_fp_names），命中语义原样保留：
+    needle in 任一 Constant str / attr / Name.id / def 名 / arg 名。
+    """
+    texts, _names = _fp_names(node)
+    for t in texts:
+        if needle in t:
+            return True
+    return False
+
+
+def _dump_has_walk(node, needle):
     """等价于 `needle in ast.dump(node)`，但不构造 dump 字符串。
 
     R162 实测：`ast.dump()` 是本判据的真瓶颈——调用形态是 20 文件 × 19 源
@@ -667,19 +775,44 @@ def _dump_has(node, needle):
     return False
 
 
+def _call_names(node):
+    """子树里出现的 Call 的 func 名集合（attr / id）——按 id(node) 缓存（R277）。
+
+    第一性：`_refs_path_node` 每次调用都 `ast.walk(node)` 找 Call 的 func 名（实测
+    12 万次 × 全子树 walk = 96% 的 ast.walk 开销）。这个量只依赖子树结构、与源无关，
+    正是 R276 的 `_fp_names` 同款缓存对象——**漏了这一个**（`_fp_names` 已覆盖 Call
+    func 名进 texts，但此处是「集合成员判定」，还需遍历 Call 节点本身）。
+    缓存键与 `_fp_names` 同纪律：id(node) + 同一性复核；每文件 clear 同 `_PAIRS_CACHE`。
+    """
+    key = id(node)
+    hit = _CN_CACHE.get(key)
+    if hit is not None and hit[0] is node:
+        return hit[1]
+    names = set()
+    for x in ast.walk(node):
+        if isinstance(x, ast.Call):
+            fn = x.func
+            nm = fn.attr if isinstance(fn, ast.Attribute) else getattr(fn, "id", None)
+            if nm:
+                names.add(nm)
+    _CN_CACHE[key] = (node, names)
+    return names
+
+
+_CN_CACHE = {}
+
+
 def _refs_path_node(node, path_name, const_names):
     """单个 AST 节点是否指向该路径（字面量 / 同名常量 / 路径 provider 调用）。"""
     if _dump_has(node, path_name):
         return True
-    for x in ast.walk(node):
-        if isinstance(x, ast.Name) and x.id in const_names:
-            return True
-        # R168 载体：`p = _ops_path(root)`——路径由一元路径函数返回，名字即路径。
-        if isinstance(x, ast.Call):
-            fn = x.func
-            nm = fn.attr if isinstance(fn, ast.Attribute) else getattr(fn, "id", None)
-            if nm and nm in const_names:
-                return True
+    texts, names = _fp_names(node)
+    if names & const_names:
+        return True
+    # R168 载体：`p = _ops_path(root)`——路径由一元路径函数返回，名字即路径。
+    # R277：Call func 名集合按子树缓存（此前每次 ast.walk 全子树，96% 热点）。
+    if _call_names(node) & const_names:
+        return True
     return False
 
 
@@ -690,18 +823,27 @@ def _refs_path(call, path_name, const_names):
     return False
 
 
-def _scan(root):
-    """{src: {'writers': [(file,func)], 'readers': [(file,func)]}}"""
-    root = Path(root)
-    srcs = discover(root)
+def _scan_files(root, srcs, files):
+    """按文件分片处理：返回 {src: {'writers': [...], 'readers': [...], 'test_only': [...]}}。
+
+    R276 进程并行拆分（语义与串行逐字等价，等价性由 artifacts 逐字比对 + 守恒测试机检）：
+    原 `_scan` 的 `for f in sorted(files)` 循环每文件只读（ast.parse → 纯函数 → 写 idx[s] 列表），
+    文件间无共享可变状态（`_PAIRS_CACHE` 每文件 clear，`_FP_CACHE/_IDB_CACHE` 按 id(node) 且
+    `hit[0] is node` 同一性复核）。故可拆到多个进程各跑一段，父进程按 src 合并。
+    `root` 只用于 `discover`；此处接收已算好的 `srcs` 与 `files`（worker 内不再 discover）。
+    """
     idx = {s: {"writers": [], "readers": []} for s in srcs}
-    for f in sorted((ENG / "scripts").glob("*.py")):
+    src_names = [Path(s).name for s in srcs]
+    for f in files:
         # 备份/临时文件不是实现：否则 _bak_gate_<ts>.py 会让每个源都多出写入口
         if re.search(r"\.bak|_bak_|\.tmp|~$", f.name):
             continue
         try:
-            tree = ast.parse(f.read_text(encoding="utf-8", errors="ignore"))
-        except SyntaxError:
+            import astindex as _ai
+            tree = _ai.get(str(f), errors="ignore")
+        except Exception:
+            tree = None
+        if tree is None:
             continue
         # R239：造测试数据的函数不是真相源写入器。判据量是「谁能改这个源」，
         # 不是「谁的代码里出现过这个文件名」——自证的负例必须在临时目录里造
@@ -717,7 +859,7 @@ def _scan(root):
         consts = _const_map(tree)          # R162：每文件一次，循环内复用
         al_cache = {}                      # R166：alias 同样每文件一次，跨 generic 复用
         funcs, call_index = _collect_funcs(tree)
-        allhits = _func_of_all(tree, [Path(s).name for s in srcs], consts, funcs, call_index)
+        allhits = _func_of_all(tree, src_names, consts, funcs, call_index)
         for s in srcs:
             name = Path(s).name
             for func, mode in allhits.get(name, []):
@@ -737,7 +879,58 @@ def _scan(root):
         # 每文件处理完即清：键是 id()，本文件的函数节点不会在别的文件复现，
         # 清空只是止损内存滞留（同一性已由 weakref 复核，不靠清空保正确）。
         _PAIRS_CACHE.clear()
+        _CN_CACHE.clear()
     return idx
+
+
+def _scan_worker(args):
+    """进程池 worker：独立进程内重新解析文件（AST 不可跨进程 pickle）。"""
+    src_strs, file_strs = args
+    return _scan_files(None, src_strs, [Path(p) for p in file_strs])
+
+
+def _merge_scan(parts):
+    """把多个分片按原始文件顺序合并（保持列表顺序与串行逐字一致）。"""
+    out = {}
+    for p in parts:
+        for s, d in p.items():
+            if s not in out:
+                out[s] = {"writers": [], "readers": []}
+            for k in ("writers", "readers", "test_only"):
+                if d.get(k):
+                    out[s].setdefault(k, []).extend(d[k])
+    return out
+
+
+def _scan(root):
+    """{src: {'writers': [(file,func)], 'readers': [(file,func)]}}"""
+    root = Path(root)
+    srcs = discover(root)
+    files = sorted((ENG / "scripts").glob("*.py"))
+    # R276 并行：WP_JOBS 环境变量控制进程数（默认 1=串行，保持确定性）。
+    # 为什么进程而非线程：本扫描 96% 是纯 Python ast.walk（GIL 受限），线程实测无加速
+    # （冷缓存串行 6.0s vs 线程 6.1s）；进程可分片吃满核。分片结果按文件序合并，
+    # 与串行逐字等价（由 artfacts 守恒与 specimens 的 IDEMPOTENT 项复核）。
+    jobs = 0
+    try:
+        jobs = int(_os.environ.get("WP_JOBS", "0") or "0")
+    except ValueError:
+        jobs = 0
+    if jobs > 1 and len(files) > 1:
+        try:
+            from concurrent.futures import ProcessPoolExecutor
+            n = min(jobs, len(files))
+            # 连续分片（不是 i::n 交叉）保证按原文件序合并 ⇒ 与串行逐字等价（列表顺序一致）
+            size = (len(files) + n - 1) // n
+            chunks = [files[i:i + size] for i in range(0, len(files), size)]
+            with ProcessPoolExecutor(max_workers=n) as ex:
+                parts = list(ex.map(_scan_worker,
+                                    [(list(srcs), [str(x) for x in ch]) for ch in chunks]))
+            return _merge_scan(parts)
+        except Exception:
+            # 并行失败退回串行（不因加速把判据搞坏：结果必须与串行等价）
+            pass
+    return _scan_files(root, srcs, files)
 
 
 def _calls_of(tree, fname, path_name, slots, consts=None, call_index=None,
@@ -1025,7 +1218,13 @@ def audit(root):
             # 与 R168 no_writer 分档同类。改为只报判定里真的因缺门禁读而 lacking 的源。
             "no_gate": [r["src"] for r in rows
                         if any("无门禁读取" in x for x in r["lacks"])],
-            "no_schema": [r["src"] for r in rows if not r["schema"]],
+            # R292：与 R216 no_gate 同口径修正。原 `not r["schema"]` 把 manual/config/
+            # derived 也报成"未声明必填字段"——它们的 role 分支本就不要求 schema
+            # （manual=人改的覆盖表，无入口字段；derived=派生重算）。判定与报数不同口径
+            # = 同一源在 managed/lacks 通过、在 no_schema 报缺陷（R216 同类复发）。
+            # 改为「判定里真的因缺 schema 而 lacks」的源。
+            "no_schema": [r["src"] for r in rows
+                          if any("未声明必填字段" in x for x in r["lacks"])],
             "rows": rows}
 
 

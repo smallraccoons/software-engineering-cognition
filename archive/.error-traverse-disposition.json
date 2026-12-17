@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "version": "R303",
+ "why": "错误类型生命周期处置（R303）：error_traverse 只判定不处置 → 处置三态 closed/waived/open。A/B/C closed（EXIT=1/ERROR 判据）；D/E open → 登记 waive（owner+due+action，期限）。闭环：任何 open 必须在这里有 disposition，否则真未处置。；R304：disposition 用 cogledger 7 态字面（waived），不写 waive/新造三态",
+ "dispositions": {
+  "D": {
+   "disposition": "waived",
+   "class": "发现被动（缺批量发现）",
+   "owner": "assistant/用户",
+   "due": "2027-03-31",
+   "action": "meta_probe 三探针已建（级联18/记错6/后靠0）；被动发现要升硬判据需先积累探针数据（先有探针才有数据→先观测后判红）；到期复核是否升 EXIT=1",
+   "why": "WARN 不是防复发→已登记 waive（有期限）；不硬判红因『被动发现』缺数据基础（先有探针才有读数）"
+  },
+  "E": {
+   "disposition": "waived",
+   "class": "硬编码/拍数（无依据）",
+   "owner": "assistant/用户",
+   "due": "2027-03-31",
+   "action": "41 个无依据阈值（FAMILY_CAP=12 等）逐个补依据（世界标准/实测/裁定）；threshold_basis 已体检；到期复核未补依据者是否升 EXIT=1",
+   "why": "41 阈值逐个补依据是取向决策（人裁/世界依据），机器不能代造依据→waive 挂账带期限"
+  }
+ }
+}

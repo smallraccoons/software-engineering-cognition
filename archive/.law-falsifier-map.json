@@ -1,0 +1,1881 @@
+{
+ "schema": "law-falsifier-v1",
+ "at": "R45",
+ "why": "律的语义不是名词词表，而是「可判否谓词的三问结构」。本文件把 references/28、44 与 archive/.rules.json(R-RULE-03) 中已有可判否段的 15 条有效律逐字抽成三问 + 跨域结构词，作为换域投影与结构判据的唯一权威源；词表只作佐证，不单独构成判据。",
+ "manual_by": "author:R45（逐字抽取，predicate 与 derived_from 由脚本对账；不自编谓词）",
+ "authority": [
+  "references/28-通用认知律.md",
+  "references/44-SKILL载荷下沉存档.md",
+  "archive/.rules.json#R-RULE-03"
+ ],
+ "discipline": {
+  "predicate_verbatim": true,
+  "gate": "三问中 >=2 问命中才可判为该律；单问命中一律 abstain",
+  "struct_terms_role": "佐证与角色定位，不单独构成判据",
+  "o_exemption": "仅换域投影（域!=plugin）时允许 O 槽豁免；插件域内仍须 O/R/V 齐备",
+  "margin": 1,
+  "core_rule": "n_q>=2 且至少 1 个 core 词命中；泛词(量词/虚词/域内高频)不得单独支撑判为该律",
+  "must_q_rule": "must_q 是该律的关系核：所列问中至少一个 core 词必须命中，否则只靠两端现象词同现不算（R45 实测 H-0537 被 links+绕过 误收为 R12）"
+ },
+ "laws": {
+  "R-RULE-04": {
+   "source_anchor": "## A1 · 名单守卫律（Guard-the-guard）",
+   "source_doc": "references/28-通用认知律.md",
+   "predicate": "x ∈ 定义域 ⟺ 接受集由字面量给出 ∧ 与实际全集不联动",
+   "questions": [
+    "存在一处接受/拒绝判定，其输入是名字、类型或事件标识",
+    "该判定的接受集是字面量集合，不是遍历实际全集现算出来的",
+    "实际全集运行时可算，且它与字面量集合不一致时系统不报错（无对账）"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "判定",
+     "derived_from": "接受/拒绝判定",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "接受集",
+     "derived_from": "接受集",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "名单",
+     "derived_from": "字面量",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "清单",
+     "derived_from": "字面量",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "枚举",
+     "derived_from": "字面量",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "硬编码",
+     "derived_from": "字面量集合",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "只",
+     "derived_from": "字面量",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "仅",
+     "derived_from": "字面量",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "固定",
+     "derived_from": "字面量",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "前缀",
+     "derived_from": "字面量",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "字面量",
+     "derived_from": "字面量",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "列好",
+     "derived_from": "字面量",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "全部",
+     "derived_from": "实际全集",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "所有",
+     "derived_from": "实际全集",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "整",
+     "derived_from": "实际全集",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "全量",
+     "derived_from": "实际全集",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "实际全集",
+     "derived_from": "实际全集",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "每一个",
+     "derived_from": "实际全集",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "残留",
+     "derived_from": "不报错",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "漏",
+     "derived_from": "不报错",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "未覆盖",
+     "derived_from": "不报错",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "穿透",
+     "derived_from": "不报错",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "留旧",
+     "derived_from": "不报错",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "叠加",
+     "derived_from": "不报错",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "不报错",
+     "derived_from": "不报错",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "无对账",
+     "derived_from": "不一致",
+     "core": false
+    }
+   ],
+   "negative": [
+    "颜色",
+    "字号",
+    "页眉页脚",
+    "字体"
+   ],
+   "operator": "遍历",
+   "relation": "COVER",
+   "must_q": [
+    2
+   ]
+  },
+  "R-RULE-05": {
+   "source_anchor": "## A2 · 触发≠消费律（Trigger ≠ Delivery ≠ Consumption）",
+   "source_doc": "references/28-通用认知律.md",
+   "predicate": "x ∈ 定义域 ⟺ 存在可静默失败的转换层",
+   "questions": [
+    "事件产生点与消费点在代码上是分离的两处",
+    "二者之间存在至少一处转换（事件名映射/payload 解析/字段选择/序列化/条件分支）",
+    "该转换失败不导致产生点报错（失败被吞、记为 unknown、返回空值）"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "触发",
+     "derived_from": "事件产生点",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "消费",
+     "derived_from": "消费点",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "落位",
+     "derived_from": "消费点",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "声明",
+     "derived_from": "事件产生点",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "登记",
+     "derived_from": "事件产生点",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "转换",
+     "derived_from": "转换",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "映射",
+     "derived_from": "事件名映射",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "解析",
+     "derived_from": "payload 解析",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "字段",
+     "derived_from": "字段选择",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "钩子",
+     "derived_from": "转换层",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "hook",
+     "derived_from": "转换层",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "空转",
+     "derived_from": "失败被吞",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "未消费",
+     "derived_from": "返回空值",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "没有消费点",
+     "derived_from": "返回空值",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "未知",
+     "derived_from": "记为 unknown",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "被吞",
+     "derived_from": "失败被吞",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "只测",
+     "derived_from": "失败被吞",
+     "core": true
+    }
+   ],
+   "negative": [
+    "消费降级",
+    "消费券"
+   ],
+   "operator": "循环",
+   "relation": "REFER",
+   "must_q": [
+    2
+   ]
+  },
+  "R-RULE-06": {
+   "source_anchor": "## A3 · 生长出口律（Growth needs an exit）",
+   "source_doc": "references/28-通用认知律.md",
+   "predicate": "x ∈ 定义域 ⟺ 增长是系统性的",
+   "questions": [
+    "存在持久化条目集合（文件/表/注册表），条目可被程序化新增",
+    "存在非人工逐条的新增路径（生成器/迁移脚本/自动追加）",
+    "该集合的条目数或状态分布可被机读，从而「只增不减」可判"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "台账",
+     "derived_from": "持久化条目集合",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "日志",
+     "derived_from": "持久化条目集合",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "注册表",
+     "derived_from": "持久化条目集合",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "清单",
+     "derived_from": "持久化条目集合",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "条目",
+     "derived_from": "条目",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "自动",
+     "derived_from": "自动追加",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "生成器",
+     "derived_from": "生成器",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "追加",
+     "derived_from": "自动追加",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "脚本",
+     "derived_from": "迁移脚本",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "迁移",
+     "derived_from": "迁移脚本",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "只增不减",
+     "derived_from": "只增不减",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "越积越多",
+     "derived_from": "只增不减",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "只加不减",
+     "derived_from": "只增不减",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "归档",
+     "derived_from": "出口",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "轮转",
+     "derived_from": "出口",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "退役",
+     "derived_from": "出口",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "删",
+     "derived_from": "出口",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "体积",
+     "derived_from": "条目数",
+     "core": false
+    }
+   ],
+   "negative": [
+    "自然增长",
+    "业务增长"
+   ],
+   "operator": "循环",
+   "relation": "ORDER",
+   "must_q": [
+    2
+   ]
+  },
+  "R-RULE-07": {
+   "source_anchor": "## M-05 复述回权威源（软件域 L1 实例 · R301 转正）",
+   "source_doc": "references/28-通用认知律.md",
+   "predicate": "一切从文档/日志复述而来的值（数字、状态、快照、轮次、载荷、计数）必须以权威源的最新实测为唯一依据，不得沿用上一文档或旧轮次段落",
+   "questions": [
+    "存在从文档/日志复述而来的值（数字/状态/快照/轮次/载荷/计数）",
+    "该值有权威源的最新实测可与之比对",
+    "复述值与权威源不一致（停在旧轮次），或汇总数不等于明细求和"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "复述",
+     "derived_from": "复述",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "沿用",
+     "derived_from": "沿用",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "引用",
+     "derived_from": "复述",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "抄",
+     "derived_from": "复述",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "汇总",
+     "derived_from": "汇总数",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "计数",
+     "derived_from": "计数",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "快照",
+     "derived_from": "快照",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "轮次",
+     "derived_from": "轮次",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "权威源",
+     "derived_from": "权威源",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "实测",
+     "derived_from": "实测",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "真正源",
+     "derived_from": "权威源",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "原始",
+     "derived_from": "权威源",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "过时",
+     "derived_from": "旧轮次",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "旧",
+     "derived_from": "旧轮次",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "不符",
+     "derived_from": "汇总数与明细求和不符",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "漂移",
+     "derived_from": "汇总数与明细求和不符",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "对不上",
+     "derived_from": "汇总数与明细求和不符",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "误作",
+     "derived_from": "不得沿用上一文档",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "求和",
+     "derived_from": "逐项明细求和",
+     "core": false
+    }
+   ],
+   "negative": [
+    "协议版本号",
+    "静态常量"
+   ],
+   "operator": "递归",
+   "relation": "REFER",
+   "must_q": [
+    2
+   ]
+  },
+  "R-RULE-08": {
+   "source_anchor": "## A6 · 余量律（Report headroom, not just threshold compliance）",
+   "source_doc": "references/28-通用认知律.md",
+   "predicate": "x ∈ 定义域 ⟺ 阈值与失效之间是渐变关系",
+   "questions": [
+    "存在数值阈值 T 与可计算的当前值 v，判定为 v ≤ T",
+    "v 可被计算并输出（不是内部用过即丢）",
+    "v 与失效之间连续：存在 v < T 却已接近失效的区间，越线不立即中断"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "阈值",
+     "derived_from": "数值阈值",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "上限",
+     "derived_from": "数值阈值",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "预算",
+     "derived_from": "预算",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "配额",
+     "derived_from": "配额",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "载荷",
+     "derived_from": "上限",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "容量",
+     "derived_from": "上限",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "余量",
+     "derived_from": "当前值 v",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "当前值",
+     "derived_from": "当前值 v",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "占比",
+     "derived_from": "当前值 v",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "用了多少",
+     "derived_from": "当前值 v",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "余",
+     "derived_from": "当前值 v",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "贴线",
+     "derived_from": "接近失效",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "告急",
+     "derived_from": "接近失效",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "恰等",
+     "derived_from": "v < T",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "未越线",
+     "derived_from": "v ≤ T",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "余量不足",
+     "derived_from": "接近失效",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "还剩",
+     "derived_from": "渐变",
+     "core": false
+    }
+   ],
+   "negative": [
+    "硬超时",
+    "硬杀"
+   ],
+   "operator": "复合",
+   "relation": "CONSERVE",
+   "must_q": [
+    3
+   ]
+  },
+  "R-RULE-09": {
+   "source_anchor": "## A7 · 反馈执行器律（Detector needs an actuator）",
+   "source_doc": "references/28-通用认知律.md",
+   "predicate": "x ∈ 定义域 ⟺ 写入者是自身的读者",
+   "questions": [
+    "存在容器 C，其写入方包含读取 C 或受 C 影响的组件自身（自指写入）",
+    "C 的规模会被测量并产生告警或阈值判断",
+    "治理动作（归档/审计/记账/写收据）本身也写入 C，或写入被 C 测量的对象"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "自指",
+     "derived_from": "自指写入",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "自己写",
+     "derived_from": "自指写入",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "写入",
+     "derived_from": "写入",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "日志",
+     "derived_from": "容器 C",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "台账",
+     "derived_from": "容器 C",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "账本",
+     "derived_from": "容器 C",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "告警",
+     "derived_from": "告警",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "WARN",
+     "derived_from": "告警",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "报红",
+     "derived_from": "告警",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "阈值",
+     "derived_from": "阈值判断",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "只报",
+     "derived_from": "告警",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "越治越涨",
+     "derived_from": "越治越涨",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "执行器",
+     "derived_from": "执行器",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "只检测",
+     "derived_from": "执行器",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "无人管",
+     "derived_from": "执行器",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "没有动作",
+     "derived_from": "执行器",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "自动修复",
+     "derived_from": "执行器",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "落位",
+     "derived_from": "执行器",
+     "core": true
+    }
+   ],
+   "negative": [
+    "人工研判",
+    "业务告警"
+   ],
+   "operator": "循环",
+   "relation": "CONSERVE",
+   "must_q": [
+    3
+   ]
+  },
+  "R-RULE-10": {
+   "source_anchor": "### M1 判据物理量须对齐缺陷物理量",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "predicate": "P(C,D) ≡ C 的判据量 q(C) 与 D 的缺陷量 q(D) 可比（同量纲或明确映射） ∧ q(C) 非空",
+   "questions": [
+    "判据量 q(C) 非空（判据实际在量某个东西）",
+    "缺陷量 q(D) 明确（缺陷有可度量的量）",
+    "q(C) 与 q(D) 同量纲或存在明确映射（可比）"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "判据",
+     "derived_from": "判据量 q(C)",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "指标",
+     "derived_from": "判据量 q(C)",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "覆盖率",
+     "derived_from": "覆盖率",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "率",
+     "derived_from": "判据量 q(C)",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "在算",
+     "derived_from": "判据量 q(C)",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "量的是",
+     "derived_from": "判据量 q(C)",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "缺陷",
+     "derived_from": "缺陷量 q(D)",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "错位",
+     "derived_from": "契约字段错位",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "漏",
+     "derived_from": "缺陷量 q(D)",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "坏",
+     "derived_from": "缺陷量 q(D)",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "错",
+     "derived_from": "缺陷量 q(D)",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "不一致",
+     "derived_from": "缺陷量 q(D)",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "对齐",
+     "derived_from": "可比",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "量纲",
+     "derived_from": "同量纲",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "可比",
+     "derived_from": "可比",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "映射",
+     "derived_from": "明确映射",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "口径",
+     "derived_from": "明确映射",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "在算谁",
+     "derived_from": "可比",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "跨轮",
+     "derived_from": "明确映射",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "换载体",
+     "derived_from": "可比",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "载体",
+     "derived_from": "可比",
+     "core": true
+    }
+   ],
+   "negative": [
+    "像素对齐",
+    "文本对齐"
+   ],
+   "operator": "递归",
+   "relation": "ALIGN",
+   "must_q": [
+    2
+   ]
+  },
+  "R-RULE-11": {
+   "source_anchor": "### M2 派生与创作显式分离",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "predicate": "P(S,A) ≡ A 带 generated-by 可解析头 ∧ 校验脚本可比对 S 与 A",
+   "questions": [
+    "存在真相源 S 与产物 A 两份",
+    "A 带可解析的 generated-by 头（可判是否派生）",
+    "存在校验脚本可比对 S 与 A，从而手改可被发现"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "派生",
+     "derived_from": "真相源 S",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "生成",
+     "derived_from": "真相源 S",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "两份",
+     "derived_from": "S 与 A",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "真相源",
+     "derived_from": "真相源 S",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "重复维护",
+     "derived_from": "S 与 A",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "副本",
+     "derived_from": "S 与 A",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "generated",
+     "derived_from": "generated-by",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "标头",
+     "derived_from": "generated-by",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "自动生成",
+     "derived_from": "generated-by",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "脚本生成",
+     "derived_from": "generated-by",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "手改",
+     "derived_from": "手改",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "手写",
+     "derived_from": "手写",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "手填",
+     "derived_from": "手写",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "校验脚本",
+     "derived_from": "校验脚本",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "比对",
+     "derived_from": "比对",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "必派生",
+     "derived_from": "校验脚本",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "可机检",
+     "derived_from": "校验脚本",
+     "core": true
+    }
+   ],
+   "negative": [
+    "派生类",
+    "继承"
+   ],
+   "operator": "复合",
+   "relation": "REFER",
+   "must_q": [
+    1
+   ]
+  },
+  "R-RULE-12": {
+   "source_anchor": "### M3 反馈回流产生层",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "predicate": "P(F,T) ≡ 存在 F→T 的链接 ∧ T 是产生层文件（非产物层补丁）",
+   "questions": [
+    "存在反馈 F 与落点 T 的链接",
+    "T 是产生层文件（产生缺陷的那一层）",
+    "不是只在产物层加 if 绕过（产物层补丁不算回流）"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "回流",
+     "derived_from": "链接",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "反馈",
+     "derived_from": "F→T 的链接",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "落点",
+     "derived_from": "链接",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "链接",
+     "derived_from": "链接",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "产生层",
+     "derived_from": "产生层文件",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "产生处",
+     "derived_from": "产生层文件",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "根因",
+     "derived_from": "产生层文件",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "源头",
+     "derived_from": "产生层文件",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "入口",
+     "derived_from": "产生层文件",
+     "core": false,
+     "note": "「新入口/CLI 入口」与「产生层入口」同形不同义，降为泛词"
+    },
+    {
+     "q": 3,
+     "t": "产物层",
+     "derived_from": "产物层补丁",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "补丁",
+     "derived_from": "产物层补丁",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "绕过",
+     "derived_from": "绕过",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "只改结果",
+     "derived_from": "产物层补丁",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "治标",
+     "derived_from": "产物层补丁",
+     "core": true
+    }
+   ],
+   "negative": [
+    "数据回流",
+    "回流焊"
+   ],
+   "operator": "循环",
+   "relation": "REFER",
+   "must_q": [
+    2
+   ]
+  },
+  "R-RULE-13": {
+   "source_anchor": "### M4 边际人力趋零",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "predicate": "P(R) ≡ 判据上线后 R 复发时无需逐实例人工 review 即可被拦截",
+   "questions": [
+    "存在一类会复发的缺陷 R",
+    "该缺陷复发时需要逐实例人工核对（人工成本随实例线性增长）",
+    "判据上线后复发仍无法自动拦截"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "复发",
+     "derived_from": "复发",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "同类",
+     "derived_from": "同类缺陷",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "再次",
+     "derived_from": "复发",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "每次",
+     "derived_from": "逐实例",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "人肉",
+     "derived_from": "人工 review",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "人工核对",
+     "derived_from": "人工 review",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "逐实例",
+     "derived_from": "逐实例",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "手工",
+     "derived_from": "人工 review",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "逐个",
+     "derived_from": "逐实例",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "越来越累",
+     "derived_from": "人工 review",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "靠人",
+     "derived_from": "人工 review",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "没有拦截",
+     "derived_from": "拦截",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "拦不住",
+     "derived_from": "拦截",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "口径未定",
+     "derived_from": "人工 review",
+     "core": true
+    }
+   ],
+   "negative": [
+    "人力成本预算",
+    "招聘"
+   ],
+   "operator": "遍历",
+   "relation": "COVER",
+   "must_q": [
+    2
+   ]
+  },
+  "R-RULE-14": {
+   "source_anchor": "### M5 准入门槛",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "predicate": "P(N,S) ≡ 已标注样本合法率 > 50% ⇒ 不得上线；误报比漏报贵",
+   "questions": [
+    "存在已标注样本 N 与合法率计算",
+    "合法率超过门槛（默认 50%）仍被放行",
+    "分母是已标注样本（不是编号清单或全量硬凑）"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "样本",
+     "derived_from": "已标注样本",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "标注",
+     "derived_from": "已标注样本",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "基线",
+     "derived_from": "合法率",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "误报",
+     "derived_from": "误报",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "漏报",
+     "derived_from": "漏报",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "门槛",
+     "derived_from": "门槛",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "合法率",
+     "derived_from": "合法率",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "上线",
+     "derived_from": "上线",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "准入",
+     "derived_from": "门槛",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "放行",
+     "derived_from": "上线",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "分母",
+     "derived_from": "分母",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "抽样",
+     "derived_from": "样本",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "分母对全集",
+     "derived_from": "分母",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "分母错",
+     "derived_from": "分母",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "混入",
+     "derived_from": "分母",
+     "core": false
+    }
+   ],
+   "negative": [
+    "准入门槛政策",
+    "市场准入"
+   ],
+   "operator": "复合",
+   "relation": "JUDGE",
+   "must_q": [
+    1
+   ]
+  },
+  "R-RULE-15": {
+   "source_anchor": "### M6 fail-closed 不伪装",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "predicate": "P(E) ≡ 执行失败的退出码不映射为通过/待判 ∧ 空词表不标记已启用",
+   "questions": [
+    "存在执行失败（退出码非零/超时/异常）",
+    "该失败被映射为通过或待判（伪装）",
+    "或空词表/空规则被标记为已启用"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "退出码",
+     "derived_from": "退出码",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "超时",
+     "derived_from": "执行失败",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "异常",
+     "derived_from": "执行失败",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "失败",
+     "derived_from": "执行失败",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "报错",
+     "derived_from": "执行失败",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "降级",
+     "derived_from": "映射为通过/待判",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "标记通过",
+     "derived_from": "映射为通过/待判",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "算通过",
+     "derived_from": "映射为通过/待判",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "当通过",
+     "derived_from": "映射为通过/待判",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "伪装",
+     "derived_from": "映射为通过/待判",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "空词表",
+     "derived_from": "空词表",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "空规则",
+     "derived_from": "空词表",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "已启用",
+     "derived_from": "已启用",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "兜底",
+     "derived_from": "映射为通过/待判",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "静默",
+     "derived_from": "映射为通过/待判",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "fail-closed",
+     "derived_from": "退出码",
+     "core": true
+    }
+   ],
+   "negative": [
+    "失败重试",
+    "容错"
+   ],
+   "operator": "复合",
+   "relation": "JUDGE",
+   "must_q": [
+    2
+   ]
+  },
+  "R-RULE-16": {
+   "source_anchor": "### M7 PASS ≠ 完备",
+   "source_doc": "references/44-SKILL载荷下沉存档.md",
+   "predicate": "P(G,S) ≡ G 全绿 ∧ S 存在 ∧ 待判=0；三者缺一即不得称完备",
+   "questions": [
+    "门禁 G 全绿（机器判据全过）",
+    "存在用户/权威签收 S",
+    "待判=0（没有悬而未决项）"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "全绿",
+     "derived_from": "G 全绿",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "门禁",
+     "derived_from": "G 全绿",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "全部通过",
+     "derived_from": "G 全绿",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "PASS",
+     "derived_from": "G 全绿",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "签收",
+     "derived_from": "签收 S",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "确认",
+     "derived_from": "签收 S",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "认可",
+     "derived_from": "签收 S",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "用户验",
+     "derived_from": "签收 S",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "待判",
+     "derived_from": "待判=0",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "悬而未决",
+     "derived_from": "待判=0",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "清零",
+     "derived_from": "待判=0",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "完备",
+     "derived_from": "完备",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "射程外",
+     "derived_from": "G 全绿",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "未覆盖",
+     "derived_from": "G 全绿",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "可交付",
+     "derived_from": "完备",
+     "core": false
+    }
+   ],
+   "negative": [
+    "全部通过测试用例"
+   ],
+   "operator": "复合",
+   "relation": "JUDGE",
+   "must_q": [
+    2
+   ]
+  },
+  "R-RULE-17": {
+   "source_anchor": "## A11 · 裁定受认知约束律（Ruling binds to cognition, not to rank）",
+   "source_doc": "references/28-通用认知律.md",
+   "predicate": "x ∈ 定义域 ⟺ x 是 active 裁定",
+   "questions": [
+    "x 有 basis 字段且指向仓里真实存在的认知 id",
+    "若 x 改变既有口径，basis 是否就是被改变的那条（而非随便一条）",
+    "偏离是否带 revisit_if（何时应当复审）"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "裁定",
+     "derived_from": "active 裁定",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "决定",
+     "derived_from": "active 裁定",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "拍板",
+     "derived_from": "active 裁定",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "豁免",
+     "derived_from": "豁免检查",
+     "core": true
+    },
+    {
+     "q": 1,
+     "t": "waive",
+     "derived_from": "豁免检查",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "依据",
+     "derived_from": "basis",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "basis",
+     "derived_from": "basis",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "位阶",
+     "derived_from": "位阶",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "职位",
+     "derived_from": "位阶",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "权威",
+     "derived_from": "位阶",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "谁说的",
+     "derived_from": "位阶",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "复审",
+     "derived_from": "revisit_if",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "何时再看",
+     "derived_from": "revisit_if",
+     "core": true
+    },
+    {
+     "q": 3,
+     "t": "复核",
+     "derived_from": "revisit_if",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "失效条件",
+     "derived_from": "revisit_if",
+     "core": false
+    }
+   ],
+   "negative": [
+    "裁定书",
+    "法院裁定"
+   ],
+   "operator": "递归",
+   "relation": "JUDGE",
+   "must_q": [
+    1
+   ]
+  },
+  "R-RULE-03": {
+   "source_anchor": "archive/.rules.json#R-RULE-03",
+   "source_doc": null,
+   "predicate": "同一主张在同一角色被重复承载才是缺陷；按字面相等会误报合法复用、漏报换说法重复；事实锚=事实实体",
+   "questions": [
+    "存在两处承载同一主张（同一角色）",
+    "二者可能字面不等但事实实体相同（换说法重复）",
+    "判据若按字符串相等去重，会误报合法复用或漏报换说法重复"
+   ],
+   "terms": [
+    {
+     "q": 1,
+     "t": "重复",
+     "derived_from": "重复承载",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "两处",
+     "derived_from": "重复承载",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "同一角色",
+     "derived_from": "同一角色",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "重复承载",
+     "derived_from": "重复承载",
+     "core": false
+    },
+    {
+     "q": 1,
+     "t": "重复维护",
+     "derived_from": "重复承载",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "换说法",
+     "derived_from": "换说法重复",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "同义",
+     "derived_from": "换说法重复",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "换个名",
+     "derived_from": "换说法重复",
+     "core": false
+    },
+    {
+     "q": 2,
+     "t": "事实实体",
+     "derived_from": "事实实体",
+     "core": true
+    },
+    {
+     "q": 2,
+     "t": "同一事实",
+     "derived_from": "事实实体",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "字面",
+     "derived_from": "字面相等",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "字符串相等",
+     "derived_from": "字面相等",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "文本相等",
+     "derived_from": "字面相等",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "误报",
+     "derived_from": "误报合法复用",
+     "core": false
+    },
+    {
+     "q": 3,
+     "t": "去重",
+     "derived_from": "字面相等",
+     "core": false
+    }
+   ],
+   "negative": [
+    "数据去重",
+    "重复提交"
+   ],
+   "operator": "遍历",
+   "relation": "ALIGN",
+   "must_q": [
+    2
+   ]
+  }
+ }
+}

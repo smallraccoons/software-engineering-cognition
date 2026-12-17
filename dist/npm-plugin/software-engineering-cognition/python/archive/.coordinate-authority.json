@@ -1,0 +1,456 @@
+{
+ "schema": "coordinate-authority-v1",
+ "role": "manual",
+ "manual_by": "author:R44（从 MM-07 格坐标检索、MM-06 射程声明、MM-08 判据自指体检、references/45 坐标变换表与实践认知 H-0477/H-0065/H-0402 归纳；执行器只读，禁止程序自选取舍）",
+ "why": "R43 的 137 条 abstain 不是单纯词表薄，而是坐标系不统一：同词跨律角色冲突（分母/门禁/待判）、关系词不在 7 个规范 R 内、算子词表缺批量/幂等/复算/分区、外域认知套插件律、混合粒度整句判域。选择哪套坐标先于 J 投影，属 meta_gap 上一层元机制（MM-18）。本文件只登记有出处的受控归一化，不自动造律、不全局扩词。",
+ "basis": [
+  {
+   "src": "archive/.mechanism-map.json#MM-07",
+   "why": "格坐标检索：换域只换 O，S/R/V 不变；坐标先于检索"
+  },
+  {
+   "src": "archive/.mechanism-map.json#MM-06",
+   "why": "射程声明：S 全集先声明，否则域外通过冒充域内通过"
+  },
+  {
+   "src": "references/45-最小问题基J与六套定义投影表.md#三、坐标变换",
+   "why": "坐标变换表明标未实现机检；本文件是其载体化"
+  },
+  {
+   "src": "references/harvest-queue.json#H-0477",
+   "why": "三段边界：AI 归一化→格坐标机器匹配→人裁定；LLM 输出禁作门禁"
+  },
+  {
+   "src": "references/harvest-queue.json#H-0065",
+   "why": "判据物理量没对齐缺陷：行首数字是层级坐标不是数量短语"
+  },
+  {
+   "src": "references/harvest-queue.json#H-0402",
+   "why": "坐标退化报 UNMEASURABLE 而非 FAIL"
+  },
+  {
+   "src": "references/45-最小问题基J与六套定义投影表.md#三、坐标变换（不变性判据）",
+   "why": "R45 收束：不变性判据「抽出 (S,R,V) 比对，结构哈希不变，只有 O 名称变」是换域投影的判据来源；struct_align 是其机检实现"
+  }
+ ],
+ "meta_mechanism": {
+  "id": "MM-18",
+  "family": "坐标口径声明",
+  "aliases": [
+   "坐标口径",
+   "选格律",
+   "投影基准",
+   "口径先行",
+   "坐标选取标准"
+  ],
+  "problem": "对齐前不声明投影基准（域、角色、关系、算子），同一词在不同律里落不同槽，外域认知因 O 名不同被整条推走，造成大面积 abstain 或以假命中凑数。",
+  "transfer": {
+   "可迁移": "凡先选投影再匹配的检索/审计系统，坐标口径必须先于匹配可复算声明；归一化必须带出处且限定律射程。",
+   "不可迁移": "具体同义词表与域信号依赖本插件的 14 条律与宿主实践，换域须重新登记，不得整表照搬。"
+  },
+  "authority": "references/45-最小问题基J与六套定义投影表.md §三 坐标变换——「换域只换 O，S/R/V 结构不变」是坐标理论的唯一权威；本文件只是它的机检载体",
+  "boundary": "域坐标只影响两件事：① O 的命名归属（外部域宾语映射到 O 七类）② 外部信号筛除（防内容词带跑域判定）。域不改变 S/R/V 的任何结构判据——R45 的换域投影（struct_align）按此实现：O 槽豁免，只比 S/R/V 三问。",
+  "impl_split": {
+   "theory": "references/45 §三（人工权威，不在本文件重述）",
+   "domain_filter": "本文件 domains + semantic_alignment.classify_domain（只做 O 归属与信号筛除）",
+   "cross_domain_projection": "archive/.law-falsifier-map.json + semantic_alignment.struct_align（换域投影：O 豁免，S/R/V 三问）",
+   "note": "R45 收束：消除「按域给不同口径」的误读；MM-18 不再自带坐标理论，只做权威源的机检实现（MM-04 生成器派生，非双真相）"
+  }
+ },
+ "limits": {
+  "max_rules_per_term": 3,
+  "max_terms_per_canonical": 4,
+  "forbid_global_terms": [
+   "阈值",
+   "对齐",
+   "回流",
+   "人工",
+   "门禁",
+   "样本"
+  ],
+  "rule": "泛词只能以 role_disambiguation / relation_synonyms 的 law_ids 限定射程出现；无射程即拒绝，防第39轮套章复发"
+ },
+ "domains": [
+  {
+   "id": "plugin",
+   "signals": [
+    "判据",
+    "门禁",
+    "律",
+    "机制族",
+    "回流",
+    "账本",
+    "gate",
+    "作用域",
+    "判据量",
+    "fail-closed"
+   ],
+   "owns_laws": "all",
+   "route_backlog": "-",
+   "via": "practice:H-0065",
+   "strong_signals": [
+    "判据量",
+    "判据作用域",
+    "fail-closed",
+    "律",
+    "账本"
+   ],
+   "api_signals": [
+    "fail-closed",
+    "gate",
+    "判据量",
+    "registry"
+   ]
+  },
+  {
+   "id": "ppt",
+   "signals": [
+    "pptx",
+    "text_frame",
+    "shape",
+    "run",
+    "页眉",
+    "页脚",
+    "字号",
+    "图内标注",
+    "KPI",
+    "版式",
+    "单元格"
+   ],
+   "owns_laws": [],
+   "route_backlog": "out-of-domain:ppt-layout",
+   "via": "practice:H-0308",
+   "strong_signals": [
+    "pptx",
+    "text_frame",
+    "shape",
+    "run",
+    "spAutoFit",
+    "版式"
+   ],
+   "api_signals": [
+    "pptx",
+    "text_frame",
+    "shape",
+    "run",
+    "spAutoFit",
+    "data-pptx-shape-id"
+   ]
+  },
+  {
+   "id": "policy",
+   "signals": [
+    "政策",
+    "官方答复",
+    "高速公路",
+    "呈报",
+    "五部门",
+    "来源红线",
+    "官网",
+    "解读"
+   ],
+   "owns_laws": [],
+   "route_backlog": "out-of-domain:policy-report",
+   "via": "practice:H-0254",
+   "strong_signals": [
+    "官方答复",
+    "五部门",
+    "来源红线",
+    "官网",
+    "解读",
+    "呈报"
+   ],
+   "api_signals": []
+  },
+  {
+   "id": "crypto",
+   "signals": [
+    "salt",
+    "ole",
+    "密文",
+    "位翻转",
+    "搜索空间",
+    "gpu",
+    "crc",
+    "高熵"
+   ],
+   "owns_laws": [],
+   "route_backlog": "out-of-domain:crypto-verify",
+   "via": "practice:H-0632",
+   "strong_signals": [
+    "salt",
+    "ole",
+    "密文",
+    "位翻转",
+    "搜索空间",
+    "gpu",
+    "高熵"
+   ],
+   "api_signals": [
+    "salt",
+    "ole",
+    "gpu",
+    "crc"
+   ]
+  },
+  {
+   "id": "bid",
+   "signals": [
+    "批注",
+    "标书",
+    "合同",
+    "甲方",
+    "乙方",
+    "删除线",
+    "暗标"
+   ],
+   "owns_laws": [],
+   "route_backlog": "out-of-domain:bid-contract",
+   "via": "practice:H-0586",
+   "strong_signals": [
+    "批注",
+    "删除线",
+    "暗标"
+   ],
+   "api_signals": []
+  }
+ ],
+ "role_disambiguation": [
+  {
+   "term": "分母对全集",
+   "cues": [
+    "合法率",
+    "误报",
+    "否决",
+    "判据三件套",
+    "门槛",
+    "基线"
+   ],
+   "law_ids": [
+    "R-RULE-14"
+   ],
+   "resolved_role": "O",
+   "via": "mechanism:MM-09"
+  },
+  {
+   "term": "分母对全集",
+   "cues": [
+    "名单",
+    "守卫",
+    "覆盖",
+    "全集"
+   ],
+   "law_ids": [
+    "R-RULE-04"
+   ],
+   "resolved_role": "S",
+   "via": "mechanism:MM-09"
+  },
+  {
+   "term": "门禁",
+   "cues": [
+    "可交付",
+    "签收",
+    "清零",
+    "未签收"
+   ],
+   "law_ids": [
+    "R-RULE-16"
+   ],
+   "resolved_role": "O",
+   "via": "mechanism:MM-08"
+  },
+  {
+   "term": "门禁",
+   "cues": [
+    "判据",
+    "复发",
+    "人肉核对"
+   ],
+   "law_ids": [
+    "R-RULE-13"
+   ],
+   "resolved_role": "R",
+   "via": "mechanism:MM-08"
+  },
+  {
+   "term": "待判",
+   "cues": [
+    "执行失败",
+    "空词表",
+    "空规则",
+    "退出码",
+    "fail-closed"
+   ],
+   "law_ids": [
+    "R-RULE-15"
+   ],
+   "resolved_role": "V",
+   "via": "law:R-RULE-15"
+  },
+  {
+   "term": "待判",
+   "cues": [
+    "签收",
+    "全绿",
+    "可交付"
+   ],
+   "law_ids": [
+    "R-RULE-16"
+   ],
+   "resolved_role": "O",
+   "via": "law:R-RULE-16"
+  }
+ ],
+ "relation_synonyms": [
+  {
+   "term": "不可测",
+   "canonical_R": "ALIGN",
+   "role": "V",
+   "law_ids": [
+    "R-RULE-10"
+   ],
+   "via": "practice:H-0408"
+  },
+  {
+   "term": "分区取证",
+   "canonical_R": "ALIGN",
+   "role": "R",
+   "law_ids": [
+    "R-RULE-10"
+   ],
+   "via": "practice:H-0638"
+  },
+  {
+   "term": "权威标准",
+   "canonical_R": "JUDGE",
+   "role": "R",
+   "law_ids": [
+    "R-RULE-13"
+   ],
+   "via": "practice:H-0640"
+  },
+  {
+   "term": "样本",
+   "canonical_R": "JUDGE",
+   "role": "O",
+   "law_ids": [
+    "R-RULE-14"
+   ],
+   "via": "practice:H-0129"
+  },
+  {
+   "term": "漏报",
+   "canonical_R": "COVER",
+   "role": "R",
+   "law_ids": [
+    "R-RULE-04",
+    "R-RULE-10"
+   ],
+   "via": "practice:H-0077"
+  },
+  {
+   "term": "穿透",
+   "canonical_R": "COVER",
+   "role": "V",
+   "law_ids": [
+    "R-RULE-04"
+   ],
+   "via": "practice:H-0452"
+  },
+  {
+   "term": "越界",
+   "canonical_R": "COVER",
+   "role": "V",
+   "law_ids": [
+    "R-RULE-08"
+   ],
+   "via": "practice:H-0415"
+  },
+  {
+   "term": "守恒",
+   "canonical_R": "CONSERVE",
+   "role": "R",
+   "law_ids": [
+    "R-RULE-09"
+   ],
+   "via": "mechanism:MM-14"
+  },
+  {
+   "term": "对账",
+   "canonical_R": "CONSERVE",
+   "role": "R",
+   "law_ids": [
+    "R-RULE-09"
+   ],
+   "via": "mechanism:MM-14"
+  },
+  {
+   "term": "覆盖",
+   "canonical_R": "COVER",
+   "role": "R",
+   "law_ids": [
+    "R-RULE-04"
+   ],
+   "via": "mechanism:MM-17"
+  },
+  {
+   "term": "作用域错配",
+   "canonical_R": "ALIGN",
+   "role": "V",
+   "law_ids": [
+    "R-RULE-10"
+   ],
+   "via": "practice:H-0638"
+  }
+ ],
+ "operator_cues_ext": [
+  {
+   "op": "遍历",
+   "cue": "批量",
+   "via": "practice:H-0537"
+  },
+  {
+   "op": "遍历",
+   "cue": "逐条",
+   "via": "mechanism:MM-09"
+  },
+  {
+   "op": "循环",
+   "cue": "幂等",
+   "via": "practice:H-0101"
+  },
+  {
+   "op": "递归",
+   "cue": "复算",
+   "via": "practice:H-0480"
+  },
+  {
+   "op": "复合",
+   "cue": "分区",
+   "via": "practice:H-0498"
+  }
+ ],
+ "candidate_reservation": {
+  "source": "archive/governance/cognitive-alignment-disposition-R43.json",
+  "why": "已被候选律认领的 ≥3 次复现实例，在 R301 裁定前不得被坐标归一化借既有律的槽位强推（换皮套章）；预留表内嵌权威源，PKA 隔离副本不依赖 state/governance。",
+  "rule": "evidence_ids 内条目一律 abstain，reason=candidate_law_reserved:<候选律名>，路由候选律队列；裁定后可解除预留再重投影。",
+  "reserved": {
+   "H-0626": "自证独立性律（候选）",
+   "H-0634": "自证独立性律（候选）",
+   "H-0639": "自证独立性律（候选）",
+   "H-0635": "期望值权威源律（候选）",
+   "H-0640": "期望值权威源律（候选）",
+   "H-0662": "期望值权威源律（候选）"
+  },
+  "ruling_R264": "用户裁定：作用域分区取证律并入 R-RULE-10；其 3 条实例解除预留，但因 O 槽仍缺有出处强特征，暂不回填，按 J槽坐标缺失队列补 O 后重投影。"
+ },
+ "granularity_rules": [
+  {
+   "pattern": "跨域",
+   "action": "split_then_route",
+   "why": "一句含外域宾语与插件律词时不整句判外域；先按分句拆段，各段独立判坐标，仍不命中才 MANUAL 窄问",
+   "via": "practice:H-0684"
+  }
+ ]
+}

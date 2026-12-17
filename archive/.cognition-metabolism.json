@@ -1,0 +1,1867 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "认知代谢：生产者/消费者；hungry=无消费者（饥饿）；矛盾=驱动生长",
+ "n_criteria": 127,
+ "n_hungry": 0,
+ "hungry": [],
+ "criteria": [
+  {
+   "name": "check_metacognitions",
+   "producer": {
+    "defect": "元认知只写在文档/SKILL 里而没有进判据——『说到』不等于『判到』",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_process_gates",
+   "producer": "R156",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_status_axis",
+   "producer": {
+    "defect": "状态维度混淆：把『实现进度』与『验证等级』压成一根轴，导致通过态虚高",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_semantic_drift",
+   "producer": {
+    "defect": "同一说法在文档与代码中含义漂移（字面相同而指称不同），读者无从发现",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_joint_reviews",
+   "producer": "R36",
+   "consumers": [
+    "cognition_gate.py",
+    "ledger_append.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py",
+    "ledger_append.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_general_layer",
+   "producer": "criteria_sv.py:R151",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_promoted_principles",
+   "producer": "R301",
+   "consumers": [
+    "H-0223",
+    "H-0312",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0223",
+    "H-0312"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_references_budget",
+   "producer": "R359",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_contradictions",
+   "producer": "R164",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_growth_escalation",
+   "producer": "R28",
+   "consumers": [
+    "H-0295",
+    "H-0650",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0295",
+    "H-0650"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_growth_ledger",
+   "producer": {
+    "defect": "生长账本缺类：动作发生了但账本没记（N/M/D/C/R 五类漏记即不可审计）",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_audit_log",
+   "producer": "R163",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_cases",
+   "producer": {
+    "defect": "案例库不足或要素缺：只有案例标题没有要素，等于『有例子』但不可复现",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_state",
+   "producer": "R25",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_generalized_mechanisms",
+   "producer": "R40",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_layer_ops_hard",
+   "producer": "R49",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_review_carrier",
+   "producer": "R50",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_a4_self_audit",
+   "producer": "R301",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_transition_edges",
+   "producer": "R57",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_retirement_edges",
+   "producer": "R57",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_signal_consumption",
+   "producer": {
+    "defect": "信号产出后无人消费：判据报了缺口但没有下游产物援引它（告警自说自话）",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "H-0456",
+    "H-0682",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0456",
+    "H-0682"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_role_guard",
+   "producer": "R99",
+   "consumers": [
+    "H-0223",
+    "H-0312",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0223",
+    "H-0312"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_self_awareness",
+   "producer": "R100",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_gap_injection_hard",
+   "producer": "R103",
+   "consumers": [
+    "H-0054",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0054"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_cognition_ledger",
+   "producer": "R137",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_assert_bind",
+   "producer": "R138",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_addr_law",
+   "producer": "R139",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_legacy_coverage",
+   "producer": "R139",
+   "consumers": [
+    "H-0085",
+    "H-0188",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0085",
+    "H-0188"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_skill_exit_conservation",
+   "producer": "R151",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_mu_nu",
+   "producer": "R151",
+   "consumers": [
+    "H-0101",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0101"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_intake_carrier",
+   "producer": "R152",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_spaces",
+   "producer": "R152",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_scope",
+   "producer": "R153",
+   "consumers": [
+    "H-0140",
+    "H-0376",
+    "H-0456",
+    "cogledger.py",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0140",
+    "H-0376",
+    "H-0456"
+   ],
+   "called_by": [
+    "cogledger.py",
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_silence_and_fail_open",
+   "producer": "R153",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_specimens",
+   "producer": "R153",
+   "consumers": [
+    "H-0129",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0129"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_trajectory",
+   "producer": "R154",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_hardcode",
+   "producer": "R154",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "cogledger.py#check_consumption",
+   "producer": "legacy:R155:backfill",
+   "consumers": [
+    "H-0456",
+    "H-0682",
+    "addr_probe.py",
+    "cogledger.py"
+   ],
+   "declared_consumers": [
+    "H-0456",
+    "H-0682"
+   ],
+   "called_by": [
+    "addr_probe.py",
+    "cogledger.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "cogledger.py#check_term",
+   "producer": "R138",
+   "consumers": [
+    "cogledger.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cogledger.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "cogledger.py#check_exit",
+   "producer": "legacy:R155:backfill",
+   "consumers": [
+    "cogledger.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cogledger.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "cogledger.py#check_cross",
+   "producer": "R151",
+   "consumers": [
+    "cogledger.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cogledger.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "cogledger.py#check_layers",
+   "producer": "legacy:R155:backfill",
+   "consumers": [
+    "cogledger.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cogledger.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "cogledger.py#check_source_scope",
+   "producer": "R137",
+   "consumers": [
+    "cogledger.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cogledger.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "cogledger.py#check_scope",
+   "producer": "R137",
+   "consumers": [
+    "cogledger.py",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cogledger.py",
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "index_audit.py#check_landing_consume",
+   "producer": "R156",
+   "consumers": [
+    "index_audit.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "index_audit.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "index_audit.py#check_cross_project_reflow",
+   "producer": "R210",
+   "consumers": [
+    "index_audit.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "index_audit.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "index_audit.py#check_operators",
+   "producer": "manual:R155",
+   "consumers": [
+    "index_audit.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "index_audit.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "index_audit.py#check_domain_meta_ratio",
+   "producer": "R250",
+   "consumers": [
+    "index_audit.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "index_audit.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "ledger_append.py#check_attribution",
+   "producer": "legacy:R155:backfill",
+   "consumers": [
+    "ledger_append.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "ledger_append.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "ledger_append.py#check_numbers",
+   "producer": "legacy:R155:backfill",
+   "consumers": [
+    "H-0225",
+    "H-0415",
+    "ledger_append.py"
+   ],
+   "declared_consumers": [
+    "H-0225",
+    "H-0415"
+   ],
+   "called_by": [
+    "ledger_append.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "evolution_signal.py#check_no_auto_formal",
+   "producer": "R41",
+   "consumers": [
+    "cognition_gate.py",
+    "evolution_signal.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py",
+    "evolution_signal.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_capacity_governance",
+   "producer": {
+    "defect": "只报贴边不处置：容量告警常年挂着而无动作，越治越涨",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_generated_block",
+   "producer": {
+    "defect": "派生块被手改：生成段与生成器不一致，下一次生成即覆盖人工修改",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "H-0386",
+    "H-0425",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0386",
+    "H-0425"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_mechanism_map",
+   "producer": "R156",
+   "consumers": [
+    "H-0191",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0191"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_judge_quantum",
+   "producer": {
+    "defect": "判据量未声明：不知道一条判据在测哪一维，读数无法比较也无法聚合",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "H-0400",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0400"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_trigger_receipt",
+   "producer": "R156",
+   "consumers": [
+    "H-0480",
+    "H-0682",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0480",
+    "H-0682"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_landing_link",
+   "producer": {
+    "defect": "不变量只沉淀不执行：写进文档的机制没有落到判据，改文档即失效",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "H-0165",
+    "H-0482",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0165",
+    "H-0482"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_cell_gap_queue",
+   "producer": {
+    "defect": "格里有判据但无机制：机制检索按格返回空，沉淀的解没人找得到",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "H-0483",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0483"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_reduce_audit",
+   "producer": "R157",
+   "consumers": [
+    "H-0481",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0481"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_naming_lint",
+   "producer": "R158",
+   "consumers": [
+    "H-0131",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0131"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_write_points",
+   "producer": "R159",
+   "consumers": [
+    "H-0177",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0177"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_family_members",
+   "producer": "R159",
+   "consumers": [
+    "H-0177",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0177"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_landing_forms",
+   "producer": "R159",
+   "consumers": [
+    "H-0177",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0177"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_origin",
+   "producer": "R159",
+   "consumers": [
+    "H-0177",
+    "H-0386",
+    "H-0425",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0177",
+    "H-0386",
+    "H-0425"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_mech_attribution",
+   "producer": "R160",
+   "consumers": [
+    "H-0477",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0477"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_skill_distribution",
+   "producer": "R160",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_scope_split",
+   "producer": "R161",
+   "consumers": [
+    "H-0218",
+    "H-0236",
+    "H-0261",
+    "H-0263",
+    "H-0304",
+    "H-0402",
+    "H-0419",
+    "H-0595",
+    "H-0631",
+    "H-0648",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0218",
+    "H-0236",
+    "H-0261",
+    "H-0263",
+    "H-0304",
+    "H-0402",
+    "H-0419",
+    "H-0595",
+    "H-0631",
+    "H-0648"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_source_coverage",
+   "producer": "R161",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "target_audit.py#check_target_contract",
+   "producer": {
+    "defect": "审计他项目时判据越界：拿本仓历史/登记表判一个没有该结构的项目，报出假缺陷",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "target_audit.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "target_audit.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "target_audit.py#check_target_selfproof",
+   "producer": "R162",
+   "consumers": [
+    "H-0496",
+    "target_audit.py"
+   ],
+   "declared_consumers": [
+    "H-0496"
+   ],
+   "called_by": [
+    "target_audit.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "port_audit.py#check_port",
+   "producer": {
+    "defect": "发布物搬到新宿主即失效：判据依赖作者仓的路径/状态，隔离副本跑不起来",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "cognition_gate.py",
+    "port_audit.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py",
+    "port_audit.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "pack_audit.py#check_pack",
+   "producer": {
+    "defect": "分发包缺件或含作者历史：交付的 zip 装不起来，或把 .git/state 一起打进去",
+    "round": "unrecoverable",
+    "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
+    "at": "R239"
+   },
+   "consumers": [
+    "cognition_gate.py",
+    "pack_audit.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py",
+    "pack_audit.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "ledger_paths.py#check_ledger_class",
+   "producer": "R164",
+   "consumers": [
+    "cognition_gate.py",
+    "ledger_paths.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py",
+    "ledger_paths.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_mcp_dispatch",
+   "producer": "R166",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_verdict",
+   "producer": "R170",
+   "consumers": [
+    "H-0496",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0496"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "method_index.py#check_methods",
+   "producer": "R51-R53 三轮缺陷的合并上游：律此前不是可寻址/可判定/可校验的对象 ⇒ 74 条判据仅 1 条声明服务的方法论、539 条条目无此维度、迁移负例 0 条、5 条 A 律作用域全为枚举名单致反例无处落入。",
+   "consumers": [
+    "cognition_gate.py",
+    "method_index.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py",
+    "method_index.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_docnum",
+   "producer": "R177",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_rulings",
+   "producer": "R179",
+   "consumers": [
+    "H-0477",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0477"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_neg_forms",
+   "producer": "R180",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_budget_action",
+   "producer": "R182",
+   "consumers": [
+    "H-0295",
+    "H-0650",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0295",
+    "H-0650"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_motif_carrier",
+   "producer": "R182",
+   "consumers": [
+    "H-0218",
+    "H-0236",
+    "H-0261",
+    "H-0263",
+    "H-0304",
+    "H-0349",
+    "H-0379",
+    "H-0402",
+    "H-0419",
+    "H-0421",
+    "H-0595",
+    "H-0631",
+    "H-0648",
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [
+    "H-0218",
+    "H-0236",
+    "H-0261",
+    "H-0263",
+    "H-0304",
+    "H-0349",
+    "H-0379",
+    "H-0402",
+    "H-0419",
+    "H-0421",
+    "H-0595",
+    "H-0631",
+    "H-0648"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_closure_domains",
+   "producer": "R184",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_essence_contract",
+   "producer": "R189",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_bak_recursion",
+   "producer": "R191",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_host_capability",
+   "producer": "R197",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_host_sync",
+   "producer": "R198",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_family_cap",
+   "producer": "R239",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_family_exclusive",
+   "producer": "R239",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_capacity_rate",
+   "producer": "R239",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "index_audit.py#check_satisfaction_relation",
+   "producer": "author:R249",
+   "consumers": [
+    "index_audit.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "index_audit.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "ledger_append.py#check_jr_blocks",
+   "producer": "author:R37:jr-entry-guard",
+   "consumers": [
+    "ledger_append.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "ledger_append.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "redemption_integrity.py#check_redemption",
+   "producer": "R46",
+   "consumers": [
+    "cognition_gate.py",
+    "redemption_integrity.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py",
+    "redemption_integrity.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "meta_gap.py#check_meta_gap",
+   "producer": "R46",
+   "consumers": [
+    "cognition_gate.py",
+    "meta_gap.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py",
+    "meta_gap.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "semantic_alignment.py#check_coordinate_authority",
+   "producer": "R44：MM-18 执行器；与 meta_gap 同格防跨格漂移",
+   "consumers": [
+    "semantic_alignment.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "semantic_alignment.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "semantic_alignment.py#check_struct_alignment",
+   "producer": "R45：律语义真源是谓词结构非名词词表；与 check_coordinate_authority 同族不同层",
+   "consumers": [
+    "semantic_alignment.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "semantic_alignment.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "meta_survey.py#check_meta_survey",
+   "producer": "R48",
+   "consumers": [
+    "cognition_gate.py",
+    "meta_survey.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py",
+    "meta_survey.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_lattice",
+   "producer": "R273",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_operator_mine",
+   "producer": "R276",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_operator_adopt",
+   "producer": "R277",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_criterion_synth",
+   "producer": "R277",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_cognition_ablation",
+   "producer": "R277",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_joint_audit",
+   "producer": "R277",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_ast_op_sem",
+   "producer": "R278",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_cognition_graph",
+   "producer": "R282",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_meta_distill",
+   "producer": "R282",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_dimension_map",
+   "producer": "R283",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_meta_domain",
+   "producer": "R284",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_cognition_metabolism",
+   "producer": "R284",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_family_split",
+   "producer": "R285",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_self_health",
+   "producer": "R285",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_self_outputs",
+   "producer": "R288",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_counter_map",
+   "producer": "R289",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_human_bandwidth",
+   "producer": "R289",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_gate_sections",
+   "producer": "R289",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_remaining_work",
+   "producer": "R289",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_scale_redline",
+   "producer": "R290",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_dep_observe",
+   "producer": "R290",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_obs_disposition",
+   "producer": "R292",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_members_basis",
+   "producer": "R293",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_round_closure",
+   "producer": "R298",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_meta_probe",
+   "producer": "R300",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_threshold_basis",
+   "producer": "R301",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_error_traverse",
+   "producer": "R302",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_user_actions",
+   "producer": "R303",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_disposition_matrix",
+   "producer": "R305",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_collision_selftest",
+   "producer": "R306",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_layout_hygiene",
+   "producer": "R45",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  }
+ ],
+ "meta": [
+  {
+   "id": "M1",
+   "title": "判据物理量须对齐缺陷物理量",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M2",
+   "title": "派生与创作显式分离",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M3",
+   "title": "反馈回流产生层",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M4",
+   "title": "边际人力趋零",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M5",
+   "title": "准入门槛",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M6",
+   "title": "fail-closed 不伪装",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M8",
+   "title": "双源必漂（同一物理量的两处声明须对账或共享）",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M9",
+   "title": "留人裁须收束（可复算判定函数须机制化）",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M10",
+   "title": "缺陷归并到载体层（不在实例层打补丁）",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M11",
+   "title": "载体/落点在场（有无落地才是判据）",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  },
+  {
+   "id": "M7",
+   "title": "PASS ≠ 完备",
+   "producer": "growth-ledger M条 / 元认知提炼",
+   "consumer": []
+  }
+ ],
+ "contradictions": [],
+ "hungry_pct": 0.0,
+ "hungry_disposition": {
+  "schema": 1,
+  "hungry": [],
+  "dispositions": {},
+  "unhandled": []
+ },
+ "src_hash": "1f6cea1112cf5518"
+}

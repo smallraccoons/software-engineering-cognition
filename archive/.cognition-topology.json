@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "role": "派生产物：由权威源重算，禁手改；手改下次 --build 即冲掉",
-  "source_hash": "07cc37a37cc0c21290143182502d76da616cf0a08758e5e3c2bf6eb5b975efc7",
+  "source_hash": "c49c6b14c6424675ded1055d241d62961b8d4ab539ed3c9992913d0a65402326",
   "sources": {
-    "archive/.criteria-index.json": "2d577442a4a7f820de9b8ccc1935feb2619da6b451a091503fd5bfedde2f54e6",
+    "archive/.criteria-index.json": "4ec726329bdf479cdf0d9f85f874ff43f7845720a7b2bfad0436b77172a98f47",
     "archive/.method-index.json": "6c39238d35c3b878967bfce63e8300987a4cd45fa2de7f7585a79275175a29ad",
-    "archive/.landing-map.json": "cb877f60f54e2f28636ba6dd2e065668969d1dc8846225d89fcfd9a25bd6207a",
-    "archive/.rulings.json": "20dd0e60f3532e88cdf60559064d10bceb61fc73cee322055fe1df857e69cb45",
-    "archive/governance/growth-ledger.md": "daef2cdf80a0a5343d09110d6f12378893dcdb1892723882010310bf3a780161",
-    "archive/governance/contradictions.md": "8d6eff756df4e2b0ee6677e11fae74ebb7c02f0b5d51f03f8aea87ef8338fe54",
+    "archive/.landing-map.json": "3e157bd9f2e27f128d3edd3b1a923694446487304de6e1ed2b0cd0350ec803cc",
+    "archive/.rulings.json": "6da16c63964c4ff1992614717b8b0225e5037d9ef071e6e332603e657122ca2d",
+    "archive/governance/growth-ledger.md": "67f077550087de0675ddd151d07c6d8a6d671b8f309b9730b819f842c12f8727",
+    "archive/governance/contradictions.md": "e9283801e5de07f333ef096c5f3f45f3f8b33ca342a2c9102a21b7f8301bf959",
     "archive/governance/task-queue.json": "77476305ee67bd63bafe0a5a111cc65e0572265a933f4d5bf6e9350deb58273c",
     "archive/governance/pr-22388-evidence.json": "b43271b813921de52b970ba509ebe2d0dafa70cbc1e70a752ed1f0d1f2578257"
   },
@@ -17,6 +17,16 @@
       "id": "anchor:0045db2ccb",
       "kind": "anchor",
       "text": "cmd: python scripts/landing_link.py --group"
+    },
+    {
+      "id": "anchor:03b1aca479",
+      "kind": "anchor",
+      "text": "check:check_mech_attribution"
+    },
+    {
+      "id": "anchor:0553aa4b22",
+      "kind": "anchor",
+      "text": "archive/.criteria-index.json:check_redemption"
     },
     {
       "id": "anchor:058d834ce2",
@@ -47,6 +57,11 @@
       "id": "anchor:12bf5695f8",
       "kind": "anchor",
       "text": "scripts/landing_link.py:def group_of("
+    },
+    {
+      "id": "anchor:1419cc4531",
+      "kind": "anchor",
+      "text": "archive/.rulings.json:RUL-021 —— 回退＝删除本条裁定，archive 触发重新判红。"
     },
     {
       "id": "anchor:2096801e5f",
@@ -274,6 +289,16 @@
       "text": "R239"
     },
     {
+      "id": "anchor:R44_MM_18_执行器_与_meta_gap_同格防-a93abe",
+      "kind": "anchor",
+      "text": "R44：MM-18 执行器；与 meta_gap 同格防跨格漂移"
+    },
+    {
+      "id": "anchor:R45_律语义真源是谓词结构非名词词表_与_check-aedfc1",
+      "kind": "anchor",
+      "text": "R45：律语义真源是谓词结构非名词词表；与 check_coordinate_authority 同族不同层"
+    },
+    {
       "id": "anchor:R51_R53_三轮缺陷的合并上游_律此前不是可寻址_可-8066d2",
       "kind": "anchor",
       "text": "R51-R53 三轮缺陷的合并上游：律此前不是可寻址/可判定/可校验的对象 ⇒ 74 条判据仅 1 条声明服务的方法论、539 条条目无此维度、迁移负例 0 条、5 条 A 律作用域全为枚举名单致反例无处落入。"
@@ -294,6 +319,106 @@
       "text": "author:R249"
     },
     {
+      "id": "anchor:author_R273-721cdb",
+      "kind": "anchor",
+      "text": "author:R273"
+    },
+    {
+      "id": "anchor:author_R276-c22b77",
+      "kind": "anchor",
+      "text": "author:R276"
+    },
+    {
+      "id": "anchor:author_R277-539823",
+      "kind": "anchor",
+      "text": "author:R277"
+    },
+    {
+      "id": "anchor:author_R278-a4054b",
+      "kind": "anchor",
+      "text": "author:R278"
+    },
+    {
+      "id": "anchor:author_R282-36833e",
+      "kind": "anchor",
+      "text": "author:R282"
+    },
+    {
+      "id": "anchor:author_R283-0cf1ed",
+      "kind": "anchor",
+      "text": "author:R283"
+    },
+    {
+      "id": "anchor:author_R284-ffe0e3",
+      "kind": "anchor",
+      "text": "author:R284"
+    },
+    {
+      "id": "anchor:author_R285-a5e5ae",
+      "kind": "anchor",
+      "text": "author:R285"
+    },
+    {
+      "id": "anchor:author_R288-648b6a",
+      "kind": "anchor",
+      "text": "author:R288"
+    },
+    {
+      "id": "anchor:author_R289-c3c1f7",
+      "kind": "anchor",
+      "text": "author:R289"
+    },
+    {
+      "id": "anchor:author_R290-4bd0b3",
+      "kind": "anchor",
+      "text": "author:R290"
+    },
+    {
+      "id": "anchor:author_R292-6e30cb",
+      "kind": "anchor",
+      "text": "author:R292"
+    },
+    {
+      "id": "anchor:author_R293-2343e8",
+      "kind": "anchor",
+      "text": "author:R293"
+    },
+    {
+      "id": "anchor:author_R298-057925",
+      "kind": "anchor",
+      "text": "author:R298"
+    },
+    {
+      "id": "anchor:author_R300-c81008",
+      "kind": "anchor",
+      "text": "author:R300"
+    },
+    {
+      "id": "anchor:author_R301-3ee895",
+      "kind": "anchor",
+      "text": "author:R301"
+    },
+    {
+      "id": "anchor:author_R302-2cd011",
+      "kind": "anchor",
+      "text": "author:R302"
+    },
+    {
+      "id": "anchor:author_R303-a37eae",
+      "kind": "anchor",
+      "text": "author:R303"
+    },
+    {
+      "id": "anchor:author_R305-82dd53",
+      "kind": "anchor",
+      "text": "author:R305"
+    },
+    {
+      "id": "anchor:author_R37_jr_entry_guard-4a36d5",
+      "kind": "anchor",
+      "text": "author:R37:jr-entry-guard"
+    },
+    {
       "id": "anchor:ba520b8809",
       "kind": "anchor",
       "text": "dist/npm-plugin/software-engineering-cognition/README.md:关于「认知 harness」的说明"
@@ -307,6 +432,11 @@
       "id": "anchor:bcb7ec8385",
       "kind": "anchor",
       "text": "check:check_specimens 出现 H5 判红而 H6 无新增的连续轮次"
+    },
+    {
+      "id": "anchor:c91ad05bce",
+      "kind": "anchor",
+      "text": "archive/.criteria-index.json:check_struct_alignment"
     },
     {
       "id": "anchor:d3a1af81ea",
@@ -354,6 +484,151 @@
       "text": "gate:absent"
     },
     {
+      "id": "anchor:gate_absent_R305_能力核验_无_erro-b51075",
+      "kind": "anchor",
+      "text": "gate:absent（R305 能力核验：无 errors 出口、无红判决、降体检位）"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-0eec2f",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_lattice"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-11fdd5",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_criterion_synth"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-1c0f48",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_threshold_basis"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-1fcb45",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_obs_disposition"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-3a5428",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_human_bandwidth"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-46f7d6",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_self_health"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-5f66a2",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_operator_mine"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-65f34c",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_meta_domain"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-66c87d",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_gate_sections"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-6954f0",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_remaining_work"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-6c4103",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_ast_op_sem"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-6f2be0",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_scale_redline"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-7a72f2",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_cognition_ablation"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-894591",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_error_traverse"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-8fb5ff",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_dimension_map"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-a889b3",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_members_basis"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-ac9f18",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_dep_observe"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-b1724c",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_user_actions"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-b4c1af",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_self_outputs"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-b93d32",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_round_closure"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-c0b426",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_counter_map"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-c6c108",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_disposition_matrix"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-cf7a18",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_meta_distill"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-d051c4",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_family_split"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-e065a5",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_joint_audit"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-e46ffe",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_cognition_metabolism"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-ed20a6",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_meta_probe"
+    },
+    {
+      "id": "anchor:gate_active_cognition_gate_c-fe250c",
+      "kind": "anchor",
+      "text": "gate:active:cognition_gate→check_cognition_graph"
+    },
+    {
       "id": "anchor:gate_active_cognition_gate_i-f847fc",
       "kind": "anchor",
       "text": "gate:active:cognition_gate→index_audit.check"
@@ -364,9 +639,19 @@
       "text": "gate:body"
     },
     {
+      "id": "anchor:gate_delegated-474b1c",
+      "kind": "anchor",
+      "text": "gate:delegated"
+    },
+    {
       "id": "anchor:gate_errors_extend_目标_cd_err-e89a43",
       "kind": "anchor",
       "text": "gate:errors.extend（目标 cd_err,cd_rows）"
+    },
+    {
+      "id": "anchor:gate_errors_extend_目标_esc_er-f176d9",
+      "kind": "anchor",
+      "text": "gate:errors.extend（目标 esc_err,esc_rows）"
     },
     {
       "id": "anchor:gate_errors_extend_目标_gen_er-994b7c",
@@ -407,6 +692,31 @@
       "id": "anchor:gate_errors_warnings_双出口-ffe379",
       "kind": "anchor",
       "text": "gate:errors+warnings 双出口"
+    },
+    {
+      "id": "anchor:gate_errors_warnings_双出口_cs-de6fa0",
+      "kind": "anchor",
+      "text": "gate:errors+warnings 双出口（cs_err,cs_warn,cs_rows）"
+    },
+    {
+      "id": "anchor:gate_gate_extend_err-fb5a54",
+      "kind": "anchor",
+      "text": "gate:gate:extend-err"
+    },
+    {
+      "id": "anchor:gate_warnings_extend_目标_e_ro-fb9597",
+      "kind": "anchor",
+      "text": "gate:warnings.extend（目标 _e,_rows,_w）（R236 纠正：函数体无 err 出口，模板双 extend 空转）"
+    },
+    {
+      "id": "anchor:gate_warnings_extend_目标_mn_e-1a7ef6",
+      "kind": "anchor",
+      "text": "gate:warnings.extend（目标 _mn_err,_mn_warn,_mn_rows）（R236 纠正：函数体无 err 出口，模板双 extend 空转）"
+    },
+    {
+      "id": "anchor:gate_warnings_extend_目标_msv-0d738f",
+      "kind": "anchor",
+      "text": "gate:warnings.extend（目标 _msv_e,_msv_w,_msv_r）"
     },
     {
       "id": "anchor:gate_warnings_extend_目标_rc_w-784ae6",
@@ -516,6 +826,12 @@
       "src": "manual"
     },
     {
+      "id": "cog:H-0177",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
       "id": "cog:H-0188",
       "kind": "cognition",
       "by": "R160",
@@ -528,10 +844,64 @@
       "src": "manual"
     },
     {
+      "id": "cog:H-0218",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0223",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
       "id": "cog:H-0225",
       "kind": "cognition",
       "by": "R160",
       "src": "manual"
+    },
+    {
+      "id": "cog:H-0236",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0261",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0263",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0295",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0304",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0312",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0349",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
     },
     {
       "id": "cog:H-0376",
@@ -540,10 +910,28 @@
       "src": "manual"
     },
     {
+      "id": "cog:H-0379",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0386",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
       "id": "cog:H-0400",
       "kind": "cognition",
       "by": "R160",
       "src": "manual"
+    },
+    {
+      "id": "cog:H-0402",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
     },
     {
       "id": "cog:H-0415",
@@ -552,10 +940,34 @@
       "src": "manual"
     },
     {
+      "id": "cog:H-0419",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0421",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0425",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
       "id": "cog:H-0456",
       "kind": "cognition",
       "by": "R160",
       "src": "manual"
+    },
+    {
+      "id": "cog:H-0477",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
     },
     {
       "id": "cog:H-0480",
@@ -582,6 +994,42 @@
       "src": "author_declared"
     },
     {
+      "id": "cog:H-0496",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0595",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0631",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0648",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0650",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
+      "id": "cog:H-0682",
+      "kind": "cognition",
+      "by": "R158",
+      "src": "rule_impl"
+    },
+    {
       "id": "contr:X1",
       "kind": "contradiction",
       "title": "\"宁可降级待判\" vs \"执行异常不得降级待判\""
@@ -605,6 +1053,11 @@
       "id": "contr:X15",
       "kind": "contradiction",
       "title": "R301 阶段 FAIL 处置：权威源文本 vs 唯一先例"
+    },
+    {
+      "id": "contr:X16",
+      "kind": "contradiction",
+      "title": "跨律共享手法词冲突：同一词在不同律签名落不同槽"
     },
     {
       "id": "contr:X2",
@@ -661,6 +1114,15 @@
       "cell": [
         "CRITERION",
         "CONTAIN"
+      ]
+    },
+    {
+      "id": "crit:check_ast_op_sem",
+      "kind": "criterion",
+      "desc": "R278 AST 算子语义：判据实现体行为签名（六关系承载计数）与 cell[1] 对账；不猜分类，只判承载痕迹；anomaly 报数",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
       ]
     },
     {
@@ -736,12 +1198,48 @@
       ]
     },
     {
+      "id": "crit:check_cognition_ablation",
+      "kind": "criterion",
+      "desc": "R277 认知消融：逐维度开关量承重（关系/对象/量子/机制族/算子/来源），空转维度报数（空族/dormant/量子空转）；不判红空转，判红清单陈旧",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_cognition_graph",
+      "kind": "criterion",
+      "desc": "R282 认知关系网：点→线→面——认知节点间可复算派生边（CO_CARRIED/SAME_FAMILY/SAME_CELL/LEXICAL）+中心度/社区/关键节点；孤立与无边报数",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
       "id": "crit:check_cognition_ledger",
       "kind": "criterion",
       "desc": "R137 认知台账体检位：三轨统一对象模型后的四判据（消费/期限/出口/跨轨）；只消费 cogledger 判定，已证伪项硬判红、未证明项 WARN",
       "cell": [
         "CRITERION",
         "CONTAIN"
+      ]
+    },
+    {
+      "id": "crit:check_cognition_metabolism",
+      "kind": "criterion",
+      "desc": "R284 认知代谢：生产者/消费者；hungry=无消费者的认知（饥饿/空转，报数不判红）；矛盾驱动生长",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_collision_selftest",
+      "kind": "criterion",
+      "desc": "R306 前沿对账自证体检位：跑 collision_scan.py --selftest，四组断言任一不过即判红（注入未报红/收据消费失效/前沿推进吞缺口/已注册误抓）——对账逻辑本身的回归可检测性（R166 同构：声称自证的机制须 gate 跑其 --selftest，rc!=0 判红）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
       ]
     },
     {
@@ -754,12 +1252,66 @@
       ]
     },
     {
+      "id": "crit:check_counter_map",
+      "kind": "criterion",
+      "desc": "R289 计数器归一：R 号 ↔ 第N轮 映射可复算（同号多段=append-only 非异主题）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_criterion_synth",
+      "kind": "criterion",
+      "desc": "R277 判据自动合成：枚举矩阵 (对象×关系×量子) 空位=判据合成候选（格缺/量子缺，增益=承载数×1-成本）；不判红候选，判红清单陈旧",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_dep_observe",
+      "kind": "criterion",
+      "desc": "R290 运行时数据依赖观测：dep_observe 用 audit hook 抓判据实读文件（补静态正则漏）；并入 specimens 受影响集",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_dimension_map",
+      "kind": "criterion",
+      "desc": "R283 维度地图：用户提出 5 维（权威）每维须有载体+闭环见证；我补候选标 by=assistant 待用户确认；机器不擅自归并用户维度",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_disposition_matrix",
+      "kind": "criterion",
+      "desc": "R305 四套处置体系矛盾消融体检：对象分层(告警/观测读数/错误类型/认知条目) + 同义 waived 统一 + 同名 obs 消歧",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
       "id": "crit:check_docnum",
       "kind": "criterion",
       "desc": "文档里的「当前状态读数」是否可回源：断言词+数字须带 @reading <只读命令> 或带时点的 @quote；区间与分数不在射程（它们是结构性事实，不随条数增长而腐）",
       "cell": [
         "ARTIFACT",
         "ALIGN"
+      ]
+    },
+    {
+      "id": "crit:check_error_traverse",
+      "kind": "criterion",
+      "desc": "R302 错误类型遍历：72 D 条→5 类错误类型→各类型有无 EXIT=1 防复发判据（制度性缺口）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
       ]
     },
     {
@@ -799,9 +1351,27 @@
       ]
     },
     {
+      "id": "crit:check_family_split",
+      "kind": "criterion",
+      "desc": "R285 家族上限出口（MM-01 的出口）：超限族给可复算分流候选（少数 cell 成员→移出；按 cell 找主导族→归族建议），不再报红后让人盲挪（认知黑洞）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
       "id": "crit:check_gap_injection_hard",
       "kind": "criterion",
       "desc": "R103 缺口驱动注入硬门禁：可执行行为判据=无缺口静默（R2 授权升格，fail-closed）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_gate_sections",
+      "kind": "criterion",
+      "desc": "R289 大文件分区导航：gate 函数归族地图新鲜（行号对得上）；不判行数、不硬拆",
       "cell": [
         "CRITERION",
         "JUDGE"
@@ -880,12 +1450,30 @@
       ]
     },
     {
+      "id": "crit:check_human_bandwidth",
+      "kind": "criterion",
+      "desc": "R289 人裁带宽：待裁/已裁比（>1 越线 WARN 提示降级；不自动降级）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
       "id": "crit:check_intake_carrier",
       "kind": "criterion",
       "desc": "R152 入口载体：harvest 判出的 DECIDED_FIELDS 必须随条目落盘；缺失=判定无载体，下游必重判（判据双源实测一致率34%）",
       "cell": [
         "LEDGER",
         "CONTAIN"
+      ]
+    },
+    {
+      "id": "crit:check_joint_audit",
+      "kind": "criterion",
+      "desc": "R277 联合审计：本仓×业界同构对照（references/58 吸收表），落点可解析性 + 口号（宣称无载体）报数；不判红边界，判红清单陈旧",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
       ]
     },
     {
@@ -922,6 +1510,15 @@
       "cell": [
         "CRITERION",
         "REFER"
+      ]
+    },
+    {
+      "id": "crit:check_lattice",
+      "kind": "criterion",
+      "desc": "R273 数学闭环三断言：CONV-1 收敛律（债务量 d 序列非增/平台/破裂）+ COMP-1 关系算子复合闭包（声明复合承载实例）+ L3-1 三值语义格（Kleene K3 ¬∧∨∀∃ 真值表 + 与 fail-closed 聚合一致）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
       ]
     },
     {
@@ -970,6 +1567,42 @@
       ]
     },
     {
+      "id": "crit:check_members_basis",
+      "kind": "criterion",
+      "desc": "R293 机制族成员依据（决策无依据核查）：有成员须 members_by；迁族须 member_moves from/to/why/by 齐",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_meta_distill",
+      "kind": "criterion",
+      "desc": "R282 元认知提炼：从 M 迁移律提炼重复出现的同构模式，对账 M1-M7 覆盖→候选元认知；候选报数，不自动升格",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_meta_domain",
+      "kind": "criterion",
+      "desc": "R284 多域元认知产出均匀性：各域（标书/游戏/交通…）按语料形态（律式/教训式）提候选元认知，盲区报数；元机制不只面向软件域",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_meta_probe",
+      "kind": "criterion",
+      "desc": "R300 三类问题（级联/记错/后靠）批量探针体检：后靠=JR未收敛未进remaining；记错=强推测断言数",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
       "id": "crit:check_metacognitions",
       "kind": "criterion",
       "desc": "元认知声明在场",
@@ -1009,6 +1642,33 @@
       "id": "crit:check_neg_forms",
       "kind": "criterion",
       "desc": "会判红的判据能否说出「什么输入会让它红」：红形态由判据体的守卫派生（if 条件 / 集合非空 / 推导式产出 / 委托透传），清单与源码同源（src_hash）；陈旧即红",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_obs_disposition",
+      "kind": "criterion",
+      "desc": "R292 观测处置册：观测读数须有 owner/class/due（否则只增不减=空转）；未入册/逾期 WARN",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_operator_adopt",
+      "kind": "criterion",
+      "desc": "R277 算子自动命名+登记：高承载复合算子候选自动命名为结构坐标 R1∘R2（机检命名规范），登记入 operators.composite 并由 COMP-1 认领检验；高承载未声明复合悬置 >0 = 未收束",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_operator_mine",
+      "kind": "criterion",
+      "desc": "R276 算子自动挖掘：从判据语料（cell[1] 主关系 + 语料线索次关系）归纳复合算子候选（支持≥3 且未声明）；dormant 关系观测；不判红候选(人裁输入)，判红清单陈旧",
       "cell": [
         "CRITERION",
         "JUDGE"
@@ -1060,6 +1720,15 @@
       ]
     },
     {
+      "id": "crit:check_remaining_work",
+      "kind": "criterion",
+      "desc": "R289 剩余工作台账：三源聚合（JR 未收敛 / task-queue / C-todo）；陈旧 ERROR，open 报数",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
       "id": "crit:check_retirement_edges",
       "kind": "criterion",
       "desc": "R57 退役边独立检测：三条件结构与候选可查，真伪仍 R2",
@@ -1087,12 +1756,30 @@
       ]
     },
     {
+      "id": "crit:check_round_closure",
+      "kind": "criterion",
+      "desc": "R298 四步闭环体检：近20轮每轮是否「改产生层→补判据→重派生→同样本复验」四步齐（缺步=无 born_from 新判据）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
       "id": "crit:check_rulings",
       "kind": "criterion",
       "desc": "治理裁定是否具备「可解析回退 / 可观测失效条件 / 期限 / 可复算依据锚」四要素，且同一对象至多一条 active；pending（显式未决）须带裁定人与期限，到期即红",
       "cell": [
         "CRITERION",
         "CONTAIN"
+      ]
+    },
+    {
+      "id": "crit:check_scale_redline",
+      "kind": "criterion",
+      "desc": "R290 规模红线：单文件行数上限（软 1500/硬 3000）+ XFAIL 白名单（游戏域 R359 先例：超限入白名单不阻断，拆一项移一项自动转正）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
       ]
     },
     {
@@ -1117,6 +1804,24 @@
       "id": "crit:check_self_awareness",
       "kind": "criterion",
       "desc": "R100 自觉性取证体检位：S0-S3 证据链+AΩ纠正频率读数（WARN；档位裁定属 R2）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_self_health",
+      "kind": "criterion",
+      "desc": "R285 自身健康视图：联合世界知识 10 维（正确性/一致性/覆盖/新鲜度/吞吐/耦合/代谢/追溯/分离/复现）聚合，ok/warn/crit/unknown 报数；缺维诚实报",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_self_outputs",
+      "kind": "criterion",
+      "desc": "R288 SELF_OUTPUTS 对账：stores 里 role=derived 的 archive 根 json 须排除出 impl_hash（否则重扫即 specimens 失配）；derived 未排除→ERROR",
       "cell": [
         "CRITERION",
         "JUDGE"
@@ -1213,6 +1918,15 @@
       ]
     },
     {
+      "id": "crit:check_threshold_basis",
+      "kind": "criterion",
+      "desc": "R301 阈值依据体检：scripts 顶层常量有无「依据」注释（无依据=拍数候选，FAMILY_CAP=12 的泛化）",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
       "id": "crit:check_trajectory",
       "kind": "criterion",
       "desc": "R154 轨迹判据：读历史序列判方向（同host同sig才可比；n<3或跨尺子只报UNPROVEN，禁报UP）",
@@ -1234,6 +1948,15 @@
       "id": "crit:check_trigger_receipt",
       "kind": "criterion",
       "desc": "造前查凭据：自报本轮的条目须带 pre_use 且凭据可重放复算（对不上＝事后补写）；verdict=reuse 时命中族名须写进条目（查了不用＝白查）。同族：软引用解耦的可解析性。",
+      "cell": [
+        "CRITERION",
+        "JUDGE"
+      ]
+    },
+    {
+      "id": "crit:check_user_actions",
+      "kind": "criterion",
+      "desc": "R303 用户待办账本体检：『留给你的』收口机制（open 未处置 WARN / 逾期 EXIT=1）",
       "cell": [
         "CRITERION",
         "JUDGE"
@@ -1384,6 +2107,15 @@
       ]
     },
     {
+      "id": "crit:ledger_append.py#check_jr_blocks",
+      "kind": "criterion",
+      "desc": "JR 写入口三问齐全性：委托 cognition_gate.check_joint_reviews 校验 JR 块的螺旋判定/收敛判定/三问标记，缺 token 拒写（产生处判定，零判据双源）",
+      "cell": [
+        "LEDGER",
+        "COVER"
+      ]
+    },
+    {
       "id": "crit:ledger_append.py#check_numbers",
       "kind": "criterion",
       "desc": "外键校验：台账里声称的编号/计数须能对到明细，可补取号",
@@ -1399,6 +2131,24 @@
       "cell": [
         "LEDGER",
         "CONTAIN"
+      ]
+    },
+    {
+      "id": "crit:meta_gap.py#check_meta_gap",
+      "kind": "criterion",
+      "desc": "把发现缺失机制从顿悟变成可复算扫描：历史真值认知词召回不到报WARN，判别力退化报ERROR",
+      "cell": [
+        "CRITERION",
+        "REFER"
+      ]
+    },
+    {
+      "id": "crit:meta_survey.py#check_meta_survey",
+      "kind": "criterion",
+      "desc": "元机制普查地图新鲜度 + 0-member 族观测（从实体派生，非手写）",
+      "cell": [
+        "CRITERION",
+        "REFER"
       ]
     },
     {
@@ -1429,6 +2179,33 @@
       ]
     },
     {
+      "id": "crit:redemption_integrity.py#check_redemption",
+      "kind": "criterion",
+      "desc": "兑现完整性三判据：承诺币种vs兑付(rule/sample)、waive裁定引用权威存在性、锚点语义承载(批量套锚点)",
+      "cell": [
+        "LEDGER",
+        "COVER"
+      ]
+    },
+    {
+      "id": "crit:semantic_alignment.py#check_coordinate_authority",
+      "kind": "criterion",
+      "desc": "坐标口径权威源体检：归一化规则出处/律射程/预算与元机制载体三件套，缺一即 fail-closed",
+      "cell": [
+        "CRITERION",
+        "REFER"
+      ]
+    },
+    {
+      "id": "crit:semantic_alignment.py#check_struct_alignment",
+      "kind": "criterion",
+      "desc": "律的可判否三问结构判据：n_q>=2 且至少一个判别词命中，O 槽在换域时豁免",
+      "cell": [
+        "CRITERION",
+        "ALIGN"
+      ]
+    },
+    {
       "id": "crit:target_audit.py#check_target_contract",
       "kind": "criterion",
       "desc": "交付契约双向对账：声明→存在、存在→声明",
@@ -1451,6 +2228,10 @@
       "kind": "file"
     },
     {
+      "id": "file:.rules.json",
+      "kind": "file"
+    },
+    {
       "id": "file:.workbuddy/md2docx_probe.py",
       "kind": "file"
     },
@@ -1463,11 +2244,19 @@
       "kind": "file"
     },
     {
+      "id": "file:R166 同构（check_mcp_dispatch/check_verdict 同族）",
+      "kind": "file"
+    },
+    {
       "id": "file:SKILL.md",
       "kind": "file"
     },
     {
       "id": "file:_adjudicate_baseline.py",
+      "kind": "file"
+    },
+    {
+      "id": "file:archive/.law-semantic-map.json",
       "kind": "file"
     },
     {
@@ -1731,6 +2520,251 @@
       "round": "251"
     },
     {
+      "id": "growth:C-221",
+      "kind": "growth",
+      "round": "252"
+    },
+    {
+      "id": "growth:C-222",
+      "kind": "growth",
+      "round": "253"
+    },
+    {
+      "id": "growth:C-223",
+      "kind": "growth",
+      "round": "254"
+    },
+    {
+      "id": "growth:C-225",
+      "kind": "growth",
+      "round": "256"
+    },
+    {
+      "id": "growth:C-227",
+      "kind": "growth",
+      "round": "258"
+    },
+    {
+      "id": "growth:C-229",
+      "kind": "growth",
+      "round": "260"
+    },
+    {
+      "id": "growth:C-230",
+      "kind": "growth",
+      "round": "261"
+    },
+    {
+      "id": "growth:C-231",
+      "kind": "growth",
+      "round": "262"
+    },
+    {
+      "id": "growth:C-232",
+      "kind": "growth",
+      "round": "264"
+    },
+    {
+      "id": "growth:C-233",
+      "kind": "growth",
+      "round": "266"
+    },
+    {
+      "id": "growth:C-234",
+      "kind": "growth",
+      "round": "267"
+    },
+    {
+      "id": "growth:C-235",
+      "kind": "growth",
+      "round": "268"
+    },
+    {
+      "id": "growth:C-236",
+      "kind": "growth",
+      "round": "269"
+    },
+    {
+      "id": "growth:C-237",
+      "kind": "growth",
+      "round": "270"
+    },
+    {
+      "id": "growth:C-238",
+      "kind": "growth",
+      "round": "271"
+    },
+    {
+      "id": "growth:C-239",
+      "kind": "growth",
+      "round": "272"
+    },
+    {
+      "id": "growth:C-241",
+      "kind": "growth",
+      "round": "273"
+    },
+    {
+      "id": "growth:C-242",
+      "kind": "growth",
+      "round": "274"
+    },
+    {
+      "id": "growth:C-243",
+      "kind": "growth",
+      "round": "275"
+    },
+    {
+      "id": "growth:C-244",
+      "kind": "growth",
+      "round": "276"
+    },
+    {
+      "id": "growth:C-245",
+      "kind": "growth",
+      "round": "277"
+    },
+    {
+      "id": "growth:C-246",
+      "kind": "growth",
+      "round": "278"
+    },
+    {
+      "id": "growth:C-247",
+      "kind": "growth",
+      "round": "281"
+    },
+    {
+      "id": "growth:C-248",
+      "kind": "growth",
+      "round": "282"
+    },
+    {
+      "id": "growth:C-249",
+      "kind": "growth",
+      "round": "283"
+    },
+    {
+      "id": "growth:C-250",
+      "kind": "growth",
+      "round": "284"
+    },
+    {
+      "id": "growth:C-251",
+      "kind": "growth",
+      "round": "285"
+    },
+    {
+      "id": "growth:C-252",
+      "kind": "growth",
+      "round": "286"
+    },
+    {
+      "id": "growth:C-253",
+      "kind": "growth",
+      "round": "287"
+    },
+    {
+      "id": "growth:C-254",
+      "kind": "growth",
+      "round": "288"
+    },
+    {
+      "id": "growth:C-255",
+      "kind": "growth",
+      "round": "289"
+    },
+    {
+      "id": "growth:C-256",
+      "kind": "growth",
+      "round": "290"
+    },
+    {
+      "id": "growth:C-257",
+      "kind": "growth",
+      "round": "291"
+    },
+    {
+      "id": "growth:C-258",
+      "kind": "growth",
+      "round": "292"
+    },
+    {
+      "id": "growth:C-259",
+      "kind": "growth",
+      "round": "293"
+    },
+    {
+      "id": "growth:C-260",
+      "kind": "growth",
+      "round": "294"
+    },
+    {
+      "id": "growth:C-261",
+      "kind": "growth",
+      "round": "295"
+    },
+    {
+      "id": "growth:C-262",
+      "kind": "growth",
+      "round": "296"
+    },
+    {
+      "id": "growth:C-263",
+      "kind": "growth",
+      "round": "297"
+    },
+    {
+      "id": "growth:C-264",
+      "kind": "growth",
+      "round": "298"
+    },
+    {
+      "id": "growth:C-265",
+      "kind": "growth",
+      "round": "299"
+    },
+    {
+      "id": "growth:C-266",
+      "kind": "growth",
+      "round": "300"
+    },
+    {
+      "id": "growth:C-267",
+      "kind": "growth",
+      "round": "301"
+    },
+    {
+      "id": "growth:C-268",
+      "kind": "growth",
+      "round": "302"
+    },
+    {
+      "id": "growth:C-269",
+      "kind": "growth",
+      "round": "303"
+    },
+    {
+      "id": "growth:C-270",
+      "kind": "growth",
+      "round": "304"
+    },
+    {
+      "id": "growth:C-271",
+      "kind": "growth",
+      "round": "305"
+    },
+    {
+      "id": "growth:C-272",
+      "kind": "growth",
+      "round": "306"
+    },
+    {
+      "id": "growth:C-273",
+      "kind": "growth",
+      "round": "307"
+    },
+    {
       "id": "growth:D-03",
       "kind": "growth",
       "inferred": true
@@ -1891,6 +2925,256 @@
       "round": "251"
     },
     {
+      "id": "growth:D-147",
+      "kind": "growth",
+      "round": "252"
+    },
+    {
+      "id": "growth:D-148",
+      "kind": "growth",
+      "round": "253"
+    },
+    {
+      "id": "growth:D-149",
+      "kind": "growth",
+      "round": "254"
+    },
+    {
+      "id": "growth:D-151",
+      "kind": "growth",
+      "round": "256"
+    },
+    {
+      "id": "growth:D-153",
+      "kind": "growth",
+      "round": "258"
+    },
+    {
+      "id": "growth:D-155",
+      "kind": "growth",
+      "round": "260"
+    },
+    {
+      "id": "growth:D-156",
+      "kind": "growth",
+      "round": "261"
+    },
+    {
+      "id": "growth:D-157",
+      "kind": "growth",
+      "round": "262"
+    },
+    {
+      "id": "growth:D-158",
+      "kind": "growth",
+      "round": "264"
+    },
+    {
+      "id": "growth:D-159",
+      "kind": "growth",
+      "round": "266"
+    },
+    {
+      "id": "growth:D-160",
+      "kind": "growth",
+      "round": "267"
+    },
+    {
+      "id": "growth:D-161",
+      "kind": "growth",
+      "round": "268"
+    },
+    {
+      "id": "growth:D-162",
+      "kind": "growth",
+      "round": "269"
+    },
+    {
+      "id": "growth:D-163",
+      "kind": "growth",
+      "round": "270"
+    },
+    {
+      "id": "growth:D-164",
+      "kind": "growth",
+      "round": "271"
+    },
+    {
+      "id": "growth:D-165",
+      "kind": "growth",
+      "round": "272"
+    },
+    {
+      "id": "growth:D-167",
+      "kind": "growth",
+      "round": "273"
+    },
+    {
+      "id": "growth:D-168",
+      "kind": "growth",
+      "round": "274"
+    },
+    {
+      "id": "growth:D-169",
+      "kind": "growth",
+      "round": "275"
+    },
+    {
+      "id": "growth:D-170",
+      "kind": "growth",
+      "round": "276"
+    },
+    {
+      "id": "growth:D-171",
+      "kind": "growth",
+      "round": "277"
+    },
+    {
+      "id": "growth:D-172",
+      "kind": "growth",
+      "round": "278"
+    },
+    {
+      "id": "growth:D-173",
+      "kind": "growth",
+      "round": "281"
+    },
+    {
+      "id": "growth:D-174",
+      "kind": "growth",
+      "round": "282"
+    },
+    {
+      "id": "growth:D-175",
+      "kind": "growth",
+      "round": "283"
+    },
+    {
+      "id": "growth:D-176",
+      "kind": "growth",
+      "round": "284"
+    },
+    {
+      "id": "growth:D-177",
+      "kind": "growth",
+      "round": "285"
+    },
+    {
+      "id": "growth:D-178",
+      "kind": "growth",
+      "round": "286"
+    },
+    {
+      "id": "growth:D-179",
+      "kind": "growth",
+      "round": "287"
+    },
+    {
+      "id": "growth:D-180",
+      "kind": "growth",
+      "round": "288"
+    },
+    {
+      "id": "growth:D-181",
+      "kind": "growth",
+      "round": "289"
+    },
+    {
+      "id": "growth:D-182",
+      "kind": "growth",
+      "round": "290"
+    },
+    {
+      "id": "growth:D-183",
+      "kind": "growth",
+      "round": "291"
+    },
+    {
+      "id": "growth:D-184",
+      "kind": "growth",
+      "round": "292"
+    },
+    {
+      "id": "growth:D-185",
+      "kind": "growth",
+      "round": "293"
+    },
+    {
+      "id": "growth:D-186",
+      "kind": "growth",
+      "round": "294"
+    },
+    {
+      "id": "growth:D-187",
+      "kind": "growth",
+      "round": "295"
+    },
+    {
+      "id": "growth:D-188",
+      "kind": "growth",
+      "round": "296"
+    },
+    {
+      "id": "growth:D-189",
+      "kind": "growth",
+      "round": "297"
+    },
+    {
+      "id": "growth:D-190",
+      "kind": "growth",
+      "round": "298"
+    },
+    {
+      "id": "growth:D-191",
+      "kind": "growth",
+      "round": "299"
+    },
+    {
+      "id": "growth:D-192",
+      "kind": "growth",
+      "round": "300"
+    },
+    {
+      "id": "growth:D-193",
+      "kind": "growth",
+      "round": "301"
+    },
+    {
+      "id": "growth:D-194",
+      "kind": "growth",
+      "round": "302"
+    },
+    {
+      "id": "growth:D-195",
+      "kind": "growth",
+      "round": "303"
+    },
+    {
+      "id": "growth:D-196",
+      "kind": "growth",
+      "round": "304"
+    },
+    {
+      "id": "growth:D-197",
+      "kind": "growth",
+      "round": "305"
+    },
+    {
+      "id": "growth:D-198",
+      "kind": "growth",
+      "round": "306"
+    },
+    {
+      "id": "growth:D-199",
+      "kind": "growth",
+      "round": "306"
+    },
+    {
+      "id": "growth:D-200",
+      "kind": "growth",
+      "round": "307"
+    },
+    {
       "id": "growth:M-124",
       "kind": "growth",
       "round": "216"
@@ -2044,6 +3328,241 @@
       "id": "growth:M-160",
       "kind": "growth",
       "round": "251"
+    },
+    {
+      "id": "growth:M-161",
+      "kind": "growth",
+      "round": "254"
+    },
+    {
+      "id": "growth:M-163",
+      "kind": "growth",
+      "round": "256"
+    },
+    {
+      "id": "growth:M-165",
+      "kind": "growth",
+      "round": "258"
+    },
+    {
+      "id": "growth:M-167",
+      "kind": "growth",
+      "round": "260"
+    },
+    {
+      "id": "growth:M-168",
+      "kind": "growth",
+      "round": "261"
+    },
+    {
+      "id": "growth:M-169",
+      "kind": "growth",
+      "round": "262"
+    },
+    {
+      "id": "growth:M-170",
+      "kind": "growth",
+      "round": "264"
+    },
+    {
+      "id": "growth:M-171",
+      "kind": "growth",
+      "round": "266"
+    },
+    {
+      "id": "growth:M-172",
+      "kind": "growth",
+      "round": "267"
+    },
+    {
+      "id": "growth:M-173",
+      "kind": "growth",
+      "round": "268"
+    },
+    {
+      "id": "growth:M-174",
+      "kind": "growth",
+      "round": "269"
+    },
+    {
+      "id": "growth:M-175",
+      "kind": "growth",
+      "round": "270"
+    },
+    {
+      "id": "growth:M-176",
+      "kind": "growth",
+      "round": "271"
+    },
+    {
+      "id": "growth:M-177",
+      "kind": "growth",
+      "round": "272"
+    },
+    {
+      "id": "growth:M-179",
+      "kind": "growth",
+      "round": "273"
+    },
+    {
+      "id": "growth:M-180",
+      "kind": "growth",
+      "round": "274"
+    },
+    {
+      "id": "growth:M-181",
+      "kind": "growth",
+      "round": "275"
+    },
+    {
+      "id": "growth:M-182",
+      "kind": "growth",
+      "round": "276"
+    },
+    {
+      "id": "growth:M-183",
+      "kind": "growth",
+      "round": "277"
+    },
+    {
+      "id": "growth:M-184",
+      "kind": "growth",
+      "round": "278"
+    },
+    {
+      "id": "growth:M-185",
+      "kind": "growth",
+      "round": "281"
+    },
+    {
+      "id": "growth:M-186",
+      "kind": "growth",
+      "round": "282"
+    },
+    {
+      "id": "growth:M-187",
+      "kind": "growth",
+      "round": "283"
+    },
+    {
+      "id": "growth:M-188",
+      "kind": "growth",
+      "round": "284"
+    },
+    {
+      "id": "growth:M-189",
+      "kind": "growth",
+      "round": "285"
+    },
+    {
+      "id": "growth:M-190",
+      "kind": "growth",
+      "round": "286"
+    },
+    {
+      "id": "growth:M-191",
+      "kind": "growth",
+      "round": "287"
+    },
+    {
+      "id": "growth:M-192",
+      "kind": "growth",
+      "round": "288"
+    },
+    {
+      "id": "growth:M-193",
+      "kind": "growth",
+      "round": "289"
+    },
+    {
+      "id": "growth:M-194",
+      "kind": "growth",
+      "round": "290"
+    },
+    {
+      "id": "growth:M-195",
+      "kind": "growth",
+      "round": "291"
+    },
+    {
+      "id": "growth:M-196",
+      "kind": "growth",
+      "round": "292"
+    },
+    {
+      "id": "growth:M-197",
+      "kind": "growth",
+      "round": "293"
+    },
+    {
+      "id": "growth:M-198",
+      "kind": "growth",
+      "round": "294"
+    },
+    {
+      "id": "growth:M-199",
+      "kind": "growth",
+      "round": "295"
+    },
+    {
+      "id": "growth:M-200",
+      "kind": "growth",
+      "round": "296"
+    },
+    {
+      "id": "growth:M-201",
+      "kind": "growth",
+      "round": "297"
+    },
+    {
+      "id": "growth:M-202",
+      "kind": "growth",
+      "round": "298"
+    },
+    {
+      "id": "growth:M-203",
+      "kind": "growth",
+      "round": "299"
+    },
+    {
+      "id": "growth:M-204",
+      "kind": "growth",
+      "round": "300"
+    },
+    {
+      "id": "growth:M-205",
+      "kind": "growth",
+      "round": "301"
+    },
+    {
+      "id": "growth:M-206",
+      "kind": "growth",
+      "round": "302"
+    },
+    {
+      "id": "growth:M-207",
+      "kind": "growth",
+      "round": "303"
+    },
+    {
+      "id": "growth:M-208",
+      "kind": "growth",
+      "round": "304"
+    },
+    {
+      "id": "growth:M-209",
+      "kind": "growth",
+      "round": "305"
+    },
+    {
+      "id": "growth:M-210",
+      "kind": "growth",
+      "round": "306"
+    },
+    {
+      "id": "growth:M-211",
+      "kind": "growth",
+      "round": "307"
     },
     {
       "id": "growth:N-203",
@@ -2209,6 +3728,246 @@
       "id": "growth:N-239",
       "kind": "growth",
       "round": "251"
+    },
+    {
+      "id": "growth:N-240",
+      "kind": "growth",
+      "round": "252"
+    },
+    {
+      "id": "growth:N-241",
+      "kind": "growth",
+      "round": "254"
+    },
+    {
+      "id": "growth:N-243",
+      "kind": "growth",
+      "round": "256"
+    },
+    {
+      "id": "growth:N-245",
+      "kind": "growth",
+      "round": "258"
+    },
+    {
+      "id": "growth:N-247",
+      "kind": "growth",
+      "round": "260"
+    },
+    {
+      "id": "growth:N-248",
+      "kind": "growth",
+      "round": "261"
+    },
+    {
+      "id": "growth:N-249",
+      "kind": "growth",
+      "round": "262"
+    },
+    {
+      "id": "growth:N-250",
+      "kind": "growth",
+      "round": "264"
+    },
+    {
+      "id": "growth:N-251",
+      "kind": "growth",
+      "round": "266"
+    },
+    {
+      "id": "growth:N-252",
+      "kind": "growth",
+      "round": "267"
+    },
+    {
+      "id": "growth:N-253",
+      "kind": "growth",
+      "round": "268"
+    },
+    {
+      "id": "growth:N-254",
+      "kind": "growth",
+      "round": "269"
+    },
+    {
+      "id": "growth:N-255",
+      "kind": "growth",
+      "round": "270"
+    },
+    {
+      "id": "growth:N-256",
+      "kind": "growth",
+      "round": "271"
+    },
+    {
+      "id": "growth:N-257",
+      "kind": "growth",
+      "round": "272"
+    },
+    {
+      "id": "growth:N-260",
+      "kind": "growth",
+      "round": "273"
+    },
+    {
+      "id": "growth:N-261",
+      "kind": "growth",
+      "round": "274"
+    },
+    {
+      "id": "growth:N-262",
+      "kind": "growth",
+      "round": "275"
+    },
+    {
+      "id": "growth:N-263",
+      "kind": "growth",
+      "round": "276"
+    },
+    {
+      "id": "growth:N-264",
+      "kind": "growth",
+      "round": "277"
+    },
+    {
+      "id": "growth:N-265",
+      "kind": "growth",
+      "round": "278"
+    },
+    {
+      "id": "growth:N-266",
+      "kind": "growth",
+      "round": "281"
+    },
+    {
+      "id": "growth:N-267",
+      "kind": "growth",
+      "round": "282"
+    },
+    {
+      "id": "growth:N-268",
+      "kind": "growth",
+      "round": "283"
+    },
+    {
+      "id": "growth:N-269",
+      "kind": "growth",
+      "round": "284"
+    },
+    {
+      "id": "growth:N-270",
+      "kind": "growth",
+      "round": "285"
+    },
+    {
+      "id": "growth:N-271",
+      "kind": "growth",
+      "round": "286"
+    },
+    {
+      "id": "growth:N-272",
+      "kind": "growth",
+      "round": "287"
+    },
+    {
+      "id": "growth:N-273",
+      "kind": "growth",
+      "round": "288"
+    },
+    {
+      "id": "growth:N-274",
+      "kind": "growth",
+      "round": "289"
+    },
+    {
+      "id": "growth:N-275",
+      "kind": "growth",
+      "round": "290"
+    },
+    {
+      "id": "growth:N-276",
+      "kind": "growth",
+      "round": "291"
+    },
+    {
+      "id": "growth:N-277",
+      "kind": "growth",
+      "round": "292"
+    },
+    {
+      "id": "growth:N-278",
+      "kind": "growth",
+      "round": "293"
+    },
+    {
+      "id": "growth:N-279",
+      "kind": "growth",
+      "round": "294"
+    },
+    {
+      "id": "growth:N-280",
+      "kind": "growth",
+      "round": "295"
+    },
+    {
+      "id": "growth:N-281",
+      "kind": "growth",
+      "round": "296"
+    },
+    {
+      "id": "growth:N-282",
+      "kind": "growth",
+      "round": "297"
+    },
+    {
+      "id": "growth:N-283",
+      "kind": "growth",
+      "round": "298"
+    },
+    {
+      "id": "growth:N-284",
+      "kind": "growth",
+      "round": "299"
+    },
+    {
+      "id": "growth:N-285",
+      "kind": "growth",
+      "round": "300"
+    },
+    {
+      "id": "growth:N-286",
+      "kind": "growth",
+      "round": "301"
+    },
+    {
+      "id": "growth:N-287",
+      "kind": "growth",
+      "round": "302"
+    },
+    {
+      "id": "growth:N-288",
+      "kind": "growth",
+      "round": "303"
+    },
+    {
+      "id": "growth:N-289",
+      "kind": "growth",
+      "round": "304"
+    },
+    {
+      "id": "growth:N-290",
+      "kind": "growth",
+      "round": "305"
+    },
+    {
+      "id": "growth:N-291",
+      "kind": "growth",
+      "round": "306"
+    },
+    {
+      "id": "growth:N-292",
+      "kind": "growth",
+      "round": "307"
     },
     {
       "id": "growth:R-178",
@@ -2386,6 +4145,241 @@
       "round": "251"
     },
     {
+      "id": "growth:R-226",
+      "kind": "growth",
+      "round": "252"
+    },
+    {
+      "id": "growth:R-227",
+      "kind": "growth",
+      "round": "253"
+    },
+    {
+      "id": "growth:R-228",
+      "kind": "growth",
+      "round": "254"
+    },
+    {
+      "id": "growth:R-230",
+      "kind": "growth",
+      "round": "256"
+    },
+    {
+      "id": "growth:R-232",
+      "kind": "growth",
+      "round": "258"
+    },
+    {
+      "id": "growth:R-234",
+      "kind": "growth",
+      "round": "260"
+    },
+    {
+      "id": "growth:R-235",
+      "kind": "growth",
+      "round": "261"
+    },
+    {
+      "id": "growth:R-242",
+      "kind": "growth",
+      "round": "266"
+    },
+    {
+      "id": "growth:R-243",
+      "kind": "growth",
+      "round": "267"
+    },
+    {
+      "id": "growth:R-244",
+      "kind": "growth",
+      "round": "268"
+    },
+    {
+      "id": "growth:R-245",
+      "kind": "growth",
+      "round": "269"
+    },
+    {
+      "id": "growth:R-246",
+      "kind": "growth",
+      "round": "270"
+    },
+    {
+      "id": "growth:R-247",
+      "kind": "growth",
+      "round": "271"
+    },
+    {
+      "id": "growth:R-248",
+      "kind": "growth",
+      "round": "272"
+    },
+    {
+      "id": "growth:R-250",
+      "kind": "growth",
+      "round": "273"
+    },
+    {
+      "id": "growth:R-251",
+      "kind": "growth",
+      "round": "274"
+    },
+    {
+      "id": "growth:R-252",
+      "kind": "growth",
+      "round": "275"
+    },
+    {
+      "id": "growth:R-253",
+      "kind": "growth",
+      "round": "276"
+    },
+    {
+      "id": "growth:R-254",
+      "kind": "growth",
+      "round": "277"
+    },
+    {
+      "id": "growth:R-255",
+      "kind": "growth",
+      "round": "278"
+    },
+    {
+      "id": "growth:R-256",
+      "kind": "growth",
+      "round": "281"
+    },
+    {
+      "id": "growth:R-257",
+      "kind": "growth",
+      "round": "282"
+    },
+    {
+      "id": "growth:R-258",
+      "kind": "growth",
+      "round": "283"
+    },
+    {
+      "id": "growth:R-259",
+      "kind": "growth",
+      "round": "284"
+    },
+    {
+      "id": "growth:R-260",
+      "kind": "growth",
+      "round": "285"
+    },
+    {
+      "id": "growth:R-261",
+      "kind": "growth",
+      "round": "286"
+    },
+    {
+      "id": "growth:R-262",
+      "kind": "growth",
+      "round": "287"
+    },
+    {
+      "id": "growth:R-263",
+      "kind": "growth",
+      "round": "288"
+    },
+    {
+      "id": "growth:R-264",
+      "kind": "growth",
+      "round": "289"
+    },
+    {
+      "id": "growth:R-265",
+      "kind": "growth",
+      "round": "290"
+    },
+    {
+      "id": "growth:R-266",
+      "kind": "growth",
+      "round": "291"
+    },
+    {
+      "id": "growth:R-267",
+      "kind": "growth",
+      "round": "292"
+    },
+    {
+      "id": "growth:R-268",
+      "kind": "growth",
+      "round": "293"
+    },
+    {
+      "id": "growth:R-269",
+      "kind": "growth",
+      "round": "294"
+    },
+    {
+      "id": "growth:R-270",
+      "kind": "growth",
+      "round": "295"
+    },
+    {
+      "id": "growth:R-271",
+      "kind": "growth",
+      "round": "296"
+    },
+    {
+      "id": "growth:R-272",
+      "kind": "growth",
+      "round": "297"
+    },
+    {
+      "id": "growth:R-273",
+      "kind": "growth",
+      "round": "298"
+    },
+    {
+      "id": "growth:R-274",
+      "kind": "growth",
+      "round": "299"
+    },
+    {
+      "id": "growth:R-275",
+      "kind": "growth",
+      "round": "300"
+    },
+    {
+      "id": "growth:R-276",
+      "kind": "growth",
+      "round": "301"
+    },
+    {
+      "id": "growth:R-277",
+      "kind": "growth",
+      "round": "302"
+    },
+    {
+      "id": "growth:R-278",
+      "kind": "growth",
+      "round": "303"
+    },
+    {
+      "id": "growth:R-279",
+      "kind": "growth",
+      "round": "304"
+    },
+    {
+      "id": "growth:R-280",
+      "kind": "growth",
+      "round": "305"
+    },
+    {
+      "id": "growth:R-281",
+      "kind": "growth",
+      "round": "306"
+    },
+    {
+      "id": "growth:R-282",
+      "kind": "growth",
+      "round": "307"
+    },
+    {
       "id": "meth:A1",
       "kind": "method",
       "anchor": "references/28-通用认知律.md#A1",
@@ -2480,6 +4474,18 @@
       "kind": "method",
       "anchor": "references/52-方法论loop与写作逻辑链.md#二、写作逻辑链",
       "detection": null
+    },
+    {
+      "id": "obj:MA.orphan.redemption_integrity.py#check_redemption",
+      "kind": "object"
+    },
+    {
+      "id": "obj:MA.orphan.semantic_alignment.py#check_struct_alignment",
+      "kind": "object"
+    },
+    {
+      "id": "obj:archive.capacity.policy_soft_trigger",
+      "kind": "object"
     },
     {
       "id": "obj:budget_action.net_growth.evidence",
@@ -2698,6 +4704,202 @@
       "kind": "round"
     },
     {
+      "id": "round:R252",
+      "kind": "round"
+    },
+    {
+      "id": "round:R253",
+      "kind": "round"
+    },
+    {
+      "id": "round:R254",
+      "kind": "round"
+    },
+    {
+      "id": "round:R256",
+      "kind": "round"
+    },
+    {
+      "id": "round:R258",
+      "kind": "round"
+    },
+    {
+      "id": "round:R260",
+      "kind": "round"
+    },
+    {
+      "id": "round:R261",
+      "kind": "round"
+    },
+    {
+      "id": "round:R262",
+      "kind": "round"
+    },
+    {
+      "id": "round:R264",
+      "kind": "round"
+    },
+    {
+      "id": "round:R266",
+      "kind": "round"
+    },
+    {
+      "id": "round:R267",
+      "kind": "round"
+    },
+    {
+      "id": "round:R268",
+      "kind": "round"
+    },
+    {
+      "id": "round:R269",
+      "kind": "round"
+    },
+    {
+      "id": "round:R270",
+      "kind": "round"
+    },
+    {
+      "id": "round:R271",
+      "kind": "round"
+    },
+    {
+      "id": "round:R272",
+      "kind": "round"
+    },
+    {
+      "id": "round:R273",
+      "kind": "round"
+    },
+    {
+      "id": "round:R274",
+      "kind": "round"
+    },
+    {
+      "id": "round:R275",
+      "kind": "round"
+    },
+    {
+      "id": "round:R276",
+      "kind": "round"
+    },
+    {
+      "id": "round:R277",
+      "kind": "round"
+    },
+    {
+      "id": "round:R278",
+      "kind": "round"
+    },
+    {
+      "id": "round:R281",
+      "kind": "round"
+    },
+    {
+      "id": "round:R282",
+      "kind": "round"
+    },
+    {
+      "id": "round:R283",
+      "kind": "round"
+    },
+    {
+      "id": "round:R284",
+      "kind": "round"
+    },
+    {
+      "id": "round:R285",
+      "kind": "round"
+    },
+    {
+      "id": "round:R286",
+      "kind": "round"
+    },
+    {
+      "id": "round:R287",
+      "kind": "round"
+    },
+    {
+      "id": "round:R288",
+      "kind": "round"
+    },
+    {
+      "id": "round:R289",
+      "kind": "round"
+    },
+    {
+      "id": "round:R290",
+      "kind": "round"
+    },
+    {
+      "id": "round:R291",
+      "kind": "round"
+    },
+    {
+      "id": "round:R292",
+      "kind": "round"
+    },
+    {
+      "id": "round:R293",
+      "kind": "round"
+    },
+    {
+      "id": "round:R294",
+      "kind": "round"
+    },
+    {
+      "id": "round:R295",
+      "kind": "round"
+    },
+    {
+      "id": "round:R296",
+      "kind": "round"
+    },
+    {
+      "id": "round:R297",
+      "kind": "round"
+    },
+    {
+      "id": "round:R298",
+      "kind": "round"
+    },
+    {
+      "id": "round:R299",
+      "kind": "round"
+    },
+    {
+      "id": "round:R300",
+      "kind": "round"
+    },
+    {
+      "id": "round:R301",
+      "kind": "round"
+    },
+    {
+      "id": "round:R302",
+      "kind": "round"
+    },
+    {
+      "id": "round:R303",
+      "kind": "round"
+    },
+    {
+      "id": "round:R304",
+      "kind": "round"
+    },
+    {
+      "id": "round:R305",
+      "kind": "round"
+    },
+    {
+      "id": "round:R306",
+      "kind": "round"
+    },
+    {
+      "id": "round:R307",
+      "kind": "round"
+    },
+    {
       "id": "rul:RUL-001",
       "kind": "ruling",
       "cls": "derivable",
@@ -2822,6 +5024,27 @@
       "cls": "derivable",
       "state": "active",
       "decision": "B_appendix_with_boundaries"
+    },
+    {
+      "id": "rul:RUL-019",
+      "kind": "ruling",
+      "cls": "derivable",
+      "state": "active",
+      "decision": "infra"
+    },
+    {
+      "id": "rul:RUL-020",
+      "kind": "ruling",
+      "cls": "derivable",
+      "state": "active",
+      "decision": "infra"
+    },
+    {
+      "id": "rul:RUL-021",
+      "kind": "ruling",
+      "cls": "derivable",
+      "state": "active",
+      "decision": "observe_only"
     },
     {
       "id": "task:11",
@@ -2985,6 +5208,13 @@
       "note": "criteria_sv.py:R151"
     },
     {
+      "src": "crit:check_semantic_drift",
+      "dst": "anchor:gate_gate_extend_err-fb5a54",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:gate:extend-err"
+    },
+    {
       "src": "crit:check_joint_reviews",
       "dst": "file:criteria_sv.py",
       "type": "DERIVED_BY",
@@ -3062,6 +5292,13 @@
       "note": "criteria_sv.py:R151"
     },
     {
+      "src": "crit:check_growth_escalation",
+      "dst": "anchor:gate_errors_extend_目标_esc_er-f176d9",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:errors.extend（目标 esc_err,esc_rows）"
+    },
+    {
       "src": "crit:check_growth_ledger",
       "dst": "file:criteria_sv.py",
       "type": "DERIVED_BY",
@@ -3083,11 +5320,25 @@
       "note": "criteria_sv.py:R151"
     },
     {
+      "src": "crit:check_audit_log",
+      "dst": "anchor:gate_gate_extend_err-fb5a54",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:gate:extend-err"
+    },
+    {
       "src": "crit:check_cases",
       "dst": "file:criteria_sv.py",
       "type": "DERIVED_BY",
       "source": "archive/.criteria-index.json",
       "note": "criteria_sv.py:R151"
+    },
+    {
+      "src": "crit:check_cases",
+      "dst": "anchor:gate_gate_extend_err-fb5a54",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:gate:extend-err"
     },
     {
       "src": "crit:check_state",
@@ -3123,6 +5374,13 @@
       "type": "DERIVED_BY",
       "source": "archive/.criteria-index.json",
       "note": "criteria_sv.py:R151"
+    },
+    {
+      "src": "crit:check_layer_ops_hard",
+      "dst": "anchor:gate_gate_extend_err-fb5a54",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:gate:extend-err"
     },
     {
       "src": "crit:check_review_carrier",
@@ -3172,6 +5430,13 @@
       "type": "DERIVED_BY",
       "source": "archive/.criteria-index.json",
       "note": "criteria_sv.py:R151"
+    },
+    {
+      "src": "crit:check_retirement_edges",
+      "dst": "anchor:author_R305-82dd53",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R305"
     },
     {
       "src": "crit:check_signal_consumption",
@@ -3293,6 +5558,13 @@
       "note": "manual:R151"
     },
     {
+      "src": "crit:check_skill_exit_conservation",
+      "dst": "anchor:gate_gate_extend_err-fb5a54",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:gate:extend-err"
+    },
+    {
       "src": "crit:check_mu_nu",
       "dst": "anchor:manual_R151-93e14a",
       "type": "DERIVED_BY",
@@ -3301,10 +5573,10 @@
     },
     {
       "src": "crit:check_mu_nu",
-      "dst": "anchor:gate_errors_warnings_双出口-ffe379",
+      "dst": "anchor:gate_warnings_extend_目标_mn_e-1a7ef6",
       "type": "GUARDED_BY",
       "source": "archive/.criteria-index.json",
-      "note": "gate:errors+warnings 双出口"
+      "note": "gate:warnings.extend（目标 _mn_err,_mn_warn,_mn_rows）（R236 纠正：函数体无 err 出口，模板双 extend 空转）"
     },
     {
       "src": "crit:check_intake_carrier",
@@ -3511,10 +5783,10 @@
     },
     {
       "src": "crit:index_audit.py#check_landing_consume",
-      "dst": "anchor:gate_absent-c073dc",
+      "dst": "anchor:gate_absent_R305_能力核验_无_erro-b51075",
       "type": "GUARDED_BY",
       "source": "archive/.criteria-index.json",
-      "note": "gate:absent"
+      "note": "gate:absent（R305 能力核验：无 errors 出口、无红判决、降体检位）"
     },
     {
       "src": "crit:index_audit.py#check_cross_project_reflow",
@@ -3553,10 +5825,10 @@
     },
     {
       "src": "crit:index_audit.py#check_domain_meta_ratio",
-      "dst": "anchor:gate_absent-c073dc",
+      "dst": "anchor:gate_absent_R305_能力核验_无_erro-b51075",
       "type": "GUARDED_BY",
       "source": "archive/.criteria-index.json",
-      "note": "gate:absent"
+      "note": "gate:absent（R305 能力核验：无 errors 出口、无红判决、降体检位）"
     },
     {
       "src": "crit:ledger_append.py#check_attribution",
@@ -3777,10 +6049,10 @@
     },
     {
       "src": "crit:check_origin",
-      "dst": "anchor:gate_errors_warnings_双出口-ffe379",
+      "dst": "anchor:gate_warnings_extend_目标_e_ro-fb9597",
       "type": "GUARDED_BY",
       "source": "archive/.criteria-index.json",
-      "note": "gate:errors+warnings 双出口"
+      "note": "gate:warnings.extend（目标 _e,_rows,_w）（R236 纠正：函数体无 err 出口，模板双 extend 空转）"
     },
     {
       "src": "crit:check_mech_attribution",
@@ -4084,6 +6356,510 @@
       "note": "gate:active:cognition_gate→index_audit.check"
     },
     {
+      "src": "crit:ledger_append.py#check_jr_blocks",
+      "dst": "anchor:author_R37_jr_entry_guard-4a36d5",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R37:jr-entry-guard"
+    },
+    {
+      "src": "crit:ledger_append.py#check_jr_blocks",
+      "dst": "anchor:gate_delegated-474b1c",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:delegated"
+    },
+    {
+      "src": "crit:redemption_integrity.py#check_redemption",
+      "dst": "anchor:R189-ad2b87",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "R189"
+    },
+    {
+      "src": "crit:redemption_integrity.py#check_redemption",
+      "dst": "anchor:gate_errors_warnings_双出口-ffe379",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:errors+warnings 双出口"
+    },
+    {
+      "src": "crit:meta_gap.py#check_meta_gap",
+      "dst": "anchor:R189-ad2b87",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "R189"
+    },
+    {
+      "src": "crit:meta_gap.py#check_meta_gap",
+      "dst": "anchor:gate_errors_warnings_双出口-ffe379",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:errors+warnings 双出口"
+    },
+    {
+      "src": "crit:semantic_alignment.py#check_coordinate_authority",
+      "dst": "anchor:R44_MM_18_执行器_与_meta_gap_同格防-a93abe",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "R44：MM-18 执行器；与 meta_gap 同格防跨格漂移"
+    },
+    {
+      "src": "crit:semantic_alignment.py#check_coordinate_authority",
+      "dst": "anchor:gate_absent-c073dc",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:absent"
+    },
+    {
+      "src": "crit:semantic_alignment.py#check_struct_alignment",
+      "dst": "anchor:R45_律语义真源是谓词结构非名词词表_与_check-aedfc1",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "R45：律语义真源是谓词结构非名词词表；与 check_coordinate_authority 同族不同层"
+    },
+    {
+      "src": "crit:semantic_alignment.py#check_struct_alignment",
+      "dst": "anchor:gate_absent-c073dc",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:absent"
+    },
+    {
+      "src": "crit:meta_survey.py#check_meta_survey",
+      "dst": "anchor:R160-cba0fb",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "R160"
+    },
+    {
+      "src": "crit:meta_survey.py#check_meta_survey",
+      "dst": "anchor:gate_warnings_extend_目标_msv-0d738f",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:warnings.extend（目标 _msv_e,_msv_w,_msv_r）"
+    },
+    {
+      "src": "crit:check_lattice",
+      "dst": "anchor:author_R273-721cdb",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R273"
+    },
+    {
+      "src": "crit:check_lattice",
+      "dst": "anchor:gate_active_cognition_gate_c-0eec2f",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_lattice"
+    },
+    {
+      "src": "crit:check_operator_mine",
+      "dst": "anchor:author_R276-c22b77",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R276"
+    },
+    {
+      "src": "crit:check_operator_mine",
+      "dst": "anchor:gate_active_cognition_gate_c-5f66a2",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_operator_mine"
+    },
+    {
+      "src": "crit:check_operator_adopt",
+      "dst": "anchor:author_R277-539823",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R277"
+    },
+    {
+      "src": "crit:check_operator_adopt",
+      "dst": "anchor:gate_active_cognition_gate_c-5f66a2",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_operator_mine"
+    },
+    {
+      "src": "crit:check_criterion_synth",
+      "dst": "anchor:author_R277-539823",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R277"
+    },
+    {
+      "src": "crit:check_criterion_synth",
+      "dst": "anchor:gate_active_cognition_gate_c-11fdd5",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_criterion_synth"
+    },
+    {
+      "src": "crit:check_cognition_ablation",
+      "dst": "anchor:author_R277-539823",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R277"
+    },
+    {
+      "src": "crit:check_cognition_ablation",
+      "dst": "anchor:gate_active_cognition_gate_c-7a72f2",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_cognition_ablation"
+    },
+    {
+      "src": "crit:check_joint_audit",
+      "dst": "anchor:author_R277-539823",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R277"
+    },
+    {
+      "src": "crit:check_joint_audit",
+      "dst": "anchor:gate_active_cognition_gate_c-e065a5",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_joint_audit"
+    },
+    {
+      "src": "crit:check_ast_op_sem",
+      "dst": "anchor:author_R278-a4054b",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R278"
+    },
+    {
+      "src": "crit:check_ast_op_sem",
+      "dst": "anchor:gate_active_cognition_gate_c-6c4103",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_ast_op_sem"
+    },
+    {
+      "src": "crit:check_cognition_graph",
+      "dst": "anchor:author_R282-36833e",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R282"
+    },
+    {
+      "src": "crit:check_cognition_graph",
+      "dst": "anchor:gate_active_cognition_gate_c-fe250c",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_cognition_graph"
+    },
+    {
+      "src": "crit:check_meta_distill",
+      "dst": "anchor:author_R282-36833e",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R282"
+    },
+    {
+      "src": "crit:check_meta_distill",
+      "dst": "anchor:gate_active_cognition_gate_c-cf7a18",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_meta_distill"
+    },
+    {
+      "src": "crit:check_dimension_map",
+      "dst": "anchor:author_R283-0cf1ed",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R283"
+    },
+    {
+      "src": "crit:check_dimension_map",
+      "dst": "anchor:gate_active_cognition_gate_c-8fb5ff",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_dimension_map"
+    },
+    {
+      "src": "crit:check_meta_domain",
+      "dst": "anchor:author_R284-ffe0e3",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R284"
+    },
+    {
+      "src": "crit:check_meta_domain",
+      "dst": "anchor:gate_active_cognition_gate_c-65f34c",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_meta_domain"
+    },
+    {
+      "src": "crit:check_cognition_metabolism",
+      "dst": "anchor:author_R284-ffe0e3",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R284"
+    },
+    {
+      "src": "crit:check_cognition_metabolism",
+      "dst": "anchor:gate_active_cognition_gate_c-e46ffe",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_cognition_metabolism"
+    },
+    {
+      "src": "crit:check_family_split",
+      "dst": "anchor:author_R285-a5e5ae",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R285"
+    },
+    {
+      "src": "crit:check_family_split",
+      "dst": "anchor:gate_active_cognition_gate_c-d051c4",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_family_split"
+    },
+    {
+      "src": "crit:check_self_health",
+      "dst": "anchor:author_R285-a5e5ae",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R285"
+    },
+    {
+      "src": "crit:check_self_health",
+      "dst": "anchor:gate_active_cognition_gate_c-46f7d6",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_self_health"
+    },
+    {
+      "src": "crit:check_self_outputs",
+      "dst": "anchor:author_R288-648b6a",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R288"
+    },
+    {
+      "src": "crit:check_self_outputs",
+      "dst": "anchor:gate_active_cognition_gate_c-b4c1af",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_self_outputs"
+    },
+    {
+      "src": "crit:check_counter_map",
+      "dst": "anchor:author_R289-c3c1f7",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R289"
+    },
+    {
+      "src": "crit:check_counter_map",
+      "dst": "anchor:gate_active_cognition_gate_c-c0b426",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_counter_map"
+    },
+    {
+      "src": "crit:check_human_bandwidth",
+      "dst": "anchor:author_R289-c3c1f7",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R289"
+    },
+    {
+      "src": "crit:check_human_bandwidth",
+      "dst": "anchor:gate_active_cognition_gate_c-3a5428",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_human_bandwidth"
+    },
+    {
+      "src": "crit:check_gate_sections",
+      "dst": "anchor:author_R289-c3c1f7",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R289"
+    },
+    {
+      "src": "crit:check_gate_sections",
+      "dst": "anchor:gate_active_cognition_gate_c-66c87d",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_gate_sections"
+    },
+    {
+      "src": "crit:check_remaining_work",
+      "dst": "anchor:author_R289-c3c1f7",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R289"
+    },
+    {
+      "src": "crit:check_remaining_work",
+      "dst": "anchor:gate_active_cognition_gate_c-6954f0",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_remaining_work"
+    },
+    {
+      "src": "crit:check_scale_redline",
+      "dst": "anchor:author_R290-4bd0b3",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R290"
+    },
+    {
+      "src": "crit:check_scale_redline",
+      "dst": "anchor:gate_active_cognition_gate_c-6f2be0",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_scale_redline"
+    },
+    {
+      "src": "crit:check_dep_observe",
+      "dst": "anchor:author_R290-4bd0b3",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R290"
+    },
+    {
+      "src": "crit:check_dep_observe",
+      "dst": "anchor:gate_active_cognition_gate_c-ac9f18",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_dep_observe"
+    },
+    {
+      "src": "crit:check_obs_disposition",
+      "dst": "anchor:author_R292-6e30cb",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R292"
+    },
+    {
+      "src": "crit:check_obs_disposition",
+      "dst": "anchor:gate_active_cognition_gate_c-1fcb45",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_obs_disposition"
+    },
+    {
+      "src": "crit:check_members_basis",
+      "dst": "anchor:author_R293-2343e8",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R293"
+    },
+    {
+      "src": "crit:check_members_basis",
+      "dst": "anchor:gate_active_cognition_gate_c-a889b3",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_members_basis"
+    },
+    {
+      "src": "crit:check_round_closure",
+      "dst": "anchor:author_R298-057925",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R298"
+    },
+    {
+      "src": "crit:check_round_closure",
+      "dst": "anchor:gate_active_cognition_gate_c-b93d32",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_round_closure"
+    },
+    {
+      "src": "crit:check_meta_probe",
+      "dst": "anchor:author_R300-c81008",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R300"
+    },
+    {
+      "src": "crit:check_meta_probe",
+      "dst": "anchor:gate_active_cognition_gate_c-ed20a6",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_meta_probe"
+    },
+    {
+      "src": "crit:check_threshold_basis",
+      "dst": "anchor:author_R301-3ee895",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R301"
+    },
+    {
+      "src": "crit:check_threshold_basis",
+      "dst": "anchor:gate_active_cognition_gate_c-1c0f48",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_threshold_basis"
+    },
+    {
+      "src": "crit:check_error_traverse",
+      "dst": "anchor:author_R302-2cd011",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R302"
+    },
+    {
+      "src": "crit:check_error_traverse",
+      "dst": "anchor:gate_active_cognition_gate_c-894591",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_error_traverse"
+    },
+    {
+      "src": "crit:check_user_actions",
+      "dst": "anchor:author_R303-a37eae",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R303"
+    },
+    {
+      "src": "crit:check_user_actions",
+      "dst": "anchor:gate_active_cognition_gate_c-b1724c",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_user_actions"
+    },
+    {
+      "src": "crit:check_disposition_matrix",
+      "dst": "anchor:author_R305-82dd53",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "author:R305"
+    },
+    {
+      "src": "crit:check_disposition_matrix",
+      "dst": "anchor:gate_active_cognition_gate_c-c6c108",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:active:cognition_gate→check_disposition_matrix"
+    },
+    {
+      "src": "crit:check_collision_selftest",
+      "dst": "file:R166 同构（check_mcp_dispatch/check_verdict 同族）",
+      "type": "DERIVED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "R166 同构（check_mcp_dispatch/check_verdict 同族）：前沿对账是事后检测层，对账逻辑本身静默退化时，台账与注册表的复式记账只剩『看起来在对账』"
+    },
+    {
+      "src": "crit:check_collision_selftest",
+      "dst": "anchor:gate_errors_warnings_双出口_cs-de6fa0",
+      "type": "GUARDED_BY",
+      "source": "archive/.criteria-index.json",
+      "note": "gate:errors+warnings 双出口（cs_err,cs_warn,cs_rows）"
+    },
+    {
       "src": "meth:A1",
       "dst": "file:references/28-通用认知律.md",
       "type": "CITES",
@@ -4364,6 +7140,34 @@
       "note": "只收被声明过的词：自然词靠分布、术语靠声明位置；对应分母形态清洗（记叙句剔出）"
     },
     {
+      "src": "cog:H-0177",
+      "dst": "crit:check_family_members",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-01 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0177",
+      "dst": "crit:check_landing_forms",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-01 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0177",
+      "dst": "crit:check_origin",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-01 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0177",
+      "dst": "crit:check_write_points",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-01 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
       "src": "cog:H-0188",
       "dst": "crit:check_legacy_coverage",
       "type": "IMPLEMENTS",
@@ -4378,11 +7182,130 @@
       "note": "词表升级后必须回填重算 family，否则拿旧考卷给新题库打分；对应派生 cell 缓存须随源重算（stale 检测）"
     },
     {
+      "src": "cog:H-0218",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0218",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0223",
+      "dst": "crit:check_promoted_principles",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-04 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0223",
+      "dst": "crit:check_role_guard",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-04 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
       "src": "cog:H-0225",
       "dst": "crit:ledger_append.py#check_numbers",
       "type": "IMPLEMENTS",
       "source": "archive/.landing-map.json",
       "note": "页码必须序列对齐核对：声称的编号须能对到明细"
+    },
+    {
+      "src": "cog:H-0236",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0236",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0261",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0261",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0263",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0263",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0295",
+      "dst": "crit:check_budget_action",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-13 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0295",
+      "dst": "crit:check_growth_escalation",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-13 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0304",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0304",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0312",
+      "dst": "crit:check_promoted_principles",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-04 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0312",
+      "dst": "crit:check_role_guard",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-04 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0349",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-03 已实现，消费单位=规则，经 impl 判据落链"
     },
     {
       "src": "cog:H-0376",
@@ -4392,11 +7315,46 @@
       "note": "载体必须覆盖缺陷载体：取证族须覆盖缺陷族，PARTIAL/MISMATCH 须声明未覆盖面＝射程须等于全集"
     },
     {
+      "src": "cog:H-0379",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-03 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0386",
+      "dst": "crit:check_generated_block",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-11 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0386",
+      "dst": "crit:check_origin",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-11 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
       "src": "cog:H-0400",
       "dst": "crit:check_judge_quantum",
       "type": "IMPLEMENTS",
       "source": "archive/.landing-map.json",
       "note": "lift 必须声明聚合方式：选错聚合＝判据测错量的独立来源；对应判据量类型必须声明"
+    },
+    {
+      "src": "cog:H-0402",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0402",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
     },
     {
       "src": "cog:H-0415",
@@ -4406,11 +7364,74 @@
       "note": "上界不得用点估计对账：max(合法实测)<=declared 才是上界形态"
     },
     {
+      "src": "cog:H-0419",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0419",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0421",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-03 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0425",
+      "dst": "crit:check_generated_block",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-11 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0425",
+      "dst": "crit:check_origin",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-11 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
       "src": "cog:H-0456",
       "dst": "crit:check_scope",
       "type": "IMPLEMENTS",
       "source": "archive/.landing-map.json",
       "note": "核验脚本作用域漏报：只统计首句漏其余 6 段，射程≠全集"
+    },
+    {
+      "src": "cog:H-0456",
+      "dst": "crit:check_signal_consumption",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-12 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0456",
+      "dst": "crit:cogledger.py#check_consumption",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-12 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0477",
+      "dst": "crit:check_mech_attribution",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-17 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0477",
+      "dst": "crit:check_rulings",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-17 已实现，消费单位=规则，经 impl 判据落链"
     },
     {
       "src": "cog:H-0480",
@@ -4439,6 +7460,97 @@
       "type": "IMPLEMENTS",
       "source": "archive/.landing-map.json",
       "note": "判据登记时声明它实现此认知"
+    },
+    {
+      "src": "cog:H-0496",
+      "dst": "crit:check_verdict",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-14 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0496",
+      "dst": "crit:target_audit.py#check_target_selfproof",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-14 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0595",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0595",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0631",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0631",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0648",
+      "dst": "crit:check_motif_carrier",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0648",
+      "dst": "crit:check_scope_split",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-10 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0650",
+      "dst": "crit:check_budget_action",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-13 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0650",
+      "dst": "crit:check_growth_escalation",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-13 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0682",
+      "dst": "crit:check_signal_consumption",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-05 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0682",
+      "dst": "crit:check_trigger_receipt",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-05 已实现，消费单位=规则，经 impl 判据落链"
+    },
+    {
+      "src": "cog:H-0682",
+      "dst": "crit:cogledger.py#check_consumption",
+      "type": "IMPLEMENTS",
+      "source": "archive/.landing-map.json",
+      "note": "规则 R-RULE-05 已实现，消费单位=规则，经 impl 判据落链"
     },
     {
       "src": "rul:RUL-001",
@@ -4817,6 +7929,69 @@
       "type": "REVISIT_IF",
       "source": "archive/.rulings.json",
       "note": "check:check_essence_contract 附录四边界被删或 E2 归纳被写成普适真理（人复核触发）"
+    },
+    {
+      "src": "rul:RUL-019",
+      "dst": "obj:MA.orphan.semantic_alignment.py#check_struct_alignment",
+      "type": "DECIDES",
+      "source": "archive/.rulings.json",
+      "note": ""
+    },
+    {
+      "src": "rul:RUL-019",
+      "dst": "anchor:c91ad05bce",
+      "type": "REVERTS_AT",
+      "source": "archive/.rulings.json",
+      "note": "archive/.criteria-index.json:check_struct_alignment"
+    },
+    {
+      "src": "rul:RUL-019",
+      "dst": "anchor:03b1aca479",
+      "type": "REVISIT_IF",
+      "source": "archive/.rulings.json",
+      "note": "check:check_mech_attribution"
+    },
+    {
+      "src": "rul:RUL-020",
+      "dst": "obj:MA.orphan.redemption_integrity.py#check_redemption",
+      "type": "DECIDES",
+      "source": "archive/.rulings.json",
+      "note": ""
+    },
+    {
+      "src": "rul:RUL-020",
+      "dst": "anchor:0553aa4b22",
+      "type": "REVERTS_AT",
+      "source": "archive/.rulings.json",
+      "note": "archive/.criteria-index.json:check_redemption"
+    },
+    {
+      "src": "rul:RUL-020",
+      "dst": "anchor:03b1aca479",
+      "type": "REVISIT_IF",
+      "source": "archive/.rulings.json",
+      "note": "check:check_mech_attribution"
+    },
+    {
+      "src": "rul:RUL-021",
+      "dst": "obj:archive.capacity.policy_soft_trigger",
+      "type": "DECIDES",
+      "source": "archive/.rulings.json",
+      "note": ""
+    },
+    {
+      "src": "rul:RUL-021",
+      "dst": "anchor:1419cc4531",
+      "type": "REVERTS_AT",
+      "source": "archive/.rulings.json",
+      "note": "archive/.rulings.json:RUL-021 —— 回退＝删除本条裁定，archive 触发重新判红。"
+    },
+    {
+      "src": "rul:RUL-021",
+      "dst": "anchor:636bae90f2",
+      "type": "REVISIT_IF",
+      "source": "archive/.rulings.json",
+      "note": "cmd: python scripts/budget_action.py"
     },
     {
       "src": "growth:N-203",
@@ -6002,6 +9177,1840 @@
       "note": ""
     },
     {
+      "src": "growth:N-240",
+      "dst": "round:R252",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-147",
+      "dst": "round:R252",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-221",
+      "dst": "round:R252",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-226",
+      "dst": "round:R252",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-148",
+      "dst": "round:R253",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-222",
+      "dst": "round:R253",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-227",
+      "dst": "round:R253",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-241",
+      "dst": "round:R254",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-161",
+      "dst": "round:R254",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-149",
+      "dst": "round:R254",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-223",
+      "dst": "round:R254",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-228",
+      "dst": "round:R254",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-243",
+      "dst": "round:R256",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-163",
+      "dst": "round:R256",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-151",
+      "dst": "round:R256",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-225",
+      "dst": "round:R256",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-230",
+      "dst": "round:R256",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-245",
+      "dst": "round:R258",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-165",
+      "dst": "round:R258",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-153",
+      "dst": "round:R258",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-227",
+      "dst": "round:R258",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-232",
+      "dst": "round:R258",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-247",
+      "dst": "round:R260",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-167",
+      "dst": "round:R260",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-155",
+      "dst": "round:R260",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-229",
+      "dst": "round:R260",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-234",
+      "dst": "round:R260",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-248",
+      "dst": "round:R261",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-168",
+      "dst": "round:R261",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-156",
+      "dst": "round:R261",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-230",
+      "dst": "round:R261",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-235",
+      "dst": "round:R261",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-249",
+      "dst": "round:R262",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-169",
+      "dst": "round:R262",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-157",
+      "dst": "round:R262",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-231",
+      "dst": "round:R262",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-250",
+      "dst": "round:R264",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-170",
+      "dst": "round:R264",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-158",
+      "dst": "round:R264",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-232",
+      "dst": "round:R264",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-251",
+      "dst": "round:R266",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-171",
+      "dst": "round:R266",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-159",
+      "dst": "round:R266",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-233",
+      "dst": "round:R266",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-242",
+      "dst": "round:R266",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-252",
+      "dst": "round:R267",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-172",
+      "dst": "round:R267",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-160",
+      "dst": "round:R267",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-234",
+      "dst": "round:R267",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-243",
+      "dst": "round:R267",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-253",
+      "dst": "round:R268",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-173",
+      "dst": "round:R268",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-161",
+      "dst": "round:R268",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-235",
+      "dst": "round:R268",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-244",
+      "dst": "round:R268",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-254",
+      "dst": "round:R269",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-174",
+      "dst": "round:R269",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-162",
+      "dst": "round:R269",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-236",
+      "dst": "round:R269",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-245",
+      "dst": "round:R269",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-255",
+      "dst": "round:R270",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-175",
+      "dst": "round:R270",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-163",
+      "dst": "round:R270",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-237",
+      "dst": "round:R270",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-246",
+      "dst": "round:R270",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-256",
+      "dst": "round:R271",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-176",
+      "dst": "round:R271",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-164",
+      "dst": "round:R271",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-238",
+      "dst": "round:R271",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-247",
+      "dst": "round:R271",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-257",
+      "dst": "round:R272",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-177",
+      "dst": "round:R272",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-165",
+      "dst": "round:R272",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-239",
+      "dst": "round:R272",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-248",
+      "dst": "round:R272",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-260",
+      "dst": "round:R273",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-179",
+      "dst": "round:R273",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-167",
+      "dst": "round:R273",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-241",
+      "dst": "round:R273",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-250",
+      "dst": "round:R273",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-261",
+      "dst": "round:R274",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-180",
+      "dst": "round:R274",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-168",
+      "dst": "round:R274",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-242",
+      "dst": "round:R274",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-251",
+      "dst": "round:R274",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-262",
+      "dst": "round:R275",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-181",
+      "dst": "round:R275",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-169",
+      "dst": "round:R275",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-243",
+      "dst": "round:R275",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-252",
+      "dst": "round:R275",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-263",
+      "dst": "round:R276",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-182",
+      "dst": "round:R276",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-170",
+      "dst": "round:R276",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-244",
+      "dst": "round:R276",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-253",
+      "dst": "round:R276",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-265",
+      "dst": "round:R278",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-184",
+      "dst": "round:R278",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-172",
+      "dst": "round:R278",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-246",
+      "dst": "round:R278",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-246",
+      "dst": "growth:C-195",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-246",
+      "dst": "growth:C-194",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-255",
+      "dst": "round:R278",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-264",
+      "dst": "round:R277",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-183",
+      "dst": "round:R277",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-171",
+      "dst": "round:R277",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-245",
+      "dst": "round:R277",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-254",
+      "dst": "round:R277",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-266",
+      "dst": "round:R281",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-185",
+      "dst": "round:R281",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-173",
+      "dst": "round:R281",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-247",
+      "dst": "round:R281",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-256",
+      "dst": "round:R281",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-267",
+      "dst": "round:R282",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-186",
+      "dst": "round:R282",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-174",
+      "dst": "round:R282",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-248",
+      "dst": "round:R282",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-257",
+      "dst": "round:R282",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-268",
+      "dst": "round:R283",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-187",
+      "dst": "round:R283",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-175",
+      "dst": "round:R283",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-249",
+      "dst": "round:R283",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-258",
+      "dst": "round:R283",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-269",
+      "dst": "round:R284",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-188",
+      "dst": "round:R284",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-176",
+      "dst": "round:R284",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-250",
+      "dst": "round:R284",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-259",
+      "dst": "round:R284",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-270",
+      "dst": "round:R285",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-189",
+      "dst": "round:R285",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-177",
+      "dst": "round:R285",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-251",
+      "dst": "round:R285",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-260",
+      "dst": "round:R285",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-271",
+      "dst": "round:R286",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-190",
+      "dst": "round:R286",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-178",
+      "dst": "round:R286",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-252",
+      "dst": "round:R286",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-261",
+      "dst": "round:R286",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-272",
+      "dst": "round:R287",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-191",
+      "dst": "round:R287",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-179",
+      "dst": "round:R287",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-253",
+      "dst": "round:R287",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-262",
+      "dst": "round:R287",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-273",
+      "dst": "round:R288",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-192",
+      "dst": "round:R288",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-180",
+      "dst": "round:R288",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-254",
+      "dst": "round:R288",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-263",
+      "dst": "round:R288",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-274",
+      "dst": "round:R289",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-193",
+      "dst": "round:R289",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-181",
+      "dst": "round:R289",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-255",
+      "dst": "round:R289",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-264",
+      "dst": "round:R289",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-275",
+      "dst": "round:R290",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-194",
+      "dst": "round:R290",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-182",
+      "dst": "round:R290",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-256",
+      "dst": "round:R290",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-265",
+      "dst": "round:R290",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-276",
+      "dst": "round:R291",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-195",
+      "dst": "round:R291",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-183",
+      "dst": "round:R291",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-257",
+      "dst": "round:R291",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-266",
+      "dst": "round:R291",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-277",
+      "dst": "round:R292",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-196",
+      "dst": "round:R292",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-184",
+      "dst": "round:R292",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-258",
+      "dst": "round:R292",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-267",
+      "dst": "round:R292",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-278",
+      "dst": "round:R293",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-197",
+      "dst": "round:R293",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-185",
+      "dst": "round:R293",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-259",
+      "dst": "round:R293",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-268",
+      "dst": "round:R293",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-279",
+      "dst": "round:R294",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-198",
+      "dst": "round:R294",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-186",
+      "dst": "round:R294",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-260",
+      "dst": "round:R294",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-269",
+      "dst": "round:R294",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-280",
+      "dst": "round:R295",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-199",
+      "dst": "round:R295",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-187",
+      "dst": "round:R295",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-261",
+      "dst": "round:R295",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-270",
+      "dst": "round:R295",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-281",
+      "dst": "round:R296",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-200",
+      "dst": "round:R296",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-188",
+      "dst": "round:R296",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-262",
+      "dst": "round:R296",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-271",
+      "dst": "round:R296",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-282",
+      "dst": "round:R297",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-201",
+      "dst": "round:R297",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-189",
+      "dst": "round:R297",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-263",
+      "dst": "round:R297",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-272",
+      "dst": "round:R297",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-283",
+      "dst": "round:R298",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-202",
+      "dst": "round:R298",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-190",
+      "dst": "round:R298",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-264",
+      "dst": "round:R298",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-273",
+      "dst": "round:R298",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-284",
+      "dst": "round:R299",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-203",
+      "dst": "round:R299",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-191",
+      "dst": "round:R299",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-265",
+      "dst": "round:R299",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-274",
+      "dst": "round:R299",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-285",
+      "dst": "round:R300",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-204",
+      "dst": "round:R300",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-192",
+      "dst": "round:R300",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-266",
+      "dst": "round:R300",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-275",
+      "dst": "round:R300",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-286",
+      "dst": "round:R301",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-205",
+      "dst": "round:R301",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-193",
+      "dst": "round:R301",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-267",
+      "dst": "round:R301",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-276",
+      "dst": "round:R301",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-287",
+      "dst": "round:R302",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-206",
+      "dst": "round:R302",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-194",
+      "dst": "round:R302",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-268",
+      "dst": "round:R302",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-277",
+      "dst": "round:R302",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-288",
+      "dst": "round:R303",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-207",
+      "dst": "round:R303",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-195",
+      "dst": "round:R303",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-269",
+      "dst": "round:R303",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-278",
+      "dst": "round:R303",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-289",
+      "dst": "round:R304",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-208",
+      "dst": "round:R304",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-196",
+      "dst": "round:R304",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-270",
+      "dst": "round:R304",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-279",
+      "dst": "round:R304",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-290",
+      "dst": "round:R305",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-209",
+      "dst": "round:R305",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-197",
+      "dst": "round:R305",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-271",
+      "dst": "round:R305",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-280",
+      "dst": "round:R305",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-291",
+      "dst": "round:R306",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-210",
+      "dst": "round:R306",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-210",
+      "dst": "growth:D-148",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-198",
+      "dst": "round:R306",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-198",
+      "dst": "growth:N-290",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-198",
+      "dst": "growth:M-209",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-198",
+      "dst": "growth:D-197",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-198",
+      "dst": "growth:C-271",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-198",
+      "dst": "growth:R-280",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-272",
+      "dst": "round:R306",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-272",
+      "dst": "growth:C-195",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-272",
+      "dst": "growth:C-194",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-281",
+      "dst": "round:R306",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-281",
+      "dst": "growth:N-290",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-281",
+      "dst": "growth:M-209",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-281",
+      "dst": "growth:D-197",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-281",
+      "dst": "growth:C-271",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-281",
+      "dst": "growth:R-280",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-199",
+      "dst": "round:R306",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-199",
+      "dst": "growth:C-246",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-199",
+      "dst": "growth:C-272",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-199",
+      "dst": "growth:C-195",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-199",
+      "dst": "growth:C-194",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-292",
+      "dst": "round:R307",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-211",
+      "dst": "round:R307",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-200",
+      "dst": "round:R307",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-273",
+      "dst": "round:R307",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-273",
+      "dst": "growth:C-272",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-282",
+      "dst": "round:R307",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-282",
+      "dst": "growth:D-199",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
       "src": "contr:X1",
       "dst": "file:bid-tech-proposal/SKILL.md",
       "type": "CITES",
@@ -6221,6 +11230,27 @@
     {
       "src": "contr:X15",
       "dst": "file:references/28-通用认知律.md",
+      "type": "CITES",
+      "source": "archive/governance/contradictions.md",
+      "note": "line "
+    },
+    {
+      "src": "contr:X16",
+      "dst": "file:archive/.law-semantic-map.json",
+      "type": "CITES",
+      "source": "archive/governance/contradictions.md",
+      "note": "line "
+    },
+    {
+      "src": "contr:X16",
+      "dst": "file:references/45-最小问题基J与六套定义投影表.md",
+      "type": "CITES",
+      "source": "archive/governance/contradictions.md",
+      "note": "line "
+    },
+    {
+      "src": "contr:X16",
+      "dst": "file:.rules.json",
       "type": "CITES",
       "source": "archive/governance/contradictions.md",
       "note": "line "

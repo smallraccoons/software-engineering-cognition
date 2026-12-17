@@ -66,6 +66,123 @@ SHAREABLE = {"L1", "L2"}
 BUNDLE_FILES = ("manifest.json", "BRANCH.txt", "COMMIT.txt", "PR-BODY.md")
 
 
+# --- R48 节点身份体系（Ed25519，openssl 实现） ------------------------------
+# 缺陷：R223/R47 的 contributor 是「自声明字符串」——谁都能写别人名字，
+# 署名不可验证（"署名是仲裁与归属的唯一依据"却没有身份凭据）。
+# 第一性：身份 = 一把密钥持有者。贡献绑定到「能签出这个 hash 的私钥」，
+# 而非一个字符串名。验签不需要信任任何中心——公钥即身份（指纹即 node_id）。
+# 实现走 openssl（stdlib 无 Ed25519；本机/ubuntu 均带 openssl）：
+#   node init  → ~/.cognition/node.key (Ed25519 私钥) + node_id=fingerprint(pub)
+#   contribute --sign → 条目带 node_id + sig(Ed25519(hash|id|contributor))
+#   verify     → 用节点公钥验签；无 sig 的旧条目仍可读（向后兼容，标 unsigned）
+import subprocess as _sp
+import shutil as _shutil
+
+def _node_home():
+    """节点目录的根：经 peers.home()（全仓唯一 home 出口，PORT 律），不自己触达 home。"""
+    import peers as _peers
+    return _peers.home()
+
+
+NODE_DIR = _node_home() / ".cognition"
+NODE_KEY = NODE_DIR / "node.key"
+
+
+def _openssl():
+    return _shutil.which("openssl")
+
+
+def _node_pub_pem():
+    """从私钥导出公钥 PEM（openssl pkey -pubout）。"""
+    r = _sp.run([_openssl(), "pkey", "-in", str(NODE_KEY), "-pubout"],
+                capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def node_id_of():
+    """node_id = 公钥 DER 的 sha256 前 16 hex（公钥即身份）。"""
+    r = _sp.run([_openssl(), "pkey", "-in", str(NODE_KEY), "-pubout", "-outform", "DER"],
+                capture_output=True)
+    if r.returncode != 0:
+        return ""
+    return hashlib.sha256(r.stdout).hexdigest()[:16]
+
+
+def node_init(force=False):
+    """生成节点 Ed25519 密钥对（幂等；已存在且非 force 则只读回 id）。"""
+    NODE_DIR.mkdir(parents=True, exist_ok=True)
+    if NODE_KEY.is_file() and not force:
+        return {"ok": True, "node_id": node_id_of(), "action": "exists"}
+    r = _sp.run([_openssl(), "genpkey", "-algorithm", "ed25519", "-out", str(NODE_KEY)],
+                capture_output=True, text=True)
+    if r.returncode != 0:
+        return {"ok": False, "error": "openssl genpkey 失败：%s" % r.stderr[:100]}
+    try:
+        NODE_KEY.chmod(0o600)
+    except OSError:
+        pass
+    return {"ok": True, "node_id": node_id_of(), "action": "generated"}
+
+
+def node_sign(message):
+    """用节点私钥对 message 做 Ed25519 签名，返回 hex。"""
+    if not NODE_KEY.is_file():
+        return ""
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", delete=False) as f:
+        f.write(message)
+        mp = f.name
+    with tempfile.NamedTemporaryFile(delete=False) as f2:
+        sp = f2.name
+    try:
+        r = _sp.run([_openssl(), "pkeyutl", "-sign", "-inkey", str(NODE_KEY),
+                     "-rawin", "-in", mp, "-out", sp], capture_output=True, text=True)
+        if r.returncode != 0:
+            return ""
+        return Path(sp).read_bytes().hex()
+    finally:
+        for x in (mp, sp):
+            try:
+                Path(x).unlink()
+            except OSError:
+                pass
+
+
+def node_verify(message, sig_hex, pub_pem=None):
+    """验签：用公钥（默认本节点）验 message。"""
+    if not sig_hex:
+        return False
+    import tempfile
+    pub = pub_pem or _node_pub_pem()
+    if not pub:
+        return False
+    with tempfile.NamedTemporaryFile("w", delete=False) as f:
+        f.write(message)
+        mp = f.name
+    with tempfile.NamedTemporaryFile(delete=False) as f2:
+        f2.write(bytes.fromhex(sig_hex))
+        sp = f2.name
+    with tempfile.NamedTemporaryFile("w", delete=False) as f3:
+        f3.write(pub)
+        pp = f3.name
+    try:
+        r = _sp.run([_openssl(), "pkeyutl", "-verify", "-pubin", "-inkey", pp,
+                     "-rawin", "-in", mp, "-sigfile", sp],
+                    capture_output=True, text=True)
+        return r.returncode == 0
+    finally:
+        for x in (mp, sp, pp):
+            try:
+                Path(x).unlink()
+            except OSError:
+                pass
+
+
+def _signable(e):
+    """签名覆盖的范围：id|contributor|hash（不覆盖 ts 等可变字段）。"""
+    return "%s|%s|%s" % (e.get("id", ""), e.get("contributor", ""), e.get("hash", ""))
+
+
 def _now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -121,6 +238,14 @@ def contribute(args, apply=False):
         "status": "proposed",
     }
     entry["hash"] = _entry_hash(entry)
+    # R48：节点身份签名（有 ~/.cognition/node.key 或 --sign 时签）
+    if getattr(args, "sign", False) or NODE_KEY.is_file():
+        nid = node_id_of()
+        if nid:
+            sig = node_sign(_signable(entry))
+            if sig:
+                entry["node_id"] = nid
+                entry["sig"] = sig
     if any(r.get("hash") == entry["hash"] for r in rows):
         return {"ok": True, "action": "noop", "hash": entry["hash"], "note": "同条目已存在，append-only 不重复写"}
     if apply:
@@ -201,6 +326,85 @@ def verify(args):
                        errors="replace", cwd=str(ROOT))
     return {"ok": r.returncode == 0, "exit": r.returncode,
             "tail": [l for l in r.stdout.splitlines() if "对账：" in l or "ERR" in l][:6]}
+
+
+# ④b 跨节点汇聚（R47 多用户测试基座）：把另一节点导出的 ledger 汇入本节点
+def import_ledger(args, apply=False):
+    """把另一节点的贡献账（JSONL）汇入本节点 CONTRIB。
+
+    多用户共享的最小闭环需要"两个节点各有一份账"——但 R223 骨架只做了单机
+    读写。跨节点时，节点 B 的 ledger 必须能汇入节点 A（反之亦然），且：
+      - 按条目的 (id, contributor, hash) 幂等去重（同一物理量不写两次）；
+      - 保留 contributor 署名（署名是仲裁与归属的唯一依据，不得丢）；
+      - L3 条目拒收（共享层边界与 contribute 同口径，L3 绝不跨节点）；
+      - 只写 proposed 状态（未裁定条目跨节点导入仍是 proposed，不冒充 resolved）；
+      - 默认 dry-run，--apply 才写盘（与其它子命令同纪律）；
+      - 机器不判冲突（导入只搬运，merge 才报冲突、人裁定）。
+    """
+    src = Path(args.from_path)
+    if not src.is_file():
+        return {"ok": False, "error": "源 ledger 不存在：%s" % src}
+    rows_in = _load_jsonl(src)
+    if not rows_in:
+        return {"ok": False, "error": "源 ledger 为空：%s" % src}
+    rows = _load_jsonl(CONTRIB)
+    existing = {r.get("hash") for r in rows}
+    added, skipped_dup, skipped_l3, bad = [], 0, 0, []
+    for r in rows_in:
+        if not isinstance(r, dict):
+            bad.append("non-dict")
+            continue
+        if r.get("layer") not in SHAREABLE:
+            skipped_l3 += 1
+            continue
+        h = r.get("hash") or _entry_hash(r)
+        if h in existing:
+            skipped_dup += 1
+            continue
+        item = {
+            "schema": 1,
+            "id": r.get("id"),
+            "contributor": r.get("contributor"),
+            "round": r.get("round", ""),
+            "claim": r.get("claim", r.get("id")),
+            "layer": r.get("layer"),
+            "evidence": r.get("evidence", "imported"),
+            "baseline": r.get("baseline", "unset"),
+            "ts": r.get("ts") or _now(),
+            "status": "proposed",
+            "imported_from": str(src),
+        }
+        # R48：保留签名（跨节点验签的唯一依据；丢了等于把签名作废）
+        if r.get("sig"):
+            item["sig"] = r["sig"]
+        if r.get("node_id"):
+            item["node_id"] = r["node_id"]
+        item["hash"] = h
+        rows.append(item)
+        existing.add(h)
+        added.append(item["hash"])
+    if apply and added:
+        _write_jsonl(CONTRIB, rows)
+    # R48：验签统计（有 sig 的条目用 import 的 --pub 公钥验；无 sig 标 unsigned）
+    verified = unverified = unsigned = 0
+    for h in added:
+        it = next((x for x in rows if x.get("hash") == h), None)
+        if not it:
+            continue
+        if it.get("sig"):
+            if node_verify(_signable(it), it["sig"], getattr(args, "pub", None)):
+                verified += 1
+            else:
+                unverified += 1
+        else:
+            unsigned += 1
+    return {"ok": True, "action": "written" if (apply and added) else "dry-run",
+            "source": str(src), "total_in_source": len(rows_in),
+            "added": len(added), "skipped_dup": skipped_dup,
+            "skipped_l3": skipped_l3, "bad": len(bad),
+            "verified_sig": verified, "unverified_sig": unverified,
+            "unsigned": unsigned,
+            "hashes": added[:20]}
 
 
 # ⑤ 外部传输载荷 -------------------------------------------------------
@@ -422,10 +626,128 @@ def selftest():
             check("E4 L3 条目被前置拒绝",
                   ex.get("ok") is False and "L3" in ex.get("error", ""))
             check("E4 L3 拒绝不写盘", empty_or_missing(e4c))
+
+            # E5（R47 跨节点汇聚）：import 把另一节点 ledger 汇入，幂等去重 /
+            #   L3 拒收 / 署名保留 / dry-run 不写盘。
+            _write_jsonl(CONTRIB, [])
+            peer = Path(td) / "peer-ledger.jsonl"
+            peer_rows = [
+                {"schema": 1, "id": "crit-B", "contributor": "nodeB", "round": "R47",
+                 "claim": "判据B", "layer": "L1", "evidence": "manual",
+                 "baseline": "0.6", "ts": _now(), "status": "proposed"},
+                {"schema": 1, "id": "crit-secret", "contributor": "nodeB", "round": "R47",
+                 "claim": "L3 正文", "layer": "L3", "evidence": "manual",
+                 "baseline": "unset", "ts": _now(), "status": "proposed"},
+            ]
+            for pr in peer_rows:
+                pr["hash"] = _entry_hash(pr)
+            _write_jsonl(peer, peer_rows)
+            im1 = import_ledger(argparse.Namespace(from_path=str(peer)), apply=False)
+            check("E5 import dry-run 不写盘",
+                  im1.get("ok") and im1.get("added") == 1 and im1.get("skipped_l3") == 1
+                  and len(_load_jsonl(CONTRIB)) == 0)
+            im2 = import_ledger(argparse.Namespace(from_path=str(peer)), apply=True)
+            check("E5 import 落盘且 L3 拒收",
+                  im2.get("added") == 1 and im2.get("skipped_l3") == 1)
+            imported = _load_jsonl(CONTRIB)
+            check("E5 署名保留", imported and imported[0].get("contributor") == "nodeB")
+            im3 = import_ledger(argparse.Namespace(from_path=str(peer)), apply=True)
+            check("E5 import 幂等去重", im3.get("added") == 0 and im3.get("skipped_dup") == 1)
+            check("E5 无 L3 落盘", all(r.get("layer") != "L3" for r in imported))
+
+            # E6（R48 节点身份 + 共享通道）：Ed25519 签名/验签；publish-node/sync-from
+            global NODE_KEY, NODE_DIR
+            orig_k, orig_d = NODE_KEY, NODE_DIR
+            NODE_DIR = Path(td) / ".cognition"
+            NODE_KEY = NODE_DIR / "node.key"
+            ni = node_init(force=True)
+            check("E6 node init 生成密钥", ni.get("ok") and len(ni.get("node_id") or "") == 16)
+            msg = "crit-x|alice|abcd1234"
+            check("E6 Ed25519 签验一致", node_verify(msg, node_sign(msg)) is True)
+            check("E6 篡改消息验签失败", node_verify(msg + "!", node_sign(msg)) is False)
+            _write_jsonl(CONTRIB, [])
+            sc = argparse.Namespace(id="crit-S", contributor="alice", round="R48",
+                                    claim="签验条目", layer="L1", evidence="manual",
+                                    baseline="0.7", sign=True)
+            rs = contribute(sc, apply=True)
+            rows_s = _load_jsonl(CONTRIB)
+            check("E6 contribute 带 sig 落盘", bool(rows_s and rows_s[0].get("sig") and rows_s[0].get("node_id")))
+            # 共享目录 publish-node + 另一节点 sync-from
+            shared = Path(td) / "shared"
+            pn = publish_node(shared, apply=True)
+            check("E6 publish-node 写共享目录", pn.get("ok") and Path(pn.get("dest", "")).is_file())
+            _write_jsonl(CONTRIB, [])
+            # 模拟「另一节点」：把共享目录里的本节点副本名改掉（sync_from 跳过本节点）
+            peer_dir = shared / "peer-node"
+            peer_dir.mkdir(parents=True, exist_ok=True)
+            (peer_dir / "contrib.jsonl").write_text((shared / pn["node_id"] / "contrib.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+            sy = sync_from(shared, apply=True)
+            check("E6 sync-from 汇入且验签计数", sy.get("ok") and sy.get("results") and sy["results"][0].get("verified", 0) >= 1)
+            NODE_KEY, NODE_DIR = orig_k, orig_d
     finally:
         CONTRIB, SNAPSHOT = orig_c, orig_s
     print("selftest：%s（%d/%d）" % ("PASS" if ok else "FAIL", tally["pass"], tally["n"]))
     return 0 if ok else 1
+
+
+# --- R48 节点间共享目录（pull 式订阅/推送，无网络依赖） -------------------
+# 缺陷：R47 跨节点靠人工 scp（无自动订阅/推送通道）。
+# 第一性：共享通道 = 一个「共享目录」作为汇点——每个节点把自己的 ledger
+# 快照写到 `<shared>/<node_id>/contrib.jsonl`（push），别的节点
+# `sync-from <shared>` 扫描该目录把各节点 ledger 汇入本节点（pull）。
+# 不联网、不依赖服务端；目录可放共享盘/同步盘/NFS。幂等复用 import_ledger。
+
+DEFAULT_SHARED = NODE_DIR / "shared"
+
+
+def publish_node(shared=None, apply=False):
+    """把本节点 ledger 快照写到共享目录（push）。返回 {ok,path,count}。"""
+    sd = Path(shared) if shared else DEFAULT_SHARED
+    rows = _load_jsonl(CONTRIB)
+    nid = node_id_of() or "unnamed-node"
+    dest = sd / nid / "contrib.jsonl"
+    if not apply:
+        return {"ok": True, "action": "dry-run", "dest": str(dest), "count": len(rows)}
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    _write_jsonl(dest, rows)
+    # 写节点元信息（node_id + 公钥）
+    meta = {"schema": 1, "node_id": nid, "at": _now(), "count": len(rows)}
+    try:
+        meta["pubkey"] = _node_pub_pem()
+    except Exception:
+        pass
+    (dest.parent / "node.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"ok": True, "action": "written", "dest": str(dest), "count": len(rows), "node_id": nid}
+
+
+def sync_from(shared=None, apply=False):
+    """扫描共享目录，把其他节点的 ledger 汇入本节点（pull）。"""
+    sd = Path(shared) if shared else DEFAULT_SHARED
+    if not sd.is_dir():
+        return {"ok": False, "error": "共享目录不存在：%s" % sd}
+    nid = node_id_of()
+    found, results = [], []
+    for d in sorted(sd.iterdir()):
+        if not d.is_dir() or d.name == nid:
+            continue
+        f = d / "contrib.jsonl"
+        if not f.is_file():
+            continue
+        found.append(d.name)
+        # R48：用节点自己的公钥（node.json 内 pubkey）验签——不是本节点公钥
+        pub = None
+        mj = d / "node.json"
+        if mj.is_file():
+            try:
+                pub = json.loads(mj.read_text(encoding="utf-8")).get("pubkey")
+            except Exception:
+                pub = None
+        ns = argparse.Namespace(from_path=str(f), pub=pub)
+        r = import_ledger(ns, apply=apply)
+        results.append({"node": d.name, "added": r.get("added"), "dup": r.get("skipped_dup"),
+                        "verified": r.get("verified_sig"), "unsigned": r.get("unsigned")})
+    return {"ok": True, "action": "written" if apply else "dry-run",
+            "shared": str(sd), "nodes_found": found, "results": results}
 
 
 def main():
@@ -435,6 +757,7 @@ def main():
     for k in ("id", "contributor", "round", "claim", "layer", "evidence", "baseline"):
         c.add_argument("--" + k)
     c.add_argument("--apply", action="store_true")
+    c.add_argument("--sign", action="store_true", help="用节点私钥签名（Ed25519）")
     m = sub.add_parser("merge")
     m.add_argument("--resolve", help="人裁定的冲突 id")
     m.add_argument("--winner", help="胜出条目 hash")
@@ -446,6 +769,20 @@ def main():
     e = sub.add_parser("export", help="生成人审后手提交的本地 PR bundle")
     e.add_argument("--out", default="", help="输出目录，默认 <root>/archive/.pr-bundle/")
     e.add_argument("--apply", action="store_true", help="落盘；默认 dry-run 零写入")
+    im = sub.add_parser("import", help="把另一节点的贡献账（JSONL）汇入本节点（R47）")
+    im.add_argument("--from", dest="from_path", required=True,
+                    help="外部 ledger 文件路径（另一节点的 .contributions.jsonl）")
+    im.add_argument("--pub", default=None, help="验签用公钥 PEM（不传用本节点公钥）")
+    im.add_argument("--apply", action="store_true", help="落盘；默认 dry-run 零写入")
+    nd = sub.add_parser("node", help="节点身份（Ed25519 密钥；R48）")
+    nd.add_argument("action", choices=["init", "id"])
+    nd.add_argument("--force", action="store_true")
+    pb = sub.add_parser("publish-node", help="把本节点 ledger 快照写到共享目录（push，R48）")
+    pb.add_argument("--shared", default=None)
+    pb.add_argument("--apply", action="store_true")
+    sy = sub.add_parser("sync-from", help="扫描共享目录汇入其他节点 ledger（pull，R48）")
+    sy.add_argument("--shared", default=None)
+    sy.add_argument("--apply", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
 
@@ -461,6 +798,14 @@ def main():
         r = verify(a)
     elif a.cmd == "export":
         r = export(a, a.apply)
+    elif a.cmd == "import":
+        r = import_ledger(a, a.apply)
+    elif a.cmd == "node":
+        r = node_init(a.force) if a.action == "init" else {"ok": True, "node_id": node_id_of()}
+    elif a.cmd == "publish-node":
+        r = publish_node(a.shared, a.apply)
+    elif a.cmd == "sync-from":
+        r = sync_from(a.shared, a.apply)
     else:
         ap.print_help()
         return 2

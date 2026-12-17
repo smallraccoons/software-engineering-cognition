@@ -193,12 +193,20 @@ def classify(root, members, cell):
     指称（mention）不是归属（membership）；归属只认结构字段 members。
     """
     idx = _member_index(root)
-    cov = [m["name"] for m in members if m["name"] in idx]
-    unc = [m["name"] for m in members if m["name"] not in idx]
+    # R50：infra 判据（mech_role=infra，对象=治理产物，合法不归族）也算「已归属」——
+    # 它不是缺口。原实现只看 members，infra 被当 uncovered → CGQ 假积压（实测 9 格 27 条全 infra）。
+    ci = ((_load(root / IDX_REL, {}) or {}).get("criteria") or {})
+    infra = {n for n, v in ci.items() if (v or {}).get("mech_role") == "infra"}
+    cov = [m["name"] for m in members if m["name"] in idx or m["name"] in infra]
+    unc = [m["name"] for m in members if m["name"] not in idx and m["name"] not in infra]
+    def _by(m):
+        # infra 不属于 member_index（无族），covered_by 里记 [infra] 标注
+        return idx[m] if m in idx else ["infra"]
+
     if not unc:
-        return "covered", {"covered_by": {m: idx[m] for m in cov}}
+        return "covered", {"covered_by": {m: _by(m) for m in cov}}
     if cov:
-        return "partial", {"covered_by": {m: idx[m] for m in cov},
+        return "partial", {"covered_by": {m: _by(m) for m in cov},
                            "uncovered": unc,
                            "why": "格内 %d 条已被族收录、%d 条未收录：裁定动作是收成员，"
                                   "不是给格起名" % (len(cov), len(unc))}
@@ -224,6 +232,11 @@ def synth(root):
         kind, kins = classify(root, members, cell)
         if len(members) < MIN_N:
             state = "single"
+        elif kind == "partial":
+            # R50：格内判据**部分已被族收录**（kind=partial）时，裁定动作是「收成员」
+            # （members_link.adopt），不是「给格起名」——原实现只看 len/terms，
+            # 把 partial 也当 pending 待命名（假缺口）。
+            state = "partial"
         elif terms:
             state = "pending"
         else:

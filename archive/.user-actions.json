@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "version": "R305",
+ "why": "用户待办/待裁账本（R303）：收口时『留给你的』此前只写在回复里（无载体/无期限/无状态）→ 建账本跟踪。R305 刷新：UA-02/03 数字按产生层现数纠正，UA-04 因前提消失（委托形态挖尽）转 done",
+ "actions": [
+  {
+   "id": "UA-01",
+   "round": "R303",
+   "action": "是否把 FAMILY_CAP『计数>12 判红』降为 WARN 观测、判红换可机检对象（family_split 少数 cell 成员候选）",
+   "owner": "user",
+   "due": "2027-03-31",
+   "status": "open",
+   "why": "R300 制度审视：计数代理机理+12拍数"
+  },
+  {
+   "id": "UA-02",
+   "round": "R303",
+   "action": "method 缺 48 卡 family-cell-map pending_ratify——是否给一条裁定把它 ratified（R305 现数：旧数 49，admission 口径现数 48）",
+   "owner": "user",
+   "due": "2027-03-31",
+   "status": "open",
+   "why": "不替人裁（取向决策）；R305 数字按产生层现数刷新"
+  },
+  {
+   "id": "UA-03",
+   "round": "R303",
+   "action": "无依据阈值是否逐个补依据（或继续 waive）——R305 现数三档：阈值共 49 = code 绑定 10 + doc 绑定 8 + 真拍数(none) 31（旧数 41 已陈旧）",
+   "owner": "user",
+   "due": "2027-03-31",
+   "status": "open",
+   "why": "R301 阈值依据体检；R305 按 threshold_basis 产生层现数刷新为三档"
+  },
+  {
+   "id": "UA-04",
+   "round": "R303",
+   "action": "neg_example 18（forms 0 / delegated）是否继续挖 negderived 委托形态",
+   "owner": "user",
+   "due": "2027-03-31",
+   "status": "done",
+   "resolution": "R305：前提消失——委托形态挖尽（delegated=0、liar=0），会判红 67 条 neg_example 并集 67/67、red_gap=0；红形态六族扩展（fail-closed/判决元组/IfExp/elif 链/反守卫/裸 extend）经 backfill 消费 15 条。余下「有人真的试过」层（回归覆盖）机器造不出，须 specimens --run 实跑，非委托挖掘问题",
+   "why": "R299 余数；R305 闭环转 done"
+  },
+  {
+   "id": "UA-05",
+   "round": "R303",
+   "action": "DSH 的 B' 指针（AGENTS.md 加认知插件工具指针）要不要我加（改 DSH 外部仓库需你同意）",
+   "owner": "user",
+   "due": "2027-03-31",
+   "status": "open",
+   "why": "R297 DSH 核查"
+  }
+ ]
+}

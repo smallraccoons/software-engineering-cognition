@@ -219,6 +219,70 @@ def _norm(s):
     return re.sub(r'[\s，。；：、（）()\-—·]', '', s)
 
 
+# ---------------------------------------------------------------------------
+# 隔离元门禁（R195/C-162）：个人数据不进共享面 —— 收割入口拦截
+#
+# 为什么拦截挂在收割入口而不是只做事后清理：H-0709 已证「只清队列打不赢」——
+# 队列脱敏改变文本后，源文本会被当新条目再收割（seen 按文本去重的副作用）。
+# 事后清理是治标；入口拦截是治本：源头漏脱敏时，个人数据在入库前被挡在共享面
+# 之外，而不是先入库再靠扫描追认。token 清单私存（archive/.private-tokens.json，
+# gitignored），本文件不含任何真名——拦截机制自身不得成为新的泄漏面。
+# ---------------------------------------------------------------------------
+
+def _isolation_tokens():
+    """私存 token 清单装载。缺失/不可读时返回空列表（无拦截依据）。
+
+    收割是批处理，不因私存文件缺失而全拒（fail-open）；但「清单缺失」是
+    **可观测事实**，由 isolation_scan 显式报出，不在此静默吞掉。
+    """
+    p = os.path.join(SKILL, 'archive', '.private-tokens.json')
+    if not os.path.exists(p):
+        return []
+    try:
+        cfg = json.load(io.open(p, encoding='utf-8'))
+        return [t for t in (cfg.get('tokens') or []) if t]
+    except Exception:
+        return []
+
+
+def _has_personal_data(text, tokens):
+    """候选文本是否含个人标识 token（子串匹配，与 ledger_sanitize.postcheck 同口径）。
+
+    返回命中的 token 或 None。调用方只判「是否命中」做拦截，**不得**把命中
+    的 token 值写进日志/队列——拦截动作自身不回 token，避免二次泄漏。
+    """
+    for tk in tokens:
+        if tk and tk in text:
+            return tk
+    return None
+
+
+def isolation_selftest(verbose=True):
+    """隔离元门禁自证：拦截判据判别力＋token 清单装载（合成 token，不触真名）。"""
+    def rep(ok, name, note=''):
+        if verbose:
+            print('  [%s] %s%s' % ('PASS' if ok else 'FAIL', name,
+                                   ('  ' + note) if note else ''))
+        return 0 if ok else 1
+    bad = 0
+    # 1) 匹配判据判别力：含 token 必命中、不含必不命中（合成 token 防泄漏真名）
+    bad += rep(_has_personal_data('abc FAKE_TOK_XYZ def', ['FAKE_TOK_XYZ'])
+               == 'FAKE_TOK_XYZ', '含 token 命中')
+    bad += rep(_has_personal_data('clean cognition text', ['FAKE_TOK_XYZ']) is None,
+               '不含 token 不命中')
+    bad += rep(_has_personal_data('', ['FAKE_TOK_XYZ']) is None, '空文本不命中')
+    # 2) 多 token 任一命中即拦截（判据是「含任一」，非「全含」）
+    bad += rep(_has_personal_data('x TOKEN_A y', ['TOKEN_A', 'TOKEN_B']) == 'TOKEN_A',
+               '多 token 任一命中')
+    # 3) 空 token 清单不误伤（无拦截依据时放行，缺失由 isolation_scan 报）
+    bad += rep(_has_personal_data('any text', []) is None, '空清单放行')
+    # 4) token 清单装载为列表（只报项数，不报内容，防泄漏）
+    toks = _isolation_tokens()
+    bad += rep(isinstance(toks, list), 'token 清单装载为列表',
+               '(当前 %d 项；缺失时空列表，属可观测事实)' % len(toks))
+    return bad
+
+
 def family_selftest():
     bad = 0
     for t, want in FAM_CASES:
@@ -261,9 +325,17 @@ def _locus_of(rec):
     两份表就是两个源，改一处另一处必然漂移（同一物理量不得两个源）。
     传入**整条 rec**：classify 判的是 text+family+form 三者合起来，
     只给 text 会丢掉已补的判别字段，把本可判的条目降成 undecidable。
+
+    R46：返回 (locus, why, falsifiable) 三元组——旧实现只写 locus，
+    locus_why/falsifiable 留 None（147 条 open 条目全缺，与 loci 权威表
+    划定的「undecidable 须留理由」脱钩）。这两个字段本就由 landing_triage
+    的 classify().why 与 falsifiable(locus) 给出，在此一次取齐，
+    避免下游每次全量重算、也避免「写了 locus 却不写依据」静默发生。
     """
     import landing_triage as _LT
-    return _LT.classify(rec).get("locus") or "undecidable"
+    r = _LT.classify(rec)
+    locus = r.get("locus") or "undecidable"
+    return (locus, r.get("why") or "", _LT.falsifiable(locus))
 
 
 # 追加点必须补齐的**判别字段**（R173 由逐字段列举改为声明式清单）。
@@ -908,10 +980,19 @@ def _append_entries(q, items, origin="memory"):
     seen = set(_norm(e['text']) for e in q['entries'])
     fresh = q.get('baseline_at') is None
     added, skipped = 0, []
+    _iso = _isolation_tokens()
     for it in items:
         text = (it.get('text') or '').strip()
         if not text:
             skipped.append({'why': '空文本', 'evidence': it.get('evidence')})
+            continue
+        # 隔离元门禁（R195/C-162）：个人数据不进共享面。候选文本含私存 token
+        # 清单中的个人标识 ⇒ 拒收（不入库、不留文本、skipped 只记「拦截」不记
+        # token 值）。源头脱敏之外的第二道闸：源头漏脱敏时在此挡下，而非先入库
+        # 再靠事后扫描追认（H-0709「只清队列打不赢」的治本闭环）。
+        if _has_personal_data(text, _iso):
+            skipped.append({'why': '个人数据拦截（隔离元门禁 R195/C-162）',
+                            'evidence': it.get('evidence')})
             continue
         k = _norm(text)
         if k in seen:
@@ -946,6 +1027,15 @@ def _append_entries(q, items, origin="memory"):
                 continue
             try:
                 _v = _fn(rec)
+                # R46：locus 判别器返回 (locus, why, falsifiable) 三元组——先解包，
+                # 否则下面的「非字符串即抛」会把正常返回值判成坏判别器。
+                if (_f == 'locus' and isinstance(_v, tuple)
+                        and len(_v) == 3 and isinstance(_v[0], str)):
+                    _locus_v, _locus_w, _locus_f = _v
+                    _v = _locus_v
+                else:
+                    _locus_w = None
+                    _locus_f = None
                 # R178：判别器允许返回 `(值, 依据)`。旧实现直接把返回值塞进字段，
                 # 而 `classify_form` 返回的是二元组 ⇒ 13 条条目的 `form` 被存成
                 # `['normative','须']`（JSON 把 tuple 变 list）。后果不是报错，
@@ -963,6 +1053,12 @@ def _append_entries(q, items, origin="memory"):
                 # `family_by` 自己就是依据字段，再给它套一层 `_by_by` 只产生垃圾键。
                 if not _f.endswith('_by'):
                     rec[_f + '_by'] = 'harvest._append_entries:auto'
+                # R46：locus 三元组的另两值（why / falsifiable）在此落盘。
+                if _f == 'locus':
+                    if _locus_w:
+                        rec.setdefault('locus_why', _locus_w)
+                    if _locus_f is not None:
+                        rec.setdefault('falsifiable', _locus_f)
             except Exception as _exc:
                 # 不静默吞：留痕。填不上的字段会让 IN 判据判红（缺判别字段），
                 # 而"填不上"的原因必须可读，否则只剩一句"字段为空"。
@@ -1009,6 +1105,42 @@ def repair_fields(apply=True):
     if apply and fixed:
         _save(q)
     return fixed, unknown
+
+
+def backfill_locus_why(apply=True):
+    """R46：把存量 open 条目的 `locus_why` / `falsifiable` 补齐（幂等，可复跑）。
+
+    产生层已修（`_locus_of` 返回三元组，`_append_entries` 落盘 why+falsifiable），
+    但旧条目是旧判别器的输出：147 条 open 条目 `locus_why=None`、
+    `falsifiable` 部分为 None。`locus` 位本身早已认定 undecidable 须留理由
+    （landing_triage `set_locus` 明写「人工裁定（未写理由＝不可复核）」），
+    缺理由的存量就是「判了位却无留痕」——修产生层不等于修存量。
+
+    只补空字段，不覆盖已有值；`locus_why` 的来源是 `landing_triage.classify`
+    的 why（与判定 locus 同一张表，不另起一份），`falsifiable` 同源 `falsifiable(locus)`。
+    """
+    import landing_triage as _LT
+    q = _load()
+    filled = []
+    for e in q['entries']:
+        if e.get('status') != 'open':
+            continue
+        if e.get('locus_why') is None or e.get('falsifiable') is None:
+            r = _LT.classify(e)
+            locus = e.get('locus') or r.get('locus') or 'undecidable'
+            if e.get('locus_why') is None and r.get('why'):
+                if apply:
+                    e['locus_why'] = r['why']
+                filled.append((e['id'], 'locus_why'))
+            if e.get('falsifiable') is None:
+                fv = _LT.falsifiable(locus)
+                if fv is not None and apply:
+                    e['falsifiable'] = fv
+                if fv is not None:
+                    filled.append((e['id'], 'falsifiable'))
+    if apply and filled:
+        _save(q)
+    return filled
 
 
 def rejudge_form(apply=True):
@@ -1145,6 +1277,14 @@ def apply_landing(q, land, to):
             e['landing'] = vals[0] if len(vals) == 1 else vals
             e['status'] = 'waived' if all(
                 str(v).startswith('waive:') for v in vals) else 'landed'
+            # R46：waive 落位须同步 e['due'] —— check_term 读的是条目字段不是文本，
+            # 只写 @期限不写 due 会被判「挂账无期限（无期即永久豁免）」。
+            # 与 cogledger.resolve 的解析同源：取 waive 文本 '@' 后的 YYYY-MM-DD。
+            _wv = [str(v) for v in vals if str(v).startswith('waive:')]
+            if _wv:
+                _due = _wv[-1].partition('@')[2].strip()
+                if re.match(r'^\d{4}-\d{2}-\d{2}$', _due):
+                    e['due'] = _due
             landed.append(eid)
     return landed, added
 
@@ -1430,7 +1570,7 @@ def main():
         return 0
     if ns.selftest:
         bad = (family_selftest() + cog_selftest() + esc_selftest()
-               + placement_selftest())
+               + placement_selftest() + isolation_selftest())
         print('结论：%s' % ('PASS 分类器有判别力' if not bad else 'FAIL %d 条' % bad))
         return 0 if not bad else 1
     if getattr(ns, 'backfill_placement', False):
@@ -1491,8 +1631,9 @@ def main():
         only = tuple(x.strip() for x in ns.only.split(',') if x.strip()) \
             if ns.only else None
         r = collect_external(ns.project or os.getcwd(), only)
-        print('外源暂存 %d 条｜来源 %s｜写入 %s'
-              % (len(r['entries']), r['sources'], EXTERNAL))
+        print('外源暂存 %d 条｜隔离拦截 %d 条｜来源 %s｜写入 %s'
+              % (len(r['entries']), r.get('blocked_last_run', 0),
+                 r['sources'], EXTERNAL))
         return 0
     if ns.promote:
         r = promote_external(ns.project or os.getcwd(), ns.only, dry=ns.dry_run)
@@ -1621,7 +1762,14 @@ def collect_external(project=None, only=None):
            "entries": list(prev.get("entries") or [])}
     seen = set(_norm(e.get("text") or "") for e in out["entries"])
     items = sources.collect(project or os.getcwd(), enabled=only)
+    _iso = _isolation_tokens()
+    blocked = 0
     for it in items:
+        # 隔离元门禁：外源暂存区（external-inbox.json）亦属共享面（git 跟踪），
+        # 个人数据同样在入口拦截，不入暂存。只记拦截计数，不留 token 值。
+        if _has_personal_data(it.get("text") or "", _iso):
+            blocked += 1
+            continue
         k = _norm(it["text"])
         if k in seen:
             continue
@@ -1631,6 +1779,7 @@ def collect_external(project=None, only=None):
         out["entries"].append({"text": it["text"],
                                "evidence": it.get("evidence") or {},
                                "at": it.get("at") or ""})
+    out["blocked_last_run"] = blocked
     os.makedirs(os.path.dirname(EXTERNAL), exist_ok=True)
     io.open(EXTERNAL, "w", encoding="utf-8").write(
         json.dumps(out, ensure_ascii=False, indent=1))

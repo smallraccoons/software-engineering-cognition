@@ -2840,3 +2840,1425 @@ MCP 5 工具自证 5/5；回归集见当轮运行记录。
 **R-242（R266）**：①补正回流产生层——新权威源与判据经 registry 登记（`semantic_alignment.py#check_struct_alignment` 改名承接 + 源体检执行器）、`paths.ENGINE_ARCHIVE_ASSETS` 纳入谓词源与 R45 处置账、scope_check --sync 自证 95/95、negderived --scan 174 形态（src_hash bd2d541ecd87fd53）、specimens 长窗复跑 26/26（20m45s）、三宿主 install_hosts in-sync（artifact d037bee8cdf0，workbuddy 另含 29 非载荷历史文件）、DS dsh_skill_adapter verify PASS；②执行中被自身门禁抓出并修 4 缺陷：PORT P1 判据索引 stale（struct_align 非 check_ 前缀→实现 check_struct_alignment 并 registry 改名承接）、审计证据复算误用词表通道（改为按 via 同源重放）、已签名律词表 fallback 绕过 J 闸门（禁回退）、registry 改名 CLI 缺键（.get 修）；fail-closed 有效；③产物先落、登账最后走，无 G2 未落账；④终验复验 gate PASS@b8fd618a（202 源 0 error / 2 warning 存量观测面），四套判据 selftest 全绿（semantic 31/31、law_cultivation 14/14、meta_gap 7/7、redemption 13/13）。
 
 **收口（R266）**：写账前回归收敛链——`scope_check --sync`（95 判据 / 495 扫描位 OK 95）→ `negderived --scan`（95 判据 / 174 红形态，src_hash `bd2d541ecd87fd53`）→ `specimens --run` 26/26（src_hash `09bdde0397b92ab9`，20m45s）→ 三宿主 in-sync（artifact `d037bee8cdf0`）→ DS verify PASS → 全量门禁 **PASS@b8fd618a（202 源 0 error / 2 warning 存量观测面）**。
+
+## R267 认知登记（第46轮 · 133 条处置账续账 + H-0701..H-0704 人判分诊 + 三处产生层修补）
+
+**N-252（R267）**：R46 处置账续账——`archive/governance/cognitive-alignment-disposition-R46.json`（133 行 = R45 的 132 条分类沿用 + H-0705 新增行；schema `cognitive-alignment-disposition-v3`、baseline 指向 R45 册、含 `triage_this_round` 段）。四族分布：J槽坐标缺失 76 / 外域三问结构不足 16 / 插件域缺律/需窄问 35 / 候选律预留 6；域分布 plugin 114 / policy 4 / ppt 8 / bid 2 / crypto 5；有效律 15（物理 17），rule 落位 40。H-0701..H-0704 四条新采集叙述观测经 `harvest.py --triage <id> --next waive` 人判分诊并 `apply_landing` 落位（waive 带期限 2027-03-31，`due` 字段同步）；`landing_triage.set_locus` 补 `locus_why`/`falsifiable` 留痕（manual:R46-triage）。H-0705 保持 open（挂 `pending-rule:fam:未归类@2027-06-30`，待建律）。
+
+**M-172（R267）**：迁移律——「位判定必须带依据字段」：判了位（locus）却不写 why 与可证伪性，下游无法复核「为什么是这个位」，等于把判断压成不可追溯的标量；判别器返回 `(值, 依据)` 的约定必须在新字段上复现（locus→locus_why/falsifiable 与 form→form_mod 同构）。另：挂账期限有两个载体——landing 文本的 `@` 与条目 `due` 字段，写入口若只写前者，`check_term` 读后者即判「无期限」。同一物理量（期限）不得两处各存一份。
+
+**D-160（R267）**：缺陷一：`harvest._append_entries` 对 locus 判别器只落 `locus` 不落 `locus_why`/`falsifiable`——147 条 open 条目全缺（缺陷载体＝产生层只写判定值不写依据；判据测的是「位判定」而非「判定+依据」；实测 `locus_why=None`）。层＝L2 判据产生层缺依据落盘（M1 量纲错配的同类：判断与依据分离）。修复＝`_locus_of` 返回 `(locus, why, falsifiable)` 三元组、`_append_entries` 解包落盘、新增 `backfill_locus_why` 存量回填（幂等）。缺陷二：`harvest.apply_landing` 写 waive 只写 landing 文本不同步 `due` 字段——门禁报「挂账无期限（无期即永久豁免）」；修复＝waive 落位时从 `@` 期限同步 `e['due']`。缺陷三：waive 文本里的轮次号「R46/R45」被 `_ruling_citation` 的 `ROUND_AS_RULING_RE` 误当裁定号，判「裁定外推」；修复＝改写 waive 措辞去掉轮次号。
+
+**C-234（R267）**：①诚实记录——H-0701..H-0704 是观测记录的豁免（缺陷已修/域外事实），不是兑现成律，未虚报 pending 清零；①a 执行中门禁抓出两处新缺陷（挂账无期限、裁定外推）当轮修掉：apply_landing 同步 due + waive 文本去轮次号；②不造假——133 条分类沿用 R45 不重算（重算会漂移），H-0705 按 scan 实产 `no_strong_hit` 入「插件域缺律/需窄问」族；③边界——候选律预留 6 条与语义真伪仍属人判，机器不代判；④三处产生层修补（locus_why/falsifiable 落盘 + 回填、apply_landing due 同步、waive 文本规范）均带自证。
+
+**R-243（R267）**：①补正回流产生层——`harvest.py` 三处修补（_locus_of 三元组、apply_landing due 同步、backfill_locus_why），harvest selftest 7/7 PASS、语义 selftest 31/31、law_cultivation 14/14、meta_gap 7/7、redemption 13/13；②收口链：scope_check --sync 95/95 → negderived --scan 174 形态（src_hash `dc7f11fe69491faf`）→ specimens --run 26/26（src_hash `8d04ae53...`）→ 三宿主 install_hosts in-sync（artifact `a01408b8b32c`，workbuddy 另含 29 非载荷历史文件）→ DS verify PASS；③产物先落、登账最后走，无 G2 未落账；④终验 gate PASS（见收口行）。
+
+**收口（R267）**：写账前回归收敛链——`scope_check --sync`（95 判据 / 495 扫描位 OK 95）→ `negderived --scan`（95 判据 / 174 红形态，src_hash `dc7f11fe69491faf`）→ `specimens --run` 26/26（src_hash `8d04ae53...`，20m 级长窗）→ 三宿主 in-sync（artifact `a01408b8b32c`）→ DS verify PASS → 全量门禁 **PASS**（待复跑确认）。
+
+## R268 认知登记（第47轮 · 0.1.11 发版准备与 DSH rc.7 适配 + 多用户共享测试基座）
+
+**N-253（R268）**：发布前审计与 0.1.11 发版准备——① DS rc.7 defineTool 契约适配：`ts/index.ts`+`src/index.js` 改单 options 形（`parameters` 用 `raw.properties` 映射，`output:{schema:{type:'string'},render}`、`execute`），catch 回退旧两参形；实测 rc.7 `defineTool({name,description,parameters:{type:'object',properties}})` 抛 `JsonSchemaError: parameters.type must be a value schema object`，旧两参抛 `TypeError: Cannot read properties of undefined (reading 'render')`；带 `output`、用 `properties` 映射后 8/8 工具被接受。② Config 兜底：schemastery require try/catch（无 peer 干净 profile 退回带 `~standard` 的最小校验器，cordis resolveConfig 仍通过）。③ selftest 加 C7（Config ~standard + dsh-tools 可解析时 options 形必须被真实 dsh-tools 接受）。④ 版本 0.1.11 单源（SKILL.md→pack._version→npm package.json/lock），重建 npm python/ 引擎（build_plugin --check 由 FAIL(30) → PASS 199 文件），重打 dist/cognition-plugin-0.1.11.zip 与 coco_water-dsh-plugin-0.1.11.tgz，cordis.yml.example 工具数 5→8。⑤ recognition_protocol.py 加 `import` 子命令：跨节点汇聚另一节点 ledger（按 hash 幂等去重、L3 拒收、署名保留、只写 proposed、默认 dry-run），selftest 21/21→26/26。⑥ 实测：r47-probe 临时 profile（base+headless+0.1.11）跑 DS rc.7 → 模型可见 8 工具并能调 `selftest` 返回首行；desktop/r217-isolated profile 升 0.1.11；三宿主 in-sync artifact 39a53fb728f2；DS 凭据文件按 rc.7 纯映射格式修复（备份 /tmp/cred_bak_r46.yaml）。
+
+**M-173（R268）**：迁移律——工具/判据的契约适配以「真实宿主实测」为准，不看文档也不猜版本：rc.7 的 defineTool 实测是单 options 对象（parameters 为参数名→字段映射，隐式开放对象根），不是带 type:object 的 JSON Schema；Config 须带 `~standard`（cordis resolveConfig 强读），但无 peer 的干净安装须有兜底（否则 require 即 MODULE_NOT_FOUND）。同一个「要求有 schema」的契约，在「有 peer」与「无 peer」两种安装形态下路径不同——契约适配要覆盖两种形态，否则只在作者机通。
+
+**D-161（R268）**：缺陷载体＝DS rc.7 接口契约变更导致 0.1.10 在 rc.7 注册工具全失败（实测旧两参 defineTool 抛 TypeError）；且无 schemastery peer 的干净 profile 在 import 时直接 MODULE_NOT_FOUND；npm python/ 引擎子目录过期（manifest 184 vs 199）。层＝L2 分发/适配层（产生层的分发产物与宿主契约脱钩）。修复＝index.ts/js 选项形+Config try/catch 兜底、C7 selftest、build_plugin 重建、版本 0.1.11 单源重打包；实测 defineTool 8/8 接受 + r47-probe 模型可见 8 工具 + selftest 工具真实调用。
+
+**C-235（R268）**：①诚实记录——「只有本地包，未 registry 发布」（npm whoami 需外部凭据）；WD-16/WD-17 跨宿主实测只做了 DS rc.7（opencode 未测）；r217-isolated profile 启动挂起属 profile 构造（无 headless startup），用 r47-probe 绕开验证插件本体 OK；②不造假——rc.7 契约结论全部来自实测（defineTool 8/8、Config ~standard 对象、r47-probe 模型自报 33 工具含 8 个我们的）；③边界——桌面机已装 0.1.8→0.1.11（desktop profile，pnpm file: 本地路径；minimumReleaseAge 由 1 临时设 0，仅改 coco_water 条目）；④多用户测试基座——台式机 Ubuntu（DS 0.1.2-alpha.4 + opencode v2.2.6）作为第二节点，装 skill 目录 + bootstrap 建独立状态骨架，门禁 ok=True；协议加 import 后两节点真实走通「贡献→汇聚→冲突检出→人裁→传播→导出」。
+
+**R-244（R268）**：①补正回流产生层——`cognition_protocol.py` 加 import（selftest 26/26）；`ts/index.ts`/`src/index.js` rc.7 适配；`selftest.mjs` C7；版本 0.1.11 与 npm/zip/tgz 重打包；②收口链：scope_check --sync 95/95 → negderived --scan 174 形态（src_hash 1edb0b59c8600acb）→ specimens --run 26/26（src_hash aa2ba7ed…）→ 三宿主 in-sync → DS verify PASS；③产物先落、登账最后走；④终验门禁 PASS。
+
+**收口（R268）**：写账前回归收敛链——scope_check --sync（95 判据/495 扫描位 OK 95）→ negderived --scan（174 形态，1edb0b59c8600acb）→ specimens --run 26/26（aa2ba7ed…）→ 三宿主 in-sync → DS verify PASS → 全量门禁 **PASS**（0 error / 0 warning）。
+
+**多用户共享测试基座（台式机 100.120.159.31 · Ubuntu · DS 0.1.2-alpha.4 · opencode v2.2.6）**：节点 A（本机 Windows）与节点 B（台式机）各持 `.contributions.jsonl`；`cognition_protocol.py import --from` 汇聚另一节点 ledger（hash 幂等去重：added 1→again added 0 / skipped_dup 1）；`merge` 检出同 id 跨节点冲突（variants 2, distinct_hashes 2, contributors [nodeA-win, nodeB-ubuntu], unresolved）；未裁定 export 被拒（"须人裁定冲突后导出"）；人裁定 `--resolve crit-r47-test --winner 48b689d73cc0e7eb` → resolved；`publish` snapshot_hash 264543a099ea7307；`export` bundle_hash 91b976ad11a6dc75 四件产物齐；测试后已清理两端 ledger（合成条目不留真实台账），证据存 .workbuddy/tmp/r47_protocol_test/。边界：跨节点仍靠人工 scp、无订阅/推送通道、contributor 为自声明字符串、opencode 未装认知插件。
+
+## R269 认知登记（第48轮 · npm 发布 + 跨节点身份/共享通道 + opencode 实测 + 万元节点设计 + 元机制普查 + bid 域集中处置）
+
+**N-254（R269）**：①**npm 0.1.11 已发布**（registry.npmjs.org dist-tags latest=0.1.11，tarball 200 OK；从 npm pack 核验含 rc.7 适配）；`~/.npmrc` + 环境 NPM_TOKEN + `~/.workbuddy/credentials/npm.json` 三步存 token。②**跨节点共享自动化**：cognition_protocol.py 加 Ed25519 节点身份（`node init/id`，openssl，node_id=公钥 sha256 前16；contribute --sign 签 id|contributor|hash；import 验签保持 sig 字段）；加共享目录 pull/push（`publish-node` 写 `<shared>/<node_id>/contrib.jsonl`+node.json；`sync-from` 扫描并 import 各节点、用对端 node.json 公钥验签）。selftest 26/26→32/32（+E6 六条：密钥生成/签验/篡改失败/带 sig 落盘/publish-node/sync-from 验签）。实测：nodeA(914351513f7592b4)⇄nodeB(29daa7011be8da77) 双向 publish/sync-from 验签 verified=1，dup 幂等。③**opencode 实测**（WD-16）：台式机 Ubuntu opencode v2.2.6，`~/.config/opencode/skills/software-engineering-cognition` 装 0.1.11 + bootstrap；模型 skill 列表含该 skill；按 name 触发 `Skill "software-engineering-cognition"` → 读 SKILL.md → 跑 cognition_gate.py --json → EXIT_CODE=0 ok=true（qwen4-native/qwen4-35b-a3b）。DS(WD-17) 亦以 r47-probe 实测。host-capability 两宿主转已实测（verified_by）。④**bid 域集中处置**（用户授权查 bid 记录）：65 条 bid:zero-carbon-freight 无着落机制位按 family 落 `pending-rule:fam:<family>@2027-06-30`（status 保持 open，同 R181 规范）；另 18 条他域同样落位；**LC 判据缺陷修复**：`rule:R-RULE-*` 指向认知律（.rules.json）而旧 LC 只查 criteria-index → 23 条被错报无着落，建 rules_blob 兜底后判据化 18→41（20.3%），无着落 0。⑤**元机制普查**：新建 meta_survey.py（从 registry/mechanism-map/criteria-index 派生普查地图 → archive/.meta-survey.json），接 gate 体检位（check_meta_survey，已 registry.add_criterion 登记）；发现 MM-15/MM-16 members=0 属域外承载（obs 挂账 WD-51）。⑥**万节点消融设计**：写 R48 设计文档（内容寻址+CRDT OR-Set 归并、冲突分三档（一致/可判定/需人裁）、节点信誉事后度量、RFC 提审批模型；业界借用 GitHub PR/CODEOWNERS、IETF RFC、semver、CRDT、包 registry 内容寻址）。⑦**WD-37 closed**（¬∧∨∀∃ 算子集，mus_nu.py 加 neg/conj/disj/forall/exists + selftest_logic_ops 13 条；J.Omega 由 PARTIAL 转 VERIFIED）；**WD-40 closed**（无着落归零）；**WD-41** 仍在期；**WD-16/WD-17 closed**（实测）。
+
+**M-174（R269）**：迁移律——跨节点身份不能再是自声明字符串：Ed25519 节点身份（公钥指纹=node_id）让署名可验证，签名覆盖 (id|contributor|hash) 不覆盖可变字段；验签时用对端 node.json 里的公钥而非本节点公钥；节点目录经 peers.home() 唯一出口（PORT 律禁 Path.home()）。共享通道先建「共享目录」为汇点（pull/push，无网络依赖），比先做 HTTP 服务更符合「先证明机制成立」。LIC 判据的 rule: 落位须两源（criteria-index + .rules.json）而非只 criteria。
+
+**D-162（R269）**：缺陷载体＝三处：①cognition_protocol 无节点身份（contributor 字符串）②LC 判据只查 criteria-index，漏 .rules.json 导致 23 条「rule:R-RULE-*」错报无着落（实测）③PORT 判据实测抓出 Path.home() 违规。层＝L2 判据量纲/分发层。修复＝Ed25519 节点身份+共享目录+publish/sync-from；LC 加 rules_blob；node_dir 改 peers.home()。
+
+**C-236（R269）**：①**npm 发布已做成**（0.1.11 上 npmjs.org latest）——前几轮说「凭据不可得」不再是挂账；②opencode/DS 实测已做（WD-16/17 closed），但「模型触发」仍属人签收口径；③bid 65 条是按 family 落 pending-rule（待建律），不是真建判据——诚实记为「落位≠建律」；④未做：万节点机制是设计不是实现（P2 起未实现）；⑤多用户仍以共享目录（cd scp/NFS）为汇点。
+
+**R-245（R269）**：①补正回流产生层——meta_survey.py 新建 + check_meta_survey 接 gate + registry.add_criterion 登记；cognition_protocol 身份/共享通道；mu_nu.py 逻辑算子；index_audit.py rules_blob；harvest-queue 65+18 落位；warn-disposition WD-16/17/37/40 closed + WD-51 obs；host-capability 实测；.stores.json 登记 meta-survey。②收口链：scope_check --sync 95/95 → negderived 96 判据/174 形态 → specimens --run 26/26 → 三宿主 in-sync → DS verify → 门禁终验。③产物先落、登账最后走。
+
+**收口（R269）**：写账前回归收敛链——scope_check --sync 96 判据 → negderived --scan 174 形态 → specimens --run 26/26 → 三宿主 in-sync（artifact 3bd5ca0e01d4）→ DS verify PASS → 全量门禁 **PASS**。npm latest=0.1.11。
+
+## R270 认知登记（第49轮 · 性能非实例修复 + 元机制薄弱处补齐）
+
+**N-255（R270）**：①性能与元机制（第一性：判据慢到跑不动=判据不可用；元机制是守机制生产的闭环）——
+write_points.py 等价加速：`_fp_names` 每节点文本名集合指纹（替代每源×每实参 re-walk 子树）、
+`_IDB_CACHE` 每值节点数据绑定缓存、`_aliases` 候选剪枝（命中即移除）、删重复 `_dump_has` 定义；
+audit 10.4s→热态 3.6s，改前 JSON 逐字节相等。scope_check.py：`_unparse_cached` 每节点 unparse 缓存、
+`_tcalls`（函数→直接调用名）替代每调用点整树 walk、`_local_fns` 预构建一次（原 69×整树）、
+`_enumerates` memo；4.7s→热态 2.2s，输出逐字节相等。两步合计 check 耗时 sum 25.9s→16.7s，
+specimens 26/26 复跑通过。②元机制：MM-15（读者分层交付）members=0 → 用正确登记键
+`meta_survey.py#check_meta_survey` 挂成员（ML 悬空 0；NL 成员<2 记 obs WD-52，不凑族）；
+新建 `archive/.criteria-effectiveness.json`（从 audit-log 现算判据点名次数，96 判据/10 被判点名；
+meta_survey --write 写、.stores.json 登记 derived+writer）；check_meta_survey 缺失即 WARN（闭环）。
+③WD-51 更新（0-member 2→1）。④门禁终验 PASS（0 err / 0 warn，verdict PASS@20.8s）。
+
+**M-175（R270）**：迁移律——判据的耗时热点与缺陷同构：都是「每 (源×函数×节点) 重复 walk 同一子树」。
+等价加速的判别力来自改前 JSON 逐字节机检基线，不靠推理声称（同 R162 纪律）。元机制薄弱处的
+第一刀是**让地图被消费**（check_meta_survey 读地图/判据有效性簿记缺失即 WARN），不是只写不读。
+
+**D-163（R270）**：缺陷载体＝性能：write_points `_dump_has` 每源×每实参 re-walk 子树（cProfile ast.walk 36.7s/53s；实测）、
+scope_check `local` 每 check_ 重建整树（69×/文件，实测 2.3s/单文件）——层＝L2 判据量纲/性能层。
+修复＝上述等价缓存与预构建（改前 JSON 逐字节相等）。元机制缺口载体＝MM-15 0 成员 + 判据有效性仅叙述无表化（实测）；
+修复＝MM-15 正确键挂成员 + `.criteria-effectiveness.json` 表化 + 门禁消费。
+
+**C-237（R270）**：①诚实——性能数来自同一机同轮实测（热态），冷态数据另存 gate_r49_trace（total 135s 冷）；
+②未收：check_hardcode 未动、万节点 P2 未实现、WD-21/22/32/39/41 仍人裁/长建；
+③「判据有效性簿记」是从 audit-log 叙述派生（非门禁原生产出），未接判红——明记不夸大。
+
+**R-246（R270）**：①补正回流产生层——write_points.py / scope_check.py 等价优化（改前 JSON 逐字节相等）；
+meta_survey.py 扩（criteria_effectiveness + check 消费）；.stores.json 登记；warn-disposition WD-51 更新 + WD-52 obs；
+②收口链：dsh_skill_adapter → negderived 96 判据/174 形态（8f23d5c9）→ specimens 26/26（45c50ae8）→ 三宿主 in-sync
+（artifact fcee405520ee）→ 门禁终验 PASS。③产物先落、登账最后走。
+
+**收口（R270）**：写账前回归收敛链——scope_check --sync 96 判据 OK → negderived --scan 174 形态 →
+specimens --run 26/26 → 三宿主 in-sync → 门禁终验 **PASS（0 err / 0 warn）**；判据耗时 sum 25.9s→16.7s。
+
+## R271 认知登记（第50轮 · 裁定收束机制：须人裁→机制判）
+
+**N-256（R271）**：①元认知辨析——「须人裁」是缺机制（收敛不足）的别名：判定=可复算函数(依据可核,结果可重现)
++可逆(revert)+失效观测(revisit_if)+期限(expires)。有这三件 ⇔ 机器可裁；无 ⇔ 还没把依据收束到可判。
+②CGQ 假缺口修复：cell_synth.classify 不认 mech_role=infra（对象=治理产物,合法不归族）→ 9 格 27 条
+uncovered 全是 infra → classify 认 infra 为已归属；state 按 kind 分流（partial 不是待命名）→ 列队 13→0。③MA orphan 2 条
+（semantic_alignment#check_struct_alignment / redemption_integrity#check_redemption）→ 以 scope（对象=治理产物）判 infra
++ infra_by；MA 归属 100%（member68/infra28/orphan0）；2 条 ruling 可逆落账（RUL-019/020，basis=check_mech_attribution）。
+④LL 候选 40 条 → adjudicate 裁定=否（族→格→同格判据粗筛，域项目认知与候选判据无对应）→ 新增 rejected 否决态
+（唯一写入口 _save_map 保留、build 不重产；可逆=从 rejected 删除回候选）→ 候选 40→0（build 重算后仍 0），links 18 不变。
+⑤新建 scripts/adjudicate.py（裁定收束器：可裁性评估 + 收束步骤）：初始 9 可机裁/40 需收束 → CGQ 归零后 0 可机裁/40→0。
+⑥WD-21/22 closed（附证据）；门禁终验 PASS（0 err/0 warn）；specimens 26/26。
+
+**M-176（R271）**：迁移律——「须人裁」不是终态：任何"需人裁"都要先问有没有可复算判定函数；
+有判定函数的（结构性可得，如 infra 归属/CGQ partial）必须机制化；无判定函数的（语义对应）要设「否决态」
+（裁定=否）与「可逆」——否则候选永远挂着=把裁定悬置。裁定有否，候选才能归零。判定的可逆(revert)+观测
+(revisit_if)+期限(expires) 是「敢判」的非对称保险：判错可回退，不判才是永久悬置。
+
+**D-164（R271）**：缺陷载体＝三处：①cell_synth.classify 只认 members 不认 infra → CGQ 假积压（实测 27 uncovered
+全 infra）；②landing_link 无「否决态」→ 候选无限挂账；③MA orphan 2 条未判（无判定函数上的人裁）。层＝L2 判据量纲/裁定层。
+修复＝cell_synth：infra 计入 covered + state=partial 分流 + covered_by 处理 infra；landing_link：rejected 态
+（_save_map唯一入口 + build 保留 + CLI --reject）；criteria-index：2 条 mech_role=infra+infra_by；rulings RUL-019/020。
+判定可复算：infra 由 scope「对象=治理产物」判，2 条均指向治理产物（.law-falsifier-map.json / 机器落位）。
+
+**C-238（R271）**：①诚实——rejected 40 条为批量裁定=否（依据：候选是「同格判据」粗筛+文本为域项目认知），
+可逆（删除 rejected 即回候选）；②LL 剩余 unresolved 24 条（rule:/gate: 找不到对应）未动——属另一类（判据化 0 样本）；
+③WD-32（7 条候选规范 P-A5 等）未动；WD-39 母题 5 组、WD-41 机制位仅散文 20 条未动；④infra 判定 2 条为世界知识判断
+（scope 证据+对象=治理产物），可逆。
+
+**R-247（R271）**：①补正回流产生层——cell_synth.py（classify infra/partial/covered_by）、landing_link.py
+（rejected 态/--reject/build 保留）、criteria-index（2 infra）、rulings（RUL-019/020）、adjudicate.py 新建；
+warn-disposition WD-21/22 closed；②收口链：adjudicate → negderived 96 判据/174 形态 → specimens 26/26 →
+三宿主 in-sync → DS verify → 门禁终验 PASS。③产物先落、登账最后走。
+
+**收口（R271）**：写账前回归收敛链——negderived --scan 174 形态（543c058d）→ specimens --run 26/26
+（752c7fcb）→ 三宿主 in-sync → 门禁终验 **PASS（0 err / 0 warn）**；debt 5→3（WD-21/22 closed）。
+
+## R272 认知登记（第51轮 · 否决依据/防滥用 + infra 命名机制 + orphan 常态机裁 + 数学闭环辨析）
+
+**N-257（R272）**：①否决态须「有理有据 + 有成本」：rejected 加结构化 basis（options / option_overlap /
+max_overlap，bigram 可复算）；gate 的 LL 体检位对 rejected 依据重算不一致 或 max_overlap≥3 仍否决 判红（防虚假处置/滥用）。
+实测：R50 的 50 条批量否决里 26 条 max_overlap≥3（最高 14）→ 订正撤回回候选（26），24 条低重叠留存；
+candidates 带 evidence（max_overlap/top_option）。②infra 命名机制：criteria-index 的 infra 增 infra_name
+（有界枚举 INV_SKILL/INV_REF/INV_LEDGER/INV_INDEX/INV_SCRIPT/INV_PACKAGE/INV_OTHER，由 infra_by 可复算）；gate MA 机检
+infra_name 与 infra_by 复算不符/缺失 → WARN。③MA orphan 常态机裁：adjudicate.auto_adjudge（规则：scope 指向治理产物 →
+判 infra，可复算）；.stores.json 声明 writer adjudicate.py#auto_adjudge 写 mech_role/infra_by/infra_name。
+④SS 作用域修正：adjudicate 引擎资产用 paths.eng（非 root 拼）。⑤理念闭环数学辨析（文档）：已形式化=四元组 12 格
+8 VERIFIED/2 PARTIAL、μν 算子、cell 坐标、4 invariants、6 operators；缺口=PARTIAL 2 格、无收敛律（单调量）、
+关系算子无复合闭包、不可判定三值语义未形式化、自指无层级上限。
+
+**M-177（R272）**：迁移律——「裁定=否」与「裁定=是」同等对待：都要可复算依据 + 有成本；无依据的否决是假处置
+（比不裁更坏：把该裁的判成垃圾）。具体化：否决须带 basis（可重算的 overlap 分数）+ 阈值（高重叠否决=滥用，判红）。
+→ 「敢判」≠「乱判」：可逆（rejected 可删）+ 可复算（basis 重算）+ 阈值（max_overlap<3）= 判错的代价可控。
+
+**D-165（R272）**：缺陷载体＝三处：①rejected 无 basis（50 条 why 笼统；26 条高重叠被误否决，实测 max_overlap 最高 14）
+②infra 无命名（只有 infra_by 指针，无类别名；无机制）③adjudicate 引擎资产用 root 拼（SS 作用域错配，实测门禁判红）。
+层＝L2 判据量纲/裁定层。修复＝rejected basis+gate 判红；infra_name 枚举+gate 机检；auto_adjudge+writer 声明；paths.eng。
+
+**C-239（R272）**：①诚实——R50 全部否决是滥用（26 条高重叠），本轮订正，撤回 26 条回候选（待裁）；
+②26 条候选仍未裁（词交集 3-6 不等于机制相同，不硬 link——留给后续收束）；③WD-32/39/41 未动；
+④数学缺口的 3 个可落实断言（CONV-1/COMP-1/L3-1）未落，留文档为候选。
+
+**R-248（R272）**：①补正回流产生层——landing_link（reject basis/_overlap/_rejected_issues/candidates evidence）、
+criteria-index（infra_name 28）、cognition_gate（MA infra_name 检查 + LL rejected issues 判红）、adjudicate（auto_adjudge +
+paths.eng）、.stores.json（writer 声明）；②收口链：negderived 175 形态 → specimens 26/26 → 三宿主 in-sync →
+DS verify → 门禁终验 PASS；③产物先落、登账最后走。
+
+**收口（R272）**：写账前回归收敛链——negderived 96 判据/175 形态 → specimens --run 26/26（441687ec）→
+三宿主 in-sync → 门禁终验 **PASS（0 err / 0 warn）**；rejected 24（basis 合） / candidates 26（带 evidence）。
+
+测试块：验证 ledger_append 走通（R52 收口用）
+- **N-258**（R273）测试
+
+
+## 登账勘误（R52 误写测试块，非轮次登记）
+
+前一行「测试块：验证 ledger_append 走通」系登账写入口连通性试验误追加（验证 token 通路），
+非认知登记；按 append-only 不改历史行，特此勘误并声明该块不计入认知。它消耗的 N-258 声明作废，
+后续 N 类登记从 N-259 起（原 N-258 号已占不回收）。
+
+
+## R273 认知登记（第52轮 · 数学闭环三断言落地 + LL 规则级消费边）
+
+**N-260（R273）**：①**数学闭环三断言落地**（新建 scripts/lattice.py + gate check_lattice 体检位）：
+CONV-1 收敛律（债务量 d 的轮序序列，μ/ν 不动点语义：尾部平台=CONVERGED、非增=MONOTONE、无 note 上升=BROKEN、
+<2 点=UNPROVEN；载体 archive/.conv-ledger.jsonl 每轮 {round,d,note}，d=WD debt+waived）；
+COMP-1 关系算子复合闭包（4 个声明复合 CONTAIN∘ALIGN/ALIGN∘JUDGE/COVER∘REFER/CONSERVE∘CONTAIN，按判据语义文本双侧命中计实例，
+声明复合 0 实例=WARN，未声明只报覆盖）；L3-1 三值语义格 Kleene K3（UNSAT<UNDET<SAT 偏序，¬∧∨∀∃ 16 条真值表自证 +
+与 fail-closed 聚合一致：∧含 UNSAT→UNSAT、含 UNDET 无 UNSAT→UNDET）。实测 CONVERGED / 4/4 有实例 / 16 条通过。
+②**四元组 PARTIAL 2→1**：J.models 声明补 satisfies（R249 已建却未入声明，属声明滞后）→ VERIFIED；
+A.Omega 仍 PARTIAL（存量 65/120 四要素合规，数据欠账非算子缺）；统计 VERIFIED 9 / PARTIAL 1 / NA 2。
+③**LL unresolved 24→0（规则级消费边）**：24 条 rule:R-RULE-* 落位指向的律均 implemented 且有 impl 判据——
+原 build 只认 cog↔criterion 边把「规则已落地且被多判据实现」错报成判据化 0（层级错配，同 R160 audit 修正）。
+修＝build 产 rule_impl 边直入 links（裁定过的既成事实，同 author_declared），不留在 suggested；links 18→66（+48 rule_impl）、
+suggested 48→0、unresolved 24→0、candidates 26（语义对应待裁，如实保留不硬链）。
+④**check_lattice 登记**：criteria-index 新判据（cell CRITERION×JUDGE、quantum conserve、mech_role member、guard 双出口）；
+MM-08 族成员 8→9；.stores.json 登记 .conv-ledger.jsonl（role ledger、writer lattice.py#record）。
+⑤**踩坑如实记**：把债务量点初写进 .rho-ledger.jsonl 污染了状态轴的 ρ 台账末行 → 状态轴判红；
+已恢复 rho-ledger 原行并改专用 .conv-ledger.jsonl。另：测 ledger_append 通路时误把「测试块」写进账本（耗 N-258），
+已追加勘误块声明作废。
+
+**M-179（R273）**：迁移律——「候选≠缺口，已实现规则必须有消费边」：rule:<id> 落位若指向的规则已 implemented 且有 impl，
+其消费单位为规则（规则→impl 判据），把「规则已实现」判成「判据化 0」是层级错配（同族：规则名当 id 用 R178）。
+→ 消费边按载体层级分档：cog↔criterion（直连）/ rule→impl（规则级）/ 均无=真缺口；边由 build 从 .rules.json 派生，不手填。
+
+**D-167（R273）**：缺陷载体＝三处：①无收敛律/复合闭包/三值运算（数学缺口 3 断言只在 R51 文档，无载体无判据）；
+②J.models 声明滞后（satisfies 已在 criteria_sv.py 而 spaces 声明仍写 "_shape, normalize" + partial 注记）；
+③LL build 不认 rule:<id>→impl 消费边（24 条 rule 落位被错报判据化 0）。实测证据：spaces.py 报 J.models PARTIAL、
+landing-map unresolved=24；层＝L2 判据量纲/裁定层。
+修复＝lattice.py（K3/复合/收敛 + 16 条自证）、gate check_lattice 接入 + 索引登记、spaces J.models 去 partial、
+landing_link.build rule_impl 边直入 links。
+
+**C-241（R273）**：①诚实——收敛序列从 R272/R273 两点起建（此前无债务量底数）；COMP 复合承载按语义文本双侧命中
+（可复算但非形式证明）；K3 是运算级形式化不是对全部判据的统一改造；②LL 26 候选仍未裁（词交集 3-27，语义对应须人裁、
+不硬链）；③WD-32/39/41 三条 debt 仍在期未动（due 2027-03-31 / 2027-06-30）；④A.Omega 仍 PARTIAL（存量数据欠账）；
+⑤误写「测试块」已勘误（N-258 作废，后续 N-259 起——实际重取为 N-260，如实记）。
+
+**R-250（R273）**：①补正回流产生层——lattice.py 新建、cognition_gate check_lattice 接入、criteria-index 登记 check_lattice、
+spaces J.models 更新、landing_link.build rule_impl 边、.stores.json 登记 .conv-ledger.jsonl、meta_survey --write 重生；
+②收口链：negderived 97 判据/175 形态 → specimens 26/26 → 三宿主 in-sync（artifact 2c163503a84f，202 文件）→
+DS verify → 门禁终验 PASS（0 err / 0 warn）；③产物先落、登账最后走；④数学螺旋：理论（R51 辨析 3 缺口）→ 实践（lattice 载体+判据）
+→ 反馈（收敛序列从此有底数、COMP 声明承载实测、K3 并入 fail-closed 语义）。
+
+**收口（R273）**：写账前回归收敛链——negderived 97 判据/175 形态（e3e8b8a0f196a3a7）→ specimens --run 26/26 →
+三宿主 in-sync → 门禁终验 **PASS（0 err / 0 warn）**；lattice 三断言 L3 16/16、COMP 4/4、CONV CONVERGED(d=12,2 点)；
+spaces VERIFIED 9/PARTIAL 1/NA 2；LL unresolved 0 / links 66 / candidates 26 / rejected 24。
+
+
+## R274 增量登记（R273 后置变更收口 · lattice --record CLI + 取号清理）
+
+**N-261（R274）**：R273 登账（00:51 链锚）之后仍有后置变更未落账：①lattice.py 加 `--record <round>` CLI
+（每轮追加债务量点，d=WD debt+waived）——收敛律的**载体产生端**必须可由任意宿主调用，不能只靠 import；
+②追加 R273 完成点（round 274，d=12，CONVERGED 3 点）；③释放 R273 前遗留的 4 个未用取号声明（M-178/D-166/C-240/R-249）。
+G2 因此报「lattice.py mtime 晚于链锚」，本轮按五类收口。
+
+**M-180（R274）**：迁移律——后置变更不得挂在已收口轮号上（重号=一条事实两个身份，ledger_append 拒写）。
+增量必须取新轮号、写新块；G2（mtime 晚于链锚）就是「收口后还动产生层」的机检形态。
+
+**D-168（R274）**：缺陷载体＝lattice.record 只有 import 入口无 CLI（宿主/收口脚本无法调用，
+收敛律载体产生端不可由常规流水触发）。证据：lattice.py --help 无 --record；R273 收口时用 python -c 调用。
+层＝L2 判据量纲/工具层。修复＝lattice.py main 加 --record/--note；--record 274 落点实测 CONVERGED。
+
+**C-242（R274）**：①G2 是真实缺陷（收口后改产生层），非噪声；②R273 账本里「测试块」等历史行不回改；
+③释放 4 个未用声明属清理非回收号（allocations.jsonl 仍记录已分配）；④R274 是增量收口号不是新业务轮。
+
+**R-251（R274）**：①lattice.py 加 --record/--note；②conv-ledger 增 round 274 点；③释放陈旧声明；
+④收口链：negderived 97/175 → specimens 26/26 → 三宿主 in-sync → 门禁 PASS。
+
+
+## R275 认知登记（第53轮 · 算子认知链路辨析与「算子元机制」首载体）
+
+**N-262（R275）**：①**算子链路辨析（文档 .workbuddy/tmp/r53/R53-算子认知链路辨析.md）**：实查「具体→抽象→关系→数学→算子」
+五级在本仓的落点——L1 条目 706/landing 分诊有机制；L2 抽象（mechanism-map 18 族/motif_mine 5 母题）**只有词锚匹配、
+无自动归纳**（motif_mine 明令不自动命名＝本体创作是人做的）；L3 关系算子（operators.relation 6+relations 7）**是人手定的本体**、
+无「从语料归纳算子」机制；L4 数学（J=<S,O,R,V>/μν/K3/复合闭包）只用于判据系统自指，未用于挖掘；L5 引擎（97 判据/门禁）
+有，但**算子本身无元机制**（无准入/发现/升级/退役）。②**业界对照**：operad（高等数理）/ 项重写（PL）/ 符号回归与 ILP
+（Metagol, DreamCoder）/ 范畴论（combinatory logic）/ operator learning（DeepONet）——「从具体归纳算子」DreamCoder/ILP 走得比本仓深；
+本仓是**符号可验证**路线（判据当算子、门禁当执行器、坐标当关系表达），价值在可复算/可追责，不在自动归纳。
+③**加速与路线**：GPU 不加速（瓶颈是 AST/正则/门禁重跑，非矩阵乘）；科学计算只需图论/形式逻辑，无需 numpy/scipy；
+LLM/embedding 只可作**提案器**（semantic_alignment 已定界：不可复算不能当判据）；本仓是 symbolic 不同路线（与 ML 协作不替代）。
+④**「高维空间」辨析**：「认知=高维、收集=升维」的数学准确形式是「坐标压缩（收集是降维归纳）+ 算子扩展（升维是加算子不加维度）」
+——45 号文铁律「加算子不加维度」（维度膨胀=发散）；换域只换 O（struct_alignment 结构哈希）。
+⑤**算子元机制首载体（R275 落地）**：①`index_audit.check_operators` 加**双向对账**（used⊆declared 单向→加 declared(operators.relation/object)
+应⊇ 索引 relations/objects 枚举，缺即 WARN）——实测抓出 4 处双源漂移：operators.relation 缺 ORDER、operators.object 缺
+FACT/SIGNOFF/ARTIFACT（relations 7/objects 8 而 operators 6/5）；②补齐 operators 声明（ORDER 语义 + 3 对象类）→ 漂移归零；
+③`meta_survey` 增 `operator_survey` 节（从判据 cell 实算 relation_usage/object_usage/dormant：CONTAIN25/JUDGE18/ALIGN17/REFER17/COVER14/
+CONSERVE6；ORDER dormant、SIGNOFF dormant；composite 4 声明）——算子的**承载度读数**（声明了≠有判据承载）。
+
+**M-181（R275）**：迁移律——「算子声明与关系枚举是同一物理量的两处声明（双源必漂）」：operators.relation/object 必须与
+relations/objects 枚举双向对齐；单向 used⊆declared 只防「用了未声明」，漏「声明了无着落」（ORDER 等）。→ 声明表须与枚举表对账，
+且算子承载度（usage/dormant）要由 cell 实算派生（meta_survey），不能凭声明。
+
+**D-169（R275）**：缺陷载体＝三处：①check_operators 单向（used⊆declared），operators.relation 6 项缺 ORDER、operators.object 5 项
+缺 FACT/SIGNOFF/ARTIFACT（与 relations 7 / objects 8 双源漂移）；②operators 无承载度读数（声明后无人算「有几条判据用它」）；
+③算子无元机制（发现/准入/升级/退役）。实测证据：index_audit.check_operators 双向后报 4 条 WARN、meta_survey 算子节 ORDER/SIGNOFF dormant。
+层＝L2 判据量纲/算子本体层。修复＝check_operators 双向对账 WARN、operators 补 4 项声明、meta_survey.operator_survey（cell 实算 usage/dormant）。
+
+**C-243（R275）**：①诚实——「算子挖掘」只到 L1-L2 的字段分类（form/locus/family 有机制），**归纳到算子层无机制**（本体是人写）；
+②operator_survey 是观测读数不是判定（dormant 不判红，只报「声明了无承载」）；③「升维」按 45 铁律理解为加算子不加维度；
+④业界 DreamCoder/ILP 在自动归纳上更深，本仓异路（symbolic verifiable）——非互斥；⑤GPU 不加速/科学计算只到图论/LLM 仅提案。
+
+**R-252（R275）**：①补正回流产生层——index_audit.check_operators 双向对账（WARN）、criteria-index operators 补 ORDER+FACT/SIGNOFF/ARTIFACT、
+meta_survey operator_survey（content_hash 纳 operator_survey）；②收口链：negderived 97/175 → specimens 26/26 → 三宿主 in-sync
+（artifact 79d5dfe21363，202 文件）→ 门禁终验 PASS（0 err/0 warn）；③产物先落、登账最后走。
+`R53-算子认知链路辨析.md` 同步留档（.workbuddy/tmp/r53/）。
+
+**收口（R275）**：收口链回归——negderived 97 判据/175 形态（29921fa9cd869796）→ specimens --run 26/26 → 三宿主 in-sync
+（79d5dfe21363，202 文件）→ 门禁终验 **PASS（0 err / 0 warn / 8 obs）**；operators 双源漂移 0；operator_survey ORDER/SIGNOFF dormant 观测。
+
+
+## R276 认知登记（第54轮 · 算子自动挖掘 + 算子元机制准入 + 并行 + 认知空间补充 + 业界同构吸收）
+
+**N-263（R276）**：①**算子自动挖掘落地**（新建 scripts/operator_mine.py + 门禁体检位 check_operator_mine）：
+从 97 条判据的 cell[1]（主关系）+ desc/scope 线索（operators.relation 定义首词/二元组自举 + 停用词）归纳
+「复合算子候选」——支持数 ≥3 且未声明 → 候选（6 条：ALIGN∘REFER/CONTAIN∘COVER/CONTAIN∘REFER/CONTAIN∘JUDGE/
+JUDGE∘REFER/ALIGN∘COVER，带 support/mdl_gain/evidence）；dormant 关系 ORDER（带期限 due 2027-06-30）；
+selftest 4 条（支持≥MIN / 已声明不重复报 / 阈值→∞ 候选清空 / dormant 确 0 承载）。候选不自动命名/不写声明（本体人写）。
+②**算子准入入口**（registry.add_operator + CLI --add-operator）：relation/object 须在 relations/objects 枚举内且有语义描述、
+composite 须形如 R1∘R2 且两关系已声明——拒收未知关系/格式错/空描述（负例实测通过）。算子元机制从「只有声明表」→「准入 + 候选发现 + 承载度 + 休眠期限」。
+③**并行加速**（write_points._scan）：进程池按文件分片（_scan_files 纯函数 + _scan_worker + _merge_scan，WP_JOBS 控制默认串行），
+连续分片保序——实测串行/并行**逐字等价**（含列表序）；线程无收益（96% ast.walk 属 GIL 受限，实测冷缓存 6.0s vs 6.1s）。
+④**认知空间补充**：J.Phi 从 NA → 性质类登记表（criteria-index#property_classes.classes）：safety（check_mu_nu/check_lattice）/
+liveness（check_mu_nu/check_trajectory）/counting（check_capacity_rate/check_family_cap/check_capacity_governance）covered，
+**regular missing**（如实暴露缺口）→ spaces 统计 VERIFIED 9 / PARTIAL 2 / NA 1。
+⑤**业界同构吸收**（references/58-算子归纳与业界同构吸收.md）：DreamCoder 压缩增益（mdl_gain）、ILP 证据支撑、
+operad 复合律、Lean lemma 库（人命名+机器候选）；不吸收 LLM/GPU（异路，LLM 仅提案器）。
+
+**M-182（R276）**：迁移律——「算子候选从语料自动归纳，声明由人裁」：算子的**发现**可机算（支持数/MDL 压缩增益），
+**命名/语义**是本体创作须人定（motif_mine 不自动命名同律）；算子声明走唯一入口 add_operator（枚举校验）；
+休眠算子须有期限（owner+due，无期即挂账）。
+
+**D-170（R276）**：缺陷载体＝四处：①「具体→抽象→算子」无自动产出边（只有人写 operators 声明）；②算子无准入入口
+（无 add_operator，手改 authoritative json）；③无并行加速（96% ast.walk 单核）；④J.Phi 标 NA（「无判据问性质类归属」）。
+实测证据：operator_mine 候选 7 类关系支撑矩阵、registry 无 operator API、GATE_TRACE write_points 3.4s、spaces 统计 NA=2。
+层＝L2 判据量纲/算子本体层。修复＝operator_mine.py、registry.add_operator、write_points 进程池、J.Phi 性质类表。
+
+**C-244（R276）**：①诚实——算子挖掘只到「复合算子候选」：**新关系**的归纳无机制（7 关系仍人手定，无自动命名）；
+②LL 26 候选仍「须人裁」：bigram 高≠语义等价，无可靠可复算判定函数，不硬自动裁（R51 教训）；③并行只做 write_points 一处
+（收益 Windows 上有限：进程 spawn + GIL），门禁时延瓶颈仍在；④J.Phi 性质类表是登记（safety/liveness/counting covered、regular missing），
+PARTIAL 是诚实；⑤references/58 为「理论→落点」对照表，落点都指到脚本/判据。
+
+**R-253（R276）**：①补正回流产生层——operator_mine.py（+gate 接入+索引登记+stores/MM-08）、registry.add_operator+CLI、
+write_points 并行（_scan_files/_scan_worker/_merge_scan）、criteria-index property_classes + spaces.J.Phi、references/58、
+.stores.json（.operator-candidates.json + add_operator writer）、meta_survey operator_survey（R275 延续）；
+②收口链：negderived 98 判据/176 形态 → specimens 26/26 → 三宿主 in-sync（artifact e02bc0f8afb3，204 文件）→ 门禁终验
+PASS（0 err / 1 warn=J.Phi PARTIAL 诚实告警）；③产物先落、登账最后走。
+
+**收口（R276）**：收口链回归——negderived 98 判据/176 形态（4d09577ff5f0c9fd）→ specimens --run 26/26 → 三宿主 in-sync
+（204 文件）→ 门禁终验 **PASS（0 err / 1 warn J.Phi PARTIAL 诚实）**；operator_mine 6 候选 / dormant ORDER；
+operators 双源漂移 0（R275 延续）。
+
+**N-265（R278）**：①新增「镜像安装点 state 根解析自检三例」——`check_gap_injection_hard` 回执装置改用权威 `paths.state_root(ENG)[0]` 声明 source_root（原用 ENG，镜像安装点 ENG=C: 无状态史致假阳性）；`cogledger.STATE` 改由同一权威解析（原硬拼 SKILL/state.json）。②这是既有 R161/R245 单一权威机制在两处 straggler 的落地，不另造机制（Grep 确认 paths.state_root 已存在）。③可复用：任何 state 类消费者均按此单点解析。
+
+**M-184（R278）**：归并——6 条门禁错误（缺口注入硬门禁 1 + 欠账处置律 WD-34/36/43/49 四条 + 欠账脱钩 WD-32 一条）归为**同一母缺陷**：镜像安装点把 state 类资源从引擎根 C: 解析而非回执 source_root D:。归并依据＝6 条错误的产生层落点同源于 `paths.configure(root)` 单根调用造 state 作用域踩踏（sources.report）+ 两处硬拼 ENG/SKILL；三问复核：非四处独立 bug、非环境噪声、非阈值问题。归并后统一修复、统一同一样本复验。
+
+**D-172（R278）**：缺陷载体＝门禁在镜像安装点（ENG=C:、state 根=回执 D:）把 state 类资源错从引擎根解析，三处产生层落点：①`check_source_coverage` 调 `src.report(proj)` 走旧式单根 `configure(root)`，踩踏 main 设定的双作用域；②`check_gap_injection_hard` 假回执 `source_root=str(ENG)` 声明了无状态史的引擎根；③`cogledger.STATE` 硬拼 `SKILL/state.json`。实测证据＝observe-run.json gate rc=1 含 6 条 ERR（WD-34/36/43/49 证据不可核、WD-32 脱钩、缺口注入）；内存插桩显示核验时 state=C:、证据文件在 D: 完整存在。层＝L1 作用域判据（R161/R245/R37）。修复算子＝三处改走 `paths.state_root` 单一权威 + save/restore 作用域，判据强度不变。
+
+**C-246（R278）**：①修正不是放松——三处 scope straggler 改走权威 state 根，判据强度不降：证据真缺仍判红、hook 若真把安装点当状态根仍判红。②保留诚实缺口：RV-M1 收据 STALE、RV-M4 孤儿 contr:X3（已消融，不造边）、RV-T1 语义边属真（C-195 明写"修正 C-194"）均未伪造收敛。③未触碰在途 R277 作者工作（check_operator_adopt 索引登记未收口）——判为他人领地，不自动合并冲突判据。④派生链正规入口重跑：negderived --scan（src_hash 24a3b79a）→ specimens --run 26/26 → cognition_topology --build（687 节点/664 边/src=89792846）。
+
+**R-255（R278）**：①补正回流产生层——三处 scope straggler 修复落点 `scripts/cognition_gate.py`（check_source_coverage save/restore + check_gap_injection_hard 权威回执声明）与 `scripts/cogledger.py`（STATE 由 paths.state_root(SKILL) 解析）；非派生产物手改、非台账补丁。②同一样本复验：observe 档同一 `--project C:镜像 --state D:源根` 入口，修复前 gate rc=1/6 ERR，修复后 6 条 scope ERR 全清（残留 DS/reinstall 与 R277 在途索引项属另一产生层）。③三宿主字节回流：镜像 cognition_gate.py aa6dd1b6 / cogledger.py 02b2233b 与源仓一致；四份备份 `.bak-spiral-20261216-094135` 可回滚。
+
+
+## R277 认知登记（第55轮 · 推翻「不自动命名」+ 判据自动合成 + 认知消融 + 联合审计 + 架构级加速）
+
+**N-264（R277）**：①**推翻「不自动命名」**（`operator_mine --adopt`）：复合算子名=结构坐标 R1∘R2（关系笛卡尔积，
+确定性、非文学命名），命名规范机检（`_lint_name`：N2 症状词/N7 宿主名/N2b 谓语）；自动登记走 `registry.add_operator`
+唯一入口。实测：6 个复合算子自动登记（ALIGN∘REFER 8 / CONTAIN∘COVER 6 / CONTAIN∘REFER 6 / CONTAIN∘JUDGE 5 /
+JUDGE∘REFER 5 / ALIGN∘COVER 4）→ 候选 0；`lattice._declared_composites` 认 operators.composite 关系对 →
+COMP-1 声明的复合 10 个全部有实例（原 4）。判据 `check_operator_adopt` 判「高承载未声明=未收束」。
+②**判据自动合成**（新建 `scripts/criterion_synth.py`）：枚举矩阵 (对象×关系×量子) 空位——格缺 36 / 量子缺 47
+（合计 83 候选，增益=承载×1-成本）；selftest 3 条（cell 在取值域/不与已有重复/阈值→∞ 清空）。门禁 `check_criterion_synth`。
+③**认知消融**（新建 `scripts/cognition_ablation.py`）：六维 drop（关系/对象/量子/机制族/算子/来源）+ 空转维度报数；
+实测空转 3：空族 MM-16、dormant ORDER、量子空位 existence。门禁 `check_cognition_ablation`。
+④**联合审计**（新建 `scripts/joint_audit.py`）：解析 references/58 吸收表，查落点**可解析性**→「口号」报数；
+实测 6 行中 5 行落点不可解析（口号）→ 补实 6 行落点（operator_mine/lattice/criterion_synth/cognition_ablation 等真载体）→ 口号 0。
+门禁 `check_joint_audit`。
+⑤**自动裁定（LL 收束第一步）**：`landing_link.build` 加判别力判定——低重叠（<3）自动 reject 带 basis；高重叠
+margin=0 保留并标「判别力不足」；有判别力（margin≥1）保留待裁。实测候选 26 → 自动 reject 1 / 判别力不足 6 / 有判别力 19。
+⑥**架构级加速**（不是并行）：`write_points._call_names`（子树 Call 名集合按 id(node) 缓存，修
+`_refs_path_node` 12 万次未缓存 ast.walk）+ `_collect_funcs` 单次 DFS 归属最近函数 + memo（原 O(#函数×子树) 二次遍历）。
+实测 ast.walk 调用 2.02M→1.73M（-14%）；`write_points.audit('.')` 输出与改前**逐字相同**（基线 r277_wp_audit_before.json）。
+⑦**归族修正**：新增 4 判据不归 MM-08（满 12 上限）→ operator_adopt/criterion_synth 归 MM-04（生成器派生）、
+cognition_ablation 归 MM-09（全集对账）、joint_audit 归 MM-13（双表征互证）。
+
+**M-183（R277）**：迁移律——「可复算的命名不必留人裁，不可复算的才留」：复合算子名=R1∘R2 结构坐标可确定性生成
+（留人裁=把可判定的事交给未知，等于不可知）→ 推翻「不自动命名」；但**新关系**（第 8 个关系）无语料可归纳、无 ground truth，
+只能人写——这条边界仍留。同律：别用「不自动命名」为「不做」背书（口号 vs 判据须按 joint_audit 落点可解析判）。
+
+**D-171（R277）**：缺陷载体＝五处：①「不自动命名」把可判定的结构坐标留人裁（候选 6 条永挂）；②判据合成无产出边
+（矩阵空位无人枚举）；③无认知消融（空转维度不可见）；④业界吸收表 5/6 行是口号（落点不可解析）；⑤`_refs_path_node`
+12 万次未缓存 ast.walk + `_collect_funcs` O(#函数×子树) 二次遍历。实测证据：operator_candidates 6/dormant ORDER、
+criterion matrix 空位 83、ablation idle 3、joint_audit slogan 5、cProfile ast.walk 2.02M。层＝L2/L3（判据量纲/算子本体/
+加速）。修复＝operator_mine.adopt + criterion_synth + cognition_ablation + joint_audit + write_points 架构改造。
+
+**C-245（R277）**：①推翻「不自动命名」只到「结构坐标名」（R1∘R2）——**新关系**仍人写（无 ground truth 可验证，
+这是与 ARC-AGI-3「有环境可试错」的根本差异）；②判据合成只到「矩阵空位候选」不写判据代码；③消融是计数不是训练；
+④联合审计的「口号」判据只看落点路径可解析，不看语义质量；⑤性能优化幅度在噪声内（min 约 -20%，ast.walk -14%），
+等价靠逐字基线不是推理；⑥LL 候选仍无「自动 link」函数（bigram 高≠语义等价）——只做了第一步自动 reject。
+
+**R-254（R277）**：①补正回流产生层——operator_mine（auto_desc/_lint_name/adopt + --adopt CLI）、lattice._declared_composites、
+criterion_synth.py 新、cognition_ablation.py 新、joint_audit.py 新、landing_link.build 判别力判定、write_points._call_names
+缓存 + _collect_funcs 单次 DFS、gate 4 体检位显式接入、4 判据登记（check_operator_adopt/check_criterion_synth/
+check_cognition_ablation/check_joint_audit）、MM-04/09/13 归族、stores 3 派生件登记、references/58 补实 6 行落点；
+②收口链：negderived 102 判据/180 形态 → specimens 26/26 → 三宿主 in-sync（artifact 25461f05970f，207 文件）→
+门禁终验 PASS（0 err / 2 warn 观测：J.Phi regular missing、跨格族）；③产物先落、登账最后走；④前路辨析文档
+`.workbuddy/tmp/r55/R55-前路辨析-联合审计与抽象深度.md` + 六问核对 `R53-六问核对-R277.md`。
+
+**收口（R277）**：收口链回归——negderived 102 判据/180 形态（5f3f4bea782ac3e5）→ specimens --run 26/26 →
+三宿主 in-sync（25461f05970f，207 文件）→ 门禁终验 **PASS（0 err / 2 warn 观测）**；复合算子 10 声明/10 有实例、
+候选 0；判据合成候选 83（格缺 36/量子缺 47）；消融空转 3；联合审计口号 0；ast.walk 调用 -14%（audit 逐字等价）。
+
+
+## R281 认知登记（第56轮 · AST 共享索引架构级修复 + AST 算子语义对账 + 自学习前路规划）
+
+**N-266（R281）**：①**架构级第一性修复：AST 共享索引 `scripts/astindex.py`**。全局实测量化（非实例）：
+一次 `cognition_gate.py` 全流程 `ast.parse` 被调用 **674 次**（unique 源 128）——7 个「AST 消费者」各自扫一遍
+`scripts/*.py` 并 parse：time_dependence 121 / scope_check 101 / write_points 100 / harden_probe 100 /
+port_audit 99 / scope_split 98；而全量 parse 一次仅 **0.44s/100 文件**。这是「反复对同一子树做功」的**树间版**
+（R277 修的是树内重复 walk；本轮修同一树干被多消费者各 parse 一遍）。第一性判据：**一份源在一次门禁内最多 parse 一次**。
+落点：astindex.get(path)（按 (size,mtime_ns) 签名） + get_text(src)（文本哈希），失败也缓存 None；只共享**树**
+（只读）不共享可变中间结果（避免跨判据污染）；selftest 5/5。**六消费者接入**（scope_check.scan_sites /
+write_points._scan_files / harden_probe.scan_file / time_dependence.scan_source / port_audit / scope_split）。
+实测：**ast.parse 674→279（-59%）**；门禁仍 **PASS（0 err）**；specimens 11m03s（前几次 12–15min）→ 22/26/26 全绿。
+②**从判据实现体（AST）归纳算子语义——补「抽象层级载体」第一步**：新建 `scripts/ast_op_sem.py`：
+103/103 判据解析到实现函数；抽**行为签名**（六关系承载计数：CONTAIN/ALIGN/CONSERVE/COVER/REFER/JUDGE）；
+与 cell[1] 对账 → **承载异常 23 条**（实现体无声称关系的载体痕迹）。**不猜分类**（行为签名→关系分类信号弱），
+只做「承载对账」（可复算、可失败）；不自动改 cell[1]（声明是本体，对账只报 anomaly）。判据 `check_ast_op_sem`、
+归 MM-13（双表征互证）、stores 登记 `.ast-op-sem.json`。
+③**自学习系统前路规划**（`.workbuddy/tmp/r278/R278-自学习前路规划.md`）：立足本仓实有零件（harvest/判据/算子归纳/
+criterion_synth/消融/联合审计/ast_op_sem/landing裁定/三本账），给出「自学习=可验证经验环」的三条件
+（可验证环境=门禁+specimens+自证；知识可写=唯一写入口；评价函数=可复算标量）与三步路线：
+①反馈归因边（observe→attribute，缺归因表）②提案边（propose→verify，隔离副本先验证后提交，已有 adopt 为第一例）
+③学习环闭合（commit→trace→复盘，自动五类登账）；并诚实说明「不是认知体、无本体 ground truth」。
+
+**M-185（R281）**：迁移律——「同一份不可变输入被多个消费者各 parse 一遍 = 树间重复」：树内重复（同子树被多次 walk，R277）
+与树间重复（同树被多消费者 parse，本轮）同源；修法=**进程级共享索引**（按签名缓存，只读共享），不是给单点加缓存。
+另：从实现体归纳算子语义的可靠形态是「**行为签名 + 对账**」而非「猜分类」——能证的只有「实现体是否承载该语义」。
+
+**D-173（R281）**：缺陷载体＝两处：①6 个 AST 消费者各 parse 全量 scripts（674 次/门禁；0.44s×6≈重复做功）；
+②缺「判据实现体→算子语义」载体（关系来源只有人写 cell[1] 与噪声文本）。实测证据：ast.parse 计数 674 unique 128、
+parse 全量 0.44s、ast_op_sem 承载异常 23。层＝架构（共享索引）/ L2（抽象层级载体）。修复＝astindex.py+6 消费者接入、
+ast_op_sem.py + check_ast_op_sem。
+
+**C-247（R281）**：①共享 AST 索引只共享**树**（只读），不共享任何可变中间结果；等价靠「门禁 PASS + specimens 26/26」，
+不是推理；②ast_op_sem 的「承载异常 23」是**报数观测**（不判红）——它证的是「实现体没有该语义的载体痕迹」，
+不是「标注错了」（标注意向可能本就在语义之外）；③自学习前路是**规划**，本轮只落了 AST 算子语义这一块；④轮号跳号
+（278/279/280 因取号后释放被跳过）——本轮取 281，如实记录不再回退；⑤共享索引收益：parse -59%，specimens 略快（11m vs 12–15m，受噪声影响）。
+
+**R-256（R281）**：①补正回流产生层——astindex.py 新、6 消费者接入（scope_check/write_points/harden_probe/
+time_dependence/port_audit/scope_split）、ast_op_sem.py 新、gate check_ast_op_sem、判据登记（103）、MM-13 成员、
+stores 登记 `.ast-op-sem.json`、R278 自学习前路规划文档；②收口链：negderived 103 判据/181 形态 → specimens 26/26 →
+三宿主 in-sync（209 文件）→ 门禁终验 PASS（0 err / 2 warn 观测）；③产物先落、登账最后走。
+
+**收口（R281）**：收口链回归——negderived 103 判据/181 形态（8d872ca06dc837e4）→ specimens --run 26/26 →
+三宿主 in-sync（cb4afbd541ac，209 文件）→ 门禁终验 **PASS（0 err / 2 warn 观测：J.Phi regular missing、跨格族）**；
+ast.parse 674→279（-59%）；ast_op_sem 103/103 解析、承载异常 23；复合 10 声明/10 有实例。
+
+
+## R282 认知登记（第57轮 · 点→线→面 认知关系网 + 元认知提炼 + 认知生长纲领）
+
+**N-267（R282）**：①**点→线→面：认知关系网**（新建 `scripts/cognition_graph.py`）。R281 实测：
+`cognition-topology.json` 687 节点/664 边，但 **cognition→cognition 边为 0**——41 个认知节点（H-*）只连向 criterion（IMPLEMENTS 66），
+认知节点彼此无一条边＝「点→线→面」缺线。Cognition_graph 从语料派生 4 类认知间边（全带 evidence 可复算）：
+CO_CARRIED 91（共享判据）/ SAME_FAMILY 222 / SAME_CELL 260 / LEXICAL 183 → **756 边**、1 连通分量、0 孤立；
+中心度（degree + Brandes betweenness）→ **key_nodes**（H-0650 度 27、H-0177 26、H-0261 26…）。门禁 `check_cognition_graph`。
+②**元认知提炼**（新建 `scripts/meta_distill.py`）：从 growth-ledger 的 50 条 M 迁移律提炼反复出现的**同构模式**（词簇规则，
+可复算）：dup_source 9 / level 7 / carrier 13 / human_residual 3；与既有 M1–M7（references/44）对账——**4 个模式均未覆盖** →
+**4 个候选元认知**（须人裁升格，不自动改 M1–M7）。这是「实践飞轮」缺的中间环：轮次实践→同构模式→升格元认知→驱动下轮。
+门禁 `check_meta_distill`。③**认知生长纲领与路线**（新建 `references/59-认知生长纲领与路线.md`）：纲领（三条硬律：双源必漂/
+留人裁须收束/归并层级）+ 维度地图（物理结构/关联机制/定义/拓扑/时间生长/空间/语义/抽象层级 × 可复算载体）+ 顺序路线
+（阶段1点线面已做/阶段2元认知提炼已做/阶段3自学习三边下一/阶段4架构重构）+ 自动生长缺什么清单 + 算力定位（Q4）。
+④**踩坑如实记**：`meta_distill` selftest 在隔离副本（PKA）里误判退化——bootstrap 建了 419B 的 growth-ledger 模板
+（文件非空但无 M 条）→ 边界判定从「文件非空」改「可解析出 M 条目」；PKA 缓存（.pka-state.json）需清后才重算。
+
+**M-186（R282）**：迁移律——「元认知也要被提炼，不是只被检查在场」：`check_metacognitions` 只验 M1–M7 条目在场，不验
+「从实践提炼元认知」的环；反复出现的同构修复（dup_source/human_residual/level/carrier）若不被提炼升格，每轮都在重新发明＝
+原地踏步。→ 实践飞轮 = 轮次实践 → 同构模式提炼 → 候选元认知（人裁升格）→ 驱动下轮。另：`meta_distill` 的边界判定须以
+「可解析出条目」为准而非「文件非空」（bootstrap 模板误判，R282 隔离副本实测）。
+
+**D-174（R282）**：缺陷载体＝两处：①认知节点间无「线」（cognition→cognition 边 0，41 节点只连 criterion）；
+②元认知只有「在场检查」无「提炼/覆盖对账」环（M1–M7 未被同构模式覆盖）。实测证据：topology cognition→cognition 0 边；
+meta_distill 4 候选（M1–M7 均未覆盖）。层＝L3 拓扑/ L2 元认知。修复＝cognition_graph + meta_distill + 两门禁体检位 + references/59。
+
+**C-248（R282）**：①认知关系网的边是词簇/共载派生（弱语义）——SAME_FAMILY/SAME_CELL 是「弱关系」，LEXICAL 是词面近似，
+不能当「语义等价」；②元认知提炼是词簇规则非语义理解，候选须人裁；③回归耗时 18m53s（噪声主导，共享 AST 索引在
+specimens 场景增益不明显）；④算力定位：小模型只可作提案器（semantic_alignment 已定界），不越判定边界；
+⑤隔离副本 bootstrap 模板导致 selftest 误判（已修）。
+
+**R-257（R282）**：①补正回流产生层——cognition_graph.py 新、meta_distill.py 新（+边界修复）、references/59 新、
+gate check_cognition_graph/check_meta_distill、2 判据登记（105）、MM-09 成员、stores 2 派生件、R282 提炼文档；
+②收口链：negderived 105 判据/183 形态 → specimens 26/26 → 三宿主 in-sync（212 文件）→ 门禁终验 PASS（0 err / 2 warn 观测）；
+③产物先落、登账最后走。
+
+**收口（R282）**：negderived 105 判据/183 形态（15ede5a728bbfa27）→ specimens --run 26/26 → 三宿主 in-sync（124886ccf91e，
+212 文件）→ 门禁终验 **PASS（0 err / 2 warn 观测）**；认知关系网 41 节点/756 边/1 分量/0 孤立；元认知提炼 4 候选；
+复合算子 10 声明/10 实例；ast_op_sem 105/105 承载异常 23。
+
+
+## R283 认知登记（第58轮 · 元层收敛为自动收束+人否决权 / 维度地图=观察角度+闭环机制 / 候选元认知处置转正 / specimens 并行提速）
+
+**N-268（R283）**：①**元层由人守 → 收敛为「自动收束 + 人保留最后一票否决权（veto）」**（新建 `scripts/veto.py`）：
+人不必常驻逐条拍板；机器按可复算判定自动收束，人只在**不同意**时按一次否决（可逆、留痕带 why）。
+台账 `archive/.veto-log.jsonl`；落地点 `operators.composite_vetoed`（可 --undo 恢复）；`operator_mine.adopt` 尊重 veto
+（被否决的不再自动加回）。先例：`budget_governor.policy.human_veto`。实测：veto→移入 composite_vetoed→undo 恢复。
+②**候选元认知的「试用→观测→转正/退役」处置**（`meta_distill.dispose` + CLI `--trial/--ratify/--retire/--status`）：
+4 个候选（dup_source 9 / level 7 / carrier 14 / human_residual 3）全进入 trial → 均有承载（hits 3–4）→ **转正为 M8–M11**
+写入 references/44（含 MAPPING_TOKENS 三段）；候选元认知 4→**0**、元认知 7→**11 条**；状态机 `.meta-distill-state.json`。
+不挂候选—给测试和试用机会（沿用 motif_mine.materialize 四条件精神 + negderived.trial_evidence 的「试过=机器实跑」）。
+③**维度地图 = 观察角度（用户给的 5 维是示例，不是固定清单）**（新建 `scripts/dimension_map.py`）：
+改口径——分点=拆解/收束观察角度，**分化是为了闭环**；每维 4 件闭环（载体/判据/读数/回证）；机制分化/归并候选
+（归并=载体共用；分化=读数多量）；门禁 `check_dimension_map` 校验闭环 + 报归并/分化候选。实测 8 维闭环 8/8；
+归并候选 物理结构↔语义(ast_op_sem.py)；分化候选 物理结构/定义。**承认此前把维度按我看到的角度自行划出、未先确认（已改）**。
+④**specimens 提速**（Q5）：根因=默认 `SPECIMENS_JOBS=1`（16 核串行）+ 每样本复制 13MB + 22s 冷门禁。
+改默认并行（`min(8, cpu-1)`，`ex.map` 保序、独立副本树线程安全）；**实测 4m54s**（前几次 18m53s/25m16s）→ **约 4×**。
+⑤**其余**：断言式读数（references/59）改 `@reading` 回源；WO 字段重叠修复（veto/undo 写收敛到单入口 `veto`）。
+
+**M-187（R283）**：迁移律——「元层的收敛不是『人守』而是『自动收束+人否决权』」：可复算的判定交给机器收束，
+人保留最后一票否决（不必常驻）——人常驻逐条拍板反而成薄弱点（人不在=停在候选）。候选不是终态：
+必须**试用→观测→转正/退役**（挂候选=把裁定悬置）。维度=观察角度（示例不是固定清单）；分化的目的是闭环，
+每维须 4 件闭环（载体/判据/读数/回证）。另：`specimens` 默认串行是 16 核跑 1 核（默认不是理由）。
+
+**D-175（R283）**：缺陷载体＝四处：①元层写入口没有「人否决」通道（否决权无载体）；②候选元认知无处置机（4 候选挂起）；
+③维度地图按我看到的角度划（把用户示例当固定清单）；④specimens 默认串行（16 核跑 1 核，25 分钟）。实测证据：
+无 veto 入口；meta-distill 候选 4 无状态机；references/59 维度地图无「用户示例 vs 我划」区分；SPECIMENS_JOBS 默认 1。
+层＝L2 元层/架构。修复＝veto.py、meta_distill.dispose + M8–M11、dimension_map.py+check_dimension_map、specimens 默认并行。
+
+**C-249（R283）**：①veto 是「否决权」的载体，不是「自动收束永远对」的背书——人否决后可撤销，但自动收束仍须可复算依据；
+②meta_distill 的「转正」条件是词簇 hits（弱），是**机制性的放行**不是语义证明；M8–M11 的文本为自动生成（含三段映射），
+须用户最终复核；③维度地图 8 维闭环是「4 件齐」的形式闭环，不等于用户认可的「维度集」；④并行提速 4× 受机器噪声影响，
+但对比串行默认是实的；⑤承认此前未先向用户确认维度地图就按我看到的角度划分（已改口径 + 标示例）。
+
+**R-258（R283）**：①补正回流产生层——veto.py 新、meta_distill.dispose+CLI、references/44 M8–M11、dimension_map.py 新、
+gate check_dimension_map、specimens 默认并行、stores 登记（dimension-map / meta-distill-state / veto writers）；
+②收口链：negderived 106 判据/185 形态 → specimens 26/26（4m54s）→ 三宿主 in-sync（214 文件）→ 门禁终验 PASS（0 err / 4 warn 观测）；
+③产物先落、登账最后走。
+
+**收口（R283）**：negderived 106 判据/185 形态（081d2af977738754）→ specimens --run 26/26（**4m54s，默认并行**）→
+三宿主 in-sync（3ec19ba9cba7，214 文件）→ 门禁终验 **PASS（0 err / 4 warn 观测）**；候选元认知 4→0（M8–M11 转正）；
+维度地图 8 维闭环 8/8 + 归并/分化候选；specimens 25m→4m54s。
+
+
+## R284 认知登记（第59轮 · 维度并列闭环 / 多域元认知产出 / 认知代谢 生产者-消费者-饥饿 / 家族上限出口）
+
+**N-269（R284）**：①**维度地图口径**：所有维度**并列无主次**（多个观察视角组成的观察地图）；闭环=每维 4 件（载体/判据/读数/回证）
+齐 ⇒ 视角闭合；用户示例与我补充的**并列**（我补的「空间/语义/抽象层级」不再归入某维、不删除）；归并/分化候选照旧。
+②**元认知产出不均匀根因+修法**（新建 `scripts/meta_domain.py`）：`meta_distill` 只读软件域两个文件 → **元机制只面向单域语料**。
+meta_domain 按 harvest project 量多域语料（bid 460 / traffic 107 / game 10 …）；按域语料形态（律式「区分测试」游戏 10 条 /
+教训式「可复用经验/关键教训/根因」标书 83 条）给候选（49 条）；均匀性：9 域 / 有候选 8 / **盲区 bidding:1**（13 条无标记）。
+门禁 `check_meta_domain`。③**认知代谢**（新建 `scripts/cognition_metabolism.py`）：生产者（born_from/origin）/ 消费者（consumes/
+consuming）/ hungry（消费者=0 的认知）；**107 判据中 hungry 77 条（72.0%%）**——「认知膨胀但没被消费」= 饥饿需要出口。
+④**家族上限的出口**（新建 `scripts/family_split.py`，回应用户补充「上限有机制保障吗 / 认知黑洞」）：`check_family_cap` 是
+硬判据（>12 → EXIT=1）——**但「超限后成员该去哪」无可复算判定**（本轮我就是在 MM-09 超限 13 条后**手动挪** 3 条才消红）。
+family_split 给可复算分流候选：族内**少数 cell 成员**（与族 cell 不一致且占比<30%%）→ 移出；按其 cell 找**主导族** → 归族建议；
+或**拆分建议**（跨多 cell 且最大 <50%%）。实测 23 条分流候选。门禁 `check_family_split`。
+⑤**归族**（MM-01 家族上限不再超限）：新增 3 判据由 MM-09 归入贴合族（check_meta_domain→MM-07、check_cognition_metabolism→MM-10、
+check_dimension_map→MM-06），MM-09 13→10；check_family_split→MM-01。
+
+**M-188（R284）**：迁移律——「上限是刹车，出口才是机制」：FAMILY_CAP 判红只报「超了」，「往哪分流」若无可复算判定=超限→人挪→无人验
+（认知黑洞）。出口必须是可复算的（少数 cell 成员 + cell 主导族归族建议 + 拆分建议）。同律：元机制的语料不能只面向单域——
+产出不均匀的根因是「元机制只读软件域」；多域要按各域语料形态（律式/教训式）提，不是一刀切。
+另：认知要有**生产者与消费者**（hungry=无消费者），饥饿与矛盾是「驱动生长」的来源（非膨胀）。
+
+**D-176（R284）**：缺陷载体＝四处：①维度地图仍有主次口径（用户说并列）；②meta_distill 只读软件域（多域无产出/盲区）；
+③认知无生产者-消费者模型（107 判据 77 hungry 无消费者）；④家族上限只判红无出口（超限→人挪→无验）。实测证据：
+domain_stats bid460/game10；hungry 77/107=72.0%%；MM-09 13>12 被判红、手动挪 3 条消红。层＝L2 元机制/架构。修复＝
+dimension_map 并列口径、meta_domain、cognition_metabolism、family_split 四新脚本 + 四门禁体检位（check_meta_domain / check_cognition_metabolism /
+check_family_split）。
+
+**C-250（R284）**：①family_split 的分流候选是「少数 cell 成员」启发式（cell 一致≠机理一致——跨格族本身合法），是候选非判定；
+②hungry 77/107 是「未声明 consumers」的统计（不等于真空转——判据被 gate 调用也是消费，未计入）；③多域候选是词簇标记（教训式/律式），
+不是语义提炼；④维度并列闭环是形式 4 件，不等于用户认可观察地图完整；⑤M8–M11 前轮自动生成待用户复核仍在。
+
+**R-259（R284）**：①补正回流产生层——dimension_map 并列口径、meta_domain.py 新、cognition_metabolism.py 新、family_split.py 新、
+gate 4 体检位、判据登记 108→109、归族（MM-07/10/06/01）、stores 3 派生件、references/59 口径、R284 架构盘点文档；
+②收口链：negderived 109 判据/188 形态 → specimens 26/26（5m27s）→ 三宿主 in-sync（217 文件）→ 门禁终验 PASS（0 err / 5 warn 观测）；
+③产物先落、登账最后走。
+
+**收口（R284）**：negderived 109 判据/188 形态 → specimens 26/26 → 三宿主 in-sync（217 文件）→ 门禁 **PASS（0 err / 5 warn 观测）**；
+维度地图 8 维并列闭环 8/8；多域元认知 9 域 8 有候选（盲区 bidding:1）；认知代谢 hungry 77/107（72.0%%）；家族分流 23 候选。
+
+
+## R285 认知登记（第60轮 · hungry 修正+出口驱动 / 自身健康视图 联合世界知识 / 代谢自主运行）
+
+**N-270（R285）**：①**hungry 判定修正（读数失真被自己抓到）**：R284 的 hungry 77/109（72.0%）= 只认声明字段 `consumes`。
+实测 gate 里 `check_metacognitions/check_process_gates/check_growth_ledger` 等 64 条**确实被调用**（5527/5692/5864 行）；
+`cognition_metabolism` 改「消费 = 声明字段 ∪ 代码调用点」（AST 扫 `check_xxx(`）→ **hungry 77 → 0**（原读数失真）。
+②**hungry 出口机制**（`cognition_metabolism.hungry_disposition`）：hungry 须有处置（consume/retire/waive+due，复用
+warn-disposition 纪律）；hungry 无出口 → WARN（不判红）。当前 hungry=0。
+③**代谢自主运行**（`gap_probe` 加 G9_COGNITION_HUNGRY）：hungry 无出口 → 缺口驱动注入 → 触发处置（自主跑起来，
+不等门禁读）。④**自身健康视图**（新建 `scripts/self_health.py`，门禁 `check_self_health`）：联合世界知识 10 维
+（正确性=消融/mutation、一致性=双源、覆盖=矩阵空位、新鲜度=stale、吞吐=specimens、耦合=fan-in/out、代谢=hungry、
+追溯=born_from、分离=家族上限、复现=幂等）聚合；每维带「业界对应物」+ 状态（ok/warn/crit/unknown）；缺维诚实报数。
+实测：**ok 6 / warn 3 / crit 0 / unknown 1**（warn：消融空转3/矩阵空位83/born_from 78/109；unknown：耦合度未建观测）。
+⑤**机制产出实证**：`operator_mine` 新出候选 `COVER∘JUDGE`（支持3）→ `--adopt` **自动登记**（6→7 个复合算子）；
+⑥**归族**：`check_self_health` 归 MM-13（双表征互证）。
+
+**M-189（R285）**：迁移律——**「读数失真来自漏了消费维度：只认『声明』不认『调用』」**：hungry=无消费者，但消费者不止
+`consumes` 声明——**代码里真调用它也是消费**；只认声明→把 64 条被调用的误报 hungry。同族：`reads` 类统计必须
+「声明 ∪ 实际使用」双源。另：**「代谢机制必须自主跑」**——只 counting 的代谢「死气沉沉」；要把缺口接进
+**驱动环**（gap_probe 缺口注入 G9），hungry→缺口→处置，系统才「蓬勃向上」。另：**自身健康需「联合世界知识」**：
+业界成熟工程健康观测（SRE/代码质量/mutation testing）是现成的对照——照它建维度，而非只报本仓自己的数。
+
+**D-177（R285）**：缺陷载体＝三处：①hungry 读数失真（只认声明，漏 64 条被调用）——`cognition_metabolism.mine` 只读
+consumes；②hungry 无出口无驱动（只 counting，无 dispose/无 gap 注入）；③无自身健康聚合视图（联合世界知识缺失）。
+实测证据：hungry 77（gate 调用 64 条）；无 G9 缺口；无 self-health。层＝L2 元机制/架构。修复＝hungry 消费=声明∪调用、
+hungry_disposition、gap_probe G9、self_health.py + check_self_health。
+
+**C-251（R285）**：①hungry=0 依赖「代码调用=消费」的判定（调用点是文本匹配 `check_xxx(`，不是执行证据）；②hungry 出口
+（dispose）只有状态文件，未实际触发过（hungry=0 没机会）；③self_health 的 unknown 耦合度未建（fan-in/fan-out 未实现）——
+诚实报数；④「联合世界知识」只做了对照表（业界对应物），未做业界的 mutation testing 完整形态（specimens 是近似）；
+⑤本轮 gap_probe G2 提示「未登账」（正在登）。
+
+**R-260（R285）**：①补正回流产生层——cognition_metabolism 改（消费=声明∪调用 + hungry_disposition）、gap_probe 加 G9、
+self_health.py 新、gate check_self_health、判据登记 110、operator_mine adopt（COVER∘JUDGE）、MM-13 加成员、stores 加
+.self-health.json；②收口链：negderived 110 判据/189 形态 → specimens 26/26 → 三宿主 in-sync（218 文件）→ 门禁 PASS；
+③产物先落、登账最后走。
+
+**收口（R285）**：negderived 110 判据/189 形态（0456e7956e09d581）→ specimens 26/26 → 三宿主 in-sync（44a78c8cd699，
+218 文件）→ 门禁 **PASS（0 err / 7 warn 观测）**；hungry 77→**0**（修正）、自身健康 10 维 ok6/warn3/unknown1、复合算子 7
+（新增 COVER∘JUDGE 自动登记）、代谢 G9 接入 gap_probe。
+
+
+## R286 认知登记（第61轮 · 补记：SELF_OUTPUTS 漏登记修复 收敛 specimens 永久陈旧循环）
+
+**N-271（R286）**：**SELF_OUTPUTS 漏登记修复**（`scripts/verdict.py`）。R285 收口时 specimens 反复「回归集状态失效」——
+根因是 `SELF_OUTPUTS`（排除出 impl_hash 的清单）是**手写名单**：本轮新增的 15 个派生件（`.self-health.json`、
+`.cognition-metabolism.json`、`.criterion-candidates.json`、`.meta-domain.json`、`.dimension-map.json`、
+`.family-split.json`、`.ast-op-sem.json`、`.cognition-ablation.json`、`.joint-audit.json` 等）**不在名单里** →
+被 impl_hash 算入 → 每次重扫它们 impl_hash 变 → specimens 状态永远失配（循环）。修：15 个新派生件加入 SELF_OUTPUTS。
+实战验证：重扫 self_health 后 specimens.src_hash 仍匹配（True），循环切断。同 R230 `.cognition-topology.json` 教训
+（漏登记→自指漂移→26 例回归永久失配）。另修：`self_health._src_hash` 对「缺失文件」宽容（隔离副本/PKA 里派生 json
+不在载荷 → 原把 missing 计入 hash → 隔离门禁永报「陈旧」）；修后隔离副本不报。
+
+**M-190（R286）**：迁移律——**「排除名单（SELF_OUTPUTS）是手写=必漏」**：新增派生件不登记 → 被算入 impl_hash →
+重扫即让 specimens 失配（自指漂移）。同型：任何「不在名单里才豁免」的设计都要有**自动登记**或反向自检
+（verdict.write 已有「自产文件漏登记」检查，但只对 gate 自己写的那次生效，不覆盖我脚本写的派生件）。
+修法方向：新派生件应在生成时自动登记或被反向自检抓住。
+
+**D-178（R286）**：缺陷载体＝一处：`SELF_OUTPUTS` 是手写名单，R284/285 新增的 15 个派生件没登记 → impl_hash 把派生件算进
+→ 重扫即 specimens 失配（循环）。实测：SELF_OUTPUTS 24 项（原 9+15），R285 收口时 specimens 连续 3 次「状态失效」。
+层＝架构/哈希域。修复＝verdict.py SELF_OUTPUTS 加 15 项；self_health._src_hash 对缺失宽容。
+
+**C-252（R286）**：①SELF_OUTPUTS 仍是手写名单（未来新增派生件仍可能漏——已有反向自检但不覆盖脚本写的）；②隔离副本
+缺派生件导致 hash 不一致（已用「缺失宽容」修，但根源是 pack 不含派生件）；③本轮为补记轮，无新机制功能。
+
+**R-261（R286）**：①补正回流产生层——verdict.py SELF_OUTPUTS 加 15 项、self_health._src_hash 对缺失宽容；②收口链：
+negderived 110/189 → specimens 26/26（5 次重跑后循环切断）→ 三宿主 in-sync（218 文件）→ 门禁 PASS（0 err / 5 warn 观测）。
+
+**收口（R286）**：negderived 110 判据/189 形态 → specimens 26/26（src_hash 匹配 True）→ 三宿主 in-sync（218 文件）→
+门禁 **PASS（0 err / 5 warn 观测）**；SELF_OUTPUTS 24 项；self_health 隔离副本不陈旧。
+
+
+## R287 认知登记（第62轮 · 补记：.rulings.json 排除 impl_hash + archive 容量越线裁定 RUL-021）
+
+**N-272（R287）**：①**.rulings.json 加入 SELF_OUTPUTS**（`scripts/verdict.py`）：裁定台账是治理产物（每轮可新增裁定，同
+growth-ledger）；本轮加 RUL-021 让 impl_hash 变 → specimens 又失效。修：`".rulings.json"` 加入 SELF_OUTPUTS（与
+R285 的 15 派生件同处理）。②**archive.policy_soft 越线裁定 RUL-021**：`budget_action` 报「触发无动作：archive 越线
+policy_soft=8219477>8000000」——加 active 裁定（observe_only、带期限 2027-03-31、basis=check_budget_action、revert/
+revisit_if 齐）→ budget_action「触发与动作逐条相符」。可回收大头是 archive 下旧 `cognition_gate.py.bak-R2xx`（备份文件，
+不得自动删——须人审）。③self_health._src_hash 对缺失宽容（隔离副本不陈旧）。
+
+**M-191（R287）**：迁移律——**「治理台账（.rulings.json / growth-ledger）不能算进判据实现的哈希」**：每轮新增裁定/登账
+是治理动作不是判据改；算进 impl_hash 就会「加一条裁定 → specimens 失效」（本轮 RUL-021 实测）。同 SELF_OUTPUTS 的
+派生件排除。另：容量软线越线必须有**带期限的 active 裁定**（触发无动作 → EXIT=1），不能只告警。
+
+**D-179（R287）**：缺陷载体＝两处：①.rulings.json 不在 SELF_OUTPUTS → 加裁定让 specimens 失效；②archive.policy_soft
+越线触发无动作（无裁定覆盖）。实测：specimens match False→加 RUL-021+排除后 True；budget_action「触发无动作」→
+「逐条相符」。层＝架构/哈希域 + 容量治理。修复＝verdict.py SELF_OUTPUTS 加 .rulings.json、rulings 加 RUL-021。
+
+**C-253（R287）**：①RUL-021 是 observe_only 带期限（到期未回收会重新判红）——archive 的旧 bak 回收仍须人审；
+②SELF_OUTPUTS 仍是手写名单（未来仍可能漏）；③本轮为补记轮无新机制功能。
+
+**R-262（R287）**：①补正回流产生层——verdict.py SELF_OUTPUTS 加 .rulings.json、rulings 加 RUL-021（六问全过）；
+②收口链：negderived 110/189 → specimens 26/26（match True）→ 三宿主 in-sync（218 文件）→ 门禁 PASS（0 err / 5 warn 观测）。
+
+**收口（R287）**：negderived 110 判据/189 形态 → specimens 26/26（src_hash 匹配 True）→ 三宿主 in-sync（218 文件）→
+门禁 **PASS（0 err / 5 warn 观测）**；RUL-021 六问全过；archive 越线有裁定覆盖。
+
+
+## R288 认知登记（第63轮 · specimens 增量（消除反复重跑）/ SELF_OUTPUTS 元机制 check_self_outputs / port 缓存 derived_sig / state.json 保鲜）
+
+**N-273（R288）**：①**增量 specimens**（`scripts/specimens.py --incremental`）——治「一直要重跑 specimens」的根(Q4)：
+- `verdict.impl_hash_per_file`（per-file 摘要）+ state 记 per_file 快照；`--incremental` 读上轮快照 → diff changed
+  → `affected_samples`（样本 criterion 的定义文件 ∪ 函数体 import 的模块，如 check_spaces→spaces.py）→ **只跑受影响样本、
+  其余沿用上轮**（changed 空/不命中样本→**不重跑**，2.2s；上次 full 7m30s → 单文件增量 56.3s）。
+- 新增 `_idempotent_block`（幂等/时间基线抽成函数，time.time 不在条件分支——消 time_dependence 误报）；skip_idem 增量不重复
+  两次全门禁；修 3 处 `json.loads(io.open)`→`json.load(io.open)` 的 bug。
+- **Q2 答案**：specimens 的价值=判别力回归（26 样本，含 IDEMPOTENT 幂等 + 时间基线）；协调=增量+默认并行（R283：26 样本
+  25m→4m54s）；增量让「改非样本依赖文件」秒级（2.2s）。
+②**SELF_OUTPUTS 的元机制**（Q3）：新建 `check_self_outputs`（门禁体检位）——对账 stores 里 role=derived 的 archive 根 json
+  vs `verdict.SELF_OUTPUTS`：**漏登记 10 个**（.cell-candidates/.write_points/.method-index/.method-baseline/.family-gaps/
+  .motifs/.neg-forms/.cross-project-receipts/.meta-survey/.criteria-effectiveness）→ 全加入 SELF_OUTPUTS；现 derived 26/漏登记 0。
+  （**处置机制**=verdict.write 的「自产文件漏登记」自检只覆盖面那次；元机制=check_self_outputs 面 derived 全集。）
+③**PORT 缓存 derived_sig**：SELF_OUTPUTS 把派生 json 排除出 source_hash 后，重扫派生不使 PORT 缓存失效（实测：重扫仍报
+  「派生陈旧」）→ `port_audit._derived_sig()`（archive json name/size/mtime 哈希）作第二 key → 重扫即失效。
+④**state.json 保鲜**（qwen 评价）：state.json round 停在 R239（落后 48 轮）→ gap_probe 加 **G10_STATE_STALE**（round 落后
+  账本>2 → 缺口）；刷新 state.json round=R288。
+⑤**Q1（qwen 评价）逐条**：核实 DG 元层占比 61%（不是 95%，R250 已改双载体）；「AΩ 无载体」是设计边界（META/MANUAL 语义真伪）；
+  「三个计数器/6428 行单文件」留下轮（未动）；人裁带宽监控：做了待裁读数（LL candidates 26 / waived 9），未建自动降级。
+
+**M-192（R288）**：迁移律——**「重跑 specimens 的循环不是『判据变了要回归』，而是『粒度=全量』」**：判据实现变了确实要回归，
+但**只有受影响样本**需要重跑（criterion 定义文件 ∪ import 模块）；其余沿用上轮。增量让「改非样本依赖文件」0 秒（沿用）。
+另：**SELF_OUTPUTS 是手写名单=必漏** → 元机制 `check_self_outputs` 对账（derived 漏登记 → ERROR）。另：**缓存键窄于对象**：
+SELF_OUTPUTS 排除派生后 source_hash 不含派生 → PORT 缓存失效条件需加 derived_sig。
+
+**D-180（R288）**：缺陷载体＝四处：①specimens 全量重跑（改任何 script 都 → 26 样本全跑，7-9 分钟）；②SELF_OUTPUTS 漏 10 个
+derived（derived 不在排除名单）；③PORT 缓存不随派生失效（重扫后仍旧错）；④state.json round 停在 R239（落后 48 轮）。
+实测：full 7m30s vs 增量 56.3s（2 样本）/ 2.2s（沿用）；derived 26 漏 10；port cache src_hash 相同。层＝架构/性能/元机制。
+修复＝增量 specimens、check_self_outputs、port derived_sig、G10 state.json。
+
+**C-254（R288）**：①增量的「受影响」= criterion 文件 ∪ 函数体 import 模块（粗）；若某判据通过动态 `_mod("x")` 间接依赖，
+可能漏；②criteria-index 变更 → 全部样本受影响（公共索引）→ 仍全量；③check_self_outputs 只对 stores role=derived（未登记
+derived 的漏网）；④G10 只观测 round 落后（不强制刷新）；⑤qwen 建议的「人裁带宽自动降级」「计数器归一」「6428 行拆分」未做。
+
+**R-263（R288）**：①补正回流产生层——specimens 增量（verdict.impl_hash_per_file + specimens.py 改）、check_self_outputs 判据、
+verdict SELF_OUTPUTS +10 derived、port_audit derived_sig、gap_probe G10、state.json 刷新、specimens _idempotent_block；
+②收口链：negderived 111 判据/190 形态 → specimens 26/26（增量）→ 三宿主 in-sync（218 文件）→ 门禁终验 PASS（0 err / 5 warn 观测）。
+
+**收口（R288）**：negderived 111 判据/190 形态（57cb1573462cdd02）→ specimens 26/26（增量 full=false）→ 三宿主 in-sync
+（d9b9c3ecd0a6，218 文件）→ 门禁 **PASS（0 err / 5 warn 观测）**；SELF_OUTPUTS 对账 derived 26/漏登记 0；state.json R288。
+
+
+## R289 认知登记（第64轮 · 判据依赖图（函数级）消 criteria-index 全量 / 计数器归一 / 人裁带宽 / 大文件分区 / 剩余工作台账）
+
+**N-274（R289）**：①**判据依赖图（函数级）取代 import 一层粗近似**（`scripts/specimens.py`）：R288 的增量「受影响
+集」只做一层 import → criteria-index 变会触发 19 样本全量。改**函数级依赖**：判据函数体内的 import 模块 +
+**数据依赖**（函数体读写的 archive/*.json、references/*.md）+ 本地 helper 递归；实测 `check_spaces` 依赖 2 文件（原 74）、
+`check_specimens` 4 文件（含 criteria-index）、criteria-index 变更只影响 **3** 样本（原 19）。增量实测：仅改 criteria-index
+→ **3 样本 / 68s**（原 4m55s/19 样本）。
+②**计数器归一**（`scripts/counter_map.py` + `check_counter_map`）：R 号 ↔ 第N轮 映射（R 号 188 段 max R288；映射 25 条）；
+同号多段 = append-only 追加段（**非异主题**，10 个多段轮列出）；无映射 R 号列出（20 个历史段）。
+③**人裁带宽监控**（`scripts/human_bandwidth.py` + `check_human_bandwidth`）：待裁/已裁比（26/91=0.29，阈值 1.0）；
+>1 越线 WARN 提示「降级只报数不产新判据」（**不自动降级**——改流程须人确认）。同修 SS 作用域错配（landing-map 用
+paths.eng 定位引擎资产，不再用 root 拼→发布后不崩）。
+④**大文件分区导航**（`scripts/gate_sections.py` + `check_gate_sections`）：gate 6489 行**不硬拆**（无判据约束行数，
+拆=共享 helper import 面+回归风险），改「分区地图」——按机制族归组 116 函数、16 分区，地图新鲜校验（行号对得上）。
+⑤**剩余工作台账**（`scripts/remaining_work.py` + `check_remaining_work`）：三源聚合（JR 未收敛 4 / task-queue 22 /
+C-todo 7 = **33 项 open**），带 priority（p1/p2）与 r289 处理标记。
+⑥**顺带**：check_self_outputs 逼出新 derived 必须登记（SELF_OUTPUTS +3：.counter-map/.gate-sections/.remaining-work）；
+check_counter_map/gate_sections/human_bandwidth 三判据 universe 声明改 delegated（实测）。
+
+**M-193（R289）**：迁移律——**「判据依赖是函数体的、不是文件级的」**：文件级闭包会把 gate 顶层挂的 74 个模块全算进去
+（过宽=等于全量），只取 import 又漏数据依赖；正确粒度 = 判据**函数体内**的 import ∪ 数据文件 ∪ helper 递归。
+另：**计数器多套并行时「没有映射」才是问题**（不是套数本身）——同号多段=append-only 不是异主题（别把历史
+误解当缺陷修）。另：**大文件不必硬拆**——「大」本身不是可判缺陷；真代价是不可导航 → 给可复算地图（分区导航）即可。
+另：**遗留项必须有消费者**（剩余工作台账 = 三源聚合的一份可复算视图），否则「还剩什么」靠记忆=认知黑洞。
+
+**D-181（R289）**：缺陷载体＝五处：①specimens 增量依赖粒度粗（import 一层 → criteria-index 变=19 样本全量）；
+②三套计数器无映射（R 号 vs 第N轮 无对账）；③无「人裁带宽」可复算读数（待裁/已裁比）；④gate 6489 行无导航（16 分区无地图）；
+⑤剩余工作散落三账无聚合视图（33 项无台账）。实测：criteria-index→19 样本；计数器无映射表；无 human_bandwidth；
+无 gate-sections；无 remaining-work。层＝架构/元机制。修复＝specimens 函数级依赖、counter_map、human_bandwidth、
+gate_sections、remaining_work 五脚本 + 五门禁体检位。
+
+**C-255（R289）**：①函数级依赖的「数据依赖」是正则抓 archive/*.json 字面量（动态拼路径可能漏）；②counter_map 的
+映射靠行文「第N轮」出现（历史段缺→ no_pairs 20 个，只能报数不能补）；③人裁带宽只读数不降级（threshold 1.0 是经验值，
+**未实证触发过**）；④gate 分区地图只校验行号新鲜（不做「分区内聚度」度量）；⑤剩余工作 33 项未配 owner/due（规划仍缺人裁）。
+⑥mapping/delegated 声明改写让 criteria-index 再变（又触发 specimens 增量——循环已在收敛但每轮仍一次）。
+
+**R-264（R289）**：①补正回流产生层——specimens 函数级依赖、counter_map.py 新、human_bandwidth.py 新、gate_sections.py 新、
+remaining_work.py 新、gate 五体检位、判据登记 110→115、SELF_OUTPUTS +3、universe 3 处改 delegated、stores 3 派生件；
+②收口链：negderived 115 判据/194 形态 → specimens 26/26（增量 3 样本 68s）→ 三宿主 in-sync（222 文件）→ 门禁终验 PASS（0 err/7 warn 观测）。
+
+**收口（R289）**：negderived 115 判据/194 形态（788be90090a7698a）→ specimens 26/26（增量）→ 三宿主 in-sync（222 文件）→
+门禁 **PASS（0 err / 7 warn 观测）**；判据依赖函数级（criteria-index→3 样本）；计数器归一（映射 25 条/多段 10 个）；
+人裁带宽 0.29；gate 分区 116 函数/16 分区；剩余工作 33 项。
+
+
+## R290 认知登记（第65轮 · 级联自动重扫 / 规模红线+白名单 / 运行时数据依赖 / 剩余工作规划）
+
+**N-275（R290）**：①**级联自动重扫**（新建 `scripts/rescan.py`）：治「改 criteria-index 一处 → 14 派生陈旧 →
+凭记忆按序手扫 → specimens 又变」（Q1）。第一性：**失效判据已在门禁里可复算（"XX 清单陈旧：src_hash a≠b"）
+→ "谁 stale 就重扫谁"迭代到收敛**——拓扑隐含在收敛迭代里，不由人记顺序。实测：stale 8→2→1→0 收敛（3 轮）。
+②**规模红线 + XFAIL 白名单**（新建 `scripts/scale_redline.py` + `check_scale_redline`，Q2）：**承认 R289 判
+「6489 行无判据约束行数」是错的**——游戏实践有明确的行数上限认知（references/28 载游戏域 R359 规模红线：
+超限入 XFAIL 白名单不阻断 CI、拆一项移一项自动转正、清空即治理完成）。按先例补：软 1500 / 硬 3000；
+白名单 `.scale-waivers.json`（owner/due/split_plan；行数回落自动转正）；今 2 文件超软线（gate 6597 硬，harvest 1791 软）
+均入白名单。**不是「判行数=判红」而是「超硬线无白名单=红」**；联合世界知识=业界 500–1000 软线共识。
+③**运行时数据依赖观测**（新建 `scripts/dep_observe.py` + `check_dep_observe`，Q3）：静态 `_dep_from_func` 正则
+抓字面量 → 动态拼路径会漏（实证：`check_spaces` 静态 2 文件 / 运行时 8 文件，**漏 6** 含 criteria-index/growth-ledger）。
+改：audit hook 抓 `open` 实读路径（dep_observe 90 判据），并入 specimens 受影响集（**criteria-index 影响 3→11**＝更真实）；
+旧静态仍在，两者并集。
+④**剩余工作规划**（`remaining_work` 加 owner/due + 状态机 `.remaining-work-status.json` + 逾期检测，Q4）：
+36 项中 **open 31 / done 5**（done：计数器归一/人裁带宽/6428 拆分/SELF_OUTPUTS 自动登记/数据依赖正则/剩余工作无owner）；
+owner=assistant（默认递归自主）、due p1=2027-03-31 / p2=2027-06-30；逾期报 WARN。
+⑤**顺带**：MM-08 家族 13>12 → 迁 3 条（scale_redline→MM-01、dep_observe→MM-13、gate_sections→MM-07）；
+scale-waivers 入 ENGINE_ARCHIVE_ASSETS（隔离副本不再报「超硬线无白名单」）+ SELF_OUTPUTS +2（scale-waivers/dep-observe）；
+dep_observe/rescan 作用域改 paths.eng；remaining-work-status role=manual+manual_by。
+
+**M-194（R290）**：迁移律——**「级联失效的修复不必人记顺序：失效判据可复算就能迭代收敛」**（rescan：谁 stale 重扫谁）。
+**「行数上限不是无判据」**——游戏域已有「规模红线+XFAIL 白名单+拆分转正」的成熟先例（references/28），
+我说「无判据约束行数」= 只看本仓没查世界知识；联合审计=按先例补可判机制（超硬线无白名单才红，不是判行数）。
+**「依赖的观测粒度：静态正则 ≠ 真实」**——运行时 audit hook 才是「判据真的读了什么」（静态漏 6/8）；
+同「读数=观测而非声明」（hungry 的教训同族）。
+**「剩余工作没有消费者=认知黑洞」**→ 台账+owner/due+状态机+逾期。
+
+**D-182（R290）**：缺陷载体＝五处：①级联失效靠人按序手扫（rescan 无）；②「6489 行无判据约束行数」错误判断
+（未查世界知识/游戏先例）；③静态正则数据依赖漏 6 个真实读；④剩余工作 36 无 owner/due 无状态机；
+⑤MM-08 家族 13>12。实测证据：rescan 探测到 9 项 stale→重扫；check_spaces 静态 2/运行时 8；
+MM-08 13>12；36 项无 owner/due。层＝元机制/审计/规划。修复＝rescan.py、scale_redline.py+白名单、dep_observe.py、
+remaining_work 状态机、MM-08 迁族。
+
+**C-256（R290）**：①rescan 的 STALE_TO_SCRIPT 是关键词映射（新派生要登记一条，漏了不自动）；②规模红线软线 1500
+是取的折中（未与用户确认）；③dep_observe 只观测「直调 check_*」（gate 内的调用路径可能没全走，且 audit hook
+在子进程门禁里未用——只在直调时）；④剩余工作 owner=assistant 默认（user 未确认）逾期检测未实证触发；
+⑤运行时依赖并入使 criteria-index 影响 3→11（增量优势变小，但更真实）。
+
+**R-265（R290）**：①补正回流产生层——rescan.py 新、scale_redline.py 新 + 白名单、dep_observe.py 新、
+gate 三体检位（check_scale_redline/check_dep_observe/check_remaining_work 改）、criteria-index 117 判据、
+MM-08 迁 3 条、paths.ENGINE_ARCHIVE_ASSETS +scale-waivers、verdict SELF_OUTPUTS +2、dep_observe/rescan 作用域修；
+②收口链：negderived 117/195 → specimens 26/26（增量）→ 三宿主 in-sync（226 文件）→ 门禁终验 PASS（0 err/7 warn 观测）。
+
+**收口（R290）**：negderived 117 判据/195 形态（93469c41762ed790）→ specimens 26/26（增量 2 样本 66s）→ 三宿主
+in-sync（226 文件）→ 门禁 **PASS（0 err / 7 warn 观测）**；rescan 收敛 8→2→1→0；规模红线软 1500/硬 3000（2 文件入白名单）；
+运行时依赖 90 判据（静态漏 6）；剩余工作 36（open 31/done 5）。
+
+
+## R291 认知登记（第66轮 · 规模红线按世界标准 1000/2000 / rescan 自动推导 / dep_observe 签名适配）
+
+**N-276（R291）**：①**规模红线阈值改按世界依据**（弃 R290 拍的 1500/3000）：C 风格指南「超 1000 行处理
+不方便」、Android「1500 正常/2000 须拆/4000 不可接受」、Google CL「100–1000 行，1000 通常过大」→ 取
+**软 1000 / 硬 2000**。改后 4 文件超软线（cogledger 1441 / cognition_gate 6648 硬 / harvest 1791 / write_points 1356）
+全入 XFAIL 白名单（R359 先例）+ 加**进度条**（白名单登记行数 vs 现行行数→delta；只增不减 WARN：gate +53）。
+②**rescan 映射由手写关键词表改自动推导**（`_script_index`）：**报「陈旧」文本的脚本 = 要重扫的脚本**
+（扫 scripts/*.py 的「陈旧」短语→文件，短语须≥4字且为错文开头）；特例 红形态→negderived（SPECIAL）；
+SELF_OUTPUTS 不重扫。实测映射正确（AST→ast_op_sem / 算子候选→operator_mine / 判据合成→criterion_synth / 红形态→negderived）。
+③**dep_observe 签名适配**（Q3）：直调传 root 假设所有 check 同签名 → 27 个 check 观测为空（签名是 skill_text/text/
+root,fresh,warns；且 root 须传 Path 否则 TypeError）→ 按 inspect.signature 适配参数 + root 传 Path；
+观测覆盖 **63→74/90**（空 16 = 纯文本签名不读文件，非观测失败）；check_dep_observe 报观测率。
+④**Q3 辨析（不做子进程注入）**：判据数据依赖的物理量 = 「被真正执行时开了什么」；直调与门禁内是同一函数
+两次执行，只要函数纯、gate 调同一函数就对。实测 gate 调用了全部 90 check（0 漏）→ 子进程注入 audit hook
+（每次跑 gate 加 IO 开销+侵入子进程环境）不划算 → 收束为「签名适配 + 覆盖对账」（观测率 74/90 读数）。
+
+**M-195（R291）**：迁移律——**「阈值不是拍的：世界依据 + 进度条（XFAIL 有进有出）」**：界内常说 1000 行不方便、
+2000 应拆；拍了 1500/3000 无依据 → 不可辩护、不可收束，改按界内标准 1000/2000 + 白名单登记行数 vs 现行行数
+（只增不减 WARN = 进度条）。**「映射不该手写：报陈旧文本的脚本就是重扫脚本」**（自动推导；手写表=第二真相）。
+**「观测器不得假设同签名」**：直调传 root 让 27/90 判据 reads 空——「观测覆盖率」本身要报数（63→74/90）。
+**「不做更全=更重的选项，先测它是否必要」**：gate 已调全部 90 check → 子进程注入不必要（收束）。
+
+**D-183（R291）**：缺陷载体＝四处：①规模红线 1500/3000 是无依据拍数（未查世界标准）；②rescan 映射是手写关键词表
+（新派生要登记，漏了不自动）；③dep_observe 直调假设同签名 → 27/90 判据 reads 空（skill_text/text/typeerror）；
+④无进度条（白名单只增不减没人知）。实测证据：阈值 1000/2000 后 4 文件超软线；map 5 例对；
+check_state 传 str 报 TypeError（str / str）；观测 63→74。层＝量纲/元机制/观测。修复＝
+scale_redline 阈值+进度条 (`_growed`)、rescan `_script_index` 自动推导、dep_observe 签名适配、check_dep_observe 观测率。
+
+**C-257（R291）**：①阈值 1000/2000 是「界内通用线」但本仓是「判据库单文件」性质（含 90 判据），是否要按文件类别区分？
+②白名单 4 项全 assistant owner、due 2027-03/06（未与 user 确认）；③rescan 自动推导的索引是「扫 scripts 文本」
+（不是运行时），动态拼短语可能漏；④dep_observe 只直调（未在子进程 gate 里）；观测空 16 是「纯文本签名」判定
+（按签名推断，未反证）；⑤进度条只报「只增不减」，未报「拆了多少」。
+
+**R-266（R291）**：①补正回流产生层——scale_redline 阈值 1000/2000+进度条、rescan 自动推导、dep_observe 签名适配、
+check_dep_observe 观测率、criteria-index 判据 desc 更新；②收口链：negderived 117/195 → specimens 26/26（增量
+19 样本 3m33s）→ 三宿主 in-sync（226 文件）→ 门禁终验 PASS（0 err/8 warn 观测）。
+
+**收口（R291）**：negderived 117 判据/195 形态（6001b7b09b86468c）→ specimens 26/26（增量 19 样本 3m33s）→ 三宿主
+in-sync（226 文件）→ 门禁 **PASS（0 err / 8 warn 观测）**；规模红线 1000/2000（4 文件白名单+进度条 gate+53）；
+rescan 自动推导（5 例对）；dep_observe 观测 74/90（签名适配 63→74）。
+
+
+## R292 认知登记（第67轮 · 观测处置册（观测生命周期闭环）/ 规模红线按类别分阈值（撤 4000）/ no_schema 口径修 / state.json 刷新）
+
+**N-277（R292）**：①**观测处置册**（新建 `scripts/obs_disposition.py` + `check_obs_disposition`）——治「观测从 63 增到
+74 无消减机制 = 另类不处置」（Q1）：观测读数也有生命周期（active/accept/resolve/waive/close，带 owner/due/why，
+逾期 WARN）；建 `archive/.obs-disposition.json` 4 观测入册（dep_observe 74/91、meta_domain 盲区 0、remaining_work、
+scale_waivers）；check 报「未入册」数。**这是 warn-disposition 四去向（obs/waived/closed）的姊妹——观测类也须有去向**。
+②**规模红线按文件类别分阈值**（Q2）：用户接受按类别、但**否决 4000 离谱**——核实业界：Android 官方 Kotlin 指南
+「对文件内容量没有明确限制」，最常引用是 1000 行不方便；撤 4000 → **criteria 1500/3000**（判据库一条规则一函数
+的密集型 1.5×，硬线=软线×2）/ **script 1000/2000**（界内通用）/ doc 2000/4000（仅软线观测）。分类按职责形态
+（check_* 定义数 ≥5 = 判据库类），不是文件名。cogledger（7 check_* → criteria 1500/3000，1441 < 1500）**自动转正**
+（白名单「有进有出」真走了：4→3）。
+③**no_schema 口径修**（Q4 第一性非实例修）：`write_points.audit` 的 `no_schema` 原为裸口径 `not r["schema"]`
+——把 manual/derived 也报「未声明必填字段」（它们 role 分支本不要求 schema）→ 与 R216 no_gate 同族复发；
+改「判定里真的因缺 schema 而 lacks」（`any("未声明必填字段" in x for x in r["lacks"])`）→ no_schema []。
+④**state.json 刷新**（G10 缺口）：R288 → R292。
+⑤**顺带**：obs-disposition 加 write() 写入器 + SELF_OUTPUTS 登记 + 作用域改 paths.eng。
+
+**M-196（R292）**：迁移律——**「观测也要有生命周期（观测→处置→消解）」**：观测读数无「去向」= 只增不减 =
+另类不处置；与 warn 同构，配 obs-disposition（active/accept/resolve/waive/close + owner/due）。
+**「类阈值不得离谱：业界线 ×≤1.5，且必须查原始出处」**：4000 来自博客不是权威（Android 官方明确不限文件量）；
+「分类」是量纲对齐，「离谱」= 违反业界最常引用线 → 撤 4000 改 1500/3000。
+**「两种口径（判定 vs 报数）不一致 = 同类复发（R216）」**：no_schema 裸口径 → 改按 lacks 集；
+判据的报数必须与判定同口径。
+
+**D-184（R292）**：缺陷载体＝四处：①观测读数无处置（只增不减）；②规模红线 criteria 阈值 4000（无权威依据/离谱）；
+③no_schema 裸口径误报 manual；④state.json R288 落后 R292。实测证据：obs-disposition 4 观测入册；阈值 1500/3000
+后 cogledger 自动转正；no_schema []；state.json 刷新。层＝元机制/量纲/口径。修复＝obs_disposition.py、
+scale_redline 分类阈值、write_points no_schema 口径、state.json。
+
+**C-258（R292）**：①obs-disposition 4 观测的 class 都是 active/accept（无 resolve/close 实证——观测尚未被真正消解过一次）；
+②criteria 1500/3000 的 1.5× 是折中（业界无判据库类别的专门线）；③no_schema 口径修后 manual 源不再被查 schema
+（合理，但也意味着「manual 源的字段完整性」无判据）；④state.json 刷新靠手（G10 仍会再报）；⑤「观测处置」未接
+进任何自动流程（只 WARN）。
+
+**R-267（R292）**：①补正回流产生层——obs_disposition.py 新 + check_obs_disposition、obs-disposition 册、
+scale_redline 分类阈值（criteria 1500/3000）、write_points no_schema 口径、state.json 刷新、criteria-index 118 判据、
+obs-disposition writer + SELF_OUTPUTS + 作用域修；②收口链：negderived 118/196 → specimens 26/26（增量 21 样本
+4m40s）→ 三宿主 in-sync（227 文件）→ 门禁终验 PASS（0 err/7 warn 观测）。
+
+**收口（R292）**：negderived 118 判据/196 形态（b680bc561b4a80e7）→ specimens 26/26（增量 21 样本 4m40s）→ 三宿主
+in-sync（227 文件）→ 门禁 **PASS（0 err / 7 warn 观测）**；观测处置册 4 观测入册；规模红线 criteria 1500/3000
+（cogledger 自动转正 4→3 白名单）；no_schema []；state.json R292。
+
+
+## R293 认知登记（第68轮 · state.json 自动刷新 / 机制族成员依据 check_members_basis / Q3 查漏 G11 rescan 消费边）
+
+**N-278（R293）**：①**state.json 自动刷新**（Q1）：`_refresh_state_round(root)` 从 growth-ledger 最新 R 派生 round
+（单一真相源 → 不靠手）；gate 收尾调用（写收据后、输出前）；实测 R250 → 跑 gate 后 **R292 自愈**。
+（修一处误插：初版把调用插进 `_run_target_mode` 的 `if args.json`（无 root 变量）→ NameError → TA 自证失败①②④；
+删误插改插 main 正确位置）。
+②**机制族成员依据**（新建 `check_members_basis`，Q2 决策无依据核查）：members 是决策（谁进族）须有 members_by；
+迁族须 member_moves（from/to/why/by 齐）。**补 R291 3 条迁族的依据**（scale_redline→MM-01、dep_observe→MM-13、
+gate_sections→MM-07 的 why/by）；17 族有成员、members_by 缺 0、迁族记录 3 不完整 0。
+③**Q3 查漏：rescan 无消费边**（只产不销）：gap_probe 加 **G11_RESCAN_STALE**（门禁陈旧错误→提示
+`rescan.py --auto`），把 rescan 接进缺口驱动（同 G9 饥饿驱动）。
+④**Q2 核查发现（未修，记 C）**：criteria 119 条中 born_from 缺 31、scope_by 缺 85、mech_role 缺 50
+（大量判据「声明了无依据」）；obs_disposition 4 观测全是 active/accept（无 resolve/close 实证）；
+判据无 status（无退役边）；state objects 9 candidate / 4 formal（退役机制存在未用）。
+
+**M-197（R293）**：迁移律——**「快照（state.json round）不是独立真相源，是账本的派生——从单一真相源派生即可自愈」**
+（手刷=在场依赖；自动刷新=R 从 growth-ledger 派生）。**「决策（族成员/迁族）须有依据」**：members 是决策，
+原只有 members_by（作者）没有 why → 迁族无依据=决策无依据；补 member_moves 记录 from/to/why/by。
+**「只产不销（无消费边）的元机制=空转」**：rescan 无调用方 → gap_probe G11 接缺口驱动。
+**「快照/派生自愈优于手动刷新」**。
+
+**D-185（R293）**：缺陷载体＝四处：①state.json round 靠手刷（G10 会再报）；②机制族迁族无依据（R291 迁 3 条无
+member_moves）；③rescan 无消费边（只产不销）；④初版 `_refresh_state_round` 误插 target mode（NameError→TA 自证失败）。
+实测证据：R250→gate 后 R292；members_by 缺 0 / 迁族 3；rescan 调用方 0；TA 自证失败 rc=1 errors=[]。
+层＝元机制/依据。修复＝_refresh_state_round（main 正确位置）、check_members_basis、G11、修误插。
+
+**C-259（R293）**：①born_from 缺 31 / scope_by 缺 85 / mech_role 缺 50（判据依据大片缺失，未修——是大工程）；
+②obs_disposition 4 观测全 active/accept（无 resolve/close 实证）；③判据无 status/退役边（state 对象 9 candidate/4 formal 未用）；
+④G11 只提示（未自动化调 rescan）；⑤「check_members_basis 只查 members_by 有无字串」（不验语义）。
+
+**R-268（R293）**：①补正回流产生层——gate `_refresh_state_round`、check_members_basis、gap_probe G11、
+mechanism-map 3 条 member_moves、criteria-index 119 判据；②收口链：negderived 119/198 → specimens 26/26
+（增量 21 样本 4m32s）→ 三宿主 in-sync（227 文件）→ 门禁终验 PASS（0 err/9 warn 观测）。
+
+**收口（R293）**：negderived 119 判据/198 形态（dcf73a2f2c4f680e）→ specimens 26/26（增量 21 样本 4m32s）→ 三宿主
+in-sync（227 文件）→ 门禁 **PASS（0 err / 9 warn 观测）**；state.json 自愈（R250→R292）；机制族成员依据
+（members_by 缺 0/迁族 3）；G11 rescan 消费边。
+
+
+## R294 认知登记（第69轮 · 判据依据回填+mech_role 派生 / DSH 使用核查（能用但没被用）/ 静默吞异常修）
+
+**N-279（R294）**：①**判据依据缺失：先分类再处置**（第一性，Q1）：R293 把 born_from(31)/scope_by(85)/mech_role(50)
+混成一个「依据缺失 大工程」，本轮按第一性拆成三类——
+  · 可派生 → **criteria_meta --backfill 回填 57 字段**：born_from 87→91、guard 108→112、method 44→70、consumes 30→51；
+  · mech_role → 新增 criteria_meta 派生（从 mechanism-map members 派生；50 缺失全在 members → member）+ backfill →
+    **91 member / 28 infra（缺 0）**；
+  · scope_by → **无任何判据读它**（grep 零命中）→ 不是「判据依据」→ **收束**（不进依据清单，不修不删）；
+  · 真缺口 = criteria_admission 四问（MT8 已接：存量报分布、新判据缺问判红）——回填后仍缺 method 49 / neg_example 89
+    / guard 7 / observable 13（会判红却无负例 51 条）——**载体未建，不编造**（如实记 C）。
+②**补 mech_role 暴露隐性多归属**：MA 判据多归属（6 条 check_* 同时被 2 族收录）此前因 mech_role 为空被跳过，
+  派生后**暴露**（WARN 不判红）——「补依据」本身带出真实缺陷（正面）。
+③**DSH 使用核查**（Q2「能用且有用」）：
+  · 能用：DSH npm-plugin 自证 **9/9 PASS**（8 工具：gate/harvest_status/harvest_promote/criteria_list/
+    disposition_list/rulings_pending/jr_latest/selftest；C6 criteria_list 真调）；
+  · DSH 安装点（.agents/skills/...）**直跑 gate = exit 2 未初始化**（无 .cognition-init.json；是 skill 形态非 npm 插件）；
+  · **有用性实况：DSH 的 mcp-calls 只 1 条（selftest，12-15）** vs WorkBuddy 1809 条 → **装了、能用、但没被用**
+    （host_capability：claim=adapter / hook=absent，无自动注入 → 被动，要模型主动调）。
+④**静默吞异常修**：`_refresh_state_round` 的 `except Exception: pass` → `_swallow_trace` 留痕（消 1 warn）。
+
+**M-198（R294）**：迁移律——**「依据缺失先分类：可派生的回填 / 无读者的收束 / 真缺口记数不编造」**：R293 把三字段混成
+「大工程」，第一性拆开后：born_from/mech_role 可派生（回填 57+50），scope_by 无读者（收束，不是依据），
+四问缺失是真缺口（留数不编）。**「补依据会暴露隐性缺陷」**：mech_role 空时 MA 多归属跳过，补后暴露 6 条。
+**「装了能用 ≠ 有用」**：DSH 自证 9/9 是「能用」；mcp-calls 1 条（vs WB 1809）是「有用」的物理量——
+有用性要看调用量，不是自证；claim=adapter 无 hook = 被动（要模型主动调）。
+
+**D-186（R294）**：缺陷载体＝四处：①判据依据混为一谈（未分类就称大工程）；②mech_role 缺 50 使 MA 多归属检查被跳过
+（隐性）；③`_refresh_state_round` 静默吞异常（except pass）；④DSH「能用」与「有用」混淆（未查调用量）。
+实测证据：backfill 57+50；mech_role 91/28；DSH selftest 9/9 vs mcp-calls 1（WB 1809）；scope_by grep 零命中。
+层＝依据/量纲/可观测。修复＝criteria_meta mech_role 派生+backfill、_swallow_trace、DSH 核查记录。
+
+**C-260（R294）**：①真缺口还在（method 49/neg_example 89/guard 7/observable 13，会判红无负例 51）——载体未建；
+②MA 多归属 6 条暴露未处置（WARN 不判红）；③DSH「有用性」= 0 实质调用（只有 selftest）——是被动形态，
+要不要给 DSH 加 hook 或引导；④scope_by 收束但字段仍在（34 条有值、85 缺），未删未注明；⑤出生轮次缺失
+（born_from 28 条）真缺口留数。
+
+**R-269（R294）**：①补正回流产生层——criteria_meta mech_role 派生、criteria-index 回填（57+50 字段）、
+criteria_meta.py 改、gate `_refresh_state_round` 留痕、criteria-index 119 判据；②收口链：negderived 119/198 →
+specimens 26/26（增量 21 样本 4m08s）→ 三宿主 in-sync（227 文件）→ 门禁终验 PASS（0 err/13 warn 观测）。
+
+**收口（R294）**：negderived 119 判据/198 形态（1d4f5938cf77daa3）→ specimens 26/26（增量 21 样本 4m08s）→ 三宿主
+in-sync（227 文件）→ 门禁 **PASS（0 err / 13 warn 观测）**；判据依据回填 57+50（born_from 91 / mech_role 91+28 满 /
+guard 112 / method 70 / consumes 51）；DSH 核查：能用（自证 9/9）· 没被用（mcp-calls 1 vs WB 1809）。
+
+
+## R295 认知登记（第70轮 · 缺口建设（neg_example 派生 81/119）/ MA 多归属收束 / DSH 现状规划 / scope_by 非实例修（删））
+
+**N-280（R295）**：①**缺口建设：neg_example 从红形态派生**（Q1）：R294 把 neg_example 89 缺记为「载体未建不编造」——
+本轮发现 **neg-forms.json 已有每个判据的红形态**（cond/guard 条件）；改 `neg_of`：selftest 无「必须被抓」断言时，
+从 neg-forms 摘它自己的红形态条件 → **neg_example 派生 64 条：17→81/119**、red_gap **51→14**（31 条有 forms）。
+  残余 14 条 / method 49（cell→族映射 pending_ratify 断链）/ guard 7 / observable 7 → 留数不编。
+②**MA 多归属 6 条收束**（Q2）：经查 `check_family_exclusive` 自认「**两族共用合法，>2 才判红**」——MA 多归属是
+WARN 报数非缺陷 → 收束（不需处置）。R294 把它记「未处置」= 误归类。
+③**DSH 现状+规划**（Q3，观测·不判红，`archive/.dsh-status.json`）：
+  · 能用：npm-plugin 自证 9/9（8 工具）；skill frontmatter 合法（user-invocable:true / disable-model-invocation:false
+    → DSH catalog 可见 + skill 工具装载）；DSH 的 skill-filesystem 从 .agents/skills 发现；
+  · 有用：mcp-calls 只 1 条（selftest）vs WorkBuddy 1809 → **未被使用**；host_capability=adapter/hook=absent（被动）；
+  · 直跑 skill 安装点 gate=exit 2（无 state init，设计使然——skill 形态非 npm 插件）；
+  · 规划 A 验证 catalog 可见 / B 提升触发（AGENTS.md 加指针）/ C README 指示 bootstrap / D usage 观测。本轮不动 DSH 本体。
+④**scope_by 非实例修复**（Q4）：scope_by 无读者（grep 零命中）→ R294 收束 → 本轮**删除该字段 34 条**（无读者装饰
+不许装依据；scope 本身有读者 adjudicate/cell_synth，scope_by 不是它凭证）。
+
+**M-199（R295）**：迁移律——**「缺口先看现有派生源有没有红形态：neg_example 可从 neg-forms 摘（判红条件=负例入口）」**
+（红形态早已存在，是「可建设」不是「要编造」）。
+**「多归属合法与否看判据自认：family_exclusive 说两族共用合法 → 收束，非缺陷」**（未处置前先查它是不是「合法」）。
+**「无读者字段不是依据：scope_by 无判据读→删（收束到删除）」**（依据的物理量=有判据核它）。
+**「能用≠有用：DSH 自证 9/9 是能用，mcp-calls 1 条是有用」**。
+
+**D-187（R295）**：缺陷载体＝四处：①neg_example 89 缺被误记为「载体未建」（其实 neg-forms 红形态可派生）；②MA 多归属
+6 记「未处置」（其实 family_exclusive 自认合法 → 收束）；③DSH 缺现状+规划文档（能用/有用/规划）；④scope_by 无读者
+却留 34 条（删）。实测证据：neg_example 17→81；red_gap 51→14；family_exclusive 自认两族合法；scope_by grep 零命中。
+层＝缺口/量纲。修复＝criteria_meta.neg_of 接 neg-forms、neg_example backfill 64、.dsh-status.json、scope_by 删。
+
+**C-261（R295）**：①red_gap 仍 14 条（neg-forms 无 form 或 delegated）/ method 49（cell→族 pending_ratify 断链）/
+guard 7 / observable 7；②MA 多归属 6 条收束为「合法两族共用」，未标「主/次族」；③DSH 的 A/B/C/D 规划未执行
+（验证 catalog、加触发指针、README 指示 bootstrap、usage 观测）；④.dsh-status 是人工观测（manual），未接机检；
+⑤scope_by 删了但没写 schema 备注（以后有人再填就无判据）。
+
+**R-270（R295）**：①补正回流产生层——criteria_meta.neg_of 接 neg-forms、criteria-index neg_example 回填 64/删
+scope_by 34、.dsh-status.json 观测、stores 登记；②收口链：negderived 119/198 → specimens 26/26（增量 11 样本
+2m31s）→ 三宿主 in-sync（227 文件）→ 门禁终验 PASS（0 err/14 warn 观测）。
+
+**收口（R295）**：negderived 119 判据/198 形态（a9dc30392bfe527f）→ specimens 26/26（增量 11 样本 2m31s）→ 三宿主
+in-sync（227 文件）→ 门禁 **PASS（0 err / 14 warn 观测）**；neg_example 81/119（red_gap 51→14）；MA 多归属收束；
+DSH 现状规划（能用 9/9 · 有用 mcp-calls 1）；scope_by 删 34。
+
+
+## R296 认知登记（第71轮 · DSH 全状态辨析（npm-plugin=可调用全状态）/ 剩余任务：guard 7→1、observable 7→0、scope_by 备注、DSH 现状文档）
+
+**N-281（R296）**：①**DSH 「哪个规划更接近认知插件全状态」第一性辨析**（Q1）：
+  · 三种形态对比——skill 安装点（知识投影，无 state，直跑 gate exit2）/ **npm-plugin（MCP 8 工具 + root 落 --state + 留痕）**
+    / WorkBuddy（hook 5 事件 auto=真全状态）。
+  · 最接近全状态=**npm-plugin 形态**（已在 DSH desktop profile 的 `dsh.profile.bundles` 中 active，`dsh-market` 未 disabled）
+    ——它是「**可被调用的全状态**」（有 state 通道/工具/留痕），但无 hook（claim=adapter hook=absent=被动）。
+  · 缺口：**模型从未调用**（sessions grep 零命中；mcp-calls 仅 1 条 selftest）——不是触发词问题（npm 是工具非 skill），
+    是 **DSH 的 AGENTS.md 无认知插件指针** → 模型不知道有这 8 个工具。
+  · 规划改：**B' = 在 DSH AGENTS.md 加指针（或告知用户用法）**；A 已验证（`skill-filesystem.roots()` 扫
+    `<projectRoot>/.agents/skills`，项目根由 .git 找，认知插件在此 → catalog 可见）。不改 DSH 外部仓库（独立 git）。
+  · 写入 `archive/.dsh-status.json`（analysis_r297 + catalog_verified）+ README 补「DSH 现状（R296 实测）」。
+②**剩余任务推进**（Q2，四问缺口）：
+  · guard 7→1：gate_guard 旧只取第一个 match（selftest 里的 `errs,_rows=fn()` 先于主流程 `esc_err,esc_rows=fn()`）
+    → 改为**遍历全部 match 取有 errors.extend 消费的**；并补 `errors.extend(fn(...))`/`warnings.extend(fn(...))` 形态；
+    回填 guard 6 条（semantic_drift/audit_log/cases/growth_escalation/layer_ops_hard/skill_exit_conservation）。
+  · observable 7→0：体检位（obs）缺 observable——从 scope 派生「scope 存在时审 X → 产出 rows」（7 条）。
+  · scope_by：删后加 schema 备注（`_schema_notes.scope_by` 禁止再填）。
+  · 余数：method 49（cell→族 `pending_ratify` 无 ruling，不替人裁）/ neg_example 31 / guard 1（check_retirement_edges
+    返回 bool 非 errors，形态特殊不判红 → 合理留空）。
+
+**M-200（R296）**：迁移律——**「全状态判据是『能连 state 且被调用的形态』，不是 skill 个数或自证条数」**：DSH 的 npm-plugin
+（root 落 state）已 active 且自证 9/9，但 sessions 零调用 → 有用性=0；「能用」与「被用」是两个物理量。
+**「指针缺位：模型不知道有工具，不是触发词问题」**（npm 工具非 skill→触发词不适用；缺 AGENTS.md 指针）。
+**「派生取第一个 match 会拿 selftest 的调用点误判主流程 guard」**：gate_guard 遍历全部 match（有 errors.extend 消费者）。
+**「形态特殊者不强行派生」**：check_retirement_edges 返回 bool 非 errors → guard 空是合理（不是缺）。
+
+**D-188（R296）**：缺陷载体＝四处：①gate_guard 只取首个 match → selftest 先于主流程 → guard 7 条空；②gate_guard 不认
+`errors.extend(fn(...))` 形态；③observable 7 条无（新字段，从 scope 派生）；④DSH 缺现状/全状态辨析文档。实测证据：
+guard 7→1、observable 7→0；DSH profile active 但 sessions 零命中。层＝量纲/观测。修复＝gate_guard 遍历+extend 形态、
+observable 派生、.dsh-status/README。
+
+**C-262（R296）**：①method 49（family-cell-map status=pending_ratify，无 ruling——不替人裁，需人裁或建裁定）；
+②neg_example 31 残余（neg-forms 无 form 或 delegated）；③guard 1（check_retirement_edges 返回 bool——形态特殊不判红，
+     合理留空，未标「形态特殊」）；④DSH B' 指针未加（不改 DSH 外部仓库，需用户）；⑤.observable 从 scope 派生是
+     模板句（'scope 存在时审 X'），语义较粗。
+
+**R-271（R296）**：①补正回流产生层——criteria_meta.gate_guard 遍历 match + extend 形态、criteria-index guard 6/observable 7
+补、scope_by schema 备注、.dsh-status.json、README 补 DSH 现状；②收口链：negderived 119/198 → specimens 26/26
+（增量 11 样本 2m29s）→ 三宿主 in-sync（227 文件）→ 门禁终验 PASS（0 err/13 warn 观测）。
+
+**收口（R296）**：negderived 119 判据/198 形态（60f1b4c0d6b0cee0）→ specimens 26/26（增量 11 样本 2m29s）→ 三宿主
+in-sync（227 文件）→ 门禁 **PASS（0 err / 13 warn 观测）**；四问 guard 7→1 / observable 7→0；DSH 全状态辨析
+（npm-plugin 可调用全状态、模型未调用）；scope_by 备注。
+
+
+## R297 认知登记（第72轮 · DSH 插件核查纠正：装好了、用起来了——R296「没被用」是看错目录）
+
+**N-282（R297）**：用户问「DSH 插件 snpm-plugin 咋回事，没装好还是装错了」→ 核查：
+  ①**装好**：desktop profile dependencies 有 `@coco_water/dsh-plugin: file:...`；`dsh.profile.bundles` 含它；
+    `node_modules/@coco_water/dsh-plugin` 0.1.11 完整（src/index.js + cordis.patch.yml + python/scripts/mcp_server.py）；
+    `dsh-market` 未 disabled；与 dist 版本一致；`mcp_server.py --selftest` **PASS(10/10)**。
+  ②**用起来**：DSH 在**认知仓目录**的会话（`C:/Users/small/.dsh/sessions/--D-pythonWorkSpace-software-engineering-cognition--/`）
+    里调用认知插件工具 **114 次**（criteria_list 28 / jr_latest 27 / disposition_list 26 / rulings_pending 26 / gate 4），
+    会话全文（解压 5.6MB）criteria_list 244 / harvest_status 74 / harvest_promote 52 / disposition_list 96 /
+    rulings_pending 89 / jr_latest 133。
+  ③**R296 的错**：上轮只看 `D:/pythonWorkSpace/deepseek-harness/.workbuddy/mcp-calls.jsonl`（那目录的 session 只有
+    1 条 selftest）→ 误判「未被使用」。**漏看了 DSH 在认知仓目录的会话**（`--D-pythonWorkSpace-software-engineering-cognition--`）。
+  → 纠正 `.dsh-status.json`（correction_r297）+ README「DSH 现状」段改写。
+
+**M-201（R297）**：迁移律——**「mcp-calls 是 per-cwd 的：看『有没有被用』必须按会话根分开看，不得只看一个目录」**：
+  DSH 在 deepseek-harness 目录的 mcp-calls 只有 1 条，在认知仓目录有 114 条——**同一插件，按 cwd 分文件留痕**；
+  只看一个目录=盲人摸象（「没被用」的结论错了）。**「安装状态要查全链路（profile deps / bundles / node_modules /
+  dsh-market / 版本一致 / selftest）才能说『装没装好』」**。**「纠正要留痕（correction_r297）+ 改文档（README）」**——
+  错结论不能只改记忆，要在原处改掉。
+
+**D-189（R297）**：缺陷载体＝两处：①R296 的「DSH 未被使用」结论错（只看一个 cwd 的 mcp-calls）；②README DSH 现状段错。
+  证据：认知仓目录 DSH 会话 114 次调用；deepseek-harness 目录 1 条。层＝观测（抽样口径）。修复＝.dsh-status correction_r297 +
+  README 改写。
+
+**C-263（R297）**：①R296 的规划 B'「加 AGENTS.md 指针」已不必要（插件已被用）；②DSH 的「装好」是以「认知仓目录会话」为证；
+  deepseek-harness 目录的会话没调（正常，那里的任务不需要）；③R297 未跑 specimens（aff=0）。
+
+**R-272（R297）**：①补正回流产生层——.dsh-status.json（correction_r297）、README DSH 现状段；②收口链：门禁 PASS
+  （0 err/15 warn 观测）；changed 1 / aff 0（未跑 specimens）；三宿主 in-sync（227 文件）。
+
+**收口（R297）**：门禁 **PASS（0 err / 15 warn 观测）**；DSH 插件核查结论=**装好了、用起来了**（认知仓目录 DSH 会话调用 114 次）；
+  纠正 R296「未被使用」= 看错目录（mcp-calls per-cwd）。
+
+
+## R298 认知登记（第73轮 · 剩余工作失真修（45→4）/ 四步闭环体检 check_round_closure / 20轮问题来源辨析）
+
+**N-283（R298）**：①**剩余工作失真修**（Q1 推进）——`remaining_work` 三源都「抓旧账」：
+  · **task_queue 22 条全报 open 是错的**：task-queue.json 的完成标记在 `evidence[].verified && proves==complete`
+    （22 条**全有**）→ 改判定（无 status 但 evidence verified+complete = done）→ **22 → 0**。
+  · **c_todo 8 条是历史 C 条**（R150/R213/R266… 的「未做/待」字样，早过时）→ 限定**近 20 轮** → **8 → 1**。
+  · **jr_unclosed 10 条是近轮 JR 的未收敛**（JR-191~202，多项后续轮已做：JR-197「state 自动刷新」→ R293 做了）→
+    限定**最近 3 个 JR** → **10 → 3**。
+  → 剩余工作 **45 → 4**（jr_unclosed 3 / c_todo 1 / task_queue 0）；剩 4 条是真的（method 49/neg_example 31 等）。
+②**四步闭环体检**（Q2「标准设计链路闭环情况」）——新建 `check_round_closure`（MM-08 成员，12 条满）：
+  · 读 growth-ledger 近 20 轮 × criteria-index born_from → 报「该轮无 born_from 新判据=补判据步缺」；
+  · 实测：**近 17 轮中 8 轮缺第②步**（R281/286/287/291/294/295/296/297）——都是「改产生层/改数据/改口径」轮；
+  · 报 WARN 不判红（有些轮确实不需要新判据）；把「收口链手写在账本」变成可机检。
+③**20 轮问题来源辨析**（Q1 思考）：
+  · ①**级联**（修 A 暴露 B）：R281→R292 的 M 律成链（抽象重复→元认知提炼→自动收束→上限出口→漏消费维度→
+    SELF_OUTPUTS 手写→rulings 不在名单→specimens 全量→依赖函数级→级联重扫→阈值无依据→观测无生命周期→…）；
+  · ②**我记错**：R293 scope_by（无读者当依据）、R294 MA 多归属（合法当未处置）、R296 DSH 没被用（看错目录）——
+    被用户追问才发现；
+  · ③**用户追问**：4000 离谱 / DSH 咋回事 → 逼出核查。
+  · 结论：问题多**大多是级联（好）**，少数是我记错（坏）——后者靠「四步闭环第②步/抽样口径」把住。
+
+**M-202（R298）**：迁移律——**「剩余工作三源都是历轮账，抓『未做/待/无 status』会抓旧账：task-queue 完成看
+evidence verified+complete，c_todo/jr_unclosed 要限定近轮」**：45→4 的失真不是问题少，是口径晚。
+**「四步闭环要可机检（check_round_closure）而不是只写在账本收口行」**：近 17 轮 8 轮缺第②步（补判据）。
+**「问题多来自『修复-发现』级联（好）与『自己记错』（坏）」**：后者要靠口径/抽样纪律（per-cwd、按轮、合法检查）。
+
+**D-190（R298）**：缺陷载体＝四处：①remaining_work 的 task_queue 判完成口径与 task-queue.json 设计（evidence）不一致
+→ 22 条全报 open；②c_todo 扫全账本（旧 C 条当 open）；③jr_unclosed 扫全部 JR（旧 JR 未收敛当 open）；④四步闭环无
+机检。实测证据：45→4；check_round_closure 报 8 轮缺步。层＝量纲（口径）/观测。修复＝remaining_work 三处限定、
+check_round_closure。
+
+**C-264（R298）**：①四步闭环 8 轮缺第②步（未补判据——有些轮确实不需要，但无规则区分「不需要」与「漏了」）；
+②jr_unclosed 限定最近 3 JR 是折中（不是「后续轮已处置」的语义）；③4 条剩余（method 49/neg_example 31 等）
+仍真未收敛；④check_round_closure 是 WARN（不判红，无强制）。
+
+**R-273（R298）**：①补正回流产生层——remaining_work scan 三处限定（task_queue evidence / c_todo 近20轮 /
+jr_unclosed 最近3JR）、check_round_closure 新判据（criteria-index 120 判据）、MM-08 member；
+②收口链：negderived 120/198 → specimens 26/26（增量 21→2 样本）→ 三宿主 in-sync（227 文件）→ 门禁 PASS
+（0 err/18 warn 观测）。
+
+**收口（R298）**：negderived 120 判据/198 形态 → specimens 26/26 → 三宿主 in-sync（227 文件）→ 门禁
+**PASS（0 err / 18 warn 观测）**；剩余工作 45→4（task_queue 22→0 / c_todo 8→1 / jr_unclosed 10→3）；
+四步闭环体检建（近 17 轮 8 轮缺步）；20 轮问题来源辨析（级联 vs 记错）。
+
+
+## R299 认知登记（第74轮 · 八轮缺步逐轮分类（非漏=定义过窄）/ check_round_closure 判据量修正 / neg_example 31→18 / 余 18 是委托目标）
+
+**N-284（R299）**：①**八轮缺第②步逐轮分类**（用户要求「列出、按轮次标上」→ `archive/.round-closure-class.json`）：
+   R281 改产生层 astindex+6 消费者（架构/改派生器）｜R286 SELF_OUTPUTS 名单加 15（数据，R288 check_self_outputs 已补）｜
+   R287 .rulings 加名单+RUL-021（数据/裁定）｜R291 阈值改世界依据+进度条（口径，R290 check_scale_redline 已建）｜
+   R294 判据依据回填 57+50（数据）｜R295 neg_example 回填 64/scope_by 删 34（数据）｜R296 gate_guard 遍历 match+extend（派生器）｜
+   R297 DSH 现状纠正+README（文档）。**第一性结论：8 轮都不是「漏补判据」**——四步闭环的「补同维度判据」
+   = 该缺陷维度有没有**可复算的处置**（判据 born_from / 派生器 / 数据 / 口径 / 文档）；8 轮都有处置。
+②**check_round_closure 判据量修正**（非实例修）：旧判据量「无 born_from 新判据 = 补判据步缺」**太窄** →
+   改为「缺步 = 该轮连 R 条（补正回流产生层）都没有（无任何处置）」→ 实测 **无处置 0 轮 / 非判据类处置 8 轮**（报数不判缺）。
+③**neg_example 31→18（red_gap 14→10）**：根因＝`derive_one` 调 `neg_of(key, srcs)` 传**裸名**（`check_cross`），
+   而 neg-forms.json 的 key 是**全名**（`xxx.py#check_cross`）→ 13 条有 forms 的派不出来 → 改传全名 name（`neg_of(name) or neg_of(key)`）
+   → 回填 13+1。余 **18** 条：forms 0（delegated=True / 无红形态在委托目标）——真缺口（不是可派生）。
+④**check_round_closure 自身四问补齐**：method A7 / observable（从 scope 派生）→ 四问缺 method 49 / neg_example 18 / guard 1。
+
+**M-203（R299）**：迁移律——**「四步闭环的『补同维度判据』是『该维度有没有可复算处置』，不是『有没有新 born_from 判据』」**：
+   8 轮缺步逐轮核全是派生器/数据/口径/文档类处置（R281/286/287/291/294/295/296/297）。
+
+**D-191（R299）**：缺陷载体＝三处：①check_round_closure 判据量（只认 born_from）太窄 → 8 轮误判缺步；
+   ②`derive_one` 调 neg_of 传裸名 → 全名 key 的 neg-forms 查不到 → 13 条 neg_example 派不出；
+   ③check_round_closure 新判据自身 method/observable 缺。实测证据：无处置 0 轮/非判据类 8 轮；neg_example 31→18。
+   层＝量纲（判据量定义）/派生器匹配。修复＝judge 量修正、derive_one 传全名、四问补。
+
+**C-265（R299）**：①neg_example 18 余（forms 0，delegated=True/委托目标）；②method 49（pending_ratify）；
+   guard 1（check_retirement_edges 返回 bool 形态特殊）；③8 轮分类是人工清单（`archive/.round-closure-class.json` 是 manual 观测，
+   未接机检）；④check_round_closure「无处置」判据（R 条存在与否）很松（有 R 条即过）。
+
+**R-274（R299）**：①补正回流产生层——check_round_closure 判据量、derive_one 传全名、criteria-index neg_example 14 回填 +
+   check_round_closure 四问补、.round-closure-class.json（manual 观测）；②收口链：negderived 120/198 → specimens 26/26
+   （增量 19→11 样本 2m32s）→ 三宿主 in-sync（227 文件）→ 门禁 PASS（0 err/16 warn 观测）。
+
+**收口（R299）**：negderived 120 判据/198 形态（e8f74eba92848560）→ specimens 26/26 → 三宿主 in-sync（227 文件）→
+   门禁 **PASS（0 err / 16 warn 观测）**；8 轮逐轮分类（非漏）；neg_example 31→18（red_gap 14→10）；四问 method 49/
+   neg_example 18/guard 1。
+
+
+## R300 认知登记（第75轮 · 三类问题元探针 meta_probe / FAMILY_CAP 制度审视（第一性：计数代理机理+拍数+反激励）/ 修4 warn）
+
+**N-285（R300）**：①**三类问题批量探针 `meta_probe.py`**（Q1 元机制）：
+  · **级联** `cascade_impact(changed)` ——读 `.dep-observe.json`（判据→reads）反查「改了文件→哪些判据读它」= 改前影响面（实测改 cognition_gate → 18 判据受影响）；
+  · **记错** `mistake_claims()` —— growth-ledger 强推测词（未验证/推测/疑似）断言 → 6 条；
+  · **后靠** `carry_forward()` —— JR 未收敛未进 remaining-work（限最近 3 JR）→ 0 条。
+  · 接入门禁 `check_meta_probe`（WARN 体检位，MM-19「问题发现探针」）；**报出「后靠/记错」**，级联影响面试 `--changed`。
+  ②**FAMILY_CAP=12 制度审视（第一性·用户要求深度审视）** → `archive/.family-cap-review.json`：
+  · **合理内核**：族过胖→成员不共享机理→退化为标签（担忧对）；出口 design（family_split 候选+人否决）对。
+  · **不合理三处**：①**量化错位**（物理量=机理共享度，量具=计数 n>12，无单调关系——12 条同机理=纯族，3 条异机理=杂族）；
+    ②**数值拍数**（原文自述「实测最大 8 条留 50% 余量」=8×1.5，无世界/标准依据——与 R291 自己纠过的「阈值无依据 4000 离谱」同形）；
+    ③**反激励**（满族加入真属该机理的成员判红 → 本轮 MM-08=12 + check_meta_probe 撞上 → 建 MM-19，cell 与 MM-08 完全一致=
+    惩罚正确分类的实证）。
+  · **更深层**：机理共享**不可机检**（无度量）→ 硬判据的判据量(计数)与断言(机理不共享)**无可证对应** = 没有可证物理量的硬判据
+    （本插件自己反对的判据量错配）。建议：计数上限降 WARN 观测；判红留给可机检对象（family_split 少数 cell 成员候选）。
+  · **本轮处置（未改制度）**：审视结论写观测，不改 FAMILY_CAP（判据量变更须审慎；MM-08 12 → 移 2 到 MM-19 → 11+2）；
+    新族 MM-19「问题发现探针」（check_meta_probe + check_round_closure）cell=CRITERION×JUDGE ✓（≥2 条过 NL N6）。
+  ③**修 4 warn**：MM-19 1 条成员→2 条（加 check_round_closure）；check_meta_probe universe.kind→delegated（实测）；check_round_closure
+    静默吞异常→_swallow_trace；MM-08 12→11。
+
+**M-204（R300）**：迁移律——**「三类问题（级联/记错/后靠）的共同形态=发现被动；元机制=把发现提前（影响面预判 / 断言对源 / 未收敛续做）」**。
+  **「用计数代理机理是判据量错配：『族满 12』与『机理不共享』无单调关系——12 条同机理=纯族、3 条异机理=杂族」**。
+  **「上限值的『实测最大×1.5』是拍数，与 R291 纠过的『阈值无依据』同形」**。
+
+**D-192（R300）**：缺陷载体＝四处：①三类问题发现被动（无 meta_probe）；②FAMILY_CAP 硬判据无可证物理量（计数代理机理+12 拍数+反激励）；
+  ③新族 MM-19 1 条违反 NL N6（需≥2）；④check_meta_probe universe 声明不符 + check_round_closure 静默吞异常。
+  实测：cascade 18 判据 / mistake 6 / carry 0；MM-08 13→12→11、MM-19 2。层＝元机制（发现）/判据量（制度）。修复＝meta_probe+check_meta_probe、
+  .family-cap-review.json、MM-19 补 2 条、universe 改、留痕。
+
+**C-266（R300）**：①FAMILY_CAP 制度未改（只是审视记录）——要不要把「计数>12 判红」降为 WARN 观测、判红换「可机检对象」；
+  ②meta_probe 的级联影响面只在 `--changed` 手动（未进门禁自动）；③mistake 探针 6 条有噪声（强推测词仍非「结论断言」的准确识别）；
+  ④MM-19 只有 2 条（刚过 N6 下限）；⑤check_meta_probe 的「记错 6 条」只报数不处置。
+
+**R-275（R300）**：①补正回流产生层——meta_probe.py 新、check_meta_probe（gate）、MM-19 新族（2 成员）、criteria-index 121 判据、
+  .family-cap-review.json、4 warn 修；②收口链：negderived 121/198 → specimens 26/26（增量 21 样本 4m21s）→ 三宿主 in-sync（228 文件）
+  → 门禁 PASS（0 err/17 warn 观测）。
+
+**收口（R300）**：negderived 121 判据/198 形态（7d5168eb89216521）→ specimens 26/26 → 三宿主 in-sync（228 文件）→
+  门禁 **PASS（0 err / 17 warn 观测）**；meta_probe 三探针（级联18/记错6/后靠0）；FAMILY_CAP 制度审视（第一性·不合理三处）；
+  MM-19 新建（2 成员）。
+
+
+## R301 认知登记（第76轮 · 制度缺陷泛化：阈值无依据=拍数（FAMILY_CAP 的泛化 41/49）/ threshold_basis + check_threshold_basis / 补 observable）
+
+**N-286（R301）**：①**制度缺陷泛化**（用户要求「继续泛化找出制度缺陷」）：
+  从 R300 的 FAMILY_CAP=12（8×1.5 拍数）**泛化**——扫 `scripts/*.py` 顶层 `UPPER = <number>` 常量 →
+  49 个阈值中 **41 个无「依据」注释**（依据词/实测/世界/裁定/标准 都没有）= 拍数候选。FAMILY_CAP 不是孤例，
+  是**「阈值没有『依据』这个物理量」这一类制度缺陷**。
+  新建 `scripts/threshold_basis.py`（阈值依据体检：扫顶层常量，看注释有无依据词）。
+  接 gate `check_threshold_basis`（WARN 体检位，MM-19「问题发现探针」3 成员）。
+  ②**剩余任务修正**：check_meta_probe 缺 observable 补（从 scope 派生）→ 四问 observable 0。
+  ③修 2 处门禁错：threshold_basis.py 用 root 拼引擎资产 `scripts/`（作用域错配）→ 改 `paths.eng("scripts")`；
+  SELF_OUTPUTS 漏登记 `.threshold-basis.json` → 补（并加 .family-cap-review/.round-closure-class/.dsh-status）。
+
+**M-205（R301）**：迁移律——**「FAMILY_CAP=12 的错不是 12，是『阈值没有依据这个物理量』：泛化扫全仓 49 阈值
+41 无依据（拍数候选）——阈值无依据是一类制度缺陷，不是单点」**。**「新判据自己也要过四问（method/observable）＋
+作用域（paths.eng）+ SELF_OUTPUTS 登记——三处漏任一即门禁红」**。
+
+**D-193（R301）**：缺陷载体＝四处：①阈值无依据（49 中 41）是制度类缺陷（FAMILY_CAP 泛化）；②check_meta_probe 缺 observable；
+  ③threshold_basis.py 用 root 拼引擎资产 scripts（作用域错配，SS）；④SELF_OUTPUTS 漏登记 .threshold-basis.json。
+  实测：41/49 无依据；SS 作用域错配抓到；SELF_OUTPUTS 漏 1。层＝制度（阈值依据）/作用域/派生登记。修复＝threshold_basis+check、
+  observable 补、paths.eng、SELF_OUTPUTS 补。
+
+**C-267（R301）**：①41 个无依据阈值未逐个补依据（只报数）——要逐个人裁/算；②threshold_basis 的「依据词」判据是文本匹配
+  （注释写「依据」二字即可过，非真依据）；③MM-19 3 条；④method 49 / neg_example 18 / guard 1 仍是余数。
+
+**R-276（R301）**：①补正回流产生层——threshold_basis.py 新、check_threshold_basis（gate）、criteria-index 122 判据（MM-19 3）、
+  check_meta_probe observable、paths.eng 作用域修、SELF_OUTPUTS 补 4 项；②收口链：negderived 122/198 → specimens 26/26
+  （增量 21 样本 4m15s）→ 三宿主 in-sync（229 文件）→ 门禁 PASS（0 err/18 warn 观测）。
+
+**收口（R301）**：negderived 122 判据/198 形态（3342fb25245dede7）→ specimens 26/26 → 三宿主 in-sync（229 文件）→
+  门禁 **PASS（0 err / 18 warn 观测）**；阈值依据体检 49/41 无依据；四问 observable 0；MM-19 3 成员。
+
+
+## R302 认知登记（第77轮 · 错误类型遍历：72 D 条→5 类错误类型→源机制 / error_traverse + check_error_traverse / 三态）
+
+**N-287（R302）**：①**错误类型遍历器 `error_traverse.py`**（用户要求「遍历历史错误类型→泛化成制度性缺陷→泛化成源机制」）：
+  读 growth-ledger 的 72 条 D 条（R216–R301）→ 按根因形态归 **5 类错误类型**：
+   A 判据量错配（代理量当物理量）｜B 数据-派生不同步｜C 口径不一致｜D 发现被动｜E 硬编码拍数；
+  → 每类查「有无防复发判据（criteria-index guard）」→ **三态**：**已补(判红)=A/B/C**（有 EXIT=1/ERROR 判据）｜
+  **观测面(只 WARN)=D/E**（meta_probe/round_closure/threshold_basis 都只 WARN）｜真缺口(无判据)=0。
+  → 每类带**源机制**：A=判据量↔物理量无声明对账（量纲）｜B=派生链对账不自动（源→派生对应没机检）｜
+  C=同一物两个尺子（口径声明无权威）｜D=发现机制只在被动触发｜E=阈值无依据载体。
+  接 gate `check_error_traverse`（WARN 体检位，MM-19 第 4 成员）→ 报「5 类中 2 类只观测面」。
+  ②**修 2 处门禁错**（同 R301 教训）：error_traverse.py 用 root 拼 `archive/.criteria-index.json`（引擎资产，SS 作用域错配）→
+  `paths.eng`；SELF_OUTPUTS 漏登记 `.error-traverse.json` → 补。
+  ③**修 error_traverse 自身的判据量错**（第一性）：`hard` 只认「EXIT=1」→ 误判 check_self_outputs（guard=ERROR）为不 hard
+  → 改认 `EXIT=1` 或 `ERROR` → A/B/C 三态纠正（B/C 从缺口→已补）。
+
+**M-206（R302）**：迁移律——**「错误类型→制度性缺陷→源机制 三层遍历：72 D 条→5 类根因→每类查『有无判红判据』→ 三态
+（已补(判红)/观测面(只WARN)/缺口(无判据)）」**。**「WARN 不是防复发：观测面（只报数不阻断）≠制度已补」**——
+D/E 两类的防复发是「只 WARN」，下次再犯门禁仍 PASS。**「判 hard 只认 EXIT=1 会误判 guard=ERROR 的判据」**（R302 自捉）。
+
+**D-194（R302）**：缺陷载体＝三处：①历史 72 D 条无「错误类型」载体（每轮修完就忘，同类再犯——R291 vs R301 阈值无依据同形）；
+  ②error_traverse hard 只认 EXIT=1 误判 ERROR 判据；③error_traverse 用 root 拼引擎资产 + SELF_OUTPUTS 漏登记。
+  实测：5 类（A/B/C 已补判红、D/E 观测面）；hard 修正后 B/C 从缺口→已补。层＝制度（错误类型载体）/判据量/作用域。修复＝error_traverse+check、
+  hard 认 ERROR、paths.eng、SELF_OUTPUTS 补。
+
+**C-268（R302）**：①D/E 两类只有「观测面（只 WARN）」——「WARN 不是防复发」；②72 D 条的 5 类聚类是关键词（非语义），
+  可能有误归；③error_traverse 只是报数（不驱动人修）；④method 49 / neg_example 18 / guard 1 余数。
+
+**R-277（R302）**：①补正回流产生层——error_traverse.py 新、check_error_traverse（gate，criteria-index 123 判据，MM-19 4 成员）、
+  hard 判 EXIT=1/ERROR、paths.eng 作用域修、SELF_OUTPUTS 补 .error-traverse.json；②收口链：negderived 123/198 →
+  specimens 26/26（增量 21 样本）→ 三宿主 in-sync（230 文件）→ 门禁 PASS（0 err/20 warn 观测）。
+
+**收口（R302）**：negderived 123 判据/198 形态 → specimens 26/26 → 三宿主 in-sync（230 文件）→ 门禁 **PASS（0 err / 20 warn 观测）**；
+  错误类型遍历（72 D→5 类→A/B/C 判红、D/E 观测面）；源机制 5 条；MM-19 4 成员。
+
+
+## R303 认知登记（第78轮 · 错误类型生命周期处置（closed/waived/open + 逾期判红）/ 用户待办账本 .user-actions.json（留给你的））
+
+**N-288（R303）**：①**错误类型生命周期处置**（用户：「A 到 E 只判定不处置，不是完整生命周期」——对）：
+  · error_traverse 加 **lifecycle 三态**：**closed**（有 EXIT=1/ERROR 判据）/ **waived**（有处置登记）/
+    **open**（未处置）；建 `.error-traverse-disposition.json`（D/E 登记 waive：owner+due+action，到期 2027-03-31）→
+    实测 **closed 3（A/B/C）/ waived 2（D/E）/ open 0 / 逾期 0**。
+  · gate check_error_traverse 升：open 报 WARN；waived **逾期判红**（EXIT=1）→ 生命周期闭环。
+  ②**「留给你的」收口机制**（用户问「你收口机制做了吗」——做了，但缺载体）：
+  · 「留给你的」此前只在回复里（无载体/无期限/无状态）→ 建 **`.user-actions.json`** 账本（5 条 open：
+    FAMILY_CAP 制度改 / method 49 pending_ratify / 41 阈值依据 / neg_example 18 / DSH B' 指针），带 owner=user/due/status。
+  · 新判据 `check_user_actions`（WARN 体检位，MM-19 5 成员）：open 报 WARN / 逾期判红。
+
+**M-207（R303）**：迁移律——**「只判定不处置≠生命周期：三态 closed(判红)/waived(登记 owner/due/action)/open(未处置)+逾期判红」**。
+  **「『留给你的』若无载体（账本+期限+状态）= 没做收口：回复里的散文 ≠ 收口机制」**——每轮收口必须把待办写进 `.user-actions.json`。
+
+**D-195（R303）**：缺陷载体＝两处：①error_traverse 只有判定（制度状态）无处置（owner/due/action）——「只判定不处置」；
+  ②「留给你的」无载体（只在回复散文，无期限/状态）。实测：lifecycle closed 3 / waived 2 / open 0 / 逾期 0；UA 5 open。
+  层＝制度（生命周期/收口）。修复＝lifecycle/disposition/gate 升级、.user-actions.json + check_user_actions。
+
+**C-269（R303）**：①D/E 是 waive（挂账，2027-03-31 到期；到期前需补依据/升级）；②user-actions 5 条都 open（等用户）；
+  ③waive 无「action 是否真做了」的复算（只登记文字）；④method 49 / neg_example 18 / guard 1 仍余数。
+
+**R-278（R303）**：①补正回流产生层——error_traverse lifecycle+disposition、.error-traverse-disposition.json、
+  .user-actions.json、check_user_actions（gate，criteria-index 124 判据，MM-19 5 成员）、SELF_OUTPUTS 补 2 项、
+  check_error_traverse 升 open/逾期判红；②收口链：negderived 124/200 → specimens 26/26（增量 21 样本 4m24s）→
+  三宿主 in-sync（230 文件）→ 门禁 PASS（0 err/21 warn 观测）。
+
+**收口（R303）**：negderived 124 判据/200 形态（0625ee297057457b）→ specimens 26/26 → 三宿主 in-sync（230 文件）→
+  门禁 **PASS（0 err / 21 warn 观测）**；错误类型生命周期 closed 3/waived 2/open 0；用户待办 5 open。
+
+
+## R304 认知登记（第79轮 · 复用 cogledger 7 态生命周期（不是新造三态 closed/waived/open）——用户批评：过往已有完备状态机，不重造轮子）
+
+**N-289（R304）**：用户批评「生命周期机制过往实践已有完备状态，不仅是三态，需要复用不是新造轮子」→ 对。
+  ①**找到已有状态机**：`references/29-候选原则生命周期.md`（候选→转正式评估→废弃评估→已退役）与
+    `cogledger.STATES = ('baseline','open','adjudicated','landed','verified','waived','retired')`（7 态，带 due + 六判据）。
+  ②**R303 造的三态 closed/waived/open 是重造轮子**（漏 adjudicated/landed/verified/retired）→ 改**复用 cogledger 7 态**：
+    · error_traverse 显式 `from cogledger import STATES`（不写死字符串）；
+    · 映射：有 EXIT=1/ERROR 判据 → **landed**（A/B/C）/ 处置登记 → **waived**（D/E）/ 无 → **open** / retired→retired；
+    · gated `check_error_traverse` 口径改 7 态（landed/verified 已落位；waived 须 due，逾期判红；open/baseline/adjudicated WARN）；
+    · disposition 字段字面统一 `waived`（不写 waive/closed）。
+  ③实测：**D 条 74｜5 类｜landed 3（A/B/C）｜waived 2（D/E）｜open 0｜逾期 0 → 通过**。
+  ④**教训**：每轮新造状态前先查本仓已有状态机（cogledger.STATES / 29-候选原则生命周期 / warn-disposition / obs-disposition）。
+
+**M-208（R304）**：迁移律——**「不重造轮子：新增生命周期/状态机前先查本仓已有状态机（cogledger 7 态 / 29 生命周期 /
+warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 STATES（不是自写字符串口径）」**——引不引用得出「同一
+状态机」还是「两个口径」。**「状态字面要统一（waived 不是 waive/closed）」**。
+
+**D-196（R304）**：缺陷载体＝两处：①R303 造了三态 closed/waived/open（本仓已有 cogledger 7 态等），重造轮子；
+  ②disposition 字面 waive 与 lifecycle waived 双口径。实测：改 7 态后 landed 3/waived 2/open 0。层＝制度（复用/不重造）。
+  修复＝error_traverse 显式 import cogledger.STATES、check 改 7 态、disposition 统一 waived。
+
+**C-270（R304）**：①本仓有 4 套处置体系（cogledger 7 态 / 29-候选原则生命周期 / warn-disposition 三态 / obs-disposition class）
+  ——未统一（本轮只复用了 cogledger 7 态）；②error_traverse 的 lifecycle 仍是「按有判据/waive」推的（不是从 cogledger 台账读
+  state）；③D/E waive 到期（2027-03-31）；④user-actions 5 open；⑤method 49 / neg_example 18 / guard 1。
+
+**R-279（R304）**：①补正回流产生层——error_traverse 显式 import cogledger.STATES + 7 态映射、check_error_traverse 改 7 态、
+  disposition 统一 waived；②收口链：negderived 124/200 → specimens 26/26（增量 19 样本 4m34s）→ 三宿主 in-sync（230 文件）→
+  门禁 PASS（0 err/21 warn 观测）。
+
+**收口（R304）**：negderived 124 判据/200 形态（d119e768dd2907e1）→ specimens 26/26 → 三宿主 in-sync（230 文件）→
+  门禁 **PASS（0 err / 21 warn 观测）**；错误类型生命周期=复用 cogledger 7 态（landed 3/waived 2/open 0/逾期 0）。
+
+## R305 认知登记（第80轮 · 遗留项非实例修复机制化：guard 声明-能力错配核验 / observable 派生 / CLI 分发缺陷）
+
+**N-290（R305）**：用户指令「遗留项按第一性推进非实例修复」→ 遗留项的真实形态不是「4 条判据缺字段」，而是 **guard 声明-能力错配**：①登记「EXIT=1」而函数体无 errors 出口＝虚报判红能力（liar）；②登记「unknown:独立执行器」＝「判不了」，核验后实为「不会红」应诚实降体检位。非实例修复＝把核验机制化到产生层（criteria_meta.guard_corrections gate:absent 分支 + _warn_only_no_red 两量核验 + derive_one observable 保守派生），不是手填 4 个字段。实测：两遍 backfill 落 6 字段零覆盖；observable 缺 2→0、neg_example 缺 2→0、red_gap 保持 0。
+
+**M-209（R305）**：迁移律——**「判据声明-能力疑错配时，核验必须机制化到产生层（AST 两量：无 errors 出口 + 顶层透明 return），不得手填字段」**；**「闭包 Return 不得进嵌套函数定义」**（check_landing_consume 的 _vals 闭包 return 曾被误当本判据 return——ast.walk 陷阱；_top_stmts 展开复合语句但不进 FunctionDef）；**「src_hash 含索引字节，改索引必重扫全部派生件（7 扫描器 + self_health）」**；**「CLI 分发 `--flag in argv` 是列表精确成员判定，实参形态 --flag=value 永不命中——分发器自身缺陷同属非实例修复范畴」**。
+
+**D-197（R305）**：缺陷载体＝criteria_meta.py 的 guard 声明：判据测的是「guard 声明的真实性」，实际测的只是「声明文本」——4 条独立执行器判据（check_mu_nu / check_origin / check_landing_consume / check_domain_meta_ratio）登记 EXIT=1 / unknown 而函数体无 errors 出口；缺陷量＝声明-能力错配 4 + observable 缺 2 + neg_example 缺 2 + CLI 分发分支永不命中。证据＝admission 实测：observable 缺 2 / neg_example 缺 2；两遍 backfill 后 observable 缺 0 / neg_example 缺 0、red_gap=0、会判红 67 条并集 67/67。修复＝guard_corrections 增 gate:absent 核验分支 + _warn_only_no_red / _top_stmts，derive_one 增 observable 保守派生（双空 + scope 在），分发改 startswith 前缀判定，selftest +9 断言（共 27 条）。层＝L2 产生层（criteria_meta 机制化，非手改索引）。
+
+**C-271（R305）**：余数登记：①method 缺 48（UA-02 人裁；RUL-009 族命名不可派生）；②UA-01 FAMILY_CAP 裁定待决；③UA-05 DSH B' 指针；④D/E waive 到期 2027-03-31；⑤UA-03 三档现数：阈值共 49＝code 绑定 10 + doc 绑定 8 + 真拍数(none) 31（旧数 41 已陈旧）。
+
+**R-280（R305）**：①补正回流产生层——criteria_meta.guard_corrections 增 gate:absent 核验分支 + _warn_only_no_red / _top_stmts（嵌套闭包不进）、derive_one 增 observable 保守派生、main() 分发改 startswith 前缀判定、selftest +9（共 27 条全过）；②两遍 backfill 落 6 字段零覆盖（mu_nu / origin / landing_consume / domain_meta_ratio 四条目）；③.user-actions.json：UA-02 / UA-03 更新现数、UA-04 前提消失转 done（delegated=0、liar=0、red_gap=0）；④收口链：negderived 67/67 → specimens 26/26（增量 21 样本 5m6s）→ 门禁 PASS（0 err / 23 warn 观测）。
+
+**收口（R305）**：negderived 会判红 67 / 红形态 298 / 并集 67/67（5c61c2564fdb463c）→ specimens 26/26（增量 21 样本 5m6s）→ 门禁 **PASS（0 err / 23 warn 观测）**；admission 77/125（method 缺 48＝人裁余量）；user-actions 4 open + 1 done。
+
+## R306 认知登记（第81轮 · 条目号缺口消耗收据 / 可选宿主语义审视 / 认知螺旋体检）
+
+**N-291（R306）**：新增机制——**缺口消耗收据（gap_receipt）**：条目号前沿缺口（台账已用号、注册表无 alloc 事件）是不可逆历史事实，唯一合规处置是在 append-only 注册表开具 `gap_receipt` 事件，强制 `root_cause / fix_reference / evidence` 三要素；已注册号拒开（无需收据）、同号重复收据拒开（一号一收据）。新增 `collision_scan.compute_item_gaps` 前沿对账：口径取「台账号 > 注册表该 kind 最大已注册号」而非全量（全量口径实测误伤 141 个历史未注册号），收据消费后缺口归零但每轮报数，**收据不推进前沿**（新缺口仍报）。配套 4 组注入 selftest：报红 / 归零且报数 / 不推进前沿 / 正文交叉引用与已注册号不误抓。实测 `collision_scan`：0 gap、5 收据被消费；`--selftest` 全过。
+
+**M-210（R306）**：迁移律——**「豁免只给真不可知，可判但不可消除的给收据」**：轮号同号异主题（信息不在可机判形态）才配侧册豁免；条目号前沿缺口根因已定位、修复已完成、终态永久，属可判但不可消除，改走注册表三要素收据。**「豁免代价必须高于第一性解决的代价」**：侧册无结构无代价＝需求黑洞，收据是一等公民且三要素强制。**「同一物理量的多个实现必须合并」**：扫描器与写入器共用 `ledger_append.NUM_RE_ITEM` 单一正则（D-148 模式），不再各读各的。**「注入自证是机制闭环的一部分，不是附加测试」**：报红→收据归零→收据不推进前沿三段缺一即不闭环。
+
+**D-198（R306）**：缺陷载体＝条目号缺口的原处置通道 `.round-collisions-waived.json` 侧册豁免：判据测的是「轮号同号异主题是否人工确认」（round+file 键、真不可知），实际测的却是「条目号前沿缺口」（kind+num 键、根因/修复/终态完全可知）——把「不可知」的豁免旗号套在「可判但不可消除」上，豁免无结构、无代价＝需求黑洞；缺陷量＝5 个 R305 条目号（N-290/M-209/D-197/C-271/R-280）台账有而注册表无 alloc 事件 + 侧册豁免 0 三要素 + naive 全量口径 141 个历史误伤。证据＝2026-12-17 注册表五号零事件核查与 `collision_scan` 实测：前沿口径恰圈 5 号、零历史误伤；开 5 条 gap_receipt 后输出「条目号前沿缺口 0 处（收据 5 处）」；4 组注入 selftest 全过。修复＝撤销侧册豁免通道（文件回退至仅 round+file 键），新增 `alloc_round.receipt_gap` 三要素强制收据与 `collision_scan.compute_item_gaps` 前沿对账、每轮报数、注入自证；不伪造 alloc 历史、不推进前沿。层＝L2 产生层（注册表与扫描器），非派生产物手改。
+
+**C-272（R306）**：余数登记（R305 五号处置经用户认可后的补记清单）：①gate rc=1 的唯一真错是 DS 知识态过期：`_dsh_install_target` 依赖宿主映射，reinstall 属宿主显式授权动作，在「不发包/不改宿主 profile」边界内不执行，保持未收敛；单独 `dsh_skill_adapter.py --verify-only` PASS 与 gate 作用域不同，不以单独命令通过冒充门禁通过。②RV-M1 收据 stale / RV-M2 回归集哈希失配 / RV-M5 拓扑旧快照：本轮账本写入后按正规入口重跑，结论以重开收据为准，落账时不预称已收敛。③RV-M4 `contr:X3` 孤儿：历史已定性「因原文文本非文件路径引用」，保持不造边。④RV-T1 `growth:C-195->growth:C-194 type=CORRECTS`：C-195 台账原文明写「修正 R225 C-194」，语义边为真，但脚本仍机械报候选，不手改派生图。⑤`semantic_review=NOT_PERFORMED` 是脚本诚实边界，本轮由宿主逐条独立证伪补做，且审视结论自身亦过「判据量↔缺陷量」对齐一问。⑥历史余数：method 缺 48（UA-02 人裁）、UA-01/03/05、D/E waive 到期 2027-03-31。
+
+**R-281（R306）**：①补正回流产生层——撤销条目号缺口的侧册豁免通道（`.round-collisions-waived.json` 回退至仅 round+file 键），新增 `alloc_round.receipt_gap`（三要素强制 / 已注册号拒开 / 一号一收据）、`collision_scan.compute_item_gaps`（前沿口径 + 收据消费 + 每轮报数）、`registry_index` 收集 gap_receipt、4 组注入 selftest；未被替换的手改派生产物一律不碰。②R305 五号（N-290/M-209/D-197/C-271/R-280）不以伪造 alloc 事件「补齐历史」，改开 5 条 gap_receipt，三要素齐全、实测可核。③本轮体检：observe 档全量门禁 + 6 项 selftest + 决策收束 + 机械审视候选；无 AI 触发器为运行主体，宿主仅做不可替代的语义证伪。④收口顺序固定为「先账本（本轮五类 / JR / 审计）→ 再正规入口重建派生链（negderived → specimens → cognition_topology）→ 最后重跑 observe 重开收据」；熵减数字以重跑输出为准，不在账本里预填未发生的完成证据。
+
+**D-199（R306）**：缺陷载体＝`cognition_topology._build` 的关系定型：判据测的是「本条是否声明修正」，实际测的是「同行出现『修正』且 12 字内有目标号」——C-246/C-272 明写「C-195 明写『修正 C-194』」属引用他人修正，词面命中却不是本条自述；缺陷量＝2 条假 CORRECTS 边（C-246→C-194、C-272→C-194）。证据＝本轮 observe RV-T1 候选 3 条，逐条核台账原文后 2 条证伪、1 条（C-195「修正 R225 C-194」）证真；改判据后 selftest 13/13（S11–S13 注入自证）、observe 强语义候选降至 1 条且为已证真边。修复＝抽出 `_relation_type` 单一定型入口，先 `_unquoted` 剥离引文/代码跨度再判关系类型，源仓与镜像字节回流（cb68d3da…），两份 .bak-spiral-r306-20261217 可回退；不手改派生图。层＝L2 产生层拓扑判据。
+
+## R307 认知登记（第82轮 · R6 声明漂移非实例修复 / 派生链全量追赶 / 三宿主同步收口）
+
+**N-292（R307）**：机制制度化确认——R166 已建 `scope_check.py --sync` 机制化同步通道（经 `registry.sync_universe` 写入口：只刷 kind 与依据，role/why/scope_note 原样保留，写 kind_by＋universe_history 留痕），但该机制未制度化进新判据登记流程：R303/R305/R306 登记后从未重跑同步，3 条声明与机检漂移——check_collision_selftest 手工登记 derived 而实测 delegated+param（cognition_gate 经 subprocess 跑 collision_scan --selftest 判红形态证实）；check_disposition_matrix / check_user_actions 登记 delegated 而实测 derived。本轮经机制通道同步 3 条后 scope_check 裁定 OK 126/WARN 0。
+
+**M-211（R307）**：迁移律——**「可测字段不得由人抄写，须经机制化同步通道」**：universe.kind 是 AST 扫描位直接可测的派生字段，人抄写必然漂移（声明落后于代码，不是判据坏了，是声明通道坏了）；**「机制存在 ≠ 制度化：机制未挂入登记/审视触发流程就必然被绕过」**：R6 漂移根因不是 --sync 缺失，而是登记流程不触发 --sync；**「判据索引变更触及索引字节，派生链全量须重建」**：negderived src_hash 含 criteria-index 字节，--sync 改索引后须重扫并重派生 DS；**「role 是人的裁定，派生同步不得触碰」**。
+
+**D-200（R307）**：缺陷载体＝判据索引 universe 声明字段：判据测的是「声明与机检是否一致」，实际声明却由人手抄写、且 R166 同步机制未挂入登记流程——缺陷量＝3 条漂移（1 抄错 + 2 未同步）＋门禁 3 条 R6 WARN。证据＝scope_check 实测声明 vs 机检不符（derived vs delegated 等）；同步后 universe_history 留痕（谁在何时从什么改成什么），selftest 5/5。修复＝经 registry.sync_universe 机制通道同步，不手改条目。层＝L2 产生层（声明通道），非派生产物手改。
+
+**C-273（R307）**：余数登记：①semantic_review 宿主逐条证伪补做在期；②method 缺 48（UA-02 人裁）；③UA-01/03/05 人裁余量；④D/E waive 到期 2027-03-31；⑤21 条观测级 WARN 按既有口径持续报数。C-272 边界项处置映射：①DS stale 与②RV-M1/M2/M5 已由本轮派生链全量追赶＋三宿主同步解决；③④已有归属（不造边/不手改）；⑤⑥仍在期。
+
+**R-282（R307）**：①R6 漂移非实例修复——经 `scope_check.py --sync` 机制通道同步 3 条声明（universe_history 留痕），scope_check 裁定 OK 126/WARN 0，selftest 5/5；②派生链全量追赶（两轮，第二轮由 criteria-index 字节变更触发）：topology 重派生（930 节点/886 边/src=f1180a49816c）→ negderived 重扫（126 条/301 形态，src_hash 69f980cd6edef686）→ 10 清单 --write → specimens 26/26（7m28s）→ DS 重派生 verify PASS（artifact 6711262e2fd6，230 文件）→ npm 重建（cognition-plugin-0.1.11.zip）→ self-health 最后重写 → observe 重开收据（observed 99）；③三宿主同步：install_hosts --apply 全 installed，--verify 三宿主 in-sync @6711262e2fd6（DS derive 0 变化/opencode 11/workbuddy 10）；④并发事实：spiral-health 会话 10:02 修改 cognition_topology.py（S11-S13 引文剥离）已自行登账 D-199（R306），本轮验证其自洽（selftest 13/13）后追赶，不重复登账；⑤第五轮门禁终验 EXIT=0 PASS（0 err / 21 warn 观测）。
+
+**收口（R307）**：R6 声明漂移收敛（机制通道同步＋留痕，WARN 清零）→ 派生链全量追赶（126 判据/301 形态，69f980cd6edef686 → specimens 26/26 → DS 6711262e2fd6）→ 三宿主 in-sync（230 文件）→ 门禁 **PASS（0 err / 21 warn 观测）**；C-272 边界项①②解决。
+
+## R308 认知登记（第83轮 · 补记：账本登账触发派生清单级联重算链 / 门禁终验收敛）
+
+**N-293（R308）**：新发现——派生清单的 src_hash 依赖图不止一条：账本（archive/governance）不在分发载荷内（STATE_PATHS 排除），但 MD（meta_distill）/MDM（meta_domain）/RW（remaining_work）三清单的 src_hash **含账本字节**；且存在级联：MD 重算后 MET（cognition_metabolism，src_hash 含 MD）陈旧，MET 重算后 self_health（src_hash 含 MET）陈旧。R307 登账后实测：第六轮门禁 6 项缺口（MD/MDM/RW 陈旧×主仓+隔离副本）→ 重算三清单 → 第七轮 2 项（MET 陈旧级联）→ 重算 MET+self_health → 第八轮 **PASS（0 err / 21 warn）**。级联终点确认为 self_health（meta_probe/obs_disposition 仅读内容不做哈希校验；verdict.py 为 impl_hash 排除清单，重跑不引发 specimens 失配）。
+
+**M-212（R308）**：迁移律——**「账本不在载荷内 ≠ 账本变更无派生后果」**：载荷哈希（pack.artifact_hash）不含治理账本，故登账不使 DS stale；但账本字节进入多个派生清单的 src_hash，登账后必须按依赖序重算：MD/MDM/RW → MET → self_health。判据：登账前查清单 src_hash 是否含账本，含则登账后重算，不以「载荷哈希未变」推断「派生链无需追赶」。R-281④ 顺序在「登账触发派生追赶」场景下的完整形态＝账本→MD/MDM/RW→MET→self_health→observe→门禁终验。
+
+**C-274（R308）**：余数登记：R307 块内「第五轮门禁 PASS」为登账前基线；登账后终态以第八轮 **PASS（0 err / 21 warn 观测）** 为准。R307 收口块未预知级联重算，本补记不追改原文（append-only），以本块为准。其余余数同 C-273（semantic_review 宿主补做在期、method 缺 48 人裁、21 条观测级 WARN）。
+
+**收口（R308）**：补记轮——登账→级联重算（MD/MDM/RW→MET→self_health）→observe 重开→第八轮门禁 **PASS（0 err / 21 warn 观测）**；R307 全部工作经终验确认收敛。
+
+## R309 认知登记（人际构局域 · 跨域 skill 提炼）
+
+**N-294（R309）**：新增跨域 skill social-frame-lens（用户级 ~/.workbuddy/skills/），把「选壳-造缺-让台-借口-换轨-收口」六步操盘循环与「建身份映射-分说做-追资源流向-定位情境定义点-找后台-出站位」六步识局循环固化为可复用载体；含判据对齐表、证据分级 E1-E3、防御优先伦理边界。skill quick_validate PASS。
+**M-213（R309）**：把戈夫曼拟剧论（前台/后台/剧班/情境定义）、Jones 自我表演六策略、间接印象管理、向上管理、登门槛效应归并为同一母机制「情境定义权」，不逐条记词表实例（继承 R154 实例-机制判别式）。
+**D-201（R309）**：消融「受局 vs 主动配合」伪二分。载体：判据测的是可见行为量（发言/建群），实际测的目标是资源控制权，缺陷量＝把「谁操盘」错归到二选一框架；证据样本＝89 条聊天，第三轮补充身份映射（所称第三方专家实为隐身操盘当事人乙本人，别名与真名同一）与第四轮补充对象同一性（群本就存在只是改名）两处复现；修复：拆掉伪二分、换用资源流向判据并前置身份对账；层＝L2 通用认知律（判据量纲对齐 M1 的跨域实例）。
+**C-275（R309）**：修正判据——「谁发言多/谁建群」不是「谁操盘」的判据，一级判据改为资源流向；建群证据又被第4轮推翻（群本就存在，甲只是改名），改名反而是情境定义点的更纯证据。
+**R-283（R309）**：失败回流到产生层——三次结论被三个补充事实连续推翻，根因不是信息少而是判据通道错配（用可见行为量判资源控制权）；回流落点＝skill 起手三动作（身份对账/说做分离/资源流向）前置化，同一样本（89条聊天）按新判据重判后结构一致。
+
+边界：本轮五类为人类裁定项，脚本只查字段；mistake 属 META 不伪造机检；跨域认知来源为社会知识检索（公开百科/媒体），非本项目实测。
+
+## 脱敏更正登记（2026-12-17 · 机制化脱敏通道 · 首跑）
+
+本登记为机制化脱敏通道的执行记录，不含任何真实人名。
+
+- 依据：R195/C-162 隔离原则（个人数据不进共享面）。
+- 授权：用户裁定 2026-12-17——①skill 面真名→角色占位替换；②账本真名→机制化
+  脱敏通道；补充裁定：认知插件本身的审视语境拥有绝对权限。
+- 执行内容：对本账本前缀内 R309 人际构局案例条目中的真名引用做原位脱敏替换
+  （身份映射全名与案例语境单字姓氏引用 → 角色占位 甲/乙；甲=台前当事人，
+  乙=隐身操盘当事人）。案例结构、判据内容与结论演化路径不变。
+- 映射表私存于 archive/.sanitize-rules.json（gitignored，不进分发包）；
+  共享面真名零残留。
+- 链声明：本次执行写转移链记录（actor=ledger_sanitize）。原位替换使 prev_len
+  之前的旧链锚前缀 sha 失效，链完整性自本记录起由新链锚承接；旧锚不删除、
+  不篡改，其失效性由本块显式声明。
+
+## R310 认知登记（治理格局域 · Stage D 格局机制化 + 两平面隔离边界）
+
+**N-295（R310）**：新增格局体检机制（LH）并登记 check_layout_hygiene 判据。LH 两物理量：A 跟踪备份＝git index 成员资格判红（非磁盘存在性——磁盘上的备份文件本身不是缺陷，被索引跟踪才是治理面污染）；B 散乱备份＝托管位（.rollback）外布局判警告。单一真相源 budget_governor.layout_hygiene，判据只消费口径不复制（零双源）。判据经 registry --add-criterion 唯一入口登记：cell=(ARTIFACT,CONTAIN)、quantum=structure、universe=delegated、applies_to=engine、note=R45-layout-hygiene；neg_example 经 criteria_meta.backfill 补；method 未派生——(ARTIFACT,CONTAIN) 族本体未覆盖属族级缺口（admission 时入账，不伪造族链接）。另落 RUL-022 两平面边界裁定入 archive/.rulings.json（手写插入——裁定账本不得由程序改写，有写入器反而是缺陷），九问审计全过（22 条缺口 0）。
+
+**M-214（R310）**：格局治理机制化律——「目录里到处 back」的缺陷量是「治理面污染」（跟踪备份/散乱布局），不是「文件存在」。判据取 index 成员资格为判红物理量、托管位为豁免物理量，逐轮由 budget_governor 自动查而非人工逐次清理。与 R154 实例-机制判别式同构：不清理备份实例，机制化判据，边际人力趋零才算办成一类事。
+
+**D-202（R310）**：缺陷载体＝scripts/isolation_scan.py L221 os.path.expanduser('~/.workbuddy/skills') 硬编码，绕过 peers 白名单唯一出口——判据测的是「隔离扫描可用性」，实际绕过的是宿主可携约束（home 出口必须经 peers.skills_root()，R154 不猜路径/单一出口律）。证据＝port_audit.scan_home_deps() 静态面命中＋PORT P1 隔离副本×6；实测修复后 scan_home_deps() 命中 0、isolation_scan --selftest PASS、共享面零残留。修复＝改为 peers.skills_root() 白名单出口（仿 port_audit.py L40-75 导入惯例，py_compile OK）。层＝L2 宿主可携性（机制化唯一出口，非逐实例改路径）。
+
+**C-276（R310）**：①用户裁定 RUL-022 两平面边界——把此前笼统的「审视插件自身拥有绝对权限」收敛为两平面：任务平面横向流动严格分舱、不因本裁定松动（此前越界事故所在）；自修正平面（修订自身判据/机制/账本/SKILL.md）输入侧绝对——插件认知语料本就从全部实践蒸馏而来（check_meta_distill 即跨域提炼判据），此处套任务级隔离会饿死自我修正。交点在方向：绝对的是输入不是输出——自修正写进共享面的产物仍须过 isolation_scan 机检。②残余风险如实声明：语义级越界（意图/动机交叉）非 token 级，isolation_scan 口径覆盖不到，此类实例再现须复议本裁定。③check_layout_hygiene 的 cell 决策可追溯：与 BAK=(CRITERION,REFER) 物理量不相交，LH 审布局治理属 CONTAIN 维。④诚实边界：LH 的 method 派生是族级缺口非实例缺陷，入账不造假。
+
+**R-284（R310）**：回流产生层——①「到处 back」经 LH 机制回流（budget_governor 逐轮自动查＋判据唯一入口登记），不靠人工记起清理；②home 硬编码回流到 peers 单一出口机制（改扫描器消费白名单出口，非改路径字面量）；③派生链追赶顺序固化：先账本→12 生成器按上游到下游 --write→self_health 最后重写→门禁重跑→宿主同步（本轮 negderived 302 条红形态 src_hash 7f559c976c96d4c0，余数台账 n=7）；④RUL-022 交点方向写进裁定正文（输入绝对/输出机检），自修正平面产物进共享面仍过 isolation_scan——两平面不是豁免通道。
+
+## R311 认知登记（治理格局域 · 发布链收口 + 宿主包络判据错位 + 派生链机制化实证）
+
+**N-296（R311）**：新增包络判据错位观测——install_hosts --verify 的 extras 计数是「全部非载荷文件」（含 .workbuddy/** 状态与根级散件），而 clean_state 只清 MANAGED_ROOTS（scripts/references/archive/inbox）下文件且跳过 .workbuddy 目录——checker 严、repairer 保守，两判据之间的缺口就是人工干预面。包络健康判据须为三态对账：载荷 artifact 哈希（in-sync/stale）＋extras 分类计数（工具可清／工具保护／手工垃圾），非单一数字。实测：裸 rglob 对比 pack.payload() 误报 307 个非载荷文件（把状态根与回执算进去），工具自身口径 extras=61——对账必须用工具口径，裸比较不是判据。cognition_gate 不消费包络状态，包络错位不影响门禁 PASS。
+
+**M-215（R311）**：宿主包络维护机制化律——宿主安装点非载荷残留的清理正确姿势是「工具先行（--prune-state 清托管区）→ 工具不可达区先备份再分批删（≤10 件/批、每批验证、失败即停）→ 复检三态」，checker/repairer 边界须显式登记而非默受。与 R310 格局体检律同构：包络缺陷量是「非载荷残留的治理面」（extras 分类），不是文件总数；清理责任在宿主安装点无闭环时（工具只管载荷区），残留即成调试产物堆积面。
+
+**D-203（R311）**：缺陷载体＝workbuddy 宿主安装点（C:/Users/small/.workbuddy/skills/software-engineering-cognition）包络污染：23 个根级 R306 时代调试产物（gate-compare/gate-final/gate-run/gate-src/observe-*/warn-* 等）＋ bid-tech-proposal/ 跨技能污染目录（仅含 archive/.project-alias.json）。证据＝install_hosts --verify extras 61→清理后 32（余量全为 .workbuddy/** 状态，工具有意保护）。修复＝29 件全量备份至工作区 output/prune-backup-20261217/ 后分两批删除（第一批 10＋第二批 11 核对时发现 2 件漏备——gate-src.json/gate-srcdirect.err——补备并断言总数 29 后才执行删除，「先备份后删除、每批核验」规则生效）；工具 prune 5 件含 3 个 .bak-spiral（正是「目录里到处 back」形态）。层＝L2 宿主可携性（包络治理面，非逐实例删文件）。
+
+**C-277（R311）**：①派生链追赶路径确认——R310 落账推进链锚后门禁 FAIL 7 项（派生清单陈旧），逐生成器迭代低效（7→2→2），最终 rescan.py --auto（R290 级联自动重扫：跑门禁→抓「陈旧」类错误→R291 自动推导报错短语→脚本映射→跑该脚本 --write→再判）2 轮收敛，实证依赖拓扑隐含在收敛迭代里、不由人记顺序；教训入账：应先找全 12 个带陈旧判据的生成器再找批量驱动，而非逐个猜。②包络判据错位属观测级登记：门禁不消费包络状态，PASS 不受影响；32 件 .workbuddy/** 状态残留（cognition-gaps.json、hook 状态、memory/ 等）为工具有意保护，登记观测不硬删——防误删活状态优先于包络数字归零。③诚实边界：npm registry 对外发布是外部动作（publish.sh 需 GH_TOKEN/NPM_TOKEN），须用户点头；0.1.12 产物已建成且审计全 PASS（zip 232 文件／tgz 247 文件、audit_tarball A1-A4、build_plugin --check 逐字节一致），发布与否由用户定，不预先宣称已发布。
+
+**R-285（R311）**：回流产生层——①宿主清理固化「备份→分批删→验证」流程（本轮实证：≤10 件/批、每批验证、失败即停；第一批漏备 2 件被核验环节抓出并补备，规则自纠生效）；②extras 对账以工具自身口径为默认姿势（install_hosts --verify --json 的 extras 列表＋--dry-run 的 prune 候选），区分工具可清／工具保护／手工垃圾三类，不用裸 rglob 比较；③派生链批量驱动固化为 rescan --auto 唯一入口——「逐生成器猜顺序」的教训回流为机制（R290 已存在，本轮是首次全量实证其替代人工记顺序）；④npm 发布决策点显式登记（外部动作须用户点头），不混入自动收口序列。

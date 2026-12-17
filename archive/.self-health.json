@@ -1,0 +1,103 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "自身健康视图（联合世界知识）：10 维聚合 + 业界对应物 + 缺维诚实报数",
+ "dims": {
+  "correctness": {
+   "world": "判别力/测试：mutation testing、回归、防退化自证",
+   "reading": {
+    "ablation_idle": 3
+   },
+   "status": "warn",
+   "note": "消融空转维度 3（空转=声明无承载）"
+  },
+  "consistency": {
+   "world": "一致性/对账：配置→代码漂移检测、双源对账",
+   "reading": {
+    "gate_errors": 0
+   },
+   "status": "ok",
+   "note": "门禁错误 0（含双源/对账类）"
+  },
+  "coverage": {
+   "world": "覆盖率/射程：coverage、scope declaration",
+   "reading": {
+    "criterion_candidates": 83,
+    "cell_gap": 36,
+    "quantum_gap": 47
+   },
+   "status": "warn",
+   "note": "矩阵空位候选 83（格缺 36/量子缺 47）= 覆盖缺口"
+  },
+  "freshness": {
+   "world": "新鲜度：构建产物 stale 检测（源码变更 → 产物失效）",
+   "reading": {
+    "stale_warnings": 0
+   },
+   "status": "ok",
+   "note": "派生清单陈旧告警 0"
+  },
+  "throughput": {
+   "world": "吞吐/性能：延迟、耗时、回归（SRE latency）",
+   "reading": {
+    "specimens_at": "2026-12-17T10:44:50",
+    "gate_ok": null
+   },
+   "status": "ok",
+   "note": "specimens 26/26（at 2026-12-17T10:44:50）"
+  },
+  "coupling": {
+   "world": "耦合/依赖：fan-in/fan-out、循环依赖",
+   "reading": {
+    "note": "fan-in/fan-out 未单独建（可后续）"
+   },
+   "status": "unknown",
+   "note": "耦合度未建观测（缺——诚实报数）"
+  },
+  "metabolism": {
+   "world": "代谢/活性：无引用/死代码检测（本仓 hungry=无消费者）",
+   "reading": {
+    "n_hungry": 0,
+    "hungry_pct": 0.0
+   },
+   "status": "ok",
+   "note": "hungry（无消费者）0 条"
+  },
+  "traceability": {
+   "world": "可追溯：born_from/溯源（provenance）",
+   "reading": {
+    "born_from": 99,
+    "total": 127
+   },
+   "status": "warn",
+   "note": "born_from 覆盖 99/127"
+  },
+  "separation": {
+   "world": "关注点分离：单一职责/上帝模块（god node）",
+   "reading": {
+    "family_overflow": 0
+   },
+   "status": "ok",
+   "note": "超限家族 0（上帝族=过多成员共享一标签）"
+  },
+  "reproducibility": {
+   "world": "可复现：结果可重算、确定性（reproducible builds）",
+   "reading": {
+    "specimens_ok": true
+   },
+   "status": "ok",
+   "note": "specimens 幂等/回归 26/26"
+  }
+ },
+ "summary": {
+  "ok": 6,
+  "warn": 3,
+  "crit": 0,
+  "unknown": 1,
+  "total": 10
+ },
+ "missing_world_dims": [
+  "coupling"
+ ],
+ "src_hash": "54b29ea4c701fda8"
+}

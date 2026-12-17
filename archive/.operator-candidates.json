@@ -1,0 +1,85 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "算子候选（从判据语料自动归纳；仅候选不落声明——命名/语义留人）",
+ "candidates": [],
+ "declared_composites": [
+  "ALIGN∘COVER",
+  "ALIGN∘JUDGE",
+  "ALIGN∘REFER",
+  "COMPOSE",
+  "CONSERVE∘CONTAIN",
+  "CONTAIN∘ALIGN",
+  "CONTAIN∘COVER",
+  "CONTAIN∘JUDGE",
+  "CONTAIN∘REFER",
+  "COVER∘JUDGE",
+  "COVER∘REFER",
+  "CYCLE",
+  "ITER",
+  "JUDGE∘REFER",
+  "RECUR"
+ ],
+ "dormant_relation": [
+  "ORDER"
+ ],
+ "dormant": [
+  {
+   "name": "ORDER",
+   "due": "2027-06-30"
+  }
+ ],
+ "relation_support_top": [
+  {
+   "pair": "ALIGN∘REFER",
+   "n": 8
+  },
+  {
+   "pair": "CONTAIN∘REFER",
+   "n": 6
+  },
+  {
+   "pair": "CONTAIN∘COVER",
+   "n": 6
+  },
+  {
+   "pair": "JUDGE∘REFER",
+   "n": 6
+  },
+  {
+   "pair": "COVER∘REFER",
+   "n": 5
+  },
+  {
+   "pair": "CONTAIN∘JUDGE",
+   "n": 5
+  },
+  {
+   "pair": "ALIGN∘COVER",
+   "n": 4
+  },
+  {
+   "pair": "COVER∘JUDGE",
+   "n": 3
+  },
+  {
+   "pair": "ALIGN∘CONSERVE",
+   "n": 2
+  },
+  {
+   "pair": "CONSERVE∘REFER",
+   "n": 2
+  },
+  {
+   "pair": "ALIGN∘JUDGE",
+   "n": 1
+  },
+  {
+   "pair": "CONTAIN∘ORDER",
+   "n": 1
+  }
+ ],
+ "min_support": 3,
+ "n_criteria": 127,
+ "src_hash": "4dbe230a74c6fdd4"
+}

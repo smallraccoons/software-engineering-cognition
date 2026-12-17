@@ -1,0 +1,454 @@
+{
+ "schema": 2,
+ "n": 49,
+ "no_basis": 31,
+ "tiers": {
+  "code": 10,
+  "doc": 8,
+  "none": 31
+ },
+ "why": "R301 阈值依据体检；R305 判据量修正：依据=绑定常量名的依据文本（code/doc/none 三档）",
+ "rows": [
+  {
+   "file": "bootstrap.py",
+   "name": "FRESH_MAX_DAYS",
+   "line": 274,
+   "value": "14",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "cell_synth.py",
+   "name": "MIN_N",
+   "line": 46,
+   "value": "2",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "cell_synth.py",
+   "name": "TOP_TERMS",
+   "line": 47,
+   "value": "8",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "cogledger.py",
+   "name": "RECHECK_DAYS",
+   "line": 135,
+   "value": "90",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "references/42-认知台账三轨合一.md 提及 RECHECK_DAYS"
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "LOAD_WARN_BYTES",
+   "line": 93,
+   "value": "20000",
+   "basis": true,
+   "tier": "code",
+   "ctx": "载荷体检位（22 §6 体检位 5）：超限只 WARN，不硬阻断"
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "REF_WARN_BYTES",
+   "line": 96,
+   "value": "200000",
+   "basis": true,
+   "tier": "code",
+   "ctx": "# 用户 2026-11-25 裁定（3）建立；基线见 references/29-候选原则生命周期.md §二。"
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "REF_HARD_BYTES",
+   "line": 97,
+   "value": "500000",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "references/29-候选原则生命周期.md 提及 REF_HARD_BYTES"
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "REF_PREBUDGET_BYTES",
+   "line": 101,
+   "value": "160000",
+   "basis": true,
+   "tier": "code",
+   "ctx": "# 属取向裁定（非脚本自创），rotate_archive 的旧注释同步更新。"
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "PREBUDGET_HEADROOM_PCT",
+   "line": 102,
+   "value": "20.0",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "DOC_SHARE_MAX_PCT",
+   "line": 106,
+   "value": "15.0",
+   "basis": true,
+   "tier": "code",
+   "ctx": "单文件占 REF 上限：超了说明该分卷 # 文档一兼当\"轮次日志\"，追加就是唯一写法，收束永不发生。故立两条分布量："
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "SKILL_HEADROOM_WARN_PCT",
+   "line": 124,
+   "value": "20.0",
+   "basis": true,
+   "tier": "code",
+   "ctx": "与 REF 前置预算同口径 # 天花板不是余量：贴边通过 != 安全。改为与 REF 同一把尺（余量率）。"
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "SKILL_MCU_BYTES",
+   "line": 133,
+   "value": "515",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "FAMILY_CAP",
+   "line": 3076,
+   "value": "12",
+   "basis": true,
+   "tier": "code",
+   "ctx": "MM-01 家族上限：单族成员数超过 FAMILY_CAP 即判红。 SCOPE: archive/.mechanism-map.json#entries[]."
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "CAP_RATE_WARN_PCT",
+   "line": 3145,
+   "value": "3.0",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "CAP_RATE_CRIT_PCT",
+   "line": 3146,
+   "value": "5.0",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "cognition_gate.py",
+   "name": "TIMING_SHARE_WARN_PCT",
+   "line": 5524,
+   "value": "40.0",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "cognition_graph.py",
+   "name": "LEX_MIN",
+   "line": 57,
+   "value": "3",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "criterion_synth.py",
+   "name": "MIN_GAIN",
+   "line": 60,
+   "value": "1",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "deposit.py",
+   "name": "BUDGET",
+   "line": 56,
+   "value": "160000",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "family_split.py",
+   "name": "FAMILY_CAP",
+   "line": 44,
+   "value": "12",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "模块docstring提及 FAMILY_CAP"
+  },
+  {
+   "file": "hook_adapter.py",
+   "name": "DEADLINE",
+   "line": 30,
+   "value": "8.0",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "模块docstring提及 DEADLINE"
+  },
+  {
+   "file": "human_bandwidth.py",
+   "name": "THRESH",
+   "line": 18,
+   "value": "1.0",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "模块docstring提及 THRESH"
+  },
+  {
+   "file": "index_audit.py",
+   "name": "META_RATIO_WARN",
+   "line": 58,
+   "value": "0.70",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "install_receipt.py",
+   "name": "SCHEMA",
+   "line": 50,
+   "value": "1",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "lattice.py",
+   "name": "UNSAT",
+   "line": 61,
+   "value": "0",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "lattice.py",
+   "name": "SAT",
+   "line": 63,
+   "value": "1",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "references/58-算子归纳与业界同构吸收.md 提及 SAT"
+  },
+  {
+   "file": "members_link.py",
+   "name": "MIN_MEMBERS",
+   "line": 44,
+   "value": "2",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "merge_advisor.py",
+   "name": "FAMILY_SHARE_PCT",
+   "line": 35,
+   "value": "25.0",
+   "basis": true,
+   "tier": "code",
+   "ctx": "# 家族上限阈值：单文件占 references 载荷的比例（超过即\"一家独大\"，压缩首选）"
+  },
+  {
+   "file": "merge_advisor.py",
+   "name": "ACCUM_ROUNDS",
+   "line": 37,
+   "value": "3",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "merge_advisor.py",
+   "name": "ACCUM_BYTES",
+   "line": 38,
+   "value": "800",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "motif_mine.py",
+   "name": "MIN_DUP",
+   "line": 42,
+   "value": "2",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "naming_lint.py",
+   "name": "MIN_N",
+   "line": 66,
+   "value": "2",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "operator_mine.py",
+   "name": "MIN_SUPPORT",
+   "line": 67,
+   "value": "3",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "redemption_integrity.py",
+   "name": "ANCHOR_BULK_THRESHOLD",
+   "line": 39,
+   "value": "6",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "redemption_integrity.py",
+   "name": "CULTIVATION_BULK_WARN",
+   "line": 148,
+   "value": "8",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "reduce_audit.py",
+   "name": "DUP_MIN_BYTES",
+   "line": 40,
+   "value": "300",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "reduce_audit.py",
+   "name": "PREDICT_TOL",
+   "line": 41,
+   "value": "30.0",
+   "basis": true,
+   "tier": "code",
+   "ctx": "申报与实测偏差容忍（%）"
+  },
+  {
+   "file": "rotate_archive.py",
+   "name": "GATE_TIMEOUT",
+   "line": 249,
+   "value": "900",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "rulings.py",
+   "name": "MAX_DAYS",
+   "line": 83,
+   "value": "731",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "scale_redline.py",
+   "name": "SOFT",
+   "line": 27,
+   "value": "1000",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "模块docstring提及 SOFT"
+  },
+  {
+   "file": "scale_redline.py",
+   "name": "HARD",
+   "line": 28,
+   "value": "2000",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "模块docstring提及 HARD"
+  },
+  {
+   "file": "scale_redline.py",
+   "name": "SOFT_CRIT",
+   "line": 37,
+   "value": "1500",
+   "basis": true,
+   "tier": "code",
+   "ctx": "#   doc      2000 / 4000（文档非代码，无硬线；仅软线观测，有 references 预算判据管）"
+  },
+  {
+   "file": "scale_redline.py",
+   "name": "HARD_CRIT",
+   "line": 38,
+   "value": "3000",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "scale_redline.py",
+   "name": "SOFT_DOC",
+   "line": 39,
+   "value": "2000",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "scale_redline.py",
+   "name": "HARD_DOC",
+   "line": 40,
+   "value": "4000",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "specimens.py",
+   "name": "BASE_CEIL",
+   "line": 59,
+   "value": "1800.0",
+   "basis": true,
+   "tier": "code",
+   "ctx": "# 只写比例→基线被一次噪声拉高，预算跟着放水。上限只管基线测量本身别无限等。"
+  },
+  {
+   "file": "specimens.py",
+   "name": "BUDGET_FLOOR",
+   "line": 60,
+   "value": "180.0",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "specimens.py",
+   "name": "BUDGET_RATIO",
+   "line": 61,
+   "value": "4.0",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "traj.py",
+   "name": "MIN_POINTS",
+   "line": 62,
+   "value": "3",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  }
+ ]
+}

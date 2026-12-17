@@ -77,10 +77,10 @@ FRAGMENT_FUNCS = {"compile", "match", "search", "findall", "sub", "subn",
                   "split", "rsplit", "replace", "startswith", "endswith", "join"}
 
 
-def _parents(tree):
+def _parents(tree, _nodes=None):
     """节点 → (父节点, 父内下标/字段名)。"""
     par = {}
-    for n in ast.walk(tree):
+    for n in (_nodes if _nodes is not None else ast.walk(tree)):
         for ch in ast.iter_child_nodes(n):
             par[id(ch)] = n
     return par
@@ -131,10 +131,10 @@ def _use_site(node, par):
     return "unknown"
 
 
-def _docstring_nodes(tree):
+def _docstring_nodes(tree, _nodes=None):
     """mark all Expr(Constant(str)) —— 文档串不是代码，出现在这里的是说明而非依赖。"""
     ids = set()
-    for n in ast.walk(tree):
+    for n in (_nodes if _nodes is not None else ast.walk(tree)):
         if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant) \
                 and isinstance(n.value.value, str):
             ids.add(id(n.value))
@@ -149,27 +149,36 @@ def _enclosing(fn_stack, node):
 def scan_file(path, root):
     """抽一个文件里的实例泄漏位。"""
     src = io.open(path, encoding="utf-8", errors="replace").read()
+    # R278：进程级 AST 共享索引（六消费者各 parse 100 文件=674 次/门禁 → 共享后~130）
     try:
-        tree = ast.parse(src)
-    except SyntaxError:
+        import astindex as _ai
+        tree = _ai.get(path, errors="replace")
+    except Exception:
+        tree = None
+    if tree is None:
         return [], []
-    docs = _docstring_nodes(tree)
-    par = _parents(tree)
+    # R50 性能（同类 O(n²) 非实例修复）：原来 scan_file 对同一棵树调了 8 遍
+    # ast.walk(tree)（docs/par/owner/env/mod_consts/anchored/主循环…），
+    # cProfile 200 万次 ast.walk / 10.2s。第一性：同一棵树的节点列表只算一次，
+    # 各段共享。等价：节点集合与顺序不变（walk 顺序一致）。
+    nodes_all = list(ast.walk(tree))
+    docs = _docstring_nodes(tree, nodes_all)
+    par = _parents(tree, nodes_all)
     # 位置索引：节点 id → 所处函数名
     owner = {}
-    for fn in [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
+    for fn in [n for n in nodes_all if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
         for sub in ast.walk(fn):
             owner.setdefault(id(sub), fn.name)
     # 环境回退位：os.environ.get(k, DEFAULT) / getenv(k, DEFAULT) 的第 2 个参数
     env_defaults = set()
-    for n in ast.walk(tree):
+    for n in nodes_all:
         if isinstance(n, ast.Call):
             f = ast.unparse(n.func)
             if RE_ENV.search(f) and len(n.args) >= 2:
                 env_defaults.add(id(n.args[1]))
     # 模块级常量 → 是否被当作 Path 起点使用（补 unknown 档）
     mod_consts, anchored_names = {}, set()
-    for n in ast.walk(tree):
+    for n in nodes_all:
         if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
             mod_consts[n.targets[0].id] = n
         if isinstance(n, ast.Call):
@@ -180,7 +189,7 @@ def scan_file(path, root):
                         anchored_names.add(a.id)
     const_anchored = {id(n.value) for k, n in mod_consts.items() if k in anchored_names}
     out, undecided = [], []
-    for n in ast.walk(tree):
+    for n in nodes_all:
         if not (isinstance(n, ast.Constant) and isinstance(n.value, str)):
             continue
         if id(n) in docs or len(n.value) > 300:

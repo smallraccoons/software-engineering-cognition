@@ -28,6 +28,70 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
 
 
+# ---------------- 逻辑算子集（R48 / WD-37）：¬ ∧ ∨ ∀ ∃ ----------------
+# 为什么必须独立成可调用算子：J.Omega 只落了 μ/ν，判据说「¬∧∨∀ 仍内联在 31 条
+# 判据体内，未成为可独立调用的算子集」→ J.Omega 为 PARTIAL（射程不全）。
+# 这五个算子让判据体不再手写 and/or/not 内联，而调用同一套语义：判据的一致性
+# 才可复算（布尔运算与量词语义单点定义，判据只引用）。
+# 语义（布尔格 {False, True} 上的闭式定义，全部是纯函数，可单独 import 调用）:
+#   neg(p)        ¬p                 —— 否定
+#   conj(ps)      ∧ p_i              —— 合取（空集为 True，单位元）
+#   disj(ps)      ∨ p_i              —— 析取（空集为 False，单位元）
+#   forall(xs, P) ∀x∈xs: P(x)        —— 全称量词（空域为 True，vacuous truth）
+#   exists(xs, P) ∃x∈xs: P(x)        —— 存在量词（空域为 False）
+def neg(p):
+    """¬p —— 逻辑否定（保持 bool 语义，不影响非布尔输入的类型判断）。"""
+    return not p
+
+
+def conj(ps):
+    """∧ p_i —— 合取：对全部命题取 And。空集为 True（单位元，不抛错）。"""
+    out = True
+    for p in ps:
+        out = out and bool(p)
+    return out
+
+
+def disj(ps):
+    """∨ p_i —— 析取：对全部命题取 Or。空集为 False（单位元，不抛错）。"""
+    out = False
+    for p in ps:
+        out = out or bool(p)
+    return out
+
+
+def forall(xs, pred):
+    """∀ x∈xs: pred(x) —— 全称量词。空域为 True（vacuous truth）。"""
+    return all(bool(pred(x)) for x in xs)
+
+
+def exists(xs, pred):
+    """∃ x∈xs: pred(x) —— 存在量词。空域为 False。"""
+    return any(bool(pred(x)) for x in xs)
+
+
+def selftest_logic_ops():
+    """R48：¬∧∨∀∃ 算子集的判别力自证（每条须能失败）。"""
+    checks = []
+    def rep(ok, name):
+        checks.append(bool(ok))
+        print(("PASS" if ok else "FAIL"), name)
+    rep(neg(True) is False and neg(False) is True, "¬: 否定真值表")
+    rep(conj([]) is True, "∧: 空集为 True（单位元）")
+    rep(conj([True, True, True]) is True, "∧: 全真为真")
+    rep(conj([True, False, True]) is False, "∧: 一假即假")
+    rep(disj([]) is False, "∨: 空集为 False（单位元）")
+    rep(disj([False, False, True]) is True, "∨: 一真即真")
+    rep(disj([False, False]) is False, "∨: 全假为假")
+    rep(forall([], lambda x: x > 0) is True, "∀: 空域为真（vacuous truth）")
+    rep(forall([1, 2, 3], lambda x: x > 0) is True, "∀: 全满足为真")
+    rep(forall([1, 2, 3], lambda x: x > 1) is False, "∀: 有反例为假")
+    rep(exists([], lambda x: x > 0) is False, "∃: 空域为假")
+    rep(exists([1, 2, 3], lambda x: x == 2) is True, "∃: 有满足为真")
+    rep(exists([1, 2, 3], lambda x: x > 5) is False, "∃: 无满足为假")
+    return 0 if all(checks) else 1
+
+
 # ---------------- 两个算子（最小实现，只依赖有限集） ----------------
 def mu(step, init, max_iter=1000):
     """最小不动点：从 init 出发反复取 step 的并，直到不再增长。
@@ -216,9 +280,15 @@ def main():
     ap.add_argument("--root", default=DEFAULT_ROOT)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--selftest-logic", action="store_true",
+                    help="只跑 ¬∧∨∀∃ 算子集自证（R48/WD-37）")
     a = ap.parse_args()
+    if a.selftest_logic:
+        return selftest_logic_ops()
     if a.selftest:
-        return selftest()
+        rc = selftest()
+        rc2 = selftest_logic_ops()
+        return rc or rc2
     r = run(a.root)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))

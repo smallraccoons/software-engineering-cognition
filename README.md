@@ -110,18 +110,20 @@ python scripts/install_hosts.py --hosts '{"opencode":"<abs>","deepseek-harness":
 
 **DSH 专用入口**：`python scripts/dsh_skill_adapter.py --target <DSH skill 目录>`。R240 起它只是 `install_hosts` 的 derive 模式实现：载荷同源，只多 frontmatter 补键；`--verify-only` 三态（stale/drifted/absent）。**裸分发包缺调用策略键，不能直接用**；旧 `.dsh-sync.json` 已废弃，重装时自动删除。
 
+**DSH 现状（R297 实测·纠正 R296）**：npm-plugin 形态**已装好且被使用**——desktop profile 的 `dsh.profile.bundles` 含 `@coco_water/dsh-plugin`、`node_modules` 有 0.1.11 完整包（src/index.js + cordis.patch.yml + python/scripts/mcp_server.py）、`dsh-market` 未 disabled、与 dist 版本一致、`mcp_server.py --selftest` PASS(10/10)；DSH 在认知仓目录的会话（`~/.dsh/sessions/--D-pythonWorkSpace-software-engineering-cognition--`）里**调用认知插件工具 114 次**（criteria_list 28 / jr_latest 27 / disposition_list 26 / rulings_pending 26 / gate 4）。R296 说「未被使用」是**看错了目录**（只看了 deepseek-harness 目录的 session，那里只有 1 条 selftest）。详见 `archive/.dsh-status.json`。
+
 **诚实边界**：本轮实测到"列得出、字段解析正确"这一层；**"模型实际按 name 触发并正确执行脚本"** 只在 WorkBuddy 有完整闭环证据，opencode/DSH 的模型触发属浅层验证。规范出处见 `agentskills.io/specification`、`opencode.ai/docs/skills`、DSH `docs/subsystems/skills.zh.md`。
 
 **"市场已安装"为什么看不到本插件（R200）**：DSH profile 的已安装列表读 `~/.dsh/profiles/<p>/pnpm-lock.yaml` 的 `importers..dependencies` + `node_modules/@<scope>/` 包。本插件当前只以 **skill 目录投影**位于另一项目的 `.agents/skills/`，由 `dsh_skill_adapter.py` 派生，从不进 lock、也不在 node_modules——所以市场列表看不到是**必然**，不是安装失败。**skill 投影 ≠ npm plugin 安装**：要在市场"已安装"里可见，须走 npm plugin 装载（`npm publish` 后 `dsh plugin --profile web add @scope/name`），当前已备好发布包与 `publish.sh`，待 token 执行。
 
 ## DSH npm plugin（R194 · 目标 B）
 
-除 skill 形态外，另备 npm plugin 包：`dist/npm-plugin/software-engineering-cognition/`。这是与"裸拷 skill"不同的**能力型分发**—— cordis 插件注册 5 个 MCP 工具，物理基底复用 `scripts/mcp_server.py`。
+除 skill 形态外，另备 npm plugin 包：`dist/npm-plugin/software-engineering-cognition/`。这是与"裸拷 skill"不同的**能力型分发**—— cordis 插件注册 8 个 MCP 工具，物理基底复用 `scripts/mcp_server.py`。
 
-- **结构**：`ts/*.ts`（TS 真源，NodeNext+strict）→ `tsc` → `src/*.js`；`python/` 引擎子目录由 `build_plugin.py` 复用 `pack.py` 清单与脱敏投影构建（150 文件，零重造）。
+- **结构**：`ts/*.ts`（TS 真源，NodeNext+strict）→ `tsc` → `src/*.js`；`python/` 引擎子目录由 `build_plugin.py` 复用 `pack.py` 清单与脱敏投影构建（文件数见包内 `python/.engine-manifest.json`，零重造）。
 - **TS 决策**：DSH 官方 packages 全 TS 优先，本包对齐之；tsc 5.9.3 + @types/node 本机已装，strict 编译零错误。`src/*.js` 是派生、禁手改，`audit_tarball.py# A3` 用 tsc 重编译比对哈希守单一真源。
 - **工具名口径**：逐字同源、禁宿主前缀（吸收灵枢 toolPrefix 事故），`mcp_server.py# S6` + `negatives/mcp_tool_prefix.py` 4/4 负例自证。
-- **实测边界**：包自证 6/6、tarball 解包审计 4/4（含私存零泄漏、JS 可从 TS 复现）；**未真装 DSH**（dsh CLI 不在 PATH、cordis peer 不在 profile 顶层），不宣称已上架或 DSH 内加载成功。详见 `dist/npm-plugin/software-engineering-cognition/README.md`。
+- **本机 DSH 接入（2026-12-16，DSH 0.3.0-rc.2 / desktop profile）**：profile 以 `file:D:/pythonWorkSpace/software-engineering-cognition/dist/npm-plugin/software-engineering-cognition` 依赖本包，条目 `include:software-engineering-cognition` 为 active，8 工具可调。会话根经 `ctx.get('workingDirectory').ensure(exec.agent, exec.signal)` 解析（旧宿主回退 header cwd），不再用宿主进程 cwd；`gate` 将 root 显式落到 `--state`、`json=true` 落到 `--json`（旧实现只 chdir 不传参，安装态恒报状态根未初始化）。改开发根后须 `npm run build` + `python build_plugin.py` + `python build_plugin.py --check` + `node scripts/selftest.mjs`，再用 `dsh plugin --profile desktop remove @coco_water/dsh-plugin` + `add file:<本地包路径>` 刷新 `file:` 依赖（实测仅 install/重复 add 不重导入目录内容），之后以 `plugin_manager set_plugin`（`enabled=true`）热重载或重启 DSH。包自证 C1–C9（含 MCP 协议 S1–S10）通过；tarball 解包审计仍按 `audit_tarball.py` 复跑。已知遗留：部分衍生地图检查仍按引擎根解析（安装态会多出该类 WARN，不改 PASS/FAIL），属引擎/状态分离的独立遗留。详见 `dist/npm-plugin/software-engineering-cognition/README.md`。
 
 ## 发布条件（诚实标注，不冒充已可发布）
 

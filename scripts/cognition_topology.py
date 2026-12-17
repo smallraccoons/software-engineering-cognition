@@ -87,6 +87,28 @@ def _edge(src, dst, typ, source_file, note=""):
     return {"src": src, "dst": dst, "type": typ, "source": source_file, "note": note[:300]}
 
 
+def _unquoted(line):
+    """R306：剥掉引文/代码跨度后再判关系类型。
+
+    缺陷量＝「本条自述修正」被误判；判据量原为「同行出现『修正』且 12 字内有目标号」。
+    引用他人修正（如 C-246/C-272 写「C-195 明写『修正 C-194』」）词面命中但语义不是本条
+    的修正——量纲错位。引文/代码跨度内的词不构成当前条目的关系声明，剥掉后再判。
+    """
+    return re.sub(r"(「[^」]*」|\"[^\"]*\"|'[^']*'|`[^`]*`)", " ", line)
+
+
+def _relation_type(line, tok, other):
+    """五类生长关系的唯一定型实现（R306：引用剥离后判，不手改派生图）。"""
+    s = _unquoted(line)
+    if re.search(r"(修正|勘误|更正)\s*[^\n]{0,12}" + re.escape(other), s):
+        return "CORRECTS"
+    if re.search(r"(消融|推翻|退役)\s*[^\n]{0,12}" + re.escape(other), s):
+        return "SUPERSEDES"
+    if re.search(r"(归并到|归并为)\s*[^\n]{0,12}" + re.escape(other), s):
+        return "MERGES_INTO"
+    return "REFERENCES"
+
+
 def _sources_hash():
     h = hashlib.sha256()
     files = {}
@@ -198,14 +220,7 @@ def _build():
             if other == tok:
                 continue
             add(_node("growth:" + other, "growth", inferred=True))
-            if re.search(r"(修正|勘误|更正)\s*[^\n]{0,12}" + re.escape(other), line):
-                typ = "CORRECTS"
-            elif re.search(r"(消融|推翻|退役)\s*[^\n]{0,12}" + re.escape(other), line):
-                typ = "SUPERSEDES"
-            elif re.search(r"(归并到|归并为)\s*[^\n]{0,12}" + re.escape(other), line):
-                typ = "MERGES_INTO"
-            else:
-                typ = "REFERENCES"
+            typ = _relation_type(line, tok, other)
             link("growth:" + tok, "growth:" + other, typ, "archive/governance/growth-ledger.md")
 
     # 6) 矛盾 → 引用锚
@@ -405,6 +420,16 @@ def _selftest():
         _clause = _sec[0]["evidence"].split(" | ", 1)[-1].strip()
         rep(bool(_clause) and "C-195" in _clause and "修正" in _clause,
             "S10 强语义边evidence带逐字原文（非空转）", _clause[:50])
+    # S11–S13（R306 语义边量纲对齐）：自述修正判红、引用他人修正不得冒充自述。
+    _cases = [
+        ("- **C-195（R226）**：修正 R225 C-194 中「外部理论只作交叉验证」", "C-194", "CORRECTS"),
+        ("**C-246（R278）**：②诚实缺口（C-195 明写\"修正 C-194\"）", "C-194", "REFERENCES"),
+        ("**C-272（R306）**：`growth:C-195->growth:C-194 type=CORRECTS`；明写「修正 R225 C-194」", "C-194", "REFERENCES"),
+    ]
+    for _i, (_line, _other, _want) in enumerate(_cases, 11):
+        _got = _relation_type(_line, "C-self", _other)
+        rep(_got == _want, "S%d 引文内修正不冒充自述修正" % _i,
+            "%s → %s（期望 %s）" % (_line[:26], _got, _want))
     print("selftest %d/%d" % (sum(checks), len(checks)))
     return 0 if all(checks) else 1
 

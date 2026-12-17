@@ -114,7 +114,9 @@ def _tools():
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "root": {"type": "string", "description": "状态根（项目目录），默认当前目录"},
+                    "root": {"type": "string",
+                             "description": "状态根（项目目录）；默认由宿主传入会话工作区，"
+                                            "裸 MCP 调用时为进程 cwd"},
                     "json": {"type": "boolean", "description": "返回完整矩阵（默认只返回摘要）"},
                 },
             },
@@ -165,7 +167,8 @@ def _tools():
             "description": "最近一条联合审查（JR）的螺旋三问与螺旋/收敛判定原文。"
                            "认知轨迹的正确载体——决策差异，不是思维流水。只读。",
             "inputSchema": {"type": "object", "properties": {
-                "n": {"type": "integer", "description": "取最近 n 条，缺省 1"}}},
+                "n": {"type": "integer", "description": "取最近 n 条，缺省 1"},
+                "root": {"type": "string", "description": "状态根（项目目录）；缺省用宿主默认根"}}},
         },
         {
             "name": "selftest",
@@ -197,11 +200,18 @@ def _root(args, default):
 
 def t_gate(args, default_root):
     root = _root(args, default_root)
-    rc, out, err = _run("cognition_gate.py", [], root)
+    a = args or {}
+    # gate 的默认 root 是**引擎根**（cognition_gate 里是脚本位置的上一级），
+    # 不是 cwd。只设 cwd 不传参数时，安装态（引擎在 node_modules、状态在项目里）
+    # 恒报「状态根未初始化」。root 是工具契约的一部分，必须显式传 --state。
+    cmd = ["--state", str(root)]
+    if a.get("json"):
+        cmd.append("--json")
+    rc, out, err = _run("cognition_gate.py", cmd, root)
     if rc == -1:
         return {"error": err}
     txt = out.strip()
-    if (args or {}).get("json"):
+    if a.get("json"):
         try:
             return {"exit_code": rc, "matrix": json.loads(txt)}
         except ValueError:
@@ -432,6 +442,7 @@ def selftest():
     S7 disposition_list 真跑通：分档计数合计＝total（读态自洽，空集不得判通过）
     S8 rulings_pending 真跑通：字段来自 rulings.pending()，不另写解析器
     S9 jr_latest 真跑通：最近块含螺旋三问与收敛判定（认知轨迹非空）
+    S10 gate 的 root 必须传到 --state，json 模式必须传 --json（否则 root 契约失效）
     """
     ok = True
     root = Path.cwd()
@@ -480,6 +491,28 @@ def selftest():
         or
         (d9.get("total") == 0 and d9.get("latest") == [])
     )
+    # S10：把 root 到 subprocess 的口径固化为断言。旧实现 t_gate 只设 cwd、
+    # 不传 --state，json=true 也不传 --json；安装态（引擎≠状态）实测 exit=2。
+    captured = {}
+    orig_run = globals().get("_run")
+
+    def fake_run(script, args, run_root, timeout=900):
+        captured["script"] = script
+        captured["args"] = list(args)
+        out = (json.dumps({"ok": True, "exit_code": 0, "errors": []})
+               if "--json" in args else "结果：PASS")
+        return 0, out, ""
+
+    globals()["_run"] = fake_run
+    try:
+        rr10 = t_gate({"root": str(root), "json": True}, root)
+    finally:
+        globals()["_run"] = orig_run
+    c10 = (captured.get("script") == "cognition_gate.py"
+           and "--state" in captured.get("args", [])
+           and str(root) in captured.get("args", [])
+           and "--json" in captured.get("args", [])
+           and "matrix" in (rr10 or {}))
     for tag, v, why in (("S1", c1, "initialize 回协议版本"),
                         ("S2", c2, "tools/list 与实现同源"),
                         ("S3", c3, "未知工具 fail-closed"),
@@ -488,12 +521,15 @@ def selftest():
                         ("S6", c6, "工具名逐字同源且无宿主前缀（R194）"),
                         ("S7", c7, "欠账处置册读态自洽（分档合计＝total）"),
                         ("S8", c8, "未决裁定读态复用 rulings.pending"),
-                        ("S9", c9, "JR 读态含螺旋三问与收敛判定")):
+                        ("S9", c9, "JR 读态含螺旋三问与收敛判定"),
+                        ("S10", c10, "gate root 传 --state 且 json 传 --json")):
         print("  %s %s %s" % ("PASS" if v else "FAIL", tag, why))
         ok = ok and bool(v)
-    checks = (c1, c2, c3, c4, c5, c6, c7, c8, c9)
+    checks = (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10)
     passed = sum(1 for v in checks if v)
-    print("自证：%s" % ("PASS（%d/9）" % passed if ok else "FAIL（%d/9）" % passed))
+    n_checks = len(checks)
+    print("自证：%s" % ("PASS（%d/%d）" % (passed, n_checks) if ok
+                       else "FAIL（%d/%d）" % (passed, n_checks)))
     return 0 if ok else 1
 
 

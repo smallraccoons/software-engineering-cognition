@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "at": "R283",
+ "why": "维度地图=观察角度（并列无主次；本质是多个观察视角组成的观察地图闭环）；每维 4 件闭环（载体/判据/读数/回证）",
+ "mechanism": {
+  "what": "维度=观察角度（可分化/归并/重启）",
+  "closure_items": [
+   "carrier",
+   "criterion",
+   "reading",
+   "closure"
+  ]
+ },
+ "dimensions": [
+  {
+   "id": "physical_structure",
+   "name": "物理结构",
+   "example": true,
+   "carrier": "scripts/astindex.py · scripts/ast_op_sem.py",
+   "criterion": "astindex 自证 5/5 + ast_op_sem 自证 2/2",
+   "reading": "parse 674→279；行为签名 105/105；承载异常 23",
+   "closure": "parse 计数可复算 + 自证可重跑 ⇒ 闭环",
+   "closure_ok": true,
+   "role": "observation_angle"
+  },
+  {
+   "id": "association_mechanism",
+   "name": "关联机制",
+   "example": true,
+   "carrier": "archive/.mechanism-map.json · archive/.motifs.json",
+   "criterion": "check_mechanism_map + check_family_members",
+   "reading": "机制族 18 / 母题 5",
+   "closure": "check_* 可重跑 ⇒ 闭环",
+   "closure_ok": true,
+   "role": "observation_angle"
+  },
+  {
+   "id": "definition",
+   "name": "定义",
+   "example": true,
+   "carrier": "archive/.criteria-index.json · operators",
+   "criterion": "check_operators 双向 + check_judge_quantum",
+   "reading": "判据 106；relations7/objects8/quantum5",
+   "closure": "check_* 可重跑 ⇒ 闭环",
+   "closure_ok": true,
+   "role": "observation_angle"
+  },
+  {
+   "id": "topology",
+   "name": "拓扑",
+   "example": true,
+   "carrier": "scripts/cognition_graph.py · archive/.cognition-graph.json",
+   "criterion": "check_cognition_graph 自证 3/3",
+   "reading": "41 节点 / 756 边 / 1 分量 / 0 孤立",
+   "closure": "边+中心度可复算 ⇒ 闭环",
+   "closure_ok": true,
+   "role": "observation_angle"
+  },
+  {
+   "id": "time_growth",
+   "name": "时间生长",
+   "example": true,
+   "carrier": "三本账 + scripts/traj.py + scripts/lattice.py",
+   "criterion": "CONV-1 + specimens 26/26",
+   "reading": "d=12 CONVERGED",
+   "closure": "收敛律可复算 ⇒ 闭环",
+   "closure_ok": true,
+   "role": "observation_angle"
+  },
+  {
+   "id": "space",
+   "name": "空间",
+   "example": false,
+   "carrier": "scripts/spaces.py",
+   "criterion": "spaces 12 格",
+   "reading": "VERIFIED9/PARTIAL2/NA1",
+   "closure": "spaces 可重跑",
+   "closure_ok": true,
+   "role": "observation_angle"
+  },
+  {
+   "id": "semantics",
+   "name": "语义",
+   "example": false,
+   "carrier": "scripts/ast_op_sem.py",
+   "criterion": "行为签名对账",
+   "reading": "承载异常 23",
+   "closure": "可复算",
+   "closure_ok": true,
+   "role": "observation_angle"
+  },
+  {
+   "id": "abstraction",
+   "name": "抽象层级",
+   "example": false,
+   "carrier": "scripts/criterion_synth.py",
+   "criterion": "矩阵空位",
+   "reading": "83 候选",
+   "closure": "可复算",
+   "closure_ok": true,
+   "role": "observation_angle"
+  }
+ ],
+ "merge_candidates": [
+  {
+   "pair": [
+    "物理结构",
+    "语义"
+   ],
+   "shared": [
+    "scripts/ast_op_sem.py"
+   ]
+  }
+ ],
+ "split_candidates": [
+  "物理结构",
+  "定义"
+ ]
+}

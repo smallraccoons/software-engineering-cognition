@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "why": "R290 剩余工作状态覆盖（open→doing→done；status 机）",
+ "statuses": {
+  "SELF_OUTPUTS 自动登记": {
+   "status": "done",
+   "source": "R289",
+   "evidence": "check_counter_map/check_human_bandwidth/check_gate_sections 已建并 PASS"
+  },
+  "人裁带宽降级、计数器归一、6428 行拆分": {
+   "status": "done",
+   "source": "R289",
+   "evidence": "check_counter_map/check_human_bandwidth/check_gate_sections 已建并 PASS"
+  },
+  "剩余工作 33 无 owner/due（规划待排）": {
+   "status": "done",
+   "source": "R290",
+   "evidence": "owner=assistant + due 已配（36/36）"
+  },
+  "数据依赖正则": {
+   "status": "done",
+   "source": "R290",
+   "evidence": "dep_observe.py（audit hook 运行时可读）并入 specimens 依赖集"
+  },
+  "人裁带宽未触发": {
+   "status": "done",
+   "source": "R289",
+   "evidence": "check_counter_map/check_human_bandwidth/check_gate_sections 已建并 PASS"
+  }
+ }
+}

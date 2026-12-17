@@ -430,6 +430,83 @@
    "why": "R224 规格已备 A/B/C 对照+四边界+E2分级+事实/建议分离，B 为推荐项；R222 已裁定 README 对外口径（非新方向）。用户 R227 授权：有判例/机制可依即按第一性自裁。仅改本地 dist README 技术附录，registry 不发包，可逆。 造前查命中 MM-06/MM-10/MM-11（已有生成派生/跨宿主机制族），证实沿用先例非新方向。",
    "basis": "MM-06",
    "basis_by": "R239：A8 裁定受认知约束律，把依据写成可核 id"
+  },
+  "RUL-019": {
+   "obj": "MA.orphan.semantic_alignment.py#check_struct_alignment",
+   "decision": "infra",
+   "allowed": [
+    "infra",
+    "member",
+    "new_family"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-15",
+   "state": "active",
+   "why": "归属三态（MA）：该判据作用对象是 archive/.law-falsifier-map.json（律的可判否映射，治理产物自身），不构成可迁移机制 → infra 而非 member；依据其 scope 字段（独立于词表通道的律映射）与「对象=治理产物」的 infra 定义。",
+   "evidence": "archive/.criteria-index.json: criteria[semantic_alignment.py#check_struct_alignment].scope; archive/.law-falsifier-map.json 存在；check_mech_attribution 的 MA 判定（member/infra/orphan）",
+   "basis": "check_mech_attribution",
+   "revert": "archive/.criteria-index.json:check_struct_alignment",
+   "revisit_if": "check:check_mech_attribution",
+   "expires": "2027-03-15"
+  },
+  "RUL-020": {
+   "obj": "MA.orphan.redemption_integrity.py#check_redemption",
+   "decision": "infra",
+   "allowed": [
+    "infra",
+    "member",
+    "new_family"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-15",
+   "state": "active",
+   "why": "归属三态（MA）：该判据审 machine:rule_redemption 的落位兑现（治理产物：落位/兑现账本），对象是治理产物自身 → infra；其 desc「兑现完整性三判据（承诺币种 vs 兑付/waive 引用/锚点语义）」是治理账本的完整性，不是可迁移机制。",
+   "evidence": "archive/.criteria-index.json: criteria[redemption_integrity.py#check_redemption].scope; 该判据 scope 自述「独立执行器：审 machine:rule_redemption 产出的落位」",
+   "basis": "check_mech_attribution",
+   "revert": "archive/.criteria-index.json:check_redemption",
+   "revisit_if": "check:check_mech_attribution",
+   "expires": "2027-03-15"
+  },
+  "RUL-021": {
+   "obj": "archive.capacity.policy_soft_trigger",
+   "decision": "observe_only",
+   "allowed": [
+    "observe_only",
+    "reclaim",
+    "rebaseline_threshold"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-16",
+   "state": "active",
+   "expires": "2027-03-31",
+   "why": "archive.policy_soft 8MB 软线被突破（8.2MB，RUS 新派生件增长所致）。硬线 16MB 尚余 48.63%（rounds_left=127）。可回收的大头是 archive 下旧的 cognition_gate.py.bak-R2xx 备份（个人/备份文件，不得自动删——须人审）；故先观察（observe_only），带期限 2027-03-31；到期未回收则重新判红。",
+   "evidence": "archive/.budget/ 读数 + budget_action.py：触发无动作 archive 越线 policy_soft=8219477>8000000；budget_governor --auto：archive 8.2/16MB 余 48.63% rounds_left=127。",
+   "revert": "archive/.rulings.json:RUL-021 —— 回退＝删除本条裁定，archive 触发重新判红。",
+   "revert_note": "回退＝删除本条裁定，scripts 触发重新判红；不改任何脚本或阈值。",
+   "revisit_if": "cmd: python scripts/budget_action.py",
+   "basis": "check_budget_action"
+  },
+  "RUL-022": {
+   "obj": "isolation.self_revision.boundary",
+   "decision": "two_plane_boundary",
+   "allowed": [
+    "two_plane_boundary",
+    "strict_all_planes"
+   ],
+   "cls": "value_tradeoff",
+   "by": "user",
+   "at": "2026-12-17",
+   "state": "active",
+   "expires": "2027-12-17",
+   "why": "信息隔离的两平面边界（用户 2026-12-17 裁定，细化此前口头「审视插件自身拥有绝对权限」）：①任务平面——插件为某任务服务时，横向流动严格分舱，任务 A 的语境不得进任务 B 的收割/输出，不因本裁定松动（此前越界事故所在）；②自修正平面——插件修订自身判据/机制/账本/SKILL.md 时，输入侧绝对，因为插件的认知语料本就从全部实践蒸馏而来（check_meta_distill/check_meta_domain 即跨域提炼判据），此处若套任务级隔离，插件永不能产出跨实践元认知，自我修正被饿死。交点在方向：绝对的是输入，不是输出——自修正写进共享面（仓内跟踪件、活动 skill 目录）的产物仍须过 isolation_scan 机检。残余风险（声明，不假完备）：若越界是语义级（意图/动机交叉）而非 token 级，isolation_scan 的 token 口径覆盖不到；此类实例再现须复议本裁定。",
+   "evidence": "cmd: python scripts/isolation_scan.py（共享面机检，当前零残留）；scripts/isolation_scan.py（隔离元门禁：harvest 入口拦截＋共享面扫描，两半闭环）；basis 锚 check_meta_distill（跨域语料→候选元认知＝自修正平面的消费层判据）。",
+   "revert": "archive/.rulings.json:RUL-022 —— 回退＝删除本条裁定，回到「无平面区分、一律从严」口径（更保守，无泄漏风险）。",
+   "revert_note": "回退＝删除本条裁定；不改任何脚本或机检——删除后自修正平面不再有绝对输入声明，口径回到一律从严。",
+   "revisit_if": "cmd: python scripts/isolation_scan.py",
+   "basis": "check_meta_distill"
   }
  },
  "schema": {

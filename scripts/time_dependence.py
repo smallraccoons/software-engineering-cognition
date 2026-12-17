@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -101,15 +102,21 @@ def _is_stamp_context(node, parent_map):
 def scan_source(src):
     """返回条件分支中的 now 调用行号列表。"""
     try:
-        tree = ast.parse(src)
-    except SyntaxError:
+        import astindex as _ai
+        tree = _ai.get_text(src, key="time_dependence")
+    except Exception:
+        tree = None
+    if tree is None:
         return []
     parent = {}
-    for node in ast.walk(tree):
+    # R50 性能（同类）：同一棵树 ast.walk 两次（建 parent / 找 now 调用）→ 共享一次
+    # 节点列表（walk 顺序不变 → 命中集合与顺序等价，改前输出逐字节机检）。
+    _nodes = list(ast.walk(tree))
+    for node in _nodes:
         for ch in ast.iter_child_nodes(node):
             parent[id(ch)] = node
     hits = []
-    for node in ast.walk(tree):
+    for node in _nodes:
         if not _is_now_call(node):
             continue
         # 直接判据：处在一个 Compare 中，且该 Compare 在 if/while.test 子树里
@@ -152,6 +159,11 @@ def scan_tree(root):
     rows = []
     for f in sorted(root.rglob("*.py")):
         if "__pycache__" in f.parts:
+            continue
+        # R50：非现行（历史备份）不是实现——同 write_points._scan 的 .bak 排除纪律。
+        # 实测旧扫描 2 条命中全在 archive/.bak_r161 / .bak_r163 里的 cogledger.py，
+        # 现行 scripts/ 0 命中：不排历史 = 把「已经改掉的旧代码」当现行缺陷数（假缺陷）。
+        if any(re.search(r"\.bak|_bak_|\.tmp", p) for p in f.parts):
             continue
         hits = scan_source(f.read_text(encoding="utf-8"))
         if hits:

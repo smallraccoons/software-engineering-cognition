@@ -129,8 +129,11 @@ def scan_home_deps():
             continue
         try:
             src = f.read_text(encoding="utf-8", errors="replace")
-            tree = ast.parse(src)
-        except (OSError, SyntaxError):
+            import astindex as _ai
+            tree = _ai.get(str(f), errors="replace")
+        except Exception:
+            continue
+        if tree is None:
             continue
         lines = src.split("\n")
         for node in ast.walk(tree):
@@ -230,14 +233,37 @@ def _count_criteria(base_dir):
         return -1
 
 
+def _derived_sig():
+    """R288：PORT 缓存 key 还需含派生件新度——SELF_OUTPUTS 把派生 json 排除出 source_hash 后，
+    重扫派生不会让 source_hash 变 → PORT 缓存永久命中旧错误（实测：重扫后仍报「派生陈旧」）。
+    故加 derived_sig（archive 下 json 的 (name,size,mtime_ns) 哈希）作第二 key。"""
+    import hashlib as _h
+    h = _h.sha256()
+    try:
+        base = Path(str(ENG)) / "archive"
+        for p in sorted(base.rglob("*.json")):
+            if "__pycache__" in str(p) or ".bak" in p.name:
+                continue
+            try:
+                st = p.stat()
+            except OSError:
+                continue
+            h.update(str(p.relative_to(base)).encode("utf-8"))
+            h.update(b"\0" + str(st.st_size).encode() + b"\0" + str(st.st_mtime_ns).encode() + b"\n")
+    except Exception:
+        pass
+    return h.hexdigest()[:16]
+
+
 def dynamic(force=False):
     """P1–P4 动态：隔离副本 + 空 home 跑真门禁。带内容哈希缓存。"""
     key = _src_hash()
+    dsig = _derived_sig()
     cache_p = ENG / CACHE_REL
     if not force:
         try:
             c = json.loads(cache_p.read_text(encoding="utf-8"))
-            if c.get("src_hash") == key:
+            if c.get("src_hash") == key and c.get("derived_sig") == dsig:
                 c["cached"] = True
                 return c
         except Exception:
@@ -253,7 +279,7 @@ def dynamic(force=False):
         n_copy = _count_criteria(dst)
         res = _run_gate(dst, home)
         # 副本里的 peer 三态（必须 absent：真隔离的证明）
-        out = {"src_hash": key, "cached": False,
+        out = {"src_hash": key, "derived_sig": dsig, "cached": False,
                "rc": res["rc"], "n_errors": len(res["errors"]),
                "errors": res["errors"][:8], "warnings": len(res["warnings"]),
                "n_criteria_self": n_self, "n_criteria_copy": n_copy,

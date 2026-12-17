@@ -89,6 +89,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import peers as _PEERS      # noqa: E402  R163：peer 位置由自身位置派生，不写死 home
+# R161/R245 单一权威：state.json 属 state 作用域，须从回执 source_root 解析，
+# 不是 SKILL（引擎根）。镜像安装点 SKILL=C: 只有载荷、无状态史；硬拼 SKILL/state.json
+# 使 from_state() 读空 → l5_pending=0 → 欠账册 WD-32「条候选规范待实现」告警消失
+# → 被误判「脱钩」。逻辑与全仓其余 state 消费者（cognition_gate._verify_closed
+# 走 paths.get）同源；判据强度不变——状态根真缺 state.json 仍读空、仍告警消失。
+sys.path.insert(0, HERE)
+import paths as _CL_PATHS  # noqa: E402
+_STATE_ROOT, _STATE_BASIS = _CL_PATHS.state_root(SKILL)
+# 门禁可显式 --state（paths.configure 已设 state）。安装态引擎根无状态史时
+# state_root(SKILL) 回落到安装点；此时配置态才是本次运行的状态根。
+_CGFG_STATE = _CL_PATHS.state()
+if not _CL_PATHS.has_state(_STATE_ROOT) and _CL_PATHS.has_state(_CGFG_STATE):
+    _STATE_ROOT, _STATE_BASIS = _CGFG_STATE, "configured"
 # R163：home 的唯一出口在 peers（PORT 判据要求全仓只有一处触达 home）。
 HOME = str(_PEERS.home())
 
@@ -105,7 +118,7 @@ QUEUE = os.path.join(SKILL, 'references', 'harvest-queue.json')
 ESC = os.path.join(BID, 'references', 'escalation-ledger.json') if BID else ''
 OBS = os.path.join(BID, 'references', 'escalation-observations.json') if BID else ''
 CANDS = os.path.join(BID, 'references', 'escalation-candidates.json') if BID else ''
-STATE = os.path.join(SKILL, 'state.json')
+STATE = os.path.join(str(_STATE_ROOT), 'state.json')
 RULES = os.path.join(BID, 'references', 'deliverable_rules.json') if BID else ''
 
 STATES = ('baseline', 'open', 'adjudicated', 'landed', 'verified', 'waived', 'retired')

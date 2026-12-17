@@ -138,6 +138,51 @@ def add_family(root, spec):
             "cross": len(cnt) > 1}
 
 
+def add_aliases(root, fid, aliases, why=""):
+    """给**已存在**的机制族补检索别名（别名的唯一写入口，R42）。
+
+    为什么单独入口：meta_gap 扫出"认知有判据载体但别名召回不到"时，正解是补别名，
+    不是造新族（造族会凑 members＝造假达标）。但 add_family 是整条覆盖语义，
+    用它补别名要重传全部字段，漏一个就静默丢字段——别名的增量写入必须有专用入口。
+
+    判据量：
+      ① 目标族必须已存在（补别名不是建族）；
+      ② 新别名不得与**其它**族的族名/别名冲突（检索键唯一，与 add_family 同律）；
+      ③ 幂等：已存在的别名不重复写；
+      ④ 留痕：写 alias_by（人判理由），无理由拒收（防悄悄改检索键）。
+    """
+    root = Path(root)
+    if not why:
+        raise SystemExit("补别名须给理由（--why）：检索键是人判语义，不可静默改")
+    new = [str(a).strip() for a in aliases if str(a).strip()]
+    if not new:
+        raise SystemExit("别名集为空")
+    p = root / MAP_REL
+    d = _load(p, {}) or {"entries": []}
+    ents = d.setdefault("entries", [])
+    ent = next((e for e in ents if e.get("id") == fid), None)
+    if not ent:
+        raise SystemExit("族 %s 不存在（补别名不是建族，先 add_family）" % fid)
+    # 检索键唯一：与其它族的族名/别名不得冲突
+    clash = []
+    for e in ents:
+        if e is ent:
+            continue
+        pool = [e.get("family")] + list(e.get("aliases") or [])
+        for a in new:
+            if a in pool:
+                clash.append("%s↔%s" % (a, e.get("id")))
+    if clash:
+        raise SystemExit("新别名与既有族冲突（检索键必须唯一）：%s" % clash[:3])
+    cur = list(ent.get("aliases") or [])
+    added = [a for a in new if a not in cur]
+    ent["aliases"] = cur + added
+    ent["alias_by"] = why
+    if added:
+        _save(p, d)
+    return {"id": fid, "added": added, "total": len(ent["aliases"])}
+
+
 def add_rule(root, rid, name, law, impl, note="", append=False):
     """登记一条母规则。id 必须形如 R-RULE-NN，且不可含中文（中文是名字，不是 id）。
 
@@ -413,6 +458,60 @@ def add_object(root, name):
     return {"object": name, "already": False}
 
 
+def add_operator(root, kind, name, desc="", impl=None, note="", status="declared"):
+    """算子元机制的准入入口（R276）：operators.{relation|object|composite} 的唯一写入口。
+
+    为什么需要：R275 查出 operators 与 relations/objects 枚举双源漂移（relation 缺
+    ORDER / object 缺 3 类），且**没有登记入口**——加算子只能手改 authoritative json。
+    第一性上「算子」是判据本体表的一等公民（cell[0]×cell[1] 的维度值域），
+    它必须与 rules/stores 一样有唯一写入口 + 字段校验，否则「算子有声明」建在流沙上。
+
+    准入规则（fail-closed）：
+      - kind ∈ relation/object/composite；
+      - relation 算子名须在 relations 枚举内（或同时扩枚举？不：枚举是 ontology，
+        先扩 objects/relations 是另一入口；此处只收 已枚举 的）；
+      - composite 形如 R1∘R2 或 R1xR2（须两关系皆在 relation 内）；声明 composite 必须有
+        承载证据（impl 指针 或 承载判据数≥阈值）——空声明＝空话。
+      - relation/object 算子必须给非空语义描述（算子名是语义标签，不是标签字）。
+    幂等：同名同 kind 已存在 → 更新 desc/impl。
+    """
+    root = Path(root)
+    kind = (kind or "").strip()
+    name = (name or "").strip()
+    if kind not in ("relation", "object", "composite"):
+        raise SystemExit("算子 kind 只接受 relation/object/composite：%r" % kind)
+    if not name:
+        raise SystemExit("算子名不得为空")
+    p = root / IDX_REL
+    d = _load(p, {}) or {}
+    ops = d.setdefault("operators", {})
+    grp = ops.setdefault(kind, {})
+    if kind == "relation":
+        rels = set(d.get("relations") or [])
+        if name not in rels:
+            raise SystemExit("relation 算子 %r 不在 relations 枚举（先扩 relations 或拼错）" % name)
+        if not desc:
+            raise SystemExit("relation 算子须给语义描述（算子名是语义标签不是标签字）")
+        ops.setdefault("relation", {})[name] = desc
+    elif kind == "object":
+        objs = set(d.get("objects") or [])
+        if name not in objs:
+            raise SystemExit("object 算子 %r 不在 objects 枚举" % name)
+        if not desc:
+            raise SystemExit("object 算子须给语义描述")
+        ops.setdefault("object", {})[name] = desc
+    else:  # composite
+        parts = re.split(r"[∘×xX]", name)
+        if len(parts) != 2 or not all(x.strip() in (ops.get("relation") or {}) for x in parts):
+            raise SystemExit("composite 须形如 R1∘R2 且两关系皆已声明：%r" % name)
+        if not impl and not desc:
+            raise SystemExit("composite 须给 desc（承载语义）或 impl（实现指针）")
+        ops.setdefault("composite", {})[name] = desc or ("复合算子 %s（impl=%s）" % (name, impl))
+    ops.setdefault("declared_by", "registry.add_operator")
+    _save(p, d)
+    return {"kind": kind, "name": name, "declared": True}
+
+
 def add_criterion(root, name, cell, desc, scope, quantum="structure", note="",
                   universe=None, applies_to=None, rename_from=None):
     """登记一条判据（criteria-index 的唯一写入口）。
@@ -553,6 +652,11 @@ def _cli():
     ap.add_argument("--fields", help="逗号分隔")
     ap.add_argument("--why", default="")
     ap.add_argument("--add-family", help="族登记 JSON（内联或文件路径）")
+    ap.add_argument("--add-aliases", help="给既有族补别名：族id|别名1,别名2（R42 meta_gap 补盲区用）")
+    ap.add_argument("--add-operator", metavar="KIND|NAME",
+                    help="R276 算子准入：relation|NAME、object|NAME 或 composite|R1∘R2")
+    ap.add_argument("--op-desc", default="", help="算子语义描述（--add-operator 用）")
+    ap.add_argument("--op-impl", default="", help="composite 的实现指针（可选）")
     a = ap.parse_args()
     if a.add_rule:
         add_rule(a.root, a.add_rule, a.name, a.law,
@@ -571,7 +675,7 @@ def _cli():
                           universe=universe, applies_to=applies,
                           rename_from=a.rename_from)
         print("已登记判据 %s → cell=%s applies_to=%s" %
-              (r["name"], r["cell"], r["applies_to"]))
+              (r["name"], r["cell"], r.get("applies_to")))
         if a.derive:
             # 登记后自动派生：调已实现的 criteria_meta.backfill，而不是另写一套字段补全。
             # 这样新判据的 born_from/guard/method 当场补齐，不再等下一轮人工跑回填。
@@ -580,6 +684,13 @@ def _cli():
             print("自动派生 %d 字段（criteria_meta.backfill）：%s" %
                   (len(changed), ", ".join("%s.%s" % (n, f)
                                            for n, f, _v, _b in changed[:8])))
+    elif a.add_operator:
+        if "|" not in a.add_operator:
+            raise SystemExit("--add-operator 格式：KIND|NAME")
+        _k, _n = a.add_operator.split("|", 1)
+        _r = add_operator(a.root, _k.strip(), _n.strip(), desc=a.op_desc or "",
+                          impl=a.op_impl or "" or None, note="R276")
+        print("已登记算子 %s → %s" % (_r["kind"], _r["name"]))
     elif a.add_writer:
         # R190：写入器登记入口兑现。criteria_meta#backfill 已在写 criteria 的
         # born_from/guard/method 等字段，却没在 .stores.json 声明——WO 判据此为
@@ -602,6 +713,12 @@ def _cli():
         else:
             spec = json.loads(raw)
         print(json.dumps(add_family(a.root, spec), ensure_ascii=False))
+    elif a.add_aliases:
+        parts = a.add_aliases.split("|")
+        if len(parts) != 2:
+            raise SystemExit("--add-aliases 格式：族id|别名1,别名2")
+        al = [x.strip() for x in parts[1].split(",") if x.strip()]
+        print(json.dumps(add_aliases(a.root, parts[0].strip(), al, a.why), ensure_ascii=False))
     else:
         raise SystemExit("需 --add-rule / --store / --add-family")
 

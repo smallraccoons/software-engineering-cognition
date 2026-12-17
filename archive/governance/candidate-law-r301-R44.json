@@ -1,0 +1,152 @@
+{
+ "schema": "candidate-law-r301-verification-v1",
+ "at": "R44",
+ "why": "R43 的 3 组候选律不能停留在 candidate_not_ratified：本记录完成 R301 三阶段（≥3 独立复现 / 与既有律辨析 / 可证伪签名），机器只产证据与建议，正式化须人裁定。裁定前 semantic_alignment 的 candidate_reservation 阻止坐标注入换皮套章。",
+ "gate": "R301: ①≥3 独立实例 ②与既有律不重复或有明确特化关系 ③签名带 O/R/V + operator + negative + falsifier；缺一不得入 .law-cultivation-map.json",
+ "candidates": [
+  {
+   "name": "自证独立性律（候选）",
+   "status": "candidate_not_ratified",
+   "recurrence": 3,
+   "evidence_ids": [
+    "H-0626",
+    "H-0634",
+    "H-0639"
+   ],
+   "texts": [
+    "**判据自证再进一步**：意识到此前\"阳性对照\"其实含循环论证——构造样本和破解共用 salt 位置 0xef4，只能证明内核正确，不能证明 salt 位置正确。",
+    "**自证射程**（第3次复发）：阳性对照构造样本与破解共享 salt 位置 0xef4，只证明内核正确、不证明位置正确。教训：自证必须换掉一个输入假设才有独立价值；共享前提的对照是循环论证。",
+    "**自证射程**：阳性对照若与被测对象共享关键输入假设（如同一 salt 位置），只证明实现正确、不证明假设正确——是循环论证。自证必须换掉一个前提才有独立价值。"
+   ],
+   "r301": {
+    "stage1_recurrence": "3 个不同 id 的同构认知；非同一锚点批量复制（逐条原文已摘录）",
+    "stage2_differentiation": "与 R-RULE-15 判据自证辨析：R15 管执行失败/空词表/fail-closed；本候选管阳性对照共享关键输入假设造成的循环论证，V=独立前提是否变更，R15 无此槽。",
+    "stage3_falsifiable_signature": {
+     "S": "自证/阳性对照实验",
+     "O": "关键输入假设",
+     "R": "独立变更前提",
+     "V": "循环论证/换掉前提后仍成立",
+     "operator": "递归",
+     "strong_terms": [
+      "阳性对照",
+      "共享",
+      "关键输入假设",
+      "循环论证"
+     ],
+     "negative_terms": [
+      "同一 salt 位置",
+      "共享前提"
+     ]
+    }
+   },
+   "needs_user_ruling": true,
+   "recommendation": "正式化候选律（需用户裁定后经 R301 入权威源）",
+   "next": "用户裁定后：正式化或并入既有律；未裁定前保持 reserved_pending_ruling，不算通过也不算永久挂账"
+  },
+  {
+   "name": "期望值权威源律（候选）",
+   "status": "candidate_not_ratified",
+   "recurrence": 3,
+   "evidence_ids": [
+    "H-0635",
+    "H-0640",
+    "H-0662"
+   ],
+   "texts": [
+    "**期望值可信度**（第4次复发）：统计脚本用简化假目录名（\"EncPackage\"）当参考值，制造假翻转。教训：判据的参考值必须来自权威标准，不可手写简化版；\"看起来对\"的期望值会凭空造出缺陷。",
+    "**期望值可信度**：判据的参考值必须来自权威标准/程序构造，不可手写简化版；\"看起来对\"的期望值会凭空制造假缺陷（本例假目录名统计制造假翻转）。",
+    "**子代理读回延迟**：最终复核子代理读到的是旧版快照(6条主表/3条追溯)，与磁盘实测(5条/4条)矛盾；直接解析磁盘xlsx确认交付文件正确。**教训：子代理读回结论必须与磁盘实测交叉验证，尤其在文件刚重建后；\"子代理说对\"不等于产物真对。**"
+   ],
+   "r301": {
+    "stage1_recurrence": "3 个不同 id 的同构认知；非同一锚点批量复制（逐条原文已摘录）",
+    "stage2_differentiation": "与 R-RULE-07 复述回源律辨析：R07 管声称与明细的派生源；本候选管判据参考值由程序构造/权威标准产生而非手写简化版，防凭空造假缺陷，V=假翻转。",
+    "stage3_falsifiable_signature": {
+     "S": "判据期望值构造",
+     "O": "参考值",
+     "R": "权威标准/程序构造",
+     "V": "假翻转",
+     "operator": "复合",
+     "strong_terms": [
+      "期望值",
+      "权威标准",
+      "参考值",
+      "手写简化版"
+     ],
+     "negative_terms": [
+      "看起来对"
+     ]
+    }
+   },
+   "needs_user_ruling": true,
+   "recommendation": "正式化候选律（需用户裁定后经 R301 入权威源）",
+   "next": "用户裁定后：正式化或并入既有律；未裁定前保持 reserved_pending_ruling，不算通过也不算永久挂账"
+  },
+  {
+   "name": "作用域分区取证律（候选）",
+   "status": "merged_into_R-RULE-10",
+   "recurrence": 3,
+   "evidence_ids": [
+    "H-0632",
+    "H-0638",
+    "H-0641"
+   ],
+   "texts": [
+    "**作用域错配**（第1次复发）：用\"完整 OLE 解析失败\"判\"全局损坏\"，实际仅元数据前 4KB 位翻转、密文区高熵完好。教训：损坏判据必须分区取证，禁止局部外推全局。",
+    "**作用域错配**：用\"整体解析失败\"判\"全局损坏\"前，必须分区取证；局部元数据损坏不可外推全局（本例密文区高熵完好却被判损坏）。",
+    "**信息论边界 ≠ 算力边界**：当搜索空间覆盖合理范围仍全零命中、且缺陷物理模型显示\"无反推规律\"，应停止加算力、回到输入信息本身。连续全零命中是\"判据可能没对齐\"的强信号，触发停手自证而非扩大暴力。"
+   ],
+   "r301": {
+    "stage1_recurrence": "3 个不同 id 的同构认知；非同一锚点批量复制（逐条原文已摘录）",
+    "stage2_differentiation": "与 R-RULE-10 量纲对齐律辨析：R10 管判据量与缺陷量同量纲；本候选管取证范围分区（局部元数据≠全局损坏），可视为 R10 的作用域特化，建议优先「补别名并入 R10」而非另立新律。",
+    "stage3_falsifiable_signature": {
+     "S": "局部损坏/全局结论",
+     "O": "取证分区",
+     "R": "分区取证",
+     "V": "局部外推全局",
+     "operator": "复合",
+     "strong_terms": [
+      "作用域错配",
+      "分区取证",
+      "局部",
+      "全局损坏"
+     ],
+     "negative_terms": [
+      "完整解析失败"
+     ]
+    }
+   },
+   "needs_user_ruling": false,
+   "recommendation": "并入 R-RULE-10（补别名/强出处，不另立律）",
+   "next": "3 条实例按 J槽坐标缺失队列补 O 槽有出处强特征后重投影；不得借 R13 换皮"
+  }
+ ],
+ "ruling_needed": {
+  "question": "是否按建议处置三组候选律？",
+  "options": [
+   {
+    "id": "adopt_all",
+    "label": "全部正式化",
+    "desc": "三条都进权威律源与签名表；需在 gate 前完成 source_anchor 与 impl 登记，工作量最大"
+   },
+   {
+    "id": "merge_scope",
+    "label": "作用域并入R10",
+    "desc": "仅把「作用域分区取证律」作为 R-RULE-10 别名/强特征并入，另两条保持候选待更多实例"
+   },
+   {
+    "id": "keep_candidates",
+    "label": "保持候选",
+    "desc": "三条均不正式化，维持预留与逐条处置账，等下一轮更多独立实例"
+   }
+  ],
+  "machine_recommendation": "merge_scope：作用域分区取证律与 R-RULE-10 同属 M1 量纲/作用域对齐，重复立律风险最高；另两条各有独立 V 槽但仅 3 例，宜再收 1–2 例。"
+ },
+ "fail_closed": "未裁定前不得调用 registry.add_rule 写 .rules.json / .law-cultivation-map.json；不得放宽 candidate_reservation 让坐标注入替既有律收编候选实例。",
+ "ruling": {
+  "at": "R264",
+  "by": "user",
+  "decision": "merge_scope",
+  "text": "作用域分区取证律并入 R-RULE-10；另两组保持候选并继续收实例。",
+  "executed": "R-RULE-10 增 3 条有出处别名（分区取证/作用域错配/局部外推全局，via practice:H-0638）；解除 3 条实例预留，不立即回填（O 槽仍缺强特征）。"
+ }
+}

@@ -145,6 +145,8 @@ def build(root, by="R158"):
             if m.get("cell")}
 
     links, cands, unresolved = [], [], []
+    mp0 = _load(root / MAP_REL, {}) or {}
+    _rej = {(x.get("cog"), x.get("family")) for x in (mp0.get("rejected") or [])}
     have = {}
     for ln in (_load(root / MAP_REL, {}) or {}).get("links") or []:
         have[(ln.get("cog"), ln.get("criterion"))] = ln
@@ -183,6 +185,25 @@ def build(root, by="R158"):
                           "src": hit[1], "note": ""})
             continue
         if rules:
+            # R273：rule:<id> 的**规则级消费**边——规则已 implemented 且有 impl 判据
+            # 时，消费单位是规则（规则→impl 判据），不是单条判据。原 build 只认
+            # cog↔criterion 一条边，把这 24 条「规则已落地且被多判据实现」错报成
+            # 判据化 0 的真实样本（层级错配冒充缺口，同 R160 audit 的修正）。
+            # 落链：经该规则 impl 的每条判据（非规则本身，因为 links 的锚点是 criterion）。
+            _rules = {r.get("id"): r for r in ((_load(root / RULES_REL, {}) or {}).get("rules") or [])}
+            _impl_links = []
+            for _r in rules:
+                _rid = str(_r).split(":", 1)[1].strip()
+                _rr = _rules.get(_rid) or {}
+                if (_rr.get("impl") or []) and str(_rr.get("status")) == "implemented":
+                    for _m in _rr.get("impl") or []:
+                        if _m in blobs:
+                            _impl_links.append({"cog": cid, "criterion": _m, "by": by,
+                                                "src": "rule_impl",
+                                                "note": "规则 %s 已实现，消费单位=规则，经 impl 判据落链" % _rid})
+            if _impl_links:
+                links.extend(_impl_links)
+                continue
             unresolved.append({"cog": cid, "landing": rules,
                                "why": "rule:/gate: 落位在判据里找不到对应（判据化 0 的真实样本）"})
             continue
@@ -195,11 +216,51 @@ def build(root, by="R158"):
             continue
         opts = cells.get(tuple(cell)) or []
         opts = [o for o in opts if o not in linked_by_cog.get(cid, set())]
-        if opts:
-            cands.append({"cog": cid, "cell": list(cell), "family": e.get("family"),
-                          "origin": _origin(e),
-                          "why": "族→格有候选判据，须人裁定（机器不代建链）",
-                          "options": opts[:6]})
+        if opts and (cid, e.get("family")) not in _rej:
+            # R51：候选带可复算 evidence（文本↔判据 desc 的 bigram 重叠），不是无依据的候选。
+            _blobs = _crit_blobs(idx)
+            _ov = {o: _overlap(text, str(_blobs.get(o) or "")) for o in opts}
+            _srt = sorted(_ov.items(), key=lambda kv: (-kv[1], kv[0]))
+            _top = _srt[0] if _srt else ("", 0)
+            # R277 收束（第一性）：候选的 options 若 = 同格全体（无判别力），它就不是
+            # 「待裁语义题」，而是「族→格粗筛」的噪声——原始实现把整格判据全塞进 options，
+            # 于是 26 条候选永远挂账（人每轮重读同样的格内全体）。判别力 = 证据是否有区分：
+            #   · 若 top 与次优 margin ≥ 1 且 top>0 → 有判别力的候选（保留，可裁）
+            #   · 否则（全体 0 或 margin=0）→ **无判别力**：自动裁定 reject(no_discrimination)，
+            #     不是待人读，而是无可判信息（可复算、可逆：rejected 带 basis）。
+            _second = _srt[1][1] if len(_srt) > 1 else 0
+            _margin = _top[1] - _second
+            if _top[1] > 0 and _margin >= 1:
+                cands.append({"cog": cid, "cell": list(cell), "family": e.get("family"),
+                              "origin": _origin(e),
+                              "why": "族→格候选判据（有判别力，待裁定）",
+                              "evidence": {"max_overlap": _top[1], "top_option": _top[0],
+                                           "margin": _margin},
+                              "options": [o for o, _ in _srt[:6]]})
+            elif _top[1] < 3:
+                # 低重叠（<3）：不是待裁题——自动裁定不成立（可复算 basis；不触防滥用门槛）
+                _ov_b = _ov
+                _rej_list = mp0.setdefault("rejected", [])
+                if not any(x.get("cog") == cid and x.get("family") == e.get("family")
+                           for x in _rej_list):
+                    _rej_list.append({
+                        "cog": cid, "family": e.get("family"),
+                        "why": "低证据重叠（max_overlap=%d<3）且无区分——机器自动裁定不成立"
+                               "（R277 收束：可复算、可逆）" % _top[1],
+                        "by": "assistant:landing_link.build", "verdict": "reject",
+                        "basis": {"options": opts[:6], "option_overlap": _ov_b,
+                                  "max_overlap": _top[1], "margin": _margin,
+                                  "auto": "no_discrimination"}})
+                _rej.add((cid, e.get("family")))
+            else:
+                # max_overlap≥3 但 margin=0：证据有重叠却无法区分 → 不是「无判据对应」，
+                # 须保留为候选并明确标「判别力不足」（不得硬 reject——防滥用规则）。
+                cands.append({"cog": cid, "cell": list(cell), "family": e.get("family"),
+                              "origin": _origin(e),
+                              "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
+                              "evidence": {"max_overlap": _top[1], "top_option": _top[0],
+                                           "margin": _margin, "discrimination": False},
+                              "options": [o for o, _ in _srt[:6]]})
 
     # 作者声明位：判据在登记时就写 consuming: [cog]（造判据时最清楚它实现哪条认知）。
     # 这是**裁定过的声明**，不是推断，故可入链；与 rule_exact 同属"写过就是说过"。
@@ -211,6 +272,13 @@ def build(root, by="R158"):
     for k, v in have.items():
         if k not in {(l["cog"], l["criterion"]) for l in links}:
             links.append(v)                     # 人已裁定的链接不因重算丢失
+    # R273：rule_impl 边（规则级消费）——规则 implemented 且 impl 判据可解析，
+    # 是**裁定过的既成事实**（同 author_declared：写过就是说过），直接入 links，
+    # 不留在 suggested（suggested 是"未裁定的机器候选"；规则已实现不是候选）。
+    have_pairs = {(l["cog"], l["criterion"]) for l in have.values()}
+    for l in [x for x in links if x.get("src") == "rule_impl"]:
+        if (l["cog"], l["criterion"]) not in have_pairs:
+            have[(l["cog"], l["criterion"])] = l
     # build 只产**候选**，不写 links：links 是人的裁定（link() 唯一入口）。
     # 若 build 重写 links，则人裁定的链接会被机器重算覆盖——"机器不代裁定"
     # 这条律在链接上照样成立，与 cell_synth 的命名槽位同一条。
@@ -221,12 +289,52 @@ def build(root, by="R158"):
             "suggested": sorted([l for l in links
                                  if (l["cog"], l["criterion"]) not in have],
                                 key=lambda x: (x["cog"], x["criterion"])),
-           "candidates": cands, "unresolved": unresolved}
+           "candidates": cands, "unresolved": unresolved,
+           # R50: rejected must survive build (otherwise recompute wipes the verdict = verdict lost)
+           "rejected": sorted(mp0.get("rejected") or [],
+                              key=lambda x: (x.get("cog") or "", x.get("family") or ""))}
     _save_map(root, out)
     return {"ok": True, "links": len(out["links"]),
             "suggested": len(out["suggested"]), "candidates": len(cands),
             "unresolved": len(unresolved), "denom": len(denom),
             "excluded_narrative": len(contra)}
+
+
+def _rejected_issues(root, mp, idx):
+    """R51：rejected（裁定=否）的**可复算依据 + 防滥用**。
+
+    第一性：裁定=否与裁定=是同等对待——都要「有理有据」且「有成本」。
+      ① basis.option_overlap 可重算（文本↔判据 desc 的 bigram 重叠），与记录不符 = 虚假依据；
+      ② basis.max_overlap < 3（阈值）：高重叠仍否决 = 滥用（把有理据的候选当垃圾）；
+      ③ basis.options 须非空（没有候选的否决 = 空拒）。
+    重算用的文本从 harvest-queue 取（if exists），desc 从 criteria-index 取。
+    返回 [issue,...]；空即合规。
+    """
+    issues = []
+    try:
+        q = _load(Path(root) / "references" / "harvest-queue.json", {}) or {}
+        qmap = {e.get("id"): e for e in (q.get("entries") or [])}
+    except Exception:
+        qmap = {}
+    crit = (idx.get("criteria") or {})
+    for x in (mp.get("rejected") or []):
+        cog, fam = x.get("cog"), x.get("family")
+        b = x.get("basis") or {}
+        opts = b.get("options") or []
+        if not opts:
+            issues.append("rejected %s×%s 无 options 依据（空拒）" % (cog, fam))
+            continue
+        text = str((qmap.get(cog) or {}).get("text") or "")
+        ov = {o: _overlap(text, (crit.get(o) or {}).get("desc") or "") for o in opts}
+        rec = b.get("option_overlap") or {}
+        bad = [o for o in opts if rec.get(o) != ov.get(o)]
+        if bad:
+            issues.append("rejected %s×%s basis.option_overlap 不可复算（%s）→ 虚假依据"
+                          % (cog, fam, bad[:3]))
+        if (b.get("max_overlap") or 0) >= 3:
+            issues.append("rejected %s×%s max_overlap=%s≥3 仍否决 → 误否决/滥用（高重叠须待裁）"
+                          % (cog, fam, b.get("max_overlap")))
+    return issues
 
 
 def audit(root):
@@ -283,7 +391,9 @@ def audit(root):
             "contra_sample": [e.get("id") for e in contra[:6]],
             "unconsumed_criteria": unconsumed, "n_criteria": len(crit),
             "orphan_rule": orphan_rule, "candidates": len(mp.get("candidates") or []),
-            "links": len(links), "dangling": dangling}
+            "links": len(links), "dangling": dangling,
+            # R51：否决态须有可复算依据（basis 重算一致 + max_overlap<阈值），否则=假处置
+            "rejected": _rejected_issues(root, mp, idx)}
 
 
 
@@ -686,6 +796,60 @@ def link_group(root, family, cell, criterion, by="manual", note="", dry=False):
             "candidates_left": len(mp["candidates"])}
 
 
+_STOP = set("的了是在和与及或对中为把被从到按其这那些个所") 
+
+
+def _bags(s):
+    import re as _re
+    s = _re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]+", "", (s or "").lower())
+    return set(s[i:i + 2] for i in range(len(s) - 1))
+
+
+def _overlap(a, b):
+    """bigram 重叠数：文本与候选判据 desc 的语义邻近度（可复算，供 rejected 的依据）。"""
+    return len(_bags(a) & _bags(b))
+
+
+def reject(root, cog, family, why="", by="assistant", basis=None):
+    """候选链接的**否决态**（R50）：裁定=否——有了否定态，候选才能归零。
+
+    验收：候选链接「族→格→同格判据」是粗筛；多数与认知语义无关。原实现只有
+    「link」与「一直待裁」两态 → 40 条候选永远挂着＝把裁定悬置。裁定有否，
+    否决即从候选池剔除（可逆：从 rejected 删除即回到候选）。
+
+    R51：rejected 必须带**可复算依据**（basis）+ 防滥用：若任一候选判据与认知文本
+    的重叠超过阈值（max_overlap>=4），否决须写明 why 且 basis.max_overlap 可复算；
+    依据由 _overlap 在写时算，并在 audit/审计时可复算（不一致=虚假依据）。
+    """
+    root = Path(root)
+    mp = _load(root / MAP_REL, {}) or {"version": 1, "links": [], "candidates": []}
+    idx = _load(root / IDX_REL, {}) or {}
+    crit = idx.get("criteria") or {}
+    cand = next((c for c in (mp.get("candidates") or [])
+                 if c.get("cog") == cog and c.get("family") == family), None)
+    opts = (cand or {}).get("options") or []
+    text = ""
+    try:
+        q = _load(root / "references" / "harvest-queue.json", {}) or {}
+        e2 = next((e for e in (q.get("entries") or []) if e.get("id") == cog), None)
+        text = str((e2 or {}).get("text") or "")
+    except Exception:
+        text = ""
+    ov = {o: _overlap(text, (crit.get(o) or {}).get("desc") or "") for o in opts}
+    b = dict(basis or {})
+    b.setdefault("options", opts)
+    b.setdefault("option_overlap", ov)
+    b.setdefault("max_overlap", max(ov.values()) if ov else 0)
+    rej = mp.setdefault("rejected", [])
+    rej = [x for x in rej if not (x.get("cog") == cog and x.get("family") == family)]
+    rej.append({"cog": cog, "family": family, "why": why, "by": by,
+                "basis": b, "verdict": "reject"})
+    mp["rejected"] = rej
+    _save_map(root, mp)
+    print("已否决候选 %s × %s（剩余候选 %d，max_overlap=%s）"
+          % (cog, family, len(mp.get("candidates") or []), b.get("max_overlap")))
+
+
 def _save_map(root, mp):
     """`.landing-map.json` 的**唯一落盘入口**（R168）。
 
@@ -702,9 +866,11 @@ def _save_map(root, mp):
     而无对账——故在落盘点剔除，任何写入路径都不可能留下矛盾状态。
     """
     linked = {l.get("cog") for l in (mp.get("links") or [])}
+    _rej = {(x.get("cog"), x.get("family")) for x in (mp.get("rejected") or [])}
     before = len(mp.get("candidates") or [])
     mp["candidates"] = [c for c in (mp.get("candidates") or [])
-                        if c.get("cog") not in linked]
+                        if c.get("cog") not in linked
+                        and (c.get("cog"), c.get("family")) not in _rej]
     if before != len(mp["candidates"]):
         mp["pruned_stale"] = before - len(mp["candidates"])
     _dump(Path(root) / MAP_REL, mp)
@@ -725,6 +891,8 @@ def _cli():
     ap.add_argument("--group", action="store_true", help="按 (族,格) 归并列出候选")
     ap.add_argument("--link-group", nargs=3, metavar=("FAMILY", "CELL", "CRITERION"),
                     help="一次裁定、批量落位（CELL 形如 ORDER-CONTAIN）")
+    ap.add_argument("--reject", nargs=2, metavar=("COG", "FAMILY"),
+                    help="否决候选链接（裁定=否，从候选池剔除；R50）")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--note", default="")
     a = ap.parse_args()
@@ -760,6 +928,8 @@ def _cli():
                          ensure_ascii=False, indent=1))
     elif a.link:
         link(a.root, a.link[0], a.link[1], note=a.note)
+    elif a.reject:
+        reject(a.root, a.reject[0], a.reject[1], why=a.note)
     else:
         print(json.dumps(audit(a.root), ensure_ascii=False, indent=1))
 

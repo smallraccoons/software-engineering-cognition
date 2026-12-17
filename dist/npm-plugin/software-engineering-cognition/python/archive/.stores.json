@@ -51,6 +51,18 @@
      "guard_by",
      "method",
      "method_by"
+    ],
+    "scripts/adjudicate.py#auto_adjudge": [
+     "mech_role",
+     "infra_by",
+     "infra_name"
+    ],
+    "scripts/registry.py#add_operator": [
+     "operators"
+    ],
+    "scripts/veto.py#veto": [
+     "operators.composite",
+     "operators.composite_vetoed"
     ]
    },
    "writers_by": "R190:兑现已实现入口",
@@ -110,9 +122,13 @@
     ],
     "scripts/registry.py#set_declared_cell": [
      "entries[].cell_declared"
+    ],
+    "scripts/registry.py#add_aliases": [
+     "entries[].aliases",
+     "entries[].alias_by"
     ]
    },
-   "writers_by": "R160：族手填格声明的修正入口（须理由+留 legacy）",
+   "writers_by": "R190:兑现已实现入口",
    "baseline": true,
    "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
   },
@@ -459,7 +475,7 @@
      "rules"
     ]
    },
-   "writers_by": "R166 补申报：母规则登记的唯一入口（此前申报缺失，被 WO 计为新增无写入器）",
+   "writers_by": "R190:兑现已实现入口",
    "writers_retired": [
     {
      "writer": "scripts/registry.py#append_rule_impl",
@@ -560,9 +576,20 @@
    "writers": {
     "scripts/harvest.py#_append_entries": [
      "entries"
+    ],
+    "scripts/rule_redemption.py#redeem": [
+     "landing",
+     "status",
+     "landing_by"
+    ],
+    "scripts/law_cultivation.py#run": [
+     "landing",
+     "status",
+     "landing_by",
+     "evidence"
     ]
    },
-   "writers_by": "R166：run 与 promote 共用单点追加，两个入口不再各写一份",
+   "writers_by": "R190:兑现已实现入口",
    "baseline": true,
    "baseline_by": "R168：本轮清理后 23/23 受管且自证过的存量，反向登记为基线"
   },
@@ -835,6 +862,394 @@
    ],
    "why": "轮号碰撞豁免：是否豁免是人的判断（同一轮次块被合法续写 vs 真冲突），机器只报碰撞不代裁。故本文件人工维护、不得被程序改写；collision_scan.load_waivers 读它，豁免项单列 waived 不计入冲突数。",
    "added_at": "R239"
+  },
+  "archive/.redemption-map.json": {
+   "role": "state",
+   "fields": [
+    "families",
+    "c_keys",
+    "due",
+    "plan_tasklist"
+   ],
+   "why": "R39新增：pending-rule兑现映射（人裁定分支），state资产随项目裁定不随包分发"
+  },
+  "archive/.law-cultivation-map.json": {
+   "role": "manual",
+   "fields": [
+    "laws",
+    "min_hits"
+   ],
+   "why": "R41养律律清单：人工归纳自 references/28、44 的已正式化律，非程序产出；程序只读",
+   "writers": {},
+   "writers_by": "R190:兑现已实现入口",
+   "writers_retired": [
+    {
+     "writer": "scripts/law_cultivation.py#run",
+     "fields": [
+      "laws",
+      "min_hits"
+     ],
+     "why": "R41更正：养律执行器只读律清单(map)，不写它；map 是人工从正式律文档归纳的权威真值",
+     "by": "R161"
+    }
+   ],
+   "manual_by": "author:R41（逐条摘自 references/28-通用认知律.md 与 references/44-SKILL载荷下沉存档.md 的正式律条文，source_anchor 可核）"
+  },
+  "archive/.law-semantic-map.json": {
+   "role": "manual",
+   "fields": [
+    "signatures",
+    "relation_vocab",
+    "operator_vocab",
+    "role_vocab",
+    "required_roles",
+    "min_margin",
+    "operator_cues"
+   ],
+   "why": "R43：认知签名的权威真源，人工从正式律文档+J定义+机制族别名归纳；执行器只读，禁止程序改",
+   "manual_by": "author:R43（结构化认知对齐签名；每条强特征词锚到源文档，别名锚到机制族或实践认知原文）"
+  },
+  "archive/.coordinate-authority.json": {
+   "role": "manual",
+   "fields": [
+    "domains",
+    "role_disambiguation",
+    "relation_synonyms",
+    "operator_cues_ext",
+    "granularity_rules",
+    "limits",
+    "meta_mechanism",
+    "basis",
+    "candidate_reservation"
+   ],
+   "why": "R44 坐标口径权威真源（含 API/结构/泛词三级权重与候选律预留），人工归纳；执行器只读",
+   "manual_by": "author:R44（从 MM-07 格坐标检索、MM-06 射程声明、MM-08 判据自指体检、references/45 坐标变换表与实践认知 H-0477/H-0065/H-0402 归纳；执行器只读，禁止程序自选取舍）"
+  },
+  "archive/.law-falsifier-map.json": {
+   "role": "manual",
+   "fields": [
+    "laws",
+    "discipline",
+    "authority",
+    "manual_by"
+   ],
+   "why": "R45：律的可判否三问权威源，逐字抽自 references/28、44 的「可判否谓词」段；结构通道据此换域投影，执行器只读",
+   "manual_by": "author:R45（逐字抽取，predicate 与 derived_from 由脚本对账；不自编谓词）"
+  },
+  "archive/.meta-survey.json": {
+   "role": "derived",
+   "why_no_fields": "由 meta_survey.py 从 registry/mechanism-map/criteria-index 重算，可重建",
+   "added_at": "R48",
+   "writers": {
+    "scripts/meta_survey.py#main": [
+     "mm_families",
+     "meta_scripts",
+     "totals"
+    ]
+   },
+   "baseline": true,
+   "baseline_by": "R48"
+  },
+  "archive/.criteria-effectiveness.json": {
+   "role": "derived",
+   "why_no_fields": "由 R49 从 audit-log 现算，可重建（判据有效性簿记）",
+   "added_at": "R49",
+   "writers": {
+    "scripts/meta_survey.py#main": [
+     "hits",
+     "n_criteria",
+     "named_in_audit"
+    ]
+   },
+   "baseline": true,
+   "baseline_by": "R49"
+  },
+  "archive/.conv-ledger.jsonl": {
+   "role": "ledger",
+   "fields": [
+    "round",
+    "d",
+    "note"
+   ],
+   "why": "R273 CONV-1 收敛律的债务量序列载体（每轮 {round, d}，append-only）；d=WD debt+waived 快照",
+   "added_at": "R273",
+   "writers": {
+    "scripts/lattice.py#record": [
+     "round",
+     "d",
+     "note"
+    ]
+   }
+  },
+  "archive/.operator-candidates.json": {
+   "role": "derived",
+   "why_no_fields": "由 operator_mine.scan 从 criteria-index 重算，可重建",
+   "added_at": "R276",
+   "writers": {
+    "scripts/operator_mine.py#scan": [
+     "candidates",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.criterion-candidates.json": {
+   "role": "derived",
+   "why_no_fields": "由脚本从 criteria-index 重算，可重建",
+   "added_at": "R277",
+   "writers": {
+    "scripts/criterion_synth.py#scan": [
+     "candidates",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.cognition-ablation.json": {
+   "role": "derived",
+   "why_no_fields": "由脚本从 criteria-index 重算，可重建",
+   "added_at": "R277",
+   "writers": {
+    "scripts/cognition_ablation.py#scan": [
+     "candidates",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.joint-audit.json": {
+   "role": "derived",
+   "why_no_fields": "由 joint_audit 从 references/58 重算，可重建",
+   "added_at": "R277",
+   "writers": {
+    "scripts/joint_audit.py#scan": [
+     "rows",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.ast-op-sem.json": {
+   "role": "derived",
+   "why_no_fields": "由 ast_op_sem 从 criteria + scripts 重算",
+   "added_at": "R278",
+   "writers": {
+    "scripts/ast_op_sem.py#scan": [
+     "rows",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.cognition-graph.json": {
+   "role": "derived",
+   "why_no_fields": "由 cognition_graph 从语料重算",
+   "added_at": "R282",
+   "writers": {
+    "scripts/cognition_graph.py#scan": [
+     "nodes",
+     "edges",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.meta-distill.json": {
+   "role": "derived",
+   "why_no_fields": "由 meta_distill 从账本重算",
+   "added_at": "R282",
+   "writers": {
+    "scripts/meta_distill.py#scan": [
+     "patterns",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.meta-distill-state.json": {
+   "role": "state",
+   "why": "候选元认知的处置状态（proposed/trial/ratified/retired）——由 meta_distill.dispose 写，非派生（有状态）",
+   "added_at": "R283",
+   "writers": {
+    "scripts/meta_distill.py#dispose": [
+     "items"
+    ]
+   }
+  },
+  "archive/.dimension-map.json": {
+   "role": "derived",
+   "why_no_fields": "由 dimension_map 派生（维度=观察角度+闭环）",
+   "added_at": "R283",
+   "writers": {
+    "scripts/dimension_map.py#build": [
+     "dimensions",
+     "merge_candidates",
+     "split_candidates"
+    ]
+   }
+  },
+  "archive/.meta-domain.json": {
+   "role": "derived",
+   "why_no_fields": "由 meta_domain 从 harvest 重算",
+   "added_at": "R284",
+   "writers": {
+    "scripts/meta_domain.py#scan": [
+     "domains",
+     "candidates",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.cognition-metabolism.json": {
+   "role": "derived",
+   "why_no_fields": "由 cognition_metabolism 从 criteria-index 重算",
+   "added_at": "R284",
+   "writers": {
+    "scripts/cognition_metabolism.py#scan": [
+     "criteria",
+     "hungry",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.family-split.json": {
+   "role": "derived",
+   "why_no_fields": "由 family_split 从 mechanism-map 重算",
+   "added_at": "R285",
+   "writers": {
+    "scripts/family_split.py#scan": [
+     "families",
+     "overflow",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.self-health.json": {
+   "role": "derived",
+   "why_no_fields": "由 self_health 从各派生读数聚合",
+   "added_at": "R285",
+   "writers": {
+    "scripts/self_health.py#scan": [
+     "dims",
+     "summary",
+     "src_hash"
+    ]
+   }
+  },
+  "archive/.counter-map.json": {
+   "role": "derived",
+   "why_no_fields": "由 counter_map 从 ledger 重算",
+   "added_at": "R289",
+   "writers": {
+    "scripts/counter_map.py#scan": [
+     "pairs",
+     "round_headers",
+     "max_round"
+    ]
+   }
+  },
+  "archive/.gate-sections.json": {
+   "role": "derived",
+   "why_no_fields": "由 gate_sections 从 gate 解析",
+   "added_at": "R289",
+   "writers": {
+    "scripts/gate_sections.py#write": [
+     "funcs",
+     "sections"
+    ]
+   }
+  },
+  "archive/.remaining-work.json": {
+   "role": "derived",
+   "why_no_fields": "由 remaining_work 从三源聚合",
+   "added_at": "R289",
+   "writers": {
+    "scripts/remaining_work.py#write": [
+     "items",
+     "n",
+     "by_source"
+    ]
+   }
+  },
+  "archive/.scale-waivers.json": {
+   "role": "derived",
+   "why_no_fields": "规模红线 XFAIL 白名单（有进有出）",
+   "added_at": "R290",
+   "writers": {
+    "scripts/scale_redline.py#write": [
+     "waivers"
+    ]
+   }
+  },
+  "archive/.dep-observe.json": {
+   "role": "derived",
+   "why_no_fields": "由 dep_observe 经 audit hook 观测",
+   "added_at": "R290",
+   "writers": {
+    "scripts/dep_observe.py#scan": [
+     "criteria",
+     "n"
+    ]
+   }
+  },
+  "archive/.remaining-work-status.json": {
+   "role": "manual",
+   "why_no_fields": "剩余工作状态覆盖（人工/assistant 改 status，走这份而非手改 body）",
+   "added_at": "R290",
+   "manual_by": "assistant (R290)"
+  },
+  "archive/.obs-disposition.json": {
+   "role": "derived",
+   "why_no_fields": "观测处置册（观测→处置→消解）",
+   "added_at": "R292",
+   "writers": {
+    "scripts/obs_disposition.py#write": [
+     "entries"
+    ]
+   }
+  },
+  "archive/.dsh-status.json": {
+   "role": "manual",
+   "why_no_fields": "R295 DSH 使用现状收集（人工观测）",
+   "added_at": "R295",
+   "manual_by": "assistant (R295)"
+  },
+  "archive/.round-closure-class.json": {
+   "role": "manual",
+   "why_no_fields": "R299 八轮缺步分类清单（观测）",
+   "added_at": "R299",
+   "manual_by": "assistant (R299)"
+  },
+  "archive/.family-cap-review.json": {
+   "role": "manual",
+   "why_no_fields": "R300 FAMILY_CAP 制度审视结论（观测）",
+   "added_at": "R300",
+   "manual_by": "assistant (R300)"
+  },
+  "archive/.threshold-basis.json": {
+   "role": "derived",
+   "why_no_fields": "R301 阈值依据体检产物",
+   "added_at": "R301",
+   "writers": {
+    "scripts/cognition_gate.py#check_threshold_basis": [
+     "x"
+    ]
+   }
+  },
+  "archive/.error-traverse.json": {
+   "role": "derived",
+   "why_no_fields": "R302 错误类型遍历产物",
+   "added_at": "R302",
+   "writers": {
+    "scripts/error_traverse.py#main": [
+     "x"
+    ]
+   }
+  },
+  "archive/.error-traverse-disposition.json": {
+   "role": "manual",
+   "why_no_fields": "R303 错误类型生命周期处置登记（waive owner/due/action）",
+   "added_at": "R303",
+   "manual_by": "assistant (R303)"
+  },
+  "archive/.user-actions.json": {
+   "role": "manual",
+   "why_no_fields": "R303 用户待办/待裁账本（留给你的）",
+   "added_at": "R303",
+   "manual_by": "assistant (R303)"
   }
  }
 }

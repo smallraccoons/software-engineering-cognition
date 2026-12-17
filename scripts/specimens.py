@@ -256,13 +256,195 @@ def src_hash(root):
         return "nocache-" + uuid.uuid4().hex
 
 
-def write_state(root, results):
+def _impl_per_file(root):
+    """per-file impl hash（R288 增量依据）。拿不到返回 None（fail-closed：退全量）。"""
+    try:
+        import verdict as _vd
+        return _vd.impl_hash_per_file(root or ENG)
+    except Exception:
+        return None
+
+
+def changed_files(root, prev_per_file):
+    """与上轮 per-file 快照 diff → changed rel 集合（取不到返回 None = 全量）。"""
+    now = _impl_per_file(root)
+    if now is None or not prev_per_file:
+        return None
+    return {rel for rel in (set(now) | set(prev_per_file))
+            if now.get(rel) != prev_per_file.get(rel)}
+
+
+_DEP_CACHE = {}
+
+
+def _func_span(t, name):
+    """在源码 t 里找函数 name 的 (start,end) 行区间（按 ^def 切段，粗切但够用）。"""
+    import re as _re
+    m = _re.search(r"^def\s+" + _re.escape(name) + r"\s*\(", t, _re.M)
+    if not m:
+        return None
+    rest = t[m.start():]
+    nm = _re.search(r"^def\s+", rest[1:], _re.M)
+    return (m.start(), m.start() + (1 + nm.start()) if nm else len(t))
+
+
+def _crit_dep_closure(root, crit):
+    """R289 判据 → 依赖文件集（**函数级**依赖，取代 R288 的 import 一层/文件级闭包）。
+
+    第一性：判据的行为由它**函数体内**引用的模块/函数决定。R288 只扫了一层 import
+    且是文件级 → 过宽（文件→文件闭包把 gate 顶层挂的 74 个模块全算进去）或过窄。
+    函数级做法：判据名 → 定义函数体 → 体内 `import X`/`from X` 与调用的模块路径
+    （`X.fn(`）→ 加入 scripts/X.py；再对体内调用的本地函数（同文件 `def`）递归一层。
+    判据样本只对「它真正用到的文件」变化敏感；其余沿用上轮（不重跑）。
+    """
+    key = str(root)
+    if key not in _DEP_CACHE:
+        _DEP_CACHE[key] = {"defs": _def_index(root),
+                           "files": {}, "texts": {}}
+    data = _DEP_CACHE[key]
+    data["files"] = {f.stem: f.name for f in (Path(root) / "scripts").glob("*.py")
+                     if ".bak" not in f.name and not f.name.startswith("_")}
+    # 1) 定位 criterion 的定义文件
+    if crit and "#" in crit:
+        frel = crit.split("#")[0]
+        fn = crit.split("#")[-1]
+        mod = Path(frel).name
+        mod = mod[:-3] if mod.endswith(".py") else mod
+        return _dep_from_func(root, mod, fn, data) or {"scripts/" + frel}
+    mods = data["defs"].get(crit) or []
+    out = set()
+    for m in mods:
+        out |= _dep_from_func(root, m, crit, data) or set()
+    return out
+
+
+def _dep_from_func(root, mod, fn, data, seen=None):
+    """判据函数体 → 依赖文件集（函数体 import + 调用模块 + 本地函数递归一层）。"""
+    import re as _re
+    seen = seen or set()
+    if (mod, fn) in seen:
+        return set()
+    seen.add((mod, fn))
+    tf = data["texts"].get(mod)
+    if tf is None:
+        p = Path(root) / "scripts" / (mod + ".py")
+        try:
+            tf = p.read_text(encoding="utf-8", errors="ignore") if p.is_file() else ""
+        except OSError:
+            tf = ""
+        data["texts"][mod] = tf
+    sp = _func_span(tf, fn)
+    if not sp:
+        return set()
+    body = tf[sp[0]:sp[1]]
+    deps = {"scripts/" + mod + ".py"}
+    # 2) 函数体内的 import / from-import
+    for mm in _re.finditer(r"^\s*(?:import\s+([A-Za-z_][A-Za-z0-9_]*)|from\s+([A-Za-z_][A-Za-z0-9_]*)\s+import)", body, _re.M):
+        m = mm.group(1) or mm.group(2)
+        if m in data["files"]:
+            deps.add("scripts/" + data["files"][m])
+    # 2b) 函数体内的**数据依赖**：读写 archive/*.json（如 `_j("archive/.criteria-index.json")`、
+    #     Path(...) / "archive" / ".stores.json"）——判据的裁定也取决于它读的数据文件。
+    #     R289：漏了这类依赖 → 改了 criteria-index 判据行为却"未命中文件集"→ 不重跑假绿。
+    for mm in _re.finditer(r"([A-Za-z0-9_./-]+\.(?:json|md))", body):
+        rel = mm.group(1)
+        if rel.startswith("archive/") or rel.startswith("references/") or rel.startswith("scripts/"):
+            deps.add(rel)
+        elif "/" not in rel and rel.endswith(".json"):
+            deps.add("archive/" + rel)
+    # 3) 函数体内对本地函数的调用（同文件 def）→ 递归一层（防漏：判据常调 helper）
+    for mm in _re.finditer(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(", body):
+        nxt = mm.group(1)
+        if nxt == fn:
+            continue
+        if nxt in (data["defs"].get(nxt) or []):
+            pass
+        for m2 in (data["defs"].get(nxt) or []):
+            if m2 == mod:
+                deps |= _dep_from_func(root, mod, nxt, data, seen)
+    return deps
+
+
+def _def_index(root):
+    """判据名 → 定义它的模块 stem（多个则全取）。"""
+    import re as _re
+    out = {}
+    try:
+        d = Path(root) / "scripts"
+        for f in sorted(d.glob("*.py")):
+            try:
+                t = f.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            for mm in _re.finditer(r"^def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(", t, _re.M):
+                out.setdefault(mm.group(1), []).append(f.stem)
+    except Exception:
+        pass
+    return out
+
+
+def _criterion_files(root, crit):
+    """兼容旧接口：返回判据依赖文件闭包（R289 起 = 传递闭包）。"""
+    try:
+        return _crit_dep_closure(root, crit)
+    except Exception:
+        return set()
+
+
+def _criterion_file(root, crit):
+    """兼容旧接口：返回定义文件（非空时取集合中第一个）。"""
+    fs = _criterion_files(root, crit)
+    return sorted(fs)[0] if fs else None
+
+
+def _runtime_reads(root, crit):
+    """R290：判据的**运行时数据依赖**（dep_observe 观测到的 open 路径）——补静态正则的漏。
+
+    静态 `_criterion_files` 用正则抓函数体字面量；动态拼路径（BASE/"x.json"）会漏。
+    dep_observe 用 audit hook 实际观测判据读了哪些 archive/*.json、scripts/*.py；
+    这里读 archive/.dep-observe.json 的 reads 并入依赖集（对账实测：check_spaces 静态
+    2 文件/运行时 8 文件，漏 6）。缺该文件 → 返回空（不阻断）。
+    """
+    try:
+        import json as _j
+        d = _j.loads((Path(root) / "archive" / ".dep-observe.json").read_text(encoding="utf-8"))
+        for x in d.get("criteria") or []:
+            if x.get("criterion") == crit:
+                return set(x.get("reads") or [])
+    except Exception:
+        pass
+    return set()
+
+
+def affected_samples(root, reg, changed):
+    """受影响样本集：样本 criterion 的定义文件在 changed 中，或 criterion=='*'（全局）。
+
+    changed 为 None/空 → 返回全部样本（全量）。返回 (ids, is_full)。
+    R290：依赖集 = 静态（函数级：import∪数据字面量∪helper）+ 运行时（dep_observe 实读）。
+    """
+    todo = [sp for sp in (reg.get("specimens") or []) if not sp.get("retired")]
+    if not changed:
+        return [sp["id"] for sp in todo], True
+    aff = []
+    for sp in todo:
+        c = sp.get("criterion") or "*"
+        fs = _criterion_files(root, c) | _runtime_reads(root, c)
+        if c == "*" or (fs & set(changed)):
+            aff.append(sp["id"])
+    return aff, False
+
+
+def write_state(root, results, per_file=None, incremental=None):
     st = {"at": __import__("time").strftime("%Y-%m-%dT%H:%M:%S"),
           "src_hash": src_hash(root),
           "total": len(results),
           "passed": sum(1 for r in results if r["ok"]),
           "failed": [r["id"] for r in results if not r["ok"]],
           "ids": [r["id"] for r in results]}
+    if per_file is not None:
+        st["per_file"] = per_file
+    if incremental is not None:
+        st["incremental"] = incremental
     json.dump(st, io.open(os.path.join(root, STATE), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     return st
@@ -380,12 +562,9 @@ def dump_failure(sid, payload):
         pass          # 取证失败不得改变裁定（裁定已由 judge 作出）
 
 
-def run(root, only=None):
-    reg = load_reg(root)
+def _idempotent_block(root):
+    """幂等校验 + 时间基线（time.time 在函数体，不在条件分支：满足时间依赖判据）。"""
     results = []
-    # --- 幂等：同一输入跑两遍，裁定须逐字相同（L3 另一半） ---
-    # R167：这第一跑同时充当**时间基线**。冷跑成本随环境变化（新副本 13 MB、
-    # 磁盘/杀软首扫、并发 I/O），样本预算按它缩放；并把基线写进结果，供人核。
     tmp0, t0 = _copy_tree(root)
     try:
         _t = time.time()
@@ -402,21 +581,43 @@ def run(root, only=None):
                                % (base, budget, BUDGET_FLOOR, BUDGET_RATIO)})
     finally:
         shutil.rmtree(tmp0, ignore_errors=True)
+    return results, budget
+
+
+def run(root, only=None, skip_idem=False):
+    reg = load_reg(root)
+    results = []
+    budget = BUDGET_FLOOR   # R288：skip_idem 时不跑幂等块（budget 在其内赋值）→ 给默认值，否则 NameError
+    # --- 幂等：同一输入跑两遍，裁定须逐字相同（L3 另一半） ---
+    # R167：这第一跑同时充当**时间基线**。冷跑成本随环境变化（新副本 13 MB、
+    # 磁盘/杀软首扫、并发 I/O），样本预算按它缩放；并把基线写进结果，供人核。
+    if not skip_idem:
+        _r, budget = _idempotent_block(root)
+        results.extend(_r)
 
     retired = 0
+    # R283：默认并行（按核数，上限 8）——此前默认 1=串行，26 样本 × 22s 门禁 ≈ 10min + 复制。
+    # 样本各用独立副本树（_copy_tree）→ 线程安全；ex.map 保序（结果顺序不变）。
+    # 可用 SPECIMENS_JOBS=1 强制串行（确定性优先时）。
+    _jn = os.environ.get("SPECIMENS_JOBS")
+    if _jn:
+        jobs = int(_jn)
+    else:
+        try:
+            jobs = min(8, max(1, (os.cpu_count() or 2) - 1))
+        except Exception:
+            jobs = 1
+    todo = []
     for sp in reg.get("specimens", []):
         if only and sp["id"] not in only:
             continue
-        # R162：退役样本不计入"通过"也不计入"失败"，但**计数可见**（退役≠删除，
-        # 分母要留着）。退役前提是「样本的前提物理不成立」，须写明可核原因。
-        # 首个退役：SP-L2-DUAL——其判据 `cogledger` 的 L2 输入是
-        # `~/.workbuddy/skills/bid-tech-proposal/references/escalation-ledger.json`，
-        # 即**另一台文件系统上的另一个 skill**，与 root 无关；副本树里注入任何文件
-        # 都不可能被读到，样本永不可能命中。这不是"判据抓不到缺陷"，是判据的
-        # 输入不在被审计的树内（宿主耦合），须先解耦才谈得上回归。
         if sp.get("retired"):
             retired += 1
             continue
+        todo.append(sp)
+
+    def _one(sp):
+        """跑一个样本（独立副本树，线程/进程安全）。失败落现场、异常不吞。"""
         tmp, tree = _copy_tree(root)
         try:
             notes = []
@@ -425,38 +626,36 @@ def run(root, only=None):
                 notes.append(apply_mutation(tree, m2))
             rc, out, matrix, tnote = run_gate_retry(tree, budget)
             ok, why = judge(rc, out, sp["expect"], matrix)
-            results.append({"id": sp["id"], "criterion": sp.get("criterion"),
-                            "from": sp.get("from"), "ok": ok,
-                            "why": why + tnote + " | " + "；".join(notes)})
             if not ok:
-                # R164：失败现场必须落盘。此前执行器只留一行 why，于是"全量里偶发失败、
-                # 单跑复现不了"这一类问题只能靠猜（本轮实测 4 次全量中 1–2 次出现，
-                # SP-SC-FAKECOVER / SP-FAILCLOSED 报 `命中 / exit=0`——期望项被报出来了
-                # 却没升级为 ERROR）。没有现场，就没有复现，也就没有修复。
                 dump_failure(sp["id"], {"rc": rc, "expect": sp.get("expect"),
                                         "why": why, "notes": notes,
                                         "matrix": matrix, "blob": out[-6000:]})
+            return {"id": sp["id"], "criterion": sp.get("criterion"),
+                    "from": sp.get("from"), "ok": ok,
+                    "why": why + tnote + " | " + "；".join(notes)}
         except Exception as e:
-            # R167：异常报告的**截断方向**错过判决依据。`str(TimeoutExpired)` 以
-            # `Command '[...python.exe...'` 开头、真正原因（timed out after 180 s）
-            # 在末尾；`[:90]` 恒定把原因裁掉，7 条失败只剩同一句"样本执行异常"，
-            # 判不了是超时、崩溃还是返回码不可断言。规则：**取尾不取头**（前缀恒同，
-            # 尾部才承载差异），且异常路径同样落现场（否则无复现，无从修复）。
             _sm = " ".join(str(e).split())
-            results.append({"id": sp["id"], "criterion": sp.get("criterion"), "ok": False,
-                            "why": "样本执行异常 %s：%s"
-                                   % (type(e).__name__,
-                                      _sm if len(_sm) <= 200 else "…" + _sm[-200:])})
             try:
                 import traceback as _tb
                 dump_failure(sp["id"], {"exc": type(e).__name__, "msg": str(e),
-                                        "traceback": _tb.format_exc()[-4000:],
-                                        "inject": [dict(m) for m in sp["inject"]],
-                                        "notes": notes})
+                                        "traceback": _tb.format_exc()[-4000:]})
             except Exception:
-                pass      # 取证失败不得改变裁定（此处裁定已定：异常即失败）
+                pass
+            return {"id": sp["id"], "criterion": sp.get("criterion"), "ok": False,
+                    "why": "样本执行异常 %s：%s" % (type(e).__name__,
+                            _sm if len(_sm) <= 200 else "…" + _sm[-200:])}
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+    if jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=jobs) as ex:
+            for r in ex.map(_one, todo):
+                results.append(r)
+    else:
+        for sp in todo:
+            results.append(_one(sp))
+
     return results
 
 
@@ -470,6 +669,10 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--incremental", action="store_true",
+                    help="R288 增量：按 per-file impl diff 只重跑受影响样本，其余沿用上轮裁定")
+    ap.add_argument("--force-full", action="store_true",
+                    help="强制全量（忽略增量）")
     a = ap.parse_args()
     reg = load_reg(a.root)
     if a.register:
@@ -485,9 +688,60 @@ def main():
                   % (sp["id"], sp.get("criterion"), sp["expect"].get("guard"),
                      sp.get("from", "")))
         return 0
-    res = run(a.root, a.only)
+    inc_mode = None
+    if a.incremental and not a.only and not a.force_full:
+        # R288 增量：读上轮 per_file 快照 → diff → 只跑受影响样本，其余沿用上轮结果
+        prev = {}
+        try:
+            prev = json.load(io.open(os.path.join(a.root, STATE), encoding="utf-8")).get("per_file") or {}
+        except Exception:
+            prev = {}
+        ch = changed_files(a.root, prev)
+        aff, is_full = affected_samples(a.root, reg, ch)
+        inc_mode = {"used": True, "full": is_full,
+                    "changed": sorted(ch) if ch is not None else None,
+                    "affected": aff, "n_affected": len(aff)}
+        if prev and (ch == set() or not aff):
+            # R288：changed 为空 或 changed 不命中任何样本的 criterion → 全部沿用上轮，**不重跑**
+            # （例：改 port_audit.py 无人依赖 → aff=0；之前这走 full 白跑全量）
+            inc_mode = {"used": True, "full": False, "reason": "无变化：全部沿用上轮",
+                        "changed": [], "affected": [], "n_affected": 0}
+            prev_ids = []
+            try:
+                st_prev = json.load(io.open(os.path.join(a.root, STATE), encoding="utf-8"))
+                prev_ids = st_prev.get("ids") or []
+                prev_failed = set(st_prev.get("failed") or [])
+            except Exception:
+                prev_ids, prev_failed = [], set()
+            res = [{"id": pid, "ok": (pid not in prev_failed),
+                    "why": "沿用上轮裁定（判据实现未变）"} for pid in prev_ids]
+        elif is_full or not prev:
+            inc_mode = {"used": True, "full": True, "reason": "prev 为空或全部受影响",
+                        "changed": sorted(ch) if ch is not None else None}
+            res = run(a.root, None)
+        else:
+            # 只跑受影响样本（skip_idem：幂等/时间基线全量已做，不重复两次全门禁）
+            res = run(a.root, aff, skip_idem=True)
+            # 沿用上轮结果（受影响样本用新结果覆盖）
+            new_by_id = {r.get("id"): r for r in res}
+            prev_results = []
+            try:
+                st_prev = json.load(io.open(os.path.join(a.root, STATE), encoding="utf-8"))
+                prev_ids = st_prev.get("ids") or []
+                prev_failed = set(st_prev.get("failed") or [])
+                for pid in prev_ids:
+                    if pid in new_by_id:
+                        continue   # 受影响样本用新结果
+                    prev_results.append({"id": pid, "ok": (pid not in prev_failed),
+                                         "why": "沿用上轮裁定（本判据文件未变）"})
+            except Exception:
+                prev_results = []
+            # 合并：受影响样本 + 沿用样本
+            res = res + prev_results
+    else:
+        res = run(a.root, a.only)
     if not a.only:
-        write_state(a.root, res)          # 状态落盘：门禁据此判"齐备 + 新鲜"
+        write_state(a.root, res, per_file=_impl_per_file(a.root), incremental=inc_mode)  # 状态落盘：门禁据此判"齐备 + 新鲜"
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:

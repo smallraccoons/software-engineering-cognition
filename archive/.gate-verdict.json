@@ -1,47 +1,281 @@
 {
-  "source_hash": "763c3246039db641ed2a105f4fc4269b0912bb035291dc769a0f01b31db5ce53",
-  "n_sources": 202,
-  "status": "FAIL",
-  "at": "2026-12-15 10:38:40",
-  "exit_code": 1,
-  "n_err": 1,
-  "n_warn": 2,
-  "n_matrix": 126,
-  "elapsed_ms": 43664,
-  "errs": [
-    {
-      "h": "f633f0db4571",
-      "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
-      "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装"
-    }
-  ],
+  "source_hash": "96389385340763d162668782788a0e3fe498f47c37e451cecccb684d1954d032",
+  "n_sources": 230,
+  "status": "PASS",
+  "at": "2026-12-17 13:23:45",
+  "exit_code": 0,
+  "n_err": 0,
+  "n_warn": 26,
+  "n_matrix": 144,
+  "elapsed_ms": 86930,
+  "errs": [],
   "warns": [
     {
-      "h": "41549dcf4248",
-      "k": "MM：# 条机制条目无任何真值 case 验证（MM-# MM-#）——自称可召回，未经实测",
-      "m": "MM：2 条机制条目无任何真值 case 验证（MM-15, MM-16）——自称可召回，未经实测"
+      "h": "fd13f6903e18",
+      "k": "MM：# 条机制条目无任何真值 case 验证（MM-#）——自称可召回，未经实测",
+      "m": "MM：1 条机制条目无任何真值 case 验证（MM-19）——自称可召回，未经实测"
     },
     {
-      "h": "c9e01a4270ba",
+      "h": "865f5c05b23d",
+      "k": "WO 未声明角色 # 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
+      "m": "WO 未声明角色 3 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
+    },
+    {
+      "h": "1d0fec928703",
+      "k": "ML 跨格族 生成器派生：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
+      "m": "ML 跨格族 生成器派生：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
+    },
+    {
+      "h": "982492382cc5",
+      "k": "ML 跨格族 全集对账：手填 LEDGER×COVER 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
+      "m": "ML 跨格族 全集对账：手填 LEDGER×COVER 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
+    },
+    {
+      "h": "d7ace185aea8",
+      "k": "MA 判据 check_joint_reviews 同时被 # 个族收录（全集对账, 补正覆盖）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+      "m": "MA 判据 check_joint_reviews 同时被 2 个族收录（全集对账, 补正覆盖）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+    },
+    {
+      "h": "a462fb00df74",
+      "k": "MA 判据 cogledger.py#check_layers 同时被 # 个族收录（射程声明, 全集对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+      "m": "MA 判据 cogledger.py#check_layers 同时被 2 个族收录（射程声明, 全集对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+    },
+    {
+      "h": "50fcaf0b796c",
+      "k": "MA 判据 check_capacity_governance 同时被 # 个族收录（冷热分层, 守恒对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+      "m": "MA 判据 check_capacity_governance 同时被 2 个族收录（冷热分层, 守恒对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+    },
+    {
+      "h": "5122d3dc507d",
+      "k": "MA 判据 check_generated_block 同时被 # 个族收录（生成器派生, 双表征互证）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+      "m": "MA 判据 check_generated_block 同时被 2 个族收录（生成器派生, 双表征互证）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+    },
+    {
+      "h": "c7ee2060a2d9",
+      "k": "MA 判据 check_landing_link 同时被 # 个族收录（软引用解耦, 消费守卫）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+      "m": "MA 判据 check_landing_link 同时被 2 个族收录（软引用解耦, 消费守卫）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+    },
+    {
+      "h": "60f7ded1c5a2",
+      "k": "MA 判据 check_reduce_audit 同时被 # 个族收录（冷热分层, 守恒对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+      "m": "MA 判据 check_reduce_audit 同时被 2 个族收录（冷热分层, 守恒对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+    },
+    {
+      "h": "fd2fc6afa5fb",
+      "k": "元机制普查地图过期：须 python scripts/meta_survey.py --write",
+      "m": "元机制普查地图过期：须 python scripts/meta_survey.py --write"
+    },
+    {
+      "h": "96cd46c2410f",
       "k": "容量治理台账落后当前轮 # 轮（台账 R# / 当前 R#）——控制器未按轮运行",
-      "m": "容量治理台账落后当前轮 12 轮（台账 R254 / 当前 R266）——控制器未按轮运行"
+      "m": "容量治理台账落后当前轮 12 轮（台账 R299 / 当前 R311）——控制器未按轮运行"
+    },
+    {
+      "h": "2fbab75f46a2",
+      "k": "维度地图：载体共用 → 归并候选 物理结构↔语义(scripts/ast_op_sem.py)",
+      "m": "维度地图：载体共用 → 归并候选 物理结构↔语义(scripts/ast_op_sem.py)"
+    },
+    {
+      "h": "31ccf28efa9a",
+      "k": "维度地图：读数多量 → 分化候选 物理结构、定义",
+      "m": "维度地图：读数多量 → 分化候选 物理结构、定义"
+    },
+    {
+      "h": "533e8f5c7fe5",
+      "k": "元认知产出不均匀：# 个有语料的域无候选（bidding:#）",
+      "m": "元认知产出不均匀：1 个有语料的域无候选（bidding:1）"
+    },
+    {
+      "h": "576554daf366",
+      "k": "规模红线：# 文件超软线 # 无白名单（scripts/budget_governor.py）",
+      "m": "规模红线：1 文件超软线 1000 无白名单（scripts/budget_governor.py）"
+    },
+    {
+      "h": "3aaa098a4ff9",
+      "k": "规模红线：# 白名单文件行数较登记只增不减（cognition_gate.py+# harvest.py+# write_points.py+#）——进度条未走",
+      "m": "规模红线：3 白名单文件行数较登记只增不减（cognition_gate.py+510, harvest.py+82, write_points.py+6）——进度条未走"
+    },
+    {
+      "h": "bd2a369001f5",
+      "k": "四步闭环：近 # 轮中 # 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，不算缺步；仅报数）：R# R# R# R# R# R# R# R#",
+      "m": "四步闭环：近 20 轮中 11 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，不算缺步；仅报数）：R294, R295, R296, R297, R299, R304, R307, R308"
+    },
+    {
+      "h": "e7b0755ba13f",
+      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
+      "m": "四步闭环：R308 无任何「补正回流产生层」R 条（真缺步）"
+    },
+    {
+      "h": "19226b3e52cf",
+      "k": "后靠（JR 未收敛未进 remaining）：# 条 — 余数台账 # 项非阻塞；npm 重建与 git 提交终态以交付块为准；语义级越界（意图交叉）在 isolation_scan token 口径外，再现须复议 RUL-#; 余数台账 ",
+      "m": "后靠（JR 未收敛未进 remaining）：2 条 — 余数台账 7 项非阻塞；npm 重建与 git 提交终态以交付块为准；语义级越界（意图交叉）在 isolation_scan token 口径外，再现须复议 RUL-022; 余数台账 6 项非阻塞；"
+    },
+    {
+      "h": "c1697e7db61e",
+      "k": "阈值依据：#/# 阈值真拍数（无绑定依据文本）——如 bootstrap.py.FRESH_MAX_DAYS, cell_synth.py.MIN_N, cell_synth.py.TOP_TERMS, cognition_gate.py.",
+      "m": "阈值依据：31/49 阈值真拍数（无绑定依据文本）——如 bootstrap.py.FRESH_MAX_DAYS, cell_synth.py.MIN_N, cell_synth.py.TOP_TERMS, cognition_gate.py.PREBUDGET_HEADROOM_PCT"
+    },
+    {
+      "h": "f46b61e430e1",
+      "k": "用户待办（留给你的）# 条未处置：是否把 FAMILY_CAP『计数># 判红』降为 WARN 观测、判红换可机检对象（family; method 缺 # 卡 family-cell-map pending_ratify——是否给一; 无",
+      "m": "用户待办（留给你的）4 条未处置：是否把 FAMILY_CAP『计数>12 判红』降为 WARN 观测、判红换可机检对象（family; method 缺 48 卡 family-cell-map pending_ratify——是否给一; 无依据阈值是否逐个补依据（或继续 waive）——R305 现数三档：阈值共 "
+    },
+    {
+      "h": "9da86480af1d",
+      "k": "四元组 J.Phi 部分落地：property_classes.classes: covered # / partial # / missing #（有 missing ⇒ 该空间性质类不完备）",
+      "m": "四元组 J.Phi 部分落地：property_classes.classes: covered 3 / partial 0 / missing 1（有 missing ⇒ 该空间性质类不完备）"
+    },
+    {
+      "h": "3bb6f099c17c",
+      "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
+      "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
+    },
+    {
+      "h": "82cbad66fc55",
+      "k": "裁定空转：RUL-#（obj=archive.capacity.policy_soft_trigger）当前无对应触发——阈值已失效或对象写错，须复判",
+      "m": "裁定空转：RUL-021（obj=archive.capacity.policy_soft_trigger）当前无对应触发——阈值已失效或对象写错，须复判"
+    },
+    {
+      "h": "97cb485aded1",
+      "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
+      "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
     }
   ],
   "prev": {
-    "source_hash": "763c3246039db641ed2a105f4fc4269b0912bb035291dc769a0f01b31db5ce53",
-    "status": "FAIL",
-    "at": "2026-12-15 10:35:13",
-    "n_warn": 2,
+    "source_hash": "96389385340763d162668782788a0e3fe498f47c37e451cecccb684d1954d032",
+    "status": "PASS",
+    "at": "2026-12-17 13:22:05",
+    "n_warn": 26,
     "warns": [
       {
-        "h": "41549dcf4248",
-        "k": "MM：# 条机制条目无任何真值 case 验证（MM-# MM-#）——自称可召回，未经实测",
-        "m": "MM：2 条机制条目无任何真值 case 验证（MM-15, MM-16）——自称可召回，未经实测"
+        "h": "fd13f6903e18",
+        "k": "MM：# 条机制条目无任何真值 case 验证（MM-#）——自称可召回，未经实测",
+        "m": "MM：1 条机制条目无任何真值 case 验证（MM-19）——自称可召回，未经实测"
       },
       {
-        "h": "c9e01a4270ba",
+        "h": "865f5c05b23d",
+        "k": "WO 未声明角色 # 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
+        "m": "WO 未声明角色 3 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
+      },
+      {
+        "h": "1d0fec928703",
+        "k": "ML 跨格族 生成器派生：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
+        "m": "ML 跨格族 生成器派生：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
+      },
+      {
+        "h": "982492382cc5",
+        "k": "ML 跨格族 全集对账：手填 LEDGER×COVER 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
+        "m": "ML 跨格族 全集对账：手填 LEDGER×COVER 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
+      },
+      {
+        "h": "d7ace185aea8",
+        "k": "MA 判据 check_joint_reviews 同时被 # 个族收录（全集对账, 补正覆盖）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+        "m": "MA 判据 check_joint_reviews 同时被 2 个族收录（全集对账, 补正覆盖）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+      },
+      {
+        "h": "a462fb00df74",
+        "k": "MA 判据 cogledger.py#check_layers 同时被 # 个族收录（射程声明, 全集对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+        "m": "MA 判据 cogledger.py#check_layers 同时被 2 个族收录（射程声明, 全集对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+      },
+      {
+        "h": "50fcaf0b796c",
+        "k": "MA 判据 check_capacity_governance 同时被 # 个族收录（冷热分层, 守恒对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+        "m": "MA 判据 check_capacity_governance 同时被 2 个族收录（冷热分层, 守恒对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+      },
+      {
+        "h": "5122d3dc507d",
+        "k": "MA 判据 check_generated_block 同时被 # 个族收录（生成器派生, 双表征互证）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+        "m": "MA 判据 check_generated_block 同时被 2 个族收录（生成器派生, 双表征互证）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+      },
+      {
+        "h": "c7ee2060a2d9",
+        "k": "MA 判据 check_landing_link 同时被 # 个族收录（软引用解耦, 消费守卫）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+        "m": "MA 判据 check_landing_link 同时被 2 个族收录（软引用解耦, 消费守卫）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+      },
+      {
+        "h": "60f7ded1c5a2",
+        "k": "MA 判据 check_reduce_audit 同时被 # 个族收录（冷热分层, 守恒对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）",
+        "m": "MA 判据 check_reduce_audit 同时被 2 个族收录（冷热分层, 守恒对账）——多归属是族划分不清的指纹：要么判据做了两件事（该拆），要么两族是同一机制的两种说法（该并）"
+      },
+      {
+        "h": "fd2fc6afa5fb",
+        "k": "元机制普查地图过期：须 python scripts/meta_survey.py --write",
+        "m": "元机制普查地图过期：须 python scripts/meta_survey.py --write"
+      },
+      {
+        "h": "96cd46c2410f",
         "k": "容量治理台账落后当前轮 # 轮（台账 R# / 当前 R#）——控制器未按轮运行",
-        "m": "容量治理台账落后当前轮 12 轮（台账 R254 / 当前 R266）——控制器未按轮运行"
+        "m": "容量治理台账落后当前轮 12 轮（台账 R299 / 当前 R311）——控制器未按轮运行"
+      },
+      {
+        "h": "2fbab75f46a2",
+        "k": "维度地图：载体共用 → 归并候选 物理结构↔语义(scripts/ast_op_sem.py)",
+        "m": "维度地图：载体共用 → 归并候选 物理结构↔语义(scripts/ast_op_sem.py)"
+      },
+      {
+        "h": "31ccf28efa9a",
+        "k": "维度地图：读数多量 → 分化候选 物理结构、定义",
+        "m": "维度地图：读数多量 → 分化候选 物理结构、定义"
+      },
+      {
+        "h": "533e8f5c7fe5",
+        "k": "元认知产出不均匀：# 个有语料的域无候选（bidding:#）",
+        "m": "元认知产出不均匀：1 个有语料的域无候选（bidding:1）"
+      },
+      {
+        "h": "576554daf366",
+        "k": "规模红线：# 文件超软线 # 无白名单（scripts/budget_governor.py）",
+        "m": "规模红线：1 文件超软线 1000 无白名单（scripts/budget_governor.py）"
+      },
+      {
+        "h": "3aaa098a4ff9",
+        "k": "规模红线：# 白名单文件行数较登记只增不减（cognition_gate.py+# harvest.py+# write_points.py+#）——进度条未走",
+        "m": "规模红线：3 白名单文件行数较登记只增不减（cognition_gate.py+510, harvest.py+82, write_points.py+6）——进度条未走"
+      },
+      {
+        "h": "bd2a369001f5",
+        "k": "四步闭环：近 # 轮中 # 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，不算缺步；仅报数）：R# R# R# R# R# R# R# R#",
+        "m": "四步闭环：近 20 轮中 11 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，不算缺步；仅报数）：R294, R295, R296, R297, R299, R304, R307, R308"
+      },
+      {
+        "h": "e7b0755ba13f",
+        "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
+        "m": "四步闭环：R308 无任何「补正回流产生层」R 条（真缺步）"
+      },
+      {
+        "h": "19226b3e52cf",
+        "k": "后靠（JR 未收敛未进 remaining）：# 条 — 余数台账 # 项非阻塞；npm 重建与 git 提交终态以交付块为准；语义级越界（意图交叉）在 isolation_scan token 口径外，再现须复议 RUL-#; 余数台账 ",
+        "m": "后靠（JR 未收敛未进 remaining）：2 条 — 余数台账 7 项非阻塞；npm 重建与 git 提交终态以交付块为准；语义级越界（意图交叉）在 isolation_scan token 口径外，再现须复议 RUL-022; 余数台账 6 项非阻塞；"
+      },
+      {
+        "h": "c1697e7db61e",
+        "k": "阈值依据：#/# 阈值真拍数（无绑定依据文本）——如 bootstrap.py.FRESH_MAX_DAYS, cell_synth.py.MIN_N, cell_synth.py.TOP_TERMS, cognition_gate.py.",
+        "m": "阈值依据：31/49 阈值真拍数（无绑定依据文本）——如 bootstrap.py.FRESH_MAX_DAYS, cell_synth.py.MIN_N, cell_synth.py.TOP_TERMS, cognition_gate.py.PREBUDGET_HEADROOM_PCT"
+      },
+      {
+        "h": "f46b61e430e1",
+        "k": "用户待办（留给你的）# 条未处置：是否把 FAMILY_CAP『计数># 判红』降为 WARN 观测、判红换可机检对象（family; method 缺 # 卡 family-cell-map pending_ratify——是否给一; 无",
+        "m": "用户待办（留给你的）4 条未处置：是否把 FAMILY_CAP『计数>12 判红』降为 WARN 观测、判红换可机检对象（family; method 缺 48 卡 family-cell-map pending_ratify——是否给一; 无依据阈值是否逐个补依据（或继续 waive）——R305 现数三档：阈值共 "
+      },
+      {
+        "h": "9da86480af1d",
+        "k": "四元组 J.Phi 部分落地：property_classes.classes: covered # / partial # / missing #（有 missing ⇒ 该空间性质类不完备）",
+        "m": "四元组 J.Phi 部分落地：property_classes.classes: covered 3 / partial 0 / missing 1（有 missing ⇒ 该空间性质类不完备）"
+      },
+      {
+        "h": "3bb6f099c17c",
+        "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
+        "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
+      },
+      {
+        "h": "82cbad66fc55",
+        "k": "裁定空转：RUL-#（obj=archive.capacity.policy_soft_trigger）当前无对应触发——阈值已失效或对象写错，须复判",
+        "m": "裁定空转：RUL-021（obj=archive.capacity.policy_soft_trigger）当前无对应触发——阈值已失效或对象写错，须复判"
+      },
+      {
+        "h": "97cb485aded1",
+        "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
+        "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
       }
     ]
   }

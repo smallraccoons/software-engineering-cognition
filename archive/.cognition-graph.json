@@ -1,0 +1,7240 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "认知关系网：点→线→面（认知节点间可复算派生边 + 中心度/社区）",
+ "nodes": [
+  {
+   "id": "H-0054",
+   "family": "判据形态",
+   "text": "**落地性实证**：三路径注入——transform类(作业标签/孤立括号)→docx零残留；hard类(路径泄漏)→禁止出稿；绕过CLI直接import build()→同样FAIL拦。判据:transform类看\"缺陷不进docx\",h",
+   "status": "open"
+  },
+  {
+   "id": "H-0085",
+   "family": "作用域",
+   "text": "**认知回流**：13-判据演化与失败形态.md 新增 13.10 节（结构变更必须回指闭包/改数量词不算修复/作用域按物理量收窄/反向自证不可省）。",
+   "status": "open"
+  },
+  {
+   "id": "H-0101",
+   "family": "判据形态",
+   "text": "**认知回流**：skill 13-判据演化新增 §13.13（判据三正交维度、外部约束消失须回滚压平转换、中间产物须有消费判据、修复器必须幂等）；用户级 MEMORY 工作原则补\"结构⇔内容双向对账\"。",
+   "status": "open"
+  },
+  {
+   "id": "H-0129",
+   "family": "判据形态",
+   "text": "**C**：闭环最小问题=Δ；物理量建模四要素；样本必须有消费者。",
+   "status": "open"
+  },
+  {
+   "id": "H-0131",
+   "family": "判据形态",
+   "text": "**C**：**实例与机制的分界＝把缺陷名字删掉判据是否仍成立**；自动只能证活不能证死，故机制=候选+人工裁决+机检未裁决数；",
+   "status": "open"
+  },
+  {
+   "id": "H-0140",
+   "family": "作用域",
+   "text": "**作用域隐形**：`arab_dot` 要求序号后有空格，`1.检测触发` 这类中文写法整族看不见。修成\"点号后须为汉字\"（排除 0.15m / 3.8.1 / 2.5‰），`enum_seq` 立刻 0→7 处真实缺陷。",
+   "status": "open"
+  },
+  {
+   "id": "H-0165",
+   "family": "名词",
+   "text": "*机制结论**：**自然词靠分布定类，术语靠声明位置定类**。术语是被定义出来的，只有定义处能定它的类；混用两者得到噪声。故全表只收\"被声明过的词\"（加粗／表首列／标题／引号），频率不作入选依据——`CONSUMED` 只在脚本出现也必须收",
+   "status": "open"
+  },
+  {
+   "id": "H-0177",
+   "family": "判据形态",
+   "text": "新判据「载体不变性」：把同一物理量换一个合法载体（键改名、根改基准），判据结论必须不变；结论变了说明它测的是载体布局而非物理量。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0188",
+   "family": "判据形态",
+   "text": "判别力落到实现上就是变异测试：把判定代码改坏，该规则的样本必须挂；不挂说明这条 expect 约束不住实现。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0191",
+   "family": "口径",
+   "text": "词表升级后必须回填重算 family，否则补多少词指标都不动——等于拿旧考卷给新题库打分。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0218",
+   "family": "判据形态",
+   "text": "**方法论教训**：根据用户意图短语重新判定路径，\"复制+修改\"≠\"新建\"；判据物理量须对齐(master横向溢出 vs craft框间重叠)，两套门禁同时满足；母版固有缺陷应作基线而非强求高于基线",
+   "status": "landed"
+  },
+  {
+   "id": "H-0223",
+   "family": "未归类",
+   "text": "**踩坑**：set_clean清空run必须删光p0所有run(标题框4run只改run0导致旧文字残留叠加)；按文本匹配标题易错(用shape name精确定位)；card标题过长换行压内容→缩短标题；spAutoFit文本框加字超框→",
+   "status": "landed"
+  },
+  {
+   "id": "H-0225",
+   "family": "自证",
+   "text": "**关键纪律**：页码必须序列对齐核对(我曾把旧序中标P37/专题P38误当现序,实际保存后P40/P41——逐段位置比对造假差异的典型)。",
+   "status": "open"
+  },
+  {
+   "id": "H-0236",
+   "family": "判据形态",
+   "text": "**根因(元认知)**：按ppt-craft §15§4.2,泛化=边语言统一×构图动作按关系变换。前7版一直换边语言(chevron→圆角→斜切→圆角)却**从没换过构图动作**(始终三条横带+每单元一卡=§3禁止的card per un",
+   "status": "landed"
+  },
+  {
+   "id": "H-0261",
+   "family": "判据形态",
+   "text": "归因：V7两缺陷——主次颠倒(案例实景当主角/架构图缩小)；判据物理量错位(缺陷是骨架同构，却用减内容+花哨空构图修，牺牲密度美观)。元认知教训：异构修复必须对齐缺陷量，保信息密度基线。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0263",
+   "family": "判据形态",
+   "text": "根因：V4-V9六轮一直在案例实景上做文章，V9把三实景放大374x178当主视觉、六特征降为图上按钮=又把案例做成第一优先级，架构方案缺位。用户给的是优先级序不是版式偏好，修复必须改内容权重物理排序（判据物理量对齐）。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0295",
+   "family": "自证",
+   "text": "审计器两层误判实证(写入认知)：①第一版只查关键词任意位置命中→六页全PASS假达标；②第二版词面配对把\"AI 智能体\"vs图注\"云—边—端三级智能体\"判断裂→假阴性。**结论：门禁只定位嫌疑，语义终裁必须人工，脚本判词面不判语义**。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0304",
+   "family": "作用域",
+   "text": "**验收教训（判据维度错配实例）**：整页文本串联二元组V8→V9召回仅97.3%，形似丢信息；定位为按钮化拆shape后产生跨边界伪组合('会手''例项'等6个)。改用**shape内二元组**=184/184=100%真实保留。判据须对",
+   "status": "landed"
+  },
+  {
+   "id": "H-0312",
+   "family": "判据形态",
+   "text": "判据维度教训：form 内 palette 白名单色值=token 透传合法，只有白名单外字面量才串轴；序列色必须先给合法身份否则被 NATURAL_MEDIA 码遮蔽真实 gate。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0349",
+   "family": "判据形态",
+   "text": "*母规则补充**：重复的判据物理量必须是「事实实体」（数值+单位/专名），不是「字符串相等」；",
+   "status": "landed"
+  },
+  {
+   "id": "H-0376",
+   "family": "载体",
+   "text": "**M2 载体必须覆盖缺陷载体**：取证族 pixel/geometry/semantics/value 须覆盖缺陷族；PARTIAL/MISMATCH 须显式声明未覆盖面。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0379",
+   "family": "判据形态",
+   "text": "**重复判据的物理量必须是「事实实体」**（数值+单位/专名），不是「字符串相等」——字符相等既误报合法复用，也漏报换说法重复。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0386",
+   "family": "自证",
+   "text": "**不造假达标**：白名单/基线由「已目检确认干净的最终产物」反向登记，不由产生层自报；派生缓存键须含源内容 SHA256；改图后必须从成品导出图片目检。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0400",
+   "family": "判据形态",
+   "text": "**`lift` 必须声明聚合方式**（sum/max/min/count/any/weighted_mean）：选错聚合＝判据测错量的独立来源。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0402",
+   "family": "作用域",
+   "text": "**C2＝扩对比度判据作用域**（同一物理量，底色改为 alpha 合成）。致命限制：**读声明色≠渲染色**，P19 白字被读成深蓝→误报；须转渲染像素取局部亮度。`不可测 ≠ 不达标`（坐标退化报 UNMEASURABLE 而非 FAI",
+   "status": "landed"
+  },
+  {
+   "id": "H-0415",
+   "family": "自证",
+   "text": "**M10 上界不得用点估计对账**：`max(合法实测) <= declared` 才是上界形态；越界＝主张被推翻，不是口径不符。反之用样本最大值冒充上界＝反方向同错。边界须带 `falsifier`（什么实例能推翻）+ `derivat",
+   "status": "open"
+  },
+  {
+   "id": "H-0419",
+   "family": "判据形态",
+   "text": "**物理量对齐缺陷物理量**，不得靠加严阈值或换指标蒙混。已封堵：文字栅格化成图卡刷面积（`figure_authenticity.py` 三维合取）/ 分母归零假 PASS（fail-closed）/ contain 补浅底撑面积（`IM",
+   "status": "landed"
+  },
+  {
+   "id": "H-0421",
+   "family": "判据形态",
+   "text": "**重复判据的物理量须是「事实实体」**（数值+单位/专名），不是字符串相等。**同一实体出现多次不是缺陷；同一主张在同一角色被重复承载才是**——按角色分桶（图内标注/KPI/信息条/成效条/页眉/脚注）。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0425",
+   "family": "自证",
+   "text": "**不造假达标**：白名单/基线由「已目检确认干净的最终产物」反向登记；派生缓存键须含源内容 SHA256；改图后必须从成品导出目检。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0456",
+   "family": "作用域",
+   "text": "**更正 2（核验脚本作用域漏报）**：第一次核验用\"段落首句=尊敬的各位领导\"定位正文，只统计到 44/43/35 字，漏掉同篇其余 6 段——典型的\"射程≠全集\"漏报；且首句\"尊敬的各位\"被误算进套话重复。修正为\"按议题标题切段、段间全",
+   "status": "landed"
+  },
+  {
+   "id": "H-0477",
+   "family": "派生",
+   "text": "**LLM 补齐辨析**：语义映射正是 LLM 强项，可补落位自动化；但三段边界＝AI 归一化（改写为不变量句式+格坐标，落派生层可重跑）→ 机器匹配（格对齐可测 P/R）→ 人裁定（创作决策留人）。LLM 输出禁作门禁（不可复现/不可证伪",
+   "status": "landed"
+  },
+  {
+   "id": "H-0480",
+   "family": "未归类",
+   "text": "**凭据须可复算**：只要求条目声明\"查过了\"必然退化为填表制；凭据须存可重放的 intent/模式/命中，门禁重放 lookup 对账，对不上即判伪造凭据（事后补写）。",
+   "status": "open"
+  },
+  {
+   "id": "H-0481",
+   "family": "未归类",
+   "text": "**减法的窗口须对齐动作生命周期**：动作发生在**轮间**，量就必须跨轮；budget_governor 量 run 内差，必然报 readable_delta=0，于是申报值无人对账。另须判\"原文是否真移出\"：主文件与冷存档重复块 >0",
+   "status": "open"
+  },
+  {
+   "id": "H-0482",
+   "family": "口径",
+   "text": "**分母的判定本身可被词表污染**：四合法位若用\"关键词命中最多的那类\"定性（locus_why 写着 分项{mechanism:3} 最高=mechanism），分母就混进记叙句（实测 43/129）。须按语法形态判位（规范句 vs 记叙",
+   "status": "open"
+  },
+  {
+   "id": "H-0483",
+   "family": "判据形态",
+   "text": "**聚族门槛 n≥2**：机制族只能从同格多判据里聚——同格判据数≥2 且存在共现证据才允许命名；同格仅 1 条时不得合成族（为填格造族即造假），登记为单例格待裁定。",
+   "status": "open"
+  },
+  {
+   "id": "H-0496",
+   "family": "自证",
+   "text": "**TA 自证**（四用例，子进程跑真门禁）：正例 0 误报 / 负例双抓 / 未接入不阻断 / 分母可见。**必须子进程**——直接调 `audit()` 会跳过**分派层**，而缺陷正落在分派层。",
+   "status": "landed"
+  },
+  {
+   "id": "H-0595",
+   "family": "作用域",
+   "text": "**判据作用域反思**：搜索空间只覆盖 0/1/2 bit，而缺陷物理量可能是 3+ bit 或 EncryptionHeader 整体错位（keySize 读成 0x00400000、verifierHashSize 读成 0x02000",
+   "status": "landed"
+  },
+  {
+   "id": "H-0631",
+   "family": "判据形态",
+   "text": "*母命题：判据/搜索空间的物理量必须对齐缺陷的物理量；当输入信息本身缺失时，算力不是解。**",
+   "status": "landed"
+  },
+  {
+   "id": "H-0648",
+   "family": "判据形态",
+   "text": "**R**：新增\"磁盘垃圾三关判据\"回流——① inode/nlink 排除硬链接假重复；② lsof DEVICE 列排除 memfd/tmpfs 内存映射；③ 文件名匹配须验文件类型而非名字。此为\"判据物理量对齐缺陷物理量\"母题在磁盘域",
+   "status": "landed"
+  },
+  {
+   "id": "H-0650",
+   "family": "判据形态",
+   "text": "**R**：\"校验与门控分离\"回流为门禁判据——任何\"先检查后执行\"脚本，检查结论必须真正阻断执行分支（skip/白名单过滤），仅打印警告不算门禁。此为\"声明载体 < 元门禁\"在场性三等价位的又一例证，也是\"判据未接入执行路径=无判据\"母题",
+   "status": "landed"
+  },
+  {
+   "id": "H-0682",
+   "family": "派生",
+   "text": "**母规则提炼**：**\"用户提醒才发现\"的病根不是能力缺失，是检索边未接——症状词必须与机制/技能能力登记在同一张可寻址表上，且检索器须开箱可用（默认路径不漂移）；补条目须固化为幂等脚本而非手改，否则换人即回退。** 这条与 R157\"检",
+   "status": "landed"
+  }
+ ],
+ "edges": [
+  {
+   "src": "H-0085",
+   "dst": "H-0188",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_legacy_coverage"
+   }
+  },
+  {
+   "src": "H-0140",
+   "dst": "H-0376",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_scope"
+   }
+  },
+  {
+   "src": "H-0140",
+   "dst": "H-0456",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_scope"
+   }
+  },
+  {
+   "src": "H-0376",
+   "dst": "H-0456",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_scope"
+   }
+  },
+  {
+   "src": "H-0165",
+   "dst": "H-0482",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_landing_link"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0386",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_origin"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0425",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_origin"
+   }
+  },
+  {
+   "src": "H-0386",
+   "dst": "H-0425",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_origin"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0236",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0261",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0263",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0304",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0349",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0379",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0402",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0419",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0421",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0261",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0263",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0304",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0349",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0379",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0402",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0419",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0421",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0263",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0304",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0349",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0379",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0402",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0419",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0421",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0304",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0349",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0379",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0402",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0419",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0421",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0349",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0379",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0402",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0419",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0421",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0379",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0402",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0419",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0421",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0402",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0419",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0421",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0419",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0421",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0419",
+   "dst": "H-0421",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0419",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0419",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0419",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0595",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0595",
+   "dst": "H-0631",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0595",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0648",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_motif_carrier"
+   }
+  },
+  {
+   "src": "H-0223",
+   "dst": "H-0312",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_promoted_principles"
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0415",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "ledger_append.py#check_numbers"
+   }
+  },
+  {
+   "src": "H-0295",
+   "dst": "H-0650",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_budget_action"
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0682",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_signal_consumption"
+   }
+  },
+  {
+   "src": "H-0480",
+   "dst": "H-0682",
+   "type": "CO_CARRIED",
+   "evidence": {
+    "criterion": "check_trigger_receipt"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0236",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0261",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0312",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0421",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0650",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0483",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0177",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0054",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0631",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0261",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0312",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0421",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0650",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0483",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0177",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0054",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0631",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0312",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0421",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0650",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0483",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0177",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0054",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0631",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0421",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0650",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0483",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0177",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0054",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0631",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0650",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0483",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0177",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0054",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0631",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0483",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0177",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0054",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0631",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0177",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0054",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0631",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0054",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0631",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0631",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0349",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0188",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0400",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0129",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0263",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0101",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0379",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0648",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0648",
+   "dst": "H-0218",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0648",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0419",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "判据形态"
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0304",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0456",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0402",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0595",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0140",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0456",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0402",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0595",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0140",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0402",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0595",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0140",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0595",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0140",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0595",
+   "dst": "H-0140",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "作用域"
+   }
+  },
+  {
+   "src": "H-0682",
+   "dst": "H-0477",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "派生"
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0496",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0425",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0415",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0386",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0295",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0425",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0415",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0386",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0295",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0425",
+   "dst": "H-0415",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0425",
+   "dst": "H-0386",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0425",
+   "dst": "H-0295",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0386",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0295",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0386",
+   "dst": "H-0295",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "自证"
+   }
+  },
+  {
+   "src": "H-0191",
+   "dst": "H-0482",
+   "type": "SAME_FAMILY",
+   "evidence": {
+    "family": "口径"
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0236",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0261",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0312",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0421",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0650",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0483",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0177",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0054",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0631",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0261",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0312",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0421",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0650",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0483",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0177",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0054",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0631",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0312",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0421",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0650",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0483",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0177",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0054",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0631",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0421",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0650",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0483",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0177",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0054",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0631",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0650",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0483",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0177",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0054",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0631",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0483",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0177",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0054",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0631",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0177",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0054",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0631",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0483",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0054",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0631",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0631",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0349",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0188",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0400",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0129",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0263",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0101",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0379",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0648",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0648",
+   "dst": "H-0218",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0648",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0419",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "JUDGE"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0304",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0456",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0402",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0225",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0496",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0425",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0415",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0386",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0295",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0456",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0402",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0225",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0496",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0425",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0415",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0386",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0295",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0402",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0225",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0496",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0425",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0415",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0386",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0295",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0456",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0225",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0496",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0425",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0415",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0386",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0295",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0496",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0425",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0415",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0386",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0295",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0425",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0415",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0386",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0295",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0425",
+   "dst": "H-0415",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0425",
+   "dst": "H-0386",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0425",
+   "dst": "H-0295",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0425",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0425",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0386",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0295",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0386",
+   "dst": "H-0295",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0386",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0386",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0295",
+   "dst": "H-0595",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0295",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0595",
+   "dst": "H-0140",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   }
+  },
+  {
+   "src": "H-0682",
+   "dst": "H-0477",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "OBJ",
+     "ALIGN"
+    ]
+   }
+  },
+  {
+   "src": "H-0191",
+   "dst": "H-0482",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "FACT",
+     "ALIGN"
+    ]
+   }
+  },
+  {
+   "src": "H-0191",
+   "dst": "H-0165",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "FACT",
+     "ALIGN"
+    ]
+   }
+  },
+  {
+   "src": "H-0482",
+   "dst": "H-0165",
+   "type": "SAME_CELL",
+   "evidence": {
+    "cell": [
+     "FACT",
+     "ALIGN"
+    ]
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0218",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0054",
+   "dst": "H-0236",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0101",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 11
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0129",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0177",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0218",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0236",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0261",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0263",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0304",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0349",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0402",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0456",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0085",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0129",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0191",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0261",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0263",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0312",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0349",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0386",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0425",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0456",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0101",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0177",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0188",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0261",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0263",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0349",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0129",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0304",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0483",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0131",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0140",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0165",
+   "dst": "H-0295",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0165",
+   "dst": "H-0456",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0165",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0165",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0218",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0236",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0261",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0263",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0304",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0312",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0349",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0402",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0177",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0188",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0236",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 8
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0261",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 9
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0263",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0304",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 7
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0349",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0402",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0419",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 7
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0218",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0223",
+   "dst": "H-0456",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0225",
+   "dst": "H-0295",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0261",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 11
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0263",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 7
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0304",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 8
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0349",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0402",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0419",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0481",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 7
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 8
+   }
+  },
+  {
+   "src": "H-0236",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0263",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 14
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0304",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 9
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0312",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0349",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0386",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0402",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0419",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0425",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0481",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 9
+   }
+  },
+  {
+   "src": "H-0261",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 7
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0304",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0349",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0402",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0419",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0456",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0263",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0295",
+   "dst": "H-0304",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0295",
+   "dst": "H-0386",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0295",
+   "dst": "H-0425",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0295",
+   "dst": "H-0456",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0295",
+   "dst": "H-0482",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0295",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0312",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0349",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0402",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0419",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0456",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 8
+   }
+  },
+  {
+   "src": "H-0304",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 8
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0386",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0425",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0312",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0379",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 18
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0402",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 16
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0349",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0376",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0402",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 19
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 7
+   }
+  },
+  {
+   "src": "H-0379",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0386",
+   "dst": "H-0425",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 40
+   }
+  },
+  {
+   "src": "H-0386",
+   "dst": "H-0456",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0386",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0400",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0477",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 8
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0402",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0456",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0482",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0415",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0419",
+   "dst": "H-0421",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0419",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0419",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0419",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 7
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0595",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 4
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 7
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0421",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0425",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0477",
+   "dst": "H-0480",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0477",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0481",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0481",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0496",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0595",
+   "dst": "H-0631",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 7
+   }
+  },
+  {
+   "src": "H-0595",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0648",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0631",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 3
+   }
+  },
+  {
+   "src": "H-0648",
+   "dst": "H-0650",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 6
+   }
+  },
+  {
+   "src": "H-0650",
+   "dst": "H-0682",
+   "type": "LEXICAL",
+   "evidence": {
+    "overlap": 5
+   }
+  }
+ ],
+ "metrics": {
+  "n_nodes": 41,
+  "n_edges": 756,
+  "by_type": {
+   "CO_CARRIED": 91,
+   "SAME_FAMILY": 222,
+   "SAME_CELL": 260,
+   "LEXICAL": 183
+  },
+  "n_components": 1,
+  "n_isolated": 0
+ },
+ "components": [
+  [
+   "H-0054",
+   "H-0085",
+   "H-0101",
+   "H-0129",
+   "H-0131",
+   "H-0140",
+   "H-0165",
+   "H-0177",
+   "H-0188",
+   "H-0191",
+   "H-0218",
+   "H-0223",
+   "H-0225",
+   "H-0236",
+   "H-0261",
+   "H-0263",
+   "H-0295",
+   "H-0304",
+   "H-0312",
+   "H-0349",
+   "H-0376",
+   "H-0379",
+   "H-0386",
+   "H-0400",
+   "H-0402",
+   "H-0415",
+   "H-0419",
+   "H-0421",
+   "H-0425",
+   "H-0456",
+   "H-0477",
+   "H-0480",
+   "H-0481",
+   "H-0482",
+   "H-0483",
+   "H-0496",
+   "H-0595",
+   "H-0631",
+   "H-0648",
+   "H-0650",
+   "H-0682"
+  ]
+ ],
+ "degree": {
+  "H-0054": 19,
+  "H-0085": 25,
+  "H-0101": 25,
+  "H-0129": 21,
+  "H-0131": 20,
+  "H-0140": 12,
+  "H-0165": 6,
+  "H-0177": 26,
+  "H-0188": 21,
+  "H-0191": 3,
+  "H-0218": 24,
+  "H-0223": 2,
+  "H-0225": 11,
+  "H-0236": 24,
+  "H-0261": 26,
+  "H-0263": 25,
+  "H-0295": 14,
+  "H-0304": 24,
+  "H-0312": 23,
+  "H-0349": 24,
+  "H-0376": 3,
+  "H-0379": 23,
+  "H-0386": 16,
+  "H-0400": 19,
+  "H-0402": 23,
+  "H-0415": 14,
+  "H-0419": 22,
+  "H-0421": 25,
+  "H-0425": 16,
+  "H-0456": 17,
+  "H-0477": 4,
+  "H-0480": 2,
+  "H-0481": 4,
+  "H-0482": 4,
+  "H-0483": 19,
+  "H-0496": 12,
+  "H-0595": 23,
+  "H-0631": 25,
+  "H-0648": 25,
+  "H-0650": 27,
+  "H-0682": 14
+ },
+ "betweenness": {
+  "H-0054": 0.0,
+  "H-0085": 26.35,
+  "H-0101": 44.03,
+  "H-0129": 1.22,
+  "H-0131": 0.62,
+  "H-0140": 4.65,
+  "H-0165": 10.63,
+  "H-0177": 10.66,
+  "H-0188": 2.83,
+  "H-0191": 3.33,
+  "H-0218": 5.61,
+  "H-0223": 0.17,
+  "H-0225": 0.0,
+  "H-0236": 10.22,
+  "H-0261": 17.18,
+  "H-0263": 9.94,
+  "H-0295": 18.72,
+  "H-0304": 25.22,
+  "H-0312": 26.11,
+  "H-0349": 5.61,
+  "H-0376": 0.31,
+  "H-0379": 2.71,
+  "H-0386": 7.28,
+  "H-0400": 0.0,
+  "H-0402": 34.16,
+  "H-0415": 20.65,
+  "H-0419": 2.22,
+  "H-0421": 14.45,
+  "H-0425": 7.28,
+  "H-0456": 37.35,
+  "H-0477": 6.04,
+  "H-0480": 0.0,
+  "H-0481": 0.0,
+  "H-0482": 2.75,
+  "H-0483": 0.0,
+  "H-0496": 0.88,
+  "H-0595": 21.35,
+  "H-0631": 14.94,
+  "H-0648": 26.83,
+  "H-0650": 67.65,
+  "H-0682": 47.05
+ },
+ "key_nodes": [
+  "H-0650",
+  "H-0261",
+  "H-0177",
+  "H-0101",
+  "H-0648",
+  "H-0085",
+  "H-0631",
+  "H-0421",
+  "H-0263",
+  "H-0304"
+ ],
+ "isolated": [],
+ "src_hash": "83da9e233df80fec"
+}

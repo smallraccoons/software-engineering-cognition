@@ -73,6 +73,53 @@ SELF_OUTPUTS = frozenset((
     # R230：认知拓扑图由 8 个权威源每次 --build 重算，属派生产物而非认知源。
     # 漏登记会自指漂移——重建图改变 impl_hash，使 26 例回归状态无端失配。
     ".cognition-topology.json",
+    # R285：本轮新增的派生件（由各脚本 --write 每次重算）——须排除出 impl_hash，
+    # 否则重扫它们会让 specimens 永久失配（同 R230 的 `.cognition-topology.json` 教训）。
+    ".self-health.json",
+    ".cognition-metabolism.json",
+    ".cognition-metabolism-disposition.json",
+    ".criterion-candidates.json",
+    ".cognition-graph.json",
+    ".meta-distill.json",
+    ".meta-distill-state.json",
+    ".meta-domain.json",
+    ".dimension-map.json",
+    ".family-split.json",
+    ".ast-op-sem.json",
+    ".threshold-basis.json",
+    ".error-traverse.json",
+    ".error-traverse-disposition.json",
+    ".user-actions.json",
+    ".family-cap-review.json",
+    ".round-closure-class.json",
+    ".dsh-status.json",
+    ".cognition-ablation.json",
+    ".joint-audit.json",
+    ".operator-candidates.json",
+    ".veto-log.jsonl",
+    # R286：裁定台账（.rulings.json）是治理产物（每轮可新增裁定，同 growth-ledger）；
+    # 若算进 impl_hash，加一条裁定就让 specimens 失效（本轮 RUL-021 实测）。排除出 impl。
+    ".rulings.json",
+    # R288：stores 里 role=derived 但不在 SELF_OUTPUTS 的 10 个（check_self_outputs 抓到）——
+    # 在 impl_hash 里但属派生 → 重扫即失配；补登记排除。
+    ".cell-candidates.json",
+    ".write_points.json",
+    ".method-index.json",
+    ".method-baseline.json",
+    ".family-gaps.json",
+    ".motifs.json",
+    ".neg-forms.json",
+    ".cross-project-receipts.json",
+    ".meta-survey.json",
+    ".criteria-effectiveness.json",
+    # R289：本轮新增 3 个 derived（check_self_outputs 会逼着必须登记）——
+    ".counter-map.json",
+    ".gate-sections.json",
+    ".remaining-work.json",
+    # R290：规模红线白名单 + 运行时依赖观测（derived）
+    ".scale-waivers.json",
+    ".obs-disposition.json",
+    ".dep-observe.json",
 ))
 
 _SKIP_DIRS = frozenset(("__pycache__", ".rollback", "negatives", ".git", "dist"))
@@ -235,6 +282,23 @@ def _hash_of(at, rels):
 def impl_hash(at=None):
     """判据实现的哈希：改了它，回归状态即作废（specimens 专用）。"""
     return _hash_of(at, _iter_impls(at))
+
+
+def impl_hash_per_file(at=None):
+    """判据实现的 per-file 哈希 {rel: sha}（R288）——增量 specimens 的依据。
+
+    第一性：impl_hash 是一个总哈希，只知「变了」不知「变在哪」→ 只能全量重跑 26 样本。
+    给出 per-file 快照 → 上一轮 state 存 per_file，本轮 diff 出 changed files，按
+    「样本 criterion → 判据定义所在文件」映射只跑受影响样本，其余沿用上轮裁定（增量）。
+    """
+    out = {}
+    for rel in _iter_impls(at):
+        try:
+            with io.open(_abs(rel, at), "rb") as fh:
+                out[rel] = hashlib.sha256(fh.read()).hexdigest()
+        except OSError:
+            continue
+    return out
 
 
 def receipt_path(at=None):

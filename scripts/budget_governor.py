@@ -30,11 +30,14 @@
     python budget_governor.py --root <skill> --dry      # 只报，不动
     python budget_governor.py --root <skill> --auto     # 执行自动处置链（gc -> sink -> rotate）
     python budget_governor.py --root <skill> --show     # 读最近台账
+    python budget_governor.py --root <skill> --layout   # 格局体检（LH）：跟踪备份=ERROR/散乱备份=WARN
+    python budget_governor.py --selftest                # LH 负例自证（判据的判据）
     ... --json                                          # 机器可读
 """
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -58,7 +61,7 @@ DEFAULT_POLICY = {
                     "target_pct": 20.0},
     },
     "snapshot": {"ttl_days": 7, "keep_last": 1, "keep_patterns": ["_sink_"],
-                 "rollback_keep_dirs": 2},
+                 "rollback_keep_dirs": 2, "scattered_dir_keep": 2},
     "rate": {"window": 8, "warn_rounds": 8, "crit_rounds": 3},
     "auto": {"gc": True, "sink": True, "rotate": True, "max_actions_per_run": 3},
 }
@@ -85,9 +88,36 @@ def load_policy(root):
     return pol
 
 
+def _is_backup_shape(n):
+    """备份形态谓词（名字字符串）：点族 .bak*/.orig + 下划线族 _bak_。
+
+    R45+ 格局治理（Stage C/D）：_bak_ 族不含 ".bak" 点标记，原 _is_snapshot 不认，
+    于是 measure/gc 对它永久不可见——与 gitignore 缺口同族的「识别机制短一层」。
+    谓词与 .gitignore 备份段同一形态集合（判据的物理量 = 缺陷的物理量）。
+    """
+    return (".bak" in n) or (".orig" in n) or ("_bak_" in n)
+
+
 def _is_snapshot(p):
+    return _is_backup_shape(p.name) or ".rollback" in p.parts
+
+
+def _snap_group(p):
+    """备份文件 → 回收分组键：同文档的备份归并一组，每组保最新锚。
+
+    三形态三归法：
+      后缀族 SKILL.md.bak_sink_x  → 标记前前缀归组；
+      后缀族 x.md.orig            → 标记前前缀归组；
+      前缀族 _bak_chain_r46.json  → 取标记后文档词（chain），同文档轮次
+        （r46/r47…）归同组；不同文档**不得**归同组（防删掉另一文档的唯一锚）。
+    """
     n = p.name
-    return ".bak" in n or ".rollback" in p.parts
+    if n.startswith("_bak_"):
+        doc = n[5:].split(".", 1)[0].split("_", 1)[0]
+        return (str(p.parent), "_bak_" + doc)
+    if ".orig" in n:
+        return (str(p.parent), n.split(".orig")[0])
+    return (str(p.parent), n.split(".bak")[0])
 
 
 def measure(root, pol):
@@ -318,8 +348,7 @@ def gc_snapshots(root, pol, dry=True):
             continue
         if ".rollback" in p.parts:
             continue
-        key = (str(p.parent), p.name.split(".bak")[0])
-        groups.setdefault(key, []).append(p)
+        groups.setdefault(_snap_group(p), []).append(p)
 
     for (parent, base), paths in sorted(groups.items()):
         paths.sort(key=lambda x: x.stat().st_mtime, reverse=True)
@@ -367,6 +396,52 @@ def gc_snapshots(root, pol, dry=True):
             acts.append({"kind": "reclaim", "target": str(d.relative_to(root)),
                          "bytes": sz, "reason": "rollback_dir_quota",
                          "anchor_kept": [x.name for x in dirs[:2]]})
+
+    # 3) 散乱备份目录（.rollback 之外的备份形态目录）：仿 .rollback 配额但**更严双闸**——
+    #    无条件保最近 scattered_dir_keep 个；其余还须超 TTL 才回收。
+    #    理由：.rollback 有明确写入机制（本控制器自己），散乱目录没有（谁写的不知道），
+    #    无主对象删除必须比有主对象保守。os.walk 带剪枝：不进 .git/node_modules，
+    #    备份目录收编后不再下钻（内容随目录一并处置，不重复计量）。
+    sc_keep = int(conf.get("scattered_dir_keep", 2))
+    sc_dirs = []
+    for dirpath, dirnames, _filenames in os.walk(str(root)):
+        base = Path(dirpath)
+        keep = []
+        for d in dirnames:
+            if d in (".git", "node_modules"):
+                continue
+            dp = base / d
+            if _is_backup_shape(d):
+                if ".rollback" not in dp.parts:
+                    try:
+                        sc_dirs.append((dp.stat().st_mtime, dp))
+                    except OSError:
+                        sc_dirs.append((0.0, dp))
+                continue
+            keep.append(d)
+        dirnames[:] = keep
+    if sc_dirs:
+        sc_dirs.sort(key=lambda t: t[0], reverse=True)
+        anchors = [x.name for _, x in sc_dirs[:sc_keep]]
+        for _mt, d in sc_dirs[sc_keep:]:
+            if now - _mt < ttl:
+                continue          # 双闸：超配额但 TTL 内不删
+            sz = 0
+            for f in d.rglob("*"):
+                if f.is_file():
+                    try:
+                        sz += f.stat().st_size
+                    except OSError:
+                        pass
+            if not dry:
+                try:
+                    shutil.rmtree(d)
+                except OSError:
+                    sz = 0
+            reclaimed += sz
+            acts.append({"kind": "reclaim", "target": str(d.relative_to(root)),
+                         "bytes": sz, "reason": "scattered_backup_dir_quota",
+                         "anchor_kept": anchors})
 
     return {"actions": acts, "reclaimed": reclaimed}
 
@@ -699,17 +774,180 @@ def govern(root, dry=True, note=""):
     return rec
 
 
+# ---------------------------------------------------------------- 格局体检（LH）
+
+def _git_tracked(root):
+    """git index 成员资格（跟踪维度的权威源）。git 不可用/非仓库 → None。
+
+    为什么权威源是 index 而非磁盘存在性：跟踪备份的缺陷量 =「会随分发面（npm 包/
+    clone）与历史面传播」，这个量由 index 成员资格决定——git rm --cached 之后磁盘
+    残留只是文件，不再是分发问题；反之磁盘没有但 index 里还挂着（删除未暂存），
+    checkout 即复活，仍是缺陷。
+    """
+    try:
+        r = subprocess.run(["git", "ls-files", "-z"], cwd=str(root),
+                           capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode != 0:
+        return None
+    out = r.stdout.decode("utf-8", "replace")
+    return {x for x in out.split("\0") if x}
+
+
+def layout_hygiene(root):
+    """格局体检（LH）：备份布局缺陷的两个物理量，逐条对齐（R45+ 格局治理 Stage D）。
+
+    缺陷 A「跟踪备份」：量 = git index 成员资格（_git_tracked ∩ 备份形态谓词）。
+      → ERROR。这是分发包/历史面污染，必须解除跟踪（git rm --cached）。
+    缺陷 B「散乱备份」：量 = 文件系统布局（机制托管位之外的备份形态）。
+      → WARN。gc_snapshots 第 3 节有 TTL 回收通道，报出来即有出口，不阻断。
+
+    射程完备性（R102 母题自查）：扫描集合 = os.walk 全树，仅剪 .git/node_modules
+    与机制托管位 .rollback（后者有保留策略，属「在治」而非「化外」）。
+    退化不静默：git 不可用时缺陷 A 维度明报「不可判」，不冒充通过。
+    """
+    root = Path(root)
+    errors, warnings = [], []
+    tracked = _git_tracked(root)
+    tracked_bad = []
+    if tracked is None:
+        warnings.append("git index 维度不可判（git 不可用或非仓库）——缺陷 A 未报，非判通过")
+    else:
+        tracked_bad = sorted(t for t in tracked
+                             if _is_backup_shape(t.rsplit("/", 1)[-1]))
+        for t in tracked_bad:
+            errors.append("跟踪备份 %s——应 git rm --cached（分发面/历史面污染）" % t)
+    scattered, scanned = [], 0
+    for dirpath, dirnames, filenames in os.walk(str(root)):
+        base = Path(dirpath)
+        keep = []
+        for d in dirnames:
+            if d in (".git", "node_modules"):
+                continue
+            dp = base / d
+            if _is_backup_shape(d):
+                if ".rollback" not in dp.parts:
+                    scattered.append(str(dp.relative_to(root)) + "/")
+                continue          # 备份目录不下钻：内容随目录一并判、一并回收
+            keep.append(d)
+        dirnames[:] = keep
+        for f in filenames:
+            scanned += 1
+            fp = base / f
+            if ".rollback" in fp.parts:
+                continue
+            if _is_backup_shape(f):
+                scattered.append(str(fp.relative_to(root)))
+    scattered.sort()
+    for s in scattered:
+        warnings.append("散乱备份 %s——应 gitignore（防跟踪）或由 gc 超期回收" % s)
+    return {"errors": errors, "warnings": warnings,
+            "tracked_bad": tracked_bad, "scattered": scattered,
+            "scanned_files": scanned, "git": tracked is not None}
+
+
+def selftest():
+    """负例自证（R166「判据的判据」）：抓不住自身缺陷的判据是以全绿形式存在的假覆盖。
+
+    八项：谓词三形态 / 合法件不误伤 / 跟踪备份须抓红 / 散乱备份须抓出 /
+    .rollback 托管位不误报 / 干净树全绿（防过报）/ 散乱目录回收（保留锚+TTL 双闸）/
+    git 退化显式报告。任一 FAIL → 返回 1。
+    """
+    import tempfile
+    checks = []
+    tmp = Path(tempfile.mkdtemp(prefix="lh_selftest_"))
+    try:
+        (tmp / "SKILL.md.bak_r99").write_text("x", encoding="utf-8")
+        (tmp / "_bak_chain_r46.json").write_text("x", encoding="utf-8")
+        (tmp / "ok.md").write_text("x", encoding="utf-8")
+        rb = tmp / "archive" / ".rollback" / "2099-01-01"
+        rb.mkdir(parents=True)
+        (rb / "45.pre-R158.md").write_text("x", encoding="utf-8")
+        # 散乱备份目录三枚（mtime 递增，全部超 TTL）：应保最近 2、回收最旧 1
+        for i, nm in enumerate(("_bak_d1", "_bak_d2", "_bak_d3")):
+            d = tmp / nm
+            d.mkdir()
+            (d / "f.txt").write_text("y", encoding="utf-8")
+            old = time.time() - (30 - i) * 86400
+            os.utime(d, (old, old))
+        # git 维度：临时仓库暂存一枚备份（不 commit，ls-files 即可判）
+        git_ok = False
+        try:
+            subprocess.run(["git", "init", "-q"], cwd=str(tmp),
+                           capture_output=True, timeout=30)
+            subprocess.run(["git", "add", "SKILL.md.bak_r99"], cwd=str(tmp),
+                           capture_output=True, timeout=30)
+            git_ok = True
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        r = layout_hygiene(tmp)
+        checks.append(("谓词 .bak 族", _is_backup_shape("SKILL.md.bak_r1")))
+        checks.append(("谓词 _bak_ 族", _is_backup_shape("_bak_chain_r46.json")))
+        checks.append(("谓词 .orig 族", _is_backup_shape("x.md.orig")))
+        checks.append(("合法件不误伤", not _is_backup_shape("harvest.py")))
+        checks.append(("散乱备份须抓出", len(r["scattered"]) >= 2))
+        checks.append((".rollback 不误报",
+                       not any(".rollback" in s for s in r["scattered"])))
+        if git_ok:
+            checks.append(("跟踪备份须 ERROR",
+                           any("SKILL.md.bak_r99" in e for e in r["errors"])))
+            checks.append(("git 维度激活", r["git"] is True))
+        else:
+            checks.append(("git 退化显式报告",
+                           any("git" in w for w in r["warnings"])))
+        # gc 维度：散乱目录回收（_bak_d1 最旧应回收，_bak_d2/_bak_d3 为锚）
+        g = gc_snapshots(tmp, load_policy(tmp), dry=False)
+        left = sorted(x.name for x in tmp.iterdir() if x.is_dir())
+        checks.append(("散乱目录回收（保锚）",
+                       "_bak_d1" not in left and "_bak_d2" in left
+                       and "_bak_d3" in left))
+        checks.append(("gc 记账含散乱目录",
+                       any(a.get("reason") == "scattered_backup_dir_quota"
+                           for a in g["actions"])))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    bad = [n for n, ok in checks if not ok]
+    for n, ok in checks:
+        print("  [%s] %s" % ("PASS" if ok else "FAIL", n))
+    print("LH selftest: %d/%d PASS" % (len(checks) - len(bad), len(checks)))
+    return 1 if bad else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="容量治理控制器（CAP）")
     ap.add_argument("--root", default=str(HERE.parent))
     ap.add_argument("--dry", action="store_true", help="只报不动（默认）")
     ap.add_argument("--auto", action="store_true", help="执行自动处置链")
     ap.add_argument("--show", action="store_true", help="读最近台账")
+    ap.add_argument("--layout", action="store_true",
+                    help="格局体检（LH）：跟踪备份=ERROR / 散乱备份=WARN")
+    ap.add_argument("--selftest", action="store_true",
+                    help="LH 负例自证（判据的判据）")
     ap.add_argument("--note", default="",
                     help="申报一次手工减法/压缩（不申报则裸下降只报 WARN，不会被计为减法）")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+
+    if a.selftest:
+        return selftest()
+
+    if a.layout:
+        r = layout_hygiene(root)
+        if a.json:
+            print(json.dumps(r, ensure_ascii=False, indent=1))
+        else:
+            print("[LH] root=%s scanned=%d git=%s tracked_bad=%d scattered=%d"
+                  % (root, r["scanned_files"], r["git"],
+                     len(r["tracked_bad"]), len(r["scattered"])))
+            for e in r["errors"]:
+                print("  [ERROR] %s" % e)
+            for w in r["warnings"][:30]:
+                print("  [WARN] %s" % w)
+            if len(r["warnings"]) > 30:
+                print("  ... 其余 %d 条略" % (len(r["warnings"]) - 30))
+        return 1 if r["errors"] else 0
 
     if a.show:
         rows = read_ledger(root)

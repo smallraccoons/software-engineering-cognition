@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "note": "来源注册表声明（R228/#31，A1 名单守卫律去硬编码）。新增 Source 子类必须在此登记，否则 sources.audit_registry() 报红。enabled 仅为声明存在性，不改 DEFAULT_SOURCES 语义（仍只有 memory）。",
+  "sources": [
+    {"name": "memory", "kind": "workspace-log", "class": "MemorySource", "args": {}, "enabled": true},
+    {"name": "git-log", "kind": "vcs", "class": "GitLogSource", "args": {}, "enabled": false},
+    {"name": "peer-ledger", "kind": "peer-skill", "class": "PeerLedgerSource", "args": {"peer": "bid-tech-proposal"}, "enabled": false},
+    {"name": "external-drop", "kind": "external-drop", "class": "ExternalDropSource", "args": {}, "enabled": false}
+  ]
+}

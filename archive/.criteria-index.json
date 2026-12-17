@@ -57,7 +57,12 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "infra_name": "INV_SKILL",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: key in found; key not in found",
+   "neg_example_by": "neg-forms:check_metacognitions"
   },
   "check_process_gates": {
    "cell": [
@@ -83,7 +88,10 @@
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
    "mech_role": "infra",
-   "infra_by": "SKILL.md"
+   "infra_by": "SKILL.md",
+   "infra_name": "INV_SKILL",
+   "neg_example": "红形态: rep['source'] != 'spec'; not g",
+   "neg_example_by": "neg-forms:check_process_gates"
   },
   "check_status_axis": {
    "cell": [
@@ -111,7 +119,12 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "infra_name": "INV_SKILL",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: len(got) != need; sa.get('terminal') != 'R2'",
+   "neg_example_by": "neg-forms:check_status_axis"
   },
   "check_semantic_drift": {
    "cell": [
@@ -138,7 +151,12 @@
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
    },
-   "scope_by": "author:R249:docstring SCOPE"
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: m5 is None; m6 is None",
+   "neg_example_by": "neg-forms:check_semantic_drift",
+   "guard": "EXIT=1（直接 errors.extend(fn)）",
+   "guard_by": "gate:gate:extend-err"
   },
   "check_joint_reviews": {
    "cell": [
@@ -159,7 +177,13 @@
    "born_from": "R36",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1",
-   "guard_by": "gate:errors.extend（目标 jr_err,jr_rows）"
+   "guard_by": "gate:errors.extend（目标 jr_err,jr_rows）",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: not heads; token not in sec",
+   "neg_example_by": "neg-forms:check_joint_reviews"
   },
   "check_general_layer": {
    "cell": [
@@ -178,11 +202,8 @@
    },
    "quantum": "structure",
    "quantum_by": "author:R248：spec 声明与 references/28·29 定义双向对账，测结构一致而非某段存在",
-   "consumes": [
-    "references/28",
-    "references/29"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1",
    "guard_by": "gate:errors.extend（目标 l2_err,l2_rows）",
    "method": [
@@ -192,7 +213,9 @@
    "method_by": "cell:CRITERION×REFER→族:载体",
    "mech_role": "infra",
    "infra_by": "references/28-通用认知律.md",
-   "scope_by": "author:R249:docstring SCOPE"
+   "infra_name": "INV_REF",
+   "neg_example": "红形态: sec is None; not (spec.get(key) or {}).get('name')",
+   "neg_example_by": "neg-forms:check_general_layer"
   },
   "check_promoted_principles": {
    "cell": [
@@ -235,7 +258,29 @@
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1",
    "guard_by": "gate:errors.extend（目标 m05_err,m05_rows）",
-   "scope_by": "author:R249:docstring SCOPE"
+   "method": [
+    "A1",
+    "M1"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=判据形态)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0223",
+    "H-0312"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: not m05_l1; not m05_l2",
+   "neg_example_by": "neg-forms:check_promoted_principles"
   },
   "check_references_budget": {
    "cell": [
@@ -253,14 +298,16 @@
    },
    "quantum": "conserve",
    "quantum_by": "author:R248：测 references 字节总量对软/硬线的守恒关系",
-   "consumes": [
-    "*.md"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R359",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: total > REF_HARD_BYTES",
+   "neg_example_by": "neg-forms:check_references_budget"
   },
   "check_contradictions": {
    "cell": [
@@ -285,7 +332,10 @@
    "guard": "EXIT=1",
    "guard_by": "gate:errors.extend（目标 cd_err,cd_rows）",
    "mech_role": "infra",
-   "infra_by": "archive/.rules.json"
+   "infra_by": "archive/.rules.json",
+   "infra_name": "INV_INDEX",
+   "neg_example": "红形态: catalog_required; token not in sec",
+   "neg_example_by": "neg-forms:check_contradictions"
   },
   "check_growth_escalation": {
    "cell": [
@@ -304,7 +354,32 @@
    "quantum": "coverage",
    "quantum_by": "machine:R156:命中 coverage=1",
    "born_from": "R28",
-   "born_from_by": "docstring:cognition_gate"
+   "born_from_by": "docstring:cognition_gate",
+   "method": [
+    "A1",
+    "M1"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=判据形态)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0295",
+    "H-0650"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: loose; not ok",
+   "neg_example_by": "neg-forms:check_growth_escalation",
+   "guard": "EXIT=1",
+   "guard_by": "gate:errors.extend（目标 esc_err,esc_rows）"
   },
   "check_growth_ledger": {
    "cell": [
@@ -329,7 +404,13 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: def_mark not in text; sec_mark not in text",
+   "neg_example_by": "neg-forms:check_growth_ledger"
   },
   "check_audit_log": {
    "cell": [
@@ -349,7 +430,15 @@
    "quantum": "coverage",
    "quantum_by": "machine:R156:命中 coverage=1",
    "born_from": "R163",
-   "born_from_by": "docstring:cognition_gate"
+   "born_from_by": "docstring:cognition_gate",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: 'append-only' not in text; not re.search('^##\\\\s*R1\\\\b', text, re.M)",
+   "neg_example_by": "neg-forms:check_audit_log",
+   "guard": "EXIT=1（直接 errors.extend(fn)）",
+   "guard_by": "gate:gate:extend-err"
   },
   "check_cases": {
    "cell": [
@@ -377,7 +466,12 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "infra_name": "INV_INDEX",
+   "neg_example": "红形态: for (idx, head) in enumerate(case_heads[:3], 1)",
+   "neg_example_by": "neg-forms:check_cases",
+   "guard": "EXIT=1（直接 errors.extend(fn)）",
+   "guard_by": "gate:gate:extend-err"
   },
   "check_state": {
    "cell": [
@@ -395,15 +489,15 @@
    },
    "quantum": "conserve",
    "quantum_by": "machine:R156:命中 conserve=1",
-   "consumes": [
-    "state.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R25",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
-   "mech_role": "member"
+   "mech_role": "member",
+   "neg_example": "红形态: 'evaluation' not in valid_states or 'formal_l1' not in valid_states; not objects",
+   "neg_example_by": "neg-forms:check_state"
   },
   "check_generalized_mechanisms": {
    "cell": [
@@ -421,10 +515,8 @@
    },
    "quantum": "structure",
    "quantum_by": "author:R248：脚本在位与注册表可解析、G31/CT 结构可执行",
-   "consumes": [
-    "mechanism_registry.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R40",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
@@ -435,7 +527,10 @@
    ],
    "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "mech_role": "infra",
-   "infra_by": "archive/.mechanism-map.json"
+   "infra_by": "archive/.mechanism-map.json",
+   "infra_name": "INV_INDEX",
+   "neg_example": "红形态: unreg; idup",
+   "neg_example_by": "neg-forms:check_generalized_mechanisms"
   },
   "check_layer_ops_hard": {
    "cell": [
@@ -457,7 +552,12 @@
    "consumes_by": "landing_link.render:R158",
    "born_from": "R49",
    "born_from_by": "docstring:cognition_gate",
-   "scope_by": "author:R249:docstring SCOPE"
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: ops.get('rejected', 0) > 0",
+   "neg_example_by": "neg-forms:check_layer_ops_hard",
+   "guard": "EXIT=1（直接 errors.extend(fn)）",
+   "guard_by": "gate:gate:extend-err"
   },
   "check_review_carrier": {
    "cell": [
@@ -475,15 +575,16 @@
    },
    "quantum": "structure",
    "quantum_by": "author:R248：台账/静默两载体互斥且唯一、静默标记 schema 完整",
-   "consumes": [
-    "cognition-hook-state.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R50",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
-   "scope_by": "author:R249:docstring SCOPE"
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: isinstance(silent, dict); has_silent and has_ledger",
+   "neg_example_by": "neg-forms:check_review_carrier"
   },
   "check_a4_self_audit": {
    "cell": [
@@ -501,14 +602,16 @@
    },
    "quantum": "consume",
    "quantum_by": "machine:R156:命中 consume=2",
-   "consumes": [
-    "state.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R301",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: not a4; a4.get('gate_consumer') != 'check_a4_self_audit'",
+   "neg_example_by": "neg-forms:check_a4_self_audit"
   },
   "check_transition_edges": {
    "cell": [
@@ -526,14 +629,16 @@
    },
    "quantum": "structure",
    "quantum_by": "machine:R156:命中 structure=1",
-   "consumes": [
-    "state.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R57",
    "born_from_by": "docstring:cognition_gate",
    "guard": "WARN",
-   "guard_by": "gate:warnings.extend（目标 _tr_err,tr_warn,tr_rows）（R236 纠正：函数体无 err 出口，调用模板误标）"
+   "guard_by": "gate:warnings.extend（目标 _tr_err,tr_warn,tr_rows）（R236 纠正：函数体无 err 出口，调用模板误标）",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "observable": "scope 存在时审 declared → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R296 (scope)"
   },
   "check_retirement_edges": {
    "cell": [
@@ -551,12 +656,20 @@
    },
    "quantum": "structure",
    "quantum_by": "machine:R156:命中 structure=1",
-   "consumes": [
-    "state.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R57",
-   "born_from_by": "docstring:cognition_gate"
+   "born_from_by": "docstring:cognition_gate",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "guard": "WARN（被 check_transition_edges/main 消费，非独立门禁判据——返回 bool 形态）",
+   "guard_by": "author:R305",
+   "method": "A7",
+   "method_by": "author:R305",
+   "observable": "scope 存在时被 check_transition_edges/main 消费 → 产出 bool 读数（辅助函数观测面）",
+   "observable_by": "author:R305",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红",
+   "neg_example_by": "neg-forms:check_retirement_edges"
   },
   "check_signal_consumption": {
    "cell": [
@@ -575,23 +688,36 @@
    "quantum": "consume",
    "quantum_by": "machine:R156:命中 consume=1",
    "consumes": [
-    "cognition-signals.json",
-    "cognition-hook-state.json"
+    "H-0456",
+    "H-0682"
    ],
-   "consumes_by": "body:常量",
+   "consumes_by": "landing_link.render:R158",
    "guard": "WARN",
    "guard_by": "gate:warnings.extend（目标 _sig_err,_sig_warn,_sig_rows）（R236 纠正：函数体无 err 出口，调用模板误标）",
    "method": [
-    "A2",
-    "A7"
+    "A1",
+    "J"
    ],
-   "method_by": "cell:CRITERION×REFER→族:载体",
+   "method_by": "landing_link.render:R173:derived(family=作用域)",
    "origin": {
     "defect": "信号产出后无人消费：判据报了缺口但没有下游产物援引它（告警自说自话）",
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "observable": "scope 存在时审 signals → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R296 (scope)"
   },
   "check_role_guard": {
    "cell": [
@@ -610,13 +736,32 @@
    "quantum": "structure",
    "quantum_by": "author:R248：六要素/双向指针/钩子句的载体结构",
    "consumes": [
-    "SKILL.md"
+    "H-0223",
+    "H-0312"
    ],
-   "consumes_by": "body:常量",
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R99",
    "born_from_by": "docstring:cognition_gate",
    "guard": "WARN",
-   "guard_by": "gate:warnings.extend（目标 rc_warn,rc_rows）"
+   "guard_by": "gate:warnings.extend（目标 rc_warn,rc_rows）",
+   "method": [
+    "A1",
+    "M1"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=判据形态)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "observable": "scope 存在时审 param:root → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R296 (scope)"
   },
   "check_self_awareness": {
    "cell": [
@@ -645,7 +790,11 @@
    "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "mech_role": "infra",
    "infra_by": "archive/governance/growth-ledger.md",
-   "scope_by": "author:R249:docstring SCOPE"
+   "infra_name": "INV_LEDGER",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "observable": "scope 存在时审 scripts/self_awareness.py#S0–S3 证据链与纠正频率读数 → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R296 (scope)"
   },
   "check_gap_injection_hard": {
    "cell": [
@@ -685,7 +834,9 @@
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1",
    "guard_by": "gate:errors.extend（目标 gi_err,gi_rows）",
-   "mech_role": "member"
+   "mech_role": "member",
+   "neg_example": "红形态: not hook_path.is_file(); level != exp",
+   "neg_example_by": "neg-forms:check_gap_injection_hard"
   },
   "check_cognition_ledger": {
    "cell": [
@@ -708,7 +859,12 @@
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
    "mech_role": "infra",
-   "infra_by": "references/cognition-ledger.json"
+   "infra_by": "references/cognition-ledger.json",
+   "infra_name": "INV_REF",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: r['l1_bad']; r['l2_term']",
+   "neg_example_by": "neg-forms:check_cognition_ledger"
   },
   "check_assert_bind": {
    "cell": [
@@ -731,7 +887,11 @@
    "born_from": "R138",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: r['gaps']; not total",
+   "neg_example_by": "neg-forms:check_assert_bind"
   },
   "check_addr_law": {
    "cell": [
@@ -755,7 +915,9 @@
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
-   "mech_role": "member"
+   "mech_role": "member",
+   "neg_example": "红形态: r['findings']",
+   "neg_example_by": "neg-forms:check_addr_law"
   },
   "check_legacy_coverage": {
    "cell": [
@@ -796,7 +958,9 @@
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
-   "mech_role": "member"
+   "mech_role": "member",
+   "neg_example": "红形态: r['missing']",
+   "neg_example_by": "neg-forms:check_legacy_coverage"
   },
   "check_skill_exit_conservation": {
    "cell": [
@@ -814,13 +978,16 @@
    },
    "quantum": "conserve",
    "quantum_by": "machine:R156:命中 conserve=2",
-   "consumes": [
-    ".sink-ledger.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R151",
    "born_from_by": "docstring:cognition_gate",
-   "scope_by": "author:R249:docstring SCOPE"
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: not lp.is_file(); not (cons.get('dest_grew') and cons.get('skill_shrank_eq') and cons.get('count_eq'))",
+   "neg_example_by": "neg-forms:check_skill_exit_conservation",
+   "guard": "EXIT=1（直接 errors.extend(fn)）",
+   "guard_by": "gate:gate:extend-err"
   },
   "check_mu_nu": {
    "cell": [
@@ -858,9 +1025,11 @@
    ],
    "born_from": "R151",
    "born_from_by": "docstring:cognition_gate",
-   "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口",
-   "mech_role": "member"
+   "guard": "WARN",
+   "guard_by": "gate:warnings.extend（目标 _mn_err,_mn_warn,_mn_rows）（R236 纠正：函数体无 err 出口，模板双 extend 空转）",
+   "mech_role": "member",
+   "observable": "scope 存在时审 state.transitions + state.objects → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R305 (scope)"
   },
   "check_intake_carrier": {
    "cell": [
@@ -881,7 +1050,13 @@
    "born_from": "R152",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: miss; new_miss",
+   "neg_example_by": "neg-forms:check_intake_carrier"
   },
   "check_spaces": {
    "cell": [
@@ -904,7 +1079,12 @@
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
    "mech_role": "infra",
-   "infra_by": "scripts/spaces.py"
+   "infra_by": "scripts/spaces.py",
+   "infra_name": "INV_SCRIPT",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: extend(r['errors']) 非空即红",
+   "neg_example_by": "neg-forms:check_spaces"
   },
   "check_scope": {
    "cell": [
@@ -948,7 +1128,9 @@
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
    "neg_example": "actor 无期限') else: print(' %-18s → %s' % ('refactor 无期限', 'FAIL(漏报)')) bad += 1 # 层完备：已成立却无边的规范必须被抓",
-   "neg_example_by": "selftest:selftest"
+   "neg_example_by": "selftest:selftest",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members"
   },
   "check_silence_and_fail_open": {
    "cell": [
@@ -974,7 +1156,13 @@
     "M1",
     "A1"
    ],
-   "method_by": "cell:CRITERION×JUDGE→族:判据形态"
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: for (n, ln, b) in failopen; for (n, ln) in swallow",
+   "neg_example_by": "neg-forms:check_silence_and_fail_open"
   },
   "check_specimens": {
    "cell": [
@@ -1015,7 +1203,9 @@
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
    "neg_example": "X\", good)) # RV1 三种坏形态 e = dict(good, revert=\"\") rep(any(\"RV1\" in x for x in audit_one(\"a\", e)), \"空 revert 须被抓",
-   "neg_example_by": "selftest:selftest"
+   "neg_example_by": "selftest:selftest",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members"
   },
   "check_trajectory": {
    "desc": "R154 轨迹判据：读历史序列判方向（同host同sig才可比；n<3或跨尺子只报UNPROVEN，禁报UP）",
@@ -1042,7 +1232,12 @@
    ],
    "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "mech_role": "infra",
-   "infra_by": "scripts/traj.py"
+   "infra_by": "scripts/traj.py",
+   "infra_name": "INV_SCRIPT",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: v == 'DIRTY'",
+   "neg_example_by": "neg-forms:check_trajectory"
   },
   "check_hardcode": {
    "desc": "R154 实例泄漏：机制实现里不得出现具体宿主位置(H1)/默认绑宿主(H2)；H3 分开计数机制判据与实例体检位",
@@ -1063,7 +1258,11 @@
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
-   "mech_role": "member"
+   "mech_role": "member",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: for h in r.get('H1') or []",
+   "neg_example_by": "neg-forms:check_hardcode"
   },
   "cogledger.py#check_consumption": {
    "alias": "check_consumption",
@@ -1105,7 +1304,28 @@
    ],
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
    "guard_by": "gate:absent",
-   "mech_role": "member"
+   "mech_role": "member",
+   "method": [
+    "A1",
+    "J"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=作用域)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0456",
+    "H-0682"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: o['layer'] == 'L2'; st == 'BAD'",
+   "neg_example_by": "neg-forms:check_consumption"
   },
   "cogledger.py#check_term": {
    "alias": "check_term",
@@ -1160,7 +1380,8 @@
    "neg_example": "actor 无期限') else: print(' %-18s → %s' % ('refactor 无期限', 'FAIL(漏报)')) bad += 1 # 层完备：已成立却无边的规范必须被抓",
    "neg_example_by": "selftest:selftest",
    "mech_role": "infra",
-   "infra_by": "references/cognition-ledger.json"
+   "infra_by": "references/cognition-ledger.json",
+   "infra_name": "INV_REF"
   },
   "cogledger.py#check_cross": {
    "alias": "check_cross",
@@ -1205,7 +1426,11 @@
    "born_from": "R151",
    "born_from_by": "docstring:cogledger",
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
-   "guard_by": "gate:absent"
+   "guard_by": "gate:absent",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: for o in tiers['L0']",
+   "neg_example_by": "neg-forms:check_cross"
   },
   "cogledger.py#check_layers": {
    "alias": "check_layers",
@@ -1250,7 +1475,9 @@
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
    "guard_by": "gate:absent",
    "neg_example": "actor 无期限') else: print(' %-18s → %s' % ('refactor 无期限', 'FAIL(漏报)')) bad += 1 # 层完备：已成立却无边的规范必须被抓",
-   "neg_example_by": "selftest:selftest"
+   "neg_example_by": "selftest:selftest",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members"
   },
   "cogledger.py#check_source_scope": {
    "alias": "check_source_scope",
@@ -1277,7 +1504,9 @@
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
    "guard_by": "gate:absent",
    "neg_example": "actor 无期限') else: print(' %-18s → %s' % ('refactor 无期限', 'FAIL(漏报)')) bad += 1 # 层完备：已成立却无边的规范必须被抓",
-   "neg_example_by": "selftest:selftest"
+   "neg_example_by": "selftest:selftest",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members"
   },
   "cogledger.py#check_scope": {
    "alias": "check_scope",
@@ -1304,7 +1533,9 @@
    "guard": "WARN",
    "guard_by": "gate:warnings.extend（目标 _sc_err,_sc_warn,_sc_rows）（R236 纠正：函数体无 err 出口，调用模板误标）",
    "neg_example": "actor 无期限') else: print(' %-18s → %s' % ('refactor 无期限', 'FAIL(漏报)')) bad += 1 # 层完备：已成立却无边的规范必须被抓",
-   "neg_example_by": "selftest:selftest"
+   "neg_example_by": "selftest:selftest",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members"
   },
   "index_audit.py#check_landing_consume": {
    "desc": "R155 落位消费边 LC：58 条落位中被判据消费 0 / 仅代码提及 4 / 无着落 1 / gate 判据落位 0（通道可解析但从未使用）；两档证据分开报",
@@ -1323,10 +1554,8 @@
    },
    "quantum": "consume",
    "quantum_by": "machine:R156:命中 consume=6",
-   "consumes": [
-    ".landing-map.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "universe_history": [
     {
      "at": "2026-12-08 08:49:53",
@@ -1345,13 +1574,17 @@
    ],
    "born_from": "R156",
    "born_from_by": "docstring:index_audit",
-   "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
-   "guard_by": "gate:absent",
+   "guard": "WARN（独立执行器：无 gate 调用点，函数体无错误出口）",
+   "guard_by": "gate:absent（R305 能力核验：无 errors 出口、无红判决、降体检位）",
    "method": [
     "A2",
     "A7"
    ],
-   "method_by": "cell:CRITERION×REFER→族:载体"
+   "method_by": "cell:CRITERION×REFER→族:载体",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "observable": "scope 存在时审 references/harvest-queue.json × archive/.criteria-index.json → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R305 (scope)"
   },
   "index_audit.py#check_cross_project_reflow": {
    "desc": "R210 跨项目引用回执 RF：外源认知并入主队列后必须生成目标侧与来源侧双向回执；只有 origin 没有回执等于一次性复制（与 LC 同族：载体在场、消费边没建）",
@@ -1371,10 +1604,8 @@
    },
    "quantum": "consume",
    "quantum_by": "machine:R210:外源条目须双向可解析",
-   "consumes": [
-    ".cross-project-receipts.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "universe_history": [
     {
      "at": "2026-12-10 16:42:49",
@@ -1421,7 +1652,9 @@
     "A7"
    ],
    "method_by": "cell:CRITERION×REFER→族:载体",
-   "mech_role": "member"
+   "mech_role": "member",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红",
+   "neg_example_by": "neg-forms:check_cross_project_reflow"
   },
   "index_audit.py#check_operators": {
    "desc": "R155 算子载体 OP：索引声明的算子集须覆盖判据实际使用的 cell 值集；operators 曾为 null 而实现已用 6 种关系算子（契约↔实现双源）",
@@ -1457,7 +1690,13 @@
     }
    ],
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
-   "guard_by": "gate:absent"
+   "guard_by": "gate:absent",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: missing",
+   "neg_example_by": "neg-forms:check_operators"
   },
   "index_audit.py#check_domain_meta_ratio": {
    "desc": "R155 层配比 DG：按判据对象分层，域层(判工程产物) vs 元层(判插件自身)；实测域层0/元层37，元层占比>70% 即向内坍缩（激励结构而非疏忽）",
@@ -1494,13 +1733,18 @@
      }
     }
    ],
-   "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
-   "guard_by": "gate:absent",
+   "guard": "WARN（独立执行器：无 gate 调用点，函数体无错误出口）",
+   "guard_by": "gate:absent（R305 能力核验：无 errors 出口、无红判决、降体检位）",
    "mech_role": "infra",
    "infra_by": "archive/.criteria-index.json",
    "born_from": "R250",
    "born_from_by": "docstring:index_audit",
-   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）"
+   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）",
+   "infra_name": "INV_INDEX",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "observable": "scope 存在时审 archive/.criteria-index.json#criteria[*].desc → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R305 (scope)"
   },
   "ledger_append.py#check_attribution": {
    "alias": "check_attribution",
@@ -1521,7 +1765,13 @@
    "quantum": "structure",
    "quantum_by": "author:R239：判的是 D 条目四要素（载体/缺陷量/修复算子/层）是否齐，是结构完整性；原标 existence 与判据体实际读的字段数不符",
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
-   "guard_by": "gate:absent"
+   "guard_by": "gate:absent",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: miss; return (not issues), …：issues 非空即红",
+   "neg_example_by": "neg-forms:check_attribution"
   },
   "ledger_append.py#check_numbers": {
    "alias": "check_numbers",
@@ -1561,7 +1811,11 @@
     "载体"
    ],
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
-   "guard_by": "gate:absent"
+   "guard_by": "gate:absent",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: (kind, num) in dup; num != nxt",
+   "neg_example_by": "neg-forms:check_numbers"
   },
   "evolution_signal.py#check_no_auto_formal": {
    "alias": "check_no_auto_formal",
@@ -1581,14 +1835,16 @@
    "backfill_note": "存量补登：判据一直存在并被执行，只是从未进索引（射程扩宽后暴露）。不是新判据，故不要求新负例。",
    "quantum": "structure",
    "quantum_by": "author:R248：禁止 AUTO→formal 迁移边的结构护栏",
-   "consumes": [
-    "state.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R41",
    "born_from_by": "docstring:evolution_signal",
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
-   "guard_by": "gate:absent"
+   "guard_by": "gate:absent",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: str(t.get('judge', '')).upper() == 'AUTO' and 'formal' in str(t.get('to', ''))",
+   "neg_example_by": "neg-forms:check_no_auto_formal"
   },
   "check_capacity_governance": {
    "alias": "check_capacity_governance",
@@ -1607,10 +1863,8 @@
    },
    "quantum": "conserve",
    "quantum_by": "machine:R156:命中 conserve=2",
-   "consumes": [
-    "SKILL.md"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
    "origin": {
@@ -1618,7 +1872,11 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: v.get('level') in ('CRIT', 'EXCEEDED'); not last.get('dry') and (last.get('reclaim_bytes') or 0) > 0",
+   "neg_example_by": "neg-forms:check_capacity_governance"
   },
   "check_generated_block": {
    "alias": "check_generated_block",
@@ -1664,7 +1922,30 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "method": [
+    "A2",
+    "M7"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=自证)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0386",
+    "H-0425"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: IfExp：d['ok'] 假即红",
+   "neg_example_by": "neg-forms:check_generated_block"
   },
   "check_mechanism_map": {
    "alias": "check_mechanism_map",
@@ -1724,7 +2005,11 @@
    "born_from": "R156",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: not rep['ok']; not rc.get('readable', True)",
+   "neg_example_by": "neg-forms:check_mechanism_map"
   },
   "check_judge_quantum": {
    "alias": "check_judge_quantum",
@@ -1788,7 +2073,11 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: not dom; miss",
+   "neg_example_by": "neg-forms:check_judge_quantum"
   },
   "check_trigger_receipt": {
    "alias": "check_trigger_receipt",
@@ -1849,7 +2138,8 @@
     "kind_by": "measured:scope_check:R166"
    },
    "consumes": [
-    "H-0480"
+    "H-0480",
+    "H-0682"
    ],
    "consumes_by": "landing_link.render:R158",
    "universe_history": [
@@ -1871,14 +2161,27 @@
     }
    ],
    "method": [
-    "M1",
-    "A1"
+    "M2",
+    "M3"
    ],
-   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "method_by": "landing_link.render:R173:derived(family=派生)",
    "born_from": "R156",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: for f in r.get('failed') or []",
+   "neg_example_by": "neg-forms:check_trigger_receipt"
   },
   "check_landing_link": {
    "alias": "check_landing_link",
@@ -1972,7 +2275,11 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: not r.get('readable'); for d in r['dangling']",
+   "neg_example_by": "neg-forms:check_landing_link"
   },
   "check_cell_gap_queue": {
    "alias": "check_cell_gap_queue",
@@ -2075,7 +2382,11 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: not r.get('ok') and r.get('why') and isinstance(r['why'], str); for f in r.get('fake') or []",
+   "neg_example_by": "neg-forms:check_cell_gap_queue"
   },
   "check_reduce_audit": {
    "alias": "check_reduce_audit",
@@ -2162,7 +2473,11 @@
    "born_from": "R157",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: elif r['verdict'] == 'fake'",
+   "neg_example_by": "neg-forms:check_reduce_audit"
   },
   "check_naming_lint": {
    "alias": "check_naming_lint",
@@ -2229,7 +2544,11 @@
    "born_from": "R158",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: bad = [ … for x in r['rows'] if x['level'] == 'fail' ]",
+   "neg_example_by": "neg-forms:check_naming_lint"
   },
   "check_write_points": {
    "alias": "check_write_points",
@@ -2297,7 +2616,29 @@
    "born_from": "R159",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "method": [
+    "A1",
+    "M1"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=判据形态)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0177"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: _rc_wp != 0; for src in r.get('no_writer_new') or []",
+   "neg_example_by": "neg-forms:check_write_points"
   },
   "check_family_members": {
    "alias": "check_family_members",
@@ -2356,7 +2697,29 @@
    "born_from": "R159",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "method": [
+    "A1",
+    "M1"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=判据形态)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0177"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: for d in r.get('dangling') or []; (x.get('n') or 0) >= 2",
+   "neg_example_by": "neg-forms:check_family_members"
   },
   "check_landing_forms": {
    "alias": "check_landing_forms",
@@ -2425,10 +2788,27 @@
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
    "method": [
-    "A2",
-    "A7"
+    "A1",
+    "M1"
    ],
-   "method_by": "cell:CRITERION×REFER→族:载体"
+   "method_by": "landing_link.render:R173:derived(family=判据形态)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0177"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: for x in r.get('prose') or []; for x in r.get('unresolvable') or []",
+   "neg_example_by": "neg-forms:check_landing_forms"
   },
   "check_origin": {
    "alias": "check_origin",
@@ -2493,9 +2873,32 @@
      }
     }
    ],
-   "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口",
-   "scope_by": "author:R249:docstring SCOPE"
+   "guard": "WARN",
+   "guard_by": "gate:warnings.extend（目标 _e,_rows,_w）（R236 纠正：函数体无 err 出口，模板双 extend 空转）",
+   "method": [
+    "A2",
+    "M7"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=自证)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0177",
+    "H-0386",
+    "H-0425"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "observable": "scope 存在时审 archive/.criteria-index.json#criteria[*].desc / scope × by_round（排除词表冒充出处） → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R305 (scope)"
   },
   "check_mech_attribution": {
    "alias": "check_mech_attribution",
@@ -2535,16 +2938,32 @@
     }
    ],
    "consumes": [
-    ".criteria-index.json",
-    ".mechanism-map.json"
+    "H-0477"
    ],
-   "consumes_by": "body:常量",
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R160",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
    "mech_role": "infra",
-   "infra_by": "archive/.criteria-index.json"
+   "infra_by": "archive/.criteria-index.json",
+   "infra_name": "INV_INDEX",
+   "method": [
+    "M2",
+    "M3"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=派生)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "neg_example": "红形态: role not in LEGAL; role == 'infra'",
+   "neg_example_by": "neg-forms:check_mech_attribution"
   },
   "check_skill_distribution": {
    "alias": "check_skill_distribution",
@@ -2584,7 +3003,13 @@
       "kind_by": "R241:接线后按机检更正"
      }
     }
-   ]
+   ],
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; r.returncode == 2",
+   "neg_example_by": "neg-forms:check_skill_distribution"
   },
   "check_scope_split": {
    "alias": "check_scope_split",
@@ -2627,7 +3052,37 @@
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
-   "scope_by": "author:R249:docstring SCOPE"
+   "method": [
+    "A1",
+    "M1"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=判据形态)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0218",
+    "H-0236",
+    "H-0261",
+    "H-0263",
+    "H-0304",
+    "H-0402",
+    "H-0419",
+    "H-0595",
+    "H-0631",
+    "H-0648"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: ss is None; extend(io.get('err') or []) 非空即红",
+   "neg_example_by": "neg-forms:check_scope_split"
   },
   "check_source_coverage": {
    "alias": "check_source_coverage",
@@ -2666,14 +3121,16 @@
      }
     }
    ],
-   "consumes": [
-    "harvest-queue.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R161",
    "born_from_by": "docstring:cognition_gate",
    "guard": "EXIT=1（部分）/ WARN（部分）",
-   "guard_by": "gate:errors+warnings 双出口"
+   "guard_by": "gate:errors+warnings 双出口",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: hasattr(src, 'audit_registry'); not used",
+   "neg_example_by": "neg-forms:check_source_coverage"
   },
   "target_audit.py#check_target_contract": {
    "alias": "target_audit.py#check_target_contract",
@@ -2707,7 +3164,11 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: for (rel, src) in missing; for (rel, src) in empty",
+   "neg_example_by": "neg-forms:check_target_contract"
   },
   "target_audit.py#check_target_selfproof": {
    "alias": "target_audit.py#check_target_selfproof",
@@ -2754,15 +3215,30 @@
     }
    ],
    "consumes": [
-    "src/app.py",
-    "src/nope.exe"
+    "H-0496"
    ],
-   "consumes_by": "body:常量",
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R162",
    "born_from_by": "docstring:target_audit",
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
    "guard_by": "gate:absent",
-   "mech_role": "member"
+   "mech_role": "member",
+   "method": [
+    "A2",
+    "M7"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=自证)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "neg_example": "红形态: rc != 0 or js.get('errors'); rc != 1 or '声明失效' not in got or '空壳' not in got",
+   "neg_example_by": "neg-forms:check_target_selfproof"
   },
   "port_audit.py#check_port": {
    "alias": "port_audit.py#check_port",
@@ -2812,7 +3288,11 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: hits; d['rc'] != 0",
+   "neg_example_by": "neg-forms:check_port"
   },
   "pack_audit.py#check_pack": {
    "alias": "pack_audit.py#check_pack",
@@ -2854,10 +3334,8 @@
      }
     }
    ],
-   "consumes": [
-    "scripts/bootstrap.py"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
    "mech_role": "infra",
@@ -2867,7 +3345,10 @@
     "round": "unrecoverable",
     "why_round_unknown": "引入轮次早于可追溯的提交粒度（git 只追到批量提交），机器不可复算；此处声明『它防什么缺陷』，不拿 by_round 冒充出处",
     "at": "R239"
-   }
+   },
+   "infra_name": "INV_PACKAGE",
+   "neg_example": "红形态: n_src >= 0 and n_proj != n_src; leaked",
+   "neg_example_by": "neg-forms:check_pack"
   },
   "ledger_paths.py#check_ledger_class": {
    "alias": "ledger_paths.py#check_ledger_class",
@@ -2912,16 +3393,17 @@
      }
     }
    ],
-   "consumes": [
-    "*.md"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "born_from": "R164",
    "born_from_by": "docstring:ledger_paths",
    "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
    "guard_by": "gate:absent",
    "mech_role": "infra",
-   "infra_by": "SKILL.md"
+   "infra_by": "SKILL.md",
+   "infra_name": "INV_SKILL",
+   "neg_example": "红形态: rows >= 3",
+   "neg_example_by": "neg-forms:check_ledger_class"
   },
   "check_mcp_dispatch": {
    "alias": "check_mcp_dispatch",
@@ -2970,7 +3452,10 @@
     }
    ],
    "mech_role": "infra",
-   "infra_by": "dist/npm-plugin/software-engineering-cognition/package.json"
+   "infra_by": "dist/npm-plugin/software-engineering-cognition/package.json",
+   "infra_name": "INV_PACKAGE",
+   "neg_example": "红形态: rc != 0; fails = [ … for l in out.splitlines() if l.strip().startswith('FAIL') ]",
+   "neg_example_by": "neg-forms:check_mcp_dispatch"
   },
   "check_verdict": {
    "alias": "check_verdict",
@@ -3014,7 +3499,28 @@
     }
    ],
    "mech_role": "infra",
-   "infra_by": "archive/.gate-verdict.json"
+   "infra_by": "archive/.gate-verdict.json",
+   "infra_name": "INV_INDEX",
+   "method": [
+    "A2",
+    "M7"
+   ],
+   "method_by": "landing_link.render:R173:derived(family=自证)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ],
+   "consumes": [
+    "H-0496"
+   ],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: _rc == 0",
+   "neg_example_by": "neg-forms:check_verdict"
   },
   "method_index.py#check_methods": {
    "alias": "method_index.py#check_methods",
@@ -3062,7 +3568,10 @@
     }
    ],
    "mech_role": "infra",
-   "infra_by": "archive/.method-index.json"
+   "infra_by": "archive/.method-index.json",
+   "infra_name": "INV_INDEX",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
   },
   "check_docnum": {
    "alias": "check_docnum",
@@ -3093,7 +3602,8 @@
    ],
    "method_why": "判据量=断言式读数能否回源，缺陷量=读数随系统状态腐化；两者是同一物理量（当下状态 vs 可复算源），故守 M1",
    "mech_role": "infra",
-   "infra_by": "SKILL.md"
+   "infra_by": "SKILL.md",
+   "infra_name": "INV_SKILL"
   },
   "check_rulings": {
    "alias": "check_rulings",
@@ -3103,8 +3613,8 @@
     "CONTAIN"
    ],
    "method": [
-    "M1",
-    "A7"
+    "M2",
+    "M3"
    ],
    "value": "bool",
    "scope": "archive/.rulings.json 的 rulings 字典；只判裁定条目的要素与单源，不判裁定内容对不对（对错是人的判断）",
@@ -3119,15 +3629,26 @@
    "quantum": "structure",
    "quantum_by": "author:R179:读的是裁定的结构要素齐备性（回退/失效/期限/锚），非条数、非比例",
    "consumes": [
-    "archive/.rulings.json"
+    "H-0477"
    ],
-   "consumes_by": "author:R179",
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（到期未决）/ WARN（存量缺口与未决计数）——未决本身不判红，判红会逼人草率决定",
    "neg_example": "把任一条 active 裁定的 revert 改成空串或「改回来就行」，RV1 必须报红；把 revisit_if 改成「将来再议」，RV2 必须报红（自证含此两条负例）",
    "mech_role": "infra",
    "infra_by": "archive/.rulings.json",
    "born_from_by": "docstring:cognition_gate",
-   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）"
+   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）",
+   "infra_name": "INV_INDEX",
+   "method_by": "landing_link.render:R173:derived(family=派生)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ]
   },
   "check_neg_forms": {
    "alias": "check_neg_forms",
@@ -3152,10 +3673,8 @@
    },
    "quantum": "structure",
    "quantum_by": "author:R180:读的是「每条会判红的判据是否至少有一条可命名的红形态」，按判据计数而非比例",
-   "consumes": [
-    "archive/.neg-forms.json"
-   ],
-   "consumes_by": "author:R180",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（清单 src_hash ≠ 现行源码）/ WARN（本体无守卫也无委托，须人工定位）",
    "neg_example": "把 archive/.neg-forms.json 的 src_hash 改成任意错值（不改判据源码），门禁 NEG 必须报「清单陈旧」并判红——这是派生层双真相的直接形态（自测已实跑）",
    "mech_role": "member",
@@ -3170,8 +3689,8 @@
     "JUDGE"
    ],
    "method": [
-    "M1",
-    "A1"
+    "A1",
+    "M1"
    ],
    "value": "bool",
    "scope": "budget_action.audit() 的触发/动作集合；只判「有无点名动作与净增长可证」，不判阈值本身是否合理（取向须人裁定）",
@@ -3186,18 +3705,25 @@
    "quantum": "structure",
    "quantum_by": "author:R182:读的是「每条越线是否有对应动作」，按触发项逐条对账而非比例",
    "consumes": [
-    "scripts/budget_action.py",
-    "scripts/budget_governor.py",
-    "scripts/.budget-policy.json",
-    "archive/.rulings.json",
-    "scripts/.budget-ledger.jsonl"
+    "H-0295",
+    "H-0650"
    ],
-   "consumes_by": "author:R182",
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（触发无动作）/ WARN（裁定空转、净增长未证、双源阈值）/ 判据不可导入即 EXIT=1",
    "neg_example": "构造 T=references.warn 越线、动作集合为空 → reconcile 报「触发无动作」；构造 archive 的回收去覆盖 references 触发 → 仍报红（自证实跑 14 条断言）",
    "mech_role": "member",
    "born_from_by": "docstring:cognition_gate",
-   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）"
+   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）",
+   "method_by": "landing_link.render:R173:derived(family=判据形态)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ]
   },
   "check_motif_carrier": {
    "alias": "check_motif_carrier",
@@ -3207,8 +3733,8 @@
     "JUDGE"
    ],
    "method": [
-    "M1",
-    "A1"
+    "A1",
+    "M1"
    ],
    "value": "bool",
    "scope": "archive/.motifs.json 的母题声明与成员清单；只判「复现有无载体」，不判母题内涵是否已逐条落成独立判据（该项单列 WARN）",
@@ -3223,16 +3749,36 @@
    "quantum": "structure",
    "quantum_by": "author:R182:按母题逐组判「有无载体」，不按成员条数算比例",
    "consumes": [
-    "scripts/motif_mine.py",
-    "archive/.motifs.json",
-    "archive/.cognition-queue.json"
+    "H-0218",
+    "H-0236",
+    "H-0261",
+    "H-0263",
+    "H-0304",
+    "H-0349",
+    "H-0379",
+    "H-0402",
+    "H-0419",
+    "H-0421",
+    "H-0595",
+    "H-0631",
+    "H-0648"
    ],
-   "consumes_by": "author:R182",
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（复现无载体/载体不在索引/内容不对账/缓存陈旧）/ WARN（统一母规则未逐条落成内容判据）",
    "neg_example": "motif_mine --selftest 实跑：母题 A/B 复现 2 条、carrier 空 → 报「无判据载体」；carrier=no_such_check → 报「不在判据索引」；载体存在但 desc 无锚 → 报「不含任一锚」",
    "mech_role": "member",
    "born_from_by": "docstring:cognition_gate",
-   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）"
+   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）",
+   "method_by": "landing_link.render:R173:derived(family=判据形态)",
+   "method_candidates": [
+    "作用域",
+    "判据形态",
+    "口径",
+    "在场",
+    "派生",
+    "自证",
+    "载体"
+   ]
   },
   "check_closure_domains": {
    "alias": "check_closure_domains",
@@ -3261,13 +3807,8 @@
     "MM-10"
    ],
    "born_from": "R184",
-   "consumes": [
-    "scripts/closure_gate.py",
-    "archive/.closure-domains.json",
-    "scripts/cognition_gate.py",
-    "bid-tech-proposal/scripts/bid.py"
-   ],
-   "consumes_by": "author:R184",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（规格体检失败/探针无判别力/源树内委托目标不存在/引擎不可导入）/ WARN（非机判项计数；分发包内委托目标不可验证须显式记录，不判缺陷）",
    "neg_example": "closure_gate --selftest 实跑 70 条断言：T01 负探针曾被正则漏掉即判红；未知检测器与缺证据项须 UNPROVEN；委托目标三态——源树真实目标 present、空目标 missing(ERR)、隔离形态无兄弟插件 unverifiable(WARN 且不得静默通过)，旧实现把 missing 与 unverifiable 压成二值导致 PORT/PKA 隔离副本必然 FAIL；隔离形态下凭空委托(no-such-plugin)仍判 missing=ERR，修法不制造假通过",
    "pre_use": {
@@ -3318,7 +3859,9 @@
     "why": "复用 MM-10 消费守卫：问题不是缺新机制，是四域只被声明未被消费"
    },
    "born_from_by": "docstring:cognition_gate",
-   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）"
+   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members"
   },
   "check_essence_contract": {
    "alias": "check_essence_contract",
@@ -3351,7 +3894,12 @@
    ],
    "method_by": "cell:CRITERION×REFER→族:载体",
    "mech_role": "infra",
-   "infra_by": "SKILL.md"
+   "infra_by": "SKILL.md",
+   "infra_name": "INV_SKILL",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红",
+   "neg_example_by": "neg-forms:check_essence_contract"
   },
   "check_bak_recursion": {
    "alias": "check_bak_recursion",
@@ -3384,7 +3932,12 @@
    ],
    "method_by": "cell:CRITERION×REFER→族:载体",
    "mech_role": "infra",
-   "infra_by": "scripts/rotate_archive.py"
+   "infra_by": "scripts/rotate_archive.py",
+   "infra_name": "INV_SCRIPT",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: nested",
+   "neg_example_by": "neg-forms:check_bak_recursion"
   },
   "check_host_capability": {
    "alias": "check_host_capability",
@@ -3417,7 +3970,12 @@
    ],
    "method_by": "cell:CRITERION×REFER→族:载体",
    "mech_role": "infra",
-   "infra_by": "SKILL.md"
+   "infra_by": "SKILL.md",
+   "infra_name": "INV_SKILL",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红",
+   "neg_example_by": "neg-forms:check_host_capability"
   },
   "check_host_sync": {
    "alias": "check_host_sync",
@@ -3450,7 +4008,12 @@
    ],
    "method_by": "cell:CRITERION×REFER→族:载体",
    "mech_role": "infra",
-   "infra_by": "SKILL.md"
+   "infra_by": "SKILL.md",
+   "infra_name": "INV_SKILL",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; extend(pe.get('errors') or []) 非空即红",
+   "neg_example_by": "neg-forms:check_host_sync"
   },
   "check_family_cap": {
    "alias": "check_family_cap",
@@ -3472,19 +4035,15 @@
     "why": "成员集合由 members_link.derive 从机制表派生；机制表缺失即报缺口不得报通过（fail-closed）",
     "delegated_by": "members_link.derive"
    },
-   "consumes": [
-    "archive/.mechanism-map.json",
-    "archive/.criteria-index.json"
-   ],
-   "consumes_by": "author:R239",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（单族成员 > 12）",
    "neg_example": "把测试族成员造到 13 条（12 条通过、13 条判红），check_family_cap 必须报「家族上限」——自证实跑",
    "mech_role": "member",
    "cell_declared": [
     "CRITERION",
     "CONTAIN"
-   ],
-   "scope_by": "author:R249:docstring SCOPE"
+   ]
   },
   "check_family_exclusive": {
    "alias": "check_family_exclusive",
@@ -3506,11 +4065,8 @@
     "why": "多归属集合由 members_link.derive 派生，不是字面量清单；派生缺失即报缺口",
     "delegated_by": "members_link.derive"
    },
-   "consumes": [
-    "archive/.mechanism-map.json",
-    "archive/.criteria-index.json"
-   ],
-   "consumes_by": "author:R239",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（单判据归属 > 2 族）",
    "neg_example": "造一条判据被 3 个族收录 → 必须报「族边界」判红；被 2 族收录 → 只报数不判红（自证覆盖两态）",
    "mech_role": "member",
@@ -3539,11 +4095,8 @@
     "why": "增量序列由 budget_governor.read_ledger 派生；台账缺失或 <3 轮即报未判定，不得默认通过",
     "delegated_by": "budget_governor.rate"
    },
-   "consumes": [
-    "scripts/.budget-ledger.jsonl",
-    "scripts/.budget-policy.json"
-   ],
-   "consumes_by": "author:R239",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "guard": "EXIT=1（任一段中位净增 > 5% 容量/轮）/ WARN（> 3%）/ 未判定（样本<3 轮）",
    "neg_example": "造 4 条台账使某段每轮 +6000 B（容量 100000）→ 必须报『净增长率失控』判红；实测中位 6%/轮 命中（自证已跑）",
    "mech_role": "member",
@@ -3559,7 +4112,6 @@
     "JUDGE"
    ],
    "scope": "archive/.criteria-index.json#criteria[*] × scripts/criteria_sv.py#satisfies",
-   "scope_by": "author:R249",
    "value": "tuple2",
    "derived_by": "author:R249",
    "universe": {
@@ -3578,7 +4130,12 @@
     "M1",
     "A1"
    ],
-   "method_by": "cell:CRITERION×JUDGE→族:判据形态"
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "infra_name": "INV_SCRIPT",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: not ok",
+   "neg_example_by": "neg-forms:check_satisfaction_relation"
   },
   "ledger_append.py#check_jr_blocks": {
    "alias": "check_jr_blocks",
@@ -3599,7 +4156,13 @@
    "quantum": "coverage",
    "quantum_by": "author:R37：判的是 JR 块三问与螺旋/收敛判定结构覆盖是否齐，与 check_joint_reviews 同量子",
    "guard": "delegate:cognition_gate.check_joint_reviews",
-   "guard_by": "gate:delegated"
+   "guard_by": "gate:delegated",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; return (not errs), …：errs 非空即红",
+   "neg_example_by": "neg-forms:check_jr_blocks"
   },
   "redemption_integrity.py#check_redemption": {
    "alias": "redemption_integrity.py#check_redemption",
@@ -3626,11 +4189,8 @@
    ],
    "guard": "EXIT=1（部分）/ WARN（部分）",
    "guard_by": "gate:errors+warnings 双出口",
-   "consumes": [
-    "harvest-queue.json",
-    "references/harvest-queue.json"
-   ],
-   "consumes_by": "body:常量",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
    "universe_history": [
     {
      "at": "2026-12-14 19:02:39",
@@ -3648,7 +4208,15 @@
       "kind_by": "measured:scope_check:R166"
      }
     }
-   ]
+   ],
+   "mech_role": "infra",
+   "infra_by": "archive/.landing-map.json",
+   "infra_name": "INV_INDEX",
+   "born_from": "R46",
+   "born_from_by": "docstring:redemption_integrity",
+   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）",
+   "neg_example": "红形态: cur; ref",
+   "neg_example_by": "neg-forms:check_redemption"
   },
   "meta_gap.py#check_meta_gap": {
    "alias": "meta_gap.py#check_meta_gap",
@@ -3690,7 +4258,23 @@
       "kind_by": "measured:scope_check:R166"
      }
     }
-   ]
+   ],
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "born_from": "R46",
+   "born_from_by": "docstring:meta_gap",
+   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: not disc['discriminative']; _SA",
+   "neg_example_by": "neg-forms:check_meta_gap"
   },
   "semantic_alignment.py#check_coordinate_authority": {
    "alias": "semantic_alignment.py#check_coordinate_authority",
@@ -3712,7 +4296,20 @@
    "applies_to": [
     "engine",
     "state"
-   ]
+   ],
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
+   "guard_by": "gate:absent",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "neg_example": "红形态: for r in rejects; not (mmeta.get('id') and len(mmeta.get('aliases') or []) >= 2 and mmeta.get('transfer', {}).get('可迁移') and mmeta.get('transfer', {}).get(",
+   "neg_example_by": "neg-forms:check_coordinate_authority"
   },
   "semantic_alignment.py#check_struct_alignment": {
    "alias": "semantic_alignment.py#check_struct_alignment",
@@ -3757,7 +4354,1073 @@
       "kind_by": "measured:scope_check:R166"
      }
     }
+   ],
+   "mech_role": "infra",
+   "infra_by": "archive/.law-falsifier-map.json",
+   "infra_name": "INV_INDEX",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
+   "guard_by": "gate:absent",
+   "neg_example": "红形态: lid not in sigs; not pred or pred not in src",
+   "neg_example_by": "neg-forms:check_struct_alignment"
+  },
+  "meta_survey.py#check_meta_survey": {
+   "alias": "meta_survey.py#check_meta_survey",
+   "desc": "元机制普查地图新鲜度 + 0-member 族观测（从实体派生，非手写）",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "独立执行器：元机制普查（MM 族 0 成员 / 元机制脚本清单），从 registry/mechanism-map/criteria-index 派生",
+   "value": "tuple3",
+   "derived_by": "R160",
+   "universe": {
+    "kind": "derived",
+    "role": "required",
+    "why": "全集由 scope 声明"
+   },
+   "applies_to": [
+    "engine",
+    "state"
+   ],
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "born_from": "R48",
+   "born_from_by": "docstring:meta_survey",
+   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）",
+   "guard": "WARN",
+   "guard_by": "gate:warnings.extend（目标 _msv_e,_msv_w,_msv_r）",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "observable": "scope 存在时审 独立执行器：元机制普查（MM 族 0 成员 / 元机制脚本清单），从 registry/mechanism-map/cr → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R296 (scope)"
+  },
+  "check_lattice": {
+   "desc": "R273 数学闭环三断言：CONV-1 收敛律（债务量 d 序列非增/平台/破裂）+ COMP-1 关系算子复合闭包（声明复合承载实例）+ L3-1 三值语义格（Kleene K3 ¬∧∨∀∃ 真值表 + 与 fail-closed 聚合一致）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.traj.jsonl#m.warn × archive/.rho-ledger.jsonl (d) × archive/.criteria-index.json#criteria[*].cell；archive/.warn-disposition.json#entries(class=debt|waived)",
+   "value": "tuple3",
+   "derived_by": "author:R273",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "conserve",
+   "quantum_by": "author:R273：收敛律测债务量守恒/不变（d 序列非增/平台），复合闭包测声明→承载，三值格测运算真值表",
+   "guard": "ERROR（K3 自证失败/收敛破裂）/ WARN（声明复合无实例/收敛 UNPROVEN）",
+   "guard_by": "gate:active:cognition_gate→check_lattice",
+   "born_from": "R273",
+   "born_from_by": "author:R273",
+   "mech_role": "member",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "observable": "scope 存在时审 archive/.traj.jsonl#m.warn × archive/.rho-ledger.jsonl (d) × → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R296 (scope)",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; extend(r.get('errors') or []) 非空即红",
+   "neg_example_by": "neg-forms:check_lattice"
+  },
+  "check_operator_mine": {
+   "desc": "R276 算子自动挖掘：从判据语料（cell[1] 主关系 + 语料线索次关系）归纳复合算子候选（支持≥3 且未声明）；dormant 关系观测；不判红候选(人裁输入)，判红清单陈旧",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.criteria-index.json#criteria[*].cell × operators.relation/composite；archive/.operator-candidates.json",
+   "value": "tuple3",
+   "derived_by": "author:R276",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R276：候选由语料配对支持数覆盖（文档：算子候选支持数=覆盖量）",
+   "guard": "ERROR（清单陈旧/自证失败）；WARN（清单缺失）",
+   "guard_by": "gate:active:cognition_gate→check_operator_mine",
+   "born_from": "R276",
+   "born_from_by": "author:R276",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_operator_mine",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_operator_adopt": {
+   "desc": "R277 算子自动命名+登记：高承载复合算子候选自动命名为结构坐标 R1∘R2（机检命名规范），登记入 operators.composite 并由 COMP-1 认领检验；高承载未声明复合悬置 >0 = 未收束",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.operator-candidates.json × archive/.criteria-index.json#operators.composite × scripts/lattice.py#_declared_composites",
+   "value": "tuple3",
+   "derived_by": "author:R277",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R277：候选→已声明 的覆盖量（未收束候选数）",
+   "guard": "ERROR（高承载未声明/命名不合规/自证失败）；WARN（清单缺失）",
+   "guard_by": "gate:active:cognition_gate→check_operator_mine",
+   "born_from": "R277",
+   "born_from_by": "author:R277",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: pend",
+   "neg_example_by": "neg-forms:check_operator_adopt",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_criterion_synth": {
+   "desc": "R277 判据自动合成：枚举矩阵 (对象×关系×量子) 空位=判据合成候选（格缺/量子缺，增益=承载数×1-成本）；不判红候选，判红清单陈旧",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.criterion-candidates.json × archive/.criteria-index.json#criteria[*].cell/quantum",
+   "value": "tuple3",
+   "derived_by": "author:R277",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R277：矩阵空位的覆盖量（空位数/总格数）",
+   "guard": "ERROR（清单陈旧/自证失败）",
+   "guard_by": "gate:active:cognition_gate→check_criterion_synth",
+   "born_from": "R277",
+   "born_from_by": "author:R277",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_criterion_synth",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_cognition_ablation": {
+   "desc": "R277 认知消融：逐维度开关量承重（关系/对象/量子/机制族/算子/来源），空转维度报数（空族/dormant/量子空转）；不判红空转，判红清单陈旧",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.cognition-ablation.json × archive/.criteria-index.json × archive/.mechanism-map.json",
+   "value": "tuple3",
+   "derived_by": "author:R277",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R277：消融覆盖量（各维度 drop 计数）",
+   "guard": "ERROR（清单陈旧/自证失败）",
+   "guard_by": "gate:active:cognition_gate→check_cognition_ablation",
+   "born_from": "R277",
+   "born_from_by": "author:R277",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_cognition_ablation",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_joint_audit": {
+   "desc": "R277 联合审计：本仓×业界同构对照（references/58 吸收表），落点可解析性 + 口号（宣称无载体）报数；不判红边界，判红清单陈旧",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.joint-audit.json × references/58-算子归纳与业界同构吸收.md",
+   "value": "tuple3",
+   "derived_by": "author:R277",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R277：吸收表落点的可解析覆盖量",
+   "guard": "ERROR（清单陈旧/自证失败）",
+   "guard_by": "gate:active:cognition_gate→check_joint_audit",
+   "born_from": "R277",
+   "born_from_by": "author:R277",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_joint_audit",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_ast_op_sem": {
+   "desc": "R278 AST 算子语义：判据实现体行为签名（六关系承载计数）与 cell[1] 对账；不猜分类，只判承载痕迹；anomaly 报数",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.ast-op-sem.json × archive/.criteria-index.json#criteria[*].cell × scripts/*.py",
+   "value": "tuple3",
+   "derived_by": "author:R278",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R278：判据实现体承载的覆盖量（承载痕迹>0）",
+   "guard": "ERROR（清单陈旧/自证失败）；anomaly 报数不判红",
+   "guard_by": "gate:active:cognition_gate→check_ast_op_sem",
+   "born_from": "R278",
+   "born_from_by": "author:R278",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_ast_op_sem",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_cognition_graph": {
+   "desc": "R282 认知关系网：点→线→面——认知节点间可复算派生边（CO_CARRIED/SAME_FAMILY/SAME_CELL/LEXICAL）+中心度/社区/关键节点；孤立与无边报数",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.cognition-graph.json × archive/.landing-map.json × references/harvest-queue.json",
+   "value": "tuple3",
+   "derived_by": "author:R282",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R282：认知节点间边覆盖（边数/孤立数）",
+   "guard": "ERROR（清单陈旧/自证失败）；孤立报数不判红",
+   "guard_by": "gate:active:cognition_gate→check_cognition_graph",
+   "born_from": "R282",
+   "born_from_by": "author:R282",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_cognition_graph",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_meta_distill": {
+   "desc": "R282 元认知提炼：从 M 迁移律提炼重复出现的同构模式，对账 M1-M7 覆盖→候选元认知；候选报数，不自动升格",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.meta-distill.json × archive/governance/growth-ledger.md × references/44-SKILL载荷下沉存档.md",
+   "value": "tuple3",
+   "derived_by": "author:R282",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R282：M 条目的同构模式覆盖量",
+   "guard": "ERROR（清单陈旧/自证失败）；候选报数不判红",
+   "guard_by": "gate:active:cognition_gate→check_meta_distill",
+   "born_from": "R282",
+   "born_from_by": "author:R282",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_meta_distill",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_dimension_map": {
+   "desc": "R283 维度地图：用户提出 5 维（权威）每维须有载体+闭环见证；我补候选标 by=assistant 待用户确认；机器不擅自归并用户维度",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.dimension-map.json × references/59-认知生长纲领与路线.md",
+   "value": "tuple3",
+   "derived_by": "author:R283",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R283：维度闭环覆盖（用户维度 closure_ok）",
+   "guard": "ERROR（用户维度闭环不完整）",
+   "guard_by": "gate:active:cognition_gate→check_dimension_map",
+   "born_from": "R283",
+   "born_from_by": "author:R283",
+   "mech_role": "member",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: bad = [ … for d in dims if not all((str(d.get(k) or '').strip() for k in need)) or not d.get('closure_ok') ]; bad",
+   "neg_example_by": "neg-forms:check_dimension_map"
+  },
+  "check_meta_domain": {
+   "desc": "R284 多域元认知产出均匀性：各域（标书/游戏/交通…）按语料形态（律式/教训式）提候选元认知，盲区报数；元机制不只面向软件域",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.meta-domain.json × references/harvest-queue.json",
+   "value": "tuple3",
+   "derived_by": "author:R284",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R284：多域元认知产出的覆盖量（有候选的域/有语料的域）",
+   "guard": "ERROR（清单陈旧/自证失败）；盲区报数不判红",
+   "guard_by": "gate:active:cognition_gate→check_meta_domain",
+   "born_from": "R284",
+   "born_from_by": "author:R284",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_meta_domain",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_cognition_metabolism": {
+   "desc": "R284 认知代谢：生产者/消费者；hungry=无消费者的认知（饥饿/空转，报数不判红）；矛盾驱动生长",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.cognition-metabolism.json × archive/.criteria-index.json#criteria",
+   "value": "tuple3",
+   "derived_by": "author:R284",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R284：认知的消费者覆盖（有消费者/全部判据）",
+   "guard": "ERROR（清单陈旧/自证失败）；hungry 报数",
+   "guard_by": "gate:active:cognition_gate→check_cognition_metabolism",
+   "born_from": "R284",
+   "born_from_by": "author:R284",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_cognition_metabolism",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_family_split": {
+   "desc": "R285 家族上限出口（MM-01 的出口）：超限族给可复算分流候选（少数 cell 成员→移出；按 cell 找主导族→归族建议），不再报红后让人盲挪（认知黑洞）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.family-split.json × archive/.mechanism-map.json × archive/.criteria-index.json",
+   "value": "tuple3",
+   "derived_by": "author:R285",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R285：超限族的分流出口覆盖（有出口/超限族）",
+   "guard": "ERROR（清单陈旧/自证失败）；超限无出口报数",
+   "guard_by": "gate:active:cognition_gate→check_family_split",
+   "born_from": "R285",
+   "born_from_by": "author:R285",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_family_split",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_self_health": {
+   "desc": "R285 自身健康视图：联合世界知识 10 维（正确性/一致性/覆盖/新鲜度/吞吐/耦合/代谢/追溯/分离/复现）聚合，ok/warn/crit/unknown 报数；缺维诚实报",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.self-health.json × 各派生读数 × 业界健康观测对照",
+   "value": "tuple3",
+   "derived_by": "author:R285",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R285：健康维度覆盖（ok 维/总维）",
+   "guard": "ERROR（清单陈旧/自证失败）；未知维度报数",
+   "guard_by": "gate:active:cognition_gate→check_self_health",
+   "born_from": "R285",
+   "born_from_by": "author:R285",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_self_health",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_self_outputs": {
+   "desc": "R288 SELF_OUTPUTS 对账：stores 里 role=derived 的 archive 根 json 须排除出 impl_hash（否则重扫即 specimens 失配）；derived 未排除→ERROR",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.stores.json#stores[*].role × scripts/verdict.py#SELF_OUTPUTS",
+   "value": "tuple3",
+   "derived_by": "author:R288",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R288：derived 的 SELF_OUTPUTS 覆盖",
+   "guard": "ERROR（derived 未排除出 impl_hash）",
+   "guard_by": "gate:active:cognition_gate→check_self_outputs",
+   "born_from": "R288",
+   "born_from_by": "author:R288",
+   "mech_role": "member",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: missing",
+   "neg_example_by": "neg-forms:check_self_outputs"
+  },
+  "check_counter_map": {
+   "desc": "R289 计数器归一：R 号 ↔ 第N轮 映射可复算（同号多段=append-only 非异主题）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/governance/growth-ledger.md × archive/.claims/allocations.jsonl",
+   "value": "tuple3",
+   "derived_by": "author:R289",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "at": "scripts/counter_map.py#check",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R289",
+   "guard": "ERROR（无映射/自证失败）",
+   "guard_by": "gate:active:cognition_gate→check_counter_map",
+   "born_from": "R289",
+   "born_from_by": "author:R289",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_counter_map",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_human_bandwidth": {
+   "desc": "R289 人裁带宽：待裁/已裁比（>1 越线 WARN 提示降级；不自动降级）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.landing-map.json#candidates vs rejected+links",
+   "value": "tuple3",
+   "derived_by": "author:R289",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "at": "scripts/human_bandwidth.py#check",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R289",
+   "guard": "WARN（越线）；不自动降级",
+   "guard_by": "gate:active:cognition_gate→check_human_bandwidth",
+   "born_from": "R289",
+   "born_from_by": "author:R289",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_human_bandwidth",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_gate_sections": {
+   "desc": "R289 大文件分区导航：gate 函数归族地图新鲜（行号对得上）；不判行数、不硬拆",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "scripts/cognition_gate.py × archive/.gate-sections.json",
+   "value": "tuple3",
+   "derived_by": "author:R289",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "at": "scripts/gate_sections.py#check",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R289",
+   "guard": "ERROR（不可执行）；陈旧仅WARN",
+   "guard_by": "gate:active:cognition_gate→check_gate_sections",
+   "born_from": "R289",
+   "born_from_by": "author:R289",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_gate_sections",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_remaining_work": {
+   "desc": "R289 剩余工作台账：三源聚合（JR 未收敛 / task-queue / C-todo）；陈旧 ERROR，open 报数",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.remaining-work.json × JR/task-queue/growth-ledger",
+   "value": "tuple3",
+   "derived_by": "author:R289",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "at": "scripts/remaining_work.py#check",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R289",
+   "guard": "ERROR（陈旧/自证失败）；open 报数",
+   "guard_by": "gate:active:cognition_gate→check_remaining_work",
+   "born_from": "R289",
+   "born_from_by": "author:R289",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_remaining_work",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_scale_redline": {
+   "desc": "R290 规模红线：单文件行数上限（软 1500/硬 3000）+ XFAIL 白名单（游戏域 R359 先例：超限入白名单不阻断，拆一项移一项自动转正）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "scripts/*.py × references/*.md × archive/.scale-waivers.json",
+   "value": "tuple3",
+   "derived_by": "author:R290",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "at": "scripts/scale_redline.py#check",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R290",
+   "guard": "ERROR（超硬线无白名单）；软线/逾期 WARN",
+   "guard_by": "gate:active:cognition_gate→check_scale_redline",
+   "born_from": "R290",
+   "born_from_by": "author:R290",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_scale_redline",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_dep_observe": {
+   "desc": "R290 运行时数据依赖观测：dep_observe 用 audit hook 抓判据实读文件（补静态正则漏）；并入 specimens 受影响集",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.dep-observe.json",
+   "value": "tuple3",
+   "derived_by": "author:R290",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R290",
+   "guard": "WARN（缺/空）",
+   "guard_by": "gate:active:cognition_gate→check_dep_observe",
+   "born_from": "R290",
+   "born_from_by": "author:R290",
+   "mech_role": "member",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "observable": "scope 存在时审 archive/.dep-observe.json → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R296 (scope)"
+  },
+  "check_obs_disposition": {
+   "desc": "R292 观测处置册：观测读数须有 owner/class/due（否则只增不减=空转）；未入册/逾期 WARN",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.obs-disposition.json × 各派生观测读数",
+   "value": "tuple3",
+   "derived_by": "author:R292",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "at": "scripts/obs_disposition.py#check",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R292",
+   "guard": "WARN（未入册/逾期）",
+   "guard_by": "gate:active:cognition_gate→check_obs_disposition",
+   "born_from": "R292",
+   "born_from_by": "author:R292",
+   "mech_role": "member",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: not ok_s",
+   "neg_example_by": "neg-forms:check_obs_disposition",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_members_basis": {
+   "desc": "R293 机制族成员依据（决策无依据核查）：有成员须 members_by；迁族须 member_moves from/to/why/by 齐",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.mechanism-map.json#entries[*].members/members_by/member_moves",
+   "value": "tuple3",
+   "derived_by": "author:R293",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R293",
+   "guard": "ERROR（有成员无依据/迁族缺依据）",
+   "guard_by": "gate:active:cognition_gate→check_members_basis",
+   "born_from": "R293",
+   "born_from_by": "author:R293",
+   "mech_role": "member",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "neg_example": "红形态: miss_by; bad_moves",
+   "neg_example_by": "neg-forms:check_members_basis"
+  },
+  "check_round_closure": {
+   "desc": "R298 四步闭环体检：近20轮每轮是否「改产生层→补判据→重派生→同样本复验」四步齐（缺步=无 born_from 新判据）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/governance/growth-ledger.md × archive/.criteria-index.json#born_from",
+   "scope_by": "author:R298",
+   "value": "tuple3",
+   "derived_by": "author:R298",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R298",
+   "guard": "WARN（近20轮缺步：无新判据）",
+   "guard_by": "gate:active:cognition_gate→check_round_closure",
+   "born_from": "R298",
+   "born_from_by": "author:R298",
+   "mech_role": "member",
+   "method": "A7",
+   "method_by": "author:R299",
+   "observable": "scope 存在时审近 N 轮 growth-ledger 的 R 条 → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R299 (scope)",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_meta_probe": {
+   "desc": "R300 三类问题（级联/记错/后靠）批量探针体检：后靠=JR未收敛未进remaining；记错=强推测断言数",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/governance/joint-reviews.md × archive/governance/growth-ledger.md × meta_probe",
+   "scope_by": "author:R300",
+   "value": "tuple3",
+   "derived_by": "author:R300",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "delegated_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R300",
+   "guard": "WARN（后靠/记错探针命中）",
+   "guard_by": "gate:active:cognition_gate→check_meta_probe",
+   "born_from": "R300",
+   "born_from_by": "author:R300",
+   "mech_role": "member",
+   "method": "A7",
+   "method_by": "author:R300",
+   "observable": "scope 存在时审近 3 JR 未收敛 / 强推测断言 → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R301 (scope)",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_threshold_basis": {
+   "desc": "R301 阈值依据体检：scripts 顶层常量有无「依据」注释（无依据=拍数候选，FAMILY_CAP=12 的泛化）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "scripts/*.py 顶层 UPPER=number 常量 × 注释依据词",
+   "scope_by": "author:R301",
+   "value": "tuple3",
+   "derived_by": "author:R301",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "delegated_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R301",
+   "guard": "WARN（阈值无依据=拍数候选）",
+   "guard_by": "gate:active:cognition_gate→check_threshold_basis",
+   "born_from": "R301",
+   "born_from_by": "author:R301",
+   "mech_role": "member",
+   "method": "A7",
+   "method_by": "author:R301",
+   "observable": "scope 存在时扫 scripts 顶层常量 → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R301 (scope)",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_error_traverse": {
+   "desc": "R302 错误类型遍历：72 D 条→5 类错误类型→各类型有无 EXIT=1 防复发判据（制度性缺口）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/governance/growth-ledger.md#D 条 × archive/.criteria-index.json#guard",
+   "scope_by": "author:R302",
+   "value": "tuple3",
+   "derived_by": "author:R302",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "delegated_by": "scope_check.py:auto"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R302",
+   "guard": "WARN（错误类型有制度性缺口）",
+   "guard_by": "gate:active:cognition_gate→check_error_traverse",
+   "born_from": "R302",
+   "born_from_by": "author:R302",
+   "mech_role": "member",
+   "method": "A7",
+   "method_by": "author:R302",
+   "observable": "scope 存在时遍历 D 条与判据 guard → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R302 (scope)",
+   "neg_example": "红形态: _expired",
+   "neg_example_by": "neg-forms:check_error_traverse",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_user_actions": {
+   "desc": "R303 用户待办账本体检：『留给你的』收口机制（open 未处置 WARN / 逾期 EXIT=1）",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.user-actions.json#actions",
+   "scope_by": "author:R303",
+   "value": "tuple3",
+   "derived_by": "author:R303",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "delegated_by": "scope_check.py:auto",
+    "derived_by": "scope_check:R166 实测（AST 派生位）",
+    "kind_by": "measured:scope_check:R166"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R303",
+   "guard": "WARN（open 未处置）/ EXIT=1（逾期）",
+   "guard_by": "gate:active:cognition_gate→check_user_actions",
+   "born_from": "R303",
+   "born_from_by": "author:R303",
+   "mech_role": "member",
+   "method": "A7",
+   "method_by": "author:R303",
+   "observable": "scope 存在时读 .user-actions.json → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R303 (scope)",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: _exp",
+   "neg_example_by": "neg-forms:check_user_actions",
+   "universe_history": [
+    {
+     "at": "2026-12-17 10:39:09",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "delegated",
+      "role": "universe",
+      "delegated_by": "scope_check.py:auto"
+     },
+     "to": {
+      "kind": "derived",
+      "role": "universe",
+      "delegated_by": "scope_check.py:auto",
+      "derived_by": "scope_check:R166 实测（AST 派生位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
    ]
+  },
+  "check_disposition_matrix": {
+   "desc": "R305 四套处置体系矛盾消融体检：对象分层(告警/观测读数/错误类型/认知条目) + 同义 waived 统一 + 同名 obs 消歧",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "scope": "archive/.disposition-matrix.json",
+   "scope_by": "author:R305",
+   "value": "tuple3",
+   "derived_by": "author:R305",
+   "universe": {
+    "kind": "derived",
+    "role": "universe",
+    "delegated_by": "scope_check.py:auto",
+    "derived_by": "scope_check:R166 实测（AST 派生位）",
+    "kind_by": "measured:scope_check:R166"
+   },
+   "quantum": "coverage",
+   "quantum_by": "author:R305",
+   "guard": "WARN（waived 未统一）",
+   "guard_by": "gate:active:cognition_gate→check_disposition_matrix",
+   "born_from": "R305",
+   "born_from_by": "author:R305",
+   "mech_role": "member",
+   "method": "A7",
+   "method_by": "author:R305",
+   "observable": "scope 存在时读 .disposition-matrix.json → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R305 (scope)",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "universe_history": [
+    {
+     "at": "2026-12-17 10:39:09",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "delegated",
+      "role": "universe",
+      "delegated_by": "scope_check.py:auto"
+     },
+     "to": {
+      "kind": "derived",
+      "role": "universe",
+      "delegated_by": "scope_check.py:auto",
+      "derived_by": "scope_check:R166 实测（AST 派生位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
+  },
+  "check_collision_selftest": {
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "desc": "R306 前沿对账自证体检位：跑 collision_scan.py --selftest，四组断言任一不过即判红（注入未报红/收据消费失效/前沿推进吞缺口/已注册误抓）——对账逻辑本身的回归可检测性（R166 同构：声称自证的机制须 gate 跑其 --selftest，rc!=0 判红）",
+   "scope": "scripts/collision_scan.py --selftest 四组断言（注入报红/收据归零报数/不推进前沿/不误抓）",
+   "value": "tuple3",
+   "derived_by": "R166 同构（check_mcp_dispatch/check_verdict 同族）：前沿对账是事后检测层，对账逻辑本身静默退化时，台账与注册表的复式记账只剩『看起来在对账』",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe",
+    "derived_by": "scope_check.py:auto",
+    "delegated_by": "scope_check:R166 实测（AST 委托位）",
+    "kind_by": "measured:scope_check:R166"
+   },
+   "quantum": "consume",
+   "quantum_by": "author:R306：四组断言实测判「对账逻辑能否仍检出并消费未注册缺口」（注入必报红＝检出消费边、收据归零＝消费边、前沿不吞＝守恒边），与 check_gap_injection_hard（author:R248 判消费边而非文本声明）同构",
+   "born_from": "R306",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（自证未通过＝对账机制不可信）/ WARN（collision_scan 缺失）",
+   "guard_by": "gate:errors+warnings 双出口（cs_err,cs_warn,cs_rows）",
+   "mech_role": "member",
+   "method": [
+    "A2",
+    "M7"
+   ],
+   "method_by": "author:R306:family=自证→[M7,A2]（.family-method-map.json 自证族：自证全绿是触发层证据≠送达消费，完备性不可自证）",
+   "neg_example": "红形态: rc != 0——对账逻辑退化（注入未注册号未报红/收据消费失效/前沿推进吞新缺口/已注册号误抓）时自证失败，本判据必须报红",
+   "neg_example_by": "neg-forms:check_collision_selftest",
+   "universe_history": [
+    {
+     "at": "2026-12-17 10:39:09",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "derived",
+      "role": "universe",
+      "derived_by": "scope_check.py:auto"
+     },
+     "to": {
+      "kind": "delegated",
+      "role": "universe",
+      "derived_by": "scope_check.py:auto",
+      "delegated_by": "scope_check:R166 实测（AST 委托位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ],
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
+  },
+  "check_layout_hygiene": {
+   "alias": "check_layout_hygiene",
+   "desc": "格局体检（LH，R45+ Stage D）：两物理量——A 跟踪备份＝git index 成员资格（非磁盘存在性）判红；B 散乱备份＝托管位(.rollback)外布局判警告（gc 有 TTL 出口不阻断）。挡的是备份形态文件泄漏进分发渠道与托管位外散落",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "全树 os.walk（剪 .git/node_modules，.rollback 托管位跳过）＋ git ls-files index 维度；单一真相源 budget_governor.layout_hygiene，本判据只消费不复制口径",
+   "value": "tuple3",
+   "derived_by": "R45-layout-hygiene",
+   "universe": {
+    "kind": "delegated",
+    "role": "universe"
+   },
+   "applies_to": [
+    "engine"
+   ],
+   "born_from": "R45",
+   "born_from_by": "docstring:cognition_gate",
+   "born_from_by_by": "docstring:born_from 凭证（值已存在，凭证缺失）",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "neg_example": "红形态: extend([ … for e in _lh['errors'] ])",
+   "neg_example_by": "neg-forms:check_layout_hygiene",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
   }
  },
  "policies": {
@@ -3894,24 +5557,29 @@
     "ref": "scripts/mu_nu.py",
     "names": [
      "mu",
-     "nu"
+     "nu",
+     "neg",
+     "conj",
+     "disj",
+     "forall",
+     "exists"
     ],
-    "partial": "¬∧∨∀ 仍内联在 31 条判据体内，未成为可独立调用的算子集",
-    "note": "μ/ν 已具象化"
+    "note": "μ/ν + ¬∧∨∀∃ 逻辑算子集已具象化（R48）"
    },
    "Phi": {
-    "kind": "na",
-    "why": "命题空间无'性质类归属'判据：没有任何判据在问'某条判据覆盖哪类性质'，故登记表只会是装饰（A2 触发≠消费）。真需求出现时再建。"
+    "kind": "table",
+    "ref": "archive/.criteria-index.json",
+    "ptr": "property_classes.classes",
+    "note": "R276：性质类登记表（safety/liveness/counting covered，regular missing）——由 NA 转为 PARTIAL（如实暴露 regular 缺口）"
    },
    "models": {
     "kind": "code",
     "ref": "scripts/criteria_sv.py",
     "names": [
-     "_shape",
-     "normalize"
+     "normalize",
+     "satisfies"
     ],
-    "partial": "只有返回型归一（V 的形状），未定义'实例满足判据'的满足关系",
-    "note": "求值语义载体"
+    "note": "R273：求值语义⊨＝V 归一函子 N（normalize）+ 满足关系 S（satisfies 三态 sat/unsat/undetermined）；R249 已补 satisfies 定义"
    }
   },
   "A": {
@@ -3999,23 +5667,35 @@
    "CONSERVE": "守恒：变换前后总量相等（字节/节数/条目数）",
    "COVER": "覆盖：全集须被覆盖，漏一即缺陷（universe 的唯一合法用法）",
    "REFER": "指称：名字/指针须解析到实体，解析不了须报不可定位而非缺件",
-   "JUDGE": "判定：谓词取值（bool/tuple），须声明取值域 V"
+   "JUDGE": "判定：谓词取值（bool/tuple），须声明取值域 V",
+   "ORDER": "顺序：同一全序/偏序上的先后关系（如迁移先于落位、依赖先于引用）；OP 声明补齐 R274（relations 枚举有 ORDER 而算子表漏——双源漂移）"
   },
   "object": {
    "CRITERION": "判据自身",
    "LEDGER": "账本/台账",
    "OBJ": "工程对象",
    "CAPACITY": "容量（载荷/余量）",
-   "ALLOC": "编号与轮次分配"
+   "ALLOC": "编号与轮次分配",
+   "FACT": "事实/命题记录（如判据指标、计数读数）",
+   "SIGNOFF": "签收/裁定记录（人工确认载体）",
+   "ARTIFACT": "工程产物（产物文件/交付件）"
   },
   "composite": {
    "ITER": "遍历：对有限枚举逐个施加判据。实现 criteria_sv.SITER（For/ListComp/SetComp/GeneratorExp/DictComp）——与 AST 节点类型一一对应，不是词表",
    "RECUR": "递归：对象自相似时下降一层。实现 cogledger.resolve 多值分支（list→逐个 resolve→聚合）",
    "CYCLE": "循环：迭代到不动点。实现 traj 变化点序列（全同则不追加）",
-   "COMPOSE": "复合：算子套算子。实现 gate 内 check_* 的聚合（fail-closed 合成，不取多数）"
+   "COMPOSE": "复合：算子套算子。实现 gate 内 check_* 的聚合（fail-closed 合成，不取多数）",
+   "CONTAIN∘COVER": "复合算子 CONTAIN∘COVER= 包含：集合A ⊆ 集合B（射程、子集、必备项）；覆盖：全集须被覆盖，漏一即缺陷（universe 的唯一合法用法）。自动归纳：6 条判据承载（check_legacy_coverage、check_scope、index_audit.py#check_operators）；语义由关系定义合成（R276 自动命名）",
+   "CONTAIN∘REFER": "复合算子 CONTAIN∘REFER= 包含：集合A ⊆ 集合B（射程、子集、必备项）；指称：名字/指针须解析到实体，解析不了须报不可定位而非缺件。自动归纳：6 条判据承载（check_role_guard、check_addr_law、check_legacy_coverage）；语义由关系定义合成（R276 自动命名）",
+   "CONTAIN∘JUDGE": "复合算子 CONTAIN∘JUDGE= 包含：集合A ⊆ 集合B（射程、子集、必备项）；判定：谓词取值（bool/tuple），须声明取值域 V。自动归纳：5 条判据承载（check_cognition_ledger、check_intake_carrier、ledger_append.py#check_attribution）；语义由关系定义合成（R276 自动命名）",
+   "JUDGE∘REFER": "复合算子 JUDGE∘REFER= 判定：谓词取值（bool/tuple），须声明取值域 V；指称：名字/指针须解析到实体，解析不了须报不可定位而非缺件。自动归纳：5 条判据承载（check_mu_nu、check_mechanism_map、check_trigger_receipt）；语义由关系定义合成（R276 自动命名）",
+   "ALIGN∘COVER": "复合算子 ALIGN∘COVER= 对齐：同一量的两个口径须给出同一结论（对账方向由此导出 op 对偶）；覆盖：全集须被覆盖，漏一即缺陷（universe 的唯一合法用法）。自动归纳：4 条判据承载（check_family_members、check_origin、check_closure_domains）；语义由关系定义合成（R276 自动命名）",
+   "ALIGN∘REFER": "复合算子 ALIGN∘REFER= 对齐：同一量的两个口径须给出同一结论（对账方向由此导出 op 对偶）；指称：名字/指针须解析到实体，解析不了须报不可定位而非缺件。自动归纳：8 条判据承载（index_audit.py#check_domain_meta_ratio、check_mechanism_map、check_reduce_audit）；语义由关系定义合成（R276 自动命名）",
+   "COVER∘JUDGE": "复合算子 COVER∘JUDGE= 覆盖：全集须被覆盖，漏一即缺陷（universe 的唯一合法用法）；判定：谓词取值（bool/tuple），须声明取值域 V。自动归纳：3 条判据承载（ledger_append.py#check_jr_blocks、check_meta_distill、check_self_health）；语义由关系定义合成（R276 自动命名）"
   },
   "declared_by": "manual:R155",
-  "failure_condition": "若某判据使用的关系算子不在 relation 内，OP 判红；若 composite 的四个实现位置任一消失，算子的复合能力即降级（须同步改声明，否则声明成为空壳）"
+  "failure_condition": "若某判据使用的关系算子不在 relation 内，OP 判红；若 composite 的四个实现位置任一消失，算子的复合能力即降级（须同步改声明，否则声明成为空壳）",
+  "composite_vetoed": {}
  },
  "universe_domain": {
   "role": [
@@ -4045,9 +5725,48 @@
  },
  "landing_map": {
   "path": "archive/.landing-map.json",
-  "links": 18,
+  "links": 66,
   "render_at": "R158",
-  "method_derived": 11,
-  "family_map_status": "pending_ratify"
+  "method_derived": 29,
+  "family_map_status": "absent"
+ },
+ "property_classes": {
+  "schema": 1,
+  "why": "R276 认知空间补充：J 空间的性质类 Φ（45 §10.3：正则/计数/safety/liveness）此前标 NA（'无判据问性质类归属'）；但性质类并非装饰——它是判据覆盖性质的分类轴。给 J.Phi 建真实登记表（按判据实际承载的性质类），如实标 covered/missing（regular 无载体→missing）。",
+  "classes": {
+   "safety": {
+    "status": "covered",
+    "carrier": [
+     "check_mu_nu",
+     "check_lattice"
+    ],
+    "note": "违例可由单状态判定——ν 最大不变集 + 三断言（fail-closed）是 safety 形态"
+   },
+   "liveness": {
+    "status": "covered",
+    "carrier": [
+     "check_mu_nu",
+     "check_trajectory"
+    ],
+    "note": "最终可达/收敛——μ 最小不动点 + 轨迹趋势"
+   },
+   "counting": {
+    "status": "covered",
+    "carrier": [
+     "check_capacity_rate",
+     "check_family_cap",
+     "check_capacity_governance"
+    ],
+    "note": "计数/阈值类——容量净增率、家族上限、容量治理"
+   },
+   "regular": {
+    "status": "missing",
+    "carrier": [],
+    "note": "正则性质（μ-演算完备域）——本仓无判据显式判正则性质，如实 missing"
+   }
+  }
+ },
+ "_schema_notes": {
+  "scope_by": "R295 已删除：无任何判据读它（grep 零命中）→ 不是判据依据（依据=criteria_admission 四问 cell/method/neg_example/guard）；scope 本身有读者（adjudicate/cell_synth/index_audit），scope_by 不是其凭证。禁止再填。"
  }
 }

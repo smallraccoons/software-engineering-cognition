@@ -1,0 +1,1168 @@
+{
+ "schema": "cognitive-alignment-disposition-v1",
+ "at": "R43",
+ "why": "R43 结构化对齐后剩余 pending-rule 的逐条处置账：不是永久挂账，每条带原因、域归属、下一步、期限；机器只分类不代立律。",
+ "source_scan": "scripts/semantic_alignment.py#scan",
+ "summary": {
+  "pending": 137,
+  "aligned": 0,
+  "disposed": 137,
+  "by_reason": {
+   "j_incomplete": 87,
+   "no_strong_hit": 50
+  },
+  "by_domain": {
+   "认知插件/通用机制域": 87,
+   "政策/报告域": 20,
+   "PPT/排版域": 21,
+   "加密/校验域": 8,
+   "标书/合同域": 1
+  },
+  "promoted_this_round": {
+   "n": 3,
+   "ids": [
+    "H-0496",
+    "H-0595",
+    "H-0668"
+   ],
+   "rules": {
+    "R-RULE-14": 2,
+    "R-RULE-10": 1
+   },
+   "evidence": "references/harvest-queue.json#evidence.law_cultivation.semantic_alignment"
+  }
+ },
+ "new_law_candidates": [
+  {
+   "name": "自证独立性律（候选）",
+   "evidence_ids": [
+    "H-0626",
+    "H-0634",
+    "H-0639"
+   ],
+   "recurrence": 3,
+   "status": "candidate_not_ratified",
+   "next": "R301 三阶段验证后才可进 .law-cultivation-map.json；不得机器直接立律"
+  },
+  {
+   "name": "期望值权威源律（候选）",
+   "evidence_ids": [
+    "H-0635",
+    "H-0640",
+    "H-0662"
+   ],
+   "recurrence": 3,
+   "status": "candidate_not_ratified",
+   "next": "与 R-RULE-07 复述回源律辨析，避免重复立律；不足3次独立实例则保持候选"
+  },
+  {
+   "name": "作用域分区取证律（候选）",
+   "evidence_ids": [
+    "H-0632",
+    "H-0638",
+    "H-0641"
+   ],
+   "recurrence": 3,
+   "status": "candidate_not_ratified",
+   "next": "与 MM-06 射程声明族对账后再决定是否提律"
+  }
+ ],
+ "rows": [
+  {
+   "id": "H-0213",
+   "reason": "j_incomplete:R",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0219",
+   "reason": "no_strong_hit",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0220",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0222",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0223",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0225",
+   "reason": "j_incomplete:O,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0250",
+   "reason": "j_incomplete:O,R",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O,R 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0253",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0254",
+   "reason": "no_strong_hit",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0255",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0266",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0268",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0274",
+   "reason": "j_incomplete:O",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0280",
+   "reason": "j_incomplete:O,V",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0283",
+   "reason": "j_incomplete:O,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0291",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0298",
+   "reason": "j_incomplete:R",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0301",
+   "reason": "j_incomplete:O,V",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0302",
+   "reason": "j_incomplete:R,V",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0307",
+   "reason": "j_incomplete:R,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0308",
+   "reason": "j_incomplete:R,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0335",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0338",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0339",
+   "reason": "j_incomplete:O,R",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0354",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0368",
+   "reason": "j_incomplete:O",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0374",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0375",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0377",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0380",
+   "reason": "j_incomplete:R,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0381",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0385",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0387",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0389",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0390",
+   "reason": "j_incomplete:R,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0391",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0396",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0398",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0401",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0402",
+   "reason": "j_incomplete:",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0404",
+   "reason": "j_incomplete:R",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0408",
+   "reason": "j_incomplete:V",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0409",
+   "reason": "j_incomplete:O,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0411",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0415",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0416",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0418",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0424",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0426",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0427",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0432",
+   "reason": "j_incomplete:R,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0433",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0435",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0462",
+   "reason": "j_incomplete:R",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0467",
+   "reason": "j_incomplete:",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺  槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0470",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0471",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0472",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0473",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0476",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0478",
+   "reason": "j_incomplete:O,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0480",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0481",
+   "reason": "j_incomplete:O,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0482",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0483",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0484",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0485",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0486",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0487",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0488",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0495",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0498",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0501",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0502",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0503",
+   "reason": "no_strong_hit",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0504",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0505",
+   "reason": "no_strong_hit",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0506",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0507",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0509",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0510",
+   "reason": "j_incomplete:O,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0511",
+   "reason": "j_incomplete:R,V",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0512",
+   "reason": "j_incomplete:R,V",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0514",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0518",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0519",
+   "reason": "j_incomplete:V",
+   "domain": "加密/校验域",
+   "next_action": "route:加密/校验域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0520",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0521",
+   "reason": "j_incomplete:O,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0523",
+   "reason": "j_incomplete:V",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0527",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0532",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0534",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0537",
+   "reason": "j_incomplete:R,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0539",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0541",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0545",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0549",
+   "reason": "j_incomplete:R,V",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0552",
+   "reason": "no_strong_hit",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0553",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0554",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0555",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0556",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0557",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0558",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0559",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0560",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0561",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0570",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0575",
+   "reason": "no_strong_hit",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0583",
+   "reason": "j_incomplete:R,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0584",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0586",
+   "reason": "no_strong_hit",
+   "domain": "标书/合同域",
+   "next_action": "route:标书/合同域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0588",
+   "reason": "j_incomplete:R,V",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0589",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0592",
+   "reason": "no_strong_hit",
+   "domain": "PPT/排版域",
+   "next_action": "route:PPT/排版域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0598",
+   "reason": "no_strong_hit",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0601",
+   "reason": "no_strong_hit",
+   "domain": "加密/校验域",
+   "next_action": "route:加密/校验域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0624",
+   "reason": "j_incomplete:O,R",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O,R 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0626",
+   "reason": "j_incomplete:V",
+   "domain": "加密/校验域",
+   "next_action": "route:加密/校验域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0632",
+   "reason": "j_incomplete:R",
+   "domain": "加密/校验域",
+   "next_action": "route:加密/校验域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0634",
+   "reason": "j_incomplete:O",
+   "domain": "加密/校验域",
+   "next_action": "route:加密/校验域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0635",
+   "reason": "j_incomplete:R",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0638",
+   "reason": "no_strong_hit",
+   "domain": "加密/校验域",
+   "next_action": "route:加密/校验域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0639",
+   "reason": "j_incomplete:O,V",
+   "domain": "加密/校验域",
+   "next_action": "route:加密/校验域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0640",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0641",
+   "reason": "j_incomplete:V",
+   "domain": "加密/校验域",
+   "next_action": "route:加密/校验域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0645",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0652",
+   "reason": "no_strong_hit",
+   "domain": "认知插件/通用机制域",
+   "next_action": "人工裁定：现有14律无同源特征；登记为待裁定候选，不批量造律（ harvest 脚本不猜族名）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0662",
+   "reason": "j_incomplete:R,V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R,V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0665",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0670",
+   "reason": "j_incomplete:R",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 R 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0672",
+   "reason": "j_incomplete:O",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0674",
+   "reason": "j_incomplete:O",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 O 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0675",
+   "reason": "j_incomplete:R,V",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0679",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0680",
+   "reason": "no_strong_hit",
+   "domain": "政策/报告域",
+   "next_action": "route:政策/报告域-backlog（外域认知，不强行套插件律；保留 pending-rule 期限，域内归纳后另立）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  },
+  {
+   "id": "H-0687",
+   "reason": "j_incomplete:V",
+   "domain": "认知插件/通用机制域",
+   "next_action": "补律候选：该认知缺 V 槽的同源强特征；纳入逐族归纳，≥3 实例再提候选律（R301 前不正式化）",
+   "due": "2027-06-30",
+   "status": "pending-rule(保留，不降级为通过/待判)"
+  }
+ ]
+}

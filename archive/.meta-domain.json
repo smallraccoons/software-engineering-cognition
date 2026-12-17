@@ -1,0 +1,428 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "多域元认知产出均匀性：按域语料形态（律式/教训式）提候选 + 报盲区",
+ "domains": {
+  "bid:zero-carbon-freight": {
+   "name": "标书",
+   "n": 460,
+   "law_like": 0,
+   "lesson_like": 83
+  },
+  "traffic:1": {
+   "name": "交通/外部域",
+   "n": 107,
+   "law_like": 0,
+   "lesson_like": 10
+  },
+  "bidding:1": {
+   "name": "标书",
+   "n": 13,
+   "law_like": 0,
+   "lesson_like": 0
+  },
+  "game:floating_mirror": {
+   "name": "游戏",
+   "n": 10,
+   "law_like": 10,
+   "lesson_like": 0
+  },
+  "x-2cf7ba0d:1": {
+   "name": "x-2cf7ba0d:1",
+   "n": 12,
+   "law_like": 0,
+   "lesson_like": 2
+  },
+  "x-2b0d8f91:1": {
+   "name": "x-2b0d8f91:1",
+   "n": 52,
+   "law_like": 0,
+   "lesson_like": 8
+  },
+  "x-69342b47:1": {
+   "name": "x-69342b47:1",
+   "n": 9,
+   "law_like": 0,
+   "lesson_like": 5
+  },
+  "x-06dca756:1": {
+   "name": "x-06dca756:1",
+   "n": 41,
+   "law_like": 0,
+   "lesson_like": 9
+  },
+  "x-8b8e93f0:1": {
+   "name": "x-8b8e93f0:1",
+   "n": 3,
+   "law_like": 0,
+   "lesson_like": 2
+  },
+  "x-ef78d893:1": {
+   "name": "x-ef78d893:1",
+   "n": 2,
+   "law_like": 0,
+   "lesson_like": 1
+  }
+ },
+ "candidates": [
+  {
+   "domain": "bid:zero-carbon-freight",
+   "domain_name": "标书",
+   "kind": "lesson_like",
+   "id": "H-0002",
+   "text": "**可复用经验**：评分“存在性 vs 档位”判别应进 `project.json` 配置层，不改 defaults；开荒不新增 G 判据；暗标 G04 需项目级覆盖为“零页眉页脚页码”（skill 默认为“页脚仅页码”，直接套用会出形式缺陷）。"
+  },
+  {
+   "domain": "bid:zero-carbon-freight",
+   "domain_name": "标书",
+   "kind": "lesson_like",
+   "id": "H-0003",
+   "text": "关键教训：截图转录的约束条件必须回PDF逐字核对；本轮连续3处证明\"截图→约束\"链路系统性不可信。"
+  },
+  {
+   "domain": "bid:zero-carbon-freight",
+   "domain_name": "标书",
+   "kind": "lesson_like",
+   "id": "H-0004",
+   "text": "根因修配置：skill 默认8万字≈130页与700页差5倍、1/2/3章未匹配体例模板致24 criteria挂空→ words_total 80000→414000、29评分点逐字写回chapters[].outline。"
+  },
+  {
+   "domain": "bid:zero-carbon-freight",
+   "domain_name": "标书",
+   "kind": "lesson_like",
+   "id": "H-0010",
+   "text": "**等保分层根因**：事实基线正文第35行已写对分层，但第47行表格残留\"等保|三级\"，导致各章扩散 28 处笼统\"系统按三级\"。抽象层教训：**单一事实源表格与正文不同步会沿生成链扩散**，改正文必须同步改表格。安全护栏：语境判定，保留已限定\"交投云/支撑系统/云网安全组/平台层\"的三级合法表述，只替换笼统表述。28"
+  },
+  {
+   "domain": "bid:zero-carbon-freight",
+   "domain_name": "标书",
+   "kind": "lesson_like",
+   "id": "H-0011",
+   "text": "**H1缺失系统修复**：实读发现第2–5章 docx 全部 H1=0（单章机判绿但标题树断裂），根因 build_chapter.py 假设\"首节自带章标题\"仅第1章成立。修产生层：合稿首行非章级则注入 `章号 章名`，五章重建后 H1 各=1。这是 N-09 体例缺陷复发（产生层修复，非手改docx）。"
+  },
+  {
+   "domain": "bid:zero-carbon-freight",
+   "domain_name": "标书",
+   "kind": "lesson_like",
+   "id": "H-0014",
+   "text": "**根因**：①md2docx有!图能力但全册0处使用；②施工图纸当文字矿未当图矿(2417位图对象/342矢量页)；③此前辨析江西\"表格/图替代长文\"只落地表；④29评分点/progress/契约/门禁无一项数图——判据物理量未对齐缺陷物理量。"
+  },
+  {
+   "domain": "bid:zero-carbon-freight",
+   "domain_name": "标书",
+   "kind": "lesson_like",
+   "id": "H-0017",
+   "text": "**根因(判据缺口两层)**：①T7a 正则实例集只有\"在编制…过程中/本章阐述/需要说明\"等形态，**缺\"据…来源标注\"这一族**——又是 `references/19` 举例定义陷阱、`22` R8 翻版(规则头有、实例集没覆盖)；②图内文字烧进PNG像素，python-docx `p.text` 读不到，文本门禁"
+  },
+  {
+   "domain": "bid:zero-carbon-freight",
+   "domain_name": "标书",
+   "kind": "lesson_like",
+   "id": "H-0022",
+   "text": "**页数深挖的诚实回退(关键教训)**：从施工图逐页展开平台章,419→449页看似达标,但抽查发现展开的是**PDF竖排表格碎片**(bitrate/stat_date/码流类型/0)等),不是连贯正文。量化:展开块1703行中1190\"叙述行\"实为表格残片。删掉低质量块回退到344页干净版。**虚高页数是碎片撑出来"
+  },
+  {
+   "domain": "traffic:1",
+   "domain_name": "交通/外部域",
+   "kind": "lesson_like",
+   "id": "H-0465",
+   "text": "性能实测：gate 2.05s / scope 0.54s / harden 1.83s → **不是瓶颈**；载荷（SKILL 余 777 B、REF 余 11.55%）是**症状**不是根因。真瓶颈是**目标函数**：判据系统的实际优化目标是\"自己没问题\"而非\"交付物没问题\"。"
+  },
+  {
+   "domain": "traffic:1",
+   "domain_name": "交通/外部域",
+   "kind": "lesson_like",
+   "id": "H-0472",
+   "text": "**实例自查**：轮号自拟 R157，取号器实发 156 → 回改 67 处 + harvest 470 条 locus_by。教训：机读键（轮号）必须取自 alloc_round。"
+  },
+  {
+   "domain": "traffic:1",
+   "domain_name": "交通/外部域",
+   "kind": "lesson_like",
+   "id": "H-0493",
+   "text": "**派生集不含入口**（发布门槛第三道）：DS 实测派生副本 12 脚本，**cognition_gate.py 不在**→ 陌生人拿到的是\"能看的说明书\"。根因：种子只取 SKILL.md 引用名（文档提到谁≠能跑起来需要谁）。修：`ENTRY_SCRIPTS` 无条件入种子 + `MOD_RE` 识别 `_mod("
+  },
+  {
+   "domain": "traffic:1",
+   "domain_name": "交通/外部域",
+   "kind": "lesson_like",
+   "id": "H-0500",
+   "text": "*根因（第一性）**：锚点身份绑在文件上。落位写作 `skill:self/SKILL.md#M1`，解析只在 SKILL.md 原文里搜锚点 ⇒ 每节都握有对自己迁移的否决权，而 6 节节节含 M1–M7 或 gate 标题。与 R163 修掉的「挂账键层级当身份」同母题：**位置当身份**（第二次复现）。"
+  },
+  {
+   "domain": "traffic:1",
+   "domain_name": "交通/外部域",
+   "kind": "lesson_like",
+   "id": "H-0515",
+   "text": "根因：**识别只认 `import`**。凡经 `_mod(\"sources\").get(...)` 动态装载、别名、同模块辅助函数一跳、`from X import f as y` 的枚举，全在尺子射程外——射程外不报缺陷、只报通过，故 9 条全绿却全错。"
+  },
+  {
+   "domain": "traffic:1",
+   "domain_name": "交通/外部域",
+   "kind": "lesson_like",
+   "id": "H-0525",
+   "text": "根因：`run_gate(timeout=180)` 写死绝对值；冷副本（13 MB、磁盘/杀软首扫、并发 I/O）下单样本成本可翻十倍，超时被 except 成\"执行异常\"，与\"判据失效\"报告同形。"
+  },
+  {
+   "domain": "traffic:1",
+   "domain_name": "交通/外部域",
+   "kind": "lesson_like",
+   "id": "H-0542",
+   "text": "*根因不是「A 律写得粗」，是三层各有缺陷，物理量不同**："
+  },
+  {
+   "domain": "traffic:1",
+   "domain_name": "交通/外部域",
+   "kind": "lesson_like",
+   "id": "H-0547",
+   "text": "根因：`harvest` 追加点只补 `family`/`form` 两个字段（R166 写的），新增 `locus` 时名单没同步"
+  },
+  {
+   "domain": "game:floating_mirror",
+   "domain_name": "游戏",
+   "kind": "law_like",
+   "id": "H-0552",
+   "text": "交付素材三证+缓存破除。区分测试：A索引/B时序/C同源/D存活；反例信号：素材没进包/缓存旧片"
+  },
+  {
+   "domain": "game:floating_mirror",
+   "domain_name": "游戏",
+   "kind": "law_like",
+   "id": "H-0553",
+   "text": "守门层：认知守门人自身也要验。区分测试：五环OK验的是非激活文件；反例信号：元认知自假绿"
+  },
+  {
+   "domain": "game:floating_mirror",
+   "domain_name": "游戏",
+   "kind": "law_like",
+   "id": "H-0554",
+   "text": "陈旧缓存是隐性回滚。区分测试：修完立刻好、稍后又坏⇒查下游缓存"
+  },
+  {
+   "domain": "game:floating_mirror",
+   "domain_name": "游戏",
+   "kind": "law_like",
+   "id": "H-0555",
+   "text": "工具链膨胀是案例修复化石层。区分测试：工具链行数是否超过产品代码"
+  },
+  {
+   "domain": "game:floating_mirror",
+   "domain_name": "游戏",
+   "kind": "law_like",
+   "id": "H-0556",
+   "text": "业务物理量须声明式定义。区分测试：只有 clamp 不算定义"
+  },
+  {
+   "domain": "game:floating_mirror",
+   "domain_name": "游戏",
+   "kind": "law_like",
+   "id": "H-0557",
+   "text": "载体同构律。区分测试：确定性契约是否用概率载体承载"
+  },
+  {
+   "domain": "game:floating_mirror",
+   "domain_name": "游戏",
+   "kind": "law_like",
+   "id": "H-0558",
+   "text": "规则是数据不是代码。区分测试：结构相同只规则不同⇒规则应外提"
+  },
+  {
+   "domain": "game:floating_mirror",
+   "domain_name": "游戏",
+   "kind": "law_like",
+   "id": "H-0559",
+   "text": "覆盖率问题要从结构解决。区分测试：覆盖率低是否因\"每个都要手写造数\""
+  },
+  {
+   "domain": "x-2cf7ba0d:1",
+   "domain_name": "x-2cf7ba0d:1",
+   "kind": "lesson_like",
+   "id": "H-0590",
+   "text": "关键教训：**先核对\"我方基准稿是否本来如此\"再归因**。仲裁条款（上海仲裁委）在我方基准稿里就有，是沿用交行模板，不是乙方改的，已从清单撤下并改为附注。"
+  },
+  {
+   "domain": "x-2cf7ba0d:1",
+   "domain_name": "x-2cf7ba0d:1",
+   "kind": "lesson_like",
+   "id": "H-0707",
+   "text": "比对带修订 docx 时，必须先按\"接受修订后\"视图比对，否则修订标记显示差异会污染结果（同 12-10 软件合同比对教训）。"
+  },
+  {
+   "domain": "x-2b0d8f91:1",
+   "domain_name": "x-2b0d8f91:1",
+   "kind": "lesson_like",
+   "id": "H-0595",
+   "text": "**判据作用域反思**：搜索空间只覆盖 0/1/2 bit，而缺陷物理量可能是 3+ bit 或 EncryptionHeader 整体错位（keySize 读成 0x00400000、verifierHashSize 读成 0x02000214）。3 bit 组合 C(128,3)=333216 × 5 密码 × 5"
+  },
+  {
+   "domain": "x-2b0d8f91:1",
+   "domain_name": "x-2b0d8f91:1",
+   "kind": "lesson_like",
+   "id": "H-0632",
+   "text": "**作用域错配**（第1次复发）：用\"完整 OLE 解析失败\"判\"全局损坏\"，实际仅元数据前 4KB 位翻转、密文区高熵完好。教训：损坏判据必须分区取证，禁止局部外推全局。"
+  },
+  {
+   "domain": "x-2b0d8f91:1",
+   "domain_name": "x-2b0d8f91:1",
+   "kind": "lesson_like",
+   "id": "H-0633",
+   "text": "**量纲错配**（第2次复发）：字段翻转（verifierHashSize=`0x02000214`）导致整条 verifier 判据被弃用，而 encVerifier 数据本身完整。教训：字段坏≠数据坏；弃用判据前先分离\"元数据\"与\"载荷\"。"
+  },
+  {
+   "domain": "x-2b0d8f91:1",
+   "domain_name": "x-2b0d8f91:1",
+   "kind": "lesson_like",
+   "id": "H-0634",
+   "text": "**自证射程**（第3次复发）：阳性对照构造样本与破解共享 salt 位置 0xef4，只证明内核正确、不证明位置正确。教训：自证必须换掉一个输入假设才有独立价值；共享前提的对照是循环论证。"
+  },
+  {
+   "domain": "x-2b0d8f91:1",
+   "domain_name": "x-2b0d8f91:1",
+   "kind": "lesson_like",
+   "id": "H-0635",
+   "text": "**期望值可信度**（第4次复发）：统计脚本用简化假目录名（\"EncPackage\"）当参考值，制造假翻转。教训：判据的参考值必须来自权威标准，不可手写简化版；\"看起来对\"的期望值会凭空造出缺陷。"
+  },
+  {
+   "domain": "x-2b0d8f91:1",
+   "domain_name": "x-2b0d8f91:1",
+   "kind": "lesson_like",
+   "id": "H-0636",
+   "text": "**场景因果 ≠ 假说竞争**：U 盘拷贝是场景，bit rot 是其物理指纹，二者是因果关系。我曾把二者当竞争假说来论证，是概念错误。教训：先分清\"场景描述\"与\"物理机制\"的层级，再判断是否互斥。"
+  },
+  {
+   "domain": "x-2b0d8f91:1",
+   "domain_name": "x-2b0d8f91:1",
+   "kind": "lesson_like",
+   "id": "H-0637",
+   "text": "**统计规律 ≠ 可反推规律**：bit rot 方向均衡（65:54）、bit 位无偏好、CSP 区 14/14 单 bit——有统计规律，但无法从损坏值逆推原始值。教训：能描述分布不等于能求逆；搜索空间该按\"翻了哪几位\"枚举，而非\"按规律反推\"。"
+  },
+  {
+   "domain": "x-2b0d8f91:1",
+   "domain_name": "x-2b0d8f91:1",
+   "kind": "lesson_like",
+   "id": "H-0645",
+   "text": "**R**：进程检测假阳性回流为判据教训—— grep 模式必须排除\"清理脚本自身进程\"，否则自证变自锁；核验命令的路径/变量嵌套需二次独立复核，避免假阴性/假阳性。"
+  },
+  {
+   "domain": "x-69342b47:1",
+   "domain_name": "x-69342b47:1",
+   "kind": "lesson_like",
+   "id": "H-0598",
+   "text": "**逻辑审视的关键教训（元认知）**：第一反应\"只补充电通知覆盖12月\"是错的——凭\"1-2月应该没有\"收手。实际定向检索发现 2026年1月有更核心的高速顶层文件《关于进一步促进高速公路高质量发展的指导意见》（部官网1月发布会证实，填补全生命期指导空白）和《2026年高速公路服务区提质升级行动方案》（中国政府网原文）"
+  },
+  {
+   "domain": "x-69342b47:1",
+   "domain_name": "x-69342b47:1",
+   "kind": "lesson_like",
+   "id": "H-0609",
+   "text": "**第一性原理复盘（漏检根因，可复用）**：①检索词锚定\"主题词\"(数字化/数智化/改造)，而部委按\"业务场景\"命名文件(易拥堵/手机+无卡)，主题词检索对场景命名文件结构性漏检；②把\"证据可得性\"误当\"收录资格\"——手机+全文未公开就降佐证，但\"未取得原文≠不是政策\"；③公众号只做佐证不做线索源——佐证表第3/4条公"
+  },
+  {
+   "domain": "x-69342b47:1",
+   "domain_name": "x-69342b47:1",
+   "kind": "lesson_like",
+   "id": "H-0624",
+   "text": "**校验代理误报教训**：独立子代理把智慧工地行时段\"上半年\"误读为\"下半年\"，我以直接解析 Excel（B15=上半年，6月发布确属上半年）为准纠正——子代理结论需与源数据交叉验证，不可盲信。"
+  },
+  {
+   "domain": "x-69342b47:1",
+   "domain_name": "x-69342b47:1",
+   "kind": "lesson_like",
+   "id": "H-0662",
+   "text": "**子代理读回延迟**：最终复核子代理读到的是旧版快照(6条主表/3条追溯)，与磁盘实测(5条/4条)矛盾；直接解析磁盘xlsx确认交付文件正确。**教训：子代理读回结论必须与磁盘实测交叉验证，尤其在文件刚重建后；\"子代理说对\"不等于产物真对。**"
+  },
+  {
+   "domain": "x-69342b47:1",
+   "domain_name": "x-69342b47:1",
+   "kind": "lesson_like",
+   "id": "H-0705",
+   "text": "两次重建均遇已知EBUSY文件锁→复制building文件落盘。独立子代理读回是旧快照(与磁盘实测矛盾)，以直接解析xlsx为准(第1/3/4项已修，第2项F3列漏改→补修)。**教训：交叉引用序号随主表重排会失效，重排后须全文grep旧序号/旧窗口表述。**"
+  },
+  {
+   "domain": "x-06dca756:1",
+   "domain_name": "x-06dca756:1",
+   "kind": "lesson_like",
+   "id": "H-0664",
+   "text": "C 归位逻辑宣称与实操不一致：\"创作源唯一\"宣称一对象一源，实操按\"政策侧/公司侧\"切分，导致数智/绿色各跨第2/3章与第4章两处，读者需跨章拼接；根因是\"信息对象粒度\"从未定义。"
+  },
+  {
+   "domain": "x-06dca756:1",
+   "domain_name": "x-06dca756:1",
+   "kind": "lesson_like",
+   "id": "H-0668",
+   "text": "**双向自证（含一次纠错）**：正例5/5 PASS；首次负例构造失败——把关键词替换成\"【已删除:原词】\"仍含原词子串，负例没造出缺失形态、仍全绿（重犯上一轮\"删除回收钩3仍含子串\"错）。改为替换成不含原词的串后，负例C5判红（5子规则全失败），正例复核5/5。**教训：负例构造须验证\"原词确已不存在于负例文本\"，这"
+  },
+  {
+   "domain": "x-06dca756:1",
+   "domain_name": "x-06dca756:1",
+   "kind": "lesson_like",
+   "id": "H-0669",
+   "text": "根因不是\"没冻结取向\"（proposal-first-draft 已有前置三问六参数，含读者/结构契约），而是**目的层判错**——把\"政策复述完整度\"当判据，领导要\"决策可用性\"；且没识别\"要求散落多轮补充、需先全量收集再定纲\"这一前置动作。这是\"判据物理量对齐\"在需求层复现，非新机制。"
+  },
+  {
+   "domain": "x-06dca756:1",
+   "domain_name": "x-06dca756:1",
+   "kind": "lesson_like",
+   "id": "H-0670",
+   "text": "**重点显性化辨析（用户第2问）**：根因＝\"重点\"被当成我脑中隐性判断，用户无法逐条核对是否偏离；机制＝重点须外显为**可判定断言**（每条带对象+判据+证据锚点+失效条件），使用户能逐条勾选\"对/偏\"。这是\"在场性剥离\"在需求确认环节的复用——隐性判断依赖我在场解释，显性断言换人可核。不是新机制。"
+  },
+  {
+   "domain": "x-06dca756:1",
+   "domain_name": "x-06dca756:1",
+   "kind": "lesson_like",
+   "id": "H-0683",
+   "text": "**根因**：上轮迁移靠\"凭记忆抽样裁剪\"（自称复用 F01/02/03/04/05/08+G24 六条），没有把源域判据全集逐条处置、没有显式标\"不适用+理由\"、没有对\"已声明但未落实\"做机械检查。与第31轮\"检索边未接\"同族，但发生在**迁移环节**。"
+  },
+  {
+   "domain": "x-06dca756:1",
+   "domain_name": "x-06dca756:1",
+   "kind": "lesson_like",
+   "id": "H-0694",
+   "text": "**元机制辨析**：认知机制（MM-NN族=解决某类问题的方法）vs 认知机制的元机制（检测哪些实践认知还没长成可检索机制）。R38-R41四次顿悟全靠人质疑，根因=机制生产（执行器/判据）与机制登记（检索承接）无门禁对账，机制\"哑\"。"
+  },
+  {
+   "domain": "x-06dca756:1",
+   "domain_name": "x-06dca756:1",
+   "kind": "lesson_like",
+   "id": "H-0699",
+   "text": "**门禁教训**：直写 governance md 触发链锚断裂+未取号硬红；撤销后走 alloc_round→ledger_append 正规入口。判别力判据误用「兑现后分布」被 gate 当场抓出，改固定真值回测。"
+  },
+  {
+   "domain": "x-06dca756:1",
+   "domain_name": "x-06dca756:1",
+   "kind": "lesson_like",
+   "id": "H-0700",
+   "text": "**门禁教训**：PKA 隔离副本不读 state/governance → 候选律预留表必须内嵌权威源；红形态 src_hash 漂移必须重扫；JR 轮次标注不一致按 MM-17 追加补正块而非回改；域分类须 API 结构词权重高于内容词。"
+  },
+  {
+   "domain": "x-8b8e93f0:1",
+   "domain_name": "x-8b8e93f0:1",
+   "kind": "lesson_like",
+   "id": "H-0701",
+   "text": "工具观测：`cognition_gate.py` 默认文本模式在 `print_matrix` 处 `KeyError:'item'` 崩溃，`--json` 分支正常。未修脚本（根因在认知工具自身，非本项目），记为观测。"
+  },
+  {
+   "domain": "x-8b8e93f0:1",
+   "domain_name": "x-8b8e93f0:1",
+   "kind": "lesson_like",
+   "id": "H-0704",
+   "text": "根因发现：slidep 的 insertShape 仅支持 RECTANGLE，工具层锁死了直角；改用 python-pptx 改 prstGeom + add_shape 绕开。"
+  },
+  {
+   "domain": "x-ef78d893:1",
+   "domain_name": "x-ef78d893:1",
+   "kind": "lesson_like",
+   "id": "H-0708",
+   "text": "结论演化被用户四次补充事实连续推翻（两次身份映射修正：所称第三方专家实为操盘当事人本人 / 文本编辑器=用户 / 群是改名非新建）。根因判定：不是信息少，是判据通道错配——用\"发言量/建群\"判\"谁操盘\"，正确一级判据是\"资源流向\"。"
+  }
+ ],
+ "uniformity": {
+  "n_domains": 10,
+  "domains_with_candidates": 9,
+  "missing": [
+   "bidding:1"
+  ],
+  "note": "有语料但无候选产出的域=元认知产出盲区（观测报数，不判红）"
+ },
+ "src_hash": "1f27993e145e37cc"
+}

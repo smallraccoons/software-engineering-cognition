@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "why": "R292 观测处置册（观测→处置→消解）：观测读数也要有 owner/去向，否则只增不减=空转",
+ "entries": {
+  "dep_observe": {
+   "class": "active",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "why": "观测率 74/90；空 16=纯文本签名不读文件（已判明，非观测失败）；余 0 待消",
+   "evidence": "archive/.dep-observe.json"
+  },
+  "meta_domain": {
+   "class": "accept",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "why": "多域盲区 bidding:1（13 条无标记）——已知且接受（外域语料形态无标记），持续观测",
+   "evidence": "archive/.meta-domain.json"
+  },
+  "remaining_work": {
+   "class": "active",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "why": "剩余工作 open 33（done 5）——状态机+owner/due 已配，持续跟踪",
+   "evidence": "archive/.remaining-work.json"
+  },
+  "scale_waivers": {
+   "class": "active",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "why": "规模红线白名单 4 文件（XFAIL+进度条）——持续跟踪至拆完自动转正",
+   "evidence": "archive/.scale-waivers.json"
+  }
+ }
+}

@@ -126,8 +126,11 @@ def scan_sites(root, dropped=None):
     for fn_file in files:
         path = os.path.join(d, fn_file)
         try:
-            tree = ast.parse(io.open(path, encoding="utf-8").read())
-        except (SyntaxError, OSError):
+            import astindex as _ai
+            tree = _ai.get(path)
+        except Exception:
+            tree = None
+        if tree is None:
             continue
         _MOD_ALIAS[fn_file] = _mod_alias(tree)
         _scan_one(tree, out, fn_file)
@@ -165,13 +168,40 @@ def _mod_alias(tree):
             for m in re.finditer(r'(\w+)\s*=\s*_mod\(\s*"([\w.]+)"\s*\)', src)}
 
 
+_UNPARSE_CACHE = {}
+
+
+def _unparse_cached(node):
+    """R49 性能：ast.unparse 是 scope_check 的第一热点（cProfile 实测 4603 次 × 整个
+    cognition_gate.py 4.3s / 总 6.2s）。等价化：同一 AST 节点对象 unparse 结果与
+    对象同一次解析内不变，按 id + 同一性缓存（与 write_points._PAIRS_CACHE 同纪律）；
+    实测命中率极高（同一节点在 _iters/表达式两处被反复 unparse）。"""
+    k = id(node)
+    hit = _UNPARSE_CACHE.get(k)
+    if hit is not None and hit[0] is node:
+        return hit[1]
+    v = ast.unparse(node)
+    _UNPARSE_CACHE[k] = (node, v)
+    return v
+
+
 def _scan_one(tree, out, fn_file):
     """单文件扫描（与拆分前逐字等价，只多了来源前缀）。"""
     assigns = {}
+    _tcalls = {}   # R49 性能：函数体 → 直接调用名集合（语法事实，整树收集一次）
+    _local_fns = {}
     for n in ast.walk(tree):
         if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
             if isinstance(n.value, (ast.List, ast.Tuple, ast.Set)):
                 assigns[n.targets[0].id] = True
+        if isinstance(n, ast.FunctionDef):
+            _local_fns[n.name] = n
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            _dir = set()
+            for nn in ast.walk(n):
+                if isinstance(nn, ast.Call) and isinstance(nn.func, ast.Name):
+                    _dir.add(nn.func.id)
+            _tcalls[n.name] = _dir
     for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)
                and n.name.startswith("check_")]:
         # 局部数据流（轻量）：把「x = finditer/glob/read/items...」的 x 标记为 derived 绑定。
@@ -180,13 +210,13 @@ def _scan_one(tree, out, fn_file):
         derived_names = set()
         for n in ast.walk(fn):
             if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
-                rhs = ast.unparse(n.value)
+                rhs = _unparse_cached(n.value)
                 if DERIVE_CALL.search(rhs):
                     derived_names.add(n.targets[0].id)
         sites = []
         for n in ast.walk(fn):
             for it in _iters(n):
-                expr = ast.unparse(it).strip()
+                expr = _unparse_cached(it).strip()
                 if len(expr) > 90:
                     expr = expr[:87] + "..."
                 if _is_literal_container(it, assigns):
@@ -204,9 +234,9 @@ def _scan_one(tree, out, fn_file):
                 sites.append({"expr": expr, "kind": kind, "at": "iter"})
             # 读取位：open/read_text/glob 的目标也是扫描位
             if isinstance(n, ast.Call):
-                f = ast.unparse(n.func)
+                f = _unparse_cached(n.func)
                 if re.search(r"read_text|read_bytes|glob|iterdir|^open$|\.open$", f):
-                    a = ast.unparse(n.args[0]) if n.args else f
+                    a = _unparse_cached(n.args[0]) if n.args else f
                     sites.append({"expr": a[:90], "kind": "derived", "at": "read"})
         # R166：两种**看不见的枚举**——这是 9 条判据长期挂 R4「射程由调用方保证」的真因。
         #
@@ -217,31 +247,50 @@ def _scan_one(tree, out, fn_file):
         #     而不是 `import write_points`。原检测只认 import 语句 ⇒ 8 条判据的委托
         #     全部不可见，于是全部落到 param 档。
         # 两者都是**识别机制**的缺口，修机制即可覆盖未来任何穷等价写法，不必逐条声明。
-        local = {n.name: n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+        # R49 性能：原实现**每个 check_ 函数**都 ast.walk 整棵树一次重建 local
+        # （69 × 全树 = 2.3s / 单文件；cognition_gate.py 最大项）。同名函数 dict 的
+        # 语义（后者覆盖前者）与一次预构建相同——整文件只算一次。
+        local = _local_fns
 
+        _ENUM_MEMO = {}
         def _enumerates(node, depth=1):
-            src_ = ast.unparse(node)
+            # R49 性能：对「函数 × depth」记忆结果（同一文件内函数名唯一；_enumerates 的
+            # 结果只取决于该函数体与 depth，与调用者无关）。原实现对每个调用点整棵
+            # ast.walk（cognition_gate.py 单文件 2.9M 次 walk / 5.6s 的主因）。
+            mk = (node.name, depth)
+            if mk in _ENUM_MEMO:
+                return _ENUM_MEMO[mk]
+            src_ = _unparse_cached(node)
             if DERIVE_CALL.search(src_) or re.search(
                     r"os\.walk|iterdir|glob\(|iter_sources|json\.load|listdir", src_):
+                _ENUM_MEMO[mk] = True
                 return True
             if depth <= 0:
+                _ENUM_MEMO[mk] = False
                 return False
-            for nn in ast.walk(node):
-                if isinstance(nn, ast.Call):
-                    nm = getattr(nn.func, "id", None)
-                    if nm and nm in local and nm != node.name and _enumerates(local[nm], depth - 1):
-                        return True
-            return False
+            res = False
+            # R49 性能：`ast.walk(node)` 只为找「调了哪些 local 函数」——_tcalls 已收齐。
+            # 结果与该子集是否 enumerates 等价的遍历顺序一致（只要存在任一即返回 True）。
+            for nm in _tcalls.get(node.name, set()):
+                if nm in local and nm != node.name and _enumerates(local[nm], depth - 1):
+                    res = True
+                    break
+            _ENUM_MEMO[mk] = res
+            return res
 
-        for n in ast.walk(fn):
-            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
-                nm = n.func.id
-                if nm in local and nm != fn.name and _enumerates(local[nm]):
-                    sites.append({"expr": "helper:" + nm, "kind": "derived", "at": "helper"})
+        # R49 性能：原实现每个 check_ 函数都 ast.walk 整个函数体来找「对 local 函数的调用」。
+        # 语法事实：fn 体里有没有调用 local 里的函数，查 _tcalls[fn.name] 即可（O(1)）。
+        # 没有候选就不 walk（cognition_gate.py 的 check_ 绝大多数不调用 local 函数）。
+        if _tcalls.get(fn.name, set()) & (set(local) - {fn.name}):
+            for n in ast.walk(fn):
+                if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+                    nm = n.func.id
+                    if nm in local and nm != fn.name and _enumerates(local[nm]):
+                        sites.append({"expr": "helper:" + nm, "kind": "derived", "at": "helper"})
 
         # 委托位：本函数 import 兄弟模块并调用其函数 → 全集在外模块
         deleg = None
-        body_src = ast.unparse(fn)
+        body_src = _unparse_cached(fn)
         # 别名也是枚举入口：仓里惯用 `_ap = _mod("addr_probe"); _ap.hardcode(root)`。
         # 只认 `_mod("x").fn(` 的直接形式，会把别名形式的委托判成"无委托"——
         # 实测代价：check_cell_gap_queue / check_landing_forms / check_landing_link
@@ -266,7 +315,7 @@ def _scan_one(tree, out, fn_file):
         rebind = set()
         for _n in ast.walk(fn):
             if isinstance(_n, ast.Assign) and len(_n.targets) == 1 and isinstance(_n.targets[0], ast.Name):
-                if "_mod(" not in ast.unparse(_n.value):
+                if "_mod(" not in _unparse_cached(_n.value):
                     rebind.add(_n.targets[0].id)
         # from X import f as y 也是委托（不含 `_mod`），须认
         for _n in ast.walk(fn):

@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "note": "寻址律（AD）挂账。豁免不是免检：必须有 owner + due + 理由，逾期即判红。写在这里而不是代码注释里——代码注释里的 waive 谁也看不见，等于永久豁免。",
+ "waivers": {
+  "../bid-tech-proposal/scripts/basis.py:302": {
+   "owner": "架构",
+   "due": "2027-03-01",
+   "reason": "章节 id 由 enumerate 派生，属真 AD-1（增删候选即平移）。暂不改为内容派生，是因为已生成稿本按序引用这些 id，改动须与下游同步。技术债，due 前完成迁移。",
+   "kind": "debt"
+  },
+  "../bid-tech-proposal/scripts/splitunits.py:105": {
+   "owner": "架构",
+   "due": "2027-03-01",
+   "reason": "seg_id 是「单元内第几段」的展示序号，其语义就是位置，不承担跨轮身份。与「id 当身份」的物理量不同，属判据假阳性，非技术债。",
+   "kind": "false_positive"
+  }
+ }
+}
