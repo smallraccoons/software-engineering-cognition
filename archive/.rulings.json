@@ -507,6 +507,46 @@
    "revert_note": "回退＝删除本条裁定；不改任何脚本或机检——删除后自修正平面不再有绝对输入声明，口径回到一律从严。",
    "revisit_if": "cmd: python scripts/isolation_scan.py",
    "basis": "check_meta_distill"
+  },
+  "RUL-023": {
+   "obj": "criteria.method.infra_exemption",
+   "decision": "exempt_infra_with_real_infra_by",
+   "allowed": [
+    "exempt_infra_with_real_infra_by",
+    "require_method_for_all",
+    "per_entry_ratify"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-17",
+   "state": "active",
+   "why": "49 条缺 method 中 15 条为 infra（mech_role=infra），其 infra_by 全部指向真实存在载体（SKILL.md/.rules.json/.mechanism-cases.json 等 15 个文件）。R-204（R238 审计）已立先例：归属裁定 infra_by 指向真实存在载体即完成归属，infra 判据的合法性来自 infra_by 指向而非族归属。admission.py:L150-151 对 method 是无差别字段判定，不区分 infra/member，属判据形态错位（用 member 的尺子量 infra）。裁定：infra 判据带真实 infra_by 时豁免 method 族归属；member/None 仍须归族。这是 derivable——判据字段与载体存在性当场可核。",
+   "evidence": "R-204；15/15 infra 的 infra_by 指向真实载体（archive/.criteria-index.json）；criteria_admission.py:150；cmd: python scripts/criteria_admission.py",
+   "basis": "check_mech_attribution",
+   "revert": "scripts/criteria_admission.py:def admission(",
+   "revert_note": "回退＝在 admission() 恢复 method 无差别判定（L150-151），15 条 infra 重新计入缺 method；不改变任何判据数据。",
+   "revisit_if": "check:check_mech_attribution",
+   "expires": "2027-06-17"
+  },
+  "RUL-024": {
+   "obj": "criteria.method.family_attribution_path",
+   "decision": "via_family_cell_map_pending_ratify",
+   "allowed": [
+    "via_family_cell_map_pending_ratify",
+    "rename_families_for_all_cells",
+    "drop_method_field"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-17",
+   "state": "active",
+   "why": "第一性：method 派生链只有一条合法路径 cell→family-cell-map 的族→family-method-map 的方法（criteria_meta.py:249、RUL-009 cell_unique_only）。RUL-009 明定族命名是本体创作、不可用格名冒充族名。实测 15 格：14 无族映射、1（CRITERION×COVER）多族歧义。制度路径＝补 .family-cell-map.json 的候选映射，保持 status=pending_ratify（未经裁定只产候选、不计判据化）；多族歧义格不强行归族。上轮决策单误用 19 个 mechanism 族为参照系，本裁定纠正为 8 个 harvest 族（有 method 映射的那套本体）。member 归族属补候选，不是代判族名。",
+   "evidence": "criteria_meta.py:249 派生链；RUL-009；archive/.family-cell-map.json status=pending_ratify；实测 15 格 14 无映射/1 多族；cmd: python scripts/criteria_meta.py",
+   "basis": "method_index.py#check_methods",
+   "revert": "archive/.family-cell-map.json:maps",
+   "revert_note": "回退＝删除本轮新增的候选映射，回到 7 条；因 pending_ratify 不计判据化，回退前后门禁读数不变，只影响候选产出的覆盖面。",
+   "revisit_if": "cmd: python scripts/criteria_meta.py",
+   "expires": "2027-06-17"
   }
  },
  "schema": {

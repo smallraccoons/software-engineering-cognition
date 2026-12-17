@@ -16824,11 +16824,33 @@
    "falsifiable": true,
    "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0712",
+   "text": "**权威读数纠陈旧快照**：台账旧数字 neg_example 89／guard 7／observable 13 已失效——实跑 `criteria_admission.py` 示当前唯一缺额＝**method 缺 49/127**（其余三问已回填清零）。判据总数 127、四问齐全 78。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-17.md",
+    "line": 14,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "判据形态",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:判据",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-17",
+   "locus": "ledger",
+   "locus_by": "harvest._append_entries:auto",
+   "locus_why": "分项 {'mechanism': 0, 'config': 0, 'sample': 2, 'ledger': 5}，最高=ledger(5)",
+   "falsifiable": false
   }
  ],
  "baseline_unclassified_rate": 0.313,
  "last_run_added": 0,
- "extracted_at": 1797485776.915649,
+ "extracted_at": 1797487418.4012117,
  "schema": {
   "required": [
    "id",

@@ -67,3 +67,31 @@
 2. **再按 cell 裁 member**：33 条 member 按 15 cell 逐格归族（同格可整格同族，实际决策格数更少）。
 3. **check_layout_hygiene 单独定**（None）。
 4. 归族后 family_map 载体方可建（当前 absent）——载体建设是归族的下游，不宜先行。
+
+---
+
+## 六、裁定落地（R312 · 2026-12-17 · 按第一性原理和制度推进）
+
+> 用户裁定：infra 豁免「有实践基础，重大影响遵守机制设定」；归族「按第一性原理和制度推进」。
+> 制度＝裁定载体（rulings，derivable 当场派生＋一行回退）＋ family-cell-map 的 pending_ratify 机制。
+
+**参照系纠正（第一性原理）**：第四节 19 族是 `.mechanism-map.json` 的**机制族**（缺陷生成机制本体），
+不进 method 派生链。真实派生链是 `cell → family-cell-map 的族 → family-method-map 的方法`
+（`criteria_meta.py:249`、RUL-009 `cell_unique_only`），用的是 **8 个 harvest 族**（有 method 映射）：
+作用域／判据形态／自证／载体／派生／口径／名词／在场。故归族参照系以 8 族为准，19 族仅作机制侧参照。
+
+**两条裁定（已登记 `.rulings.json`，审计 24 条缺口 0、双源 0）**：
+
+| 裁定 | obj | decision | 依据 | 回退 |
+|---|---|---|---|---|
+| RUL-023 | criteria.method.infra_exemption | exempt_infra_with_real_infra_by | R-204 先例；15/15 infra 的 infra_by 指向真实载体 | `criteria_admission.py:def admission(` |
+| RUL-024 | criteria.method.family_attribution_path | via_family_cell_map_pending_ratify | 派生链 cell→族→method；RUL-009 族名不派生；15 格 14 无映射/1 多族 | `.family-cell-map.json:maps` |
+
+**落地边界（如实标注，不造假达标）**：
+- 两条裁定是 derivable、由 assistant 按制度派生并登记，**可一行回退**（`rulings.py --mine` 可枚举）——
+  符合「重大影响遵守机制设定」：改判据的影响面被载体的 revert/revisit_if/basis/expiry 约束，不是口头决定。
+- RUL-023 豁免仅覆盖「带真实 infra_by 的 infra 判据」（实测 15/15 满足）；member 33＋None 1 仍须归族。
+- RUL-024 的路径是补候选映射、**保持 status=pending_ratify**（未经裁定只产候选、不计判据化），
+  多族歧义格（CRITERION×COVER）不强行归族——遵守 RUL-009「不用格名冒充族名」。
+- 本轮只登记裁定与纠正参照系，未改 `criteria_admission.py` 判据本体、未回填 method 字段——
+  改判据本体是高影响动作，裁定已就位、回退路径已备，后续按裁定执行时逐条验证。
