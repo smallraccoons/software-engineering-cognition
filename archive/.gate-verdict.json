@@ -1,13 +1,13 @@
 {
-  "source_hash": "96389385340763d162668782788a0e3fe498f47c37e451cecccb684d1954d032",
-  "n_sources": 230,
+  "source_hash": "d9ba2de66def78a50e95c1d9ca6043ed6d52ca929883f9dc5f04e627f2945e35",
+  "n_sources": 231,
   "status": "PASS",
-  "at": "2026-12-17 13:31:31",
+  "at": "2026-12-17 14:00:50",
   "exit_code": 0,
   "n_err": 0,
   "n_warn": 26,
   "n_matrix": 144,
-  "elapsed_ms": 90106,
+  "elapsed_ms": 92123,
   "errs": [],
   "warns": [
     {
@@ -142,9 +142,9 @@
     }
   ],
   "prev": {
-    "source_hash": "96389385340763d162668782788a0e3fe498f47c37e451cecccb684d1954d032",
-    "status": "PASS",
-    "at": "2026-12-17 13:23:45",
+    "source_hash": "d9ba2de66def78a50e95c1d9ca6043ed6d52ca929883f9dc5f04e627f2945e35",
+    "status": "FAIL",
+    "at": "2026-12-17 13:58:28",
     "n_warn": 26,
     "warns": [
       {
