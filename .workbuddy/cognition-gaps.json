@@ -1,18 +1,18 @@
 {
   "schema": "cognition-gaps-v1",
-  "at": "2026-12-16 22:48:05",
+  "at": "2026-12-17 13:34:51",
   "turns": 2,
   "ledger_titles": {
-    "L": 301,
-    "A": 301,
-    "JR": 206
+    "L": 311,
+    "A": 311,
+    "JR": 215
   },
-  "state_root": ".",
+  "state_root": "D:\\pythonWorkSpace\\software-engineering-cognition",
   "state_basis": "self",
   "gaps": [],
   "observations": [
     "G8 存量 146 条未落位（新增 0 / 期限 2027-03-31 / 未到期）：外域实践认知待归纳建律，非本轮新增缺口，不占缺陷槽位（R211）",
-    "G5 纠正频率（永久观测面·RUL-015）：AΩ 同类纠正未下降（等长窗口 W=15：recent=7 ≥ prior=7，区间 [287, 301] vs [272, 286]；累计 recent=115/prior=7）；降级≠达标，读数如实保留、不占缺陷槽位"
+    "G5 纠正频率（永久观测面·RUL-015）：AΩ 同类纠正未下降（等长窗口 W=15：recent=12 ≥ prior=10，区间 [297, 311] vs [282, 296]；累计 recent=126/prior=7）；降级≠达标，读数如实保留、不占缺陷槽位"
   ],
   "note": "缺口来自权威源差异，非常量清单；无缺口须静默（A0 信息差律）。observations 是数据不足/不可判项，不是缺陷，不进 gaps"
 }
