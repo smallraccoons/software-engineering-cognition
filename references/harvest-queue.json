@@ -16800,11 +16800,35 @@
    "locus_by": "harvest._append_entries:auto",
    "locus_why": "分项 {'mechanism': 3, 'config': 0, 'sample': 2, 'ledger': 0}，最高=mechanism(3)",
    "falsifiable": true
+  },
+  {
+   "id": "H-0711",
+   "text": "教训复现既有原则：交付前的「已完成」断言须以磁盘新鲜证据复核，不可凭摘要采信（对应「不造假达标」与「在场性剥离」——断言的正确性不得依赖上一会话记忆在场）。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-17.md",
+    "line": 9,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "自证",
+   "landing": "pending-rule:fam:自证@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:造假",
+   "form": "normative",
+   "form_by": "modality:entry:须不可应不得",
+   "at": "2026-12-17",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto",
+   "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
+   "falsifiable": true,
+   "landing_by": "rule:R181 族级待建律兜底",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   }
  ],
  "baseline_unclassified_rate": 0.313,
  "last_run_added": 0,
- "extracted_at": 1797479120.2556195,
+ "extracted_at": 1797485776.915649,
  "schema": {
   "required": [
    "id",
