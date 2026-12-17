@@ -16846,11 +16846,33 @@
    "locus_by": "harvest._append_entries:auto",
    "locus_why": "分项 {'mechanism': 0, 'config': 0, 'sample': 2, 'ledger': 5}，最高=ledger(5)",
    "falsifiable": false
+  },
+  {
+   "id": "H-0713",
+   "text": "**第一性原理纠错**：上轮决策单的 19 族是 mechanism 族（不进 method 派生链）；真实链 `cell→family-cell-map 族→family-method-map 方法` 用 8 个 harvest 族（作用域/判据形态/自证/载体/派生/口径/名词/在场）。决策单补第六节记录纠正，不改历史段落。",
+   "evidence": {
+    "file": ".workbuddy/memory/2026-12-17.md",
+    "line": 27,
+    "source": "memory",
+    "project": "x-06dca756:1"
+   },
+   "family": "作用域",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "vocab:作用域",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-17",
+   "locus": "ledger",
+   "locus_by": "harvest._append_entries:auto",
+   "locus_why": "分项 {'mechanism': 0, 'config': 0, 'sample': 0, 'ledger': 3}，最高=ledger(3)",
+   "falsifiable": false
   }
  ],
  "baseline_unclassified_rate": 0.313,
  "last_run_added": 0,
- "extracted_at": 1797487418.4012117,
+ "extracted_at": 1797490419.0109577,
  "schema": {
   "required": [
    "id",
