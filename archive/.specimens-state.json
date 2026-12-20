@@ -1,6 +1,6 @@
 {
- "at": "2026-12-20T09:48:17",
- "src_hash": "010a756d0cbfd4bc3eb31325902049c0732f7bd170bc1f8270e961c310a44525",
+ "at": "2026-12-20T09:58:18",
+ "src_hash": "27efc32c7fdd394691d6c8e16406b44cb5508892e038aa98253f7296ced0bf3a",
  "total": 26,
  "passed": 26,
  "failed": [],
@@ -33,7 +33,7 @@
   "SP-RF-NO-RECEIPT"
  ],
  "per_file": {
-  "SKILL.md": "1c845df5fdb9ed98f37612533c958bcecbb7bf632223038643cbc7826c269811",
+  "SKILL.md": "b9fc0093f837ece40d595970f3ae884988f6a989d4f5eb21670ff23753137cb0",
   "archive/.closure-domains.json": "4b2c42027f4a75911ac798ca85d9cf89396cb96d5a4d02c939c3925d2b4f63f8",
   "archive/.cognitive-preflight.json": "d5f3e082b3f78f84aadcc4f380f9e328aa22e4b566b637a91094fe013f197180",
   "archive/.coordinate-authority.json": "b4235bcedddf59b1e2d1b45d1bfea0bc941e93db5b83246ad24ca9d5068af57b",
@@ -126,6 +126,7 @@
   "references/85-R366元认知消费者闭环与L4语义反馈图.md": "17b08eddd51263bb17116f42665cac6d72741dc0e9ccee953124f97881d91ab8",
   "references/86-R367闭环复用实测与协调审计后续.md": "ed0ad6c4a4aa13d270a6bf2a135ed7690df29c41369a0ed5319fa77d970fd046",
   "references/87-R368复用SOP补强与v0.1.13新版本发布评估.md": "0d8a06dfe049580661851a749a3b4a35500a83ac56c1d6adc7c199a701cb2611",
+  "references/88-R369-v0.2.0发布回执.md": "96906a3c6ea1e291067f48dbd0896feaf7beeaa9a10c4e17621a70f7f76be056",
   "references/audit-log.md": "81ddd1c4e2f0cd580e0eeeaa61916c0b8b509e30efa451bc8778b058f406f05f",
   "references/cases.md": "f5256b5c3c5c443e4dd6786fc9d3745206bb727e70d22d7439a4d345ff2b5dc6",
   "references/contradictions.md": "e1c72e9df3295d3215f0b922108cf52a9729e53b423fe8c20ab88c80d72484af",
@@ -293,8 +294,8 @@
   "full": false,
   "affected": [],
   "changed": [
-   "references/74-调度与成本SOP.md",
-   "references/87-R368复用SOP补强与v0.1.13新版本发布评估.md"
+   "SKILL.md",
+   "references/88-R369-v0.2.0发布回执.md"
   ]
  }
 }

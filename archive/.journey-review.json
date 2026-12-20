@@ -257,11 +257,12 @@
    365,
    366,
    367,
-   368
+   368,
+   369
   ],
-  "total_rounds": 179,
+  "total_rounds": 180,
   "first": 1,
-  "last": 368,
+  "last": 369,
   "heading_rounds": [
    11,
    12,
@@ -491,9 +492,10 @@
    365,
    366,
    367,
-   368
+   368,
+   369
   ],
-  "n_heading_rounds": 229,
+  "n_heading_rounds": 230,
   "has_archived_pointer": true,
   "gaps": [
    2,
@@ -2968,11 +2970,22 @@
     },
     "n": 5,
     "carriers": []
+   },
+   "369": {
+    "kinds": {
+     "N": 1,
+     "M": 1,
+     "D": 1,
+     "C": 1,
+     "R": 1
+    },
+    "n": 5,
+    "carriers": []
    }
   }
  },
  "round_attestation": {
-  "L1": 284,
+  "L1": 285,
   "L2": 61,
   "L0": 23,
   "L2_map": {
@@ -3232,7 +3245,7 @@
    338,
    345
   ],
-  "total": 368,
+  "total": 369,
   "attest_rate": 0.938
  },
  "depth": {
@@ -3262,7 +3275,7 @@
     "name": "回流",
     "question": "缺陷是否回到**产生层**（不是只在产物层打补丁）？",
     "reading": "n_reflow_entries / n_loops",
-    "value": 0.725,
+    "value": 0.727,
     "min": 0.5,
     "ok": true,
     "short": false
@@ -3311,7 +3324,7 @@
   "readings": {
    "coverage": 0.809,
    "reuse": 0.382,
-   "reflow": 0.725,
+   "reflow": 0.727,
    "evidence": 1.0,
    "selftest": 0.875,
    "hygiene": 1.0,
@@ -3320,7 +3333,7 @@
   "n_crit": 152,
   "n_born": 123,
   "n_consumes": 58,
-  "n_reflow": 177,
+  "n_reflow": 178,
   "n_neg": 133,
   "shallow": [],
   "n_gate_err": 0,
@@ -3363,7 +3376,7 @@
    }
   ],
   "current": {
-   "big_ratio": 0.77,
+   "big_ratio": 0.771,
    "contr_in_big": 32,
    "contr_all": 32,
    "stage": "P4"
@@ -3405,7 +3418,7 @@
    {
     "kind": "inherit",
     "object": "reflow",
-    "claim": "回流 读数 0.72 应保持 ≥0.50",
+    "claim": "回流 读数 0.73 应保持 ≥0.50",
     "falsifier": "下段该维读数 < 0.50（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
@@ -3510,6 +3523,6 @@
   }
  ],
  "evidence_level": "E2",
- "src_hash": "529299ef27fa4cfe",
- "at": "2026-12-20 09:48:26"
+ "src_hash": "34f37c30ff288ea4",
+ "at": "2026-12-20 09:58:27"
 }

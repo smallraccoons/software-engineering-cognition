@@ -1,733 +1,6 @@
 {
  "receipts": [
   {
-   "id": "EX-cognition_ablation_refresh-20261219T160559Z",
-   "action": "cognition_ablation_refresh",
-   "cmd": [
-    "scripts/cognition_ablation.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "8812c337b69d2fea",
-   "stderr_tail": "",
-   "before": {
-    "archive/.cognition-ablation.json": "9c6be21acf24a3a5"
-   },
-   "after": {
-    "archive/.cognition-ablation.json": "f5ddbe2c21e6beec"
-   },
-   "src_hash": "e34b61944328a403",
-   "at": "2026-12-19T16:05:59.975716+00:00"
-  },
-  {
-   "id": "EX-recurrence_sop_refresh-20261219T160600Z",
-   "action": "recurrence_sop_refresh",
-   "cmd": [
-    "scripts/recurrence_sop.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "fa0f3daa5dd34db1",
-   "stderr_tail": "",
-   "before": {
-    "archive/.recurrence-sop.json": "ce76e33e4811d1eb"
-   },
-   "after": {
-    "archive/.recurrence-sop.json": "0076650396277ed7"
-   },
-   "src_hash": "e34b61944328a403",
-   "at": "2026-12-19T16:06:00.115002+00:00"
-  },
-  {
-   "id": "EX-ast_op_sem_refresh-20261219T160601Z",
-   "action": "ast_op_sem_refresh",
-   "cmd": [
-    "scripts/ast_op_sem.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "36608b3bd9076aeb",
-   "stderr_tail": "",
-   "before": {
-    "archive/.ast-op-sem.json": "5e102c4b4195399f"
-   },
-   "after": {
-    "archive/.ast-op-sem.json": "33d5d1b458b4c5b1"
-   },
-   "src_hash": "e34b61944328a403",
-   "at": "2026-12-19T16:06:01.151421+00:00"
-  },
-  {
-   "id": "EX-perf_dimension_refresh-20261219T160601Z",
-   "action": "perf_dimension_refresh",
-   "cmd": [
-    "scripts/perf_dimension.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "efb4cd19a2db14a9",
-   "stderr_tail": "",
-   "before": {
-    "archive/.perf-dimension.json": "2958ba4889da792f"
-   },
-   "after": {
-    "archive/.perf-dimension.json": "2958ba4889da792f"
-   },
-   "src_hash": "e34b61944328a403",
-   "at": "2026-12-19T16:06:01.268743+00:00"
-  },
-  {
-   "id": "EX-topology_refresh-20261219T160602Z",
-   "action": "topology_refresh",
-   "cmd": [
-    "scripts/cognition_topology.py",
-    "--build"
-   ],
-   "rc": 0,
-   "stdout_sha": "4e4750a08825d530",
-   "stderr_tail": "",
-   "before": {
-    "archive/.cognition-topology.json": "86c973a818dfc39a"
-   },
-   "after": {
-    "archive/.cognition-topology.json": "b1a8b8ae8cb2c941"
-   },
-   "src_hash": "e34b61944328a403",
-   "at": "2026-12-19T16:06:02.611888+00:00"
-  },
-  {
-   "id": "EX-theory_lens_refresh-20261219T160602Z",
-   "action": "theory_lens_refresh",
-   "cmd": [
-    "scripts/theory_lens.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "f223998e29dcee8d",
-   "stderr_tail": "",
-   "before": {
-    "archive/.theory-lens.json": "3b91532fdb5c2010"
-   },
-   "after": {
-    "archive/.theory-lens.json": "044d3c72fbb71978"
-   },
-   "src_hash": "e34b61944328a403",
-   "at": "2026-12-19T16:06:02.846052+00:00"
-  },
-  {
-   "id": "EX-history_timeline_refresh-20261219T160602Z",
-   "action": "history_timeline_refresh",
-   "cmd": [
-    "scripts/history_timeline.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "a6d241b6691661e4",
-   "stderr_tail": "",
-   "before": {
-    "archive/.history-timeline.json": "daeee0abf636fb23"
-   },
-   "after": {
-    "archive/.history-timeline.json": "3235cf18aea894a7"
-   },
-   "src_hash": "e34b61944328a403",
-   "at": "2026-12-19T16:06:02.997349+00:00"
-  },
-  {
-   "id": "EX-budget_refresh-20261219T160603Z",
-   "action": "budget_refresh",
-   "cmd": [
-    "scripts/budget_governor.py",
-    "--root",
-    ".",
-    "--auto",
-    "--note",
-    "regular-round-capacity-observation"
-   ],
-   "rc": 0,
-   "stdout_sha": "f8ff57622713fa17",
-   "stderr_tail": "",
-   "before": {
-    "scripts/.budget-ledger.jsonl": "8feb34811365fb73"
-   },
-   "after": {
-    "scripts/.budget-ledger.jsonl": "3b05de45f53dff79"
-   },
-   "src_hash": "e34b61944328a403",
-   "at": "2026-12-19T16:06:03.528603+00:00"
-  },
-  {
-   "id": "EX-metabolism_refresh-20261219T160603Z",
-   "action": "metabolism_refresh",
-   "cmd": [
-    "scripts/cognition_metabolism.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "4eb234d3c628877f",
-   "stderr_tail": "",
-   "before": {
-    "archive/.cognition-metabolism.json": "2b4a7ce3c6d87f34"
-   },
-   "after": {
-    "archive/.cognition-metabolism.json": "aaa1b335bb91d14a"
-   },
-   "src_hash": "956614e3f4001c5d",
-   "at": "2026-12-19T16:06:03.721146+00:00"
-  },
-  {
-   "id": "EX-mechanism_map_refresh-20261219T160603Z",
-   "action": "mechanism_map_refresh",
-   "cmd": [
-    "scripts/xdomain.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "92e05d9573652588",
-   "stderr_tail": "",
-   "before": {
-    "archive/.mechanism-map.json": "b4fd43023eabc348"
-   },
-   "after": {
-    "archive/.mechanism-map.json": "b4fd43023eabc348"
-   },
-   "src_hash": "956614e3f4001c5d",
-   "at": "2026-12-19T16:06:03.836044+00:00"
-  },
-  {
-   "id": "EX-deep_absorption_refresh-20261219T160603Z",
-   "action": "deep_absorption_refresh",
-   "cmd": [
-    "scripts/deep_absorption.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "7765860cf5193b38",
-   "stderr_tail": "",
-   "before": {
-    "archive/.deep-absorption.json": "712bdf8665102d40"
-   },
-   "after": {
-    "archive/.deep-absorption.json": "321db39a7fc4d559"
-   },
-   "src_hash": "956614e3f4001c5d",
-   "at": "2026-12-19T16:06:03.964385+00:00"
-  },
-  {
-   "id": "EX-decision_closure_refresh-20261219T160604Z",
-   "action": "decision_closure_refresh",
-   "cmd": [
-    "scripts/decision_closure.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "e8fece0161cb32ae",
-   "stderr_tail": "",
-   "before": {
-    "archive/.decision-closure.json": "70e77b6cd7d2c722"
-   },
-   "after": {
-    "archive/.decision-closure.json": "9d5539ebb2cf1447"
-   },
-   "src_hash": "956614e3f4001c5d",
-   "at": "2026-12-19T16:06:04.081656+00:00"
-  },
-  {
-   "id": "EX-journey_refresh-20261219T160604Z",
-   "action": "journey_refresh",
-   "cmd": [
-    "scripts/journey_review.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "523573c0f89ba80f",
-   "stderr_tail": "",
-   "before": {
-    "archive/.journey-review.json": "7be1462235afefac"
-   },
-   "after": {
-    "archive/.journey-review.json": "65ab823d9e9c2226"
-   },
-   "src_hash": "956614e3f4001c5d",
-   "at": "2026-12-19T16:06:04.880071+00:00"
-  },
-  {
-   "id": "EX-dimension_reset-20261219T160605Z",
-   "action": "dimension_reset",
-   "cmd": [
-    "scripts/dimension_reflow.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "d82fc517e53902f0",
-   "stderr_tail": "",
-   "before": {
-    "archive/.dimension-reflow.json": "fa197d0da291b423"
-   },
-   "after": {
-    "archive/.dimension-reflow.json": "66e3b5979ed828b9"
-   },
-   "src_hash": "956614e3f4001c5d",
-   "at": "2026-12-19T16:06:05.029260+00:00"
-  },
-  {
-   "id": "EX-crosscut_refresh-20261219T160605Z",
-   "action": "crosscut_refresh",
-   "cmd": [
-    "scripts/crosscut_miner.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "add39c4dea64652a",
-   "stderr_tail": "",
-   "before": {
-    "archive/.crosscut-mining.json": "e8bd384b61c613e9"
-   },
-   "after": {
-    "archive/.crosscut-mining.json": "710a7954fc4264b0"
-   },
-   "src_hash": "956614e3f4001c5d",
-   "at": "2026-12-19T16:06:05.182804+00:00"
-  },
-  {
-   "id": "EX-multiround_ablation_refresh-20261219T160605Z",
-   "action": "multiround_ablation_refresh",
-   "cmd": [
-    "scripts/multiround_ablation.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "b52c069ea13d60a5",
-   "stderr_tail": "",
-   "before": {
-    "archive/.multiround-ablation.json": "928f9ef3ec1a3fa7"
-   },
-   "after": {
-    "archive/.multiround-ablation.json": "cb977f9cc826a94c"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:05.295398+00:00"
-  },
-  {
-   "id": "EX-cognitive_bootstrap_refresh-20261219T160605Z",
-   "action": "cognitive_bootstrap_refresh",
-   "cmd": [
-    "scripts/cognitive_bootstrap.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "4651dd4dd080f348",
-   "stderr_tail": "",
-   "before": {
-    "archive/.cognitive-bootstrap.json": "f980f057da95e115"
-   },
-   "after": {
-    "archive/.cognitive-bootstrap.json": "6de878cc2a77fdd1"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:05.476648+00:00"
-  },
-  {
-   "id": "EX-family_split_refresh-20261219T160605Z",
-   "action": "family_split_refresh",
-   "cmd": [
-    "scripts/family_split.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "f6f0118f0ef5a864",
-   "stderr_tail": "",
-   "before": {
-    "archive/.family-split.json": "0f11aa4196e97e25"
-   },
-   "after": {
-    "archive/.family-split.json": "5f9f024b29e4498c"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:05.591414+00:00"
-  },
-  {
-   "id": "EX-acl_refresh-20261219T160605Z",
-   "action": "acl_refresh",
-   "cmd": [
-    "scripts/active_cognition_loop.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "6ef45fa780edf7c5",
-   "stderr_tail": "",
-   "before": {
-    "archive/.active-cognition-loop.json": "a9e64b8d3acef5d1"
-   },
-   "after": {
-    "archive/.active-cognition-loop.json": "15421ef60feacc05"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:05.739644+00:00"
-  },
-  {
-   "id": "EX-self_health_refresh-20261219T160605Z",
-   "action": "self_health_refresh",
-   "cmd": [
-    "scripts/self_health.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "ce83a8e534633b17",
-   "stderr_tail": "",
-   "before": {
-    "archive/.self-health.json": "75dc389731ca7ec4"
-   },
-   "after": {
-    "archive/.self-health.json": "f76bbb9c8b31fdf2"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:05.857445+00:00"
-  },
-  {
-   "id": "EX-control_loop_lens_refresh-20261219T160605Z",
-   "action": "control_loop_lens_refresh",
-   "cmd": [
-    "scripts/control_loop_lens.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "750b0cf15f006199",
-   "stderr_tail": "",
-   "before": {
-    "archive/.control-loop-lens.json": "fa08cb547fde5f1f"
-   },
-   "after": {
-    "archive/.control-loop-lens.json": "6d1284440933bd8a"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:05.972973+00:00"
-  },
-  {
-   "id": "EX-lattice_refresh-20261219T160606Z",
-   "action": "lattice_refresh",
-   "cmd": [
-    "scripts/abstraction_lattice.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "3a209d61377d3065",
-   "stderr_tail": "",
-   "before": {
-    "archive/.abstraction-lattice.json": "eb0777398e70705d"
-   },
-   "after": {
-    "archive/.abstraction-lattice.json": "650a1c326ceb8c84"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:06.507120+00:00"
-  },
-  {
-   "id": "EX-remaining_work_refresh-20261219T160606Z",
-   "action": "remaining_work_refresh",
-   "cmd": [
-    "scripts/remaining_work.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "89c9352f2c2ce979",
-   "stderr_tail": "",
-   "before": {
-    "archive/.remaining-work.json": "c4b83ebce16617ba"
-   },
-   "after": {
-    "archive/.remaining-work.json": "7609ef53809ce53b"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:06.649440+00:00"
-  },
-  {
-   "id": "EX-say_do_refresh-20261219T160606Z",
-   "action": "say_do_refresh",
-   "cmd": [
-    "scripts/say_do_alignment.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "ef949c5d67cd3049",
-   "stderr_tail": "",
-   "before": {
-    "archive/.say-do-alignment.json": "c73b138e0a877b03"
-   },
-   "after": {
-    "archive/.say-do-alignment.json": "ce582881ae215c25"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:06.776035+00:00"
-  },
-  {
-   "id": "EX-meta_domain_refresh-20261219T160606Z",
-   "action": "meta_domain_refresh",
-   "cmd": [
-    "scripts/meta_domain.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "22a7f8f4606bdb01",
-   "stderr_tail": "",
-   "before": {
-    "archive/.meta-domain.json": "21073c379463c045"
-   },
-   "after": {
-    "archive/.meta-domain.json": "74feddafffc7061b"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:06:06.896137+00:00"
-  },
-  {
-   "id": "EX-specimens_refresh-20261219T161528Z",
-   "action": "specimens_refresh",
-   "cmd": [
-    "scripts/specimens.py",
-    "--run",
-    "--if-stale"
-   ],
-   "rc": 0,
-   "stdout_sha": "f0022b263bba5aac",
-   "stderr_tail": "",
-   "before": {
-    "archive/.specimens-state.json": "318914498a9dde31"
-   },
-   "after": {
-    "archive/.specimens-state.json": "81b272b01cc2bdb4"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:28.461491+00:00"
-  },
-  {
-   "id": "EX-meta_survey_refresh-20261219T161528Z",
-   "action": "meta_survey_refresh",
-   "cmd": [
-    "scripts/meta_survey.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "dce7dc1ff66b4ffe",
-   "stderr_tail": "",
-   "before": {
-    "archive/.meta-survey.json": "9b1db0f043e53f92"
-   },
-   "after": {
-    "archive/.meta-survey.json": "9b1db0f043e53f92"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:28.596876+00:00"
-  },
-  {
-   "id": "EX-cognition_graph_refresh-20261219T161528Z",
-   "action": "cognition_graph_refresh",
-   "cmd": [
-    "scripts/cognition_graph.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "578652e83e9b87d6",
-   "stderr_tail": "",
-   "before": {
-    "archive/.cognition-graph.json": "e34b576ae9ec0203"
-   },
-   "after": {
-    "archive/.cognition-graph.json": "57ab3bdffc3268db"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:28.760961+00:00"
-  },
-  {
-   "id": "EX-neg_forms_refresh-20261219T161529Z",
-   "action": "neg_forms_refresh",
-   "cmd": [
-    "scripts/negderived.py",
-    "--scan"
-   ],
-   "rc": 0,
-   "stdout_sha": "517efa0727e7cda9",
-   "stderr_tail": "",
-   "before": {
-    "archive/.neg-forms.json": "84d4b79130a8d7fa"
-   },
-   "after": {
-    "archive/.neg-forms.json": "ff6b298cd44e6fdc"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:29.814347+00:00"
-  },
-  {
-   "id": "EX-absorption_audit_refresh-20261219T161530Z",
-   "action": "absorption_audit_refresh",
-   "cmd": [
-    "scripts/absorption_audit.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "28ac1a173970f974",
-   "stderr_tail": "",
-   "before": {
-    "archive/.absorption-audit.json": "4475cd7993a084c1"
-   },
-   "after": {
-    "archive/.absorption-audit.json": "4475cd7993a084c1"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:30.611089+00:00"
-  },
-  {
-   "id": "EX-meta_distill_refresh-20261219T161530Z",
-   "action": "meta_distill_refresh",
-   "cmd": [
-    "scripts/meta_distill.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "a9382af2ff24c15e",
-   "stderr_tail": "",
-   "before": {
-    "archive/.meta-distill.json": "3a3f823dbcca03d4"
-   },
-   "after": {
-    "archive/.meta-distill.json": "a3c1cb29ea107d8e"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:30.761274+00:00"
-  },
-  {
-   "id": "EX-joint_audit_refresh-20261219T161530Z",
-   "action": "joint_audit_refresh",
-   "cmd": [
-    "scripts/joint_audit.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "456e597798ae2afd",
-   "stderr_tail": "",
-   "before": {
-    "archive/.joint-audit.json": "fb8c3f218eb0e3b2"
-   },
-   "after": {
-    "archive/.joint-audit.json": "fb8c3f218eb0e3b2"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:30.891520+00:00"
-  },
-  {
-   "id": "EX-operator_mine_refresh-20261219T161531Z",
-   "action": "operator_mine_refresh",
-   "cmd": [
-    "scripts/operator_mine.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "810777c9f40c2c45",
-   "stderr_tail": "",
-   "before": {
-    "archive/.operator-candidates.json": "5c4812fd3fe134f4"
-   },
-   "after": {
-    "archive/.operator-candidates.json": "5c4812fd3fe134f4"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:31.031456+00:00"
-  },
-  {
-   "id": "EX-criterion_synth_refresh-20261219T161531Z",
-   "action": "criterion_synth_refresh",
-   "cmd": [
-    "scripts/criterion_synth.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "5ca176ee234b8142",
-   "stderr_tail": "",
-   "before": {
-    "archive/.criterion-candidates.json": "6f634af271de9047"
-   },
-   "after": {
-    "archive/.criterion-candidates.json": "6f634af271de9047"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:31.152046+00:00"
-  },
-  {
-   "id": "EX-cognition_ablation_refresh-20261219T161531Z",
-   "action": "cognition_ablation_refresh",
-   "cmd": [
-    "scripts/cognition_ablation.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "8812c337b69d2fea",
-   "stderr_tail": "",
-   "before": {
-    "archive/.cognition-ablation.json": "f5ddbe2c21e6beec"
-   },
-   "after": {
-    "archive/.cognition-ablation.json": "f5ddbe2c21e6beec"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:31.267366+00:00"
-  },
-  {
-   "id": "EX-recurrence_sop_refresh-20261219T161531Z",
-   "action": "recurrence_sop_refresh",
-   "cmd": [
-    "scripts/recurrence_sop.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "fa0f3daa5dd34db1",
-   "stderr_tail": "",
-   "before": {
-    "archive/.recurrence-sop.json": "0076650396277ed7"
-   },
-   "after": {
-    "archive/.recurrence-sop.json": "0076650396277ed7"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:31.394149+00:00"
-  },
-  {
-   "id": "EX-ast_op_sem_refresh-20261219T161532Z",
-   "action": "ast_op_sem_refresh",
-   "cmd": [
-    "scripts/ast_op_sem.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "36608b3bd9076aeb",
-   "stderr_tail": "",
-   "before": {
-    "archive/.ast-op-sem.json": "33d5d1b458b4c5b1"
-   },
-   "after": {
-    "archive/.ast-op-sem.json": "33d5d1b458b4c5b1"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:32.445600+00:00"
-  },
-  {
-   "id": "EX-perf_dimension_refresh-20261219T161532Z",
-   "action": "perf_dimension_refresh",
-   "cmd": [
-    "scripts/perf_dimension.py",
-    "--write"
-   ],
-   "rc": 0,
-   "stdout_sha": "efb4cd19a2db14a9",
-   "stderr_tail": "",
-   "before": {
-    "archive/.perf-dimension.json": "2958ba4889da792f"
-   },
-   "after": {
-    "archive/.perf-dimension.json": "e5a8bbfba87aec70"
-   },
-   "src_hash": "06b728ac8b6d79cd",
-   "at": "2026-12-19T16:15:32.560692+00:00"
-  },
-  {
    "id": "EX-topology_refresh-20261219T161533Z",
    "action": "topology_refresh",
    "cmd": [
@@ -10295,9 +9568,736 @@
    },
    "src_hash": "34564ff9b2796f18",
    "at": "2026-12-20T01:48:28.498670+00:00"
+  },
+  {
+   "id": "EX-specimens_refresh-20261220T015818Z",
+   "action": "specimens_refresh",
+   "cmd": [
+    "scripts/specimens.py",
+    "--run",
+    "--if-stale"
+   ],
+   "rc": 0,
+   "stdout_sha": "8caa3e1152235c69",
+   "stderr_tail": "",
+   "before": {
+    "archive/.specimens-state.json": "18f17fb6360a0b2b"
+   },
+   "after": {
+    "archive/.specimens-state.json": "3265af0a0aa9e847"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:18.884217+00:00"
+  },
+  {
+   "id": "EX-meta_survey_refresh-20261220T015818Z",
+   "action": "meta_survey_refresh",
+   "cmd": [
+    "scripts/meta_survey.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "dce7dc1ff66b4ffe",
+   "stderr_tail": "",
+   "before": {
+    "archive/.meta-survey.json": "9b1db0f043e53f92"
+   },
+   "after": {
+    "archive/.meta-survey.json": "9b1db0f043e53f92"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:18.985788+00:00"
+  },
+  {
+   "id": "EX-cognition_graph_refresh-20261220T015819Z",
+   "action": "cognition_graph_refresh",
+   "cmd": [
+    "scripts/cognition_graph.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "578652e83e9b87d6",
+   "stderr_tail": "",
+   "before": {
+    "archive/.cognition-graph.json": "94a3079e21042334"
+   },
+   "after": {
+    "archive/.cognition-graph.json": "4cfafd20f20a550d"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:19.116314+00:00"
+  },
+  {
+   "id": "EX-neg_forms_refresh-20261220T015820Z",
+   "action": "neg_forms_refresh",
+   "cmd": [
+    "scripts/negderived.py",
+    "--scan"
+   ],
+   "rc": 0,
+   "stdout_sha": "f2fcc378cd7c71aa",
+   "stderr_tail": "",
+   "before": {
+    "archive/.neg-forms.json": "f387c609c76eec96"
+   },
+   "after": {
+    "archive/.neg-forms.json": "f387c609c76eec96"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:20.104888+00:00"
+  },
+  {
+   "id": "EX-absorption_audit_refresh-20261220T015820Z",
+   "action": "absorption_audit_refresh",
+   "cmd": [
+    "scripts/absorption_audit.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "28ac1a173970f974",
+   "stderr_tail": "",
+   "before": {
+    "archive/.absorption-audit.json": "7527d216fcf4b22c"
+   },
+   "after": {
+    "archive/.absorption-audit.json": "7527d216fcf4b22c"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:20.795568+00:00"
+  },
+  {
+   "id": "EX-meta_distill_refresh-20261220T015820Z",
+   "action": "meta_distill_refresh",
+   "cmd": [
+    "scripts/meta_distill.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "a9382af2ff24c15e",
+   "stderr_tail": "",
+   "before": {
+    "archive/.meta-distill.json": "87b27edb70f1bd6d"
+   },
+   "after": {
+    "archive/.meta-distill.json": "e718440778e3ed13"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:20.916194+00:00"
+  },
+  {
+   "id": "EX-joint_audit_refresh-20261220T015821Z",
+   "action": "joint_audit_refresh",
+   "cmd": [
+    "scripts/joint_audit.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "456e597798ae2afd",
+   "stderr_tail": "",
+   "before": {
+    "archive/.joint-audit.json": "fb8c3f218eb0e3b2"
+   },
+   "after": {
+    "archive/.joint-audit.json": "fb8c3f218eb0e3b2"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:21.014891+00:00"
+  },
+  {
+   "id": "EX-operator_mine_refresh-20261220T015821Z",
+   "action": "operator_mine_refresh",
+   "cmd": [
+    "scripts/operator_mine.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "810777c9f40c2c45",
+   "stderr_tail": "",
+   "before": {
+    "archive/.operator-candidates.json": "e261bd1607ffbadf"
+   },
+   "after": {
+    "archive/.operator-candidates.json": "e261bd1607ffbadf"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:21.116257+00:00"
+  },
+  {
+   "id": "EX-criterion_synth_refresh-20261220T015821Z",
+   "action": "criterion_synth_refresh",
+   "cmd": [
+    "scripts/criterion_synth.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "5ca176ee234b8142",
+   "stderr_tail": "",
+   "before": {
+    "archive/.criterion-candidates.json": "d123aa83e16ad3b4"
+   },
+   "after": {
+    "archive/.criterion-candidates.json": "d123aa83e16ad3b4"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:21.215186+00:00"
+  },
+  {
+   "id": "EX-cognition_ablation_refresh-20261220T015821Z",
+   "action": "cognition_ablation_refresh",
+   "cmd": [
+    "scripts/cognition_ablation.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "8812c337b69d2fea",
+   "stderr_tail": "",
+   "before": {
+    "archive/.cognition-ablation.json": "4c64feb6de6550a8"
+   },
+   "after": {
+    "archive/.cognition-ablation.json": "4c64feb6de6550a8"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:21.309066+00:00"
+  },
+  {
+   "id": "EX-recurrence_sop_refresh-20261220T015821Z",
+   "action": "recurrence_sop_refresh",
+   "cmd": [
+    "scripts/recurrence_sop.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "fa0f3daa5dd34db1",
+   "stderr_tail": "",
+   "before": {
+    "archive/.recurrence-sop.json": "bd3fffc487004b9a"
+   },
+   "after": {
+    "archive/.recurrence-sop.json": "bd3fffc487004b9a"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:21.410211+00:00"
+  },
+  {
+   "id": "EX-ast_op_sem_refresh-20261220T015822Z",
+   "action": "ast_op_sem_refresh",
+   "cmd": [
+    "scripts/ast_op_sem.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "36608b3bd9076aeb",
+   "stderr_tail": "",
+   "before": {
+    "archive/.ast-op-sem.json": "bd61cba94308a446"
+   },
+   "after": {
+    "archive/.ast-op-sem.json": "bd61cba94308a446"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:22.425433+00:00"
+  },
+  {
+   "id": "EX-perf_dimension_refresh-20261220T015822Z",
+   "action": "perf_dimension_refresh",
+   "cmd": [
+    "scripts/perf_dimension.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "4da127e16f54aee0",
+   "stderr_tail": "",
+   "before": {
+    "archive/.perf-dimension.json": "daca4ea28bf209f6"
+   },
+   "after": {
+    "archive/.perf-dimension.json": "daca4ea28bf209f6"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:22.514680+00:00"
+  },
+  {
+   "id": "EX-topology_refresh-20261220T015823Z",
+   "action": "topology_refresh",
+   "cmd": [
+    "scripts/cognition_topology.py",
+    "--build"
+   ],
+   "rc": 0,
+   "stdout_sha": "6328d71ab47605d5",
+   "stderr_tail": "",
+   "before": {
+    "archive/.cognition-topology.json": "3b003bd74e9acce4"
+   },
+   "after": {
+    "archive/.cognition-topology.json": "49d29cbbebb8b744"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:23.866955+00:00"
+  },
+  {
+   "id": "EX-theory_lens_refresh-20261220T015824Z",
+   "action": "theory_lens_refresh",
+   "cmd": [
+    "scripts/theory_lens.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "f223998e29dcee8d",
+   "stderr_tail": "",
+   "before": {
+    "archive/.theory-lens.json": "c99b4df77829f213"
+   },
+   "after": {
+    "archive/.theory-lens.json": "be17459de099ff82"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:24.089138+00:00"
+  },
+  {
+   "id": "EX-history_timeline_refresh-20261220T015824Z",
+   "action": "history_timeline_refresh",
+   "cmd": [
+    "scripts/history_timeline.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "a6d241b6691661e4",
+   "stderr_tail": "",
+   "before": {
+    "archive/.history-timeline.json": "17caa82f188aa2c2"
+   },
+   "after": {
+    "archive/.history-timeline.json": "3ebfad6d26915bf4"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:24.207111+00:00"
+  },
+  {
+   "id": "EX-budget_refresh-20261220T015824Z",
+   "action": "budget_refresh",
+   "cmd": [
+    "scripts/budget_governor.py",
+    "--root",
+    ".",
+    "--auto",
+    "--note",
+    "regular-round-capacity-observation"
+   ],
+   "rc": 0,
+   "stdout_sha": "6f5bd20605416374",
+   "stderr_tail": "",
+   "before": {
+    "scripts/.budget-ledger.jsonl": "38a0d6351bc57839"
+   },
+   "after": {
+    "scripts/.budget-ledger.jsonl": "34004138aab14783"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:24.764271+00:00"
+  },
+  {
+   "id": "EX-flywheel_refresh-20261220T015825Z",
+   "action": "flywheel_refresh",
+   "cmd": [
+    "scripts/flywheel.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "bcaa3a3230b7c5a8",
+   "stderr_tail": "",
+   "before": {
+    "archive/.flywheel.json": "1f9400c287bf9a17"
+   },
+   "after": {
+    "archive/.flywheel.json": "ab05b46c39e0660c"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:25.282106+00:00"
+  },
+  {
+   "id": "EX-dist_snapshot_refresh-20261220T015826Z",
+   "action": "dist_snapshot_refresh",
+   "cmd": [
+    "scripts/dist_snapshot_sync.py",
+    "--json"
+   ],
+   "rc": 0,
+   "stdout_sha": "258b37a7860d45d0",
+   "stderr_tail": "",
+   "before": {
+    "dist/npm-plugin/software-engineering-cognition/package.json": "c1a1d87b6abc6588"
+   },
+   "after": {
+    "dist/npm-plugin/software-engineering-cognition/package.json": "c1a1d87b6abc6588"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:26.061208+00:00"
+  },
+  {
+   "id": "EX-loop_feedback_refresh-20261220T015826Z",
+   "action": "loop_feedback_refresh",
+   "cmd": [
+    "scripts/loop_feedback.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "3967482b19ea4a64",
+   "stderr_tail": "",
+   "before": {
+    "archive/.loop-feedback.json": "a5130b64ad98b216"
+   },
+   "after": {
+    "archive/.loop-feedback.json": "12f739844959aa3a"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:26.175728+00:00"
+  },
+  {
+   "id": "EX-infra_index_refresh-20261220T015826Z",
+   "action": "infra_index_refresh",
+   "cmd": [
+    "scripts/infra_index.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "8c86e9dce9ef1686",
+   "stderr_tail": "",
+   "before": {
+    "archive/.infra-index.json": "1273f0ac04e574b1"
+   },
+   "after": {
+    "archive/.infra-index.json": "1273f0ac04e574b1"
+   },
+   "src_hash": "34564ff9b2796f18",
+   "at": "2026-12-20T01:58:26.272591+00:00"
+  },
+  {
+   "id": "EX-metabolism_refresh-20261220T015826Z",
+   "action": "metabolism_refresh",
+   "cmd": [
+    "scripts/cognition_metabolism.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "4eb234d3c628877f",
+   "stderr_tail": "",
+   "before": {
+    "archive/.cognition-metabolism.json": "b7cf548199904a4c"
+   },
+   "after": {
+    "archive/.cognition-metabolism.json": "e1f33b79901cdc98"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:26.434025+00:00"
+  },
+  {
+   "id": "EX-mechanism_map_refresh-20261220T015826Z",
+   "action": "mechanism_map_refresh",
+   "cmd": [
+    "scripts/xdomain.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "92e05d9573652588",
+   "stderr_tail": "",
+   "before": {
+    "archive/.mechanism-map.json": "b4fd43023eabc348"
+   },
+   "after": {
+    "archive/.mechanism-map.json": "b4fd43023eabc348"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:26.527991+00:00"
+  },
+  {
+   "id": "EX-deep_absorption_refresh-20261220T015826Z",
+   "action": "deep_absorption_refresh",
+   "cmd": [
+    "scripts/deep_absorption.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "7765860cf5193b38",
+   "stderr_tail": "",
+   "before": {
+    "archive/.deep-absorption.json": "96fc51d5327438de"
+   },
+   "after": {
+    "archive/.deep-absorption.json": "96fc51d5327438de"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:26.643181+00:00"
+  },
+  {
+   "id": "EX-decision_closure_refresh-20261220T015826Z",
+   "action": "decision_closure_refresh",
+   "cmd": [
+    "scripts/decision_closure.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "e8fece0161cb32ae",
+   "stderr_tail": "",
+   "before": {
+    "archive/.decision-closure.json": "4516b18c62ad84c9"
+   },
+   "after": {
+    "archive/.decision-closure.json": "4516b18c62ad84c9"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:26.732427+00:00"
+  },
+  {
+   "id": "EX-journey_refresh-20261220T015827Z",
+   "action": "journey_refresh",
+   "cmd": [
+    "scripts/journey_review.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "523573c0f89ba80f",
+   "stderr_tail": "",
+   "before": {
+    "archive/.journey-review.json": "74cbca4f0be53534"
+   },
+   "after": {
+    "archive/.journey-review.json": "ffcf198d3bc17af5"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:27.451457+00:00"
+  },
+  {
+   "id": "EX-dimension_reset-20261220T015827Z",
+   "action": "dimension_reset",
+   "cmd": [
+    "scripts/dimension_reflow.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "a99787fd8d1aeaba",
+   "stderr_tail": "",
+   "before": {
+    "archive/.dimension-reflow.json": "c7c911026e890ed4"
+   },
+   "after": {
+    "archive/.dimension-reflow.json": "0dca1d94f6b87298"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:27.576465+00:00"
+  },
+  {
+   "id": "EX-crosscut_refresh-20261220T015827Z",
+   "action": "crosscut_refresh",
+   "cmd": [
+    "scripts/crosscut_miner.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "add39c4dea64652a",
+   "stderr_tail": "",
+   "before": {
+    "archive/.crosscut-mining.json": "d5b7f9fada892ba0"
+   },
+   "after": {
+    "archive/.crosscut-mining.json": "d5b7f9fada892ba0"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:27.710116+00:00"
+  },
+  {
+   "id": "EX-multiround_ablation_refresh-20261220T015827Z",
+   "action": "multiround_ablation_refresh",
+   "cmd": [
+    "scripts/multiround_ablation.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "b52c069ea13d60a5",
+   "stderr_tail": "",
+   "before": {
+    "archive/.multiround-ablation.json": "0bafed6512649e39"
+   },
+   "after": {
+    "archive/.multiround-ablation.json": "0bafed6512649e39"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:27.809794+00:00"
+  },
+  {
+   "id": "EX-cognitive_bootstrap_refresh-20261220T015827Z",
+   "action": "cognitive_bootstrap_refresh",
+   "cmd": [
+    "scripts/cognitive_bootstrap.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "445f81ef0c77bc7b",
+   "stderr_tail": "",
+   "before": {
+    "archive/.cognitive-bootstrap.json": "f724c1092f2021f1"
+   },
+   "after": {
+    "archive/.cognitive-bootstrap.json": "51780eb29ee6dd59"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:27.975668+00:00"
+  },
+  {
+   "id": "EX-family_split_refresh-20261220T015828Z",
+   "action": "family_split_refresh",
+   "cmd": [
+    "scripts/family_split.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "f6f0118f0ef5a864",
+   "stderr_tail": "",
+   "before": {
+    "archive/.family-split.json": "defcf0d783ae92ed"
+   },
+   "after": {
+    "archive/.family-split.json": "defcf0d783ae92ed"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:28.068833+00:00"
+  },
+  {
+   "id": "EX-acl_refresh-20261220T015828Z",
+   "action": "acl_refresh",
+   "cmd": [
+    "scripts/active_cognition_loop.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "6ef45fa780edf7c5",
+   "stderr_tail": "",
+   "before": {
+    "archive/.active-cognition-loop.json": "a68b644a052afead"
+   },
+   "after": {
+    "archive/.active-cognition-loop.json": "b99132938eeaccf2"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:28.192568+00:00"
+  },
+  {
+   "id": "EX-self_health_refresh-20261220T015828Z",
+   "action": "self_health_refresh",
+   "cmd": [
+    "scripts/self_health.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "7156cb0374be2b62",
+   "stderr_tail": "",
+   "before": {
+    "archive/.self-health.json": "6ea27703ac3f525f"
+   },
+   "after": {
+    "archive/.self-health.json": "c892245367181f23"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:28.288219+00:00"
+  },
+  {
+   "id": "EX-control_loop_lens_refresh-20261220T015828Z",
+   "action": "control_loop_lens_refresh",
+   "cmd": [
+    "scripts/control_loop_lens.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "750b0cf15f006199",
+   "stderr_tail": "",
+   "before": {
+    "archive/.control-loop-lens.json": "4ce3a4651e4cbda9"
+   },
+   "after": {
+    "archive/.control-loop-lens.json": "4ce3a4651e4cbda9"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:28.381762+00:00"
+  },
+  {
+   "id": "EX-lattice_refresh-20261220T015828Z",
+   "action": "lattice_refresh",
+   "cmd": [
+    "scripts/abstraction_lattice.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "429731aa10115a72",
+   "stderr_tail": "",
+   "before": {
+    "archive/.abstraction-lattice.json": "7f125fec72eb9113"
+   },
+   "after": {
+    "archive/.abstraction-lattice.json": "569dfc15514778f4"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:28.844944+00:00"
+  },
+  {
+   "id": "EX-remaining_work_refresh-20261220T015828Z",
+   "action": "remaining_work_refresh",
+   "cmd": [
+    "scripts/remaining_work.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "89c9352f2c2ce979",
+   "stderr_tail": "",
+   "before": {
+    "archive/.remaining-work.json": "0dd338830e796bd3"
+   },
+   "after": {
+    "archive/.remaining-work.json": "23d7c869397ab307"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:28.965296+00:00"
+  },
+  {
+   "id": "EX-say_do_refresh-20261220T015829Z",
+   "action": "say_do_refresh",
+   "cmd": [
+    "scripts/say_do_alignment.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "ef949c5d67cd3049",
+   "stderr_tail": "",
+   "before": {
+    "archive/.say-do-alignment.json": "b91b46f54d58530a"
+   },
+   "after": {
+    "archive/.say-do-alignment.json": "b91b46f54d58530a"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:29.069850+00:00"
+  },
+  {
+   "id": "EX-meta_domain_refresh-20261220T015829Z",
+   "action": "meta_domain_refresh",
+   "cmd": [
+    "scripts/meta_domain.py",
+    "--write"
+   ],
+   "rc": 0,
+   "stdout_sha": "22a7f8f4606bdb01",
+   "stderr_tail": "",
+   "before": {
+    "archive/.meta-domain.json": "ea2a6d5cb2bcaf6b"
+   },
+   "after": {
+    "archive/.meta-domain.json": "559f6f2a5cc3e466"
+   },
+   "src_hash": "2e7cf3addc8f6451",
+   "at": "2026-12-20T01:58:29.169026+00:00"
   }
  ],
- "total_receipts": 2667,
+ "total_receipts": 2705,
  "cold": {
   "dir": "archive/cold/execution-receipts",
   "files": [
@@ -10309,11 +10309,12 @@
    "archive/cold/execution-receipts/receipts-20261219T172748Z-cd3a8770d27f991d.jsonl.gz",
    "archive/cold/execution-receipts/receipts-20261219T173029Z-3bf22e2caaeac882.jsonl.gz",
    "archive/cold/execution-receipts/receipts-20261220T013750Z-6fb223720a17f5bf.jsonl.gz",
-   "archive/cold/execution-receipts/receipts-20261220T014817Z-f9d720b0a9377de3.jsonl.gz"
+   "archive/cold/execution-receipts/receipts-20261220T014817Z-f9d720b0a9377de3.jsonl.gz",
+   "archive/cold/execution-receipts/receipts-20261220T015818Z-e5ec02990715c553.jsonl.gz"
   ],
-  "rotated": 2129,
+  "rotated": 2167,
   "keep_last": 500,
-  "total_receipts": 2667,
+  "total_receipts": 2705,
   "policy": "hot keep_last receipts; older gzip jsonl in archive/cold/execution-receipts"
  }
 }

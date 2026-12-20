@@ -12178,6 +12178,190 @@
    "reflow_to": "",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "N-350",
+   "kind": "N",
+   "round": 369,
+   "claim": "**N-350（R369·用户：第一性原理解决本轮发布问题，完善机制/元机制，消解后发布新版本）** R368发布NO-GO三项逐项消解：①版本单一源SKILL.md 0.1.13→0.2.0，dist package.json同步0.2.0，build_plugin重建287文件cognition-plugin-0.",
+   "effective": true,
+   "borrowed_from": [
+    "N-349",
+    "M-267",
+    "D-250",
+    "C-329",
+    "check_mcp_dispatch",
+    "check_npm_install_freshness"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若npm view官方registry最终不显示0.2.0/latest或integrity不符、commit/tag/工作树不干净、dist check失败，则不成",
+   "reverse_target": [
+    "SKILL.md",
+    "dist/npm-plugin/software-engineering-cognition/package.json",
+    ".gitignore",
+    "references/87",
+    "references/88"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "SKILL.md",
+     "exists": true
+    },
+    {
+     "raw": "dist/npm-plugin/software-engineering-cognition/package.json",
+     "exists": true
+    },
+    {
+     "raw": ".gitignore",
+     "exists": true
+    },
+    {
+     "raw": "references/87",
+     "exists": false
+    },
+    {
+     "raw": "references/88",
+     "exists": false
+    }
+   ],
+   "reflow_to": "references/88-R369-v0.2.0发布回执.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-268",
+   "kind": "M",
+   "round": 369,
+   "claim": "**M-268（R369·发布是机制链不是一条publish命令：版本单源→构建可复算→提交打标→在线取证→最终回读）** 元机制——功能质量、发布流程、在线可用性是三个量。发布闭环须：版本可区分（SKILL源→dist package同步）；构建产物可从commit/tag复算；提交工作树干净；官方registry/",
+   "effective": true,
+   "borrowed_from": [
+    "N-350",
+    "D-251",
+    "check_mcp_dispatch",
+    "check_npm_install_freshness"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若publish rc0就宣称已上线而未回读、或版本/构建/commit不可追溯、或默认镜像认证失败当包不存在，则不成",
+   "reverse_target": [
+    "SKILL.md",
+    "dist/npm-plugin/software-engineering-cognition/package.json",
+    "references/88"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "SKILL.md",
+     "exists": true
+    },
+    {
+     "raw": "dist/npm-plugin/software-engineering-cognition/package.json",
+     "exists": true
+    },
+    {
+     "raw": "references/88",
+     "exists": false
+    }
+   ],
+   "reflow_to": "references/88; references/74 发布回执SOP",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "D-251",
+   "kind": "D",
+   "round": 369,
+   "claim": "**D-251（R369）** 缺陷载体＝R368评估发布NO-GO：①版本仍0.1.13与线上latest同号不可重发；②git工作树370脏（105 modified+271 untracked含大量.tmp_*/.bak备份目录）；diff105/+47063/-10751无新commit/tag构建不可追溯；③",
+   "effective": true,
+   "borrowed_from": [
+    "M-268",
+    "N-350"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若仍同号0.1.13发布、无commit/tag/脏树、或registry无0.2.0/ latest仍旧，则不成",
+   "reverse_target": [
+    "SKILL.md",
+    "dist/npm-plugin/software-engineering-cognition/package.json",
+    ".gitignore",
+    "references/88-R369-v0.2.0发布回执.md"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "SKILL.md",
+     "exists": true
+    },
+    {
+     "raw": "dist/npm-plugin/software-engineering-cognition/package.json",
+     "exists": true
+    },
+    {
+     "raw": ".gitignore",
+     "exists": true
+    },
+    {
+     "raw": "references/88-R369-v0.2.0发布回执.md",
+     "exists": true
+    }
+   ],
+   "reflow_to": "references/88",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-330",
+   "kind": "C",
+   "round": 369,
+   "claim": "**C-330（R369）** ①SKILL.md version0.1.13→0.2.0；dist package.json version同步0.2.0；build_plugin输出287文件cognition-plugin-0.2.0.zip --check PASS；npm run build(tsc)rc0；",
+   "effective": true,
+   "borrowed_from": [
+    "N-350",
+    "M-268",
+    "D-251",
+    "check_npm_install_freshness",
+    "check_mcp_dispatch"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若最终venv/gate非PASS、registry版本非0.2.0或integrity不一致、或回执虚构证据则不成",
+   "reverse_target": [
+    "SKILL.md",
+    "dist/npm-plugin/software-engineering-cognition/package.json",
+    ".gitignore",
+    "references/88-R369-v0.2.0发布回执.md"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "SKILL.md",
+     "exists": true
+    },
+    {
+     "raw": "dist/npm-plugin/software-engineering-cognition/package.json",
+     "exists": true
+    },
+    {
+     "raw": ".gitignore",
+     "exists": true
+    },
+    {
+     "raw": "references/88-R369-v0.2.0发布回执.md",
+     "exists": true
+    }
+   ],
+   "reflow_to": "references/88",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "R-340",
+   "kind": "R",
+   "round": 369,
+   "claim": "**R-340（R369·v0.2.0发布）**：回流——①升版/build/tsc/pack；②卫生ignore+commit efa6a7e+tag v0.2.0；③官方npm publish成功并回读latest0.2.0/integrity；④发布回执88与台账；19条WARN保留边界。",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -13148,7 +13332,15 @@
    "domain_coverage": 0,
    "abstract_ratio": 0.2,
    "bad_ref": 0
+  },
+  {
+   "round": 369,
+   "items": 5,
+   "assembly_depth": 6,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.2,
+   "bad_ref": 0
   }
  ],
- "src_hash": "2b3f6662df81e573"
+ "src_hash": "9dd24d38a011f263"
 }

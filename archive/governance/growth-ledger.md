@@ -5531,3 +5531,33 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - reflow_to: references/87; references/74
 
 **R-339（R368·复用SOP+发布评估）**：回流——①R1-R3复用规程入74；②87发布评估记录版本/包自证/阻断/结论NO-GO；③本轮回引N-348/M-266/D-249满足新规程；④未执行发布动作，待升版/提交/tag/在线取证后再评估GO。
+
+
+
+## R369 发布治理闭环：v0.2.0升版、发布卫生、commit/tag、npm publish + online验证
+
+**N-350（R369·用户：第一性原理解决本轮发布问题，完善机制/元机制，消解后发布新版本）** R368发布NO-GO三项逐项消解：①版本单一源SKILL.md 0.1.13→0.2.0，dist package.json同步0.2.0，build_plugin重建287文件cognition-plugin-0.2.0.zip --check PASS；npm run build(tsc)rc0；node selftest9/9；npm pack --dry-run rc0。②Git溯源：.gitignore补R369 release hygiene忽略运行临时/回滚备份（不删除）；git add -u + dist/archive/references/scripts/.gitignore，提交efa6a7e8c7518d21e2618497bf096d6b6b390fc9（106 modified+154 added）并打annotated tag v0.2.0；commit后git status干净0。③在线取证：registry默认npmmirror无auth/慢；显式官方registry https://registry.npmjs.org/：npm whoami=coco_water；view最新0.1.13；npm publish --access public rc0：@coco_water/dsh-plugin@0.2.0 tarball1.7MB unpacked5.6MB 302files shasum2c7da349fb7b5e79b6f7befec1076c8437940a3c integrity sha512-/VipeuwvCqQ6d3...ObWiv80EqHASA== latest→0.2.0（等待registry处理约2.5min后npm view @...@0.2.0 version/dist.integrity成功且dist-tags.latest=0.2.0）。仍19条非阻断WARN边界未变。本N回引N-349/M-267/D-250/C-329。E2。
+- borrowed_from: N-349, M-267, D-250, C-329, check_mcp_dispatch, check_npm_install_freshness
+- falsifier: 若npm view官方registry最终不显示0.2.0/latest或integrity不符、commit/tag/工作树不干净、dist check失败，则不成
+- reverse_target: SKILL.md, dist/npm-plugin/software-engineering-cognition/package.json, .gitignore, references/87, references/88
+- reflow_to: references/88-R369-v0.2.0发布回执.md
+
+**M-268（R369·发布是机制链不是一条publish命令：版本单源→构建可复算→提交打标→在线取证→最终回读）** 元机制——功能质量、发布流程、在线可用性是三个量。发布闭环须：版本可区分（SKILL源→dist package同步）；构建产物可从commit/tag复算；提交工作树干净；官方registry/凭据/权限可证；publish rc0只是受理，必须回读具体version+integrity+dist-tags.latest才算上线。默认镜像与官方scope registry不同，必须显式认证域不混淆；未传播时不提前宣布成功。E2。
+- borrowed_from: N-350, D-251, check_mcp_dispatch, check_npm_install_freshness
+- falsifier: 若publish rc0就宣称已上线而未回读、或版本/构建/commit不可追溯、或默认镜像认证失败当包不存在，则不成
+- reverse_target: SKILL.md, dist/npm-plugin/software-engineering-cognition/package.json, references/88
+- reflow_to: references/88; references/74 发布回执SOP
+
+**D-251（R369）** 缺陷载体＝R368评估发布NO-GO：①版本仍0.1.13与线上latest同号不可重发；②git工作树370脏（105 modified+271 untracked含大量.tmp_*/.bak备份目录）；diff105/+47063/-10751无新commit/tag构建不可追溯；③默认npm registry=npmmirror无auth/whoami ENEEDAUTH，在线latest未核；④未执行tsc build/npm pack dry-run。**证据**＝npm view官方registry before0.1.13；whoami官方coco_water；修复后dist--check287 PASS0.2.0；commit efa6a7e status0；npm publish rc0 tarball302files integrity；registry最终0.2.0 integrity一致latest0.2.0。**层**＝发布治理流程/机制。**修复算子**＝显式升版、.gitignore卫生、commit/tag、官方registry认证publish、回读验证。E2。
+- borrowed_from: M-268, N-350
+- falsifier: 若仍同号0.1.13发布、无commit/tag/脏树、或registry无0.2.0/ latest仍旧，则不成
+- reverse_target: SKILL.md, dist/npm-plugin/software-engineering-cognition/package.json, .gitignore, references/88-R369-v0.2.0发布回执.md
+- reflow_to: references/88
+
+**C-330（R369）** ①SKILL.md version0.1.13→0.2.0；dist package.json version同步0.2.0；build_plugin输出287文件cognition-plugin-0.2.0.zip --check PASS；npm run build(tsc)rc0；node scripts/selftest.mjs9/9 PASS；npm pack --dry-run rc0。②.gitignore增R369 release hygiene（.tmp_r*, .tmp_perf/, .*-backup-*/latest等）；git提交efa6a7e8c7518d21e2618497bf096d6b6b390fc9（106M+154A），annotated tag v0.2.0，status0。③npm whoami官方registry=coco_water；npm publish --registry=https://registry.npmjs.org/ --access public rc0：1.7MB/302files tarball shasum2c7da349fb7b5e79b6f7befec1076c8437940a3c；等待后npm view@0.2.0 version0.2.0 dist.integrity sha512-/VipeuwvCqQ6d3momuvBE/ocSvubO2nC4nHTcQ7FYmg9aJIsFZY57678ST3O/AIEIb7jIPEzZObWiv80EqHASA== 与publish通知一致；dist-tags.latest0.2.0。④新增references/88回执；完整loop+终验见收据。E2。
+- borrowed_from: N-350, M-268, D-251, check_npm_install_freshness, check_mcp_dispatch
+- falsifier: 若最终venv/gate非PASS、registry版本非0.2.0或integrity不一致、或回执虚构证据则不成
+- reverse_target: SKILL.md, dist/npm-plugin/software-engineering-cognition/package.json, .gitignore, references/88-R369-v0.2.0发布回执.md
+- reflow_to: references/88
+
+**R-340（R369·v0.2.0发布）**：回流——①升版/build/tsc/pack；②卫生ignore+commit efa6a7e+tag v0.2.0；③官方npm publish成功并回读latest0.2.0/integrity；④发布回执88与台账；19条WARN保留边界。

@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "role": "派生产物：由权威源重算，禁手改；手改下次 --build 即冲掉",
-  "source_hash": "8dbea4d3b5b569c902df4416bb2f53f5e31b2f2027241d3beb9c4c2fdce5af05",
+  "source_hash": "e61e475a3ceeb02b63c078393e1db43d5fc1b50830253286f222425ac081555f",
   "sources": {
     "archive/.criteria-index.json": "8ddaf260385e259ce1328eede47c4cb009dd99650c81140d5a2b70505cdc23b2",
     "archive/.method-index.json": "6c39238d35c3b878967bfce63e8300987a4cd45fa2de7f7585a79275175a29ad",
     "archive/.landing-map.json": "f7efe157abf004bea620dc45cea265a63903faebeb5f944769063dc557a7ee10",
     "archive/.rulings.json": "6ee8e13109b192f906c7b5f60f34b0d20f5ab72233f2ef10f68d556ce95ce640",
-    "archive/governance/growth-ledger.md": "3495d148abc21a96c344c449be8955862fe50d14e914f513b0a96e638d1f2283",
+    "archive/governance/growth-ledger.md": "af6537e0110ffab65574a7891b4e63a2e21313b04de723ef0db40a622cee0db1",
     "archive/governance/contradictions.md": "020018cf9824dd0a447d8d01d7ed9057c1c59ba36616e6e0f610f70b1364097b",
     "archive/governance/task-queue.json": "d2faf384f7593972125b84d03bd88f8dc6e5c1c5987c6aa72400c78cf839aad6",
     "archive/governance/pr-22388-evidence.json": "b43271b813921de52b970ba509ebe2d0dafa70cbc1e70a752ed1f0d1f2578257"
@@ -4389,6 +4389,12 @@
       "source_book": "growth-ledger.md"
     },
     {
+      "id": "growth:C-330",
+      "kind": "growth",
+      "round": "369",
+      "source_book": "growth-ledger.md"
+    },
+    {
       "id": "growth:C-50",
       "kind": "growth",
       "round": "45",
@@ -5249,6 +5255,12 @@
       "id": "growth:D-250",
       "kind": "growth",
       "round": "368",
+      "source_book": "growth-ledger.md"
+    },
+    {
+      "id": "growth:D-251",
+      "kind": "growth",
+      "round": "369",
       "source_book": "growth-ledger.md"
     },
     {
@@ -6361,6 +6373,12 @@
       "id": "growth:M-267",
       "kind": "growth",
       "round": "368",
+      "source_book": "growth-ledger.md"
+    },
+    {
+      "id": "growth:M-268",
+      "kind": "growth",
+      "round": "369",
       "source_book": "growth-ledger.md"
     },
     {
@@ -7699,6 +7717,12 @@
       "source_book": "growth-ledger.md"
     },
     {
+      "id": "growth:N-350",
+      "kind": "growth",
+      "round": "369",
+      "source_book": "growth-ledger.md"
+    },
+    {
       "id": "growth:R-01",
       "kind": "growth",
       "round": "5",
@@ -8898,6 +8922,12 @@
       "source_book": "growth-ledger.md"
     },
     {
+      "id": "growth:R-340",
+      "kind": "growth",
+      "round": "369",
+      "source_book": "growth-ledger.md"
+    },
+    {
       "id": "meth:A1",
       "kind": "method",
       "anchor": "references/28-通用认知律.md#A1",
@@ -9787,6 +9817,10 @@
     },
     {
       "id": "round:R368",
+      "kind": "round"
+    },
+    {
+      "id": "round:R369",
       "kind": "round"
     },
     {
@@ -20881,6 +20915,62 @@
       "note": ""
     },
     {
+      "src": "growth:N-350",
+      "dst": "round:R369",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-350",
+      "dst": "growth:M-267",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-350",
+      "dst": "growth:D-250",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:N-350",
+      "dst": "growth:C-329",
+      "type": "REFERENCES",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:M-268",
+      "dst": "round:R369",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:D-251",
+      "dst": "round:R369",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:C-330",
+      "dst": "round:R369",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
+      "src": "growth:R-340",
+      "dst": "round:R369",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
       "src": "growth:N-218",
       "dst": "round:R232",
       "type": "GROWS_IN",
@@ -21634,7 +21724,7 @@
       "dst": "crit:check_semantic_drift",
       "type": "GUARDED_BY",
       "source": "archive/governance/contradictions.md",
-      "note": "矛盾 X1 落点守卫载具对账（file:SKILL.md,sec:§M6）→ 判据 check_semantic_drift"
+      "note": "矛盾 X1 落点守卫载具对账（sec:§M6,file:SKILL.md）→ 判据 check_semantic_drift"
     },
     {
       "src": "contr:X1",
@@ -21781,7 +21871,7 @@
       "dst": "crit:check_cognitive_preflight",
       "type": "GUARDED_BY",
       "source": "archive/governance/contradictions.md",
-      "note": "矛盾 X18 落点守卫载具对账（modbase:cognitive_preflight.py,mod:scripts/cognitive_preflight.py）→ 判据 check_cognitive_preflight"
+      "note": "矛盾 X18 落点守卫载具对账（mod:scripts/cognitive_preflight.py,modbase:cognitive_preflight.py）→ 判据 check_cognitive_preflight"
     },
     {
       "src": "contr:X18",
@@ -29603,6 +29693,41 @@
       "note": "轮次 R368 产出条目 R-339（从轮次小节归属）"
     },
     {
+      "src": "round:R369",
+      "dst": "growth:N-350",
+      "type": "BORNE_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": "轮次 R369 产出条目 N-350（从轮次小节归属）"
+    },
+    {
+      "src": "round:R369",
+      "dst": "growth:M-268",
+      "type": "BORNE_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": "轮次 R369 产出条目 M-268（从轮次小节归属）"
+    },
+    {
+      "src": "round:R369",
+      "dst": "growth:D-251",
+      "type": "BORNE_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": "轮次 R369 产出条目 D-251（从轮次小节归属）"
+    },
+    {
+      "src": "round:R369",
+      "dst": "growth:C-330",
+      "type": "BORNE_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": "轮次 R369 产出条目 C-330（从轮次小节归属）"
+    },
+    {
+      "src": "round:R369",
+      "dst": "growth:R-340",
+      "type": "BORNE_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": "轮次 R369 产出条目 R-340（从轮次小节归属）"
+    },
+    {
       "src": "growth:N-118",
       "dst": "round:R168",
       "type": "GROWS_IN",
@@ -32142,6 +32267,20 @@
       "type": "MENTIONS",
       "source": "archive/governance/growth-ledger.md",
       "note": "轮次 R368 账本段提及判据 check_mcp_dispatch"
+    },
+    {
+      "src": "round:R369",
+      "dst": "crit:check_mcp_dispatch",
+      "type": "MENTIONS",
+      "source": "archive/governance/growth-ledger.md",
+      "note": "轮次 R369 账本段提及判据 check_mcp_dispatch"
+    },
+    {
+      "src": "round:R369",
+      "dst": "crit:check_npm_install_freshness",
+      "type": "MENTIONS",
+      "source": "archive/governance/growth-ledger.md",
+      "note": "轮次 R369 账本段提及判据 check_npm_install_freshness"
     },
     {
       "src": "contr:X2",

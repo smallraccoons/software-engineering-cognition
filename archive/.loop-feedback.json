@@ -3,20 +3,20 @@
  "role": "derived",
  "why": "L4 语义反馈图：从 growth-ledger 显式 borrowed_from 编号派生打字边；含跨轮真实复用读数",
  "boundary": "只证台账显式借鉴/修复/落地关系；不直接证明下一轮 gate 同签名消失；跨轮复用是可复核引用读数，非疗效",
- "n_entries": 584,
- "n_edges": 268,
+ "n_entries": 589,
+ "n_edges": 279,
  "by_type": {
-  "OPERATIONALIZES_META": 30,
-  "DERIVED_FROM_COGNITION": 30,
-  "BORROWED_FROM": 80,
+  "OPERATIONALIZES_META": 31,
+  "DERIVED_FROM_COGNITION": 31,
+  "BORROWED_FROM": 85,
   "REFLOWS_TO": 5,
-  "GENERALIZES_FROM": 36,
-  "FIXES": 28,
-  "IMPLEMENTS_META": 31,
-  "GROUNDED_IN": 28
+  "GENERALIZES_FROM": 37,
+  "FIXES": 29,
+  "IMPLEMENTS_META": 32,
+  "GROUNDED_IN": 29
  },
- "n_cross_round": 53,
- "n_same_round": 215,
+ "n_cross_round": 57,
+ "n_same_round": 222,
  "reuse_by_round": {
   "322": 3,
   "323": 5,
@@ -33,11 +33,11 @@
   "342": 3,
   "346": 3,
   "367": 3,
-  "368": 3
+  "368": 3,
+  "369": 4
  },
- "reuse_rounds_last10": 2,
+ "reuse_rounds_last10": 3,
  "window_last10": [
-  359,
   360,
   361,
   362,
@@ -46,7 +46,8 @@
   365,
   366,
   367,
-  368
+  368,
+  369
  ],
  "edges": [
   {
@@ -2192,7 +2193,95 @@
    "round": 368,
    "dst_round": 368,
    "cross_round": false
+  },
+  {
+   "src": "N-350",
+   "dst": "C-329",
+   "relation": "BORROWED_FROM",
+   "round": 369,
+   "dst_round": 368,
+   "cross_round": true
+  },
+  {
+   "src": "N-350",
+   "dst": "D-250",
+   "relation": "BORROWED_FROM",
+   "round": 369,
+   "dst_round": 368,
+   "cross_round": true
+  },
+  {
+   "src": "N-350",
+   "dst": "M-267",
+   "relation": "BORROWED_FROM",
+   "round": 369,
+   "dst_round": 368,
+   "cross_round": true
+  },
+  {
+   "src": "N-350",
+   "dst": "N-349",
+   "relation": "BORROWED_FROM",
+   "round": 369,
+   "dst_round": 368,
+   "cross_round": true
+  },
+  {
+   "src": "M-268",
+   "dst": "D-251",
+   "relation": "BORROWED_FROM",
+   "round": 369,
+   "dst_round": 369,
+   "cross_round": false
+  },
+  {
+   "src": "M-268",
+   "dst": "N-350",
+   "relation": "GENERALIZES_FROM",
+   "round": 369,
+   "dst_round": 369,
+   "cross_round": false
+  },
+  {
+   "src": "D-251",
+   "dst": "M-268",
+   "relation": "OPERATIONALIZES_META",
+   "round": 369,
+   "dst_round": 369,
+   "cross_round": false
+  },
+  {
+   "src": "D-251",
+   "dst": "N-350",
+   "relation": "DERIVED_FROM_COGNITION",
+   "round": 369,
+   "dst_round": 369,
+   "cross_round": false
+  },
+  {
+   "src": "C-330",
+   "dst": "D-251",
+   "relation": "FIXES",
+   "round": 369,
+   "dst_round": 369,
+   "cross_round": false
+  },
+  {
+   "src": "C-330",
+   "dst": "M-268",
+   "relation": "IMPLEMENTS_META",
+   "round": 369,
+   "dst_round": 369,
+   "cross_round": false
+  },
+  {
+   "src": "C-330",
+   "dst": "N-350",
+   "relation": "GROUNDED_IN",
+   "round": 369,
+   "dst_round": 369,
+   "cross_round": false
   }
  ],
- "src_hash": "3495d148abc21a96"
+ "src_hash": "af6537e0110ffab6"
 }

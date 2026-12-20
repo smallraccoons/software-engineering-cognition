@@ -59,10 +59,10 @@
  "sources": {
   "ORDER": {
    "source": "archive/governance/growth-ledger.md",
-   "round_heads": 229,
-   "round_nodes": 110,
-   "anchored_items": 473,
-   "edges": 363
+   "round_heads": 230,
+   "round_nodes": 111,
+   "anchored_items": 475,
+   "edges": 364
   },
   "DEPEND": {
    "source": "archive/.criteria-index.json",
@@ -5320,6 +5320,33 @@
    "granularity": "台账条目",
    "dimension": "R368",
    "basis": "轮次锚 R368",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R369",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R369",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:D-251",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R369",
+   "basis": "轮次锚 R369",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "LEDGER:C-330",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R369",
+   "basis": "轮次锚 R369",
    "view": "消费",
    "source": "growth-ledger"
   },
@@ -16889,6 +16916,42 @@
    "source": "growth-ledger"
   },
   {
+   "src": "ROUND:R369",
+   "dst": "LEDGER:D-251",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "369",
+    "item": "D-251"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R369",
+   "dst": "LEDGER:C-330",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "369",
+    "item": "C-330"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "LEDGER:D-251",
+   "dst": "LEDGER:C-330",
+   "relation": "ORDER",
+   "evidence": {
+    "round": "369",
+    "pair": [
+     "D-251",
+     "C-330"
+    ]
+   },
+   "granularity_bridge": "同粒度：台账条目→台账条目",
+   "source": "growth-ledger"
+  },
+  {
    "src": "REF:references/28",
    "dst": "CRIT:check_general_layer",
    "relation": "DEPEND",
@@ -18203,5 +18266,5 @@
    "anchor_ok": true
   }
  ],
- "src_hash": "ec76cfea15db8533"
+ "src_hash": "6c7092a664665b69"
 }

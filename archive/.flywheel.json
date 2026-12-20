@@ -42,7 +42,6 @@
   ]
  },
  "window": [
-  347,
   348,
   349,
   350,
@@ -61,52 +60,10 @@
   365,
   366,
   367,
-  368
+  368,
+  369
  ],
  "phases": [
-  {
-   "round": 347,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 1,
-   "touched": [
-    "check_absorption_audit",
-    "check_abstraction_lattice",
-    "check_cognition_topology",
-    "check_cognitive_bootstrap",
-    "check_control_loop_lens",
-    "check_decision_closure",
-    "check_flywheel",
-    "check_joint_audit",
-    "check_journey_review"
-   ],
-   "deposit_evidence": [
-    "check_history_scope",
-    "check_absorption_audit",
-    "check_abstraction_lattice",
-    "check_cognition_topology",
-    "check_cognitive_bootstrap",
-    "check_control_loop_lens",
-    "check_decision_closure",
-    "check_flywheel",
-    "check_joint_audit",
-    "check_journey_review"
-   ],
-   "reenter_in": [
-    348,
-    349,
-    350,
-    353,
-    354
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
   {
    "round": 348,
    "stages": {
@@ -524,7 +481,8 @@
     362,
     363,
     367,
-    368
+    368,
+    369
    ],
    "n_stages": 5,
    "complete": true
@@ -725,7 +683,8 @@
     "check_mcp_dispatch"
    ],
    "reenter_in": [
-    368
+    368,
+    369
    ],
    "n_stages": 5,
    "complete": true
@@ -737,7 +696,7 @@
     "deposit": true,
     "consume": true,
     "reflow": true,
-    "reenter": false
+    "reenter": true
    },
    "born": 0,
    "touched": [
@@ -750,6 +709,30 @@
     "check_flywheel",
     "check_mcp_dispatch"
    ],
+   "reenter_in": [
+    369
+   ],
+   "n_stages": 5,
+   "complete": true
+  },
+  {
+   "round": 369,
+   "stages": {
+    "produce": true,
+    "deposit": true,
+    "consume": true,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [
+    "check_mcp_dispatch",
+    "check_npm_install_freshness"
+   ],
+   "deposit_evidence": [
+    "check_mcp_dispatch",
+    "check_npm_install_freshness"
+   ],
    "pending": "reenter",
    "n_stages": 4,
    "complete": false
@@ -760,8 +743,8 @@
  "turn_rate": 0.95,
  "reuse_gain": 1.0,
  "net_force": 0.822,
- "n_born_win": 4,
- "n_reuse": 4,
+ "n_born_win": 3,
+ "n_reuse": 3,
  "n_criteria": 152,
  "n_gate_called": 125,
  "institution": {
@@ -775,13 +758,13 @@
  "slip": [],
  "n_slip": 0,
  "pending": [
-  368
+  369
  ],
  "n_pending": 1,
  "ok": {
   "turn_rate": true,
   "reuse_gain": true
  },
- "src_hash": "3dccdfdac255f31d",
- "at": "2026-12-20 09:48:24"
+ "src_hash": "e586aa61330009d2",
+ "at": "2026-12-20 09:58:25"
 }
