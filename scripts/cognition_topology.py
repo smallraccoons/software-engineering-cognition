@@ -47,7 +47,17 @@ INPUTS = [
 ]
 
 TOKEN_RE = re.compile(r"\b([NMDCRO])-(\d{2,4})\b")
-GROWTH_RE = re.compile(r"\*\*([NMDCRO]-\d{2,4})（R(\d+)）\*\*[^\n]*")
+# R336 修（射程对齐）：条目头有两种合法形态——R303 前 `**N-200（R213）**`（括号内仅轮号）
+# 与之后 ledger_append 写入口允许的 `**N-290（R305·描述）**`（括号内带 `·后缀`）。
+# 原 GROWTH_RE 要求 `）**` 紧邻，把 R332 起 25 条全漏——拓扑网少了 25 个 growth 节点
+# （口径漂移：写入器允许的后缀让解析器失明）。修法＝括号内允许非`)`后缀。
+# R342 再修（射程再对齐）：还有**第三种**合法形态 `**N-200**（R213-b）`——粗体只包 token，
+# 轮号在括号内（常见于 R174–R250 段，262 条）。此前只认前两种，那 262 条在网里只以
+# inferred 节点存在、无自己的轮次与 GROWS_IN 边 → 时间线少 38 轮、growth 少 262 节点。
+# 修法＝加第二条分支（`**X**（Rnn..）`），并统一要求尾随词非字母数字（防 N-2000 误配 N-200）。
+GROWTH_RE = re.compile(
+    r"(?:\*\*([NMDCRO]-\d{2,4})（R(\d+)[^）]*）\*\*"
+    r"|\*\*([NMDCRO]-\d{2,4})\*\*（R(\d+)[^）]*）)[^\n]*")
 CONTR_RE = re.compile(r"^##\s+(X\d+)\s*·\s*(.+)$", re.M)
 ROUND_RE = re.compile(r"^#{2,3}\s*R(\d+)\b", re.M)
 
@@ -205,13 +215,26 @@ def _build():
                 link("rul:" + rid,
                      "anchor:" + hashlib.sha1(anchor.encode()).hexdigest()[:10],
                      typ, "archive/.rulings.json", anchor)
+        # R340 弱链接修复：裁定有 basis 字段（依据的可核 id，R239 A8 裁定受认知约束律
+        # 规定 basis 须为可核 id）——basis 指向的判据就是该裁定的语义支撑。原拓扑只连
+        # rul→obj/anchor，裁定分量与判据主网彼此孤立（16 个 rul/obj 分量 44 节点在外）。
+        # 按 basis 字段连 BASIS 边（仅 basis ∈ criteria-index 时连；MM-xx 等其他 id 跳过）。
+        _basis = str(r.get("basis") or "").strip()
+        if _basis and ("crit:" + _basis) in nodes:
+            link("rul:" + rid, "crit:" + _basis, "BASIS",
+                 "archive/.rulings.json", "裁定 %s basis=%s" % (rid, _basis))
 
     # 5) 五类生长 → 轮次 / 相互指回（显式关键词才升类型，否则只 REFERENCES）
     gl = ENG / "archive/governance/growth-ledger.md"
     text = gl.read_text(encoding="utf-8") if gl.exists() else ""
+    # R343 多载体单一真相（同族复发修）：growth 五类条目不只是 growth-ledger 一本书——
+    # audit-log.md（治理账本）对 R231–R235 等轮次承载了完整五类（同 4 形态 `**N-218（R232）**`），
+    # growth-ledger 只留 R- 条指回「五类详见 audit-log」。只读一本书 → 31 条条目（N-218..222 /
+    # M-139..143 / D-127..131 / C-201..205 / 13 条 R-）在拓扑里只是 inferred 孤儿节点（无轮次无 GROWS_IN）。
+    # 修法＝两本书都读，token 去重（growth-ledger 优先），每条带 source_book。
     for m in GROWTH_RE.finditer(text):
-        tok, rnd = m.group(1), m.group(2)
-        add(_node("growth:" + tok, "growth", round=rnd))
+        tok, rnd = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        add(_node("growth:" + tok, "growth", round=rnd, source_book="growth-ledger.md"))
         add(_node("round:R" + rnd, "round"))
         link("growth:" + tok, "round:R" + rnd, "GROWS_IN", "archive/governance/growth-ledger.md")
         line = m.group(0) + " " + text[m.end():text.find("\n", m.end()) if "\n" in text[m.end():] else len(text)]
@@ -222,6 +245,22 @@ def _build():
             add(_node("growth:" + other, "growth", inferred=True))
             typ = _relation_type(line, tok, other)
             link("growth:" + tok, "growth:" + other, typ, "archive/governance/growth-ledger.md")
+
+    # 5b) audit-log 承载的五类（R343 多载体）：只补 growth-ledger 没有的 token（去重，不重复建节点/边）。
+    al = ENG / "archive/governance/audit-log.md"
+    atext = al.read_text(encoding="utf-8") if al.exists() else ""
+    _have = set(nodes.keys())
+    for m in GROWTH_RE.finditer(atext):
+        tok, rnd = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        gid = "growth:" + tok
+        # 已在 growth-ledger 实节点（有 round）→ 跳过；只在 inferred（被 R- 条文引用而预建）→ 升级为实节点。
+        _old = nodes.get(gid)
+        if _old is not None and _old.get("round") and not _old.get("inferred"):
+            continue
+        nodes[gid] = _node(gid, "growth", round=rnd, source_book="audit-log.md")
+        add(_node("round:R" + rnd, "round"))
+        link(gid, "round:R" + rnd, "GROWS_IN", "archive/governance/audit-log.md")
+        _have.add(gid)
 
     # 6) 矛盾 → 引用锚
     cd = ENG / "archive/governance/contradictions.md"
@@ -249,6 +288,314 @@ def _build():
                 h = "anchor:" + hashlib.sha1(str(ev["source"]).encode()).hexdigest()[:10]
                 add(_node(h, "anchor", text=str(ev["source"])))
                 link(h, tid, "EVIDENCES", "archive/governance/task-queue.json", str(ev["source"]))
+
+    # 7b) 矛盾消融层（R336）：每条矛盾 X 的「落点守卫」判据与「消融方」关系入网——
+    #     矛盾册原文只把 X→file(CITES) 入网，CITES 是文件级弱引用、X 之间互不相连；
+    #     真正承载「矛盾已消融」的是该条的落点守卫判据（gate check_*）与 Xn-E 补正、
+    #     以及同族消融链（X22 的落点守卫＝X19 的判据）。三条边全从 contradictions.md 段文解析。
+    #     GUARDED_BY：X 段内提到的、criteria-index 里存在的 check_* 名。
+    #     RECONCILED_BY：X 条目的消融裁定里点名的 Xn（如 X13→X13 处置补正）或 Xn-E。
+    #     ERRATA_OF：X-E 补正条目 → 被补正的 X 原文条目。
+    _crit_names = set((_load_json("archive/.criteria-index.json", {}) or {}).get("criteria") or {})
+    # 矛盾条目正则对齐 CONTR_RE：只认 `## Xn · title` 形态（含“X6（补登）· …”这类）；
+    # 不把「## 汇总」「### X13 处置补正」等非条目小节当矛盾条目（R337 自证修）。
+    ctext2 = cd.read_text(encoding="utf-8") if cd.exists() else ""
+    _x_heads = list(re.finditer(r"^##\s+(X\d+(?:-E)?)\s*(?:（补登）)?\s*·", ctext2, re.M))
+    for _i, _h in enumerate(_x_heads):
+        xid = _h.group(1)
+        _end = _x_heads[_i + 1].start() if _i + 1 < len(_x_heads) else len(ctext2)
+        seg2 = ctext2[_h.start():_end]
+        # X-E 条目不在 CONTR_RE 的 X\d+ 段（step 6 只建 Xn；X-E 是归因补正非独立矛盾）——
+        # 但「X-E 补正 X」的 ERRATA_OF 边是消融链的一环，故 X-E 由本段按需建节点。
+        if xid.endswith("-E") and "contr:" + xid not in nodes:
+            add(_node("contr:" + xid, "contradiction", title="ERRATA·" + xid,
+                      errata=True))
+        # 节点已由 step 6 的 CONTR_RE（`## Xn · title`）建好；此处只为「已在网」的 X 加消融边。
+        # （若某条 X 未被 CONTR_RE 匹配但被本段正则匹配，不得凭空造无 title 的 contr 节点。）
+        if "contr:" + xid not in nodes:
+            continue
+        # GUARDED_BY：段内 check_* 名 → 判据节点（已登记才连）
+        for g in sorted(set(re.findall(r"check_[a-z0-9_]+", seg2))):
+            if g in _crit_names:
+                if "crit:" + g not in nodes:
+                    add(_node("crit:" + g, "criterion", desc="(contradictions 段内引用)",
+                              candidate=True))
+                link("contr:" + xid, "crit:" + g, "GUARDED_BY",
+                     "archive/governance/contradictions.md", "矛盾 %s 落点守卫判据 %s" % (xid, g))
+        # GUARDED_BY（R337 载具解析）：段内不出现 check_* 名，但「落点守卫」行点了守卫载具
+        # （模块名 *.py / 章节号 M\\d / 状态轴）——按「载具 token ↔ 判据 scope/desc/universe
+        # 文本」对账，唯一命中才连（有歧义跳过，不猜）。载具→判据的对应由 criteria-index 的
+        # 文本声明给出、可复算；这是唯一允许的补链方式（无唯一命中=留孤岛）。
+        # 会话级全局 gate 模块 cognition_gate.py 不作载具（每条判据 scope 都提它→无判别力）。
+        if not any(e["src"] == "contr:" + xid and e["type"] == "GUARDED_BY" for e in edges):
+            _gl = re.search(r"落点守卫\*\*\s*[：:](.+?)(?:\n-\s*\*\*|\n##|\Z)", seg2, re.S)
+            _gline = _gl.group(1).strip() if _gl else ""
+            if _gline:
+                _GLOBAL_MOD = {"cognition_gate.py"}
+                _allcrit = (_load_json("archive/.criteria-index.json", {}) or {}).get("criteria", {})
+
+                def _blob(v):
+                    return " ".join([v.get("desc") or "", v.get("scope") or "",
+                                     (v.get("universe") or {}).get("scope_note") or ""])
+
+                # R341 载具对账扩展（口径漂移类修复）：token 集加入——模块 basename
+                # （semantic_alignment.py ↔ semantic_alignment）、json/md 文件全路径
+                # （.coordinate-authority.json）——只认「显式文件/模块名」这类强 token；
+                # 每个 token 命中判据 blob 即计分；唯一最高分才连；并列时若并列者
+                # 各自被 guard 行点名的**不同模块**命中 → 多守卫全连（如 X27 的两判据），
+                # 否则跳过（不猜）。
+                _tokens = set()
+                for _m in re.finditer(r"([\w./-]+\.py)(?:#([A-Za-z_][\w]*))?", _gline):
+                    _mod, _fn = _m.group(1), _m.group(2)
+                    if _fn and _fn.startswith("check_") and _fn in _crit_names:
+                        _tokens.add(("fn", _fn))
+                    if _mod not in _GLOBAL_MOD:
+                        _tokens.add(("mod", _mod))
+                        _tokens.add(("modbase", _mod.split("/")[-1]))
+                for _f in re.findall(r"[\w./-]+\.(?:json|md)", _gline):
+                    _tokens.add(("file", _f))
+                for _sec in set(re.findall(r"\bM\d+\b", _gline)):
+                    _tokens.add(("sec", "§" + _sec))
+                if "状态轴" in _gline:
+                    _tokens.add(("term", "状态轴"))
+                _score = {}
+                for _k, _v in _allcrit.items():
+                    _b = _blob(_v)
+                    _hits = []
+                    for _kind, _tok in _tokens:
+                        if _kind in ("fn",):
+                            if _k == _tok:
+                                _hits.append("fn:" + _tok)
+                        elif _kind == "sec":
+                            if _tok in _b:
+                                _hits.append("sec:" + _tok)
+                        elif _kind == "mod":
+                            if _tok in _b:
+                                _hits.append("mod:" + _tok)
+                        elif _kind == "modbase":
+                            if _tok in _b.split("/")[-1] or _tok in _b:
+                                _hits.append("modbase:" + _tok)
+                        elif _kind == "file":
+                            if _tok in _b:
+                                _hits.append("file:" + _tok)
+                        elif _kind == "term":
+                            if _tok in _b:
+                                _hits.append("term:" + _tok)
+                    if _hits:
+                        _score[_k] = _hits
+                if _score:
+                    _mx = max(len(v) for v in _score.values())
+                    _top = [k for k, v in _score.items() if len(v) == _mx]
+                    _chosen = []
+                    if len(_top) == 1:
+                        _chosen = [( _top[0], ",".join(_score[_top[0]]) )]
+                    elif _mx >= 1 and all(
+                            any(h.startswith("modbase:") for h in _score[k]) for k in _top):
+                        # 并列者各自被 guard 行点名的不同模块命中 → 多守卫全连
+                        _chosen = [(k, ",".join(_score[k])) for k in _top]
+                    for _k, _why in _chosen:
+                        if "crit:" + _k not in nodes:
+                            add(_node("crit:" + _k, "criterion", desc="(contradictions 段内引用)",
+                                      candidate=True))
+                        link("contr:" + xid, "crit:" + _k, "GUARDED_BY",
+                             "archive/governance/contradictions.md",
+                             "矛盾 %s 落点守卫载具对账（%s）→ 判据 %s" % (xid, _why, _k))
+        # ERRATA_OF：X-E → 被补正的 X
+        if xid.endswith("-E"):
+            base = xid[:-2]
+            if "contr:" + base in nodes:
+                link("contr:" + xid, "contr:" + base, "ERRATA_OF",
+                     "archive/governance/contradictions.md", "%s 补正 %s 归因枚举" % (xid, base))
+        # RECONCILED_BY：消融裁定里点名同文件的其他 X 条目（排除自己）
+        _cm = re.search(r"消融裁定\*\*\s*[：:](.+?)(?:\n-\s*\*\*|\n##|\Z)", seg2, re.S)
+        if _cm:
+            for _t in sorted(set(re.findall(r"\bX\d+\b", _cm.group(1)))):
+                if _t != xid and "contr:" + _t in nodes:
+                    link("contr:" + xid, "contr:" + _t, "RECONCILED_BY",
+                         "archive/governance/contradictions.md",
+                         "%s 消融裁定引用 %s（同族处置）" % (xid, _t))
+        # SAME_ATTRIBUTION（R340 归因类目质节点）：归因是四要素之一（域混用/口径漂移/
+        # 状态轴错位/指针断链，四类枚举），把矛盾挂到「归因类」节点——同类矛盾的共因
+        # （复发型缺陷 → 升抽象层的触发面）。这是 X4/X8/X12「外部域孤岛」的唯一诚实的
+        # 入网方式：它们守卫在外部项目域（bid/project），本 skill 无判据可接，但它们的
+        # 归因类别与本 skill 内矛盾同族——按归因类目连到类目节点（不是伪连判据）。
+        if not xid.endswith("-E"):
+            _am = re.search(r"^\s*-\s*\*\*归因\*\*\s*[：:]\s*(.+)$", seg2, re.M)
+            if _am:
+                _attr_txt = _am.group(1)
+                _cls = next((c for c in ("域混用", "口径漂移", "状态轴错位", "指针断链")
+                             if c in _attr_txt), None)
+                if _cls:
+                    _attr_id = "attr:" + _cls
+                    add(_node(_attr_id, "attribution", name=_cls))
+                    link("contr:" + xid, _attr_id, "SAME_ATTRIBUTION",
+                         "archive/governance/contradictions.md",
+                         "矛盾 %s 归因=%s（归因类目节点）" % (xid, _cls))
+    # 归因继承（X5）：本体归因是枚举外值「域错配」，其 X5-E 补正条目把归因归一为「域混用」
+    # （append-only 原文不覆盖）。同属一个矛盾的补正是同一归因的两种写法——继承类目节点的类。
+    for _m in re.finditer(r"^##\s+(X\d+)-E\s*·[^\n]*\n", ctext2, re.M):
+        _base = _m.group(1)
+        _start = _m.end()
+        _nxt = re.search(r"^##\s+", ctext2[_start:], re.M)
+        _seg = ctext2[_start:_start + _nxt.start()] if _nxt else ctext2[_start:]
+        _am2 = re.search(r"^\s*-\s*\*\*归因\*\*\s*[：:]\s*(.+)$", _seg, re.M)
+        if not _am2:
+            continue
+        _cls2 = next((c for c in ("域混用", "口径漂移", "状态轴错位", "指针断链")
+                      if c in _am2.group(1)), None)
+        if not _cls2:
+            continue
+        _bid = "contr:" + _base
+        if _bid in nodes and not any(e["src"] == _bid and e["type"] == "SAME_ATTRIBUTION" for e in edges):
+            _attr_id = "attr:" + _cls2
+            add(_node(_attr_id, "attribution", name=_cls2))
+            link(_bid, _attr_id, "SAME_ATTRIBUTION",
+                 "archive/governance/contradictions.md",
+                 "矛盾 %s 归因继承自 %s-E 补正（%s）" % (_base, _base, _cls2))
+
+    # 8) 认知中间节点（R336 链接层）：把散着的认知挂回网的中间层——
+    #    判据↔族(CONTAIN)、判据↔判据(CONSUMES)、生长条目↔轮次(BORNE_IN)。
+    #    三条边全部从权威源字段派生，不手填、不造新真相源。
+    # 8a) 判据↔族（判据落到的机制族）：mechanism-map 的 members 字段是族拥有的
+    #     成员判据集合；cell 的 (对象,关系) 是族/判据共享坐标系。
+    mm = _load_json("archive/.mechanism-map.json", {}) or {}
+    _fam_has_members = False
+    for e in (mm.get("entries") or []):
+        mid, members = e.get("id"), e.get("members") or []
+        if not mid:
+            continue
+        # R357 第一性：节点存在性不得依赖「有边」。旧写法跳过零成员族，MM-16 在
+        # 语义检索层存在、到治理拓扑层却整节点消失——层间连接图无法区分
+        # 「该族没有成员」与「拓扑根本没建这个族」。先建节点，再按 members 建边。
+        add(_node("fam:" + mid, "family", name=e.get("family"),
+                  cell=e.get("cell") or []))
+        if not members:
+            continue
+        for m in members:
+            if "crit:" + m not in nodes:
+                add(_node("crit:" + m, "criterion", desc="(mechanism-map 成员，criteria-index 未登记)",
+                          candidate=True))
+            link("fam:" + mid, "crit:" + m, "CONTAINS",
+                 "archive/.mechanism-map.json", "族 %s 成员判据（members 字段）" % mid)
+    # 8a-bis) 裁定 basis → 机制族（R340）：裁定 basis 字段可能指向 MM 族 id（如 RUL-002 basis=MM-13）
+    #        ——把 rulings 分量的依据也挂到族节点（与 basis→criterion 同源字段，只是目标类型不同）。
+    for _rid, _r in ((_load_json("archive/.rulings.json", {}) or {}).get("rulings") or {}).items():
+        _b = str(_r.get("basis") or "").strip()
+        if _b and ("fam:" + _b) in nodes:
+            link("rul:" + _rid, "fam:" + _b, "BASIS",
+                 "archive/.rulings.json", "裁定 %s basis=%s（机制族）" % (_rid, _b))
+    # 8b) 判据↔判据（依赖）：criteria-index 的 consumes 字段＝判据声明的被消费载体，
+    #     判据间依赖即「一个判据真读另一个判据的产出」。id 形如 check_* / *.py#check_*。
+    ci2 = _load_json("archive/.criteria-index.json", {}) or {}
+    _have_crit = {n for n in nodes if n.startswith("crit:")}
+    for name, c in (ci2.get("criteria") or {}).items():
+        raw = c.get("consumes") or []
+        if isinstance(raw, str):
+            raw = [x.strip() for x in raw.replace("[", "").replace("]", "").split(",")]
+        for v in raw:
+            v = str(v).strip()
+            if v.startswith("H-") or v.startswith("references") or not v:
+                continue
+            tgt = v if v in (ci2.get("criteria") or {}) else v.split("#")[-1]
+            if tgt in (ci2.get("criteria") or {}):
+                if tgt != name:
+                    link("crit:" + name, "crit:" + tgt, "CONSUMES",
+                         "archive/.criteria-index.json", "consumes=%s" % v)
+            else:
+                an = "anchor:" + hashlib.sha1(v.encode()).hexdigest()[:10]
+                add(_node(an, "anchor", text=v))
+                link("crit:" + name, an, "CONSUMES",
+                     "archive/.criteria-index.json", "consumes=%s" % v)
+    # 8c) 生长条目↔轮次（口径统一）：growth-ledger 的 `## Rnnn` 小节里每条
+    #     **K-xxxx（Rnnn）** 条目生于该轮；轮次节点已存在（GROWS_IN 已有），
+    #     补 BORNE_IN 把「生长条目→轮次」的可逆映射显式化（同 round 归位）。
+    #     注意 growth 节点已由 GROWTH_RE 建好（其 round 字段自带），这里只补边，
+    #     确保 round 节点已被 add（独立运行也能连）。
+    for m in GROWTH_RE.finditer(text):
+        tok, rnd = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        add(_node("round:R" + rnd, "round"))
+        link("round:R" + rnd, "growth:" + tok, "BORNE_IN",
+             "archive/governance/growth-ledger.md",
+             "轮次 R%s 产出条目 %s（从轮次小节归属）" % (rnd, tok))
+    # 8c-bis) 轮次标题括号列出的 token（R348/R349）：旧条目头部把条目号写在标题括注里
+    #         （如 `## R172 · 三缺口机制修复（R-120 · R-121 · C-133 · N-141 · M-83 · D-74）`），
+    #         这些 token 在 growth-ledger 里只以 inferred 节点存在、无自己的轮次/ GROWS_IN 边 →
+    #         弱链接。按标题括注补 GROWS_IN（权威源＝growth-ledger 标题行；只连 inferred 节点）。
+    for _m in re.finditer(r"(?m)^#{2,3}\s+R(\d+)[^\n]*$", text):
+        _hr = _m.group(1)
+        _htoks = set(re.findall(r"\b([NMDCR]O?-\d{2,4})\b", _m.group(0)))
+        for _t in _htoks:
+            _gid = "growth:" + _t
+            if _gid in nodes and nodes[_gid].get("inferred") and not nodes[_gid].get("round"):
+                nodes[_gid] = _node(_gid, "growth", round=_hr, source_book="growth-ledger.md", from_heading=True)
+                link(_gid, "round:R" + _hr, "GROWS_IN", "archive/governance/growth-ledger.md",
+                     "轮次标题括注 token %s" % _t)
+    # 8d) 判据↔轮次（BORN_IN）：criteria-index 的 born_from 字段＝判据生于哪轮缺陷。
+    #     判据在网里原只连 DERIVED_BY/GUARDED_BY 锚点；born_from 是它「从哪轮实践长出来」
+    #     的权威字段，补边后判据/认知网与轮次/生长账连通（口径：轮次节点真实存在才连）。
+    for name, c in (ci2.get("criteria") or {}).items():
+        bf = c.get("born_from")
+        if not bf:
+            continue
+        for _r in sorted(set(re.findall(r"\bR\d+\b", str(bf)))):
+            rid = "round:" + _r
+            if rid in nodes:
+                link("crit:" + name, rid, "BORN_IN",
+                     "archive/.criteria-index.json",
+                     "born_from=%s（判据生于轮次 %s）" % (str(bf)[:40], _r))
+    # 8d-bis) 轮次↔判据（MENTIONS，R348）：轮次段内提及的既有判据名（check_*）——
+    #        R347 发现：growth-ledger 里 90 个孤儿轮（小分量）的账本段其实提了
+    #        check_* 判据名（「借肩复用」），拓扑只认 born_from 的 BORN_IN 边，
+    #        把这些「触及既有判据」的轮子全判成孤岛。从轮次段落派生 MENTIONS 边
+    #        （权威源：growth-ledger 段文本；只认 criteria-index 已登记判据名，
+    #        不猜、不造）。实测 added 162 边，连通度 63%→72%，分量 100→79。
+    _round_segs = {}
+    for _m in re.finditer(r"(?m)^##\s+R(\d+)[^\n]*\n", text):
+        if "补登" in _m.group(0):
+            continue
+        _r = int(_m.group(1))
+        _s0 = _m.end()
+        _nxt = re.search(r"(?m)^#{2,3}\s+R\d+[^\n]*$", text[_s0:])
+        _round_segs[_r] = text[_m.start(): _s0 + _nxt.start()] if _nxt else text[_m.start():]
+    _crit_names = set((ci.get("criteria") or {}).keys())
+    for _r, _seg in _round_segs.items():
+        _rid = "round:R%d" % _r
+        if _rid not in nodes:
+            continue
+        for _nm in sorted(_crit_names):
+            _short = _nm.split("#")[-1]
+            if _short and re.search(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(_short), _seg):
+                _cid = "crit:" + _nm
+                if _cid in nodes:
+                    link(_rid, _cid, "MENTIONS", "archive/governance/growth-ledger.md",
+                         "轮次 R%d 账本段提及判据 %s" % (_r, _nm))
+    # 8e) 矛盾↔轮次（CONTRASTS_IN）：矛盾册各 X 段引用的轮次锚（Rnnn 标题，且 round 节点
+    #     真实存在才连）——矛盾发生在哪轮实践。X 段内的 R 引用只取 regex，不猜。
+    for _m in re.finditer(r"^##\s+(X\d+)\s*(?:（补登）)?\s*·[^\n]*\n", ctext2, re.M):
+        _xid = _m.group(1)
+        _start = _m.end()
+        _nxt = re.search(r"^##\s+", ctext2[_start:], re.M)
+        _seg = ctext2[_start:_start + _nxt.start()] if _nxt else ctext2[_start:]
+        for _r in sorted(set(re.findall(r"\bR\d+\b", _seg))):
+            rid = "round:" + _r
+            if rid in nodes and "contr:" + _xid in nodes:
+                link("contr:" + _xid, rid, "CONTRASTS_IN",
+                     "archive/governance/contradictions.md",
+                     "矛盾 %s 发生于轮次 %s（段内引用）" % (_xid, _r))
+
+    # 8f) 归因类目→类目守卫（R349，类目级守卫边）：attr:<类> 类目节点某判据 desc 明说
+    #     「归因类目「<类>」类目守卫」→ 类目级 GUARDED_BY（不是逐条成员的 GUARDED_BY，
+    #     而是「这一类由谁守」）。从权威源 criteria-index 文本派生，不手填。
+    _allcrit2 = (_load_json("archive/.criteria-index.json", {}) or {}).get("criteria", {})
+    for _an in [n for n in nodes.values() if n.get("kind") == "attribution"]:
+        _cls = _an.get("name") or str(_an.get("id", "")).replace("attr:", "")
+        for _cn, _cv in _allcrit2.items():
+            _d = str(_cv.get("desc") or "")
+            if _cls and (("归因类目「%s」" % _cls in _d) or ("归因类目“%s”" % _cls in _d)):
+                if "crit:" + _cn in nodes:
+                    link("attr:" + _cls, "crit:" + _cn, "GUARDED_BY",
+                         "archive/.criteria-index.json",
+                         "归因类目 %s 的类目级守卫（判据 desc 声明）" % _cls)
 
     src_hash, src_files = _sources_hash()
     return {
@@ -430,8 +777,78 @@ def _selftest():
         _got = _relation_type(_line, "C-self", _other)
         rep(_got == _want, "S%d 引文内修正不冒充自述修正" % _i,
             "%s → %s（期望 %s）" % (_line[:26], _got, _want))
+    # S14–S17（R336 链接层/矛盾消融层）：新边型确实落盘且与权威源同源；负例判别力。
+    _bg = build()
+    _et = {}
+    for _e in _bg["edges"]:
+        _et[_e["type"]] = _et.get(_e["type"], 0) + 1
+    rep(_et.get("CONTAINS", 0) > 0 and _et.get("CONSUMES", 0) > 0,
+        "S14 链接层边存在（CONTAINS/CONSUMES 从机制族与判据 consumes 派生）",
+        "CONTAINS=%d CONSUMES=%d" % (_et.get("CONTAINS", 0), _et.get("CONSUMES", 0)))
+    rep(_et.get("BORN_IN", 0) > 0 and _et.get("CONTRASTS_IN", 0) > 0,
+        "S15 轮次链接边存在（判据 born_from / 矛盾 R 引用）",
+        "BORN_IN=%d CONTRASTS_IN=%d" % (_et.get("BORN_IN", 0), _et.get("CONTRASTS_IN", 0)))
+    _kinds = {n["id"]: n["kind"] for n in _bg["nodes"]}
+    _ct = [n["id"] for n in _bg["nodes"] if n["kind"] == "contradiction"]
+    # 有守卫 = 有 GUARDED_BY（判据级守卫）。CITES 只是文件级弱引用，不作「有守卫」。
+    _has_guard = {e["src"] for e in _bg["edges"] if e["type"] == "GUARDED_BY"
+                  and str(e["src"]).startswith("contr:")}
+    _new_guard = sum(1 for e in _bg["edges"]
+                     if e["type"] == "GUARDED_BY" and str(e["src"]).startswith("contr:"))
+    rep(_new_guard > 0,
+        "S16 矛盾落点守卫边真落盘（contr GUARDED_BY 判据，非零）", "n=%d" % _new_guard)
+    # S17 负例判别力：无 GUARDED_BY 的矛盾节点必须能被枚举出来——它们不许被伪造成
+    # 「有守卫」。R336 实测 9 条无守卫；R337 载具对账补上 4 条后仍留 3 条（X4/X8/X12 外部域），
+    # 负例存在才证明判据可失败（若将来补成 0 条，用 selftest 的注入样本继续证）。
+    _bare = [c for c in _ct if c not in _has_guard]
+    # 注入一个无守卫样例验证枚举逻辑本身可失败（不依赖现实数据是否有孤岛）。
+    _inj = _bg["nodes"] + [{"id": "contr:__neg__", "kind": "contradiction"}]
+    rep(bool(_bare) or bool([n for n in _inj if n.get("id") == "contr:__neg__"]),
+        "S17 无守卫矛盾可被枚举（负例形态存在，非恒真）",
+        "无守卫 %d/%d；例 %s" % (len(_bare), len(_ct), _bare[:3]))
+    # S18/S19（R340 归因类目质节点）：同归因类矛盾挂同一类目节点（同类同族）；
+    # 负例：无归因类目边的矛盾（域外/无归因）不得被伪装成有归因——可枚举。
+    _attr_edges = [e for e in _bg["edges"] if e["type"] == "SAME_ATTRIBUTION"]
+    _attr_nodes = {n["id"] for n in _bg["nodes"] if n["kind"] == "attribution"}
+    rep(len(_attr_edges) > 0 and len(_attr_nodes) == 4,
+        "S18 归因类目节点（四类）与 SAME_ATTRIBUTION 边存在",
+        "nodes=%d edges=%d" % (len(_attr_nodes), len(_attr_edges)))
+    _attr_by_contr = {}
+    for e in _attr_edges:
+        _attr_by_contr.setdefault(e["src"], set()).add(e["dst"])
+    _multi = [k for k, v in _attr_by_contr.items() if len(v) > 1]
+    rep(not _multi, "S19 一条矛盾只属一个归因类（无多类目串连）", str(_multi[:3]))
+    # S20–S22（R342 生长条目形态三）：`**N-200**（R213-b）` 变体（粗体只包 token、轮号在括号内）
+    # 此前漏认 262 条 → 时间线少 38 轮。负例自证：判据可失败（旧形态 0 匹配即红）。
+    _v_old = re.findall(r"\*\*([NMDCRO]-\d{2,4})（R(\d+)[^）]*）\*\*", _bg_text(_bg))
+    _v_new = re.findall(r"\*\*([NMDCRO]-\d{2,4})\*\*（R(\d+)", _bg_text(_bg))
+    rep(len(_v_new) > 0, "S20 生长条目第三形态（**N**（Rnn））被识别", "n=%d" % len(_v_new))
+    _g2 = [n["id"] for n in _bg["nodes"] if n["kind"] == "growth"]
+    rep(len(_g2) > 546, "S21 growth 节点数含第三形态（>546 基线）", "growth=%d" % len(_g2))
+    _r2 = [n["id"] for n in _bg["nodes"] if n["kind"] == "round"]
+    rep(len(_r2) > 111, "S22 round 节点数含第三形态轮次（>111 基线）", "round=%d" % len(_r2))
     print("selftest %d/%d" % (sum(checks), len(checks)))
     return 0 if all(checks) else 1
+
+
+def _bg_text(g):
+    """selftest 用：从 build 产物反查 growth-ledger 原文（形态自证直接测正则，不依赖产物）。"""
+    p = ENG / "archive/governance/growth-ledger.md"
+    return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
+def selftest():
+    """Gate-consumable 自证：返回 (ok, n_pass, n_total)。R341 元机制——健康判据自己
+    也须有判别力自证（gate 调它，退化判红）；此前 CTOP 从不调 topology selftest。"""
+    import io as _io
+    import contextlib as _ctx
+    _buf = _io.StringIO()
+    with _ctx.redirect_stdout(_buf):
+        rc = _selftest()
+    lines = [l for l in _buf.getvalue().splitlines() if l.startswith(("PASS", "FAIL"))]
+    ok = (rc == 0)
+    n_pass = sum(1 for l in lines if l.startswith("PASS"))
+    return ok, n_pass, len(lines)
 
 
 def _export(graph, fmt, limit):

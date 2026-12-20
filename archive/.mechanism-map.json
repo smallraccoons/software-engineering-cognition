@@ -63,6 +63,16 @@
    "cell_declared": [
     "CAPACITY",
     "ALIGN"
+   ],
+   "cells": [
+    [
+     "CAPACITY",
+     "ALIGN"
+    ],
+    [
+     "CAPACITY",
+     "JUDGE"
+    ]
    ]
   },
   {
@@ -108,6 +118,20 @@
    "cell_declared": [
     "CRITERION",
     "REFER"
+   ],
+   "cells": [
+    [
+     "ARTIFACT",
+     "CONTAIN"
+    ],
+    [
+     "CRITERION",
+     "CONTAIN"
+    ],
+    [
+     "CRITERION",
+     "REFER"
+    ]
    ]
   },
   {
@@ -115,7 +139,7 @@
    "family": "生成器派生",
    "cell": [
     "CRITERION",
-    "ALIGN"
+    "JUDGE"
    ],
    "problem": "同一内容有『真相源』与『呈现副本』两份，改副本不回源 → 双向漂移",
    "aliases": [
@@ -153,6 +177,16 @@
    "cell_declared": [
     "CRITERION",
     "ALIGN"
+   ],
+   "cells": [
+    [
+     "CRITERION",
+     "ALIGN"
+    ],
+    [
+     "CRITERION",
+     "JUDGE"
+    ]
    ]
   },
   {
@@ -200,6 +234,12 @@
    "cell_declared_legacy": [
     "LEDGER",
     "CONSERVE"
+   ],
+   "cells": [
+    [
+     "CAPACITY",
+     "CONSERVE"
+    ]
    ]
   },
   {
@@ -247,7 +287,21 @@
     "CRITERION",
     "COVER"
    ],
-   "alias_by": "R43：射程声明族别名，供认知对齐器把判据作用域反射回 M1 量纲对齐律"
+   "alias_by": "R43：射程声明族别名，供认知对齐器把判据作用域反射回 M1 量纲对齐律",
+   "cells": [
+    [
+     "CRITERION",
+     "ALIGN"
+    ],
+    [
+     "CRITERION",
+     "COVER"
+    ],
+    [
+     "CRITERION",
+     "JUDGE"
+    ]
+   ]
   },
   {
    "id": "MM-07",
@@ -295,6 +349,16 @@
      "why": "gate_sections=大文件分区导航（格坐标检索同族：检索/定位）",
      "by": "author:R291"
     }
+   ],
+   "cells": [
+    [
+     "CRITERION",
+     "JUDGE"
+    ],
+    [
+     "FACT",
+     "ALIGN"
+    ]
    ]
   },
   {
@@ -351,14 +415,32 @@
     "check_collision_selftest"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R306 碰撞自证体检位：对账逻辑本身的回归可检测性（R166 同构——声称自证的机制须 gate 跑其 --selftest；族属自证 [M7,A2]）",
-   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词",
+   "cells": [
+    [
+     "CRITERION",
+     "ALIGN"
+    ],
+    [
+     "CRITERION",
+     "CONTAIN"
+    ],
+    [
+     "CRITERION",
+     "JUDGE"
+    ],
+    [
+     "LEDGER",
+     "ALIGN"
+    ]
+   ]
   },
   {
    "id": "MM-09",
    "family": "全集对账",
    "cell": [
-    "LEDGER",
-    "COVER"
+    "CRITERION",
+    "JUDGE"
    ],
    "cell_declared": [
     "LEDGER",
@@ -406,7 +488,29 @@
     "check_remaining_work"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
-   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词",
+   "cells": [
+    [
+     "ARTIFACT",
+     "ALIGN"
+    ],
+    [
+     "CRITERION",
+     "COVER"
+    ],
+    [
+     "CRITERION",
+     "JUDGE"
+    ],
+    [
+     "CRITERION",
+     "REFER"
+    ],
+    [
+     "LEDGER",
+     "COVER"
+    ]
+   ]
   },
   {
    "id": "MM-10",
@@ -475,7 +579,25 @@
     "check_obs_disposition"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R184 四域交付替代：声明的认知无执行载体，正是消费守卫缺陷 +R184 四域替代（declared→consumed）",
-   "alias_by": "R42 meta_gap扫出R41认知『收束未知具象化』检索heuristic0命中；该认知与MM-10『声明未执行/只吸收认知未替执行』语义同构（停在人判边界＝声明未兑现为队列），补别名非造族（check_cell_gap_queue/check_gap_injection_hard已为该族成员）"
+   "alias_by": "R42 meta_gap扫出R41认知『收束未知具象化』检索heuristic0命中；该认知与MM-10『声明未执行/只吸收认知未替执行』语义同构（停在人判边界＝声明未兑现为队列），补别名非造族（check_cell_gap_queue/check_gap_injection_hard已为该族成员）",
+   "cells": [
+    [
+     "CRITERION",
+     "CONTAIN"
+    ],
+    [
+     "CRITERION",
+     "JUDGE"
+    ],
+    [
+     "CRITERION",
+     "REFER"
+    ],
+    [
+     "OBJ",
+     "REFER"
+    ]
+   ]
   },
   {
    "id": "MM-11",
@@ -527,7 +649,33 @@
     "check_state",
     "check_mu_nu"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R161：迁移的分子＝非默认源条目占比。自证环只证明抓得住自己犯的错；跃迁环要求同一机制在新宿主仍成立，其可测量入口就是「认知来自几个源」"
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R161：迁移的分子＝非默认源条目占比。自证环只证明抓得住自己犯的错；跃迁环要求同一机制在新宿主仍成立，其可测量入口就是「认知来自几个源」",
+   "cells": [
+    [
+     "ALLOC",
+     "JUDGE"
+    ],
+    [
+     "CRITERION",
+     "CONTAIN"
+    ],
+    [
+     "CRITERION",
+     "COVER"
+    ],
+    [
+     "CRITERION",
+     "JUDGE"
+    ],
+    [
+     "OBJ",
+     "JUDGE"
+    ],
+    [
+     "OBJ",
+     "REFER"
+    ]
+   ]
   },
   {
    "id": "MM-12",
@@ -577,14 +725,28 @@
     "cogledger.py#check_term"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
-   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词",
+   "cells": [
+    [
+     "CRITERION",
+     "CONTAIN"
+    ],
+    [
+     "LEDGER",
+     "CONTAIN"
+    ],
+    [
+     "LEDGER",
+     "JUDGE"
+    ]
+   ]
   },
   {
    "id": "MM-13",
    "family": "双表征互证",
    "cell": [
     "CRITERION",
-    "ALIGN"
+    "JUDGE"
    ],
    "cell_declared": [
     "CRITERION",
@@ -627,9 +789,18 @@
     "check_joint_audit",
     "check_ast_op_sem",
     "check_self_health",
-    "check_dep_observe"
+    "check_dep_observe",
+    "check_npm_install_freshness",
+    "check_multiround_ablation",
+    "check_cognitive_preflight",
+    "check_active_cognition_loop",
+    "check_abstraction_lattice",
+    "check_dimension_reflow",
+    "check_recurrence_sop",
+    "check_cognitive_bootstrap",
+    "check_perf_dimension"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R160：源与派生两侧哈希对账——MM-13 在分发层的落地（此前 verify 只测目标端一侧）",
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R160：源与派生两侧哈希对账——MM-13 在分发层的落地（此前 verify 只测目标端一侧） +R317：认知前置审计=声明(协议/声明载体)与真值(contradictions.md/协议hash)双表征对账，同构纳入 +R318：新增判据先入本族后实测成员达 14>12，按容量约束迁至同格 MM-19，避免族退化为分类标签 +R357：执行层收据/执行回流与真实状态双表征对账；R318 曾因 14>12 被容量理由迁出，现按机理归位（check_active_cognition_loop） +R357：抽象声明 vs 真图/真拓扑量纲双表征对账（R319 入 MM-19 的理由写明 MM-13 已满）（check_abstraction_lattice） +R357：处置声明 vs 权威源真派生双表征对账（R319，因 MM-13 已满入 MM-19）（check_dimension_reflow） +R357：复发声明 vs 真实历史裁定签名双表征对账（R320，同格但机理是双源互证）（check_recurrence_sop） +R357：新认知传递的复用/反例/回流与声明做双表征对账（R321，因 MM-13 已满入 MM-19）（check_cognitive_bootstrap） +R357：性能量纲：源码结构读数 vs 实测收据对账，防母规则复发（R322，因 MM-13 已满入 MM-19）（check_perf_dimension）",
    "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词",
    "member_moves": [
     {
@@ -638,7 +809,32 @@
      "to": "MM-13",
      "why": "dep_observe=静态/运行时双表征互证（与双表征互证同构）",
      "by": "author:R291"
+    },
+    {
+     "member": "check_active_cognition_loop",
+     "from": "MM-13",
+     "to": "MM-19",
+     "why": "R318 新增后 MM-13 达 14>12，按家族上限迁至同格问题发现探针，避免族退化为分类标签",
+     "by": "author:R318"
     }
+   ],
+   "cells": [
+    [
+     "CRITERION",
+     "ALIGN"
+    ],
+    [
+     "CRITERION",
+     "CONTAIN"
+    ],
+    [
+     "CRITERION",
+     "JUDGE"
+    ],
+    [
+     "LEDGER",
+     "ALIGN"
+    ]
    ]
   },
   {
@@ -688,7 +884,21 @@
     "check_human_bandwidth"
    ],
    "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
-   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词"
+   "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词",
+   "cells": [
+    [
+     "CAPACITY",
+     "CONSERVE"
+    ],
+    [
+     "CRITERION",
+     "CONSERVE"
+    ],
+    [
+     "CRITERION",
+     "JUDGE"
+    ]
+   ]
   },
   {
    "id": "MM-01",
@@ -746,13 +956,23 @@
      "why": "规模红线=规模上限类（与家族上限同机理：超限处置），非自指体检",
      "by": "author:R291"
     }
+   ],
+   "cells": [
+    [
+     "CRITERION",
+     "CONTAIN"
+    ],
+    [
+     "CRITERION",
+     "JUDGE"
+    ]
    ]
   },
   {
    "id": "MM-15",
    "family": "读者分层交付",
    "cell": [
-    "OBJ",
+    "CRITERION",
     "REFER"
    ],
    "cell_declared": [
@@ -809,7 +1029,13 @@
    "members": [
     "meta_survey.py#check_meta_survey"
    ],
-   "members_by": "cross_domain_retrieval_only: 实现为域外项目产物(deliverable_sanitize.py/layout_audit.py/build_docx.py)，非本插件 .criteria-index 判据；显式零成员避免悬空造假（第35轮修） +R49：元机制普查地图从实体派生（registry/mechanism-map/criteria-index），非手写——地图即面向读者的派生产物，地图过期/缺失会被 check_meta_survey 判 WARN；成员用登记键 meta_survey.py#check_meta_survey"
+   "members_by": "cross_domain_retrieval_only: 实现为域外项目产物(deliverable_sanitize.py/layout_audit.py/build_docx.py)，非本插件 .criteria-index 判据；显式零成员避免悬空造假（第35轮修） +R49：元机制普查地图从实体派生（registry/mechanism-map/criteria-index），非手写——地图即面向读者的派生产物，地图过期/缺失会被 check_meta_survey 判 WARN；成员用登记键 meta_survey.py#check_meta_survey",
+   "cells": [
+    [
+     "CRITERION",
+     "REFER"
+    ]
+   ]
   },
   {
    "id": "MM-16",
@@ -922,7 +1148,13 @@
     "check_joint_reviews",
     "ledger_append.py#check_jr_blocks"
    ],
-   "members_by": "author:R39（只收语义同构且非 infra 的『历史块显式覆盖』判据：JR 三问覆盖 + JR 补正写入口；check_contradictions 自称 infra 与 member 互斥，故不收）"
+   "members_by": "author:R39（只收语义同构且非 infra 的『历史块显式覆盖』判据：JR 三问覆盖 + JR 补正写入口；check_contradictions 自称 infra 与 member 互斥，故不收）",
+   "cells": [
+    [
+     "LEDGER",
+     "COVER"
+    ]
+   ]
   },
   {
    "id": "MM-18",
@@ -959,7 +1191,13 @@
     "meta_gap.py#check_meta_gap",
     "semantic_alignment.py#check_coordinate_authority"
    ],
-   "members_by": "author:R44（两条真实执行器：元机制缺失扫描 + 坐标权威源体检，不足不硬凑）"
+   "members_by": "author:R44（两条真实执行器：元机制缺失扫描 + 坐标权威源体检，不足不硬凑）",
+   "cells": [
+    [
+     "CRITERION",
+     "REFER"
+    ]
+   ]
   },
   {
    "id": "MM-19",
@@ -968,11 +1206,8 @@
     "CRITERION",
     "JUDGE"
    ],
-   "cell_declared": [
-    "CRITERION",
-    "JUDGE"
-   ],
-   "cell_by": "author:R300",
+   "cell_declared": [],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
    "problem": "问题发现是被动的（级联=修A暴露B / 记错=用户追问才知 / 后靠=JR未收敛写下轮）；没有把『发现』提前的批量探针",
    "aliases": [
     "三类问题",
@@ -990,6 +1225,11 @@
      "where": "scripts/meta_probe.py + gate check_meta_probe",
      "what": "级联影响面(dep-observe 反查)/记错(强推测断言)/后靠(JR未收敛未驱动) 三探针",
      "mech": "MM-19"
+    },
+    {
+     "where": "scripts/journey_review.py + gate check_journey_review",
+     "what": "来时路复盘：timeline 派生+7维深度+阶段谓词+可失败展望",
+     "mech": "MM-19"
     }
    ],
    "members": [
@@ -998,9 +1238,117 @@
     "check_threshold_basis",
     "check_error_traverse",
     "check_user_actions",
-    "check_disposition_matrix"
+    "check_disposition_matrix",
+    "check_journey_review"
    ],
-   "members_by": "author:R300"
+   "members_by": "author:R300 +R318：执行收据/裁定登记主动探针；因 MM-13 已达容量上限，改入同格问题发现探针族 +R319：抽象声明 vs 真图/真拓扑量纲双表征对账；入同格问题发现探针族，MM-13 已满 +R319：处置声明 vs 权威源真派生双表征对账；与抽象格同族 +R320：复发声明 vs 真实历史裁定签名双表征对账；与抽象格/主动闭环同格问题发现探针族 +R321：新认知传递复用/反例/回流双表征探针；+R322：性能量纲母规则复发探针（同格问题发现族，MM-13 已满） +R342：来时路复盘探针（以史为鉴：段序派生/深度量纲/阶段判据/可失败展望；同格问题发现族） −R357：check_active_cognition_loop 迁出→双表征互证（执行层收据/执行回流与真实状态双表征对账；R318 曾因 14>12 被容量理由迁出，现按机理归位） −R357：check_abstraction_lattice 迁出→双表征互证（抽象声明 vs 真图/真拓扑量纲双表征对账（R319 入 MM-19 的理由写明 MM-13 已满）） −R357：check_dimension_reflow 迁出→双表征互证（处置声明 vs 权威源真派生双表征对账（R319，因 MM-13 已满入 MM-19）） −R357：check_recurrence_sop 迁出→双表征互证（复发声明 vs 真实历史裁定签名双表征对账（R320，同格但机理是双源互证）） −R357：check_cognitive_bootstrap 迁出→双表征互证（新认知传递的复用/反例/回流与声明做双表征对账（R321，因 MM-13 已满入 MM-19）） −R357：check_perf_dimension 迁出→双表征互证（性能量纲：源码结构读数 vs 实测收据对账，防母规则复发（R322，因 MM-13 已满入 MM-19））",
+   "cells": [
+    [
+     "CRITERION",
+     "JUDGE"
+    ]
+   ],
+   "member_moves": [
+    {
+     "member": "check_active_cognition_loop",
+     "from": "MM-19",
+     "to": "MM-13",
+     "why": "执行层收据/执行回流与真实状态双表征对账；R318 曾因 14>12 被容量理由迁出，现按机理归位",
+     "by": "R357"
+    },
+    {
+     "member": "check_abstraction_lattice",
+     "from": "MM-19",
+     "to": "MM-13",
+     "why": "抽象声明 vs 真图/真拓扑量纲双表征对账（R319 入 MM-19 的理由写明 MM-13 已满）",
+     "by": "R357"
+    },
+    {
+     "member": "check_dimension_reflow",
+     "from": "MM-19",
+     "to": "MM-13",
+     "why": "处置声明 vs 权威源真派生双表征对账（R319，因 MM-13 已满入 MM-19）",
+     "by": "R357"
+    },
+    {
+     "member": "check_recurrence_sop",
+     "from": "MM-19",
+     "to": "MM-13",
+     "why": "复发声明 vs 真实历史裁定签名双表征对账（R320，同格但机理是双源互证）",
+     "by": "R357"
+    },
+    {
+     "member": "check_cognitive_bootstrap",
+     "from": "MM-19",
+     "to": "MM-13",
+     "why": "新认知传递的复用/反例/回流与声明做双表征对账（R321，因 MM-13 已满入 MM-19）",
+     "by": "R357"
+    },
+    {
+     "member": "check_perf_dimension",
+     "from": "MM-19",
+     "to": "MM-13",
+     "why": "性能量纲：源码结构读数 vs 实测收据对账，防母规则复发（R322，因 MM-13 已满入 MM-19）",
+     "by": "R357"
+    }
+   ]
+  },
+  {
+   "id": "MM-20",
+   "family": "治理收束探针",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "cell_declared": [],
+   "cell_by": "derived:registry（members 多数票；手填只作 declared 对照）",
+   "problem": "世界知识吸收停在引用层、待决事项用请示挂起、承重浅吸收只登记缺口不落地——三者都是\"有声明无收束/无推进\"：缺深度分级、默认行为与缺推进执行器",
+   "aliases": [
+    "吸收审计",
+    "决策收束",
+    "深度吸收",
+    "浅吸收缺口",
+    "人只核查不决策",
+    "伪阻断",
+    "暴露不等于解决"
+   ],
+   "transfer": {
+    "可迁移": "凡有\"外部知识→本仓落点\"或\"须人决定\"或\"承重缺口待落地\"的场景，都可用六级深度量纲、默认行为+核查点、D1-D5推进+回滚来收束",
+    "不可迁移": "具体锚点词表与样本结构依赖本仓载体"
+   },
+   "solutions": [
+    {
+     "where": "scripts/absorption_audit.py + scripts/decision_closure.py",
+     "what": "吸收六级量纲+决策收束六要素",
+     "mech": "MM-20"
+    },
+    {
+     "where": "scripts/deep_absorption.py",
+     "what": "深度吸收推进D1-D5+savepoint/rollback+三真判据",
+     "mech": "MM-20"
+    }
+   ],
+   "members": [
+    "check_absorption_audit",
+    "check_decision_closure",
+    "check_curriculum_order",
+    "check_garden_path",
+    "check_prerequisite",
+    "check_deep_absorption",
+    "check_say_do_alignment",
+    "check_crosscut_miner",
+    "check_flywheel",
+    "check_history_scope",
+    "check_theory_lens",
+    "check_timeline"
+   ],
+   "members_by": "+R325：三条深度吸收落地判据（课程顺序/花园路径回头重审/先决依赖DAG），从L2推进到L3/L4，realize X22暴露≠解决在吸收域 +R325推进器体检位 +R326 知行对账：say-do双向对账是吸收/决策/裁定收束母题的横跨元机制 +R326 横跨挖掘：主动发现母题碎片是治理收束探针的前置 +R343：认知飞轮（五段逐轮 + turn_rate/reuse_gain）",
+   "cells": [
+    [
+     "CRITERION",
+     "JUDGE"
+    ]
+   ]
   }
  ],
  "used_cells": {
@@ -1010,7 +1358,7 @@
   ],
   "CAP-SUB(2) 生成器派生": [
    "CRITERION",
-   "ALIGN"
+   "JUDGE"
   ],
   "CAP-SUB(3) 压缩态+冷存": [
    "CAPACITY",
@@ -1029,6 +1377,10 @@
    "change": "MM-01 由 0 成员补到 2 条真判据（check_family_cap / check_family_exclusive）。R238 曾试图退役该族，触发跨域召回回归后撤销；本轮改为补实现，因为本仓确实缺「族规模」这一判据量"
   },
   "R35 修 MM-15/16 悬空成员：跨域族显式零成员、空格坐标，保留别名检索；非造假填判据id",
-  "R35 修 MM-15/16 悬空成员：跨域族显式零成员、空格坐标，保留别名检索；非造假填判据id"
+  "R35 修 MM-15/16 悬空成员：跨域族显式零成员、空格坐标，保留别名检索；非造假填判据id",
+  {
+   "at": "R356",
+   "change": "R356 撤除 FAMILY_CAP=12：check_family_cap 改纯观测（无上限/无告警）；family_split schema2 去 cap/overflow/over_cap。历史 members_by 中『MM-13 已满→推入 MM-19』的容量安排不再是规则；归属以是否共享同一机理为准，成员数无罪。"
+  }
  ]
 }

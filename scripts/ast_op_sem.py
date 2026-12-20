@@ -102,25 +102,43 @@ def _sig_of(node):
 
 
 def _find_fn(name):
-    """判据名 → (函数节点, 文件)。规则：file#fn 取 fn；裸名在 cognition_gate 找 check_*。"""
+    """判据名 → (函数节点, 文件)。规则：file#fn 取 fn；裸名按排序文件找首个。
+
+    R322 母规则修复：原实现每次调用都 `ast.walk(t)` 全树逐个比对函数名——134 条
+    判据 × 每树全遍历 ≈ 1133 万次 walk（cProfile 实测 40s，占门禁 1/3）。这与 R277
+    `_refs_path_node` 12 万次未缓存 walk 是**同一母规则的第 2 次复发**：被查的量
+    （name→节点映射）只依赖树结构、与查询者无关，须随树建一次索引、全局复用，
+    禁止逐调用点打补丁。改走 astindex.fndefs 后同一棵树只 walk 一次建索引，
+    后续 O(1) 查询；语义（file 段优先、裸名排序首个）逐字不变，selftest 自证。
+    """
     fn = name.split("#")[-1]
+    try:
+        import astindex as _ai
+        _fndefs, _find = _ai.fndefs, _ai.find_fn
+    except Exception:  # 索引模块不可用时退回等价直扫（fail-soft，不改变结果）
+        _fndefs = _find = None
     # 优先按 file 段
     if "#" in name:
         filehint = name.split("#")[0]
         p = Path(str(_P.eng("scripts", filehint)))
         if p.exists():
             t = _get(p)
-            if t is not None:
-                for n in ast.walk(t):
-                    if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == fn:
-                        return n, filehint
+            node = (_find(t, fn) if _find else
+                    next((n for n in ast.walk(t)
+                          if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+                          and n.name == fn), None)) if t is not None else None
+            if node is not None:
+                return node, filehint
     for f in sorted(Path(str(_P.eng("scripts"))).glob("*.py")):
         t = _get(f)
         if t is None:
             continue
-        for n in ast.walk(t):
-            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == fn:
-                return n, f.name
+        node = (_find(t, fn) if _find else
+                next((n for n in ast.walk(t)
+                      if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+                      and n.name == fn), None))
+        if node is not None:
+            return node, f.name
     return None, None
 
 

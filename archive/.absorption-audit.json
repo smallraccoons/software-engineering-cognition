@@ -1,0 +1,1210 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "R323 吸收审计：广度(子机理数)×深度(六级量纲)×生命周期闭环(L5回流)×深度分级SOP",
+ "protocol": {
+  "sop": [
+   {
+    "step": "A1",
+    "name": "surface",
+    "meaning": "识别世界知识的子机理（拆到可独立判定的 claim，不整体自报）"
+   },
+   {
+    "step": "A2",
+    "name": "grade",
+    "meaning": "按承重性分级：承重机理→目标 L3+；背景机理→目标 L1-2（如实标浅吸收）"
+   },
+   {
+    "step": "A3",
+    "name": "land",
+    "meaning": "按目标级落载体/判据/元门禁，逐级蕴涵不跳级"
+   },
+   {
+    "step": "A4",
+    "name": "evidence",
+    "meaning": "为每级附可机读锚点（脚本/判据名/文档段），不靠自报"
+   },
+   {
+    "step": "A5",
+    "name": "reflow",
+    "meaning": "承重机理须有 L5 回流 evidence；无则显式未闭环，不冒充"
+   }
+  ],
+  "levels": {
+   "L0": "引用（吸收表列名）",
+   "L1": "声明（专章声明机理）",
+   "L2": "载体（脚本/状态实现）",
+   "L3": "判据（可失败判据守）",
+   "L4": "元门禁（gate 接入+负例）",
+   "L5": "回流（被后续复用/反向优化，有 evidence）"
+  },
+  "grading_rule": "承重机理目标L3+、背景机理目标L1-2；逐级蕴涵不跳级；L5才算闭环",
+  "boundary": "锚点是保守代理：报'未检出锚点'非'确认未吸收'；语义真伪属 META/MANUAL"
+ },
+ "systems": [
+  {
+   "name": "conceptual_bootstrapping",
+   "source": "Zhao/Lucas/Bramley 2023 Nature Human Behaviour",
+   "evidence_level": "",
+   "breadth": 4,
+   "depth_distribution": {
+    "NONE": 0,
+    "L0": 0,
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0,
+    "L5": 4
+   },
+   "bearing_met": 4,
+   "bearing_total": 4,
+   "shallow_gaps": [],
+   "unclosed": [],
+   "claims": [
+    {
+     "sub": "cache_and_reuse",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#cache_and_reuse"
+      ],
+      "L2": [
+       "scripts\\active_cognition_loop.py#scripts/cognitive_bootstrap.py",
+       "scripts\\cognition_gate.py#borrowed_from"
+      ],
+      "L3": [
+       "criteria-index:check_cognitive_bootstrap"
+      ],
+      "L4": [
+       "gate:check_cognitive_bootstrap"
+      ],
+      "L5": [
+       "scripts\\cognitive_bootstrap.py#声明补正",
+       "scripts\\abstraction_lattice.py#归位"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "curriculum_order",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\cognition_gate.py#curriculum_order"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#curriculum",
+       "scripts\\cognition_gate.py#课程顺序"
+      ],
+      "L3": [
+       "criteria-index:check_curriculum_order"
+      ],
+      "L4": [
+       "gate:check_curriculum_order"
+      ],
+      "L5": [
+       "scripts\\cognition_gate.py#curriculum"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "garden_pathing",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\deep_absorption.py#garden_pathing"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#概念花园"
+      ],
+      "L3": [
+       "criteria-index:check_garden_path"
+      ],
+      "L4": [
+       "gate:check_garden_path"
+      ],
+      "L5": [
+       "scripts\\cognition_gate.py#garden_path"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "reprocessing",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\cognition_gate.py#reprocessing"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#reverse_target",
+       "scripts\\cognition_gate.py#reprocessing"
+      ],
+      "L3": [
+       "criteria-index:check_cognitive_bootstrap"
+      ],
+      "L4": [
+       "gate:check_cognitive_bootstrap"
+      ],
+      "L5": [
+       "scripts\\cognitive_bootstrap.py#reverse_ok",
+       "scripts\\cognitive_bootstrap.py#锚点全不存在"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    }
+   ]
+  },
+  {
+   "name": "retrieval_grounded_fca",
+   "source": "Verifiable Knowledge Expansion through Retrieval-Grounded FCA",
+   "evidence_level": "",
+   "breadth": 5,
+   "depth_distribution": {
+    "NONE": 0,
+    "L0": 0,
+    "L1": 0,
+    "L2": 3,
+    "L3": 0,
+    "L4": 0,
+    "L5": 2
+   },
+   "bearing_met": 1,
+   "bearing_total": 1,
+   "shallow_gaps": [],
+   "unclosed": [],
+   "claims": [
+    {
+     "sub": "counterexample_required",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#counterexample_required"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#falsifier",
+       "scripts\\abstraction_lattice.py#反例"
+      ],
+      "L3": [
+       "criteria-index:check_cognitive_bootstrap"
+      ],
+      "L4": [
+       "gate:check_cognitive_bootstrap"
+      ],
+      "L5": [
+       "scripts\\cognition_gate.py#falsifier"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "audit_trail_accepted",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#audit_trail_accepted"
+      ],
+      "L2": [
+       "scripts\\cognitive_bootstrap.py#accepted"
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "audit_trail_counterexample_log",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#audit_trail_counterexample_log"
+      ],
+      "L2": [
+       "scripts\\say_do_alignment.py#counterexample_log"
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "audit_trail_contradiction_log",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#audit_trail_contradiction_log"
+      ],
+      "L2": [
+       "scripts\\abstraction_lattice.py#contradictions.md"
+      ],
+      "L3": [
+       "criteria-index:check_contradictions"
+      ],
+      "L4": [
+       "gate:check_contradictions"
+      ],
+      "L5": [
+       "scripts\\abstraction_lattice.py#contradictions"
+      ]
+     },
+     "broke_at": null,
+     "met_target": false,
+     "closed_loop": true
+    },
+    {
+     "sub": "audit_trail_correction",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#audit_trail_correction"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#correction",
+       "scripts\\bootstrap.py#补正"
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    }
+   ]
+  },
+  {
+   "name": "assembly_theory",
+   "source": "Cronin/Walker Assembly Theory",
+   "evidence_level": "",
+   "breadth": 2,
+   "depth_distribution": {
+    "NONE": 0,
+    "L0": 0,
+    "L1": 1,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0,
+    "L5": 1
+   },
+   "bearing_met": 1,
+   "bearing_total": 1,
+   "shallow_gaps": [],
+   "unclosed": [],
+   "claims": [
+    {
+     "sub": "assembly_index",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#assembly_index"
+      ],
+      "L2": [
+       "scripts\\cognitive_bootstrap.py#assembly_depth",
+       "scripts\\say_do_alignment.py#assembly_index"
+      ],
+      "L3": [
+       "criteria-index:check_cognitive_bootstrap"
+      ],
+      "L4": [
+       "gate:check_cognitive_bootstrap"
+      ],
+      "L5": [
+       "scripts\\cognitive_bootstrap.py#assembly_depth"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "assembly_dynamics",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L1",
+     "meaning": "声明（专章声明机理）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#assembly_dynamics"
+      ]
+     },
+     "broke_at": "L2",
+     "met_target": true,
+     "closed_loop": false
+    }
+   ]
+  },
+  {
+   "name": "chain_structured_knowledge",
+   "source": "semantic Axelrod / iterated message-passing",
+   "evidence_level": "",
+   "breadth": 4,
+   "depth_distribution": {
+    "NONE": 0,
+    "L0": 0,
+    "L1": 0,
+    "L2": 2,
+    "L3": 0,
+    "L4": 0,
+    "L5": 2
+   },
+   "bearing_met": 2,
+   "bearing_total": 2,
+   "shallow_gaps": [],
+   "unclosed": [],
+   "claims": [
+    {
+     "sub": "prerequisite_graph",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\deep_absorption.py#prerequisite_graph"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#prerequisite",
+       "scripts\\cognition_gate.py#先决条件"
+      ],
+      "L3": [
+       "criteria-index:check_prerequisite"
+      ],
+      "L4": [
+       "gate:check_prerequisite"
+      ],
+      "L5": [
+       "scripts\\cognition_gate.py#prerequisite"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "iterated_editing_distill",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#iterated_editing_distill"
+      ],
+      "L2": [
+       "scripts\\cognitive_bootstrap.py#蒸馏",
+       "scripts\\budget_governor.py#剪枝"
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "performance_up_steps_down",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#performance_up_steps_down"
+      ],
+      "L2": [
+       "scripts\\dimension_reflow.py#每步"
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "concrete_to_abstract",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#concrete_to_abstract"
+      ],
+      "L2": [
+       "scripts\\cognitive_bootstrap.py#abstract_ratio",
+       "scripts\\cognitive_bootstrap.py#abstract_ratio"
+      ],
+      "L3": [
+       "criteria-index:check_cognitive_bootstrap"
+      ],
+      "L4": [
+       "gate:check_cognitive_bootstrap"
+      ],
+      "L5": [
+       "scripts\\cognitive_bootstrap.py#abstract_ratio"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    }
+   ]
+  },
+  {
+   "name": "collaborative_knowledge_building",
+   "source": "Stahl, A Model of Collaborative Knowledge-Building",
+   "evidence_level": "",
+   "breadth": 5,
+   "depth_distribution": {
+    "NONE": 0,
+    "L0": 0,
+    "L1": 2,
+    "L2": 3,
+    "L3": 0,
+    "L4": 0,
+    "L5": 0
+   },
+   "bearing_met": 0,
+   "bearing_total": 0,
+   "shallow_gaps": [],
+   "unclosed": [],
+   "claims": [
+    {
+     "sub": "multi_perspective",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#multi_perspective"
+      ],
+      "L2": [
+       "scripts\\say_do_alignment.py#perspective"
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "perspective_compare",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L1",
+     "meaning": "声明（专章声明机理）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#perspective_compare"
+      ]
+     },
+     "broke_at": "L2",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "convergence",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\lattice.py#convergence"
+      ],
+      "L2": [
+       "scripts\\lattice.py#convergence",
+       "scripts\\closure_gate.py#收敛"
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "shared_to_individual",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L1",
+     "meaning": "声明（专章声明机理）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#shared_to_individual"
+      ]
+     },
+     "broke_at": "L2",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "reformalize_to_community",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#reformalize_to_community"
+      ],
+      "L2": [
+       "scripts\\say_do_alignment.py#reformali"
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    }
+   ]
+  },
+  {
+   "name": "protocol_decoupling_lsp_mcp",
+   "source": "LSP (Microsoft/Red Hat 2016) / MCP (Anthropic 2024)：M×N→M+N",
+   "evidence_level": "",
+   "breadth": 4,
+   "depth_distribution": {
+    "NONE": 0,
+    "L0": 0,
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0,
+    "L5": 4
+   },
+   "bearing_met": 2,
+   "bearing_total": 2,
+   "shallow_gaps": [],
+   "unclosed": [],
+   "claims": [
+    {
+     "sub": "protocol_decoupling",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#protocol_decoupling"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#mcp_server.py",
+       "scripts\\hook_adapter.py#stdio"
+      ],
+      "L3": [
+       "criteria-index:check_host_capability"
+      ],
+      "L4": [
+       "gate:check_host_capability"
+      ],
+      "L5": [
+       "scripts\\host_capability.py#claim=passive",
+       "scripts\\cogledger.py#adapter"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "capability_negotiation",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#capability_negotiation"
+      ],
+      "L2": [
+       "scripts\\host_capability.py#host-capability.json",
+       "scripts\\alloc_round.py#claim"
+      ],
+      "L3": [
+       "criteria-index:check_host_capability"
+      ],
+      "L4": [
+       "gate:check_host_capability"
+      ],
+      "L5": [
+       "scripts\\cognition_gate.py#host_capability"
+      ]
+     },
+     "broke_at": null,
+     "met_target": false,
+     "closed_loop": true
+    },
+    {
+     "sub": "information_sync",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#information_sync"
+      ],
+      "L2": [
+       "scripts\\active_cognition_loop.py#install_hosts.py",
+       "scripts\\cognition_gate.py#artifact_hash"
+      ],
+      "L3": [
+       "criteria-index:check_host_sync"
+      ],
+      "L4": [
+       "gate:check_host_sync"
+      ],
+      "L5": [
+       "scripts\\active_cognition_loop.py#in-sync"
+      ]
+     },
+     "broke_at": null,
+     "met_target": false,
+     "closed_loop": true
+    },
+    {
+     "sub": "domain_overlap_arbitration",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#domain_overlap_arbitration"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#单一真相源",
+       "scripts\\cognition_gate.py#pack.payload"
+      ],
+      "L3": [
+       "criteria-index:check_host_capability"
+      ],
+      "L4": [
+       "gate:check_host_capability"
+      ],
+      "L5": [
+       "scripts\\mcp_server.py#toolPrefix",
+       "scripts\\mcp_server.py#逐字同源"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    }
+   ]
+  },
+  {
+   "name": "adversarial_review",
+   "source": "Adversarial Review arXiv:2608.18167 (ICML 2026 DL4C)",
+   "evidence_level": "",
+   "breadth": 2,
+   "depth_distribution": {
+    "NONE": 0,
+    "L0": 0,
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0,
+    "L5": 2
+   },
+   "bearing_met": 1,
+   "bearing_total": 1,
+   "shallow_gaps": [],
+   "unclosed": [],
+   "claims": [
+    {
+     "sub": "critique_evidence_binding",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#critique_evidence_binding"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#ANCHOR_WEAK",
+       "scripts\\active_cognition_loop.py#say_do_alignment.py"
+      ],
+      "L3": [
+       "criteria-index:check_say_do_alignment"
+      ],
+      "L4": [
+       "gate:check_say_do_alignment"
+      ],
+      "L5": [
+       "scripts\\cognition_gate.py#ANCHOR_WEAK",
+       "scripts\\abstraction_lattice.py#归位"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "over_editing_guard",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#over_editing_guard"
+      ],
+      "L2": [
+       "scripts\\archive_lookup.py#幂等",
+       "scripts\\migrate_governance.py#修复器"
+      ],
+      "L3": [
+       "criteria-index:check_say_do_alignment"
+      ],
+      "L4": [
+       "gate:check_say_do_alignment"
+      ],
+      "L5": [
+       "scripts\\archive_lookup.py#幂等"
+      ]
+     },
+     "broke_at": null,
+     "met_target": false,
+     "closed_loop": true
+    }
+   ]
+  },
+  {
+   "name": "engineering_cybernetics_qian",
+   "source": "钱学森《工程控制论》（Engineering Cybernetics, 1954）",
+   "evidence_level": "E1",
+   "breadth": 8,
+   "depth_distribution": {
+    "NONE": 0,
+    "L0": 0,
+    "L1": 0,
+    "L2": 2,
+    "L3": 0,
+    "L4": 0,
+    "L5": 6
+   },
+   "bearing_met": 6,
+   "bearing_total": 6,
+   "shallow_gaps": [],
+   "unclosed": [],
+   "claims": [
+    {
+     "sub": "feedback_loop",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#feedback_loop"
+      ],
+      "L2": [
+       "scripts\\abstraction_lattice.py#active_cognition_loop.py",
+       "scripts\\active_cognition_loop.py#say_do_alignment.py"
+      ],
+      "L3": [
+       "criteria-index:check_say_do_alignment",
+       "criteria-index:check_active_cognition_loop"
+      ],
+      "L4": [
+       "gate:check_say_do_alignment"
+      ],
+      "L5": [
+       "scripts\\active_cognition_loop.py#say_do_alignment",
+       "scripts\\say_do_alignment.py#对账单元"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "loop_stability",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#loop_stability"
+      ],
+      "L2": [
+       "scripts\\active_cognition_loop.py#_topo_complete_errors",
+       "scripts\\abstraction_lattice.py#_src_hash"
+      ],
+      "L3": [
+       "criteria-index:check_active_cognition_loop"
+      ],
+      "L4": [
+       "gate:check_active_cognition_loop"
+      ],
+      "L5": [
+       "scripts\\active_cognition_loop.py#_topo_complete_errors"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "fault_tolerance",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#fault_tolerance"
+      ],
+      "L2": [
+       "scripts\\active_cognition_loop.py#fail-closed",
+       "scripts\\abstraction_lattice.py#selftest"
+      ],
+      "L3": [
+       "criteria-index:check_silence_and_fail_open"
+      ],
+      "L4": [
+       "gate:check_silence_and_fail_open"
+      ],
+      "L5": [
+       "scripts\\active_cognition_loop.py#fail-closed"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "black_box_transfer",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "references/58-算子归纳与业界同构吸收.md#black_box_transfer"
+      ],
+      "L2": [
+       "scripts\\abstraction_lattice.py#_src_hash",
+       "scripts\\abstraction_lattice.py#src_hash"
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "steady_state_error",
+     "bearing": false,
+     "target": "L1-2",
+     "level": "L2",
+     "meaning": "载体（脚本/状态实现）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "references/58-算子归纳与业界同构吸收.md#steady_state_error"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#n_err",
+       "scripts\\abstraction_lattice.py#err="
+      ]
+     },
+     "broke_at": "L3",
+     "met_target": true,
+     "closed_loop": false
+    },
+    {
+     "sub": "observability",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\control_loop_lens.py#observability"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#presence_consume",
+       "scripts\\active_cognition_loop.py#control_loop_lens"
+      ],
+      "L3": [
+       "criteria-index:check_control_loop_lens"
+      ],
+      "L4": [
+       "gate:check_control_loop_lens"
+      ],
+      "L5": [
+       "scripts\\active_cognition_loop.py#control_loop_lens"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "controllability",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#controllability"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#trigger_dispose",
+       "scripts\\control_loop_lens.py#actuate"
+      ],
+      "L3": [
+       "criteria-index:check_control_loop_lens"
+      ],
+      "L4": [
+       "gate:check_control_loop_lens"
+      ],
+      "L5": [
+       "scripts\\control_loop_lens.py#actuate"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "control_loop_closure",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#control_loop_closure"
+      ],
+      "L2": [
+       "scripts\\active_cognition_loop.py#control_loop_lens.py",
+       "scripts\\control_loop_lens.py#CONTROL_ELEMENTS"
+      ],
+      "L3": [
+       "criteria-index:check_control_loop_lens"
+      ],
+      "L4": [
+       "gate:check_control_loop_lens"
+      ],
+      "L5": [
+       "scripts\\active_cognition_loop.py#control_loop_lens"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    }
+   ]
+  },
+  {
+   "name": "software_architecture",
+   "source": "Parnas (1972) 信息隐藏 / Clean Architecture (R. Martin) / ISO/IEC 42010",
+   "evidence_level": "",
+   "breadth": 4,
+   "depth_distribution": {
+    "NONE": 0,
+    "L0": 0,
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0,
+    "L5": 4
+   },
+   "bearing_met": 4,
+   "bearing_total": 4,
+   "shallow_gaps": [],
+   "unclosed": [],
+   "claims": [
+    {
+     "sub": "separation_of_concerns",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#separation_of_concerns"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#paths.py",
+       "scripts\\cognition_gate.py#engine/state"
+      ],
+      "L3": [
+       "criteria-index:check_scope_split"
+      ],
+      "L4": [
+       "gate:check_scope_split"
+      ],
+      "L5": [
+       "scripts\\astindex.py#scope_split"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "single_source_of_truth",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#single_source_of_truth"
+      ],
+      "L2": [
+       "scripts\\registry.py#registry.py",
+       "scripts\\adjudicate.py#writer"
+      ],
+      "L3": [
+       "criteria-index:check_skill_distribution"
+      ],
+      "L4": [
+       "gate:check_skill_distribution"
+      ],
+      "L5": [
+       "scripts\\cognition_gate.py#artifact_hash"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "module_cohesion",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#module_cohesion"
+      ],
+      "L2": [
+       "scripts\\abstraction_lattice.py#mechanism-map",
+       "scripts\\active_cognition_loop.py#family_split"
+      ],
+      "L3": [
+       "criteria-index:check_family_split"
+      ],
+      "L4": [
+       "gate:check_family_split"
+      ],
+      "L5": [
+       "scripts\\active_cognition_loop.py#family_split"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    },
+    {
+     "sub": "dependency_direction",
+     "bearing": true,
+     "target": "L3+",
+     "level": "L5",
+     "meaning": "回流（被后续复用/反向优化，有 evidence）",
+     "evidence": {
+      "L0": "吸收表列名（本模块输入即证据）",
+      "L1": [
+       "scripts\\say_do_alignment.py#dependency_direction"
+      ],
+      "L2": [
+       "scripts\\cognition_gate.py#check_generated_block",
+       "scripts\\cognition_gate.py#派生层禁手改"
+      ],
+      "L3": [
+       "criteria-index:check_generated_block",
+       "criteria-index:check_skill_distribution"
+      ],
+      "L4": [
+       "gate:check_generated_block"
+      ],
+      "L5": [
+       "scripts\\cognition_gate.py#check_generated_block"
+      ]
+     },
+     "broke_at": null,
+     "met_target": true,
+     "closed_loop": true
+    }
+   ]
+  }
+ ],
+ "src_hash": "3245115f114be701"
+}

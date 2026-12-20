@@ -51,6 +51,27 @@ _CACHE = {}        # key -> tree | None（失败也缓存）
 _LOCK = threading.Lock()
 _STATS = {"hit": 0, "miss": 0}
 
+# R322 母规则推广：树内「按名找节点」的重复 walk 是 R277 已提炼母规则的复发
+# （_refs_path_node 12 万次 → 这次 ast_op_sem._find_fn 134×全树 ≈ 1133 万次）。
+# 同一棵树里 name→FunctionDef 的映射只依赖树结构、与哪个判据在查无关，故随树一次建好、
+# 所有消费者共享。键用 id(tree)（树由 _CACHE 持有、生命周期内 id 稳定），避免对
+# 不可哈希的 AST 节点做键。这是接口级修复：任何"按函数名定位"的消费者都改走这里，
+# 不再逐个 re-walk——复发第 2 次按规则升母规则，禁止逐实例打补丁。
+_FNIDX = {}        # id(tree) -> {fn_name: [FunctionDef/AsyncFunctionDef, ...]}
+_FNIDX_STATS = {"built": 0, "reuse": 0}
+# R358：树内「节点全集」也是只依赖树结构的不变量。R357 cProfile 仍见
+# ast.walk 483 万次/17.35s（iter_child_nodes 13.28s）——各消费者拿到同一棵共享树却
+# 各自重新走。walk(tree) 把一次 traversal 的 tuple 按 id(tree) 缓存（强引用防 id 复用），
+# 只给模块级全树用；子树 ast.walk(fn) 不在此缓存，避免 O(n²) 内存。
+_WALK = {}         # id(tree) -> (tree, tuple(nodes))
+_WALK_STATS = {"built": 0, "reuse": 0}
+# R359：scope_check/criteria_sv/harden_probe 对每个 FunctionDef 再 ast.walk(fn)。
+# 同一函数节点的子树只依赖树结构；按节点身份缓存（强引用防 id 复用）。顶层函数子树
+# 基本互不相交，总量≈整树；嵌套函数才有重叠，只缓存实际被查询的节点，不预建全表。
+_SUBTREE = {}      # id(node) -> (node, tuple(subtree nodes))
+_UNPARSE = {}      # id(node) -> (node, source str)
+_SUBTREE_STATS = {"built": 0, "reuse": 0}
+
 
 def _sig(path):
     try:
@@ -102,14 +123,101 @@ def get_text(src, key=None, *, encoding=None):
     return tree
 
 
+def fndefs(tree):
+    """按函数名索引一棵树的函数定义节点（一次 walk，进程内共享）。
+
+    第一性（R322）：调用方要的是「某个名字的函数节点」，不是「自己再走一遍这棵树」。
+    与 R277 `_call_names` 缓存同律——被索引的量只依赖树结构，不依赖查询者。
+    返回 {name: list[node]}；同名（重载/嵌套）保留全部，由调用方按其规则消歧，
+    索引层不替调用方做语义判断（保持只读、无跨判据污染）。
+    """
+    if tree is None:
+        return {}
+    k = id(tree)
+    hit = _FNIDX.get(k)
+    if hit is not None:
+        _FNIDX_STATS["reuse"] += 1
+        return hit
+    idx = {}
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            idx.setdefault(n.name, []).append(n)
+    _FNIDX[k] = idx
+    _FNIDX_STATS["built"] += 1
+    return idx
+
+
+def find_fn(tree, name):
+    """fndefs 之上的便捷查询：返回首个同名函数节点（保持既有 _find_fn 语义）。"""
+    return (fndefs(tree).get(name) or [None])[0]
+
+
+def walk(tree):
+    """R358：共享「整棵树的节点全集」只遍历一次；顺序与 ast.walk(tree) 逐项相同。
+
+    返回不可变 tuple（调用方只读迭代）。键用 id(tree) 且缓存同时强引用 tree，
+    防 GC 后 id 复用；clear() 同时清空。None → ()（与失败缓存不抛一致）。
+    """
+    if tree is None:
+        return ()
+    k = id(tree)
+    hit = _WALK.get(k)
+    if hit is not None and hit[0] is tree:
+        _WALK_STATS["reuse"] += 1
+        return hit[1]
+    nodes = tuple(ast.walk(tree))
+    _WALK[k] = (tree, nodes)
+    _WALK_STATS["built"] += 1
+    return nodes
+
+
+def subtree(node):
+    """R359：函数/任意 AST 节点的子树节点 tuple 只 walk 一次；None → ()。"""
+    if node is None:
+        return ()
+    k = id(node)
+    hit = _SUBTREE.get(k)
+    if hit is not None and hit[0] is node:
+        _SUBTREE_STATS["reuse"] += 1
+        return hit[1]
+    nodes = tuple(ast.walk(node))
+    _SUBTREE[k] = (node, nodes)
+    _SUBTREE_STATS["built"] += 1
+    return nodes
+
+
+def unparse(node):
+    """R359：ast.unparse 是纯函数（同一节点只依赖树结构），按身份缓存源码文本。"""
+    if node is None:
+        return ""
+    k = id(node)
+    hit = _UNPARSE.get(k)
+    if hit is not None and hit[0] is node:
+        return hit[1]
+    v = ast.unparse(node)
+    _UNPARSE[k] = (node, v)
+    return v
+
+
 def stats():
-    return dict(_STATS)
+    d = dict(_STATS)
+    d["fnidx"] = dict(_FNIDX_STATS)
+    d["walk"] = dict(_WALK_STATS)
+    d["subtree"] = dict(_SUBTREE_STATS)
+    return d
 
 
 def clear():
     with _LOCK:
         _CACHE.clear()
+        _FNIDX.clear()
+        _WALK.clear()
+        _SUBTREE.clear()
+        _UNPARSE.clear()
         _STATS["hit"] = _STATS["miss"] = 0
+        _FNIDX_STATS["built"] = _FNIDX_STATS["reuse"] = 0
+        _WALK_STATS["built"] = _WALK_STATS["reuse"] = 0
+        _SUBTREE_STATS["built"] = _SUBTREE_STATS["reuse"] = 0
 
 
 def selftest():
@@ -135,6 +243,15 @@ def selftest():
         rep(t1 is t2 and t1 is not None, "同文件两次 get → 同一棵树（命中缓存）")
         st = stats()
         rep(st["hit"] >= 1, "缓存命中被计数")
+        w1 = walk(t1)
+        w2 = walk(t1)
+        rep(w1 is w2 and w1 == tuple(ast.walk(t1)),
+            "walk(tree) 共享同一 tuple 且节点/顺序等于 ast.walk(tree)")
+        rep(stats()["walk"]["reuse"] >= 1, "walk 复用被计数")
+        fn = t1.body[0] if t1 is not None and t1.body else t1
+        s1, s2 = subtree(fn), subtree(fn)
+        rep(s1 is s2 and s1 == tuple(ast.walk(fn)), "subtree 同 tuple、等值同序于 ast.walk(node)")
+        rep(unparse(fn) == ast.unparse(fn) and unparse(fn) == unparse(fn), "unparse 缓存等值于 ast.unparse")
         # 改文件 → 签名变化 → 新树
         import time
         time.sleep(0.02)

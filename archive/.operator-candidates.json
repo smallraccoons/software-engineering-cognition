@@ -47,6 +47,10 @@
    "n": 6
   },
   {
+   "pair": "ALIGN∘COVER",
+   "n": 6
+  },
+  {
    "pair": "COVER∘REFER",
    "n": 5
   },
@@ -55,12 +59,12 @@
    "n": 5
   },
   {
-   "pair": "ALIGN∘COVER",
-   "n": 4
+   "pair": "COVER∘JUDGE",
+   "n": 5
   },
   {
-   "pair": "COVER∘JUDGE",
-   "n": 3
+   "pair": "ALIGN∘JUDGE",
+   "n": 2
   },
   {
    "pair": "ALIGN∘CONSERVE",
@@ -71,15 +75,11 @@
    "n": 2
   },
   {
-   "pair": "ALIGN∘JUDGE",
-   "n": 1
-  },
-  {
    "pair": "CONTAIN∘ORDER",
    "n": 1
   }
  ],
  "min_support": 3,
- "n_criteria": 127,
- "src_hash": "4dbe230a74c6fdd4"
+ "n_criteria": 152,
+ "src_hash": "8ddaf260385e259c"
 }

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "at": "R53",
- "content_hash": "105404b30a6faacb",
+ "content_hash": "a10cde7133af0fd2",
  "note": "元机制普查地图（从实体派生，非手写）",
  "mm_families": [
   {
@@ -50,7 +50,7 @@
    "kind": "mm_family",
    "id": "MM-08",
    "family": "判据自指体检",
-   "members": 11,
+   "members": 12,
    "status": "has_executor"
   },
   {
@@ -85,7 +85,7 @@
    "kind": "mm_family",
    "id": "MM-13",
    "family": "双表征互证",
-   "members": 10,
+   "members": 19,
    "status": "has_executor"
   },
   {
@@ -134,7 +134,14 @@
    "kind": "mm_family",
    "id": "MM-19",
    "family": "问题发现探针",
-   "members": 6,
+   "members": 7,
+   "status": "has_executor"
+  },
+  {
+   "kind": "mm_family",
+   "id": "MM-20",
+   "family": "治理收束探针",
+   "members": 12,
    "status": "has_executor"
   }
  ],
@@ -142,6 +149,9 @@
   "MM-16"
  ],
  "meta_criteria_names": [
+  "check_absorption_audit",
+  "check_abstraction_lattice",
+  "check_active_cognition_loop",
   "check_addr_law",
   "check_assert_bind",
   "check_ast_op_sem",
@@ -151,10 +161,20 @@
   "check_cognition_graph",
   "check_cognition_ledger",
   "check_cognition_metabolism",
+  "check_cognition_topology",
+  "check_cognitive_bootstrap",
+  "check_cognitive_preflight",
+  "check_collision_selftest",
+  "check_control_loop_lens",
   "check_counter_map",
   "check_criterion_synth",
+  "check_crosscut_miner",
+  "check_curriculum_order",
+  "check_decision_closure",
+  "check_deep_absorption",
   "check_dep_observe",
   "check_dimension_map",
+  "check_dimension_reflow",
   "check_disposition_matrix",
   "check_error_traverse",
   "check_essence_contract",
@@ -162,16 +182,20 @@
   "check_family_exclusive",
   "check_family_members",
   "check_family_split",
+  "check_flywheel",
   "check_gap_injection_hard",
+  "check_garden_path",
   "check_gate_sections",
   "check_general_layer",
   "check_generalized_mechanisms",
   "check_generated_block",
   "check_hardcode",
+  "check_history_scope",
   "check_host_capability",
   "check_host_sync",
   "check_human_bandwidth",
   "check_joint_audit",
+  "check_journey_review",
   "check_judge_quantum",
   "check_landing_forms",
   "check_landing_link",
@@ -185,15 +209,21 @@
   "check_metacognitions",
   "check_motif_carrier",
   "check_mu_nu",
+  "check_multiround_ablation",
   "check_neg_forms",
+  "check_npm_install_freshness",
   "check_obs_disposition",
   "check_operator_adopt",
   "check_operator_mine",
+  "check_perf_dimension",
+  "check_prerequisite",
   "check_process_gates",
+  "check_recurrence_sop",
   "check_remaining_work",
   "check_role_guard",
   "check_round_closure",
   "check_rulings",
+  "check_say_do_alignment",
   "check_scale_redline",
   "check_scope",
   "check_scope_split",
@@ -209,7 +239,10 @@
   "check_spaces",
   "check_specimens",
   "check_status_axis",
+  "check_theory_lens",
   "check_threshold_basis",
+  "check_timeline",
+  "check_token_cost_governance",
   "check_trajectory",
   "check_trigger_receipt",
   "check_user_actions",
@@ -264,19 +297,19 @@
    "ARTIFACT"
   ],
   "relation_usage": {
-   "JUDGE": 46,
-   "CONTAIN": 25,
-   "ALIGN": 17,
+   "JUDGE": 71,
+   "CONTAIN": 26,
+   "ALIGN": 18,
    "REFER": 17,
    "COVER": 14,
    "CONSERVE": 6
   },
   "object_usage": {
-   "CRITERION": 90,
+   "CRITERION": 116,
    "LEDGER": 16,
    "OBJ": 6,
+   "ARTIFACT": 6,
    "CAPACITY": 5,
-   "ARTIFACT": 5,
    "FACT": 2,
    "ALLOC": 1
   },
@@ -301,12 +334,12 @@
   ]
  },
  "criteria_effectiveness": {
-  "audit_blocks": 133,
+  "audit_blocks": 144,
   "has_criteria_effectiveness_ledger": true,
   "note": "R49 已建 .criteria-effectiveness.json：judge 判据点名（命中/复发/修订）次数从 audit-log 现算，meta_survey --write 落盘；仍属从叙述派生，未接门禁判红"
  },
  "totals": {
-  "mm_families": 19,
+  "mm_families": 20,
   "zero_member": 1,
   "meta_scripts": 8,
   "operators_dormant": 1

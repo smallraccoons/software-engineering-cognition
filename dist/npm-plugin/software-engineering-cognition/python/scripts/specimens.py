@@ -673,6 +673,8 @@ def main():
                     help="R288 增量：按 per-file impl diff 只重跑受影响样本，其余沿用上轮裁定")
     ap.add_argument("--force-full", action="store_true",
                     help="强制全量（忽略增量）")
+    ap.add_argument("--if-stale", action="store_true",
+                    help="R352 按需触发：判据实现未变（impl_hash==state）且 per_file 全等时直接沿用，不重跑")
     a = ap.parse_args()
     reg = load_reg(a.root)
     if a.register:
@@ -688,6 +690,51 @@ def main():
                   % (sp["id"], sp.get("criterion"), sp["expect"].get("guard"),
                      sp.get("from", "")))
         return 0
+    if a.if_stale and not a.only and not a.force_full and not a.incremental:
+        # R352：按需回归。派生态每轮重写不算判据源变（已入 SELF_OUTPUTS）。
+        # 判据实现未变 + per_file 全等 → 沿用上轮裁定（幂等证据），不跑 26 样本。
+        try:
+            st = json.load(io.open(os.path.join(a.root, STATE), encoding="utf-8"))
+        except Exception:
+            st = {}
+        ch = changed_files(a.root, st.get("per_file") or {}) if st else None
+        if st and st.get("src_hash") == src_hash(a.root) and ch == set():
+            print("回归集按需触发：判据实现未变（src_hash 未变），沿用上轮 %s 项裁定"
+                  % st.get("total"))
+            return 0 if not st.get("failed") else 1
+        # R353：ch 非空但「不命中任何样本的 criterion」（如新增 references 文档/知识卷
+        # 不在样本依赖里）→ 按需回归不跑样本，沿用上轮裁定（写新 per_file/src_hash）。
+        if st and ch:
+            try:
+                reg = load_reg(a.root)
+                aff, _full = affected_samples(a.root, reg, ch)
+            except Exception:
+                aff = None
+            if aff == [] and not st.get("failed"):
+                print("回归集按需触发：变更不命中任何样本（changed=%s）→ 沿用上轮 %s 项裁定"
+                      % (", ".join(sorted(ch)[:3]), st.get("total")))
+                write_state(a.root, [{"id": pid, "ok": True,
+                                      "why": "沿用上轮裁定（变更未命中样本）"}
+                                     for pid in (st.get("ids") or [])],
+                            per_file=_impl_per_file(a.root), incremental={"used": True, "full": False, "affected": [], "changed": sorted(ch)})
+                return 0
+            # R355 修（按需回归漏洞）：aff 非空 → 增量只跑受影响样本，其余沿用（不再落全量）。
+            # 判据量：命中 2 样本时曾落入 run(a.root,None) 全量 26 样本（10min）。
+            if aff and st:
+                print("回归集按需触发：增量只跑受影响 %d 个样本（%s）"
+                      % (len(aff), ", ".join(aff[:4])))
+                res = run(a.root, aff, skip_idem=True)
+                new_by_id = {r.get("id"): r for r in res}
+                prev_failed = set(st.get("failed") or [])
+                prev_ids = st.get("ids") or []
+                merged = res + [{"id": pid, "ok": (pid not in prev_failed),
+                                 "why": "沿用上轮裁定（本判据文件未变）"} for pid in prev_ids
+                                if pid not in new_by_id]
+                write_state(a.root, merged, per_file=_impl_per_file(a.root),
+                            incremental={"used": True, "full": False, "affected": aff, "changed": sorted(ch)})
+                bad = [r for r in merged if not r["ok"]]
+                print("负例回归（增量）：跑 %d 项，沿用 %d，失败 %d" % (len(res), len(merged)-len(res), len(bad)))
+                return 0 if not bad else 1
     inc_mode = None
     if a.incremental and not a.only and not a.force_full:
         # R288 增量：读上轮 per_file 快照 → diff → 只跑受影响样本，其余沿用上轮结果

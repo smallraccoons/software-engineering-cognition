@@ -109,15 +109,19 @@ def _tools():
     return [
         {
             "name": "gate",
-            "description": "跑认知插件门禁（cognition_gate），返回退出码、缺口与容量余量。"
-                           "这是唯一的总体裁定入口。",
+            "description": "跑认知插件门禁（cognition_gate），这是唯一的总体裁定入口。"
+                           "默认返回计数+前 N 条告警（可用 match 子串过滤），不倾倒全矩阵；"
+                           "json=true 才返回完整矩阵。",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "root": {"type": "string",
                              "description": "状态根（项目目录）；默认由宿主传入会话工作区，"
                                             "裸 MCP 调用时为进程 cwd"},
-                    "json": {"type": "boolean", "description": "返回完整矩阵（默认只返回摘要）"},
+                    "json": {"type": "boolean", "description": "返回完整矩阵（默认只返回紧凑摘要：计数+前 limit 条）"},
+                    "match": {"type": "string", "description": "仅看错误/告警文本含该子串的条目（大小写不敏感）；配合 limit，避免为查一条而拉全矩阵"},
+                    "limit": {"type": "integer", "description": "默认摘要返回的 errors/warns 条数上限（缺省 5，按 match 时缺省 10；最大 50；0=只要计数）"},
+                    "refresh": {"type": "boolean", "description": "true 强制重跑完整门禁；默认在认知源哈希未变且收据为 PASS/FAIL 时复用收据（~50ms，不返回 matrix；源一变自动重跑）"},
                 },
             },
         },
@@ -142,18 +146,25 @@ def _tools():
         },
         {
             "name": "criteria_list",
-            "description": "列出已登记判据（名、格位、射程依据、作用域）。",
+            "description": "列出已登记判据（名、格位、射程依据、作用域）。默认只回前 40 条+total，"
+                           "可按 query/cell 过滤；需要全量时显式传 limit。",
             "inputSchema": {"type": "object", "properties": {
                 "root": {"type": "string"},
-                "limit": {"type": "integer", "description": "缺省 200"}}},
+                "query": {"type": "string", "description": "子串过滤：匹配判据名/cell/role/basis/applies_to"},
+                "cell": {"type": "string", "description": "格位过滤（如 CRITERION/JUDGE）"},
+                "mech_role": {"type": "string", "description": "归属角色过滤：member(机制族) / infra(治理产物第二检索面) / orphan(若有)"},
+                "limit": {"type": "integer", "description": "缺省 40；最大 500；0 只回统计"},
+                "offset": {"type": "integer", "description": "分页偏移，缺省 0"}}},
         },
         {
             "name": "disposition_list",
             "description": "欠账处置册现状：按 obs/waived/debt/closed 分档统计，"
-                           "可按 class 过滤列明细（含 owner/due/evidence）。只读。",
+                           "可按 class 过滤列明细（含 owner/due/evidence）。只读；默认只回前 30 条+总数，全量显式传 limit。",
             "inputSchema": {"type": "object", "properties": {
                 "class": {"type": "string", "description": "缺省全档；可选 obs/waived/debt/closed"},
                 "overdue_only": {"type": "boolean", "description": "仅列逾期 waived/debt"},
+                "limit": {"type": "integer", "description": "明细条数上限，缺省 30；最大 2000；0 只要统计"},
+                "offset": {"type": "integer", "description": "分页偏移，缺省 0"},
             }},
         },
         {
@@ -198,28 +209,166 @@ def _root(args, default):
     return Path(r).expanduser().resolve()
 
 
+def _gate_item_text(x):
+    if isinstance(x, dict):
+        # 归档 verdict 的 k 是带 # 的模板、m 是实值；优先 m，避免把模板重复拼回摘要。
+        return str(x.get("m") or x.get("msg") or x.get("k") or "")
+    return str(x)
+
+
+MAX_RESPONSE_BYTES = 16000  # R357：MCP 回包的物理上限（<20KB 大结果阈值），与具体工具无关
+
+
+def _bound_response(res, limit=MAX_RESPONSE_BYTES):
+    """R357 元机制：在传输边界给任意工具结果设回包预算，默认截尾列表并声明截断。
+
+    第一性：大结果不是某个工具的坏习惯，而是「返回形状×数据规模无上界」。
+    逐工具改默认值只管当前三个；这里对每次 tools/call 的结果统一称重，超限时
+    只裁列表型载荷（entries/criteria/latest/pending...），保留统计字段并写
+    budget_truncated/hint。模型因此不会在不知情时被截断，也不会为全量回灌付费。
+    """
+    def size(o):
+        return len(json.dumps(o, ensure_ascii=False).encode("utf-8"))
+    if size(res) <= limit:
+        return res
+    out = dict(res)
+    # 先写入声明再称重/二分：否则声明本身会把结果顶出预算（S17 首跑实测 16078>16000）。
+    out["budget_truncated"] = True
+    out["hint"] = "回包超过回包预算 %d B：列表已截尾并保留统计字段；用过滤/分页/更小 limit 取全" % limit
+    keys = [k for k, v in out.items() if isinstance(v, list) and v]
+    for k in sorted(keys, key=lambda x: -len(out[x])):
+        arr = out[k]
+        lo, hi = 0, len(arr)
+        while lo < hi:  # 最大可行前缀：单调二分，不反复序列化全量
+            mid = (lo + hi + 1) // 2
+            trial = dict(out)
+            trial[k] = arr[:mid]
+            trial["budget_truncated"] = True
+            if size(trial) <= limit:
+                lo = mid
+            else:
+                hi = mid - 1
+        out[k] = arr[:lo]
+        out["budget_truncated"] = True
+        if "returned" in out and isinstance(out["returned"], int):
+            out["returned"] = lo
+    if size(out) > limit:
+        return {"error": "响应超过回包预算（%d B），已拒绝回灌；请用过滤/分页参数收窄"
+                         % limit, "budget_truncated": True}
+    return out
+
+
+def _gate_cached(root):
+    """R357 增量元机制：输入内容哈希未变 → 复用已验证的裁定收据，不再跑同一纯计算。
+
+    缓存键不是时间/调用者，而是 verdict.source_hash（门禁裁定依赖的全部认知源；
+    已排除自产收据）+ 收据健康门槛：只有 PASS/0 err、哈希与现行源同源、且告警
+    不含派生件 freshness（陈旧/失效/过期/滞后/未复跑/stale）时才命中；因为
+    source_hash 依设计不含自产派生物，派生态的前后变化只能从这些告警识别。
+    收据缺失/损坏/源已前进/FAIL/含时效告警一律返回 None → 回退完整门禁（fail-closed）。
+    """
+    try:
+        import verdict as _v
+        rec = _v.read(at=str(root))
+        if not rec or rec.get("status") not in ("PASS", "FAIL"):
+            return None
+        try:
+            rec_rc = int(rec.get("exit_code"))
+        except (TypeError, ValueError):
+            return None
+        if rec_rc not in (0, 1):
+            return None
+        cur, _per = _v.source_hash(at=str(root))
+        if not cur or rec.get("source_hash") != cur:
+            return None
+        # R357 实测补正：source_hash 有意排除自产派生件以防自指，但 verdict 的
+        # warnings 仍可能描述派生件新鲜度（如 specimens 陈旧）。所以「哈希同源」只
+        # 证明判据源未变，不证明派生态未变：仅当收据为 PASS/0 err 且不含陈旧/
+        # 失效/过期/滞后类 freshness 告警时才可复用；否则回退完整门禁重取真实读数。
+        if rec.get("status") != "PASS" or rec_rc != 0:
+            return None
+        if rec.get("errs"):
+            return None
+        # R360：补「源哈希与现行源不等」这类指针陈旧告警（不含字面陈旧/失效），
+        # 它同样是派生视图与源不一致，不能把旧指针读数当可缓存健康态。
+        marks = ("陈旧", "失效", "过期", "滞后", "未复跑", "stale", "源哈希与现行源不等")
+        wtxt = [_gate_item_text(x).lower() for x in (rec.get("warns") or [])]
+        if any(m in x for x in wtxt for m in marks):
+            return None
+        return rec
+    except Exception:
+        return None
+
+
+def _gate_project(doc, rc, a):
+    """把完整裁定/收据投影成同形状的紧凑摘要（默认不返回 matrix）。"""
+    errs = doc.get("errors") if doc.get("errors") is not None else (doc.get("errs") or [])
+    warns = doc.get("warnings") if doc.get("warnings") is not None else (doc.get("warns") or [])
+    et = [_gate_item_text(x) for x in errs]
+    wt = [_gate_item_text(x) for x in warns]
+    match = str(a.get("match") or "").strip()
+    if match:
+        mlow = match.lower()
+        et = [x for x in et if mlow in x.lower()]
+        wt = [x for x in wt if mlow in x.lower()]
+    default_lim = 10 if match else 5
+    try:
+        lim = int(a["limit"]) if a.get("limit") is not None else default_lim
+    except (TypeError, ValueError):
+        lim = default_lim
+    lim = max(0, min(50, lim))
+    ok = bool(doc.get("ok")) if doc.get("ok") is not None else (doc.get("status") == "PASS")
+    res = {"exit_code": rc, "ok": ok, "n_err": len(errs), "n_warn": len(warns)}
+    if "waived" in doc:
+        res["n_waived"] = len(doc.get("waived") or [])
+    if "observations" in doc:
+        res["n_observations"] = len(doc.get("observations") or [])
+    if match:
+        res["match"] = match
+        res["matched"] = {"errs": len(et), "warns": len(wt)}
+    if lim:
+        if et:
+            res["errors_top"] = [x[:260] for x in et[:lim]]
+        if wt:
+            res["warns_top"] = [x[:260] for x in wt[:lim]]
+    if len(et) > lim or len(wt) > lim:
+        res["truncated"] = True
+    res["hint"] = ("完整矩阵传 json=true（大）；按关键词过滤传 match=子串 + limit；"
+                   "limit=0 只要计数；refresh=true 强制重跑")
+    return res
+
+
 def t_gate(args, default_root):
     root = _root(args, default_root)
     a = args or {}
     # gate 的默认 root 是**引擎根**（cognition_gate 里是脚本位置的上一级），
-    # 不是 cwd。只设 cwd 不传参数时，安装态（引擎在 node_modules、状态在项目里）
-    # 恒报「状态根未初始化」。root 是工具契约的一部分，必须显式传 --state。
-    cmd = ["--state", str(root)]
-    if a.get("json"):
-        cmd.append("--json")
+    # 不是 cwd。安装态（引擎在 node_modules、状态在项目里）必须显式传 --state。
+    # R356 编排：只跑一次 --json，服务端投影为「计数+Top-N」；json=true 才回全矩阵。
+    # R357 增量：认知源哈希未变且不要求 refresh/json 时复用裁定收据（实测 ~47ms vs ~76s）。
+    if not a.get("json") and not a.get("refresh"):
+        rec = _gate_cached(root)
+        if rec is not None:
+            res = _gate_project(rec, int(rec.get("exit_code")), a)
+            res["cached"] = True
+            res["verdict_at"] = rec.get("at")
+            res["source_key"] = str(rec.get("source_hash") or "")[:12]
+            return res
+    cmd = ["--state", str(root), "--json"]
     rc, out, err = _run("cognition_gate.py", cmd, root)
     if rc == -1:
         return {"error": err}
     txt = out.strip()
+    try:
+        doc = json.loads(txt)
+    except ValueError:
+        return {"exit_code": rc, "raw": txt[-4000:], "stderr": err[-800:]}
     if a.get("json"):
-        try:
-            return {"exit_code": rc, "matrix": json.loads(txt)}
-        except ValueError:
-            return {"exit_code": rc, "raw": txt[-4000:]}
-    lines = [l.strip() for l in txt.splitlines() if l.strip()]
-    head = [l for l in lines if l.startswith("结果：") or l.startswith("  - ")
-            or "余量（A6" in l]
-    return {"exit_code": rc, "summary": head[:20], "stderr": err[-800:]}
+        return {"exit_code": rc, "matrix": doc}
+    res = _gate_project(doc, rc, a)
+    res["cached"] = False
+    if err:
+        res["stderr"] = err[-800:]
+    return res
 
 
 def t_harvest_status(args, default_root):
@@ -250,12 +399,50 @@ def t_criteria_list(args, default_root):
     d = json.loads(io.open(str(p), encoding="utf-8").read())
     items = []
     for name, c in sorted((d.get("criteria") or {}).items()):
-        items.append({"name": name, "cell": c.get("cell"),
-                      "role": (c.get("universe") or {}).get("role"),
-                      "basis": (c.get("universe") or {}).get("kind"),
-                      "applies_to": c.get("applies_to")})
-    limit = int((args or {}).get("limit") or 200)
-    return {"total": len(items), "returned": len(items[:limit]), "criteria": items[:limit]}
+        it = {"name": name, "cell": c.get("cell"),
+              "role": (c.get("universe") or {}).get("role"),
+              "basis": (c.get("universe") or {}).get("kind"),
+              "applies_to": c.get("applies_to"),
+              # R358 第二检索面：infra 不入可迁移机制族，但必须可按治理产物检索；
+              # mech_role 是归属三态 member/infra，infra_by/name 是 infra 的坐标。
+              "mech_role": c.get("mech_role")}
+        for k in ("infra_by", "infra_name"):
+            if c.get(k):
+                it[k] = c.get(k)
+        items.append(it)
+    a = args or {}
+    q = str(a.get("query") or "").strip().lower()
+    cell = str(a.get("cell") or "").strip().upper()
+    mrole = str(a.get("mech_role") or "").strip().lower()
+    def _hit(it):
+        if cell and "/".join(it.get("cell") or []).upper() != cell:
+            return False
+        if mrole and str(it.get("mech_role") or "").lower() != mrole:
+            return False
+        if not q:
+            return True
+        blob = " ".join([str(it.get("name") or ""), "/".join(it.get("cell") or []),
+                         str(it.get("role") or ""), str(it.get("basis") or ""),
+                         str(it.get("applies_to") or ""), str(it.get("mech_role") or ""),
+                         str(it.get("infra_by") or ""), str(it.get("infra_name") or "")]).lower()
+        return q in blob
+    matched = [it for it in items if _hit(it)]
+    total = len(matched)
+    try:
+        limit = int(a.get("limit") if a.get("limit") is not None else 40)
+    except (TypeError, ValueError):
+        limit = 40
+    limit = max(0, min(500, limit))
+    try:
+        offset = max(0, int(a.get("offset") or 0))
+    except (TypeError, ValueError):
+        offset = 0
+    rows = matched[offset:offset + limit] if limit else []
+    out = {"total": len(items), "matched": total, "offset": offset,
+           "returned": len(rows), "criteria": rows}
+    if total > len(rows):
+        out["hint"] = "还有未返回条目：用 query/cell 收敛，或 offset 分页（limit≤500）"
+    return out
 
 
 def t_disposition_list(args, default_root):
@@ -283,9 +470,24 @@ def t_disposition_list(args, default_root):
         rows.append({k: e.get(k) for k in
                      ("id", "class", "match", "owner", "due", "evidence", "why")
                      if e.get(k) is not None})
-    return {"total": len(ents), "by_class": dist, "today": today,
-            "overdue": sum(1 for e in ents if overdue(e)),
-            "returned": len(rows), "entries": rows}
+    total_rows = len(rows)
+    try:
+        limit = int(a.get("limit") if a.get("limit") is not None else 30)
+    except (TypeError, ValueError):
+        limit = 30
+    limit = max(0, min(2000, limit))
+    try:
+        offset = max(0, int(a.get("offset") or 0))
+    except (TypeError, ValueError):
+        offset = 0
+    page = rows[offset:offset + limit] if limit else []
+    out = {"total": len(ents), "by_class": dist, "today": today,
+           "overdue": sum(1 for e in ents if overdue(e)),
+           "matched": total_rows, "offset": offset,
+           "returned": len(page), "entries": page}
+    if total_rows > len(page):
+        out["hint"] = "还有未返回条目：用 class/overdue_only 过滤，或 offset 分页（limit≤2000）"
+    return out
 
 
 def t_rulings_pending(args, default_root):
@@ -396,6 +598,8 @@ def handle(msg, root):
             res = fn(args, root)
         except Exception as exc:            # 工具内部异常 → 错误对象，不静默
             return _err(mid, -32000, "工具执行异常：%s" % str(exc)[:200])
+        if isinstance(res, dict) and not res.get("error"):
+            res = _bound_response(res)       # R357：所有工具结果在传输边界受同一预算约束
         if isinstance(res, dict) and res.get("error"):
             return _err(mid, -32000, str(res["error"])[:300])
         _log_call(_root(args, root), name, args, res)
@@ -443,6 +647,8 @@ def selftest():
     S8 rulings_pending 真跑通：字段来自 rulings.pending()，不另写解析器
     S9 jr_latest 真跑通：最近块含螺旋三问与收敛判定（认知轨迹非空）
     S10 gate 的 root 必须传到 --state，json 模式必须传 --json（否则 root 契约失效）
+    S11–S13 gate 默认投影（计数+Top-N 告警）、match 过滤、limit=0（R356 编排/token）
+    S14–S15 criteria_list/disposition_list 默认分页、query 过滤、统计不因分页丢失
     """
     ok = True
     root = Path.cwd()
@@ -513,6 +719,77 @@ def selftest():
            and str(root) in captured.get("args", [])
            and "--json" in captured.get("args", [])
            and "matrix" in (rr10 or {}))
+    # R356 编排/ token 利用自证：默认投影不拉全矩阵、match 真过滤、limit=0 真省；
+    # 两个清单默认分页但统计仍是全量（total/by_class 不因分页而变）。
+    fake_matrix = {"ok": True, "exit_code": 0, "root": str(root),
+                   "errors": [], "warnings": [
+                       "W1：alpha 超限观测", "W2：beta 其它", "W3：gamma 其它"],
+                   "observations": [], "waived": [], "closed": [], "skips": [],
+                   "matrix": []}
+    def fake_rich(script, args, run_root, timeout=900):
+        return 0, json.dumps(fake_matrix, ensure_ascii=False), ""
+    orig_cached = globals().get("_gate_cached")
+    globals()["_gate_cached"] = lambda _root: None
+    globals()["_run"] = fake_rich
+    try:
+        s_def = t_gate({}, root)
+        s_fil = t_gate({"match": "alpha"}, root)
+        s_zero = t_gate({"limit": 0}, root)
+    finally:
+        globals()["_run"] = orig_run
+        globals()["_gate_cached"] = orig_cached
+    c11 = ("matrix" not in s_def and s_def.get("n_warn") == 3
+           and len(s_def.get("warns_top") or []) == 3
+           and s_def.get("ok") is True)
+    c12 = (len(s_fil.get("warns_top") or []) == 1
+           and "alpha" in s_fil["warns_top"][0]
+           and s_fil.get("matched") == {"errs": 0, "warns": 1})
+    c13 = ("warns_top" not in s_zero and "errors_top" not in s_zero
+           and s_zero.get("n_warn") == 3)
+    cl_def = t_criteria_list({}, root)
+    cl_all = t_criteria_list({"limit": 500}, root)
+    cl_q = t_criteria_list({"query": "family"}, root)
+    c14 = (0 < cl_def.get("returned", 0) <= 40
+           and cl_def.get("total") == cl_all.get("total")
+           and cl_all.get("returned") == cl_all.get("total")
+           and cl_q.get("matched") == cl_q.get("returned")
+           and 0 < cl_q.get("matched", 0) < cl_all.get("total")
+           and all("family" in str(x.get("name", "")).lower() for x in cl_q["criteria"]))
+    dl_def = t_disposition_list({}, root)
+    c15 = (dl_def.get("returned", 0) <= 30
+           and dl_def.get("returned") == len(dl_def.get("entries") or [])
+           and dl_def.get("matched") == dl_def.get("total")
+           and sum((dl_def.get("by_class") or {}).values()) == dl_def.get("total"))
+    # S16 R357 增量：同源收据命中不启动子进程（_run 置为爆炸函数仍返回）；收据缺失回退。
+    fake_rec = {"source_hash": "0" * 64, "status": "PASS", "exit_code": 0,
+                "at": "2026-12-19 23:00:00", "n_err": 0, "n_warn": 2,
+                "errs": [], "warns": [{"k": "W1", "m": "alpha"}, {"k": "W2", "m": "beta"}]}
+    globals()["_gate_cached"] = lambda _root: fake_rec
+
+    def _boom(*_a, **_k):
+        raise AssertionError("cached hit must not spawn gate subprocess")
+    globals()["_run"] = _boom
+    try:
+        s_cache = t_gate({}, root)
+    finally:
+        globals()["_run"] = orig_run
+        globals()["_gate_cached"] = orig_cached
+    c16 = (s_cache.get("cached") is True and s_cache.get("ok") is True
+           and s_cache.get("n_warn") == 2 and len(s_cache.get("warns_top") or []) == 2
+           and s_cache.get("source_key") == "000000000000")
+    # S17 回包预算：超限列表自动截尾，保留统计，声明 budget_truncated，最终仍 ≤上限。
+    big = {"total": 1000, "returned": 1000, "entries": [{"x": "字" * 200}] * 200}
+    bounded = _bound_response(big)
+    c17 = (bounded.get("budget_truncated") is True
+           and len(json.dumps(bounded, ensure_ascii=False).encode("utf-8")) <= MAX_RESPONSE_BYTES
+           and bounded.get("total") == 1000 and bounded.get("returned") == len(bounded.get("entries") or [])
+           and 0 <= bounded.get("returned", -1) < 1000)
+    # S18 R358：infra 第二检索面——按 mech_role=infra 可检索非族成员，带治理产物指针。
+    infra_rows = t_criteria_list({"mech_role": "infra", "limit": 500}, root)
+    c18 = (infra_rows.get("matched", 0) > 0
+           and all(x.get("mech_role") == "infra" and x.get("infra_by")
+                   for x in infra_rows.get("criteria") or [])
+           and infra_rows.get("matched") == len(infra_rows.get("criteria") or []))
     for tag, v, why in (("S1", c1, "initialize 回协议版本"),
                         ("S2", c2, "tools/list 与实现同源"),
                         ("S3", c3, "未知工具 fail-closed"),
@@ -522,10 +799,19 @@ def selftest():
                         ("S7", c7, "欠账处置册读态自洽（分档合计＝total）"),
                         ("S8", c8, "未决裁定读态复用 rulings.pending"),
                         ("S9", c9, "JR 读态含螺旋三问与收敛判定"),
-                        ("S10", c10, "gate root 传 --state 且 json 传 --json")):
+                        ("S10", c10, "gate root 传 --state 且 json 传 --json"),
+                        ("S11", c11, "gate 默认投影：计数+Top-N 告警，不返回 matrix"),
+                        ("S12", c12, "gate match 真过滤（只留命中项）"),
+                        ("S13", c13, "gate limit=0 只要计数"),
+                        ("S14", c14, "criteria_list 默认分页 + query 过滤 + total 不丢"),
+                        ("S15", c15, "disposition_list 默认分页但统计为全量"),
+                        ("S16", c16, "gate 同源收据命中不启动子进程（增量复用）"),
+                        ("S17", c17, "任意工具回包超预算自动截尾并保留统计"),
+                        ("S18", c18, "infra 第二检索面：mech_role=infra 可按治理产物检索")):
         print("  %s %s %s" % ("PASS" if v else "FAIL", tag, why))
         ok = ok and bool(v)
-    checks = (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10)
+    checks = (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
+              c11, c12, c13, c14, c15, c16, c17, c18)
     passed = sum(1 for v in checks if v)
     n_checks = len(checks)
     print("自证：%s" % ("PASS（%d/%d）" % (passed, n_checks) if ok

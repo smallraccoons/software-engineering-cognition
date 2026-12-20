@@ -29,6 +29,13 @@
    "due": "2027-03-31",
    "why": "规模红线白名单 4 文件（XFAIL+进度条）——持续跟踪至拆完自动转正",
    "evidence": "archive/.scale-waivers.json"
+  },
+  "journey_l0": {
+   "class": "accept",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "why": "R349 收束：L0 23 轮无迹证（66,67,72,81,82,83,105,128,187,188,207,215,236,255,257,259,265,279,280,327,331,338,345）为编号空号/未落账——历史量不可判（R217），不造假回填；已核：这些号在 growth-ledger 正文仅 105/215/331 有旁提非条目，其余零；作为观测面 keep 观测，历史量真实缺口记录在旅程 outlook revisit",
+   "evidence": "archive/.journey-review.json#round_attestation.L0_list"
   }
  }
 }

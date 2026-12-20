@@ -1,42 +1,105 @@
 {
  "_derived": true,
  "why": "判据红形态的派生清单。守卫表达式即「什么输入会让它红」的机读形态。本文件不得手改：改判据 → 重扫；清单与源码不同源即失效。",
- "src_hash": "7f559c976c96d4c0",
- "n_criteria": 127,
- "n_forms": 302,
+ "src_hash": "e4e8911eb0bdaeda",
+ "n_criteria": 152,
+ "n_forms": 370,
  "criteria": {
   "check_a4_self_audit": {
    "file": "cognition_gate.py",
    "forms": [
     {
      "kind": "verdict",
-     "line": 4515,
+     "line": 5469,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 4520,
+     "line": 5474,
      "guard": "not a4"
     },
     {
      "kind": "cond",
-     "line": 4532,
+     "line": 5486,
      "guard": "a4.get('gate_consumer') != 'check_a4_self_audit'"
     },
     {
      "kind": "cond",
-     "line": 4549,
+     "line": 5503,
      "guard": "not ptr_ok"
     },
     {
      "kind": "cond",
-     "line": 4554,
+     "line": 5508,
      "guard": "neg_n < 3"
     },
     {
      "kind": "cond",
-     "line": 4558,
+     "line": 5512,
      "guard": "a4.get('state', '').startswith('formal') and (not a4.get('r2_signoff'))"
+    }
+   ],
+   "delegated": false
+  },
+  "check_absorption_audit": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4099,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4104,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4107,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_abstraction_lattice": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 3957,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 3962,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 3965,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_active_cognition_loop": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 3928,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 3933,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 3936,
+     "guard": "not ok_s"
     }
    ],
    "delegated": false
@@ -46,7 +109,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2767,
+     "line": 2947,
      "guard": "r['findings']"
     }
    ],
@@ -57,12 +120,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2732,
+     "line": 2912,
      "guard": "r['gaps']"
     },
     {
      "kind": "cond",
-     "line": 2735,
+     "line": 2915,
      "guard": "not total"
     }
    ],
@@ -73,17 +136,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3685,
+     "line": 4631,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3690,
+     "line": 4636,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3693,
+     "line": 4639,
      "guard": "not ok_s"
     }
    ],
@@ -94,37 +157,37 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4747,
+     "line": 5701,
      "guard": "'append-only' not in text"
     },
     {
      "kind": "cond",
-     "line": 4749,
+     "line": 5703,
      "guard": "not re.search('^##\\\\s*R1\\\\b', text, re.M)"
     },
     {
      "kind": "cond",
-     "line": 4754,
+     "line": 5708,
      "guard": "'MANUAL' not in text or '待人工确认' not in text"
     },
     {
      "kind": "cond",
-     "line": 4756,
+     "line": 5710,
      "guard": "'不能自主触发' not in text"
     },
     {
      "kind": "cond",
-     "line": 4758,
+     "line": 5712,
      "guard": "'何时可重新考虑' not in text"
     },
     {
      "kind": "cond",
-     "line": 4760,
+     "line": 5714,
      "guard": "'不自评满格' not in text"
     },
     {
      "kind": "cond",
-     "line": 4763,
+     "line": 5717,
      "guard": "_miss"
     }
    ],
@@ -135,7 +198,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1546,
+     "line": 1726,
      "guard": "nested"
     }
    ],
@@ -146,7 +209,7 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1332,
+     "line": 1512,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     }
    ],
@@ -157,17 +220,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 2377,
+     "line": 2557,
      "guard": "except OSError: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 2411,
+     "line": 2591,
      "guard": "v.get('level') in ('CRIT', 'EXCEEDED')"
     },
     {
      "kind": "cond",
-     "line": 2446,
+     "line": 2626,
      "guard": "not last.get('dry') and (last.get('reclaim_bytes') or 0) > 0"
     }
    ],
@@ -178,12 +241,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3206,
+     "line": 3377,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 3221,
+     "line": 3392,
      "guard": "pct > CAP_RATE_CRIT_PCT"
     }
    ],
@@ -194,7 +257,7 @@
    "forms": [
     {
      "kind": "nonempty",
-     "line": 4781,
+     "line": 5735,
      "guard": "for (idx, head) in enumerate(case_heads[:3], 1)"
     }
    ],
@@ -205,17 +268,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1136,
+     "line": 1316,
      "guard": "not r.get('ok') and r.get('why') and isinstance(r['why'], str)"
     },
     {
      "kind": "nonempty",
-     "line": 1138,
+     "line": 1318,
      "guard": "for f in r.get('fake') or []"
     },
     {
      "kind": "nonempty",
-     "line": 1140,
+     "line": 1320,
      "guard": "for w in r.get('open_waive') or []"
     }
    ],
@@ -226,17 +289,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1390,
+     "line": 1570,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 1398,
+     "line": 1578,
      "guard": "not p.get('ok')"
     },
     {
      "kind": "nonempty",
-     "line": 1399,
+     "line": 1579,
      "guard": "extend(p.get('why') or []) 非空即红"
     }
    ],
@@ -247,17 +310,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3641,
+     "line": 3812,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3646,
+     "line": 3817,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3649,
+     "line": 3820,
      "guard": "not ok_s"
     }
    ],
@@ -268,17 +331,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3707,
+     "line": 4653,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3712,
+     "line": 4658,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3715,
+     "line": 4661,
      "guard": "not ok_s"
     }
    ],
@@ -289,37 +352,37 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4376,
+     "line": 5330,
      "guard": "r['l1_bad']"
     },
     {
      "kind": "cond",
-     "line": 4379,
+     "line": 5333,
      "guard": "r['l2_term']"
     },
     {
      "kind": "cond",
-     "line": 4382,
+     "line": 5336,
      "guard": "r['l4_cross']"
     },
     {
      "kind": "cond",
-     "line": 4392,
+     "line": 5346,
      "guard": "r.get('l5_orphan')"
     },
     {
      "kind": "cond",
-     "line": 4403,
+     "line": 5357,
      "guard": "r.get('l5_one_sided')"
     },
     {
      "kind": "cond",
-     "line": 4412,
+     "line": 5366,
      "guard": "_sc.get('blind')"
     },
     {
      "kind": "cond",
-     "line": 4417,
+     "line": 5371,
      "guard": "_sc.get('source_bad')"
     }
    ],
@@ -330,17 +393,95 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3821,
+     "line": 4767,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3826,
+     "line": 4772,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3829,
+     "line": 4775,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_cognition_topology": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "cond",
+     "line": 4451,
+     "guard": "not cur_path.exists()"
+    },
+    {
+     "kind": "cond",
+     "line": 4459,
+     "guard": "cur_src != g.get('source_hash')"
+    },
+    {
+     "kind": "cond",
+     "line": 4469,
+     "guard": "n_x and n_contr < n_x"
+    },
+    {
+     "kind": "cond",
+     "line": 4496,
+     "guard": "_ratio < 0.5"
+    },
+    {
+     "kind": "cond",
+     "line": 4599,
+     "guard": "not _ok_s"
+    },
+    {
+     "kind": "verdict",
+     "line": 4601,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    }
+   ],
+   "delegated": false
+  },
+  "check_cognitive_bootstrap": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4041,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4046,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4049,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_cognitive_preflight": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 3898,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 3903,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 3906,
      "guard": "not ok_s"
     }
    ],
@@ -351,12 +492,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3376,
+     "line": 3547,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 3381,
+     "line": 3552,
      "guard": "rc != 0"
     }
    ],
@@ -367,18 +508,39 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2599,
+     "line": 2779,
      "guard": "catalog_required"
     },
     {
      "kind": "cond",
-     "line": 2609,
+     "line": 2789,
      "guard": "token not in sec"
     },
     {
      "kind": "cond",
-     "line": 2613,
+     "line": 2793,
      "guard": "am and (not any((cls in am.group(1) for cls in ATTRIBUTION_CLASSES)))"
+    }
+   ],
+   "delegated": false
+  },
+  "check_control_loop_lens": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4269,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4274,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4277,
+     "guard": "not ok_s"
     }
    ],
    "delegated": false
@@ -388,17 +550,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3918,
+     "line": 4864,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3923,
+     "line": 4869,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3926,
+     "line": 4872,
      "guard": "not ok_s"
     }
    ],
@@ -409,17 +571,85 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3616,
+     "line": 3787,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3621,
+     "line": 3792,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3624,
+     "line": 3795,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_crosscut_miner": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4214,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4219,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4222,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_curriculum_order": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": false
+  },
+  "check_decision_closure": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4127,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4132,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4135,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_deep_absorption": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4155,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4160,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4163,
      "guard": "not ok_s"
     }
    ],
@@ -435,13 +665,34 @@
    "forms": [
     {
      "kind": "comp",
-     "line": 3755,
+     "line": 4701,
      "guard": "bad = [ … for d in dims if not all((str(d.get(k) or '').strip() for k in need)) or not d.get('closure_ok') ]"
     },
     {
      "kind": "cond",
-     "line": 3757,
+     "line": 4703,
      "guard": "bad"
+    }
+   ],
+   "delegated": false
+  },
+  "check_dimension_reflow": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 3984,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 3989,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 3992,
+     "guard": "not ok_s"
     }
    ],
    "delegated": false
@@ -456,7 +707,7 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1202,
+     "line": 1382,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     }
    ],
@@ -467,7 +718,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4148,
+     "line": 5094,
      "guard": "_expired"
     }
    ],
@@ -478,7 +729,7 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1427,
+     "line": 1607,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     }
    ],
@@ -486,21 +737,15 @@
   },
   "check_family_cap": {
    "file": "cognition_gate.py",
-   "forms": [
-    {
-     "kind": "cond",
-     "line": 3134,
-     "guard": "n > FAMILY_CAP"
-    }
-   ],
-   "delegated": true
+   "forms": [],
+   "delegated": false
   },
   "check_family_exclusive": {
    "file": "cognition_gate.py",
    "forms": [
     {
      "kind": "cond",
-     "line": 3165,
+     "line": 3336,
      "guard": "len(fams) > 2"
     }
    ],
@@ -527,17 +772,38 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3843,
+     "line": 4789,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3848,
+     "line": 4794,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3851,
+     "line": 4797,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_flywheel": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4295,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4300,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4303,
      "guard": "not ok_s"
     }
    ],
@@ -548,45 +814,50 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2241,
+     "line": 2421,
      "guard": "not hook_path.is_file()"
     },
     {
      "kind": "verdict",
-     "line": 2256,
+     "line": 2436,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 2275,
+     "line": 2455,
      "guard": "level != exp"
     },
     {
      "kind": "cond",
-     "line": 2308,
+     "line": 2488,
      "guard": "got != Path(_sr).resolve()"
     },
     {
      "kind": "cond",
-     "line": 2318,
+     "line": 2498,
      "guard": "'return \"delta\"' in hsrc and 'effective_turns > 0' in hsrc"
     },
     {
      "kind": "cond",
-     "line": 2321,
+     "line": 2501,
      "guard": "'cognition-gaps.json' not in hsrc"
     },
     {
      "kind": "cond",
-     "line": 2323,
+     "line": 2503,
      "guard": "not probe_path.is_file()"
     },
     {
      "kind": "cond",
-     "line": 2331,
+     "line": 2511,
      "guard": "'paths.state_root' not in hsrc"
     }
    ],
+   "delegated": false
+  },
+  "check_garden_path": {
+   "file": "cognition_gate.py",
+   "forms": [],
    "delegated": false
   },
   "check_gate_sections": {
@@ -594,17 +865,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3962,
+     "line": 4908,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3967,
+     "line": 4913,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3970,
+     "line": 4916,
      "guard": "not ok_s"
     }
    ],
@@ -615,22 +886,22 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2039,
+     "line": 2219,
      "guard": "sec is None"
     },
     {
      "kind": "cond",
-     "line": 2047,
+     "line": 2227,
      "guard": "not (spec.get(key) or {}).get('name')"
     },
     {
      "kind": "cond",
-     "line": 2050,
+     "line": 2230,
      "guard": "ref28_text is None"
     },
     {
      "kind": "cond",
-     "line": 2061,
+     "line": 2241,
      "guard": "ref29_text is None"
     }
    ],
@@ -641,22 +912,22 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4995,
+     "line": 5949,
      "guard": "unreg"
     },
     {
      "kind": "cond",
-     "line": 5001,
+     "line": 5955,
      "guard": "idup"
     },
     {
      "kind": "cond",
-     "line": 5015,
+     "line": 5969,
      "guard": "igap"
     },
     {
      "kind": "cond",
-     "line": 5095,
+     "line": 6049,
      "guard": "_tax['self_ref']"
     }
    ],
@@ -667,7 +938,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1572,
+     "line": 1752,
      "guard": "IfExp：d['ok'] 假即红"
     }
    ],
@@ -678,12 +949,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2665,
+     "line": 2845,
      "guard": "loose"
     },
     {
      "kind": "cond",
-     "line": 2689,
+     "line": 2869,
      "guard": "not ok"
     }
    ],
@@ -694,22 +965,22 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4708,
+     "line": 5662,
      "guard": "def_mark not in text"
     },
     {
      "kind": "cond",
-     "line": 4710,
+     "line": 5664,
      "guard": "sec_mark not in text"
     },
     {
      "kind": "cond",
-     "line": 4714,
+     "line": 5668,
      "guard": "token not in text"
     },
     {
      "kind": "cond",
-     "line": 4718,
+     "line": 5672,
      "guard": "rm"
     }
    ],
@@ -720,8 +991,29 @@
    "forms": [
     {
      "kind": "nonempty",
-     "line": 2951,
+     "line": 3131,
      "guard": "for h in r.get('H1') or []"
+    }
+   ],
+   "delegated": false
+  },
+  "check_history_scope": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4373,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4378,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4381,
+     "guard": "not ok_s"
     }
    ],
    "delegated": false
@@ -731,7 +1023,7 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1446,
+     "line": 1626,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     }
    ],
@@ -742,12 +1034,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1473,
+     "line": 1653,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 1498,
+     "line": 1678,
      "guard": "extend(pe.get('errors') or []) 非空即红"
     }
    ],
@@ -758,17 +1050,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3940,
+     "line": 4886,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3945,
+     "line": 4891,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3948,
+     "line": 4894,
      "guard": "not ok_s"
     }
    ],
@@ -779,12 +1071,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3455,
+     "line": 3626,
      "guard": "miss"
     },
     {
      "kind": "cond",
-     "line": 3468,
+     "line": 3639,
      "guard": "new_miss"
     }
    ],
@@ -795,17 +1087,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3663,
+     "line": 3834,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3668,
+     "line": 3839,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3671,
+     "line": 3842,
      "guard": "not ok_s"
     }
    ],
@@ -816,38 +1108,59 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1923,
+     "line": 2103,
      "guard": "not heads"
     },
     {
      "kind": "cond",
-     "line": 1964,
+     "line": 2144,
      "guard": "token not in sec"
     },
     {
      "kind": "cond",
-     "line": 1990,
+     "line": 2170,
      "guard": "not has_head"
     },
     {
      "kind": "cond",
-     "line": 1992,
+     "line": 2172,
      "guard": "marks < 3"
     },
     {
      "kind": "cond",
-     "line": 1995,
+     "line": 2175,
      "guard": "'未收敛' not in sec"
     },
     {
      "kind": "cond",
-     "line": 1997,
+     "line": 2177,
      "guard": "'已归档，见' in sec"
     },
     {
      "kind": "cond",
-     "line": 2006,
+     "line": 2186,
      "guard": "audit_log_text"
+    }
+   ],
+   "delegated": false
+  },
+  "check_journey_review": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4400,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4405,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4408,
+     "guard": "not ok_s"
     }
    ],
    "delegated": false
@@ -894,17 +1207,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1089,
+     "line": 1269,
      "guard": "not r.get('readable')"
     },
     {
      "kind": "nonempty",
-     "line": 1094,
+     "line": 1274,
      "guard": "for d in r['dangling']"
     },
     {
      "kind": "nonempty",
-     "line": 1112,
+     "line": 1292,
      "guard": "for _ri in r.get('rejected') or []"
     }
    ],
@@ -915,12 +1228,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3535,
+     "line": 3706,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3540,
+     "line": 3711,
      "guard": "extend(r.get('errors') or []) 非空即红"
     }
    ],
@@ -931,12 +1244,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 5289,
+     "line": 6243,
      "guard": "ops.get('rejected', 0) > 0"
     },
     {
      "kind": "verdict",
-     "line": 5293,
+     "line": 6247,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     }
    ],
@@ -947,7 +1260,7 @@
    "forms": [
     {
      "kind": "comp",
-     "line": 2516,
+     "line": 2696,
      "guard": "extend([ … for e in _lh['errors'] ])"
     }
    ],
@@ -958,7 +1271,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4343,
+     "line": 5297,
      "guard": "r['missing']"
     }
    ],
@@ -969,17 +1282,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3330,
+     "line": 3501,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 3342,
+     "line": 3513,
      "guard": "rc != 0"
     },
     {
      "kind": "comp",
-     "line": 3343,
+     "line": 3514,
      "guard": "fails = [ … for l in out.splitlines() if l.strip().startswith('FAIL') ]"
     }
    ],
@@ -1000,7 +1313,7 @@
     },
     {
      "kind": "cond",
-     "line": 921,
+     "line": 930,
      "guard": "elif role == 'member'"
     }
    ],
@@ -1032,12 +1345,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4306,
+     "line": 5260,
      "guard": "miss_by"
     },
     {
      "kind": "cond",
-     "line": 4309,
+     "line": 5263,
      "guard": "bad_moves"
     }
    ],
@@ -1048,17 +1361,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3729,
+     "line": 4675,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3734,
+     "line": 4680,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3737,
+     "line": 4683,
      "guard": "not ok_s"
     }
    ],
@@ -1069,17 +1382,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3799,
+     "line": 4745,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3804,
+     "line": 4750,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3807,
+     "line": 4753,
      "guard": "not ok_s"
     }
    ],
@@ -1095,17 +1408,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1583,
+     "line": 1763,
      "guard": "key in found"
     },
     {
      "kind": "cond",
-     "line": 1589,
+     "line": 1769,
      "guard": "key not in found"
     },
     {
      "kind": "comp",
-     "line": 1621,
+     "line": 1801,
      "guard": "extend([ … for e in section_errors ])"
     }
    ],
@@ -1116,12 +1429,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1356,
+     "line": 1536,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 1364,
+     "line": 1544,
      "guard": "cached and cached.get('src_hash') != a['src_hash']"
     }
    ],
@@ -1130,6 +1443,27 @@
   "check_mu_nu": {
    "file": "cognition_gate.py",
    "forms": [],
+   "delegated": false
+  },
+  "check_multiround_ablation": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 3865,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 3870,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 3873,
+     "guard": "not ok_s"
+    }
+   ],
    "delegated": false
   },
   "check_naming_lint": {
@@ -1148,33 +1482,59 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1289,
+     "line": 1469,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 1300,
+     "line": 1480,
      "guard": "a['stale']"
     }
    ],
    "delegated": true
+  },
+  "check_npm_install_freshness": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 1094,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "cond",
+     "line": 1100,
+     "guard": "not scope"
+    },
+    {
+     "kind": "verdict",
+     "line": 1115,
+     "guard": "except OSError: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 1120,
+     "guard": "for prof in profiles"
+    }
+   ],
+   "delegated": false
   },
   "check_obs_disposition": {
    "file": "cognition_gate.py",
    "forms": [
     {
      "kind": "verdict",
-     "line": 4049,
+     "line": 4995,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 4054,
+     "line": 5000,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 4057,
+     "line": 5003,
      "guard": "not ok_s"
     }
    ],
@@ -1185,12 +1545,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3588,
+     "line": 3759,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 3593,
+     "line": 3764,
      "guard": "pend"
     }
    ],
@@ -1201,17 +1561,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3560,
+     "line": 3731,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3565,
+     "line": 3736,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3568,
+     "line": 3739,
      "guard": "not ok_s"
     }
    ],
@@ -1222,22 +1582,48 @@
    "forms": [],
    "delegated": false
   },
+  "check_perf_dimension": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4070,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4075,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4078,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_prerequisite": {
+   "file": "cognition_gate.py",
+   "forms": [],
+   "delegated": false
+  },
   "check_process_gates": {
    "file": "cognition_gate.py",
    "forms": [
     {
      "kind": "cond",
-     "line": 1707,
+     "line": 1887,
      "guard": "rep['source'] != 'spec'"
     },
     {
      "kind": "nonempty",
-     "line": 1708,
+     "line": 1888,
      "guard": "extend(rep['why'] or ['判据输入 undefined：spec 与正文均不可用']) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 1725,
+     "line": 1905,
      "guard": "not g"
     }
    ],
@@ -1248,13 +1634,34 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2084,
+     "line": 2264,
      "guard": "not m05_l1"
     },
     {
      "kind": "cond",
-     "line": 2086,
+     "line": 2266,
      "guard": "not m05_l2"
+    }
+   ],
+   "delegated": false
+  },
+  "check_recurrence_sop": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4011,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4016,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4019,
+     "guard": "not ok_s"
     }
    ],
    "delegated": false
@@ -1264,7 +1671,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1173,
+     "line": 1353,
      "guard": "elif r['verdict'] == 'fake'"
     }
    ],
@@ -1275,12 +1682,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 2554,
+     "line": 2734,
      "guard": "except OSError: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 2557,
+     "line": 2737,
      "guard": "total > REF_HARD_BYTES"
     }
    ],
@@ -1291,17 +1698,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3984,
+     "line": 4930,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3989,
+     "line": 4935,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3992,
+     "line": 4938,
      "guard": "not ok_s"
     }
    ],
@@ -1312,7 +1719,7 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 5152,
+     "line": 6106,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     }
    ],
@@ -1323,17 +1730,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4461,
+     "line": 5415,
      "guard": "isinstance(silent, dict)"
     },
     {
      "kind": "cond",
-     "line": 4470,
+     "line": 5424,
      "guard": "has_silent and has_ledger"
     },
     {
      "kind": "cond",
-     "line": 4472,
+     "line": 5426,
      "guard": "not has_silent and (not has_ledger)"
     }
    ],
@@ -1354,23 +1761,44 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1231,
+     "line": 1411,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 1236,
+     "line": 1416,
      "guard": "r.get('missing')"
     },
     {
      "kind": "comp",
-     "line": 1246,
+     "line": 1426,
      "guard": "errs = [ … for k in _expired ]"
     },
     {
      "kind": "nonempty",
-     "line": 1257,
+     "line": 1437,
      "guard": "for (rid, _obj, _exp) in _un.get('no_default') or []"
+    }
+   ],
+   "delegated": false
+  },
+  "check_say_do_alignment": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4241,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4246,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4249,
+     "guard": "not ok_s"
     }
    ],
    "delegated": false
@@ -1380,17 +1808,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 4006,
+     "line": 4952,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 4011,
+     "line": 4957,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 4014,
+     "line": 4960,
      "guard": "not ok_s"
     }
    ],
@@ -1401,17 +1829,17 @@
    "forms": [
     {
      "kind": "nonempty",
-     "line": 3266,
+     "line": 3437,
      "guard": "for (key, label) in (('ERROR', '射程自检'), ('RISK', '射程自检'))"
     },
     {
      "kind": "cond",
-     "line": 3287,
+     "line": 3458,
      "guard": "_rc_self != 0"
     },
     {
      "kind": "verdict",
-     "line": 3289,
+     "line": 3460,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     }
    ],
@@ -1443,17 +1871,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 3865,
+     "line": 4811,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "nonempty",
-     "line": 3870,
+     "line": 4816,
      "guard": "extend(e) 非空即红"
     },
     {
      "kind": "cond",
-     "line": 3873,
+     "line": 4819,
      "guard": "not ok_s"
     }
    ],
@@ -1464,7 +1892,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 3892,
+     "line": 4838,
      "guard": "missing"
     }
    ],
@@ -1475,12 +1903,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1799,
+     "line": 1979,
      "guard": "m5 is None"
     },
     {
      "kind": "cond",
-     "line": 1805,
+     "line": 1985,
      "guard": "m6 is None"
     }
    ],
@@ -1496,12 +1924,12 @@
    "forms": [
     {
      "kind": "nonempty",
-     "line": 3085,
+     "line": 3265,
      "guard": "for (n, ln, b) in failopen"
     },
     {
      "kind": "nonempty",
-     "line": 3088,
+     "line": 3268,
      "guard": "for (n, ln) in swallow"
     }
    ],
@@ -1512,17 +1940,17 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 1007,
+     "line": 1016,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 1014,
+     "line": 1023,
      "guard": "r.returncode == 2"
     },
     {
      "kind": "cond",
-     "line": 1017,
+     "line": 1026,
      "guard": "r.returncode != 0"
     }
    ],
@@ -1533,27 +1961,27 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1654,
+     "line": 1834,
      "guard": "not lp.is_file()"
     },
     {
      "kind": "verdict",
-     "line": 1664,
+     "line": 1844,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 1667,
+     "line": 1847,
      "guard": "not sinks"
     },
     {
      "kind": "cond",
-     "line": 1682,
+     "line": 1862,
      "guard": "not (cons.get('dest_grew') and cons.get('skill_shrank_eq') and cons.get('count_eq'))"
     },
     {
      "kind": "cond",
-     "line": 1686,
+     "line": 1866,
      "guard": "rec_n is not None and rec_n != n_sections"
     }
    ],
@@ -1585,7 +2013,7 @@
    "forms": [
     {
      "kind": "nonempty",
-     "line": 3412,
+     "line": 3583,
      "guard": "extend(r['errors']) 非空即红"
     }
    ],
@@ -1596,7 +2024,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 2829,
+     "line": 3009,
      "guard": "st"
     }
    ],
@@ -1607,57 +2035,57 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 4805,
+     "line": 5759,
      "guard": "except FileNotFoundError: fail-closed——判据不可执行即红"
     },
     {
      "kind": "verdict",
-     "line": 4808,
+     "line": 5762,
      "guard": "except ValueError/UnicodeDecodeError: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 4813,
+     "line": 5767,
      "guard": "'evaluation' not in valid_states or 'formal_l1' not in valid_states"
     },
     {
      "kind": "cond",
-     "line": 4817,
+     "line": 5771,
      "guard": "not objects"
     },
     {
      "kind": "cond",
-     "line": 4829,
+     "line": 5783,
      "guard": "oid in seen"
     },
     {
      "kind": "cond",
-     "line": 4833,
+     "line": 5787,
      "guard": "st not in valid_states"
     },
     {
      "kind": "cond",
-     "line": 4836,
+     "line": 5790,
      "guard": "st in ('formal_l1', 'formal_l2') and (not obj.get('gate_consumer'))"
     },
     {
      "kind": "cond",
-     "line": 4839,
+     "line": 5793,
      "guard": "st == 'evaluation'"
     },
     {
      "kind": "cond",
-     "line": 4847,
+     "line": 5801,
      "guard": "rel and (not (root / rel).exists())"
     },
     {
      "kind": "cond",
-     "line": 4856,
+     "line": 5810,
      "guard": "m and int(m.group(1)) >= 3"
     },
     {
      "kind": "cond",
-     "line": 4868,
+     "line": 5822,
      "guard": "ap"
     }
    ],
@@ -1668,28 +2096,49 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 1746,
+     "line": 1926,
      "guard": "not sa"
     },
     {
      "kind": "cond",
-     "line": 1752,
+     "line": 1932,
      "guard": "len(got) != need"
     },
     {
      "kind": "cond",
-     "line": 1755,
+     "line": 1935,
      "guard": "sa.get('terminal') != 'R2'"
     },
     {
      "kind": "cond",
-     "line": 1757,
+     "line": 1937,
      "guard": "not sa.get('self_grade_forbidden')"
     },
     {
      "kind": "cond",
-     "line": 1762,
+     "line": 1942,
      "guard": "not led"
+    }
+   ],
+   "delegated": false
+  },
+  "check_theory_lens": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4347,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4352,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4355,
+     "guard": "not ok_s"
     }
    ],
    "delegated": false
@@ -1699,12 +2148,49 @@
    "forms": [],
    "delegated": false
   },
+  "check_timeline": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4321,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4326,
+     "guard": "extend(e) 非空即红"
+    },
+    {
+     "kind": "cond",
+     "line": 4329,
+     "guard": "not ok_s"
+    }
+   ],
+   "delegated": false
+  },
+  "check_token_cost_governance": {
+   "file": "cognition_gate.py",
+   "forms": [
+    {
+     "kind": "verdict",
+     "line": 4426,
+     "guard": "except Exception: fail-closed——判据不可执行即红"
+    },
+    {
+     "kind": "nonempty",
+     "line": 4431,
+     "guard": "extend(e) 非空即红"
+    }
+   ],
+   "delegated": false
+  },
   "check_trajectory": {
    "file": "cognition_gate.py",
    "forms": [
     {
      "kind": "cond",
-     "line": 2894,
+     "line": 3074,
      "guard": "v == 'DIRTY'"
     }
    ],
@@ -1720,7 +2206,7 @@
    "forms": [
     {
      "kind": "nonempty",
-     "line": 1042,
+     "line": 1222,
      "guard": "for f in r.get('failed') or []"
     }
    ],
@@ -1731,7 +2217,7 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 4077,
+     "line": 5023,
      "guard": "_exp"
     }
    ],
@@ -1742,12 +2228,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 5677,
+     "line": 6633,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "cond",
-     "line": 5681,
+     "line": 6637,
      "guard": "_rc == 0"
     }
    ],
@@ -1922,12 +2408,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 191,
+     "line": 225,
      "guard": "miss"
     },
     {
      "kind": "verdict",
-     "line": 193,
+     "line": 227,
      "guard": "return (not issues), …：issues 非空即红"
     }
    ],
@@ -1938,12 +2424,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 212,
+     "line": 246,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "verdict",
-     "line": 215,
+     "line": 249,
      "guard": "return (not errs), …：errs 非空即红"
     }
    ],
@@ -1954,27 +2440,27 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 109,
+     "line": 143,
      "guard": "(kind, num) in dup"
     },
     {
      "kind": "cond",
-     "line": 115,
+     "line": 149,
      "guard": "num != nxt"
     },
     {
      "kind": "cond",
-     "line": 119,
+     "line": 153,
      "guard": "not auto_claim"
     },
     {
      "kind": "cond",
-     "line": 132,
+     "line": 166,
      "guard": "int(got) != int(num)"
     },
     {
      "kind": "verdict",
-     "line": 138,
+     "line": 172,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     }
    ],
@@ -2063,37 +2549,37 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 139,
+     "line": 140,
      "guard": "n_src >= 0 and n_proj != n_src"
     },
     {
      "kind": "cond",
-     "line": 157,
+     "line": 158,
      "guard": "leaked"
     },
     {
      "kind": "cond",
-     "line": 162,
+     "line": 163,
      "guard": "pre['rc'] != 2 or pre['err'] != 0"
     },
     {
      "kind": "cond",
-     "line": 167,
+     "line": 168,
      "guard": "rb.returncode != 0"
     },
     {
      "kind": "cond",
-     "line": 171,
-     "guard": "post['rc'] != 0 or post['err'] != 0"
+     "line": 180,
+     "guard": "post['rc'] not in (0, 1) or _real"
     },
     {
      "kind": "cond",
-     "line": 178,
+     "line": 187,
      "guard": "n_ptr and n_ok != n_ptr"
     },
     {
      "kind": "cond",
-     "line": 183,
+     "line": 192,
      "guard": "stale['rc'] == 0 or stale['err'] < 1"
     }
    ],
@@ -2104,17 +2590,17 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 309,
+     "line": 325,
      "guard": "hits"
     },
     {
      "kind": "cond",
-     "line": 325,
+     "line": 341,
      "guard": "d['rc'] != 0"
     },
     {
      "kind": "cond",
-     "line": 330,
+     "line": 346,
      "guard": "d['n_criteria_self'] != d['n_criteria_copy']"
     }
    ],

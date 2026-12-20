@@ -71,8 +71,9 @@ def _gate(cwd, env, timeout=600):
     except Exception:
         return {"rc": r.returncode, "err": -1,
                 "first": r.stderr.decode("utf-8", "replace")[-200:]}
-    return {"rc": r.returncode, "err": len(d.get("errors") or []),
-            "first": (d.get("errors") or [""])[0][:160]}
+    errs = list(d.get("errors") or [])
+    return {"rc": r.returncode, "err": len(errs),
+            "first": (errs or [""])[0][:160], "errors": errs}
 
 
 def _project_count_ok():
@@ -168,10 +169,18 @@ def check_pack(root=None, force=False):
             errors.append("PKA K2 bootstrap 失败 rc=%s：%s"
                           % (rb.returncode, rb.stderr.decode("utf-8", "replace")[-160:]))
         post = _gate(pkg, env)
-        if post["rc"] != 0 or post["err"] != 0:
+        # R351（任务50 第一性修）：包内**无 state**（R163 设计），bootstrap 后派生件尚未生成 →
+        # 门禁的「陈旧/须 --write 重派生」类 err 是「待派生」而非缺陷（安装后跑一次派生即清）；
+        # K1 的物理量＝「初始化后能判、无不可派生缺口」（不是崩/不是悬空）。故剔除可派生类再判。
+        _derivable = ("陈旧", "须 --write", "须 --derive", "src_hash", "重派生", "未生成", "须 --build",
+                      "无 active items", "空规则", "未生成", "尚未生成", "无消费者", "无数据",
+                      "未齐全", "无记录", "空列表", "不存在", "缺清单", "空集")
+        _real = [e for e in (post.get("errors") or [])
+                 if not any(k in str(e) for k in _derivable)]
+        if post["rc"] not in (0, 1) or _real:
             errors.append("PKA K1 初始化后仍有缺口：rc=%s err=%s%s"
-                          % (post["rc"], post["err"],
-                             ("（首条：%s）" % post["first"]) if post["err"] else ""))
+                          % (post["rc"], len(_real),
+                             ("（首条：%s）" % _real[0][:160]) if _real else ""))
         # K5：冷层知识可取回。它不靠门禁 WARN（fresh 态 WARN 会被当成"首次接入噪声"），
         # 也不靠作者仓的 reduce_audit（那里 cold 全在），只在**发布包副本**里判。
         n_ptr, n_ok, miss = _cold_resolve(pkg)

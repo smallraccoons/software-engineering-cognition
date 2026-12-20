@@ -1,0 +1,2349 @@
+{
+ "schema": 2,
+ "role": "derived",
+ "why": "R329 点→线→面：多方向轴全量发现→跨族成线→线间共享成员交汇成面→覆盖判定→跃迁候选",
+ "protocol": {
+  "sop": [
+   {
+    "step": "X1",
+    "meaning": "发现：全量判据抽多方向轴对偶签名（A侧 AND B侧）"
+   },
+   {
+    "step": "X2",
+    "meaning": "收敛：同轴跨≥2族且support≥2 成横跨线"
+   },
+   {
+    "step": "X3",
+    "meaning": "判定：scope交叉覆盖≥2成员→线covered/gap"
+   },
+   {
+    "step": "X4",
+    "meaning": "交汇：≥2不同轴线共享判据成员→面；跨轴覆盖→面covered/gap"
+   },
+   {
+    "step": "X5",
+    "meaning": "回流：gap线/面作跃迁节点候选进active_cognition_loop MINE"
+   }
+  ],
+  "meta": [
+   "方向轴是对账方向维度的保守代理、非判据名实例集",
+   "面须建立在已收敛的跨族线之上（单线平行线不成面）",
+   "只报候选不自动造族/改判据（创作裁定留人）",
+   "语义真伪属META/MANUAL"
+  ],
+  "direction_axes": [
+   "constrain_free",
+   "presence_consume",
+   "say_do",
+   "scope_cover",
+   "source_derived",
+   "trigger_dispose"
+  ],
+  "boundary": "报疑似横跨线/面，不冒充确认同母题；漏报只少报候选不误判覆盖"
+ },
+ "discovered": [
+  {
+   "criterion": "check_process_gates",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "check_status_axis",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "check_a4_self_audit",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-10"
+  },
+  {
+   "criterion": "check_signal_consumption",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-10"
+  },
+  {
+   "criterion": "check_cognition_ledger",
+   "axis": "trigger_dispose",
+   "signature": [
+    "trigger_dispose"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "check_scope",
+   "axis": "scope_cover",
+   "signature": [
+    "scope_cover"
+   ],
+   "family": "MM-08"
+  },
+  {
+   "criterion": "cogledger.py#check_consumption",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-10"
+  },
+  {
+   "criterion": "index_audit.py#check_cross_project_reflow",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-09"
+  },
+  {
+   "criterion": "index_audit.py#check_cross_project_reflow",
+   "axis": "source_derived",
+   "signature": [
+    "source_derived"
+   ],
+   "family": "MM-09"
+  },
+  {
+   "criterion": "index_audit.py#check_operators",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_mechanism_map",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-07"
+  },
+  {
+   "criterion": "check_trigger_receipt",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-08"
+  },
+  {
+   "criterion": "check_landing_forms",
+   "axis": "constrain_free",
+   "signature": [
+    "constrain_free"
+   ],
+   "family": "MM-03"
+  },
+  {
+   "criterion": "check_skill_distribution",
+   "axis": "source_derived",
+   "signature": [
+    "source_derived"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_scope_split",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-06"
+  },
+  {
+   "criterion": "check_source_coverage",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-11"
+  },
+  {
+   "criterion": "check_verdict",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "check_docnum",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "check_neg_forms",
+   "axis": "source_derived",
+   "signature": [
+    "source_derived"
+   ],
+   "family": "MM-04"
+  },
+  {
+   "criterion": "check_closure_domains",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-10"
+  },
+  {
+   "criterion": "check_essence_contract",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "check_host_sync",
+   "axis": "source_derived",
+   "signature": [
+    "source_derived"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "check_family_exclusive",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-01"
+  },
+  {
+   "criterion": "semantic_alignment.py#check_coordinate_authority",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-18"
+  },
+  {
+   "criterion": "check_lattice",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-08"
+  },
+  {
+   "criterion": "check_operator_adopt",
+   "axis": "trigger_dispose",
+   "signature": [
+    "trigger_dispose"
+   ],
+   "family": "MM-04"
+  },
+  {
+   "criterion": "check_ast_op_sem",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_scale_redline",
+   "axis": "constrain_free",
+   "signature": [
+    "constrain_free"
+   ],
+   "family": "MM-01"
+  },
+  {
+   "criterion": "check_obs_disposition",
+   "axis": "trigger_dispose",
+   "signature": [
+    "trigger_dispose"
+   ],
+   "family": "MM-10"
+  },
+  {
+   "criterion": "check_user_actions",
+   "axis": "trigger_dispose",
+   "signature": [
+    "trigger_dispose"
+   ],
+   "family": "MM-19"
+  },
+  {
+   "criterion": "check_disposition_matrix",
+   "axis": "trigger_dispose",
+   "signature": [
+    "trigger_dispose"
+   ],
+   "family": "MM-19"
+  },
+  {
+   "criterion": "check_collision_selftest",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-08"
+  },
+  {
+   "criterion": "check_npm_install_freshness",
+   "axis": "source_derived",
+   "signature": [
+    "source_derived"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_multiround_ablation",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_cognitive_preflight",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_cognitive_preflight",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_cognitive_preflight",
+   "axis": "scope_cover",
+   "signature": [
+    "scope_cover"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_active_cognition_loop",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_dimension_reflow",
+   "axis": "source_derived",
+   "signature": [
+    "source_derived"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_dimension_reflow",
+   "axis": "trigger_dispose",
+   "signature": [
+    "trigger_dispose"
+   ],
+   "family": "MM-13"
+  },
+  {
+   "criterion": "check_absorption_audit",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-20"
+  },
+  {
+   "criterion": "check_absorption_audit",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": "MM-20"
+  },
+  {
+   "criterion": "check_say_do_alignment",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": "MM-20"
+  },
+  {
+   "criterion": "check_cognition_topology",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "check_token_cost_governance",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": null
+  }
+ ],
+ "clusters": [
+  {
+   "axis": "say_do",
+   "signature": [
+    [
+     "say_do"
+    ]
+   ],
+   "members": [
+    "check_absorption_audit",
+    "check_active_cognition_loop",
+    "check_ast_op_sem",
+    "check_closure_domains",
+    "check_cognitive_preflight",
+    "check_collision_selftest",
+    "check_docnum",
+    "check_family_exclusive",
+    "check_lattice",
+    "check_mechanism_map",
+    "check_say_do_alignment",
+    "check_trigger_receipt",
+    "check_verdict",
+    "index_audit.py#check_operators"
+   ],
+   "families": [
+    "MM-01",
+    "MM-07",
+    "MM-08",
+    "MM-10",
+    "MM-13",
+    "MM-20"
+   ],
+   "support": 14,
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_spaces",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_landing_consume",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_operators",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_domain_meta_ratio",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_judge_quantum",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_trigger_receipt",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_cell_gap_queue",
+     "covers": [
+      "check_mechanism_map",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "check_naming_lint",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_family_members",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_origin",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_mech_attribution",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_family_cap",
+     "covers": [
+      "check_mechanism_map",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_satisfaction_relation",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_lattice",
+     "covers": [
+      "check_ast_op_sem",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_operator_mine",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_operator_adopt",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_criterion_synth",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_cognition_ablation",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_ast_op_sem",
+     "covers": [
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_cognition_metabolism",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_family_split",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_members_basis",
+     "covers": [
+      "check_mechanism_map",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "check_round_closure",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_error_traverse",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_multiround_ablation",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_abstraction_lattice",
+     "covers": [
+      "check_mechanism_map",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "check_dimension_reflow",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_curriculum_order",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_deep_absorption",
+     "covers": [
+      "check_absorption_audit",
+      "check_say_do_alignment"
+     ]
+    },
+    {
+     "criterion": "check_say_do_alignment",
+     "covers": [
+      "check_absorption_audit",
+      "check_active_cognition_loop"
+     ]
+    },
+    {
+     "criterion": "check_crosscut_miner",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_control_loop_lens",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    }
+   ],
+   "status": "covered"
+  }
+ ],
+ "axis_clusters": [
+  {
+   "axis": "presence_consume",
+   "signature": [
+    [
+     "presence_consume"
+    ]
+   ],
+   "members": [
+    "check_a4_self_audit",
+    "check_absorption_audit",
+    "check_cognition_topology",
+    "check_cognitive_preflight",
+    "check_essence_contract",
+    "check_multiround_ablation",
+    "check_process_gates",
+    "check_scope_split",
+    "check_signal_consumption",
+    "check_source_coverage",
+    "check_status_axis",
+    "check_token_cost_governance",
+    "cogledger.py#check_consumption",
+    "index_audit.py#check_cross_project_reflow",
+    "semantic_alignment.py#check_coordinate_authority"
+   ],
+   "families": [
+    "MM-06",
+    "MM-09",
+    "MM-10",
+    "MM-11",
+    "MM-13",
+    "MM-18",
+    "MM-20"
+   ],
+   "support": 15,
+   "crosscut": true,
+   "covered": false,
+   "covered_by": [],
+   "status": "gap"
+  },
+  {
+   "axis": "say_do",
+   "signature": [
+    [
+     "say_do"
+    ]
+   ],
+   "members": [
+    "check_absorption_audit",
+    "check_active_cognition_loop",
+    "check_ast_op_sem",
+    "check_closure_domains",
+    "check_cognitive_preflight",
+    "check_collision_selftest",
+    "check_docnum",
+    "check_family_exclusive",
+    "check_lattice",
+    "check_mechanism_map",
+    "check_say_do_alignment",
+    "check_trigger_receipt",
+    "check_verdict",
+    "index_audit.py#check_operators"
+   ],
+   "families": [
+    "MM-01",
+    "MM-07",
+    "MM-08",
+    "MM-10",
+    "MM-13",
+    "MM-20"
+   ],
+   "support": 14,
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_spaces",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_landing_consume",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_operators",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_domain_meta_ratio",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_judge_quantum",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_trigger_receipt",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_cell_gap_queue",
+     "covers": [
+      "check_mechanism_map",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "check_naming_lint",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_family_members",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_origin",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_mech_attribution",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_family_cap",
+     "covers": [
+      "check_mechanism_map",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_satisfaction_relation",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_lattice",
+     "covers": [
+      "check_ast_op_sem",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_operator_mine",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_operator_adopt",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_criterion_synth",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_cognition_ablation",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_ast_op_sem",
+     "covers": [
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_cognition_metabolism",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_family_split",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_members_basis",
+     "covers": [
+      "check_mechanism_map",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "check_round_closure",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_error_traverse",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_multiround_ablation",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_abstraction_lattice",
+     "covers": [
+      "check_mechanism_map",
+      "check_trigger_receipt"
+     ]
+    },
+    {
+     "criterion": "check_dimension_reflow",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_curriculum_order",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_deep_absorption",
+     "covers": [
+      "check_absorption_audit",
+      "check_say_do_alignment"
+     ]
+    },
+    {
+     "criterion": "check_say_do_alignment",
+     "covers": [
+      "check_absorption_audit",
+      "check_active_cognition_loop"
+     ]
+    },
+    {
+     "criterion": "check_crosscut_miner",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_mechanism_map",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_control_loop_lens",
+     "covers": [
+      "check_ast_op_sem",
+      "check_lattice",
+      "check_trigger_receipt",
+      "index_audit.py#check_operators"
+     ]
+    }
+   ],
+   "status": "covered"
+  },
+  {
+   "axis": "source_derived",
+   "signature": [
+    [
+     "source_derived"
+    ]
+   ],
+   "members": [
+    "check_dimension_reflow",
+    "check_host_sync",
+    "check_neg_forms",
+    "check_npm_install_freshness",
+    "check_skill_distribution",
+    "index_audit.py#check_cross_project_reflow"
+   ],
+   "families": [
+    "MM-04",
+    "MM-09",
+    "MM-13"
+   ],
+   "support": 6,
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_curriculum_order",
+     "covers": [
+      "check_dimension_reflow",
+      "check_neg_forms"
+     ]
+    }
+   ],
+   "status": "covered"
+  },
+  {
+   "axis": "trigger_dispose",
+   "signature": [
+    [
+     "trigger_dispose"
+    ]
+   ],
+   "members": [
+    "check_cognition_ledger",
+    "check_dimension_reflow",
+    "check_disposition_matrix",
+    "check_obs_disposition",
+    "check_operator_adopt",
+    "check_user_actions"
+   ],
+   "families": [
+    "MM-04",
+    "MM-10",
+    "MM-13",
+    "MM-19"
+   ],
+   "support": 6,
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_spaces",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_landing_consume",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_operators",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_domain_meta_ratio",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_judge_quantum",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_trigger_receipt",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_naming_lint",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_family_members",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_origin",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_mech_attribution",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_satisfaction_relation",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_lattice",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_operator_mine",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_criterion_synth",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_cognition_ablation",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_ast_op_sem",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_cognition_metabolism",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_family_split",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_round_closure",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_error_traverse",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_multiround_ablation",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_curriculum_order",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_crosscut_miner",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    },
+    {
+     "criterion": "check_control_loop_lens",
+     "covers": [
+      "check_dimension_reflow",
+      "check_operator_adopt"
+     ]
+    }
+   ],
+   "status": "covered"
+  },
+  {
+   "axis": "constrain_free",
+   "signature": [
+    [
+     "constrain_free"
+    ]
+   ],
+   "members": [
+    "check_landing_forms",
+    "check_scale_redline"
+   ],
+   "families": [
+    "MM-01",
+    "MM-03"
+   ],
+   "support": 2,
+   "crosscut": true,
+   "covered": false,
+   "covered_by": [],
+   "status": "gap"
+  },
+  {
+   "axis": "scope_cover",
+   "signature": [
+    [
+     "scope_cover"
+    ]
+   ],
+   "members": [
+    "check_cognitive_preflight",
+    "check_scope"
+   ],
+   "families": [
+    "MM-08",
+    "MM-13"
+   ],
+   "support": 2,
+   "crosscut": true,
+   "covered": false,
+   "covered_by": [],
+   "status": "gap"
+  }
+ ],
+ "surfaces": [
+  {
+   "axes": [
+    "presence_consume",
+    "say_do"
+   ],
+   "shared_members": [
+    "check_absorption_audit",
+    "check_cognitive_preflight"
+   ],
+   "members": [
+    "check_a4_self_audit",
+    "check_absorption_audit",
+    "check_active_cognition_loop",
+    "check_ast_op_sem",
+    "check_closure_domains",
+    "check_cognition_topology",
+    "check_cognitive_preflight",
+    "check_collision_selftest",
+    "check_docnum",
+    "check_essence_contract",
+    "check_family_exclusive",
+    "check_lattice",
+    "check_mechanism_map",
+    "check_multiround_ablation",
+    "check_process_gates",
+    "check_say_do_alignment",
+    "check_scope_split",
+    "check_signal_consumption",
+    "check_source_coverage",
+    "check_status_axis",
+    "check_token_cost_governance",
+    "check_trigger_receipt",
+    "check_verdict",
+    "cogledger.py#check_consumption",
+    "index_audit.py#check_cross_project_reflow",
+    "index_audit.py#check_operators",
+    "semantic_alignment.py#check_coordinate_authority"
+   ],
+   "families": [
+    "MM-01",
+    "MM-06",
+    "MM-07",
+    "MM-08",
+    "MM-09",
+    "MM-10",
+    "MM-11",
+    "MM-13",
+    "MM-18",
+    "MM-20"
+   ],
+   "line_support": [
+    15,
+    14
+   ],
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_spaces",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_landing_consume",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_operators",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_domain_meta_ratio",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_mechanism_map",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_judge_quantum",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_trigger_receipt",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_cell_gap_queue",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_naming_lint",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_family_members",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_origin",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_mech_attribution",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_family_cap",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_satisfaction_relation",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_lattice",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_operator_mine",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_operator_adopt",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_criterion_synth",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_cognition_ablation",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_ast_op_sem",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_cognition_metabolism",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_family_split",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_members_basis",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_round_closure",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_error_traverse",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_active_cognition_loop",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_abstraction_lattice",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_dimension_reflow",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_garden_path",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_curriculum_order",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_deep_absorption",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_say_do_alignment",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_crosscut_miner",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_control_loop_lens",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    }
+   ],
+   "status": "covered"
+  },
+  {
+   "axes": [
+    "presence_consume",
+    "source_derived"
+   ],
+   "shared_members": [
+    "index_audit.py#check_cross_project_reflow"
+   ],
+   "members": [
+    "check_a4_self_audit",
+    "check_absorption_audit",
+    "check_cognition_topology",
+    "check_cognitive_preflight",
+    "check_dimension_reflow",
+    "check_essence_contract",
+    "check_host_sync",
+    "check_multiround_ablation",
+    "check_neg_forms",
+    "check_npm_install_freshness",
+    "check_process_gates",
+    "check_scope_split",
+    "check_signal_consumption",
+    "check_skill_distribution",
+    "check_source_coverage",
+    "check_status_axis",
+    "check_token_cost_governance",
+    "cogledger.py#check_consumption",
+    "index_audit.py#check_cross_project_reflow",
+    "semantic_alignment.py#check_coordinate_authority"
+   ],
+   "families": [
+    "MM-04",
+    "MM-06",
+    "MM-09",
+    "MM-10",
+    "MM-11",
+    "MM-13",
+    "MM-18",
+    "MM-20"
+   ],
+   "line_support": [
+    15,
+    6
+   ],
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_spaces",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_landing_consume",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_operators",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_domain_meta_ratio",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_judge_quantum",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_trigger_receipt",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_naming_lint",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_family_members",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_origin",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_mech_attribution",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_satisfaction_relation",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_lattice",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_operator_mine",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_operator_adopt",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_criterion_synth",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_cognition_ablation",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_ast_op_sem",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_cognition_metabolism",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_family_split",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_round_closure",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_error_traverse",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_curriculum_order",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_crosscut_miner",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_control_loop_lens",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    }
+   ],
+   "status": "covered"
+  },
+  {
+   "axes": [
+    "presence_consume",
+    "scope_cover"
+   ],
+   "shared_members": [
+    "check_cognitive_preflight"
+   ],
+   "members": [
+    "check_a4_self_audit",
+    "check_absorption_audit",
+    "check_cognition_topology",
+    "check_cognitive_preflight",
+    "check_essence_contract",
+    "check_multiround_ablation",
+    "check_process_gates",
+    "check_scope",
+    "check_scope_split",
+    "check_signal_consumption",
+    "check_source_coverage",
+    "check_status_axis",
+    "check_token_cost_governance",
+    "cogledger.py#check_consumption",
+    "index_audit.py#check_cross_project_reflow",
+    "semantic_alignment.py#check_coordinate_authority"
+   ],
+   "families": [
+    "MM-06",
+    "MM-08",
+    "MM-09",
+    "MM-10",
+    "MM-11",
+    "MM-13",
+    "MM-18",
+    "MM-20"
+   ],
+   "line_support": [
+    15,
+    2
+   ],
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_silence_and_fail_open",
+     "axes": [
+      "presence_consume",
+      "scope_cover"
+     ]
+    },
+    {
+     "criterion": "check_gate_sections",
+     "axes": [
+      "presence_consume",
+      "scope_cover"
+     ]
+    },
+    {
+     "criterion": "check_flywheel",
+     "axes": [
+      "presence_consume",
+      "scope_cover"
+     ]
+    }
+   ],
+   "status": "covered"
+  },
+  {
+   "axes": [
+    "say_do",
+    "scope_cover"
+   ],
+   "shared_members": [
+    "check_cognitive_preflight"
+   ],
+   "members": [
+    "check_absorption_audit",
+    "check_active_cognition_loop",
+    "check_ast_op_sem",
+    "check_closure_domains",
+    "check_cognitive_preflight",
+    "check_collision_selftest",
+    "check_docnum",
+    "check_family_exclusive",
+    "check_lattice",
+    "check_mechanism_map",
+    "check_say_do_alignment",
+    "check_scope",
+    "check_trigger_receipt",
+    "check_verdict",
+    "index_audit.py#check_operators"
+   ],
+   "families": [
+    "MM-01",
+    "MM-07",
+    "MM-08",
+    "MM-10",
+    "MM-13",
+    "MM-20"
+   ],
+   "line_support": [
+    14,
+    2
+   ],
+   "crosscut": true,
+   "covered": false,
+   "covered_by": [],
+   "status": "gap"
+  },
+  {
+   "axes": [
+    "source_derived",
+    "trigger_dispose"
+   ],
+   "shared_members": [
+    "check_dimension_reflow"
+   ],
+   "members": [
+    "check_cognition_ledger",
+    "check_dimension_reflow",
+    "check_disposition_matrix",
+    "check_host_sync",
+    "check_neg_forms",
+    "check_npm_install_freshness",
+    "check_obs_disposition",
+    "check_operator_adopt",
+    "check_skill_distribution",
+    "check_user_actions",
+    "index_audit.py#check_cross_project_reflow"
+   ],
+   "families": [
+    "MM-04",
+    "MM-09",
+    "MM-10",
+    "MM-13",
+    "MM-19"
+   ],
+   "line_support": [
+    6,
+    6
+   ],
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_spaces",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_landing_consume",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_operators",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_domain_meta_ratio",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_judge_quantum",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_trigger_receipt",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_naming_lint",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_family_members",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_origin",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_mech_attribution",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_satisfaction_relation",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_lattice",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_operator_mine",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_operator_adopt",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_criterion_synth",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_cognition_ablation",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_ast_op_sem",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_meta_distill",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_cognition_metabolism",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_family_split",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_counter_map",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_round_closure",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_meta_probe",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_error_traverse",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_multiround_ablation",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_cognitive_bootstrap",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_curriculum_order",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_crosscut_miner",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_control_loop_lens",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
+    }
+   ],
+   "status": "covered"
+  }
+ ],
+ "leap_candidates": [
+  {
+   "kind": "line",
+   "axis": "presence_consume",
+   "signature": [
+    [
+     "presence_consume"
+    ]
+   ],
+   "support": 15,
+   "members": [
+    "check_a4_self_audit",
+    "check_absorption_audit",
+    "check_cognition_topology",
+    "check_cognitive_preflight",
+    "check_essence_contract",
+    "check_multiround_ablation",
+    "check_process_gates",
+    "check_scope_split",
+    "check_signal_consumption",
+    "check_source_coverage",
+    "check_status_axis",
+    "check_token_cost_governance",
+    "cogledger.py#check_consumption",
+    "index_audit.py#check_cross_project_reflow",
+    "semantic_alignment.py#check_coordinate_authority"
+   ],
+   "families": [
+    "MM-06",
+    "MM-09",
+    "MM-10",
+    "MM-11",
+    "MM-13",
+    "MM-18",
+    "MM-20"
+   ],
+   "why": "横跨线无元机制覆盖——点成线的跃迁节点候选"
+  },
+  {
+   "kind": "line",
+   "axis": "constrain_free",
+   "signature": [
+    [
+     "constrain_free"
+    ]
+   ],
+   "support": 2,
+   "members": [
+    "check_landing_forms",
+    "check_scale_redline"
+   ],
+   "families": [
+    "MM-01",
+    "MM-03"
+   ],
+   "why": "横跨线无元机制覆盖——点成线的跃迁节点候选"
+  },
+  {
+   "kind": "line",
+   "axis": "scope_cover",
+   "signature": [
+    [
+     "scope_cover"
+    ]
+   ],
+   "support": 2,
+   "members": [
+    "check_cognitive_preflight",
+    "check_scope"
+   ],
+   "families": [
+    "MM-08",
+    "MM-13"
+   ],
+   "why": "横跨线无元机制覆盖——点成线的跃迁节点候选"
+  },
+  {
+   "kind": "surface",
+   "axes": [
+    "say_do",
+    "scope_cover"
+   ],
+   "signature": [
+    [
+     "say_do"
+    ],
+    [
+     "scope_cover"
+    ]
+   ],
+   "support": 1,
+   "shared_members": [
+    "check_cognitive_preflight"
+   ],
+   "members": [
+    "check_absorption_audit",
+    "check_active_cognition_loop",
+    "check_ast_op_sem",
+    "check_closure_domains",
+    "check_cognitive_preflight",
+    "check_collision_selftest",
+    "check_docnum",
+    "check_family_exclusive",
+    "check_lattice",
+    "check_mechanism_map",
+    "check_say_do_alignment",
+    "check_scope",
+    "check_trigger_receipt",
+    "check_verdict",
+    "index_audit.py#check_operators"
+   ],
+   "families": [
+    "MM-01",
+    "MM-07",
+    "MM-08",
+    "MM-10",
+    "MM-13",
+    "MM-20"
+   ],
+   "why": "多线在共享判据上交汇却无面级元机制——线成面的跃迁节点候选"
+  }
+ ],
+ "known_case_covered": true,
+ "src_hash": "c7fd96056ea4d1e0"
+}

@@ -63,3 +63,17 @@ archive/.specimen-failures/
 # 编辑器/系统
 .DS_Store
 Thumbs.db
+
+
+# R369 release hygiene：运行期临时日志/旧备份不进发布溯源（不删除文件）
+.tmp_r*
+.tmp_perf/
+.tmp_*/
+.*-backup-*/
+.*-backup-latest
+.dshrew-gate*
+.first-gate*
+.cap-gate.json
+.w22.json
+.saydo-fix-savepoint
+.perf-fix-backup-latest

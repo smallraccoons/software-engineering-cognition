@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""family_split · 家族上限的「出口」：超限时给可复算的分流候选（R285）。
+"""family_split · 族内语义一致性复核候选（R285 出口；R356 彻底去数值上限）。
 
-## 第一性：上限有机制≠超限有出口
+## 第一性：族 Belonging 的物理量是「共享机理」，不是成员数
 
-`check_family_cap`（MM-01）是硬判据：单族成员 > FAMILY_CAP(12) → EXIT=1 判红。
-但**判红之后「成员该去哪」没有可复算的判定**——本轮实测：MM-09 涨到 13 条被判红，
-I（模型）手动把 3 条挪到别的族才消红。**挪得对不对？没人验。**
-这正是用户说的「认知黑洞」：超限 → 报红 → 人挪 → 无人核。
+R285 把「超限后的出口」做成可复算候选（少数 cell 成员 / 按格拆分建议）。
+R330/UA-01 只把判红降成 WARN，却保留了 FAMILY_CAP=12 与 overflow；作者侧仍按
+「MM-13 已满」把新判据推入 MM-19，MM-19 又涨到 13——限制换了一个族复发。
+R356 因此把数值上限从**两个产生层**同时撤掉：本文件与 cognition_gate.check_family_cap。
+族规模**不设上限、不报超限、不进 overflow**；大小只作分布观测。
 
-第一性：上限是**刹车**，不是**出口**。出口需要一个可复算的「分流候选」：
-  · 族内**少数 cell 成员**（与族 cell 不一致、占比<30%）→ 最可能「误入」的 → 移出候选
-  · 成员移出后**去哪**：按该成员 cell 找「该格多数族」→ 归族建议（可复算：cell 匹配）
-  · 或者该族**本来就该超 12**（横跨多个 cells）→ 拆分建议（按 cell 分子族）
-出口是候选（人保留最终否决——同 veto/auto 收束）；**判红后若无可复算出口=观测到黑洞**。
+可机检的语义信号（与数量无关）仍保留：
+  · 族内**少数 cell 成员**（与族声明 cell 不一致、占比<30%）→ 归属复核候选（不是判决）
+  · 成员跨多个 cell 且最大 cell 占比<50% → 拆分复核建议
+  · 候选带 evidence（成员名 + cell + 占比）；不自动改 members（人保留最终否决）
 
 ## 判据（可失败）
 
-  · 每个超限族必须有 ≥1 分流候选（少数 cell 成员或拆分建议）——否则超限=无出口（报 WARN）
-  · 候选带 evidence（成员名 + cell + 占比）
-  · 不自动改 members（人裁，保留否决）
+  · 清单陈旧（src_hash 不等于现行索引）→ ERROR
+  · 输出 schema 2：无 cap / overflow / over_cap 字段（去上限后不得换名复活）
+  · 语义复核候选不按计数触发；候选存在只报数，不判红、不告警
 
 用法：python family_split.py [--json] [--write] [--selftest]
 """
@@ -41,7 +41,8 @@ import paths as _P  # noqa: E402
 OUT_REL = "archive/.family-split.json"
 IDX = "archive/.criteria-index.json"
 MM = "archive/.mechanism-map.json"
-FAMILY_CAP = 12
+# R356：FAMILY_CAP 已撤除。族规模不是缺陷量；不得以任何数值上界参与归属/告警。
+SCHEMA = 2  # R356：无 cap/overflow/over_cap 的输出契约
 
 
 def _load(rel):
@@ -61,9 +62,10 @@ def build():
             c = tuple(idx.get(m, {}).get("cell") or [])
             if len(c) == 2:
                 cell_fam[c][e.get("family")] += 1
-    out = {"schema": 1, "role": "derived",
-           "why": "家族上限出口：超限族的可复算分流候选（少数 cell 成员→移出；按 cell 找主导族→归族）",
-           "cap": FAMILY_CAP, "families": [], "overflow": []}
+    out = {"schema": SCHEMA, "role": "derived",
+           "why": "族内语义一致性复核候选：少数 cell 成员/跨格拆分建议；"
+                  "无成员数上限（R356），不自动改 members",
+           "families": [], "review_candidates": []}
     for e in mm:
         mem = e.get("members") or []
         n = len(mem)
@@ -87,13 +89,15 @@ def build():
         top_cell, top_n = (cnt.most_common(1)[0] if cnt else ((), 0))
         split = (len(cnt) > 1 and top_n / max(1, n) < 0.50)
         fam = {"id": e.get("id"), "family": e.get("family"), "n": n,
-               "over_cap": n > FAMILY_CAP,
                "cells": [list(c) for c in cnt],
                "minority_candidates": minority,
                "split_suggested": split}
         out["families"].append(fam)
-        if n > FAMILY_CAP:
-            out["overflow"].append(e.get("family"))
+        # 语义复核候选与数量无关：小族也可能混格，大族也可能全部同机理。
+        if minority or split:
+            out["review_candidates"].append({
+                "id": e.get("id"), "family": e.get("family"), "n": n,
+                "minority": len(minority), "split_suggested": split})
     return out
 
 
@@ -130,20 +134,15 @@ def check(root=None):
         return errors, warnings, rows
     if cur.get("src_hash") != _src_hash():
         errors.append("家族分流清单陈旧：src_hash 不等于现行索引")
-    # 超限族必须可复算出口（有少数 cell 候选或拆分建议），否则=超限黑洞
-    for f in cur.get("families") or []:
-        if f.get("over_cap"):
-            has_exit = bool(f.get("minority_candidates")) or f.get("split_suggested")
-            if not has_exit:
-                warnings.append("家族超限无出口：%s（%d 条 > %d）且无可复算分流候选——认知黑洞"
-                                % (f.get("family"), f.get("n", 0), cur.get("cap", 12)))
-    n_ov = len(cur.get("overflow") or [])
-    n_mc = sum(len(f.get("minority_candidates") or []) for f in (cur.get("families") or []))
+    # R356：不再有「超限族」。只对结构性语义信号（混格/拆分）报数，不按成员数告警。
+    fams = cur.get("families") or []
+    n_mc = sum(len(f.get("minority_candidates") or []) for f in fams)
+    n_rc = sum(1 for f in fams if f.get("minority_candidates") or f.get("split_suggested"))
     rows.append({"item": "FS", "level": "体检位",
                  "doc": "通过" if not errors else "未通过",
-                 "guard": "ERROR（清单陈旧）；超限无出口报数",
-                 "note": "家族分流：超限族 %d；分流候选（少数 cell）%d；各族 minority 见 .family-split.json"
-                         % (n_ov, n_mc)})
+                 "guard": "ERROR（清单陈旧/自证失败）；语义复核候选只报数，无成员数上限",
+                 "note": "族语义复核：族 %d｜有候选族 %d｜少数 cell 候选 %d｜无上限（不按计数判红/告警）"
+                         % (len(fams), n_rc, n_mc)})
     return errors, warnings, rows
 
 
@@ -157,9 +156,21 @@ def selftest():
         rows.append((msg, bool(cond)))
 
     d = build()
+    rep(d.get("schema") == SCHEMA
+        and "cap" not in d and "overflow" not in d
+        and all("over_cap" not in f for f in d["families"]),
+        "输出契约无 cap/overflow/over_cap（数值上限不得换名复活）")
     rep(all("member" in m and "cell" in m for f in d["families"]
             for m in (f.get("minority_candidates") or [])),
-        "分流候选带 member+cell（可复算）")
+        "语义复核候选带 member+cell（可复算）")
+    # 负例：≥13 成员族不得产生任何按计数的超限判定/告警。
+    big = [f for f in d["families"] if f.get("n", 0) >= 13]
+    rep(all("over_cap" not in f and "limit" not in f and "overflow" not in f
+            for f in big),
+        "≥13 成员族仍无超限标记（%d 个实测大族）" % len(big))
+    e, w, _rows = check()
+    rep(not any("超限" in str(x) for x in (e + w)),
+        "check() 不再产出超限类错误/告警")
     return ok, rows
 
 
@@ -179,8 +190,9 @@ def main():
     if a.json:
         print(json.dumps(d, ensure_ascii=False, indent=1))
     else:
-        print("家族分流：超限族 %s；分流候选 %d"
-              % (d["overflow"], sum(len(f["minority_candidates"]) for f in d["families"])))
+        print("族语义复核：族 %d｜有候选族 %d｜少数 cell 候选 %d｜无成员数上限"
+              % (len(d["families"]), len(d.get("review_candidates") or []),
+                 sum(len(f["minority_candidates"]) for f in d["families"])))
     return 0
 
 

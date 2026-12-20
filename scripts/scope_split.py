@@ -115,7 +115,7 @@ def audit(root=".") -> dict:
                          % (rel_self, "parse 失败"))
             continue
         scanned += 1
-        for node in ast.walk(tree):
+        for node in _ai.walk(tree):  # R358：同一棵共享树的节点全集只遍历一次
             rel = _join_parts(node) if isinstance(node, ast.BinOp) else None
             if rel is None and isinstance(node, ast.Call):
                 rel = _join_call(node)

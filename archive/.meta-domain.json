@@ -47,9 +47,9 @@
   },
   "x-06dca756:1": {
    "name": "x-06dca756:1",
-   "n": 43,
+   "n": 48,
    "law_like": 0,
-   "lesson_like": 10
+   "lesson_like": 12
   },
   "x-8b8e93f0:1": {
    "name": "x-8b8e93f0:1",
@@ -62,6 +62,18 @@
    "n": 2,
    "law_like": 0,
    "lesson_like": 1
+  },
+  "cognition:1": {
+   "name": "cognition:1",
+   "n": 43,
+   "law_like": 0,
+   "lesson_like": 25
+  },
+  "x-ecfbcfff:1": {
+   "name": "x-ecfbcfff:1",
+   "n": 1,
+   "law_like": 0,
+   "lesson_like": 0
   }
  },
  "candidates": [
@@ -414,15 +426,72 @@
    "kind": "lesson_like",
    "id": "H-0708",
    "text": "结论演化被用户四次补充事实连续推翻（两次身份映射修正：所称第三方专家实为操盘当事人本人 / 文本编辑器=用户 / 群是改名非新建）。根因判定：不是信息少，是判据通道错配——用\"发言量/建群\"判\"谁操盘\"，正确一级判据是\"资源流向\"。"
+  },
+  {
+   "domain": "cognition:1",
+   "domain_name": "cognition:1",
+   "kind": "lesson_like",
+   "id": "H-0721",
+   "text": "*触发**：delivery 闸门返工——识别到「写入口不保证轮标题结构」已第 3 次复现（R137 段落分隔→G1 漏 ## R314→R314 标题补在条目后致块切分误报），依用户「多次错误第 2 次即提级 + 人做守夜人不是效率阻碍者」，不留给下一轮，本轮直接做写入口根因修复。"
+  },
+  {
+   "domain": "cognition:1",
+   "domain_name": "cognition:1",
+   "kind": "lesson_like",
+   "id": "H-0726",
+   "text": "执行教训：`specimens.py --run` 实测 >8 分钟，原 300s 超时导致半途无收据；执行器改为 900s 且逐动作落收据，rc=124 如实留痕；派生链 rescan 重跑后又使旧收据陈旧，须在派生收敛后重跑执行链。"
+  },
+  {
+   "domain": "cognition:1",
+   "domain_name": "cognition:1",
+   "kind": "lesson_like",
+   "id": "H-0727",
+   "text": "派生链多次迭代教训：新增判据/族成员/SELF_OUTPUTS 后，negderived / multiround_ablation / family_split / self_health 任一陈旧都会让 specimens 或 gate 报错；最终按“派生收敛 → ACL execute-all → self_he"
+  },
+  {
+   "domain": "cognition:1",
+   "domain_name": "cognition:1",
+   "kind": "lesson_like",
+   "id": "H-0729",
+   "text": "元SOP实际生效：①补签名历史接口（verdict.write只留warns）②PORT/PKA前缀按根因而非症状归一化归类、锚点指向真实判据不伪造名③决策basis空递归补+unresolved判红。复发项随裁定追加从14增至16（PORT隔离副本汇总项归并B类check_self_outputs），16项全附真实出"
+  },
+  {
+   "domain": "cognition:1",
+   "domain_name": "cognition:1",
+   "kind": "lesson_like",
+   "id": "H-0730",
+   "text": "取号 round-322；五类账 N-308/M-226/D-214/C-290/R-298 + JR-226。教训：negderived 参数是 --scan 非 --write(批量重扫用错参数致陈旧假象)；specimens --run 497s(8m17s)；误取N-309已释放。"
+  },
+  {
+   "domain": "cognition:1",
+   "domain_name": "cognition:1",
+   "kind": "lesson_like",
+   "id": "H-0732",
+   "text": "取号round-323；五类账 N-310/M-227/D-215/C-291/R-299 + JR-227。**N/M条目四类声明字段首次写全**（吸取R322漏填教训），cognitive_bootstrap 0err自证。CPF登记本轮RECALL/INTAKE声明0err。"
+  },
+  {
+   "domain": "cognition:1",
+   "domain_name": "cognition:1",
+   "kind": "lesson_like",
+   "id": "H-0734",
+   "text": "教训：CPF record(kind,spec)两参返回(d,err)，spec不含kind；delta须[{directive,before,after}]、矛盾a/b须directives索引整数+registered_as；ledger文本内半角引号会截断Python字符串须用中文「」。"
+  },
+  {
+   "domain": "cognition:1",
+   "domain_name": "cognition:1",
+   "kind": "lesson_like",
+   "id": "H-0739",
+   "text": "教训：寻址律 AD-1——CROSSCUT 候选 id 须内容寻址(sha256签名)非序号；execute-all 后 src_hash 涟漪需重跑派生但不改源码；\"犯错能回退\"是用户第一性红线，遇退化立即回退非空谈。"
   }
  ],
  "uniformity": {
-  "n_domains": 10,
-  "domains_with_candidates": 9,
+  "n_domains": 12,
+  "domains_with_candidates": 10,
   "missing": [
-   "bidding:1"
+   "bidding:1",
+   "x-ecfbcfff:1"
   ],
   "note": "有语料但无候选产出的域=元认知产出盲区（观测报数，不判红）"
  },
- "src_hash": "7a32d2da2083449a"
+ "src_hash": "74c1562c2d5c93b6"
 }

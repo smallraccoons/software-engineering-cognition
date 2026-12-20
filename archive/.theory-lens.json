@@ -1,0 +1,775 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "R348/R349 理论框架透镜：理论体系（X33 消融后 3 个独立理论：钱学森体系[2 投影面]/一般系统论/二阶控制论）的骨架×要素映射到认知网，看每要素有无判据承载",
+ "protocol": {
+  "frameworks": [
+   "qian_systems",
+   "general_system_theory",
+   "second_order_cybernetics"
+  ],
+  "elements_rule": [
+   "T1 框架≥2（同源多表述须先归并为一个 framework 的 views，X33）",
+   "T2 每框架要素≥3 且每要素有落点",
+   "T3 承载率可算、阈值 0.5（低于=WARN）",
+   "T4 selftest 负例"
+  ],
+  "boundary": "语义映射属 META/MANUAL（要素↔判据落点线索是人给的）；机器只判候选判据在 criteria-index 真存在且在 gate 被调用",
+  "sop": [
+   {
+    "step": "S1",
+    "name": "登记框架",
+    "how": "FRAMEWORKS 注册 source+views+elements；同源多表述先归并 views（X33）"
+   },
+   {
+    "step": "S2",
+    "name": "定落点",
+    "how": "每要素给 axis（横跨轴）或 criteria 线索（候选判据名）"
+   },
+   {
+    "step": "S3",
+    "name": "承载核验",
+    "how": "候选判据须在 criteria-index 真存在 + gate 真调用（AST Call）——机器判，不靠自报"
+   },
+   {
+    "step": "S4",
+    "name": "承载率",
+    "how": "carrier_rate = carried/total；<0.5 WARN 并报 gap（不造假）"
+   },
+   {
+    "step": "S5",
+    "name": "负例自证",
+    "how": "selftest：框架<2 / 要素<3 / 无落点 / X33 同源未归并 → 判红"
+   }
+  ]
+ },
+ "frameworks": [
+  {
+   "framework": "qian_systems",
+   "source": "钱学森系统科学体系（《工程控制论》1954 + 《系统工程》）",
+   "family_note": "同一体系的两个投影面（X33 消融归并）：工程控制论=控制回路视角 6 段；系统工程=系统属性视角 5 维。不再拆成两个独立框架。",
+   "views": [
+    {
+     "view": "engineering_cybernetics",
+     "source": "钱学森《工程控制论》(1954)",
+     "n_elements": 6,
+     "n_carried": 6,
+     "elements": [
+      {
+       "element": "observability",
+       "view": "engineering_cybernetics",
+       "means": "状态能否被看见",
+       "axis": "presence_consume",
+       "declared": [
+        "check_scope",
+        "check_coverage"
+       ],
+       "in_index": [
+        "check_scope"
+       ],
+       "carried": [
+        "check_scope"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "error_detection",
+       "view": "engineering_cybernetics",
+       "means": "期望↔实际之差",
+       "axis": "say_do",
+       "declared": [
+        "check_say_do_alignment"
+       ],
+       "in_index": [
+        "check_say_do_alignment"
+       ],
+       "carried": [
+        "check_say_do_alignment"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "actuation",
+       "view": "engineering_cybernetics",
+       "means": "施加补偿控制",
+       "axis": "trigger_dispose",
+       "declared": [
+        "check_user_actions",
+        "check_obs_disposition"
+       ],
+       "in_index": [
+        "check_user_actions",
+        "check_obs_disposition"
+       ],
+       "carried": [
+        "check_user_actions",
+        "check_obs_disposition"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "feedback_path",
+       "view": "engineering_cybernetics",
+       "means": "结果送回源",
+       "axis": "source_derived",
+       "declared": [
+        "check_generated_block",
+        "check_source_coverage"
+       ],
+       "in_index": [
+        "check_generated_block",
+        "check_source_coverage"
+       ],
+       "carried": [
+        "check_generated_block",
+        "check_source_coverage"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "coverage",
+       "view": "engineering_cybernetics",
+       "means": "控制射程覆盖域",
+       "axis": "scope_cover",
+       "declared": [
+        "check_scope_split",
+        "check_gate_sections"
+       ],
+       "in_index": [
+        "check_scope_split",
+        "check_gate_sections"
+       ],
+       "carried": [
+        "check_scope_split",
+        "check_gate_sections"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "gain_limit",
+       "view": "engineering_cybernetics",
+       "means": "增益约束防振荡",
+       "axis": "constrain_free",
+       "declared": [
+        "check_family_cap",
+        "check_capacity_rate"
+       ],
+       "in_index": [
+        "check_family_cap",
+        "check_capacity_rate"
+       ],
+       "carried": [
+        "check_family_cap",
+        "check_capacity_rate"
+       ],
+       "has_carrier": true
+      }
+     ]
+    },
+    {
+     "view": "systems_science",
+     "source": "钱学森《系统工程》/系统科学体系",
+     "n_elements": 5,
+     "n_carried": 5,
+     "elements": [
+      {
+       "element": "whole",
+       "view": "systems_science",
+       "means": "整体性：整体大于部分之和",
+       "axis": "",
+       "declared": [
+        "check_mechanism_map",
+        "check_family_members"
+       ],
+       "in_index": [
+        "check_mechanism_map",
+        "check_family_members"
+       ],
+       "carried": [
+        "check_mechanism_map",
+        "check_family_members"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "hierarchy",
+       "view": "systems_science",
+       "means": "层次性：分层组织",
+       "axis": "",
+       "declared": [
+        "check_scope_split",
+        "check_layer_ops_hard"
+       ],
+       "in_index": [
+        "check_scope_split",
+        "check_layer_ops_hard"
+       ],
+       "carried": [
+        "check_scope_split",
+        "check_layer_ops_hard"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "openness",
+       "view": "systems_science",
+       "means": "开放性：与外部交换",
+       "axis": "",
+       "declared": [
+        "check_host_sync",
+        "check_source_coverage"
+       ],
+       "in_index": [
+        "check_host_sync",
+        "check_source_coverage"
+       ],
+       "carried": [
+        "check_host_sync",
+        "check_source_coverage"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "feedback",
+       "view": "systems_science",
+       "means": "反馈性：闭环回路",
+       "axis": "source_derived",
+       "declared": [
+        "check_active_cognition_loop",
+        "check_say_do_alignment"
+       ],
+       "in_index": [
+        "check_active_cognition_loop",
+        "check_say_do_alignment"
+       ],
+       "carried": [
+        "check_active_cognition_loop",
+        "check_say_do_alignment"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "evolution",
+       "view": "systems_science",
+       "means": "演化性：代谢/演进",
+       "axis": "",
+       "declared": [
+        "check_cognition_metabolism",
+        "check_state"
+       ],
+       "in_index": [
+        "check_cognition_metabolism",
+        "check_state"
+       ],
+       "carried": [
+        "check_cognition_metabolism",
+        "check_state"
+       ],
+       "has_carrier": true
+      }
+     ]
+    }
+   ],
+   "n_views": 2,
+   "n_elements": 11,
+   "n_carried": 11,
+   "elements": [
+    {
+     "element": "observability",
+     "view": "engineering_cybernetics",
+     "means": "状态能否被看见",
+     "axis": "presence_consume",
+     "declared": [
+      "check_scope",
+      "check_coverage"
+     ],
+     "in_index": [
+      "check_scope"
+     ],
+     "carried": [
+      "check_scope"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "error_detection",
+     "view": "engineering_cybernetics",
+     "means": "期望↔实际之差",
+     "axis": "say_do",
+     "declared": [
+      "check_say_do_alignment"
+     ],
+     "in_index": [
+      "check_say_do_alignment"
+     ],
+     "carried": [
+      "check_say_do_alignment"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "actuation",
+     "view": "engineering_cybernetics",
+     "means": "施加补偿控制",
+     "axis": "trigger_dispose",
+     "declared": [
+      "check_user_actions",
+      "check_obs_disposition"
+     ],
+     "in_index": [
+      "check_user_actions",
+      "check_obs_disposition"
+     ],
+     "carried": [
+      "check_user_actions",
+      "check_obs_disposition"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "feedback_path",
+     "view": "engineering_cybernetics",
+     "means": "结果送回源",
+     "axis": "source_derived",
+     "declared": [
+      "check_generated_block",
+      "check_source_coverage"
+     ],
+     "in_index": [
+      "check_generated_block",
+      "check_source_coverage"
+     ],
+     "carried": [
+      "check_generated_block",
+      "check_source_coverage"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "coverage",
+     "view": "engineering_cybernetics",
+     "means": "控制射程覆盖域",
+     "axis": "scope_cover",
+     "declared": [
+      "check_scope_split",
+      "check_gate_sections"
+     ],
+     "in_index": [
+      "check_scope_split",
+      "check_gate_sections"
+     ],
+     "carried": [
+      "check_scope_split",
+      "check_gate_sections"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "gain_limit",
+     "view": "engineering_cybernetics",
+     "means": "增益约束防振荡",
+     "axis": "constrain_free",
+     "declared": [
+      "check_family_cap",
+      "check_capacity_rate"
+     ],
+     "in_index": [
+      "check_family_cap",
+      "check_capacity_rate"
+     ],
+     "carried": [
+      "check_family_cap",
+      "check_capacity_rate"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "whole",
+     "view": "systems_science",
+     "means": "整体性：整体大于部分之和",
+     "axis": "",
+     "declared": [
+      "check_mechanism_map",
+      "check_family_members"
+     ],
+     "in_index": [
+      "check_mechanism_map",
+      "check_family_members"
+     ],
+     "carried": [
+      "check_mechanism_map",
+      "check_family_members"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "hierarchy",
+     "view": "systems_science",
+     "means": "层次性：分层组织",
+     "axis": "",
+     "declared": [
+      "check_scope_split",
+      "check_layer_ops_hard"
+     ],
+     "in_index": [
+      "check_scope_split",
+      "check_layer_ops_hard"
+     ],
+     "carried": [
+      "check_scope_split",
+      "check_layer_ops_hard"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "openness",
+     "view": "systems_science",
+     "means": "开放性：与外部交换",
+     "axis": "",
+     "declared": [
+      "check_host_sync",
+      "check_source_coverage"
+     ],
+     "in_index": [
+      "check_host_sync",
+      "check_source_coverage"
+     ],
+     "carried": [
+      "check_host_sync",
+      "check_source_coverage"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "feedback",
+     "view": "systems_science",
+     "means": "反馈性：闭环回路",
+     "axis": "source_derived",
+     "declared": [
+      "check_active_cognition_loop",
+      "check_say_do_alignment"
+     ],
+     "in_index": [
+      "check_active_cognition_loop",
+      "check_say_do_alignment"
+     ],
+     "carried": [
+      "check_active_cognition_loop",
+      "check_say_do_alignment"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "evolution",
+     "view": "systems_science",
+     "means": "演化性：代谢/演进",
+     "axis": "",
+     "declared": [
+      "check_cognition_metabolism",
+      "check_state"
+     ],
+     "in_index": [
+      "check_cognition_metabolism",
+      "check_state"
+     ],
+     "carried": [
+      "check_cognition_metabolism",
+      "check_state"
+     ],
+     "has_carrier": true
+    }
+   ]
+  },
+  {
+   "framework": "general_system_theory",
+   "source": "Bertalanffy《一般系统论》（与钱学森体系不同学派/不同层次）",
+   "family_note": "",
+   "views": [
+    {
+     "view": "default",
+     "source": "Bertalanffy《一般系统论》（与钱学森体系不同学派/不同层次）",
+     "n_elements": 4,
+     "n_carried": 4,
+     "elements": [
+      {
+       "element": "whole_gt_parts",
+       "view": "default",
+       "means": "整体>部分之和",
+       "axis": "",
+       "declared": [
+        "check_mechanism_map"
+       ],
+       "in_index": [
+        "check_mechanism_map"
+       ],
+       "carried": [
+        "check_mechanism_map"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "negentropy",
+       "view": "default",
+       "means": "开放系统负熵",
+       "axis": "",
+       "declared": [
+        "check_cognition_metabolism"
+       ],
+       "in_index": [
+        "check_cognition_metabolism"
+       ],
+       "carried": [
+        "check_cognition_metabolism"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "homeostasis",
+       "view": "default",
+       "means": "稳态/反馈",
+       "axis": "source_derived",
+       "declared": [
+        "check_self_health",
+        "check_active_cognition_loop"
+       ],
+       "in_index": [
+        "check_self_health",
+        "check_active_cognition_loop"
+       ],
+       "carried": [
+        "check_self_health",
+        "check_active_cognition_loop"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "hierarchy",
+       "view": "default",
+       "means": "等级结构",
+       "axis": "",
+       "declared": [
+        "check_scope_split"
+       ],
+       "in_index": [
+        "check_scope_split"
+       ],
+       "carried": [
+        "check_scope_split"
+       ],
+       "has_carrier": true
+      }
+     ]
+    }
+   ],
+   "n_views": 1,
+   "n_elements": 4,
+   "n_carried": 4,
+   "elements": [
+    {
+     "element": "whole_gt_parts",
+     "view": "default",
+     "means": "整体>部分之和",
+     "axis": "",
+     "declared": [
+      "check_mechanism_map"
+     ],
+     "in_index": [
+      "check_mechanism_map"
+     ],
+     "carried": [
+      "check_mechanism_map"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "negentropy",
+     "view": "default",
+     "means": "开放系统负熵",
+     "axis": "",
+     "declared": [
+      "check_cognition_metabolism"
+     ],
+     "in_index": [
+      "check_cognition_metabolism"
+     ],
+     "carried": [
+      "check_cognition_metabolism"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "homeostasis",
+     "view": "default",
+     "means": "稳态/反馈",
+     "axis": "source_derived",
+     "declared": [
+      "check_self_health",
+      "check_active_cognition_loop"
+     ],
+     "in_index": [
+      "check_self_health",
+      "check_active_cognition_loop"
+     ],
+     "carried": [
+      "check_self_health",
+      "check_active_cognition_loop"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "hierarchy",
+     "view": "default",
+     "means": "等级结构",
+     "axis": "",
+     "declared": [
+      "check_scope_split"
+     ],
+     "in_index": [
+      "check_scope_split"
+     ],
+     "carried": [
+      "check_scope_split"
+     ],
+     "has_carrier": true
+    }
+   ]
+  },
+  {
+   "framework": "second_order_cybernetics",
+   "source": "二阶控制论（观察者的控制论）",
+   "family_note": "",
+   "views": [
+    {
+     "view": "default",
+     "source": "二阶控制论（观察者的控制论）",
+     "n_elements": 3,
+     "n_carried": 3,
+     "elements": [
+      {
+       "element": "self_reference",
+       "view": "default",
+       "means": "自指（判据审自己）",
+       "axis": "",
+       "declared": [
+        "check_self_health",
+        "check_judge_quantum"
+       ],
+       "in_index": [
+        "check_self_health",
+        "check_judge_quantum"
+       ],
+       "carried": [
+        "check_self_health",
+        "check_judge_quantum"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "observer_bias",
+       "view": "default",
+       "means": "观察者偏差",
+       "axis": "",
+       "declared": [
+        "check_meta_probe",
+        "check_role_guard"
+       ],
+       "in_index": [
+        "check_meta_probe",
+        "check_role_guard"
+       ],
+       "carried": [
+        "check_meta_probe",
+        "check_role_guard"
+       ],
+       "has_carrier": true
+      },
+      {
+       "element": "self_organization",
+       "view": "default",
+       "means": "自组织",
+       "axis": "",
+       "declared": [
+        "check_cognition_metabolism",
+        "check_meta_survey"
+       ],
+       "in_index": [
+        "check_cognition_metabolism"
+       ],
+       "carried": [
+        "check_cognition_metabolism"
+       ],
+       "has_carrier": true
+      }
+     ]
+    }
+   ],
+   "n_views": 1,
+   "n_elements": 3,
+   "n_carried": 3,
+   "elements": [
+    {
+     "element": "self_reference",
+     "view": "default",
+     "means": "自指（判据审自己）",
+     "axis": "",
+     "declared": [
+      "check_self_health",
+      "check_judge_quantum"
+     ],
+     "in_index": [
+      "check_self_health",
+      "check_judge_quantum"
+     ],
+     "carried": [
+      "check_self_health",
+      "check_judge_quantum"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "observer_bias",
+     "view": "default",
+     "means": "观察者偏差",
+     "axis": "",
+     "declared": [
+      "check_meta_probe",
+      "check_role_guard"
+     ],
+     "in_index": [
+      "check_meta_probe",
+      "check_role_guard"
+     ],
+     "carried": [
+      "check_meta_probe",
+      "check_role_guard"
+     ],
+     "has_carrier": true
+    },
+    {
+     "element": "self_organization",
+     "view": "default",
+     "means": "自组织",
+     "axis": "",
+     "declared": [
+      "check_cognition_metabolism",
+      "check_meta_survey"
+     ],
+     "in_index": [
+      "check_cognition_metabolism"
+     ],
+     "carried": [
+      "check_cognition_metabolism"
+     ],
+     "has_carrier": true
+    }
+   ]
+  }
+ ],
+ "n_frameworks": 3,
+ "n_views": 4,
+ "n_elements": 18,
+ "n_carried": 18,
+ "carrier_rate": 1.0,
+ "src_hash": "afab82bea9ab2d0a",
+ "at": "2026-12-20 09:48:23"
+}

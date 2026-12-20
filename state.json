@@ -1,7 +1,7 @@
 {
  "schema": "cognition-state-v1",
- "generated": "2026-12-17",
- "round": "R311",
+ "generated": "2026-12-20",
+ "round": "R368",
  "note": "机器可读的认知对象状态快照。权威源是 references/growth-ledger.md 候选计数行与 archive/ 冷存五类登记；本文件是状态投影，不一致时 gate 必须判红（M-05 复述回权威源）。R29 落用户四项 R2 裁定：X15 采B方消融、§一.4无有效复用、A4评估态内复判、A6/A7签字转正L2。R41 增补：用户裁定 candidate→evaluation 三轮有效实践自动晋级（policy.auto_promotion_R41 + transition ACTIVE_R41），evaluation→formal 的 R301+R2 人工终判不变。",
  "states": {
   "candidate": "候选·观察（计数<3 或触发条件未满足）",

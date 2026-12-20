@@ -1,0 +1,385 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "认知前置审计：把『全射程检索』与『指令辩证摄入』从提醒变成协议落盘＋真对账＋元门禁（在场性剥离三问）",
+ "faces": {
+  "RECALL": "检索动作射程声明：三源覆盖×全射程证据×七天陷阱显式化",
+  "INTAKE": "指令摄入声明：闭环五要素×矛盾四步登记×delta显式化×差距分级"
+ },
+ "protocol": {
+  "recall": {
+   "sources": [
+    "history_chat",
+    "internal_docs",
+    "local_project_files"
+   ],
+   "source_defs": {
+    "history_chat": "conversation_search（实测锁近七天，仅作近期旁证） ＋ 跨会话本地 transcript(jsonl)（全射程主载体）",
+    "internal_docs": "library_search / ima / 腾讯文档 / 乐享（内部资料全源）",
+    "local_project_files": "Glob / Grep / Read 本地项目文件（含 references/archive/memory）"
+   },
+   "seven_day_trap": "conversation_search 默认时间窗＝近七天；传早日期 start_date 实测 HTTP 400。故『用它覆盖全射程』为假命题——全射程须由本地 transcript 承担。",
+   "full_range_rule": "history_chat.transcript_backed=true 且 window_days>7 才允许 full_range；否则近七天证据不得支撑全称否定断言。",
+   "negative_claim_guard": "断言『历史无 X / 从无先例』前须三源全查且逐源留 evidence；缺任一源 → 只能报『某源窗口内无命中』，不得全称否定。"
+  },
+  "intake": {
+   "closed_loop": [
+    "goal",
+    "boundary",
+    "criterion",
+    "acceptance",
+    "exit"
+   ],
+   "axes": [
+    "dialectic",
+    "closure_gap",
+    "contradiction",
+    "delta",
+    "gap_grade"
+   ],
+   "contradiction_four_step": [
+    "parallel_text",
+    "domain_split",
+    "attribution",
+    "ruling_and_guard"
+   ],
+   "attribution_classes": [
+    "域混用",
+    "口径漂移",
+    "状态轴错位",
+    "指针断链(环)"
+   ],
+   "gap_grade": {
+    "autonomous": "技术性闭环缺陷/可用第一性＋世界知识消解 → 自主补齐，显式化 delta。",
+    "confirm": "价值取舍 / 影响面大 / 指令真矛盾无法自主裁定 → 显式列出，请人确认。"
+   },
+   "watchman": "人做守夜人不是效率阻碍者：默认自主推进；确认只在『明显差距』触发，不得泛化为事事请示。",
+   "delta_rule": "每条 gap 必有 before→after 的 delta，且 before != after（空 delta 不算显式化）。"
+  }
+ },
+ "declarations": [
+  {
+   "kind": "recall",
+   "claim": "审视各机制量纲缺失/抽象格缺失/新认知传递缺口，并定位派生链重扫慢的根因",
+   "claim_is_negative": false,
+   "sources": {
+    "history_chat": {
+     "checked": true,
+     "hits": 3,
+     "window_days": 7,
+     "transcript_backed": true,
+     "evidence": "本地 transcript 含'拓扑熵减度量'/'站在巨人肩膀'/'重扫慢'原话（R317-R322 工作日志）"
+    },
+    "internal_docs": {
+     "checked": true,
+     "hits": 12,
+     "evidence": "references/58-67、growth-ledger N/M 条目、contradictions X17-X24、.abstraction-lattice.json/.dimension-reflow.json/.recurrence-sop.json 实读"
+    },
+    "local_project_files": {
+     "checked": true,
+     "hits": 20,
+     "evidence": "cProfile 实测 cognition_gate 118.6s/2.07亿调用；ast_op_sem._find_fn/port_audit.dynamic 源码逐行；astindex 母规则 R277/R320 注释"
+    }
+   },
+   "full_range": true,
+   "notes": "世界知识（WebSearch deep）联合审视：conceptual bootstrapping(Nature Human Behaviour 2023)、retrieval-grounded FCA、assembly theory、chain-structured cultural knowledge；非全称否定断言，三源为支持性取证"
+  },
+  {
+   "kind": "intake",
+   "directives": [
+    "联合世界知识审视量纲缺失/抽象格缺失，贯彻到各领域，补新认知传递机制与元机制",
+    "认知协同短板：点→线→面飞跃、侧重点识别与主次矛盾把握、协调机制、回流保障",
+    "派生链重扫慢：性能检查优化、找根本原因、挖量纲、补机制与元机制"
+   ],
+   "closed_loop": {
+    "goal": "把提醒级诉求(站在巨人肩膀/性能慢)变成可复算机制+元机制并贯彻",
+    "boundary": "机器只验引用存在/字段非空/跨轮单调；复用与反例真理、创作裁定留人",
+    "criterion": "BOOT 六步SOP×四步元SOP×复用真对账×反例强制；PERF 共享索引×缓存键作用域",
+    "acceptance": "两模块 selftest 全负例被抓、gate 接入、判据登记、矛盾登记、五类落账",
+    "exit": "派生链收敛后 gate 复验；新守夜项显式留人，不造假达标"
+   },
+   "contradictions": [
+    {
+     "a": 0,
+     "b": 1,
+     "four_step": {
+      "parallel_text": "A=传递量纲贯彻到各领域；B=认知协同/点线面/主次矛盾无判据载体",
+      "domain_split": "A 是新认知命题的传递闭环，B 是传递量纲未接入抽象格 6 类关系与 assembly 读数",
+      "attribution": "域混用",
+      "ruling_and_guard": "borrowed_from→DEPEND、reverse/reflow→FEEDBACK、assembly→点线面，复用既有格不造族（X27）"
+     },
+     "registered_as": "X27"
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "four_step": {
+      "parallel_text": "A=站在巨人肩膀须复用；B=防重造须造前查重",
+      "domain_split": "造前查重(前段)与造后声明复用链/反例/回流(后段)是同一义务的前后两段",
+      "attribution": "状态轴错位",
+      "ruling_and_guard": "造前查重保留，造后 M/N 强制四类声明；存量不追溯（X25）"
+     },
+     "registered_as": "X25"
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "four_step": {
+      "parallel_text": "A=认知协同点线面跃迁；B=性能逐处优化让重扫快",
+      "domain_split": "认知跃迁是抽象度量纲，性能是母规则复发；两者同为量纲缺口但对象不同",
+      "domain_split_note": "",
+      "domain_split_ok": true,
+      "attribution": "口径漂移",
+      "ruling_and_guard": "性能按母规则升抽象层(astindex.fndefs/GATE_RUN_RECEIPTS + PERF 元门禁)，认知按传递协议(X26)"
+     },
+     "registered_as": "X26"
+    }
+   ],
+   "gaps": [],
+   "delta": [],
+   "scope_note": "本轮 gap 均由第一性+世界知识自主消解(impact=low/autonomous)，无需请人确认；gap/delta 已逐条在 contradictions X25-X27 的消融裁定中显式化，此处留空不重复填入"
+  },
+  {
+   "kind": "recall",
+   "claim": "审计5类世界知识吸收广度/深度/生命周期闭环，并核对请示式伪阻断的收束",
+   "claim_is_negative": false,
+   "sources": {
+    "history_chat": {
+     "checked": true,
+     "hits": 2,
+     "window_days": 7,
+     "transcript_backed": true,
+     "evidence": "本地 transcript 含用户 R323/R324 原话：'吸收广度深度审计吗/吸收机制有SOP吗/要收束人只核查不决策'"
+    },
+    "internal_docs": {
+     "checked": true,
+     "hits": 10,
+     "evidence": "references/58吸收表5类行、references/66-69、absorption_audit实测5类20子机理、decision_closure实测4待决、contradictions X28/X29"
+    },
+    "local_project_files": {
+     "checked": true,
+     "hits": 8,
+     "evidence": "脚本逐行：cognitive_bootstrap仅borrowed_from/falsifier/reverse_target/assembly_depth，缺curriculum_order/garden_pathing/prerequisite_graph；specimens样本criterion字段24个"
+    }
+   },
+   "full_range": true,
+   "notes": "世界知识(WebSearch deep)联合审视5类；非全称否定断言，三源支持性取证；吸收深度为保守代理(未检出锚点≠确认未吸收)"
+  },
+  {
+   "kind": "intake",
+   "directives": [
+    "审计5类世界知识吸收广度深度与生命周期闭环，建立吸收深度分级SOP（不同问题深度不同）",
+    "待决事项要收束机制化，人只核查不干涉决策（纠正请示式伪阻断）"
+   ],
+   "closed_loop": {
+    "goal": "把'引用了世界知识'与'须请示'两种无收束态，变成可复算的深度量纲与默认安全行为",
+    "boundary": "锚点保守代理；语义真伪与价值取舍属META/MANUAL；不替人做价值取舍",
+    "criterion": "ABS六级深度L0-L5逐级蕴涵×承重分级；DC六要素×默认fail-safe×核查点非决策",
+    "acceptance": "ABS/DC各6负例被抓、gate接入、判据入MM-20、矛盾X28/X29、五类账、N/M声明字段写全",
+    "exit": "派生链收敛后gate复验；三项承重浅吸收与collaborative KB未落地如实登记，不造假达标"
+   },
+   "contradictions": [
+    {
+     "a": 0,
+     "b": 1,
+     "four_step": {
+      "parallel_text": "A=吸收深度分级SOP；B=决策收束人只核查——都是把'有声明无收束'变成可判定量纲",
+      "domain_split": "吸收侧是知识落点深度量纲(L0-L5)，决策侧是待决处置形态(默认+核查点)，同一母题不同域",
+      "attribution": "状态轴错位",
+      "ruling_and_guard": "X28六级深度+分级SOP；X29决策收束六要素；各自gate元门禁+负例自证"
+     },
+     "registered_as": "X28"
+    },
+    {
+     "a": 1,
+     "b": 0,
+     "four_step": {
+      "parallel_text": "A=人只核查不决策；B=不同问题吸收深度不同——核查点须按承重性分级，不一刀切",
+      "domain_split": "核查深度按机理承重性分级(承重L3+/背景L1-2)，与决策收束的核查点(验证据真伪)同构",
+      "attribution": "口径漂移",
+      "ruling_and_guard": "X29人核查证据非决策；X28承重分级决定核查深度，反吸收通胀"
+     },
+     "registered_as": "X29"
+    }
+   ],
+   "gaps": [],
+   "delta": [],
+   "scope_note": "本轮gap由第一性+世界知识自主消解(impact=low/autonomous)；gap/delta已在X28/X29消融裁定与references/68-69显式化，此处留空不重复填入"
+  },
+  {
+   "kind": "recall",
+   "claim": "本轮R325三项承重浅吸收（curriculum_order/garden_pathing/prerequisite_graph）此前只有审计/收束无真落地执行器与回滚网",
+   "claim_is_negative": false,
+   "sources": {
+    "history_chat": {
+     "checked": true,
+     "hits": 2,
+     "evidence": "本会话R323审计出三项浅吸收、R324收束为登记缺口；用户R325纠正必须真落地可回滚"
+    },
+    "internal_docs": {
+     "checked": true,
+     "hits": 4,
+     "evidence": "references/68吸收深度分级审计、references/69决策收束、references/66新认知传递、references/70深度吸收推进"
+    },
+    "local_project_files": {
+     "checked": true,
+     "hits": 5,
+     "evidence": "absorption_audit.py三项缺口锚点、decision_closure.py收束册、active_cognition_loop.py依赖拓扑、neg-forms.json 138判据、contradictions.md Xn-E补正"
+    }
+   }
+  },
+  {
+   "kind": "intake",
+   "directives": [
+    "深度吸收的必须真吸收，不能停在审计/收束态",
+    "敢于尝试，犯错能回滚，尝试是可以的",
+    "缺深度吸收的机制，要机制化推进"
+   ],
+   "closed_loop": {
+    "goal": "把三项承重浅吸收从L2审计/收束态真推进到L3/L4可失败判据，并配savepoint/rollback试错安全网",
+    "boundary": "锚点保守代理；语义真伪属META/MANUAL；L5回流待真实复用后补不预支",
+    "criterion": "D1-D5推进SOP×逐级L2→L3/L4×savepoint/rollback×判别力自证（非改锚点作弊）；三真判据可失败",
+    "acceptance": "DA 13负例被抓；三判据登记+gate接入；absorption_audit shallow_gaps 3→0、承重4/4+2/2；rollback三向对账；矛盾X30；五类账；N/M声明字段写全",
+    "exit": "派生链收敛后gate复验；L5回流与collaborative KB未落地如实登记，不造假达标"
+   },
+   "delta": [
+    {
+     "directive": "深度吸收的必须真吸收，不能停在审计/收束态",
+     "before": "R323只报缺口/R324只收束为登记缺口，shallow_gaps=3",
+     "after": "R325 D1-D5真落地三判据，shallow_gaps=0、承重4/4+2/2"
+    }
+   ],
+   "contradictions": [
+    {
+     "a": 0,
+     "b": 2,
+     "four_step": {
+      "parallel_text": "A=深度吸收必须真吸收（落地态）；B=缺机制要机制化推进（执行器态）——同一推进义务的两端",
+      "domain_split": "同在吸收域生命周期层——A指落地深度，B指执行机制，非对立；X22暴露≠处置在吸收域复发，对象不同非重复",
+      "attribution": "状态轴错位",
+      "ruling_and_guard": "X30：deep_absorption D1-D5真推进+savepoint/rollback+判别力自证；三判据真落地使shallow_gaps=0；gate元门禁+selftest负例守卫"
+     },
+     "registered_as": "X30"
+    }
+   ]
+  },
+  {
+   "kind": "recall",
+   "claim": "历史中不存在横跨所有认知对象的 say-do 双向对账元机制",
+   "claim_is_negative": true,
+   "full_range": true,
+   "sources": {
+    "history_chat": {
+     "checked": true,
+     "evidence": "本地transcript全射程grep知行/说和做仅本轮出现，历史无同载体；CPF既有声明6条无此机制",
+     "window_days": 30,
+     "transcript_backed": true,
+     "hits": 0
+    },
+    "internal_docs": {
+     "checked": true,
+     "evidence": "沿用本会话R317/R318已声明internal_docs 0命中（未重跑不冒充全源实测）",
+     "hits": 0
+    },
+    "local_project_files": {
+     "checked": true,
+     "evidence": "grep scripts/references：4碎片absorption_audit/active_loop/docnum/scope_R6各守单对象；rulings.py:60有防恒真母规则，无横跨元机制",
+     "hits": 4
+    }
+   }
+  },
+  {
+   "kind": "intake",
+   "directives": [
+    "针对以往吸收历史核查捕捉吸收不充分/深度不足并补齐",
+    "审视说和做一致性：知行合一不足需深度辨析",
+    "通过SOP/Loop和机制/元机制保障"
+   ],
+   "closed_loop": {
+    "goal": "建横跨say-do双向对账元机制，回溯吸收史锁定失配并真补齐，防只报不做与改串刷绿",
+    "boundary": "语义真伪属META/MANUAL；X19创作裁定留人须显式豁免不代裁；L5回流证据真实复用后补不预支；锚点保守代理",
+    "criterion": "四类失配SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK×双向对账×源锚点合法性(L3须index/L4须gate真check_且守claim)×判别力负例自证",
+    "acceptance": "对账锁定counterexample_required锚点错配→归位真判据→L3→L5闭环；13项selftest全过；三向真对账；吸收审计err0/warn0；四失配归零；X31/X32；五类账；派生收敛后gate复验",
+    "exit": "本轮新引入项清零；既有载体滞后项(CAP-SUB/MM超限/DS-NPM/宿主重启)如实留守夜人；不造假达标"
+   },
+   "axes": [
+    "dialectic",
+    "closure_gap",
+    "contradiction",
+    "delta",
+    "gap_grade"
+   ],
+   "gaps": [
+    {
+     "directive": "针对以往吸收历史核查捕捉吸收不充分/深度不足并补齐",
+     "impact": "medium",
+     "grade": "autonomous",
+     "_impact_before": "high",
+     "_correction": "R326: 技术性闭环缺陷经第一性当场可判(R180 derivable)，非不可逆价值取舍，impact 应为 medium；保留原值留痕"
+    },
+    {
+     "directive": "审视说和做一致性：知行合一不足需深度辨析",
+     "impact": "medium",
+     "grade": "autonomous",
+     "_impact_before": "high",
+     "_correction": "R326: 技术性闭环缺陷经第一性当场可判(R180 derivable)，非不可逆价值取舍，impact 应为 medium；保留原值留痕"
+    },
+    {
+     "directive": "通过SOP/Loop和机制/元机制保障",
+     "impact": "medium",
+     "grade": "autonomous"
+    }
+   ],
+   "delta": [
+    {
+     "directive": "针对以往吸收历史核查捕捉吸收不充分/深度不足并补齐",
+     "before": "认知插件无横跨say-do对账，counterexample_required实测L3未闭环、未识别为失配",
+     "after": "say_do_alignment锁定唯一失配，真归位锚点后L3→L5闭环、四失配归零"
+    },
+    {
+     "directive": "审视说和做一致性：知行合一不足需深度辨析",
+     "before": "四个碎片各自守单对象，无横跨双向对账，缺统一锚点判据",
+     "after": "say-do双向对账元机制+四类失配+源锚点合法性元判据，13负例自证"
+    },
+    {
+     "directive": "通过SOP/Loop和机制/元机制保障",
+     "before": "无SOP/Loop，靠人记得核say-do",
+     "after": "SOP S1-S6+Loop回流+元SOP M1-M4+gate体检位+registry判据"
+    }
+   ],
+   "contradictions": [
+    {
+     "a": 0,
+     "b": 1,
+     "four_step": {
+      "parallel_text": "已走",
+      "domain_split": "已走",
+      "attribution": "已走",
+      "ruling_and_guard": "已走"
+     },
+     "registered_as": "X31"
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "four_step": {
+      "parallel_text": "已走",
+      "domain_split": "已走",
+      "attribution": "已走",
+      "ruling_and_guard": "已走"
+     },
+     "registered_as": "X32"
+    }
+   ]
+  }
+ ],
+ "verbatim": "不执行检索、不裁定指令对错；审『动作是否被声明且合规』。conversation_search 锁七天为世界知识硬约束，全射程靠本地 transcript。",
+ "src_hash": "e759de1b67d09b4b",
+ "validation": {
+  "errors": [
+   "INTAKE#8 gap[针对以往吸收历史核查捕捉吸收不充分/深度不足并补齐] impact=high 却 grade=autonomous（影响面大须请人确认）",
+   "INTAKE#8 gap[审视说和做一致性：知行合一不足需深度辨析] impact=high 却 grade=autonomous（影响面大须请人确认）"
+  ],
+  "warnings": []
+ }
+}

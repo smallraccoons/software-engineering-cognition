@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "控制论透镜：把 6 条横跨轴串成一条控制回路的 6 个要素（R332 深度吸收工程控制论）",
+ "protocol": {
+  "elements": [
+   {
+    "element": "observe",
+    "axis": "presence_consume",
+    "meaning": "观测/可观测性：状态能否被看见（在场↔消费=状态被读取）",
+    "jy": "observability"
+   },
+   {
+    "element": "compare",
+    "axis": "say_do",
+    "meaning": "比较/误差检测：期望↔实际之差（声明↔执行=误差信号）",
+    "jy": "error_detection"
+   },
+   {
+    "element": "actuate",
+    "axis": "trigger_dispose",
+    "meaning": "控制/执行：施加作用（暴露→处置=补偿）",
+    "jy": "actuation"
+   },
+   {
+    "element": "feedback",
+    "axis": "source_derived",
+    "meaning": "反馈路径：结果送回源（源↔派生对账）",
+    "jy": "feedback_path"
+   },
+   {
+    "element": "coverage",
+    "axis": "scope_cover",
+    "meaning": "射程：控制作用覆盖的域（域↔全集）",
+    "jy": "coverage"
+   },
+   {
+    "element": "gain",
+    "axis": "constrain_free",
+    "meaning": "增益约束：防控制过度致振荡（阈值/豁免）",
+    "jy": "gain_limit"
+   }
+  ]
+ },
+ "elements": [
+  {
+   "element": "observe",
+   "axis": "presence_consume",
+   "meaning": "观测/可观测性：状态能否被看见（在场↔消费=状态被读取）",
+   "members": 15,
+   "carried_by_index": [
+    "check_a4_self_audit",
+    "check_absorption_audit",
+    "check_cognition_topology",
+    "check_cognitive_preflight",
+    "check_essence_contract",
+    "check_multiround_ablation",
+    "check_process_gates",
+    "check_scope_split"
+   ],
+   "carried_n": 15,
+   "has_carrier": true
+  },
+  {
+   "element": "compare",
+   "axis": "say_do",
+   "meaning": "比较/误差检测：期望↔实际之差（声明↔执行=误差信号）",
+   "members": 14,
+   "carried_by_index": [
+    "check_absorption_audit",
+    "check_active_cognition_loop",
+    "check_ast_op_sem",
+    "check_closure_domains",
+    "check_cognitive_preflight",
+    "check_collision_selftest",
+    "check_docnum",
+    "check_family_exclusive"
+   ],
+   "carried_n": 14,
+   "has_carrier": true
+  },
+  {
+   "element": "actuate",
+   "axis": "trigger_dispose",
+   "meaning": "控制/执行：施加作用（暴露→处置=补偿）",
+   "members": 6,
+   "carried_by_index": [
+    "check_cognition_ledger",
+    "check_dimension_reflow",
+    "check_disposition_matrix",
+    "check_obs_disposition",
+    "check_operator_adopt",
+    "check_user_actions"
+   ],
+   "carried_n": 6,
+   "has_carrier": true
+  },
+  {
+   "element": "feedback",
+   "axis": "source_derived",
+   "meaning": "反馈路径：结果送回源（源↔派生对账）",
+   "members": 6,
+   "carried_by_index": [
+    "check_dimension_reflow",
+    "check_host_sync",
+    "check_neg_forms",
+    "check_npm_install_freshness",
+    "check_skill_distribution",
+    "index_audit.py#check_cross_project_reflow"
+   ],
+   "carried_n": 6,
+   "has_carrier": true
+  },
+  {
+   "element": "coverage",
+   "axis": "scope_cover",
+   "meaning": "射程：控制作用覆盖的域（域↔全集）",
+   "members": 2,
+   "carried_by_index": [
+    "check_cognitive_preflight",
+    "check_scope"
+   ],
+   "carried_n": 2,
+   "has_carrier": true
+  },
+  {
+   "element": "gain",
+   "axis": "constrain_free",
+   "meaning": "增益约束：防控制过度致振荡（阈值/豁免）",
+   "members": 2,
+   "carried_by_index": [
+    "check_landing_forms",
+    "check_scale_redline"
+   ],
+   "carried_n": 2,
+   "has_carrier": true
+  }
+ ],
+ "gaps": [],
+ "src_hash": "72c5d9f21b45ba22"
+}

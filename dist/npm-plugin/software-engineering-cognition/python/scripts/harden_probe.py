@@ -147,7 +147,16 @@ def _enclosing(fn_stack, node):
 
 
 def scan_file(path, root):
-    """抽一个文件里的实例泄漏位。"""
+    """抽一个文件里的实例泄漏位。
+
+    R312 P0 修复：relpath 基准必须是 ENG（被扫描脚本所在的引擎根），不是状态
+    根 root。scan_scripts 扫的是 ENG/scripts 下的引擎资产（R161 引擎资产相对
+    引擎根解析），当 ENG 与 STATE 跨盘（WorkBuddy 镜像在 C:、状态根在 D:）时，
+    若仍以 root 为基准，os.path.relpath 抛 ValueError → 体检位被 try/except
+    降级为 WARN（"未判不等于无泄漏"）。这是 M6 fail-closed 与 R245/R251
+    「判据读错载体、ENG≠STATE 双源」母题的又一个 straggler。ENG==STATE
+    （源仓本地跑）时二者相等，本修复零回归。
+    """
     src = io.open(path, encoding="utf-8", errors="replace").read()
     # R278：进程级 AST 共享索引（六消费者各 parse 100 文件=674 次/门禁 → 共享后~130）
     try:
@@ -161,13 +170,15 @@ def scan_file(path, root):
     # ast.walk(tree)（docs/par/owner/env/mod_consts/anchored/主循环…），
     # cProfile 200 万次 ast.walk / 10.2s。第一性：同一棵树的节点列表只算一次，
     # 各段共享。等价：节点集合与顺序不变（walk 顺序一致）。
-    nodes_all = list(ast.walk(tree))
+    # R358：整树节点全集走 astindex.walk 共享 tuple（同一棵树被 scope_check 等
+    # 消费者反复 ast.walk 是跨判据重复做功；顺序与 ast.walk 一致，只读）。
+    nodes_all = _ai.walk(tree)
     docs = _docstring_nodes(tree, nodes_all)
     par = _parents(tree, nodes_all)
     # 位置索引：节点 id → 所处函数名
     owner = {}
     for fn in [n for n in nodes_all if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
-        for sub in ast.walk(fn):
+        for sub in _ai.subtree(fn):
             owner.setdefault(id(sub), fn.name)
     # 环境回退位：os.environ.get(k, DEFAULT) / getenv(k, DEFAULT) 的第 2 个参数
     env_defaults = set()
@@ -210,12 +221,12 @@ def scan_file(path, root):
         if use == "fragment":
             continue                      # 片段：不指向位置，不是本判据的缺陷量
         if use == "unknown":
-            undecided.append({"file": os.path.relpath(path, root).replace("\\", "/"),
+            undecided.append({"file": os.path.relpath(path, ENG).replace("\\", "/"),
                               "line": n.lineno, "text": s[:70]})
             continue
         in_env = id(n) in env_defaults
         out.append({
-            "file": os.path.relpath(path, root).replace("\\", "/"),
+            "file": os.path.relpath(path, ENG).replace("\\", "/"),
             "line": n.lineno,
             "fn": owner.get(id(n), "<module>"),
             "kind": "abs" if is_abs else "escape",

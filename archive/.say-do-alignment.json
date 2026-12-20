@@ -1,0 +1,692 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "R326 知行合一对账元机制：say↔do 双向 × 四类失配 × 锚点合法性元判据",
+ "protocol": {
+  "sop": [
+   {
+    "step": "S1",
+    "name": "locate",
+    "meaning": "定位每个 claim 的 say 侧（声明文档）与 do 侧（gate/index/收据）"
+   },
+   {
+    "step": "S2",
+    "name": "grade",
+    "meaning": "say 定声明级、do 定实测级（复用 absorption_audit 六级量纲）"
+   },
+   {
+    "step": "S3",
+    "name": "reconcile",
+    "meaning": "双向对账，判 SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK"
+   },
+   {
+    "step": "S4",
+    "name": "land",
+    "meaning": "失配落产生层：锚点造假→接真判据；真没做→接判据登记；留人裁定→显式豁免"
+   },
+   {
+    "step": "S5",
+    "name": "verify",
+    "meaning": "判别力自证：注入负例须判红，防恒真"
+   },
+   {
+    "step": "S6",
+    "name": "reflow",
+    "meaning": "回流产生层与账本，重跑实测使对账收敛"
+   }
+  ],
+  "meta_sop": [
+   {
+    "step": "M1",
+    "name": "anchor-legality",
+    "meaning": "L3 锚点须在 criteria-index 真登记；L4 锚点须是 gate 真 check_* ——防改串刷绿"
+   },
+   {
+    "step": "M2",
+    "name": "direction",
+    "meaning": "say→do 与 do→say 都须扫；只扫一向漏报反向失配"
+   },
+   {
+    "step": "M3",
+    "name": "boundary",
+    "meaning": "X19 裁定留人非静默空缺，须显式登记豁免，机器不代裁"
+   },
+   {
+    "step": "M4",
+    "name": "reflow-source",
+    "meaning": "失配修复回流产生层（吸收表/判据/gate），不手改派生审计结论"
+   }
+  ],
+  "directions": [
+   "say→do（声明须执行证据）",
+   "do→say（执行须声明/豁免）"
+  ],
+  "kinds": [
+   "SAY_ONLY",
+   "DO_ONLY",
+   "SAY_GT_DO",
+   "ANCHOR_WEAK"
+  ],
+  "boundary": "语义真伪属 META/MANUAL；X19 裁定留人须显式豁免；L5 回流不预支"
+ },
+ "units": [
+  {
+   "sub": "cache_and_reuse",
+   "system": "conceptual_bootstrapping",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_cognitive_bootstrap",
+    "check_cognitive_bootstrap"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "curriculum_order",
+   "system": "conceptual_bootstrapping",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_curriculum_order",
+    "check_curriculum_order"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "garden_pathing",
+   "system": "conceptual_bootstrapping",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_garden_path",
+    "check_garden_path"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "reprocessing",
+   "system": "conceptual_bootstrapping",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_cognitive_bootstrap",
+    "check_cognitive_bootstrap"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "counterexample_required",
+   "system": "retrieval_grounded_fca",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_cognitive_bootstrap",
+    "check_cognitive_bootstrap"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "audit_trail_accepted",
+   "system": "retrieval_grounded_fca",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "audit_trail_counterexample_log",
+   "system": "retrieval_grounded_fca",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "audit_trail_contradiction_log",
+   "system": "retrieval_grounded_fca",
+   "bearing": false,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": false,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_contradictions",
+    "check_contradictions"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "audit_trail_correction",
+   "system": "retrieval_grounded_fca",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "assembly_index",
+   "system": "assembly_theory",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_cognitive_bootstrap",
+    "check_cognitive_bootstrap"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "assembly_dynamics",
+   "system": "assembly_theory",
+   "bearing": false,
+   "declared_level": "L1",
+   "do_level": "L1",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "prerequisite_graph",
+   "system": "chain_structured_knowledge",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_prerequisite",
+    "check_prerequisite"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "iterated_editing_distill",
+   "system": "chain_structured_knowledge",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "performance_up_steps_down",
+   "system": "chain_structured_knowledge",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "concrete_to_abstract",
+   "system": "chain_structured_knowledge",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_cognitive_bootstrap",
+    "check_cognitive_bootstrap"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "multi_perspective",
+   "system": "collaborative_knowledge_building",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "perspective_compare",
+   "system": "collaborative_knowledge_building",
+   "bearing": false,
+   "declared_level": "L1",
+   "do_level": "L1",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "convergence",
+   "system": "collaborative_knowledge_building",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "shared_to_individual",
+   "system": "collaborative_knowledge_building",
+   "bearing": false,
+   "declared_level": "L1",
+   "do_level": "L1",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "reformalize_to_community",
+   "system": "collaborative_knowledge_building",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "protocol_decoupling",
+   "system": "protocol_decoupling_lsp_mcp",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_host_capability",
+    "check_host_capability"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "capability_negotiation",
+   "system": "protocol_decoupling_lsp_mcp",
+   "bearing": false,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": false,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_host_capability",
+    "check_host_capability"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "information_sync",
+   "system": "protocol_decoupling_lsp_mcp",
+   "bearing": false,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": false,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_host_capability",
+    "check_host_capability",
+    "check_host_sync",
+    "check_host_sync"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "domain_overlap_arbitration",
+   "system": "protocol_decoupling_lsp_mcp",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_host_capability",
+    "check_host_capability"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "critique_evidence_binding",
+   "system": "adversarial_review",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_say_do_alignment",
+    "check_say_do_alignment"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "over_editing_guard",
+   "system": "adversarial_review",
+   "bearing": false,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": false,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_say_do_alignment",
+    "check_say_do_alignment"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "feedback_loop",
+   "system": "engineering_cybernetics_qian",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_say_do_alignment",
+    "check_say_do_alignment"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "loop_stability",
+   "system": "engineering_cybernetics_qian",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_active_cognition_loop",
+    "check_active_cognition_loop"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "fault_tolerance",
+   "system": "engineering_cybernetics_qian",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_silence_and_fail_open",
+    "check_silence_and_fail_open"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "black_box_transfer",
+   "system": "engineering_cybernetics_qian",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "steady_state_error",
+   "system": "engineering_cybernetics_qian",
+   "bearing": false,
+   "declared_level": "L2",
+   "do_level": "L2",
+   "met_target": true,
+   "closed_loop": false,
+   "say": true,
+   "do": false,
+   "guards": [],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "observability",
+   "system": "engineering_cybernetics_qian",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_control_loop_lens",
+    "check_control_loop_lens"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "controllability",
+   "system": "engineering_cybernetics_qian",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_control_loop_lens",
+    "check_control_loop_lens"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "control_loop_closure",
+   "system": "engineering_cybernetics_qian",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_control_loop_lens",
+    "check_control_loop_lens"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "separation_of_concerns",
+   "system": "software_architecture",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_scope_split",
+    "check_scope_split"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "single_source_of_truth",
+   "system": "software_architecture",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_skill_distribution",
+    "check_skill_distribution"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "module_cohesion",
+   "system": "software_architecture",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_family_split",
+    "check_family_split"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  },
+  {
+   "sub": "dependency_direction",
+   "system": "software_architecture",
+   "bearing": true,
+   "declared_level": "L5",
+   "do_level": "L5",
+   "met_target": true,
+   "closed_loop": true,
+   "say": true,
+   "do": true,
+   "guards": [
+    "check_generated_block",
+    "check_generated_block"
+   ],
+   "anchor_weak": false,
+   "kinds": []
+  }
+ ],
+ "decision_gaps": [],
+ "gap_counts": {
+  "SAY_ONLY": 0,
+  "DO_ONLY": 0,
+  "SAY_GT_DO": 0,
+  "ANCHOR_WEAK": 0
+ },
+ "n_units": 38,
+ "src_hash": "d60f3b426102eab7"
+}

@@ -146,8 +146,11 @@ def tag_of(name, root=None, persist=False, _path=None):
     seq = 1 + max([int(str(v).split(":")[-1]) for v in used] or [0])
     tag = "%s:%d" % (dom, seq)
     d["seq"][n] = tag
-    d["meta"].setdefault(tag, {"n": 0})
-    d["meta"][tag]["n"] = d["meta"][tag].get("n", 0) + 1
+    # R350 幂等：meta.n 不再每次调用 +1 —— 读/查询不得改变被读之物（同上轮
+    # 「两次裁定逐字相同」判据：原来每次 _tag() 都让 .project-alias.json 变大
+    # → archive 载荷漂移 33B/次 → 净增长告警两次读数不同 → IDEMPOTENT 判红）。
+    if tag not in d["meta"]:
+        d["meta"][tag] = {"n": 0}
     # 全模块**唯一**的写盘点。不抽成函数：抽出即成为第二个可独立调用的写入口。
     _p = Path(_path) if _path else (Path(root) / ALIAS_REL)
     _p.parent.mkdir(parents=True, exist_ok=True)

@@ -2,7 +2,7 @@
  "schema": 1,
  "role": "derived",
  "why": "认知代谢：生产者/消费者；hungry=无消费者（饥饿）；矛盾=驱动生长",
- "n_criteria": 127,
+ "n_criteria": 152,
  "n_hungry": 0,
  "hungry": [],
  "criteria": [
@@ -87,9 +87,14 @@
    "name": "check_general_layer",
    "producer": "criteria_sv.py:R151",
    "consumers": [
-    "cognition_gate.py"
+    "cognition_gate.py",
+    "references/28",
+    "references/29"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "references/28",
+    "references/29"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -116,9 +121,12 @@
    "name": "check_references_budget",
    "producer": "R359",
    "consumers": [
+    "*.md",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "*.md"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -203,9 +211,12 @@
    "name": "check_state",
    "producer": "R25",
    "consumers": [
-    "cognition_gate.py"
+    "cognition_gate.py",
+    "state.json"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "state.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -215,9 +226,12 @@
    "name": "check_generalized_mechanisms",
    "producer": "R40",
    "consumers": [
-    "cognition_gate.py"
+    "cognition_gate.py",
+    "mechanism_registry.json"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "mechanism_registry.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -239,9 +253,12 @@
    "name": "check_review_carrier",
    "producer": "R50",
    "consumers": [
+    "cognition-hook-state.json",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "cognition-hook-state.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -251,9 +268,12 @@
    "name": "check_a4_self_audit",
    "producer": "R301",
    "consumers": [
-    "cognition_gate.py"
+    "cognition_gate.py",
+    "state.json"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "state.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -263,9 +283,14 @@
    "name": "check_transition_edges",
    "producer": "R57",
    "consumers": [
-    "cognition_gate.py"
+    ".warn-disposition.json",
+    "cognition_gate.py",
+    "state.json"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".warn-disposition.json",
+    "state.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -275,9 +300,12 @@
    "name": "check_retirement_edges",
    "producer": "R57",
    "consumers": [
-    "cognition_gate.py"
+    "cognition_gate.py",
+    "state.json"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "state.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -406,9 +434,12 @@
    "name": "check_skill_exit_conservation",
    "producer": "R151",
    "consumers": [
+    ".sink-ledger.json",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".sink-ledger.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -622,9 +653,14 @@
    "name": "index_audit.py#check_landing_consume",
    "producer": "R156",
    "consumers": [
+    ".landing-map.json",
+    ".rules.json",
     "index_audit.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".landing-map.json",
+    ".rules.json"
+   ],
    "called_by": [
     "index_audit.py"
    ],
@@ -700,9 +736,12 @@
    "producer": "R41",
    "consumers": [
     "cognition_gate.py",
-    "evolution_signal.py"
+    "evolution_signal.py",
+    "state.json"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "state.json"
+   ],
    "called_by": [
     "cognition_gate.py",
     "evolution_signal.py"
@@ -718,9 +757,16 @@
     "at": "R239"
    },
    "consumers": [
-    "cognition_gate.py"
+    ".budget-ledger.jsonl",
+    "SKILL.md",
+    "cognition_gate.py",
+    "growth-ledger.md"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".budget-ledger.jsonl",
+    "SKILL.md",
+    "growth-ledger.md"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -737,14 +783,16 @@
    "consumers": [
     "H-0386",
     "H-0425",
-    "cognition_gate.py"
+    "cognition_gate.py",
+    "say_do_alignment.py"
    ],
    "declared_consumers": [
     "H-0386",
     "H-0425"
    ],
    "called_by": [
-    "cognition_gate.py"
+    "cognition_gate.py",
+    "say_do_alignment.py"
    ],
    "hungry": false
   },
@@ -1000,9 +1048,14 @@
    "name": "check_source_coverage",
    "producer": "R161",
    "consumers": [
-    "cognition_gate.py"
+    "cognition_gate.py",
+    "external-inbox.json",
+    "harvest-queue.json"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "external-inbox.json",
+    "harvest-queue.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -1068,10 +1121,17 @@
     "at": "R239"
    },
    "consumers": [
+    ".cognition-init.json",
     "cognition_gate.py",
-    "pack_audit.py"
+    "pack_audit.py",
+    "scripts/bootstrap.py",
+    "state.json"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".cognition-init.json",
+    "scripts/bootstrap.py",
+    "state.json"
+   ],
    "called_by": [
     "cognition_gate.py",
     "pack_audit.py"
@@ -1082,10 +1142,13 @@
    "name": "ledger_paths.py#check_ledger_class",
    "producer": "R164",
    "consumers": [
+    "*.md",
     "cognition_gate.py",
     "ledger_paths.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "*.md"
+   ],
    "called_by": [
     "cognition_gate.py",
     "ledger_paths.py"
@@ -1096,9 +1159,12 @@
    "name": "check_mcp_dispatch",
    "producer": "R166",
    "consumers": [
+    "H-0521",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "H-0521"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -1268,9 +1334,12 @@
    "name": "check_host_capability",
    "producer": "R197",
    "consumers": [
+    "H-0674",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "H-0674"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -1353,9 +1422,14 @@
    "producer": "R46",
    "consumers": [
     "cognition_gate.py",
-    "redemption_integrity.py"
+    "harvest-queue.json",
+    "redemption_integrity.py",
+    "references/harvest-queue.json"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "harvest-queue.json",
+    "references/harvest-queue.json"
+   ],
    "called_by": [
     "cognition_gate.py",
     "redemption_integrity.py"
@@ -1392,9 +1466,12 @@
    "name": "semantic_alignment.py#check_struct_alignment",
    "producer": "R45：律语义真源是谓词结构非名词词表；与 check_coordinate_authority 同族不同层",
    "consumers": [
+    "archive/.rules.json",
     "semantic_alignment.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    "archive/.rules.json"
+   ],
    "called_by": [
     "semantic_alignment.py"
    ],
@@ -1526,9 +1603,12 @@
    "name": "check_dimension_map",
    "producer": "R283",
    "consumers": [
+    ".dimension-map.json",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".dimension-map.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -1586,9 +1666,14 @@
    "name": "check_self_outputs",
    "producer": "R288",
    "consumers": [
+    ".stores.json",
+    "archive/",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".stores.json",
+    "archive/"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -1658,9 +1743,12 @@
    "name": "check_dep_observe",
    "producer": "R290",
    "consumers": [
+    ".dep-observe.json",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".dep-observe.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -1682,9 +1770,12 @@
    "name": "check_members_basis",
    "producer": "R293",
    "consumers": [
+    ".mechanism-map.json",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".mechanism-map.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -1694,11 +1785,18 @@
    "name": "check_round_closure",
    "producer": "R298",
    "consumers": [
-    "cognition_gate.py"
+    ".criteria-index.json",
+    "cognition_gate.py",
+    "growth-ledger.md",
+    "journey_review.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".criteria-index.json",
+    "growth-ledger.md"
+   ],
    "called_by": [
-    "cognition_gate.py"
+    "cognition_gate.py",
+    "journey_review.py"
    ],
    "hungry": false
   },
@@ -1742,9 +1840,12 @@
    "name": "check_user_actions",
    "producer": "R303",
    "consumers": [
+    ".user-actions.json",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".user-actions.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -1754,9 +1855,12 @@
    "name": "check_disposition_matrix",
    "producer": "R305",
    "consumers": [
+    ".disposition-matrix.json",
     "cognition_gate.py"
    ],
-   "declared_consumers": [],
+   "declared_consumers": [
+    ".disposition-matrix.json"
+   ],
    "called_by": [
     "cognition_gate.py"
    ],
@@ -1785,6 +1889,320 @@
     "cognition_gate.py"
    ],
    "hungry": false
+  },
+  {
+   "name": "check_npm_install_freshness",
+   "producer": "R313",
+   "consumers": [
+    "SKILL.md",
+    "cognition_gate.py",
+    "references/",
+    "scripts/"
+   ],
+   "declared_consumers": [
+    "SKILL.md",
+    "references/",
+    "scripts/"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_multiround_ablation",
+   "producer": "R316",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_cognitive_preflight",
+   "producer": "R317",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_active_cognition_loop",
+   "producer": "R318",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_abstraction_lattice",
+   "producer": "R319",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_dimension_reflow",
+   "producer": "R319",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_recurrence_sop",
+   "producer": "R320",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_cognitive_bootstrap",
+   "producer": "R321",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_perf_dimension",
+   "producer": "R322",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_absorption_audit",
+   "producer": "R323",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_decision_closure",
+   "producer": "R324",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_garden_path",
+   "producer": "R325",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_curriculum_order",
+   "producer": "R325",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_prerequisite",
+   "producer": "R325",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_deep_absorption",
+   "producer": "R325",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_say_do_alignment",
+   "producer": "R326",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_crosscut_miner",
+   "producer": "R326",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_control_loop_lens",
+   "producer": "R333",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_cognition_topology",
+   "producer": "R335",
+   "consumers": [
+    ".cognition-topology.json",
+    ".user-actions.json",
+    "cognition_gate.py",
+    "contradictions.md"
+   ],
+   "declared_consumers": [
+    ".cognition-topology.json",
+    ".user-actions.json",
+    "contradictions.md"
+   ],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_journey_review",
+   "producer": "R342",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_flywheel",
+   "producer": "R346",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_history_scope",
+   "producer": "R347",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_theory_lens",
+   "producer": "R348",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_timeline",
+   "producer": "R349",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
+  },
+  {
+   "name": "check_token_cost_governance",
+   "producer": "R356",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
   }
  ],
  "meta": [
@@ -1792,70 +2210,225 @@
    "id": "M1",
    "title": "判据物理量须对齐缺陷物理量",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_absorption_audit",
+    "check_abstraction_lattice",
+    "check_active_cognition_loop",
+    "check_ast_op_sem",
+    "check_budget_action",
+    "check_cell_gap_queue",
+    "check_cognition_ablation",
+    "check_cognition_graph",
+    "check_cognition_metabolism",
+    "check_cognition_topology",
+    "check_cognitive_bootstrap",
+    "check_cognitive_preflight",
+    "check_control_loop_lens",
+    "check_counter_map",
+    "check_criterion_synth",
+    "check_crosscut_miner",
+    "check_curriculum_order",
+    "check_decision_closure",
+    "check_deep_absorption",
+    "check_dep_observe",
+    "check_dimension_map",
+    "check_dimension_reflow",
+    "check_docnum",
+    "check_family_members",
+    "check_family_split",
+    "check_flywheel",
+    "check_gap_injection_hard",
+    "check_garden_path",
+    "check_gate_sections",
+    "check_generalized_mechanisms",
+    "check_growth_escalation",
+    "check_history_scope",
+    "check_human_bandwidth",
+    "check_joint_audit",
+    "check_journey_review",
+    "check_judge_quantum",
+    "check_landing_forms",
+    "check_landing_link",
+    "check_lattice",
+    "check_mechanism_map",
+    "check_members_basis",
+    "check_meta_distill",
+    "check_meta_domain",
+    "check_motif_carrier",
+    "check_mu_nu",
+    "check_multiround_ablation",
+    "check_naming_lint",
+    "check_neg_forms",
+    "check_obs_disposition",
+    "check_operator_adopt",
+    "check_operator_mine",
+    "check_perf_dimension",
+    "check_prerequisite",
+    "check_promoted_principles",
+    "check_recurrence_sop",
+    "check_remaining_work",
+    "check_role_guard",
+    "check_say_do_alignment",
+    "check_scale_redline",
+    "check_scope_split",
+    "check_self_awareness",
+    "check_self_health",
+    "check_self_outputs",
+    "check_silence_and_fail_open",
+    "check_specimens",
+    "check_theory_lens",
+    "check_timeline",
+    "check_token_cost_governance",
+    "check_trajectory",
+    "check_write_points",
+    "index_audit.py#check_satisfaction_relation"
+   ],
+   "n_consumer": 71,
+   "hungry": false
   },
   {
    "id": "M2",
    "title": "派生与创作显式分离",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_closure_domains",
+    "check_mech_attribution",
+    "check_rulings",
+    "check_trigger_receipt"
+   ],
+   "n_consumer": 4,
+   "hungry": false
   },
   {
    "id": "M3",
    "title": "反馈回流产生层",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_mech_attribution",
+    "check_rulings",
+    "check_trigger_receipt"
+   ],
+   "n_consumer": 3,
+   "hungry": false
   },
   {
    "id": "M4",
    "title": "边际人力趋零",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_active_cognition_loop"
+   ],
+   "n_consumer": 1,
+   "hungry": false
   },
   {
    "id": "M5",
    "title": "准入门槛",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_family_members",
+    "check_mechanism_map"
+   ],
+   "n_consumer": 2,
+   "hungry": false
   },
   {
    "id": "M6",
    "title": "fail-closed 不伪装",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_silence_and_fail_open",
+    "check_verdict"
+   ],
+   "n_consumer": 2,
+   "hungry": false
   },
   {
    "id": "M8",
    "title": "双源必漂（同一物理量的两处声明须对账或共享）",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_generated_block",
+    "check_semantic_drift",
+    "check_skill_distribution"
+   ],
+   "n_consumer": 3,
+   "hungry": false
   },
   {
    "id": "M9",
    "title": "留人裁须收束（可复算判定函数须机制化）",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_decision_closure",
+    "check_user_actions"
+   ],
+   "n_consumer": 2,
+   "hungry": false
   },
   {
    "id": "M10",
    "title": "缺陷归并到载体层（不在实例层打补丁）",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_recurrence_sop"
+   ],
+   "n_consumer": 1,
+   "hungry": false
   },
   {
    "id": "M11",
    "title": "载体/落点在场（有无落地才是判据）",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_landing_forms",
+    "check_landing_link",
+    "check_skill_distribution"
+   ],
+   "n_consumer": 3,
+   "hungry": false
   },
   {
    "id": "M7",
    "title": "PASS ≠ 完备",
    "producer": "growth-ledger M条 / 元认知提炼",
-   "consumer": []
+   "consumer": [
+    "check_collision_selftest",
+    "check_generated_block",
+    "check_origin",
+    "check_verdict",
+    "ledger_append.py#check_numbers",
+    "target_audit.py#check_target_selfproof"
+   ],
+   "n_consumer": 6,
+   "hungry": false
   }
  ],
  "contradictions": [],
+ "drive": {
+  "hunger": {
+   "n_criteria": 152,
+   "n_hungry": 0,
+   "hungry_pct": 0.0,
+   "n_meta": 11,
+   "n_meta_consumed": 11,
+   "meta_hungry_pct": 0.0,
+   "meta_hungry": []
+  },
+  "contradiction": {
+   "n_contradictions": 32,
+   "n_guarded": 24,
+   "n_no_guard": 8,
+   "n_attr_classes": 4,
+   "n_attr_class_guarded": 4,
+   "attr_class_guard_rate": 1.0
+  },
+  "lifecycle": {
+   "has_admission": true,
+   "has_lifecycle_29": true,
+   "absorption_l5": true
+  }
+ },
  "hungry_pct": 0.0,
  "hungry_disposition": {
   "schema": 1,
@@ -1863,5 +2436,5 @@
   "dispositions": {},
   "unhandled": []
  },
- "src_hash": "1f6cea1112cf5518"
+ "src_hash": "77fe9b3ad29ca667"
 }

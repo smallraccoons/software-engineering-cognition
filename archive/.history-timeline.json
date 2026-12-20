@@ -1,0 +1,3558 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "R349 L2 时间线：三编辑器会话 + 游戏版本 + 本插件轮次，按日期合并成一条可复算年表",
+ "protocol": {
+  "layer": "L2 时间线（L1 卷盘点见 history_scope；L3 母认知提炼待续）",
+  "sources": [
+   "game:floating_mirror",
+   "plugin:software-engineering-cognition",
+   "engine:workbuddy",
+   "engine:opencode",
+   "engine:deepseek-harness"
+  ],
+  "boundary": "只读元数据（标题/时间），不抓正文；同事件跨源不去重；语义主叙事属 META/MANUAL"
+ },
+ "events": [
+  {
+   "date": "2026-03-10",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "小咪，帮我整理一下2026年2月份关于交通行业，高速公路业务",
+   "ref": "wb:1773106731857"
+  },
+  {
+   "date": "2026-03-10",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "最新开源的大模型知识库，适合部署给组织内部使用的有哪些？如果",
+   "ref": "wb:1773133229721"
+  },
+  {
+   "date": "2026-03-11",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "基于该简历，查找上海适合投递的硬件公司。并生成表格，需要包含",
+   "ref": "wb:1773237172196"
+  },
+  {
+   "date": "2026-03-12",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "目标：每月自动整理以下内容，信息来源需要是官方公众号，主体是",
+   "ref": "wb:1773300890242"
+  },
+  {
+   "date": "2026-04-14",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Configuring private Ollama model on local server (qwen3.5:35b-a3b)",
+   "ref": "oc:1776159045104"
+  },
+  {
+   "date": "2026-04-14",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "New session - 2026-04-14T10:33:39.447Z",
+   "ref": "oc:1776162819447"
+  },
+  {
+   "date": "2026-04-15",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Explore codebase structure (@explore subagent)",
+   "ref": "oc:1776221561423"
+  },
+  {
+   "date": "2026-04-16",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "隧道应急管控智能体开发计划与知识接入方案",
+   "ref": "oc:1776303981344"
+  },
+  {
+   "date": "2026-06-09",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "patent-disclosure-skill 安装",
+   "ref": "oc:1780983779328"
+  },
+  {
+   "date": "2026-06-09",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Explore workspace structure (@explore subagent)",
+   "ref": "oc:1780984907854"
+  },
+  {
+   "date": "2026-06-09",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Find build/docx scripts (@explore subagent)",
+   "ref": "oc:1780989360009"
+  },
+  {
+   "date": "2026-06-09",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Map all issues in clean.md (@general subagent)",
+   "ref": "oc:1780991966729"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.1 双侧边栏冲突修复 / switchTab缺陷修复 / 布局不一致修复  [v1.2.x.md](file:///d:/纵横天下-A0C964/华为家庭存储/My",
+   "ref": "v1.2.1"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.2 R10落地核验原则（最重要）/ S8实践认知闭环标准  [v1.2.x.md](file:///d:/纵横天下-A0C964/华为家庭存储/My_Documen",
+   "ref": "v1.2.2"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.3 第二次诚实核验 / 九征图标修复 / 同步决策补全 / L29-L31线索机制修复  [v1.2.x.md](file:///d:/纵横天下-A0C964/华为",
+   "ref": "v1.2.3"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.4 R11会话序列化完整性 / S9状态自包含原则  [v1.2.x.md](file:///d:/纵横天下-A0C964/华为家庭存储/My_Document/0",
+   "ref": "v1.2.4"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.5 R12可见度阈值原则 / 背景图可见度修复 / 九征图标补全  [v1.2.x.md](file:///d:/纵横天下-A0C964/华为家庭存储/My_Doc",
+   "ref": "v1.2.5"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.6 R13信息层次原则 / 场景元信息卡 / 触发事件块 / 线索卡片网格  [v1.2.x.md](file:///d:/纵横天下-A0C964/华为家庭存储/M",
+   "ref": "v1.2.6"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.7 R14共性/个性辨析原则 / 5页面统一 / E2E测试 / 策略类型左色条  [v1.2.x.md](file:///d:/纵横天下-A0C964/华为家庭存",
+   "ref": "v1.2.7"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.8 R15原则递归应用原则 / common.css变量化 / S13原则自应用测试  [v1.2.x.md](file:///d:/纵横天下-A0C964/华为家",
+   "ref": "v1.2.8"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.9 R16章节信息层级原则 / S14测试DOM精确性 / R17文档渐进披露 / S15文档分层标准 / 章节过渡动画(游戏开始+L2→L3/L4→L5) / 点",
+   "ref": "v1.2.9"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.11 R19阅读体验优先原则 / R20轻量化设置原则 / S17卡片宽度行业标准 / S18横屏适配场景化标准 / 多设备适配深度辨析 / 行业做法对比表 / 场景",
+   "ref": "v1.2.11"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.12 R21视觉层级一致性原则 / R22标题数据驱动原则 / S19标题层级跨页面一致性标准 / 视觉设计一致性深度辨析 / 观察期header与过渡动画层级统一 ",
+   "ref": "v1.2.12"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.13 R23状态-视图-交互一致性原则 / S20交互闭环验证标准 / 近三次实践认知提炼 / 过渡动画点击关闭修复 / 重新开始GET→POST修复 / debug",
+   "ref": "v1.2.13"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.14 R24存档-运行分离原则 / S21多用户隔离标准 / S22确认对话框标准 / 多用户多存档机制(localStorage+session双层) / 重新开始",
+   "ref": "v1.2.14"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.15 R25反馈分层原则 / R26组件共性-个性参数化原则 / R27多设备响应式五层体系原则 / S23决策反馈完整性标准 / S24响应式断点完整性标准 / 决",
+   "ref": "v1.2.15"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.16 R28章节/关卡双轨过渡原则 / R29状态锁定原则 / R30加载反馈层次原则 / R31移动端触摸优化三要素 / S25章节/关卡过渡一致性标准 / S26",
+   "ref": "v1.2.16"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.17 R32诚实核验原则 / R33架构决定分发能力原则 / R34客户端化迁移可行性判定原则 / S28 PWA可安装性检查清单标准 / S29客户端化迁移完成标准",
+   "ref": "v1.2.17"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.18 R35跨平台组合不可避免原则 / R36渐进式迁移优于一步到位原则 / R37存储方案匹配数据规模原则 / S30跨平台打包就绪标准 / S31各平台上架检查清",
+   "ref": "v1.2.18"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.19 R38分层反馈不是不一致原则 / R39数据字段已存在优先原则 / R40代码清理成组原则 / R41跨平台≠原生原则 / S26修正(交互响应完整性标准) /",
+   "ref": "v1.2.19"
+  },
+  {
+   "date": "2026-07-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.20 R42确认对话框防误触原则 / R43用户设置跨页面共享原则 / R44代码清理辨析三步法原则 / S32破坏性操作检查清单标准 / 终章重新开始bug修复(/",
+   "ref": "v1.2.20"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.21 R45清理辨析递归原则 / 二次辨析优化(save_json死代码清理+datetime规范化+ending确认文案完善+字号逻辑去冗余) / R44递归应用失",
+   "ref": "v1.2.21"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.22 R46设计-实践一致性原则 / R47三层实现度核验原则 / S33设计稿落差核验标准 / 设计稿-实现一致性核验(8项里程碑0%+知识树25%+材型兼容10%",
+   "ref": "v1.2.22"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.23 R48最小可行≠最小残缺 / R49设计稿批判性原则 / R50隐含成本识别原则 / S34增量验证四用例标准 / S35里程碑解锁类型分类标准 / 元辨析（对",
+   "ref": "v1.2.23"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.25 R51知识树深度优先于广度原则 / R52状态持久化双字段原则 / S36知识树可视化标准 / Phase B知识树闭环完整实现（数据层+代码层+渲染层） / ",
+   "ref": "v1.2.25"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.26 R53反馈时机匹配原则 / R54不可逆状态原子更新原则 / R51修正（深度门槛而非优先）/ R52修正（限定状态不可逆）/ S34修正（加端到端用例）/ S",
+   "ref": "v1.2.26"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.27 R55设计概念-机制辨析原则 / R56关系属性-单体属性辨析原则 / S37设计-实践联合审计标准 / 设计-实践联合审计（4个设计谬论识别与修正）/ C-1",
+   "ref": "v1.2.27"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.28 R57叙事-机制纵向闭环原则 / R58成长感知匹配原则 / R59反馈-行动关联原则 / S38设计-机制联审标准 / 全系统设计审视（7大子系统全景梳理）/",
+   "ref": "v1.2.28"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.29 R60因果显式追溯原则 / R61成长显性化层次原则 / R62数值有效深度原则 / R63策略体系理论一致性原则 / S39数值激活检查清单 / S40策略体",
+   "ref": "v1.2.29"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.30 R64数据-渲染归一化分层原则 / Phase D四大优化全部落地（D-1明察激活/D-2章末盘点/D-3因果关联/D-4四象策略）/ S34五用例全部通过 /",
+   "ref": "v1.2.30"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.31 R65测试-功能同步更新原则 / R66完成度分层认知原则 / S41完成度五层核验标准 / S42重构-测试同步标准 / Phase D诚实核验（综合完成度9",
+   "ref": "v1.2.31"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.32 R67微反馈颗粒度原则 / R68选择质量优于数量原则 / R69内化代价原则 / S43行业对标三维度标准 / S44升级优先级四象限标准 / D-3因果引用",
+   "ref": "v1.2.32"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.33 R70理念契合度核验原则 / R71渐进式限制原则 / R72反思先于统计原则 / S45理念契合度三问核验标准 / 14项升级方案逐项核验与《人物志》理念契合",
+   "ref": "v1.2.33"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.34 7项升级全部落地实施 / P1-1因果引用自然化(5关卡) / P1-2渐进式槽位(4→6) / P1-3首次引导浮层 / P1-4存档点提示 / P2-5反思",
+   "ref": "v1.2.34"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.35 R73功能完整性-颗粒度渐进性辨析原则 / R74认知分层组织原则 / R75原则适用边界原则 / R76认知进化原则 / S46认知体系自洽性检查标准 / 7",
+   "ref": "v1.2.35"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.36 R77分层拆分原则 / R78认知进化三阶模型 / R79认知熵减原则 / R80认知方法-层次匹配原则 / S47认知提升九步法 / 代码可维护性提升（策略模",
+   "ref": "v1.2.36"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.37 R81无依赖纯函数优先拆分 / R82无状态对象多实例安全 / R83请求上下文代理可跨模块 / R84依赖递增拆分法 / S48向后兼容re-export标准",
+   "ref": "v1.2.37"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.38 R85 Jinja2 include上下文自动传递 / R86 模板拆分vs代码拆分依赖模型差异 / R87 样式-结构-行为三分离 / S49 CSS提取检查",
+   "ref": "v1.2.38"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.39 R88 Jinja2 macro vs include上下文传递差异 / R89 共性提取自然修复不一致 / S50 宏参数化检查清单 / 侧边栏宏参数化合并（",
+   "ref": "v1.2.39"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.40 R90 别名导入核验原则 / R91 目标-实际偏差诚实归因原则 / 三层可信度验证（单元测试72/72+服务器10项+拆分有效性16函数全用）/ R32盲区发",
+   "ref": "v1.2.40"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.41 R92 实践闭环含清理 / R93 原则层抽象边界 / R94 规则生长性三测试 / R95 自然有序熵减 / R96 约束可控性 / 时间归纳5阶段（L0基础",
+   "ref": "v1.2.41"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.42 R97 假拆分识别 / R98 函数身份验证(is检查) / R99 依赖类型误判 / R100 诚实核验递归性 / S51 拆分有效性检查清单 / 步骤6常量",
+   "ref": "v1.2.42"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.43 元实践（对拆分实践本身的辨析）/ 拆分实践目标-实际系统性辨析 / 6/9步骤真完成（66.7%）/ app.py从1204→871（-28%）/ build_",
+   "ref": "v1.2.43"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.44 认知提炼（任务3）/ 拆分实践五阶段时间线（L0基础→L1代码→L2模板→L3核验→L4修复）/ 行业三维对标（Flask Blueprint+Fowler R",
+   "ref": "v1.2.44"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.45 步骤7执行：build_scene_context 拆分到 scene_builder.py（345行）/ app.py 871→576行（-295）/ R84",
+   "ref": "v1.2.45"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.46 拆分实践系统性辨析（任务1-4闭环）/ 拆分有效性独立核验（72测试+S51 is检查16函数+3常量+E2E 20项全过）/ 目标-实际诚实归因（7/9步骤7",
+   "ref": "v1.2.46"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.47 步骤9执行：JS外部化到 _game_script.js（547行）/ game.html 658→83行（-87%）/ R87三分离完整闭环（HTML/CSS",
+   "ref": "v1.2.47"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.48 步骤8原型：Blueprint可行性验证 / 迁移3个调试路由到routes/debug_routes.py（121行）/ app.py净减57行 / R101",
+   "ref": "v1.2.48"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.49 步骤8全面迁移：21个路由全部迁移到Blueprint（page_bp 7路由+action_bp 8路由+api_bp 3路由+debug_bp 3路由）/ ",
+   "ref": "v1.2.49"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.50 拆解深度辨析+路线决策 / 核验app.py 95行真实成分：真实必要代码仅27行，68行是re-export兼容层+Manager实例化 / 真实完成度修正：",
+   "ref": "v1.2.50"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.51 门面卸任执行+元认知方法提炼 / 路线B闭环：test_web.py自给自足实例化Manager(R82)+test_e2e.py从各模块导入函数+app.py",
+   "ref": "v1.2.51"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.52 元-元方法提炼+下一阶段路线决策 / R103诚实核验v1.2.34\"7项升级全部落地\"：代码层100%落地+测试层0%覆盖+版本归属错位（v1.2.33）+P",
+   "ref": "v1.2.52"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.53 路线决策深度辨析+项目优化评估+下一阶段任务规划 / 项目状态诚实评估：代码架构优化率97%（app.py 1204→34行），模板优化率96%（game.ht",
+   "ref": "v1.2.53"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.54 实践完成确认+git提交实践辨析+递归提交策略规划 / R103成分分析法核验v1.2.50-v1.2.53实践：代码层3/4、文档层4/4、测试层1/4，真实",
+   "ref": "v1.2.54"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.55 路线E/F执行+失真核验+测试语义错误修复 / P0(F1取消/F2取消/F3完成)+P1(E2-E5完成) / R106再应用 / 测试补全72→87  [v",
+   "ref": "v1.2.55"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.56 项目迁移独立仓库+git实践落地 / robocopy迁移117文件 / git init / v1.2.55基线标签 / R111项目边界辨析 / R112迁",
+   "ref": "v1.2.56"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.57 迁移决策修正+v1.2.56失真核验 / 用户澄清触发 / R109应用 / R111修正 / R113历史保留辨析  [v1.2.57.md](file://",
+   "ref": "v1.2.57"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.58 用户澄清确认主目录+AI解读失真根因 / 两次澄清语义辨析 / R114澄清解读上下文 / G1版本归属修正  [v1.2.58.md](file:///d:/",
+   "ref": "v1.2.58"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.59 H1设计稿-实践一致性二次核验 / 8项模板三层核验 / 实现度25%→90% / v1.2.53任务清单全部完成  [v1.2.59.md](file:///",
+   "ref": "v1.2.59"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.60 元认知提炼v1.2.55-v1.2.59 / R111/R112/R113/R114四原则 / S53迁移决策检查清单 / 3次失真核验闭环  [v1.2.60",
+   "ref": "v1.2.60"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.61 模板八字段补全 / key_memory/next_reaction/exit_flag 7 NPC全补全 / 临时脚本清理  （并入v1.2.60/v1.2.",
+   "ref": "v1.2.61"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.62 项目文件历史回溯+backlog.md同步 / R44清理辨析三步法 / 清理35版本积压失真 / 跨v0.1→v1.2.61共60+版本回溯  （并入v1.2",
+   "ref": "v1.2.62"
+  },
+  {
+   "date": "2026-07-25",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.63 Phase C-2间杂型/冲突型深化闭环 / Jinja2模板语法错误修复 / R47三层核验+S34五用例验证 / C-2渲染层补齐  [v1.2.63.md",
+   "ref": "v1.2.63"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.64 模板六批次1：主动邀约里程碑完整闭环 / 数据层+逻辑层+渲染层+路由全链路实现 / 7个NPC邀约线索（平均70字）/ 6关卡100%覆盖 / R109功能实",
+   "ref": "v1.2.64"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.65 人物机制深度辨析与关键记忆形式完善 / 问题辨析：表层/深层标签不是\"不统一\"而是\"不同类型有不同内在机制表现形式\" / R112人物机制三层结构模型（基础层共",
+   "ref": "v1.2.65"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.66 信息暴露阶段性深度辨析与修复 / 审计发现3类信息暴露问题：①关键记忆提前暴露后续关卡内容（6处pending可见剧透文字）②冲突型NPC深层信息无条件暴露（2",
+   "ref": "v1.2.66"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.67 预测反应+零泄露+布局美化三项修复 / ①预测反应阶段性控制：当前关显示/跨关需明察≥75/无预测不显示 ②🔒占位符泄露修复：行业对照Persona/逆转裁判/",
+   "ref": "v1.2.67"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.68 机制贯穿性审计+关键记忆决策联动+预测反应动态化+认知反馈闭环 / 发现v1.2.67盲点：显示的内容是否动态？（假贯穿） / 6机制联合审计：2个完整贯穿+2",
+   "ref": "v1.2.68"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.69 待办推进+机制一致性修复 / 4项任务推进（3项实现+1项辨析跳过） / ①hybrid面板信息泄露修复：hybrid_visible门控（明察≥60），与co",
+   "ref": "v1.2.69"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.70 清明之心里程碑完整闭环 / 偏见≤5持续两关解锁，NPC材型准确率+10%（封顶100%） / 数据层：milestones.json+bias_history",
+   "ref": "v1.2.70"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.71 材型预判扩展：3种可能材型展示 / 7个NPC possible_types字段设计（natural=真实+2干扰 / conflict=表象/实际/深层 / ",
+   "ref": "v1.2.71"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.72 材型预判互动判断机制完整闭环 / 玩家点击可能材型→系统反馈对错+真实材型→记录到npc_material_judgments（每NPC仅一次，R50防滥用） ",
+   "ref": "v1.2.72"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.73 核心系统贯穿性联合审计与差异补齐 / 7大系统审计：里程碑/NPC/线索/数值/结局/知识树/多系统联动，综合83.1/100 / 8里程碑四阶层审计：6完整+",
+   "ref": "v1.2.73"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.74 《人物志》篇目覆盖补充与认知跃迁 / 覆盖篇目9→10（+利害），反思笔记47→63，深覆盖5→7（+利害+材理），机制化融入3→7 / 四篇目补充：①利害篇-",
+   "ref": "v1.2.74"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.75 L1完整体验闭环验证+内化机制回退修复 / 最小验证完善：P0写L1端到端测试→R135再次验证发现4个隐藏Bug（3个跨层集成断裂）→修复断裂点 / P1修复",
+   "ref": "v1.2.75"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.76 L2-L6端到端测试覆盖+测试断言严格性认知 / 短板识别：5个短板+3个卡点，关键卡点=识人能力L2断裂（样本不足+反馈缺失） / 用户选择先做L2-L6端到",
+   "ref": "v1.2.76"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.77 R133错误-洞察双反馈实现+规则自觉生长关键节点 / 识别规则生长关键节点：材型预判机制连接8个原则，是连接度最高节点 / R133四阶层实现：①数据层mat",
+   "ref": "v1.2.77"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.78 材型预判能力自评机制+R132本质修正+R130识人力L2验证 / 关键节点机制层完备：练习(v1.2.72)+反馈(v1.2.77)+评估(v1.2.78)三",
+   "ref": "v1.2.78"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.79 R132修正实践验证·陈刚冲突型NPC增量扩充 / R148时序性应用：从机制层转向数据层 / 陈刚（雄悍·伎俩，金·过盛）增量验证：①数据层npcs.json",
+   "ref": "v1.2.79"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.80 林实冲突型NPC增量验证·材型预判机制深度辨析 / R149增量验证第2轮：陈刚→林实 / 林实（朴直·智意，木·均衡）\"同体不同业\"模式验证：表面朴直·器能（",
+   "ref": "v1.2.80"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.81 韩宽冲突型NPC增量验证·R151可复制性验证 / R149增量验证第3轮：林实→韩宽 / 韩宽（弘普·术家，土·过盛）\"宽厚控局者\"模式验证：表面弘普·器能（",
+   "ref": "v1.2.81"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.82 沈跃冲突型NPC增量验证·R151设计后果认知+R152确立 / R149增量验证第4轮：韩宽→沈跃 / 沈跃（休动·口辩，木·过盛）\"言辞引导者\"模式验证：表",
+   "ref": "v1.2.82"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.83 R149-R152四原则联合审计·认知跃迁 / 四原则联合审计（R149增量验证+R150契约对齐+R151体性不易+R152选项设计）/ 原则网络连接图构建：",
+   "ref": "v1.2.83"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.84 L3迁移层试点实现·R131四要素落地 / R148时序性应用：机制层→数据层→迁移层，材型预判机制三层全部完备 / 四阶层实现：①数据层migration_c",
+   "ref": "v1.2.84"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.85 L3迁移层扩展·同材型差异化认知 / 数据层扩展：migration_cases.json从4→6个案例（新增赵恒/林实） / 关键认知：同材型不同表现——赵恒",
+   "ref": "v1.2.85"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.86 动态自我评估·R131自我评估要素动态化升级 / R131四要素中\"自我评估\"从静态4个问题升级为基于判断历史的动态问题集 / 数据层：6个NPC × 7种场景",
+   "ref": "v1.2.86"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.87 流业篇+接识篇机制化·R137三层次深化+R146互哺验证 / R137篇目融入三层次在流业篇和接识篇上完整实践 / 流业篇机制化：12流业定义数据（liuye",
+   "ref": "v1.2.87"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.88 R156候选→正式·玩家倾向建模精度提升 / R156正式化三改进：①决策窗口6→10（覆盖主要决策场景）②指数衰减权重（decay_factor=0.85，近",
+   "ref": "v1.2.88"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.89 效难篇机制化·识能难六维度分析 / 效难篇5要素机制化完成：①数据层xiaonan_rules.json（六难定义+试事观能原理+映射规则）②逻辑层NPCMan",
+   "ref": "v1.2.89"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.90 R109诚实核验修复·主难+附加难共存机制 / R109诚实核验发现v1.2.89声称-实际偏差：规则5（难信）被规则1-4屏蔽，永远不会触发 / 测试通过≠声",
+   "ref": "v1.2.90"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.91 英雄篇机制化·R109完整性核验+R156方法论一致性 / 英雄篇5要素机制化完整实现：数据层yingxiong_rules.json+逻辑层detect_yi",
+   "ref": "v1.2.91"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.92 R109原文保真核验·规则互斥性·测试同义反复陷阱 / R109第五层价值：原文保真核验——发现英雄篇数据层概念偷换（\"识人/用人\"二分替换原文\"聪明/胆力\"二",
+   "ref": "v1.2.92"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.93 行业基准完成度辨析·R109编号冲突自洽性修复 / 三路并行核验：功能模块（26路由/14数据文件/33测试文件/9模板）+认知体系（3天90+版本/160+原",
+   "ref": "v1.2.93"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.94 L3迁移层natural型扩展增量验证 / 张峻（雄悍·法家·natural·积极型）+王素（柔顺·儒学·natural·避退型）迁移案例创建 / natura",
+   "ref": "v1.2.94"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.95 L3迁移层11/11 NPC全覆盖完成 / 孙立（natural·周旋型·雄悍·伎俩）+周玄（hybrid·情境切换·间杂·null）+顾维（constant·",
+   "ref": "v1.2.95"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.96 P0诚实核验闭环+P1 R155正式验证 / R109第七层价值反向应用：验证P0声称\"L3迁移层11/11全覆盖\"真实性——五维度核验全部通过（NPC数量/类",
+   "ref": "v1.2.96"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.97 P1真实完成+全认知联合审计+认知跃迁 / P1-B跨关因果多节点引用改进：decision_history[-1]单点→提取上一关所有决策节点按时间拼接因果，",
+   "ref": "v1.2.97"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.98 原则审计自觉生长+6大关卡审美渐进优化 / 原则网络审计：R161/R168/R171可正式化，R154/R158/R159/R169/R170待验证 / 三条",
+   "ref": "v1.2.98"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.99 前端优化认知提炼+自适应+沉浸式交互优化 / 四大认知：①视觉装饰需匹配屏幕容量（320px超小屏做减法）②响应式是\"重排\"非\"缩小\"③沉浸式=连续性（滚顶+淡",
+   "ref": "v1.2.99"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.100 布局深度辨析与沉浸式核心改造 / 从\"网页式\"布局改为\"书卷舞台式\"四层空间模型：背景层（宣纸纹理）/舞台层（game-container）/悬浮层（stick",
+   "ref": "v1.2.100"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.101 状态栏风格统一+宽度对齐+卷轴边栏深度优化 / 状态栏与场景卡同源质感：linear-gradient→radial-gradient+宣纸暖色（rgba(24",
+   "ref": "v1.2.101"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.102 状态栏彻底对齐+统一游戏容器+全屏畅玩优化 / 真正根因：状态栏和主布局是两个独立block元素，各自有独立margin/padding和宽度约束，无法真正同步",
+   "ref": "v1.2.102"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.103 状态栏紧凑重设计+黄金比例空间分配+系统性布局审计 / 状态栏紧凑单行设计：label+value水平排列，高度60px→40px，gap:24px→12px ",
+   "ref": "v1.2.103"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.104 状态栏集成章节名+侧边栏标题区+全屏布局优化 / 去掉独立chapter-hero（占15-20%视口），章节名集成进状态栏左侧 / 侧边栏添加标题区\"当前场景",
+   "ref": "v1.2.104"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.105 平板尺寸深度适配+呼吸间距优化+业界设计吸收 / 1024-1199px中间档断点（iPad Pro竖屏1024px/Surface 75%约1100px）/ ",
+   "ref": "v1.2.105"
+  },
+  {
+   "date": "2026-07-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.106 顶部栏/侧边栏/内容区联合审计优化：面向游戏的设计方案 / 从工具类设计思维跃迁到游戏类设计思维 / 游戏化三要素：①即时反馈（状态变化视觉反馈：颜色变化+动画",
+   "ref": "v1.2.106"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.107 CSS组件化拆分三期+HTML模板拆分完整闭环 / game.css 2479→977行(-60%)，9个CSS组件文件，_overlays.html 154→",
+   "ref": "v1.2.107"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.108 JS组件化拆分三期+三层自包含模型验证 / _game_script.js 1032→40行(-96%)，7个JS组件文件，与HTML/CSS同名实现三层自包含",
+   "ref": "v1.2.108"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.109 模板六8/8里程碑完整实现+JS组件化验证 / 主动邀约/清明之心/材型预判/明察速记/一呼百应/纠正速度/前台解析/情报王8项全部落地 / 主线P0任务完成 ",
+   "ref": "v1.2.109"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.110 实践认知归档机制+处置可追溯性 / 主日志条目归档到practice_cognition_log_2026-07.md + 详细内容归档到practice_co",
+   "ref": "v1.2.110"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.111 JS函数未定义错误修复 / openSettings/toggleDesktopSidebarFromTop/toggleNpcDetails/makeDeci",
+   "ref": "v1.2.111"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.112 Service Worker缓存修复+状态依赖页面永不缓存 / 探索后无决策按钮问题定位：SW缓存/game页面导致302重定向后返回旧状态 / 修复：sw.j",
+   "ref": "v1.2.112"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.113 端到端测试分层验证完整闭环 / 16/16全通过（函数定义检查+顶部栏按钮+侧边栏Tab+NPC详情+探索按钮+结束观察→决策期+移动端测试）/ R202端到端",
+   "ref": "v1.2.113"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.114 前端页面一致性审查与显示优化完整闭环 / 37项问题修复（P0/P1全修13+11项+P2选择性修复2项）/ 四维扫描框架（模板层/CSS层/JS层/页面间）/",
+   "ref": "v1.2.114"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.115 知识树完善+顶部栏游戏审美优化+全局容器一致性完整闭环 / R173状态语义三态化原则 / R174意象匹配原则 / R175信息分层渐进披露原则 / R176",
+   "ref": "v1.2.115"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.122 双机制核验+缺陷闭环修复 / 决策反馈机制核验（R232多维度+R121三维贯穿） / NPC材型判断机制核验（R130识人力三层培养） / 发现4个真实缺陷并",
+   "ref": "v1.2.122"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.121 印章动画细化+知识树导出+编号冲突处理 / 印章盖章动力学四阶段（悬空→按压→回弹→稳定） / 知识树导出双格式（Markdown+FreeMind） / R1",
+   "ref": "v1.2.121"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.120 印章装饰三层扩展 / 场景印章三态（观/决/思对应观察/决策/反馈期） / 笔记卡片印章（\"解\"标识已解锁） / 关联图节点印章（\"悟\"标识已达阈+sealAp",
+   "ref": "v1.2.120"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.119 实践认知闭环推进 / 成果核验（v1.2.118篇目关联图DOM验证10/10通过） / 机制核验（领悟度计算/学习路径/关联关系6项全部通过） / 界面美化（",
+   "ref": "v1.2.119"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.118 P2-1篇目关联图可视化 / 纯SVG+JS手写力导向图（避免D3.js依赖） / 节点三态着色（已达阈金/临门银/未开始灰） / 30次力迭代布局（斥力+吸引",
+   "ref": "v1.2.118"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.117 知识树P1三项功能深化 / P1-1进度环入场动画（ringEntrance旋转+缩放+ringGlow金光循环） / P1-2领悟度达成全屏仪式感（印章浮现+",
+   "ref": "v1.2.117"
+  },
+  {
+   "date": "2026-07-27",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.116 知识树P0三项功能深化 / P0-1关联标签可点击跳转+金色脉冲高亮 / P0-2笔记全文modal（修复引号转义问题，改用data属性传递） / P0-3篇目",
+   "ref": "v1.2.116"
+  },
+  {
+   "date": "2026-07-28",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.128 决策脉络验证+CSS布局隔离修复+同类问题排查闭环 / 用户反馈驱动：①决策脉络真实贯穿验证（15决策节点72选项37条跨关卡因果引用，非虚假贯穿）②线索卡片展",
+   "ref": "v1.2.128"
+  },
+  {
+   "date": "2026-07-28",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.127 NPC场景化登场+冲突场景增强+联合审计+打包验证完整闭环 / 用户反馈驱动：①群芳谱角色登场（11个NPC全部在各关卡登场，passing/brief/voi",
+   "ref": "v1.2.127"
+  },
+  {
+   "date": "2026-07-28",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.126 关卡节奏与线索系统优化+实践认知闭环 / 用户反馈驱动：①关卡节奏重构（level_1/level_2新增第二决策节点，形成\"观察→决策→复盘→结算\"闭环）②线",
+   "ref": "v1.2.126"
+  },
+  {
+   "date": "2026-07-28",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.125 启动体验优化+问题修复闭环 / 打包产物辨析发现3问题并修复：①input() EOFError非交互兜底（safe_input_exit超时+异常捕获）②se",
+   "ref": "v1.2.125"
+  },
+  {
+   "date": "2026-07-28",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.124 体验层P1完善+文档体系化 / 实践认知日志体系化（L1-L5五层产出标准+文件生长关系+螺旋上升机制） / 异常白屏修复（全局errorhandler三层兜底",
+   "ref": "v1.2.124"
+  },
+  {
+   "date": "2026-07-28",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.123 内测就绪度评估+打包验证+缺陷闭环 / 内测就绪度分层评估L1-L6 / /manifest.json 500错误根因排查（Blueprint冗余路由与Flas",
+   "ref": "v1.2.123"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.150 人物/线索两Tab时间-形式-内容三维矩阵辨析+实践认知日志补齐 / 用户要求辨析实时交互层①人物②线索两Tab的时间/形式/内容/范围/边界/响应机制+补齐实",
+   "ref": "v1.2.150"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.149 前关认知继承断链修复——幽灵引用补全 / 用户报告\"前关认知继承\"只显示第一个选择的篇目认知，第二节点认知缺失 / 根因：L1引用reflection_reco",
+   "ref": "v1.2.149"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.148 决策回顾conditional_results一致性修复 / 用户报告\"决策回顾没有跟随选择变动\"——决策2始终显示固定默认结果，未反映前置选择的条件覆盖 / ",
+   "ref": "v1.2.148"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.147 工作/内斗标签移除（《人物志》内核一致性）+侧边栏人物志职责边界辨析 / 用户要求辨析工作/内斗标签是否符合《人物志》内核+辨析侧边栏人物志属性/板块/职责边界",
+   "ref": "v1.2.147"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.146 线索标签样式一致性+九征解释字典完备性+知识树跨关累积一致性 / 线索标签字号不一致：根因=.clue-ninesign-tag/.ninesign-cat/.",
+   "ref": "v1.2.146"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.140 剧情选择结果关联真实性深度辨析 / 用户要求\"逐个检查是否真实落地？还是虚假的关联？深度辨析优化\" / 四维度辨析框架：①数据层（字段唯一性）②语义层（imme",
+   "ref": "v1.2.140"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.138 全场景端到端测试+关卡过渡遮罩修复 / 梳理近20轮实践待办项：P0级L6 scene_3存在已验证PASS，P1级L4条件结果数据层存在（6处conditio",
+   "ref": "v1.2.138"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.137 元认知提炼与端到端验证闭环 / 深度辨析v1.2.134-v1.2.136冲突消解过程，从两组冲突（R294 vs实践、R294 vs R295）提炼通用模式\"",
+   "ref": "v1.2.137"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.133 剧情因果图谱系统性梳理+有向图核验机制+机制作用域边界控制 / 用户反馈驱动：①系统性扫描6关15决策节点58选项建立完整因果图谱（4节点类型+5边类型），9条",
+   "ref": "v1.2.133"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.145 三问题联合修复+最近10轮假闭环核验+展示层与加成层数据源分离 / observing英文残留→补映射'观察' / 前关认知继承断链→展示层(已解锁篇目)+加成",
+   "ref": "v1.2.145"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.144 端到端渲染验证+运行时缓存型假闭环发现+三层验证闭环 / v1.2.143假闭环暴露：只做数据层审计没重启服务器→L1-L5渲染全空 / 重启服务器+6关API",
+   "ref": "v1.2.144"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.143 利害分析范围边界辨析+全系统100%填充+复杂系统可控范围三角定位 / L6填充率0%→批量补12选项lihai_analysis（隐性后果维度：身份定义/关系",
+   "ref": "v1.2.143"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.142 元执行提升·R122原则递归应用+R92清理+R311假闭环全系统扫描 / R92清理8个_tmp_.py / R122递归扫描R308发现3个新违反（当前关预",
+   "ref": "v1.2.142"
+  },
+  {
+   "date": "2026-07-29",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.141 利害分析缺漏修复+知识树渐进透露+侧边栏历程关系变化三任务联合闭环 / 三任务恰好覆盖R311假闭环三种模式：任务1=数据缺失型（42选项lihai_analy",
+   "ref": "v1.2.141"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.164 P11.3 box-shadow域递归变量化——R339 5判据全量应用+判据⑥候选（多参数域阈值） / 用户要求\"继续推进后续优化+实践认知一致+递归更新+字",
+   "ref": "v1.2.164"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.160 P10高级弹窗类z-index递归变量化——R338复合组件内部相对层级原则 / 用户要求\"继续推进后续优化路径，思考实践认知一致，同时思考递归更新，推进实践落",
+   "ref": "v1.2.160"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.159 P9全局z-index变量化——R26递归+R337一致性原则 / 用户要求\"继续推进后续优化路径，思考实践认知一致，同时思考递归更新，推进实践落实，注意在实践",
+   "ref": "v1.2.159"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.158 认知冲突辨析与修复——R336语义可区分性原则提出 / 用户要求\"启动项目，辨析认知冲突，以及优化前端设计，思考实践认知一致性检查\" / L1实践：通过启动项目",
+   "ref": "v1.2.158"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.157 P7关系徽章颜色映射完备性——枚举完备性原则提出 / 用户要求\"继续推进后续优化路径，思考实践认知一致，同时思考递归更新，推进实践落实，注意在实践中提炼认知，通",
+   "ref": "v1.2.157"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.156 P4嵌套折叠简化——识人五步tooltip改造 / 用户要求\"继续推进后续优化路径+完成后启动验证项目\" / L1实践：识人五步从JS onclick折叠改为C",
+   "ref": "v1.2.156"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.155 P3操作层独立化+图标系统统一 / 用户要求\"继续推进后续优化路径，思考实践认知一致，同时思考递归更新，推进实践落实\" / L1实践：操作层用`<div cla",
+   "ref": "v1.2.155"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.154 P2核心层信息分组——3视觉子组落地 / 用户要求\"继续推进后续优化路径，思考实践认知一致，同时思考递归更新，推进实践落实，注意在实践中提炼认知\" / L1实践",
+   "ref": "v1.2.154"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.153 P1样式整合——NPC卡片样式单一真源建立 / 用户要求\"推进待办任务，注意任务节点的关卡贯穿的一致性，注意实践与认知闭环\"+\"启动认知跃迁，开启元认知推进，消",
+   "ref": "v1.2.153"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.152 认知跃迁——R328 vs R329递归冲突消解+关卡贯穿一致性审计 / 用户要求\"开启元认知推进，消解认知冲突，针对现有认知进行联合审计\" / 联合审计：扫描",
+   "ref": "v1.2.152"
+  },
+  {
+   "date": "2026-07-30",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.151 侧边栏人物栏NPC卡片深度辨析+P3关键bug修复（has_details信息锁死） / 用户要求深度辨析每个NPC的展示内容/职责/边界/嵌套功能，形成实践认",
+   "ref": "v1.2.151"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.178 P12.12 全局反色文本#fff硬编码变量化——R340定义完备性递归+R339判据⑤适用边界认知+文件恢复实践 / 用户要求\"基于审计结果，继续推优化+实践",
+   "ref": "v1.2.178"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.177 P12.11 全局文本色硬编码变量化——R340定义完备性递归+R340判据③四层验证体系正式化首次应用 / 用户要求\"继续推优化+实践认知一致+递归更新+推进",
+   "ref": "v1.2.177"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.176 P12.10 R341子判据①-a全局递归应用收尾——3项余量/遗漏修复+全量扫描闭环+R340判据③四层验证体系候选正式化评估 / 用户要求\"继续推优化+实践",
+   "ref": "v1.2.176"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.175 P12.9 R341子判据①-a全局递归应用——5项半透明背景组件修复+R340定义完备性补充（新增--color-blue）+扫描脚本偏差修正认知 / 用户要",
+   "ref": "v1.2.175"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.174 P12.8 关系徽章半透明背景可访问性修复——R341判据①递归深化（补充2子判据：①-a文本色余量<0.2禁用半透明/①-b装饰色禁用文本位）+方案B实色pa",
+   "ref": "v1.2.174"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.173 P12.2.2 全量色彩WCAG AA合规性检查——R341正式化（2次实践验证+适用边界明确）+R340一并正式化 / 用户要求\"继续推进后续优化+实践认知一",
+   "ref": "v1.2.173"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.172 P11.8 filter/backdrop-filter域变量化——R339判据⑥正式化+CSS工程五维完备性框架第9域 / 用户要求\"继续推进后续优化+实践认",
+   "ref": "v1.2.172"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.171 P11.7.1 R339判据⑧⑦候选正式化——transition-delay域2域验证（纯认知正式化实践） / 用户要求\"继续推进后续优化+实践认知一致+递归",
+   "ref": "v1.2.171"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.170 P11.7 animation-duration域递归变量化——R339判据⑧候选正式化（delay时间序列编排豁免）+判据⑦候选适用边界明确化+CSS工程五维",
+   "ref": "v1.2.170"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.169 P12.5 opacity域全量变量化——R339判据⑦候选实践（动画配套值豁免边界）+CSS工程五维完备性7域闭环 / 用户要求\"继续推进后续优化+实践认知一",
+   "ref": "v1.2.169"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.168 P12.2 色彩对比度修复——R341候选实践（色彩可访问性语义层级）+R340判据③体验落地验证 / 用户要求\"继续推进后续优化+实践认知一致+递归更新+推进",
+   "ref": "v1.2.168"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.166 P11.6 line-height域递归变量化——R339无单位连续数值域验证+判据⑤跨语义域扩展 / 用户要求\"继续推进后续优化+实践认知一致+递归更新+推进",
+   "ref": "v1.2.166"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.165 P11.5 letter-spacing域递归变量化——R339单参数连续域验证+CSS工程五维完备性闭环 / 用户要求\"继续推进后续优化+实践认知一致+递归更",
+   "ref": "v1.2.165"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.163 P11.2.1 font-size视觉回退修复——R339判据④设计精确值豁免+判据⑤跨语义域不可合并 / 用户要求\"继续推进后续优化+字体变化了但没以前好看了",
+   "ref": "v1.2.163"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.162 P11.2 font-size域递归变量化——R339动态阈值正式化+等距值合并方向判据 / 用户要求\"继续推进后续优化，针对优化实践，思考实践认知一致，同时思",
+   "ref": "v1.2.162"
+  },
+  {
+   "date": "2026-07-31",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.161 P11.1 border-radius域递归变量化——R339连续数值域语义层级合并原则 / 用户要求\"继续推进后续优化，针对优化实践，思考实践认知一致，同时思",
+   "ref": "v1.2.161"
+  },
+  {
+   "date": "2026-08-01",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "项目实践认知闭环提炼",
+   "ref": "oc:1785595088515"
+  },
+  {
+   "date": "2026-08-01",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.184 元认知提炼——实践认知螺旋上升必生成原则（R342候选）+归档缺口全量核验 / 用户要求\"基于本次实践提炼实践认知形成实践→认知→再实践闭环+提炼元认知：每次实",
+   "ref": "v1.2.184"
+  },
+  {
+   "date": "2026-08-01",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.183 P12.18探索叙事流完整落地+20个遗留测试同步修复+材理篇思维方式标签R282回归修复 / 用户要求\"继续推进剩余任务\" / L1实践：①20个遗留测试同步",
+   "ref": "v1.2.183"
+  },
+  {
+   "date": "2026-08-01",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.182 P12.17 linear-gradient变量化+审计盲区同构定律确立——第3次审计盲区同构验证 / 用户要求\"继续推后续实践优化+实践认知一致+递归更新+推",
+   "ref": "v1.2.182"
+  },
+  {
+   "date": "2026-08-01",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.181 P12.15 JS文件恢复+四层验证第5次应用——审计完整性认知+R340三层完备性递归应用到JS文件 / 用户要求\"基于审计结果，继续推后续实践指引优化，针对",
+   "ref": "v1.2.181"
+  },
+  {
+   "date": "2026-08-01",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.180 P12.14 死代码清理+R340前置判据认知——v1.2.179认知盲点修正 / 用户要求\"基于审计结果，继续推优化+实践认知一致+递归更新+推进实践落实+提",
+   "ref": "v1.2.180"
+  },
+  {
+   "date": "2026-08-01",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.179 P12.13 七雄国家色变量化——R339判据⑤双向验证·跨语义域拆分方向+R340定义完备性递归 / 用户要求\"基于审计结果，继续推优化+实践认知一致+递归更",
+   "ref": "v1.2.179"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.199 P12.18 交互体验优化——渐进披露出现维度原则（R343候选）+探索叙事微反馈+反馈期模块折叠 / 用户要求\"进行联合审计，注意推进优化界面的交互形式。可以",
+   "ref": "v1.2.199"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.198 会话与存档分离——SaveStore 抽象层+多用户多存档+原子写/损坏恢复/迁移兼容/防溢出（R109实测+R342认知闭环） / 用户要求\"推进当前实践的技",
+   "ref": "v1.2.198"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.197 会话溢出实战根因定位+治本修复——Flask-Session缺失被静默回退Cookie导致level_5决策丢失（R109实测数据闭环+R342承诺/发现闭环）",
+   "ref": "v1.2.197"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.196 阶段性联合审计——对象层事实核验+四层漏洞排查+spec变更块遗漏修复（R109诚实性多结构递归核验+审计自身遵循R342） / 用户要求\"针对已有实践进行阶段",
+   "ref": "v1.2.196"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.195 引擎兜底推广收尾——judgment_feedbacks/liuye_definitions双域静默消费点补全（v1.2.192 L5指引承接+R289防漂移三",
+   "ref": "v1.2.195"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.194 条件解锁前端消费端闭环——conditionally_unlocked_notes双弹窗落地展示（v1.2.193 L5指引承接+R340三层完备递归到运行时反",
+   "ref": "v1.2.194"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.193 条件解锁机制落地——trigger_condition从展示提示升级为引擎精确条件解锁（v1.2.187承诺兑现+R289条件结果机制延伸至运行时状态） / 承",
+   "ref": "v1.2.193"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.192 接识篇策略映射缺口审计——3新策略补齐+引擎告警兜底（R289防漂移模式推广） / 承接v1.2.191 L5指引4\"引擎兜底模式推广：检查其他静默丢弃点（co",
+   "ref": "v1.2.192"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.191 引擎映射兜底改进——无映射策略显式告警+独立统计+不稀释倾向强度（R289深化至引擎防御性兜底） / 承接v1.2.189/190 L5指引3\"引擎映射兜底改进",
+   "ref": "v1.2.191"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.190 结局触发路径端到端测试补充——identity_map三组合完整L6流程断言结局页标题（R289深化至端到端验证） / 承接v1.2.189 L5指引4\"结局触",
+   "ref": "v1.2.190"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.189 英雄倾向策略映射缺口审计——yingxiong_rules缺3策略映射修复（R289深化至英雄倾向值域）+v1.2.188乱码错误修正 / 承接v1.2.188",
+   "ref": "v1.2.189"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.188 结局触发数据反向引用审计——endings.json值域不匹配重大bug修复（R289深化至结局域）+6项守护测试穷举断言 / 承接v1.2.187 L5指引4",
+   "ref": "v1.2.188"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.187 反向引用完备性审计——10个孤儿反思笔记接线修复（R289双向闭环深化）+守护测试穷举断言 / 承接v1.2.186 L5指引4\"反向审计可扩展到NPC/ref",
+   "ref": "v1.2.187"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.186 全量数据引用完备性审计——L45孤儿线索接线修复（R276/R277/R289体系延伸）+守护测试穷举断言 / 承接v1.2.185 L5指引\"其余关卡数据完备",
+   "ref": "v1.2.186"
+  },
+  {
+   "date": "2026-08-02",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.185 探索叙事流数据完备性收尾——micro_feedback全量覆盖（R277消费端闭环落地）+数据完整性守护测试穷举断言模式 / 用户要求\"按照相同标准继续推进后",
+   "ref": "v1.2.185"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.209 联合审计——业界数据驱动四范式(场景节点/任务引擎/对话树/事件脚本)对标差距矩阵 + 三阶段演进路径(数据层字段化→场景节点图→任务步进引擎) + 两条新判据",
+   "ref": "v1.2.209"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.208 P12.28 舞台递归审计修复——幕布残留bug+死代码清理+引导退役（过渡组件生命周期完整律+机制退役连带清理律+双重组件叠加审计） / 用户要求\"途经·巡访",
+   "ref": "v1.2.208"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.207 P12.27 场景步进+画像卡升级——人物按场景节拍分布（行业场景容器模式）+立绘向行业优秀做法靠拢（场景容器模式+渐进披露升级形态+演进路径先行） / 用户要",
+   "ref": "v1.2.207"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.206 P12.26 舞台场景化+人物活动化+对话气泡语义修正（场景转换感+R109诚实） / 用户要求\"注意，有些不是对话，是《人物志》的观察角度。思考场景转换和人物",
+   "ref": "v1.2.206"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.205 P12.25 参与感升级——探索现场（行动卡+进度）+对话气泡+场景变换幕布（行动/进程参与+场景变换仪式） / 用户要求\"思考进一步完善，结合行业实践，思考完",
+   "ref": "v1.2.205"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.204 P12.24 舞台站位+场景幕布——立绘卡从垂直列表→场景舞台（空间锚点），观察期场景切换仪式（时间锚点） / 用户要求\"当前只有图标立绘，且没有时间转换、场景",
+   "ref": "v1.2.204"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.203 P12.23 立绘激活——cameo名字牌emoji→本地水墨立绘（角色主体化第一批，行业对标落地） / 用户要求\"对标行业游戏，思考交互与视觉体验优化，可移动",
+   "ref": "v1.2.203"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.202 P12.22 观察期叙事流系统性重构——名字牌先名后实+对话行激活（增量失效后的结构级重构） / 用户要求\"深度辨析重做，思考系统性重构\"（对v1.2.201不",
+   "ref": "v1.2.202"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.201 P12.21 剧情化试点——NPC登场序列化+对话高亮（叙事资产呈现升级，视觉小说式） / 用户要求\"思考推进交互界面形式的优化，卡片化？或者剧情化，联合行业内",
+   "ref": "v1.2.201"
+  },
+  {
+   "date": "2026-08-03",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.200 P12.20 R343递归应用——NPC群芳谱渐进出现（线索渐进同构）+对象层事实核验+四层验证+版本号质疑暴露认知自检盲区 / 用户要求\"文档只更新了实践本身",
+   "ref": "v1.2.200"
+  },
+  {
+   "date": "2026-08-05",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.210 P12.28 数据层字段化——scene_group 字段化 + level_6 创建 + clues.json 增强（规则分组是数据驱动脚手架+auto_cl",
+   "ref": "v1.2.210"
+  },
+  {
+   "date": "2026-08-06",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "阅读项目代码并启动前后端服务",
+   "ref": "oc:1785977572266"
+  },
+  {
+   "date": "2026-08-06",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.215 P12.33 跨期记忆串联——NPC 记得你先前的选择，选择即塑造跨关可见（沉浸式互动优化③，行业对标 底特律变人/巫师） / 用户要求\"继续推进优化，促进实践",
+   "ref": "v1.2.215"
+  },
+  {
+   "date": "2026-08-06",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.214 P12.32 场景热区化——探索项从按钮列表升级为舞台场景锚点（沉浸式互动优化①，行业对标 Pentiment/逆转裁判/极乐迪斯科） / 用户要求\"深度辨析，",
+   "ref": "v1.2.214"
+  },
+  {
+   "date": "2026-08-06",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.213 P12.31 人物动起来——路过真走 + 背景 Ken Burns 生命力 + 说话表现联动（引擎取舍分层判据落地，不引引擎） / 用户要求\"思考如何让人物动起",
+   "ref": "v1.2.213"
+  },
+  {
+   "date": "2026-08-06",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.212 P12.30 场景节点图回归修复——决策跳过 bug + 舞台裁剪 + 节点背景跟随 + CSS 立像化呈现 + 游戏引擎审计（阶段跳转语义归属层 / API ",
+   "ref": "v1.2.212"
+  },
+  {
+   "date": "2026-08-06",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.211 P12.29 场景节点图（数据驱动试点 Phase 2）——scene_nodes 裂解为 obs_0/obs_1/obs_2/decision/feedbac",
+   "ref": "v1.2.211"
+  },
+  {
+   "date": "2026-08-07",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "审计游戏机制缺口与bug (@explore subagent)",
+   "ref": "oc:1786068116533"
+  },
+  {
+   "date": "2026-08-07",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "审计数据驱动消费缺口 (@explore subagent)",
+   "ref": "oc:1786068122031"
+  },
+  {
+   "date": "2026-08-07",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.222 P12.37 机制补全+数据驱动推进+新角色批量生成（10项并行）  [v1.2.222.md](file:///d:/纵横天下-A0C964/华为家庭存储/M",
+   "ref": "v1.2.222"
+  },
+  {
+   "date": "2026-08-07",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.219 P12.37 机制补全+数据驱动推进（6项并行） 决策→反馈衔接+推理台摘要带入决策期 / 线索元数据可视化（acquisition_method/is_hid",
+   "ref": "v1.2.219"
+  },
+  {
+   "date": "2026-08-07",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.220 P12.37 related_clues 全填充 + 时间轴点击 + TaskManager 原型 + 新角色批量生成 related_clues 52条人工审",
+   "ref": "v1.2.220"
+  },
+  {
+   "date": "2026-08-07",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.221 P12.37 新角色观察期 cameo 补全 level_3-6 各关 scene_1.npc_cameos 补全 3 新角色（fang_ya/zhong_yu",
+   "ref": "v1.2.221"
+  },
+  {
+   "date": "2026-08-07",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.218 P12.36 生图替代方案实测定案 + 背景资产本地化（24 张本地背景，运行时零远程生成，立绘固定资产定律延伸至全部生成资产） / 用户要求\"继续推进后续实践",
+   "ref": "v1.2.218"
+  },
+  {
+   "date": "2026-08-07",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.217 P12.35 观察→决策自然衔接——决策期关键人物锚定（人物条+节点芯片+⚖ 决策关键标记+focusDecisionNpc 定位；沉浸式互动优化④，四方向清单",
+   "ref": "v1.2.217"
+  },
+  {
+   "date": "2026-08-07",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.216 P12.34 线索推理动作化——推理台（玩家的思维外化容器，决策前拼出自己的判断；沉浸式互动优化②，认知跃迁四审问定案） / 用户要求\"审视现有认知，进行认知跃",
+   "ref": "v1.2.216"
+  },
+  {
+   "date": "2026-08-09",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "审计推理台机制完整性 (@explore subagent)",
+   "ref": "oc:1786269018571"
+  },
+  {
+   "date": "2026-08-09",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "审计机制间协作闭环 (@explore subagent)",
+   "ref": "oc:1786269022206"
+  },
+  {
+   "date": "2026-08-09",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "审计页面布局与沉浸感 (@explore subagent)",
+   "ref": "oc:1786269025435"
+  },
+  {
+   "date": "2026-08-09",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.225 P12.40 界面游戏化重构（719 passed / 0 failed） 设计辨析输出 `docs/design_docs/ui_gamefeel_redes",
+   "ref": "v1.2.225"
+  },
+  {
+   "date": "2026-08-09",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.224 P12.39 审计修复全量闭环（719 passed / 0 failed） P0-1 关卡感知 TaskManager（ensure_level_built ",
+   "ref": "v1.2.224"
+  },
+  {
+   "date": "2026-08-09",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.223 P12.38 TaskManager 深度集成 + 认知记录完整化（719 passed） 场景上下文注入 task_status + 侧边栏任务面板（进度/进",
+   "ref": "v1.2.223"
+  },
+  {
+   "date": "2026-08-10",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "审计游戏机制完整度 (@explore subagent)",
+   "ref": "oc:1786328293837"
+  },
+  {
+   "date": "2026-08-10",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "审计剧情完整度 (@explore subagent)",
+   "ref": "oc:1786328303230"
+  },
+  {
+   "date": "2026-08-10",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.227 P12.42 审计残余项闭环，719 passed / 0 failed。L6 身份判定消费 60 组合完整数据（strategy.py 读取 triple_c",
+   "ref": "v1.2.227"
+  },
+  {
+   "date": "2026-08-10",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.226 P12.41 沉浸式互动四方向功能缺口闭环，719 passed / 0 failed。A 机制修复：L3 元决策早退提取 `_apply_decision_e",
+   "ref": "v1.2.226"
+  },
+  {
+   "date": "2026-08-11",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.229 P12.44 界面游戏化 v2.0 Phase 2 收尾（G3 主区扩宽 + G4 标签占位），719 passed / 0 failed。G3：`.card-",
+   "ref": "v1.2.229"
+  },
+  {
+   "date": "2026-08-11",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.228 P12.43 界面游戏化 v2.0 Phase 1（G1 信息去重闭环 + G2 侧边栏统一宏），719 passed / 0 failed。G1：删除反馈期「",
+   "ref": "v1.2.228"
+  },
+  {
+   "date": "2026-08-12",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.236 P12.50 页面功能布局优化，741 passed / 0 failed。①线索引导卡精简为紧凑工具条（`clue-toolbar`：标题+计数+推理台入口）",
+   "ref": "v1.2.236"
+  },
+  {
+   "date": "2026-08-12",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.235 P12.49 触发器入口移入左侧栏（对齐用户意图 + 人物志入口修复），741 passed / 0 failed。v1.2.234 顶栏 HUD 按钮与用户真",
+   "ref": "v1.2.235"
+  },
+  {
+   "date": "2026-08-12",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.234 P12.48 信息架构重构（顶层触发器 + 开关一致性 + 人物向聚合），741 passed / 0 failed。①推理台从侧边栏 tab 升级为独立顶层触",
+   "ref": "v1.2.234"
+  },
+  {
+   "date": "2026-08-12",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.233 P12.47 六→四标签 IA 精简（G4 标签合并实化），738 passed / 0 failed。顶层六标签收敛为四标签「人物志/线索簿/推理台/档案馆」",
+   "ref": "v1.2.233"
+  },
+  {
+   "date": "2026-08-12",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.232 P12.46 推理台迁入侧边栏 + 原地局部换场，738 passed / 0 failed。①推理台从中央弹层迁入侧边栏 tab（替代 v1.2.230 中央",
+   "ref": "v1.2.232"
+  },
+  {
+   "date": "2026-08-12",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.231 P12.45 舞台双侧导航 + 节拍进度并入标题行，738 passed / 0 failed。`navigateSceneNode(direction)` 双",
+   "ref": "v1.2.231"
+  },
+  {
+   "date": "2026-08-12",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.230 P12.44.5 舞台沉浸聚焦层（自绘全屏），738 passed / 0 failed。不请求浏览器原生全屏（Fullscreen API 权限/兼容性 ov",
+   "ref": "v1.2.230"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "分析前端模板与样式架构 (@explore subagent)",
+   "ref": "oc:1786584844899"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "分析文件规模与文档膨胀 (@explore subagent)",
+   "ref": "oc:1786584849329"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.241 P12.48 路由拆分 G5c-2——action_routes.py 1194→373 行按动作域拆 action/ 子包（G5 超限第四项） / 用户要求\"",
+   "ref": "v1.2.241"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.240 P12.47 Python 拆分 G5c-1 + 常规审查认知体系——npc.py 1106→12 行薄封装拆 npc_manager 包 + review_p",
+   "ref": "v1.2.240"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.239 G5b JS 模块化（G5 九项超限第二项），743 passed / 7 xfailed。_sidebar.js 877→251 行按职责拆 `_sideba",
+   "ref": "v1.2.239"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.238 代码库治理 G0-G4 + CSS 规模治理 G5a（防微杜渐体系启动：规模基线/文档治理/行业审计三件套/game.css 拆分），743 passed / ",
+   "ref": "v1.2.238"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.237 P12.51 侧边触发器组显示根治（宏未闭合修复 + CSS 状态驱动 + 版本号 bump），742 passed / 0 failed。三级取证（CDP 实",
+   "ref": "v1.2.237"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.246 P12.53 焦点/触控守护 G7 + 收尾定稿 G8——AX-1 键盘路径+RS-2 触控热区≥44px 无障碍守护（::after 扩域法）+ CLAUDE",
+   "ref": "v1.2.246"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.245 P12.52 缓存治理 G6——ASSET_VERSION 唯一真源 + {{ asset_ver }} 单点化（26 处手写 ?v= 全部收敛） / 用户要求",
+   "ref": "v1.2.245"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.244 P12.51 测试分层 G5e——test_l3_migration 1020行→4 分层文件 + test_yingxiong_pian 836行→4 分层文",
+   "ref": "v1.2.244"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.243 P12.50 模板拆分 G5d——_scene_card 809→45 行三幕 partial + _sidebar_macro 689→365 行三层宏（G5",
+   "ref": "v1.2.243"
+  },
+  {
+   "date": "2026-08-13",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.242 P12.49 场景构建拆分 G5c-3——scene_builder.py 1194→0 行拆 helpers/phases/scene_context 包（G",
+   "ref": "v1.2.242"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "项目实践认知螺旋提升",
+   "ref": "oc:1786670136273"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "探索 core spine 源码 (@explore subagent)",
+   "ref": "oc:1786671570642"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "探索能力缝隙与组合机制 (@explore subagent)",
+   "ref": "oc:1786671574310"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "提取 floating_mirror 认知体系结构 (@explore subagent)",
+   "ref": "oc:1786672306876"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "提取 floating_mirror 认知体系结构 (@explore subagent)",
+   "ref": "oc:1786673418349"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "检查人格插件加载及技能情况",
+   "ref": "oc:1786677081547"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.251 P12.58 舞台层序修正 + 场景事件嵌入 + 线索去重复 + 全屏优化（818 passed / 1 skipped） / 用户反馈\"人物被遮罩、全屏问题、",
+   "ref": "v1.2.251"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.249 P12.56 R282 数据修复 + 背景舞台组件化 + 任务笺识人指引（794 passed / 1 skipped） / 用户要求\"按推荐修复 R282、背",
+   "ref": "v1.2.249"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.248 P12.55 全屏层级一致性 + 响应式级联倒置全面收归 + 移动端入口补位 + 机制一致性审计（791 passed / 1 skipped） / 用户要求\"",
+   "ref": "v1.2.248"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.247 P12.54 布局级联倒置修复 + 触发器常显 + 线索簿/推理台双节点聚合（775 passed / 1 skipped） / 用户反馈\"侧边栏被挤压到内容区",
+   "ref": "v1.2.247"
+  },
+  {
+   "date": "2026-08-14",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.252 P12.59 舞台原子化 P0/E0——构件注册表 + 风格令牌 + 立绘显式化 + Phaser 引擎骨架（827 passed / 1 skipped，+9",
+   "ref": "v1.2.252"
+  },
+  {
+   "date": "2026-08-17",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.253 P12.60 backlog 四项收官——B5 关卡跳转落盘 + B4 任务实时刷新 + B3 探索项数据补齐 + B2 上下文复核豁免（835 passed ",
+   "ref": "v1.2.253"
+  },
+  {
+   "date": "2026-08-17",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.258 P12.64 沉浸跑图 P2 跟随悬浮信息——贴近目标信息卡 + 跟随 + 多目标取最近 + 设计文档 4+3 决策固化（894 passed / 1 skip",
+   "ref": "v1.2.258"
+  },
+  {
+   "date": "2026-08-17",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.257 P12.63 沉浸跑图 P1 地图空间化——出口门导航 + 俯视小地图 + 换场引擎重建（883 passed / 1 skipped，+14 守护） / 用户",
+   "ref": "v1.2.257"
+  },
+  {
+   "date": "2026-08-17",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.256 P12.62 沉浸跑图 P0 玩家角色引擎——自由移动 + 路径寻路 + AABB 碰撞 + 摄像机跟随（869 passed / 1 skipped，+11 ",
+   "ref": "v1.2.256"
+  },
+  {
+   "date": "2026-08-17",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.260 P12.66 沉浸跑图 P4 全流程沉浸——观察→决策→反馈全流程舞台化（924 passed / 1 skipped，+17 守护） / 用户指令\"继续推进 ",
+   "ref": "v1.2.260"
+  },
+  {
+   "date": "2026-08-17",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.259 P12.65 沉浸跑图 P3 全部悬浮化——立绘详情/线索发现/场景事件三悬浮层 + DOM 回退桥（907 passed / 1 skipped，+13 守护",
+   "ref": "v1.2.259"
+  },
+  {
+   "date": "2026-08-18",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "盘点交互一致性现状 (@explore subagent)",
+   "ref": "oc:1787018815410"
+  },
+  {
+   "date": "2026-08-18",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "更新 opencode",
+   "ref": "oc:1787043705878"
+  },
+  {
+   "date": "2026-08-18",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.261 P12.67 区域探索 P1 区域平移滑动 + 任务笺\"下一区\"指引（934 passed / 1 skipped，+10 守护） / 用户选择\"舞台探索 P1",
+   "ref": "v1.2.261"
+  },
+  {
+   "date": "2026-08-18",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.262 P12.68 舞台探索 P2 交互一致性收编——探索进度/线索计数多端同步 + 侧边栏结构保全 + 引擎收集态净写 + 移动端推理台入口（945 passed ",
+   "ref": "v1.2.262"
+  },
+  {
+   "date": "2026-08-19",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "游戏前端交互审计与重构方向",
+   "ref": "oc:1787107919330"
+  },
+  {
+   "date": "2026-08-19",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Explore frontend production DOM UI (@explore subagent)",
+   "ref": "oc:1787107971540"
+  },
+  {
+   "date": "2026-08-19",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Explore Phaser stage engine layer (@explore subagent)",
+   "ref": "oc:1787107975557"
+  },
+  {
+   "date": "2026-08-19",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "根据项目文档启动项目",
+   "ref": "oc:1787117565237"
+  },
+  {
+   "date": "2026-08-19",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.263 前端交互行业审计 v2.0 决策里程碑 + P0 换肤全量落地（945 passed / 1 skipped，超限 0） / 用户要求以资深游戏设计大师身份审计",
+   "ref": "v1.2.263"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.265 P5 舞台全屏化+题签入台（945/1） / 舞台非全屏+文字不悬浮 / L3：①陈旧进程（v1.2.262 悬挂 6 天）致假实测——R371 重启判据②题签",
+   "ref": "v1.2.265"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.266 决策沉浸第二轮+引擎回归修复（945/1） / 决策交锋化+去重误删 / L3：①落印确认仪式+未察封条+墨晕入场（逆转裁判对标）②字符串级 script 去重",
+   "ref": "v1.2.266"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.276 前端设计大师审计 + 认知体系治理（945/1，超限 0） / 联合审计交互+页面设计+认知文档完善性 / L3：①令牌单点升级优于散点（9px×79 处一个令",
+   "ref": "v1.2.276"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.277 人物五域收口+交互体验提升（950/1，+5 守护） / 人物未完成归并递归检查+交互提升 / L3：①五域交叉审计（数据/半身/全身三角度/prompts/登",
+   "ref": "v1.2.277"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.278 认知体系治理收口+R383-386 正式化（950/1） / principles_index 治理+横向认知提炼 / L3：①S 标准段独立成档（453→39",
+   "ref": "v1.2.278"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.279 表达一致性归一（950/1） / 布局规划一致性核查+审美表达统一+大师审计 / L3：①CSS 令牌绕用硬审计（radius 直写 48/hex 233/阴影",
+   "ref": "v1.2.279"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.275 舞台空间语义审计落地（945/1） / 物品/装饰/空间/站位/交互审视+透明生成验证 / L3：①物品语义位含高度维（桌上物桌面位 obj-desk-top）",
+   "ref": "v1.2.275"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.273 全身立绘 33 张+三角度伪 3D（945/1） / 正面像+故事形象+伪 3D / L3：①三角度切换=轻伪 3D（鼠标区间转朝向）②插值背景场抠图（边界环采",
+   "ref": "v1.2.273"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.272 全身立绘自适应+场景空间强化（945/1） / 半身→全身+比例+场景切换 / L3：①素材自适应分派（HEAD 探测 fullbody+宽高比>1.9 判全身",
+   "ref": "v1.2.272"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.271 2.5D 空间化+对话式立绘（945/1） / 用户裁决五步全做 / L3：①对话式+镜头推近（AVG 范式）②鼠标分层视差（0.3x/0.6x/1.0x）③w",
+   "ref": "v1.2.271"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.270 人物去缩放+决策上层化+图层阶梯（945/1） / 点击人物不放大+决策舞台上层 / L3：①递归清点放大路径 5 处全链去缩放（暖光 tint/位移替代）②决",
+   "ref": "v1.2.270"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.269 引擎层深度审计（945/1） / 物品点击放大过大+浮标范式 / L3：①Playwright 直读 Phaser 全局对象坐标（引擎层 AABB 审计补 DO",
+   "ref": "v1.2.269"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.268 侧边栏 overlay 化（945/1） / 舞台宽度/图层/站位/侧边栏评估 / L3：①squeeze 挤压 1138→820=布局不统一根源，fixed ",
+   "ref": "v1.2.268"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.267 单栏布局工具带 HUD 入台（945/1） / 线索簿探索现场非全屏 / L3：①工具带悬浮舞台底（上下卷边构图）②线索卡上弹（bottom:100%）③移动端",
+   "ref": "v1.2.267"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.280 实践认知螺旋闭环报告+R383 工具固化（950/1） / 螺旋闭环量化推进 / L3认知：①L5 执行追踪 19 条执行率 89%（17 执行/1 挂账/1 ",
+   "ref": "v1.2.280"
+  },
+  {
+   "date": "2026-08-24",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.281 认知守护套件落地+令牌收口（954/1，+4 守护） / 守护率提升+继续优化 / L3：①守护测试即收口工具——写 4 断言守护的过程就抓出 6 未定义令牌引",
+   "ref": "v1.2.281"
+  },
+  {
+   "date": "2026-08-25",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "规划交能融合三阶段实施路径",
+   "ref": "wb:1787647574808"
+  },
+  {
+   "date": "2026-08-26",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "术语一致性与信息冗余审计 (@explore subagent)",
+   "ref": "oc:1787741955221"
+  },
+  {
+   "date": "2026-08-26",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "交互模式一致性审计 (@explore subagent)",
+   "ref": "oc:1787741971300"
+  },
+  {
+   "date": "2026-08-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.282 CSS 规模治理三连拆+阴影归一（954/1 与基线逐字一致，超限 0） / 用户\"接受推进建议+继续推进+认知递归闭环\"（review pulse 三文件 8",
+   "ref": "v1.2.282"
+  },
+  {
+   "date": "2026-08-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.283 Python 域治理：reflection.py 五域包化（954/1 与基线逐字一致，超限 0） / 继续\"下轮候选\"（reflection.py 626=P",
+   "ref": "v1.2.283"
+  },
+  {
+   "date": "2026-08-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.284 测试套件首次全绿：NO-GO Spike 验收测试转 xfail 记忆态（954 passed/8 xfailed/1 skipped/0 failed） / ",
+   "ref": "v1.2.284"
+  },
+  {
+   "date": "2026-08-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.285 设计一致性审计落地：账本簇修复+键盘中枢+反馈分化（954/8xf/1 全绿保持，超限 0） / 用户\"推进设计一致性、减少冗余提升体验\"/ 双子代理语义审计（",
+   "ref": "v1.2.285"
+  },
+  {
+   "date": "2026-08-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.286 一致性收尾批次：量词统一+札记三义正名+账本收敛+序号徽标（954/8xf/1 全绿保持） / 用户授权推进 §九遗留（含疑似项裁决权）/ L3：①批量字符串替",
+   "ref": "v1.2.286"
+  },
+  {
+   "date": "2026-08-26",
+   "source": "game:floating_mirror",
+   "kind": "version",
+   "title": "v1.2.287 a11y button 化收尾+反馈规则成文（954/8xf/1 全绿保持） / 推进 §九最后一批 / L3：①脆弱断言被改动暴露=守护测试的第二价值——di",
+   "ref": "v1.2.287"
+  },
+  {
+   "date": "2026-08-27",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "制作科技治超市场宣传材料",
+   "ref": "wb:1787810684758"
+  },
+  {
+   "date": "2026-09-02",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Explore scene builder structure (@explore subagent)",
+   "ref": "oc:1788331723789"
+  },
+  {
+   "date": "2026-09-02",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Explore CSS/JS L6 state (@explore subagent)",
+   "ref": "oc:1788331727086"
+  },
+  {
+   "date": "2026-09-02",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "Explore test session isolation (@explore subagent)",
+   "ref": "oc:1788331732163"
+  },
+  {
+   "date": "2026-09-03",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "New session - 2026-09-03T04:24:23.117Z",
+   "ref": "oc:1788409463118"
+  },
+  {
+   "date": "2026-09-03",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "New session - 2026-09-03T04:24:23.956Z",
+   "ref": "oc:1788409463957"
+  },
+  {
+   "date": "2026-09-04",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "婚礼宾客半天至一日旅游推荐",
+   "ref": "wb:1788525817692"
+  },
+  {
+   "date": "2026-09-09",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "核验渲染管线时序与冗余 (@explore subagent)",
+   "ref": "oc:1788923484029"
+  },
+  {
+   "date": "2026-09-11",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "项目认知体系提炼为技能",
+   "ref": "oc:1789094359294"
+  },
+  {
+   "date": "2026-09-14",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "生成科技治超图文介绍文档",
+   "ref": "wb:1789371964588"
+  },
+  {
+   "date": "2026-09-14",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "根据PPT生成智慧收费Word文稿",
+   "ref": "wb:1789372684467"
+  },
+  {
+   "date": "2026-09-15",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "查找沭阳附近酒店并比较预订",
+   "ref": "wb:1789457657300"
+  },
+  {
+   "date": "2026-09-16",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "用图表完善分析方案呈现",
+   "ref": "wb:1789562731296"
+  },
+  {
+   "date": "2026-09-18",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "知识库能力需求对比与开发评估",
+   "ref": "wb:1789715738816"
+  },
+  {
+   "date": "2026-09-20",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "远程opencode连接测试",
+   "ref": "oc:1789890240458"
+  },
+  {
+   "date": "2026-09-21",
+   "source": "engine:opencode",
+   "kind": "session",
+   "title": "WeKnora 项目部署与启动",
+   "ref": "oc:1789969549276"
+  },
+  {
+   "date": "2026-09-23",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "根据需求文档规划并开发程序",
+   "ref": "wb:1790146382678"
+  },
+  {
+   "date": "2026-09-23",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "1、修改文本：修改内容.docx；修改背景：中国铁道科学研究院集团有限公司 不同意盖章，导致公司更换为：上海机器人产业技术研究院有限公司，与",
+   "ref": "wb:1790166873237"
+  },
+  {
+   "date": "2026-09-23",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "修改申报材料并更换单位名称",
+   "ref": "wb:1790166986440"
+  },
+  {
+   "date": "2026-10-08",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "精简文献并优化PPT配图",
+   "ref": "wb:1791437057813"
+  },
+  {
+   "date": "2026-10-09",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "修改技术标投标文件内容",
+   "ref": "wb:1791536557624"
+  },
+  {
+   "date": "2026-10-12",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "按评分建议修改施工组织方案章节",
+   "ref": "wb:1791782973022"
+  },
+  {
+   "date": "2026-10-16",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "重新生成更美观的信息图",
+   "ref": "wb:1792139989966"
+  },
+  {
+   "date": "2026-10-21",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "分标合同拆分与合同条款整理",
+   "ref": "wb:1792574097299"
+  },
+  {
+   "date": "2026-10-22",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "查找投标文件文字权威出处",
+   "ref": "wb:1792639321988"
+  },
+  {
+   "date": "2026-10-23",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "修改自由流项目汇报材料",
+   "ref": "wb:1792736689555"
+  },
+  {
+   "date": "2026-10-28",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "优化pdf转word的换行和空格问题",
+   "ref": "wb:1793149751741"
+  },
+  {
+   "date": "2026-10-30",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "制定德州自由流收费实施方案与PPT大纲",
+   "ref": "wb:1793334595577"
+  },
+  {
+   "date": "2026-10-30",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "策划大促活动完整方案",
+   "ref": "wb:1793343699794"
+  },
+  {
+   "date": "2026-10-30",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "优化直播间流量获取和粉丝转化",
+   "ref": "wb:1793347245044"
+  },
+  {
+   "date": "2026-10-30",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "我自己手工做皮具，帮我做个宣传页，让人看到每个卡包都是我亲手缝的",
+   "ref": "wb:1793347292763"
+  },
+  {
+   "date": "2026-10-30",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "帮我开发一个功能，我会描述需求，请你先给出实现计划再动手写代码。",
+   "ref": "wb:1793348439352"
+  },
+  {
+   "date": "2026-10-30",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "把无畏契约的随机一款武器皮肤转成拼豆图纸",
+   "ref": "wb:1793349015230"
+  },
+  {
+   "date": "2026-10-31",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1793409209997"
+  },
+  {
+   "date": "2026-11-01",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1793541337856"
+  },
+  {
+   "date": "2026-11-02",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1793582371020"
+  },
+  {
+   "date": "2026-11-03",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1793667865143"
+  },
+  {
+   "date": "2026-11-04",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1793755142325"
+  },
+  {
+   "date": "2026-11-04",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "撰写江西水路数字化施工组织设计",
+   "ref": "wb:1793762450243"
+  },
+  {
+   "date": "2026-11-04",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "生成简版验收汇报",
+   "ref": "wb:1793778689316"
+  },
+  {
+   "date": "2026-11-05",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1793841456108"
+  },
+  {
+   "date": "2026-11-05",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "帮我开发一个功能，我会描述需求，请你先给出实现计划再动手写代码。",
+   "ref": "wb:1793862914239"
+  },
+  {
+   "date": "2026-11-05",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "帮我构建一个包含后端、前端和数据库的全栈应用",
+   "ref": "wb:1793862936812"
+  },
+  {
+   "date": "2026-11-05",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "帮我设计一个 SpringBoot + Vue 企业服务平台的架构方案",
+   "ref": "wb:1793862954131"
+  },
+  {
+   "date": "2026-11-05",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "设计抖音直播带货全流程方案",
+   "ref": "wb:1793866443744"
+  },
+  {
+   "date": "2026-11-06",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1793927402319"
+  },
+  {
+   "date": "2026-11-09",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1794185563556"
+  },
+  {
+   "date": "2026-11-09",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1794186507676"
+  },
+  {
+   "date": "2026-11-10",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1794272994040"
+  },
+  {
+   "date": "2026-11-11",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1794358858442"
+  },
+  {
+   "date": "2026-11-12",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1794445896608"
+  },
+  {
+   "date": "2026-11-12",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "核查 WorkBuddy 微信接入支持情况",
+   "ref": "wb:1794449057269"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "每日 AI 新闻推送",
+   "ref": "wb:1794531665000"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "规划软件开发项目架构和任务分工",
+   "ref": "wb:1794551160706"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "帮我把游戏项目当工作室来推进，先告诉我现在该走哪个阶段",
+   "ref": "wb:1794551178391"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "续接上次交付的项目，查看进度并继续推进",
+   "ref": "wb:1794551197853"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "拍一条 12 秒的产品宣传片（默认机械腕表，可换机械键盘/胶片相机/无线耳机）。\n\n\n模式：文生视频，时长 12 秒，画面比例 16:9。\n",
+   "ref": "wb:1794555122404"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "(无标题)",
+   "ref": "wb:1794555138529"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "皮克斯 3D 动画风格，以电影级特写镜头呈现三国时期年轻英俊的中国武将赵云，他头戴饰有精美龙纹的绿色龙形盔甲，身着带有金属光泽的层叠鳞甲，眼",
+   "ref": "wb:1794555158274"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "(无标题)",
+   "ref": "wb:1794555205009"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "我要做一个智能体应用，请帮我从需求拆解到架构设计、技术选型、开发排期和验收标准，输出完整交付方案。",
+   "ref": "wb:1794555319046"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "查看服务器当前开放的端口",
+   "ref": "wb:1794555371880"
+  },
+  {
+   "date": "2026-11-13",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "通过 wechat-cli 分析杭电上海校友会2群消息",
+   "ref": "wb:1794561911391"
+  },
+  {
+   "date": "2026-11-16",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "(无标题)",
+   "ref": "wb:1794813389576"
+  },
+  {
+   "date": "2026-11-16",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "(无标题)",
+   "ref": "wb:1794813537242"
+  },
+  {
+   "date": "2026-11-17",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "重构跨境综合运输战略汇报材料",
+   "ref": "wb:1794878781617"
+  },
+  {
+   "date": "2026-11-17",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "深度调研交通运输部一网四化政策",
+   "ref": "wb:1794879027401"
+  },
+  {
+   "date": "2026-11-17",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "修复长期记忆更新失效问题",
+   "ref": "wb:1794879840893"
+  },
+  {
+   "date": "2026-11-18",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "编制2026下半年收费业务市场洞察报告",
+   "ref": "wb:1794967888183"
+  },
+  {
+   "date": "2026-11-18",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "获取腾讯会议纪要并汇总核心结论",
+   "ref": "wb:1794979900140"
+  },
+  {
+   "date": "2026-11-20",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "思考原良晓院长智慧扩容发言内容",
+   "ref": "wb:1795166808438"
+  },
+  {
+   "date": "2026-11-21",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "按时间整理展会论坛信息",
+   "ref": "wb:1795224543563"
+  },
+  {
+   "date": "2026-11-23",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "获取腾讯会议纪要并汇总结论",
+   "ref": "wb:1795415769093"
+  },
+  {
+   "date": "2026-11-24",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "(无标题)",
+   "ref": "wb:1795507260324"
+  },
+  {
+   "date": "2026-11-24",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "投标项目开荒与skill构建规划",
+   "ref": "wb:1795508930585"
+  },
+  {
+   "date": "2026-11-24",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R1 本轮认知迁移到软件开发域",
+   "ref": "R1"
+  },
+  {
+   "date": "2026-11-24",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R2 首次实际应用与名义/应用一致性自纠",
+   "ref": "R2"
+  },
+  {
+   "date": "2026-11-24",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R4 插件升层：对齐源 skill 的高层元认知",
+   "ref": "R4"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "(无标题)",
+   "ref": "wb:1795587959978"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "检查修复 hook 超时问题",
+   "ref": "wb:1795587992845"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R40 认知为何未生效：机制生效链四环 / 语义泛化 / 原子并发 / 授权处置（append-only）",
+   "ref": "R40"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R40 skill 现有问题修复 + 参数结构化/契约化审视（append-only）",
+   "ref": "R40"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R42 参数契约化 / 并发同号治理 / 四未收敛项逐条审视（append-only）",
+   "ref": "R42"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R43 新一轮轮转 + 机制真实生效取证 + 高频触发根因（append-only）",
+   "ref": "R43"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R44 同号复合索引 / ρ5 预案 / seqcheck 处置 / skill 矩阵（append-only）",
+   "ref": "R44"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R45 分层隔离母规则 + 判据分类学 + 认知工程抽象提升（append-only）",
+   "ref": "R45"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R46 五类缺陷统一契约处置（LayerOps；append-only）",
+   "ref": "R46"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R48 LayerOps 写入点覆盖扩展 + 轮转真实执行（append-only）",
+   "ref": "R48"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R49 治理外置方案验证 + LO硬门禁 + 键名正名（append-only）",
+   "ref": "R49"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R50 自激根因治理（证据驱动注入 + 静默检视标记 + 治理账本真实外置）",
+   "ref": "R50"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R51 进化信号同构融合（纯机检标记 + R41 准入 + 强制 JR 标记）",
+   "ref": "R51"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R53 闭环推进 S0+S1（消费层母规则 + 信号L3 + A4守卫）",
+   "ref": "R53"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R54 S2+S3 全推进（A4 stage3 取证 + ρ5 P2 跨项目 S5）",
+   "ref": "R54"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R55 R2 全部签收（A4 首例 formal_l1 + ρ5 E2 代理）",
+   "ref": "R55"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R56 按推荐全部推进（G31/CT 硬门禁 + P3 ρ5 S6）",
+   "ref": "R56"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R11",
+   "ref": "R11"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R12",
+   "ref": "R12"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R13",
+   "ref": "R13"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R14",
+   "ref": "R14"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R15",
+   "ref": "R15"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R15",
+   "ref": "R15"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R16",
+   "ref": "R16"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R17",
+   "ref": "R17"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R18",
+   "ref": "R18"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R19",
+   "ref": "R19"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R20",
+   "ref": "R20"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R21",
+   "ref": "R21"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R22",
+   "ref": "R22"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R21",
+   "ref": "R21"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R23",
+   "ref": "R23"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R24",
+   "ref": "R24"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R25",
+   "ref": "R25"
+  },
+  {
+   "date": "2026-11-25",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R26",
+   "ref": "R26"
+  },
+  {
+   "date": "2026-11-26",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R61 过程注释剥离 / 第4-5章通用补缺（append-only）",
+   "ref": "R61"
+  },
+  {
+   "date": "2026-11-26",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R62 700页矩阵扩充与诚实上限（append-only）",
+   "ref": "R62"
+  },
+  {
+   "date": "2026-11-26",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R63 逻辑拓扑递归核查与断点补图（append-only）",
+   "ref": "R63"
+  },
+  {
+   "date": "2026-11-26",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R64 章节内逻辑链条递归补图（append-only）",
+   "ref": "R64"
+  },
+  {
+   "date": "2026-11-26",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R58",
+   "ref": "R58"
+  },
+  {
+   "date": "2026-11-26",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R59",
+   "ref": "R59"
+  },
+  {
+   "date": "2026-11-27",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R65 第1章权威源深挖（append-only）",
+   "ref": "R65"
+  },
+  {
+   "date": "2026-11-27",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R71 题注空行致 markdown 表格残留",
+   "ref": "R71"
+  },
+  {
+   "date": "2026-11-27",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R73 第1章扩充 + 最终版本素材池口径审计",
+   "ref": "R73"
+  },
+  {
+   "date": "2026-11-27",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R69",
+   "ref": "R69"
+  },
+  {
+   "date": "2026-11-28",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R97 RSI 递归自审：功能闭环与稳健性（append-only）",
+   "ref": "R97"
+  },
+  {
+   "date": "2026-11-28",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R98 七维体系化：从症状清单到区分保持律（append-only）",
+   "ref": "R98"
+  },
+  {
+   "date": "2026-11-28",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R99 AΩ 自我守护律内化与四类塌缩自检（append-only）",
+   "ref": "R99"
+  },
+  {
+   "date": "2026-11-28",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R100 认知自觉性状态对账与取证（append-only）",
+   "ref": "R100"
+  },
+  {
+   "date": "2026-11-28",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R101 S3桥授权启用机制与缺陷集中点辨析（append-only）",
+   "ref": "R101"
+  },
+  {
+   "date": "2026-11-28",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R102 他律堆积根因根治与按需注入（append-only）",
+   "ref": "R102"
+  },
+  {
+   "date": "2026-11-28",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R103 硬门禁升格与回填实践验证（append-only）",
+   "ref": "R103"
+  },
+  {
+   "date": "2026-12-02",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "将聊天记录整理为带引用信息的Word文档",
+   "ref": "wb:1796195430019"
+  },
+  {
+   "date": "2026-12-04",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "收集智慧收费建设情况数据",
+   "ref": "wb:1796369570465"
+  },
+  {
+   "date": "2026-12-05",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "咨询有线投屏电脑模式支持",
+   "ref": "wb:1796459560000"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "清理电脑垃圾文件",
+   "ref": "wb:1796610682144"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "电科智能圆桌会议发言稿撰写",
+   "ref": "wb:1796611421515"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "(无标题)",
+   "ref": "wb:1796633411058"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "(无标题)",
+   "ref": "wb:1796633481162"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R151",
+   "ref": "R151"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R151",
+   "ref": "R151"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R151",
+   "ref": "R151"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R152",
+   "ref": "R152"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R153",
+   "ref": "R153"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R154",
+   "ref": "R154"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R155",
+   "ref": "R155"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R161",
+   "ref": "R161"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R162",
+   "ref": "R162"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "查找WPS未保存的Excel备份文件",
+   "ref": "wb:1796892984782"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R185",
+   "ref": "R185"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R189",
+   "ref": "R189"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R190",
+   "ref": "R190"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R191",
+   "ref": "R191"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R192",
+   "ref": "R192"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R193",
+   "ref": "R193"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R194",
+   "ref": "R194"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R201",
+   "ref": "R201"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R202",
+   "ref": "R202"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R203",
+   "ref": "R203"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R204",
+   "ref": "R204"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R205",
+   "ref": "R205"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R206",
+   "ref": "R206"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R208",
+   "ref": "R208"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R209",
+   "ref": "R209"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R210",
+   "ref": "R210"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R211",
+   "ref": "R211"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R212",
+   "ref": "R212"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R213",
+   "ref": "R213"
+  },
+  {
+   "date": "2026-12-11",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "修复无法打开的Excel文件",
+   "ref": "wb:1796957612288"
+  },
+  {
+   "date": "2026-12-11",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "收集浙江省级交通政策资料",
+   "ref": "wb:1796965519180"
+  },
+  {
+   "date": "2026-12-12",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "认知螺旋闭环·每工作日自动体检",
+   "ref": "wb:1797074879498"
+  },
+  {
+   "date": "2026-12-14",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "梳理领导要求与规划信息收集",
+   "ref": "wb:1797208693847"
+  },
+  {
+   "date": "2026-12-14",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "认知螺旋闭环·宿主可选语义补审",
+   "ref": "wb:1797210895268"
+  },
+  {
+   "date": "2026-12-15",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "标准化方案增加人工智能交通场景",
+   "ref": "wb:1797296063636"
+  },
+  {
+   "date": "2026-12-15",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "认知螺旋闭环·宿主可选语义补审",
+   "ref": "wb:1797296697668"
+  },
+  {
+   "date": "2026-12-15",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "(无标题)",
+   "ref": "wb:1797303450855"
+  },
+  {
+   "date": "2026-12-16",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "认知螺旋闭环·宿主可选语义补审",
+   "ref": "wb:1797383772051"
+  },
+  {
+   "date": "2026-12-17",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "认知螺旋闭环·宿主可选语义补审",
+   "ref": "wb:1797470131324"
+  },
+  {
+   "date": "2026-12-17",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "分析流量",
+   "ref": "wb:1797476212017"
+  },
+  {
+   "date": "2026-12-17",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "推进认知插件完善",
+   "ref": "wb:1797503013627"
+  },
+  {
+   "date": "2026-12-18",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "认知螺旋闭环·宿主可选语义补审",
+   "ref": "wb:1797556253339"
+  },
+  {
+   "date": "2026-12-18",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "在Windows多终端安装Opencode环境",
+   "ref": "wb:1797576379947"
+  },
+  {
+   "date": "2026-12-18",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R317",
+   "ref": "R317"
+  },
+  {
+   "date": "2026-12-18",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R330",
+   "ref": "R330"
+  },
+  {
+   "date": "2026-12-19",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R332",
+   "ref": "R332"
+  },
+  {
+   "date": "2026-12-19",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R333",
+   "ref": "R333"
+  },
+  {
+   "date": "2026-12-19",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R334",
+   "ref": "R334"
+  },
+  {
+   "date": "2026-12-19",
+   "source": "plugin:software-engineering-cognition",
+   "kind": "round",
+   "title": "R335",
+   "ref": "R335"
+  }
+ ],
+ "n_events": 495,
+ "n_undated": 7,
+ "by_source": {
+  "game:floating_mirror": 271,
+  "plugin:software-engineering-cognition": 87,
+  "engine:workbuddy": 95,
+  "engine:opencode": 42,
+  "engine:deepseek-harness": 7
+ },
+ "by_month": {
+  "2026-03": 4,
+  "2026-04": 4,
+  "2026-06": 4,
+  "2026-07": 167,
+  "2026-08": 131,
+  "2026-09": 18,
+  "2026-10": 15,
+  "2026-11": 96,
+  "2026-12": 56
+ },
+ "first": "2026-03-10",
+ "last": "2026-12-19",
+ "undated": [
+  {
+   "date": null,
+   "source": "engine:deepseek-harness",
+   "kind": "workspace",
+   "title": "--C-Users-small--（1 会话，无元数据）",
+   "ref": "dsh:--C-Users-small--"
+  },
+  {
+   "date": null,
+   "source": "engine:deepseek-harness",
+   "kind": "workspace",
+   "title": "--D-pythonWorkSpace-deepseek-harness--（7 会话，无元数据）",
+   "ref": "dsh:--D-pythonWorkSpace-deepseek-harness--"
+  },
+  {
+   "date": null,
+   "source": "engine:deepseek-harness",
+   "kind": "workspace",
+   "title": "--D-pythonWorkSpace-local-service--（12 会话，无元数据）",
+   "ref": "dsh:--D-pythonWorkSpace-local-service--"
+  },
+  {
+   "date": null,
+   "source": "engine:deepseek-harness",
+   "kind": "workspace",
+   "title": "--D-pythonWorkSpace-projects--（1 会话，无元数据）",
+   "ref": "dsh:--D-pythonWorkSpace-projects--"
+  },
+  {
+   "date": null,
+   "source": "engine:deepseek-harness",
+   "kind": "workspace",
+   "title": "--D-pythonWorkSpace-projects-floating_mirror--（19 会话，无元数据）",
+   "ref": "dsh:--D-pythonWorkSpace-projects-floating_mi"
+  },
+  {
+   "date": null,
+   "source": "engine:deepseek-harness",
+   "kind": "workspace",
+   "title": "--D-pythonWorkSpace-software-engineering-cognition（5 会话，无元数据）",
+   "ref": "dsh:--D-pythonWorkSpace-software-engineering"
+  },
+  {
+   "date": null,
+   "source": "engine:deepseek-harness",
+   "kind": "workspace",
+   "title": "--D-~7EB5~6A2A~5929~4E0B-A0C964-~534E~4E3A~5BB6~5E（5 会话，无元数据）",
+   "ref": "dsh:--D-~7EB5~6A2A~5929~4E0B-A0C964-~534E~4E"
+  }
+ ],
+ "src_hash": "25e881f0395f8efe3495d148abc21a96",
+ "at": "2026-12-20 09:48:23"
+}

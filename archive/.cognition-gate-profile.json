@@ -1,0 +1,143 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "R361 cProfile 实测 receipt（聚合读数，非原始trace）",
+ "receipts": [
+  {
+   "schema": 1,
+   "role": "derived",
+   "at": "2026-12-20T00:30:39",
+   "tool": "cProfile",
+   "profile_sample": "r361_gate.prof",
+   "elapsed_s": 109.216,
+   "n_function_calls": 86464835,
+   "gate_source_sha": "d33e9527175e73f5",
+   "top_tottime": [
+    {
+     "tottime_s": 67.3109,
+     "ncalls": 5934,
+     "func": "('~', 0, \"<method 'read' of '_io.BufferedReader' objects>\")"
+    },
+    {
+     "tottime_s": 4.6948,
+     "ncalls": 185045,
+     "func": "('~', 0, \"<method 'search' of 're.Pattern' objects>\")"
+    },
+    {
+     "tottime_s": 2.8199,
+     "ncalls": 7001728,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\ast.py', 269, 'iter_child_nodes')"
+    },
+    {
+     "tottime_s": 1.9109,
+     "ncalls": 40,
+     "func": "('~', 0, '<built-in method _winapi.WaitForMultipleObjects>')"
+    },
+    {
+     "tottime_s": 1.7759,
+     "ncalls": 20454663,
+     "func": "('~', 0, '<built-in method builtins.isinstance>')"
+    },
+    {
+     "tottime_s": 1.715,
+     "ncalls": 10984,
+     "func": "('~', 0, \"<method 'read' of '_io.TextIOWrapper' objects>\")"
+    },
+    {
+     "tottime_s": 1.5562,
+     "ncalls": 556,
+     "func": "('~', 0, '<built-in method builtins.compile>')"
+    },
+    {
+     "tottime_s": 1.5433,
+     "ncalls": 9069824,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\ast.py', 257, 'iter_fields')"
+    },
+    {
+     "tottime_s": 1.3692,
+     "ncalls": 14366,
+     "func": "('~', 0, '<built-in method _io.open>')"
+    },
+    {
+     "tottime_s": 1.2949,
+     "ncalls": 553,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\ast.py', 34, 'parse')"
+    },
+    {
+     "tottime_s": 1.2256,
+     "ncalls": 6978887,
+     "func": "('D:\\\\pythonWorkSpace\\\\software-engineering-cognition\\\\scripts\\\\xdomain.py', 136, '<genexpr>')"
+    },
+    {
+     "tottime_s": 1.2014,
+     "ncalls": 2621756,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\ast.py', 369, 'walk')"
+    }
+   ],
+   "top_cumtime": [
+    {
+     "cumtime_s": 109.2368,
+     "ncalls": 197,
+     "func": "('~', 0, '<built-in method builtins.exec>')"
+    },
+    {
+     "cumtime_s": 109.2368,
+     "ncalls": 1,
+     "func": "('scripts/cognition_gate.py', 1, '<module>')"
+    },
+    {
+     "cumtime_s": 109.2171,
+     "ncalls": 1,
+     "func": "('scripts/cognition_gate.py', 6919, 'main')"
+    },
+    {
+     "cumtime_s": 98.226,
+     "ncalls": 30,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\threading.py', 1115, 'join')"
+    },
+    {
+     "cumtime_s": 98.2195,
+     "ncalls": 30,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\threading.py', 1153, '_wait_for_tstate_lock')"
+    },
+    {
+     "cumtime_s": 97.9887,
+     "ncalls": 252,
+     "func": "('~', 0, \"<method 'acquire' of '_thread.lock' objects>\")"
+    },
+    {
+     "cumtime_s": 70.4634,
+     "ncalls": 30,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\threading.py', 1016, '_bootstrap')"
+    },
+    {
+     "cumtime_s": 70.4614,
+     "ncalls": 30,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\threading.py', 1056, '_bootstrap_inner')"
+    },
+    {
+     "cumtime_s": 68.2178,
+     "ncalls": 14,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\subprocess.py', 506, 'run')"
+    },
+    {
+     "cumtime_s": 68.1627,
+     "ncalls": 14,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\subprocess.py', 1165, 'communicate')"
+    },
+    {
+     "cumtime_s": 68.1134,
+     "ncalls": 14,
+     "func": "('D:\\\\SoftWare\\\\Anaconda3\\\\Lib\\\\subprocess.py', 1603, '_communicate')"
+    },
+    {
+     "cumtime_s": 40.7972,
+     "ncalls": 1,
+     "func": "('D:\\\\pythonWorkSpace\\\\software-engineering-cognition\\\\scripts\\\\pack_audit.py', 121, 'check_pack')"
+    }
+   ],
+   "boundary": "cProfile 有采样开销；elapsed_s 只作同工具内相对观测，不是生产墙钟。gate_source_sha 标识被采样源码；源码变则旧收据只作历史，不代表当前性能。"
+  }
+ ],
+ "src_hash": "79eff1e6af06063c"
+}

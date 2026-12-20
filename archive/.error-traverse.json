@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "why": "R302 错误类型遍历：错误类型→制度性缺陷→防复发状态",
- "n_d": 72,
+ "n_d": 91,
  "classes": [
   {
    "class": "A",
    "name": "判据量错配（代理量当物理量）",
-   "n_defects": 10,
+   "n_defects": 11,
    "defects": [
     {
      "d": "112",
@@ -63,12 +63,14 @@
    ],
    "源机制": "判据量↔物理量 无声明对账（量纲）",
    "制度状态": "已补(判红)",
+   "lifecycle": "landed",
+   "disposition": {},
    "制度已补": true
   },
   {
    "class": "B",
    "name": "数据-派生不同步（漏登记/漏刷新/全量）",
-   "n_defects": 8,
+   "n_defects": 9,
    "defects": [
     {
      "d": "119",
@@ -119,6 +121,8 @@
    ],
    "源机制": "派生链对账不自动（源→派生 的对应没机检）",
    "制度状态": "已补(判红)",
+   "lifecycle": "landed",
+   "disposition": {},
    "制度已补": true
   },
   {
@@ -171,6 +175,8 @@
    ],
    "源机制": "同一物两个尺子（口径声明无权威）",
    "制度状态": "已补(判红)",
+   "lifecycle": "landed",
+   "disposition": {},
    "制度已补": true
   },
   {
@@ -203,12 +209,21 @@
    ],
    "源机制": "发现机制只在被动触发（探针不提前）",
    "制度状态": "观测面(只WARN)",
+   "lifecycle": "waived",
+   "disposition": {
+    "disposition": "waived",
+    "class": "发现被动（缺批量发现）",
+    "owner": "assistant/用户",
+    "due": "2027-03-31",
+    "action": "meta_probe 三探针已建（级联18/记错6/后靠0）；被动发现要升硬判据需先积累探针数据（先有探针才有数据→先观测后判红）；到期复核是否升 EXIT=1",
+    "why": "WARN 不是防复发→已登记 waive（有期限）；不硬判红因『被动发现』缺数据基础（先有探针才有读数）"
+   },
    "制度已补": false
   },
   {
    "class": "E",
    "name": "硬编码/拍数（无依据）",
-   "n_defects": 9,
+   "n_defects": 11,
    "defects": [
     {
      "d": "147",
@@ -253,6 +268,15 @@
    ],
    "源机制": "阈值无依据载体（阈值↔依据 的对应没机检）",
    "制度状态": "观测面(只WARN)",
+   "lifecycle": "waived",
+   "disposition": {
+    "disposition": "waived",
+    "class": "硬编码/拍数（无依据）",
+    "owner": "assistant/用户",
+    "due": "2027-03-31",
+    "action": "41 个无依据阈值（FAMILY_CAP=12 等）逐个补依据（世界标准/实测/裁定）；threshold_basis 已体检；到期复核未补依据者是否升 EXIT=1",
+    "why": "41 阈值逐个补依据是取向决策（人裁/世界依据），机器不能代造依据→waive 挂账带期限"
+   },
    "制度已补": false
   }
  ]

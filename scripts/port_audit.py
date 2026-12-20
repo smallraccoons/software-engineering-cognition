@@ -234,15 +234,31 @@ def _count_criteria(base_dir):
 
 
 def _derived_sig():
-    """R288：PORT 缓存 key 还需含派生件新度——SELF_OUTPUTS 把派生 json 排除出 source_hash 后，
-    重扫派生不会让 source_hash 变 → PORT 缓存永久命中旧错误（实测：重扫后仍报「派生陈旧」）。
-    故加 derived_sig（archive 下 json 的 (name,size,mtime_ns) 哈希）作第二 key。"""
+    """R288：PORT 缓存 key 含派生件新度（SELF_OUTPUTS 排除派生 json 后重扫不触发）。
+
+    R322 母规则修复（缓存键自指循环）：原实现把 archive 下**所有** json 纳入 key，
+    但 gate 每轮末尾都写 `.gate-verdict.json`、PORT 自己写 `.port-state.json`——
+    这俩是门禁自产收据（verdict.SELF_OUTPUTS）。于是「gate 跑完 → 自产文件 mtime 变
+    → dsig 变 → 缓存失效 → 下次 gate 又跑 10 个隔离副本子进程（实测 32s）」，
+    形成自指：门禁自己的运行痕迹让缓存永不命中。与 R320 recurrence hash 排除 verdict
+    是**同一母规则的第 2 次复发**——自产收据不得进消费它的缓存键。
+
+    修复：以 verdict.GATE_RUN_RECEIPTS 为权威名单排除 gate 运行期自写收据（单一真相源，
+    不硬编码）；其余派生产物 mtime 保留（R288 初衷——重扫派生仍触发，实测双向对账）。
+    """
     import hashlib as _h
+    try:
+        import verdict as _vd
+        self_outputs = set(_vd.GATE_RUN_RECEIPTS)   # R322：精确子集，不误伤 R288 重扫感知
+    except Exception:
+        self_outputs = {".gate-verdict.json", ".port-state.json"}  # fail-soft 最小集
     h = _h.sha256()
     try:
         base = Path(str(ENG)) / "archive"
         for p in sorted(base.rglob("*.json")):
             if "__pycache__" in str(p) or ".bak" in p.name:
+                continue
+            if p.name in self_outputs:   # R322：自产收据不入消费它的缓存键
                 continue
             try:
                 st = p.stat()

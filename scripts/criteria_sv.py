@@ -24,6 +24,7 @@
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import paths  # noqa: E402  （引擎资产只在引擎根：SS/R164）
+import astindex as _ai  # noqa: E402  R359：共享 AST 子树/unparse，避免逐函数重复 ast.walk/unparse
 from paths import ENGINE_ROOT as ENG  # noqa: E402,F401
 import os, re, sys, ast, json, io, argparse
 
@@ -51,7 +52,7 @@ def _iters(node):
 def _shape(fn):
     """返回型：tuple2 / tuple3 / bare / other。"""
     arity, bare = set(), False
-    for n in ast.walk(fn):
+    for n in _ai.subtree(fn):
         if not isinstance(n, ast.Return):
             continue
         v = n.value
@@ -70,7 +71,7 @@ def _shape(fn):
 
 def _hard(fn):
     """是否走硬判红路径（决定 V 是否含 fail 档）。"""
-    s = ast.unparse(fn)
+    s = _ai.unparse(fn)
     return bool(re.search(r"EXIT|exit|hard|gap_hard|return\s*1|\.append\(\s*\[", s))
 
 
@@ -83,9 +84,11 @@ def extract(root):
        关键词字面量元组**不算** S：它是判定依据（属 R 的实现），不是被判定对象。
     """
     src = io.open(GATE_PY, encoding="utf-8").read()
-    tree = ast.parse(src)
+    tree = _ai.get_text(src, key="criteria_sv")  # R359：与其它消费者共享同一棵 parse 树
+    if tree is None:
+        raise SystemExit("criteria_sv: gate 源解析失败（不得返回空导出冒充齐全）")
     out = {}
-    for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name.startswith("check_")]:
+    for fn in [n for n in _ai.walk(tree) if isinstance(n, ast.FunctionDef) and n.name.startswith("check_")]:
         reads, iters = [], []
         # R249：函数可用 docstring 的 `SCOPE:` 行声明自己扫什么（单一真相源在
         # 判据本体，不在索引里另填一份）。此前 10 条判据只靠调用方入参，
@@ -93,7 +96,7 @@ def extract(root):
         # 声明后由本处读取并消费，不是拿注释充数。
         doc = ast.get_docstring(fn) or ""
         dm = re.search(r"^\s*SCOPE:\s*(.+?)\s*$", doc, re.M)
-        for n in ast.walk(fn):
+        for n in _ai.subtree(fn):
             if isinstance(n, ast.Call):
                 f = ast.unparse(n.func)
                 if re.search(r"read_text|read_bytes|^open$|\.open$|glob$|iterdir$", f) and n.args:
@@ -104,11 +107,11 @@ def extract(root):
         container = [t for t in iters if not re.match(r"^\(.*\)$", t)]
         # 委托型：本函数体内 import 兄弟模块并调用其函数 → 作用域在外模块，本处不可静态定
         deleg = None
-        for n in ast.walk(fn):
+        for n in _ai.subtree(fn):
             if isinstance(n, ast.Import):
                 for al in n.names:
                     mod = al.asname or al.name
-                    if re.search(r"\b" + re.escape(mod) + r"\.\w+\(", ast.unparse(fn)):
+                    if re.search(r"\b" + re.escape(mod) + r"\.\w+\(", _ai.unparse(fn)):
                         deleg = mod
                         break
         if dm:

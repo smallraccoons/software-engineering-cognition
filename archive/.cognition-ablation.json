@@ -2,34 +2,34 @@
  "schema": 1,
  "role": "derived",
  "why": "认知消融：逐维度开关量承重（可复算，非训练）",
- "n_criteria": 127,
+ "n_criteria": 152,
  "dimensions": {
   "criteria": {
    "kind": "count",
-   "n": 127,
+   "n": 152,
    "note": "判据总数（消融基底）"
   },
   "relation": {
    "drop": {
-    "JUDGE": 47,
+    "JUDGE": 71,
     "CONTAIN": 26,
-    "ALIGN": 17,
+    "ALIGN": 18,
     "REFER": 17,
     "COVER": 14,
     "CONSERVE": 6
    },
    "share": {
-    "CONTAIN": 0.205,
-    "ALIGN": 0.134,
-    "COVER": 0.11,
-    "REFER": 0.134,
-    "JUDGE": 0.37,
-    "CONSERVE": 0.047
+    "CONTAIN": 0.171,
+    "ALIGN": 0.118,
+    "COVER": 0.092,
+    "REFER": 0.112,
+    "JUDGE": 0.467,
+    "CONSERVE": 0.039
    }
   },
   "object": {
    "drop": {
-    "CRITERION": 91,
+    "CRITERION": 116,
     "LEDGER": 16,
     "OBJ": 6,
     "ARTIFACT": 6,
@@ -38,27 +38,27 @@
     "ALLOC": 1
    },
    "share": {
-    "CRITERION": 0.717,
-    "LEDGER": 0.126,
-    "OBJ": 0.047,
-    "CAPACITY": 0.039,
-    "ALLOC": 0.008,
-    "FACT": 0.016,
-    "ARTIFACT": 0.047
+    "CRITERION": 0.763,
+    "LEDGER": 0.105,
+    "OBJ": 0.039,
+    "CAPACITY": 0.033,
+    "ALLOC": 0.007,
+    "FACT": 0.013,
+    "ARTIFACT": 0.039
    }
   },
   "quantum": {
    "drop": {
-    "structure": 52,
-    "coverage": 50,
+    "structure": 75,
+    "coverage": 52,
     "consume": 16,
     "conserve": 9
    },
    "share": {
-    "structure": 0.409,
-    "coverage": 0.394,
-    "consume": 0.126,
-    "conserve": 0.071
+    "structure": 0.493,
+    "coverage": 0.342,
+    "consume": 0.105,
+    "conserve": 0.059
    }
   },
   "family": {
@@ -74,19 +74,20 @@
     "MM-10": 10,
     "MM-11": 7,
     "MM-12": 7,
-    "MM-13": 10,
+    "MM-13": 19,
     "MM-14": 6,
     "MM-01": 4,
     "MM-15": 1,
     "MM-16": 0,
     "MM-17": 2,
     "MM-18": 2,
-    "MM-19": 6
+    "MM-19": 7,
+    "MM-20": 12
    },
    "empty": [
     "MM-16"
    ],
-   "n_families": 19,
+   "n_families": 20,
    "n_empty": 1
   },
   "operator": {
@@ -96,7 +97,7 @@
    "n_relations": 7
   },
   "provenance": {
-   "n_no_born": 28,
+   "n_no_born": 29,
    "sample": [
     "check_metacognitions",
     "check_status_axis",
@@ -104,7 +105,7 @@
     "check_general_layer",
     "check_growth_ledger"
    ],
-   "coverage": 0.78
+   "coverage": 0.809
   }
  },
  "idle": [
@@ -128,7 +129,7 @@
  "top_relation": [
   [
    "JUDGE",
-   47
+   71
   ],
   [
    "CONTAIN",
@@ -136,7 +137,7 @@
   ],
   [
    "ALIGN",
-   17
+   18
   ],
   [
    "REFER",
@@ -150,7 +151,7 @@
  "top_object": [
   [
    "CRITERION",
-   91
+   116
   ],
   [
    "LEDGER",
@@ -169,5 +170,5 @@
    5
   ]
  ],
- "src_hash": "4dbe230a74c6fdd4"
+ "src_hash": "8ddaf260385e259c"
 }

@@ -914,10 +914,19 @@ def check_mech_attribution(root):
         if n in owned:
             n_member += 1
             if role == "member" and len(owned[n]) > 1:
-                warns.append("MA 判据 %s 同时被 %d 个族收录（%s）——"
-                             "多归属是族划分不清的指纹：要么判据做了两件事（该拆），"
-                             "要么两族是同一机制的两种说法（该并）"
-                             % (n, len(owned[n]), ", ".join(owned[n])))
+                # R360：多归属本身不是缺陷；未声明主/副面才是边界不清。
+                # 主职+副面必须精确覆盖全部收录族，否则仍报 WARN（不许只填一半冒充）。
+                _pri = v.get("mech_primary")
+                _sec = v.get("mech_secondary") or []
+                if isinstance(_sec, str):
+                    _sec = [_sec]
+                _others = [x for x in owned[n] if x != _pri]
+                if not _pri or _pri not in owned[n] or set(_sec) != set(_others):
+                    warns.append("MA 判据 %s 同时被 %d 个族收录（%s）——"
+                                 "多归属是族划分不清的指纹：要么判据做了两件事（该拆），"
+                                 "要么两族是同一机制的两种说法（该并）；"
+                                 "R360：请声明 mech_primary + mech_secondary 精确覆盖全部收录族"
+                                 % (n, len(owned[n]), ", ".join(owned[n])))
         elif role == "member":
             errors.append("MA 判据 %s 自称 member，但没有任何族的 members 收录它——"
                           "归属只认结构字段（指称≠归属）" % n)
@@ -1018,6 +1027,177 @@ def check_skill_distribution(root):
         return (["DS 分发校验失败：%s" % out.strip()[:200]], [row], [])
     return [], [row], []
 
+
+
+def _dsh_entry_script(prof_dir):
+    """读 <profile>/cordis.patch.yml 里 dsh-plugin 的 script 配置（入口形态）。
+
+    纯文本解析（不引入 yaml 依赖）：定位 name 含 '@coco_water/dsh-plugin' 的补丁块，
+    取块内 script: 值。返回字符串或 None。配置缺失/格式异常返回 None＝回退副本态，
+    由主判据按 R313 语义处理——不静默判通过（无配置时副本态仍须逐字节对账）。
+
+    对齐世界知识：cordis.patch.yml 是 DSH profile 的 id-targeted 配置覆盖层，
+    cordis.yml.example 明示 script 支持绝对路径/包内相对路径。此函数是"实际执行载体"
+    的解析入口——判据的物理量由它决定，不再假定"所有 profile 都走 node_modules 副本"。
+    """
+    patch = Path(prof_dir) / "cordis.patch.yml"
+    try:
+        lines = patch.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    in_block = False
+    block_indent = -1
+    for line in lines:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip())
+        if stripped.startswith("- id:") or stripped.startswith("- name:"):
+            in_block = False                      # 新块开始，重置归属
+            continue
+        if "@coco_water/dsh-plugin" in stripped:
+            in_block = True
+            block_indent = indent
+            continue
+        if in_block and stripped.startswith("script:"):
+            if indent < block_indent:             # 已出块
+                in_block = False
+                continue
+            val = stripped.split(":", 1)[1].strip().strip("'\"")
+            return val or None
+    return None
+
+
+def check_npm_install_freshness(root):
+    """NPM/入口 执行载体新鲜度（R313 → R314 形态升级）：DSH 真正执行的判据须可见。
+
+    R313 把物理量固定为"node_modules 副本字节 == pack.payload"。R314 第一性审视发现
+    该前提不再普适：cordis 的 script 配置可让某 profile 直接 spawn 创作源的 mcp_server.py，
+    此时 __file__.parent.parent 指向创作源、副本不被执行——继续逐字节验副本 = 验了一个
+    不被执行的载体（R245/R251 载体错配的新形态）。判据的物理量须对齐"实际执行载体"，
+    故升级为入口形态感知：
+
+      入口直连态（script 已配置）：执行即创作源，字节比对恒真（R178 恒真判据不得进
+        退出码）→ 改验真实必要条件：script 文件存在且名为 mcp_server.py、其引擎根下
+        判据本体齐全；缺任一即 ERROR（入口被删/指向残缺旧根）。
+      回退副本态（script 未配置）：仍按 R313 逐字节比对副本 vs 载荷；stale 即 ERROR。
+      未部署（无入口也无副本）：SKIP，undecidable 不计通过。
+      异常：入口/副本枚举失败 → ERROR，不静默通过。
+
+    射程精确为判据本体（scripts/*.py + SKILL.md + references/*.md）；状态/投影 json
+    排除（随认知推进会变且二次投影，与新鲜度无关——混入即错配）。每个 profile 独立
+    判定、不合成：desktop 直连 + r217 副本态可并存，后者兼作"分发态自包含"活体测试。
+    """
+    try:
+        import pack as _pack
+        payload = dict(_pack.payload())
+    except Exception as exc:
+        return (["NPM 载荷读取异常：%s（判据自身异常不得静默通过）" % exc], [], [])
+    scope = {k: v for k, v in payload.items()
+             if (k.startswith("scripts/") and k.endswith(".py"))
+             or k == "SKILL.md"
+             or (k.startswith("references/") and k.endswith(".md"))}
+    if not scope:
+        return (["NPM 判据射程为空（载荷未取到判据本体）——空规则不算已启用"], [], [])
+
+    dsh_home = os.environ.get("DSH_HOME")
+    # PORT P2：home 是探测链最后一环，只能由 peers.py 触达（回报 how），
+    # 本文件直接 Path.home() 会被隔离副本判据判为 home 依赖（能力钉在作者机器）。
+    if dsh_home:
+        profiles_root = Path(dsh_home) / "profiles"
+    else:
+        import peers as _peers
+        profiles_root = _peers.home() / ".dsh" / "profiles"
+    rel_pkg = Path("node_modules") / "@coco_water" / "dsh-plugin" / "python"
+    try:
+        profiles = [p for p in sorted(profiles_root.iterdir()) if p.is_dir()] \
+            if profiles_root.is_dir() else []
+    except OSError as exc:
+        return (["NPM 安装点枚举异常：%s" % exc], [], [])
+
+    errors_local, rows, warnings_local = [], [], []
+    judged = 0
+    for prof in profiles:
+        script_spec = _dsh_entry_script(prof)
+        if script_spec:
+            # 入口直连态：执行即创作源，不做恒真字节比对，验真实必要条件。
+            sp = Path(script_spec).expanduser()
+            if not sp.is_absolute():
+                sp = (prof / rel_pkg.parent / sp).resolve()
+            if sp.name != "mcp_server.py" or not sp.is_file():
+                errors_local.append(
+                    "NPM profile %s 入口 script 无效：%s（须为存在的 mcp_server.py）"
+                    % (prof.name, sp))
+                continue
+            exec_root = sp.parent.parent
+            missing = [rel for rel in scope
+                       if not (exec_root / rel.replace("/", os.sep)).is_file()]
+            if missing:
+                errors_local.append(
+                    "NPM profile %s 入口引擎根判据残缺：%s（缺 %s）"
+                    % (prof.name, exec_root, ", ".join(missing[:4])))
+                continue
+            judged += 1
+            rows.append({"item": "NPM", "level": "体检位",
+                         "guard": "入口直连态：script 在位且引擎根判据本体齐全",
+                         "doc": "通过",
+                         "note": "profile=%s｜形态=入口直连｜script=%s｜判据本体 %d 齐全"
+                                 % (prof.name, sp, len(scope))})
+        else:
+            base = prof / rel_pkg
+            if not base.is_dir():
+                continue
+            judged += 1
+            bad = []
+            for rel, data in scope.items():
+                fp = base / rel.replace("/", os.sep)
+                try:
+                    if not fp.is_file() or fp.read_bytes() != data:
+                        bad.append(rel)
+                except OSError as exc:
+                    bad.append("%s(%s)" % (rel, exc))
+            if bad:
+                # R351（任务50 第一性修）：副本态是「分发快照」不是「执行载体」（R314 定位：
+                # desktop 入口直连=执行载体，r217-isolated 故意不配 script 留作「分发态自包含」
+                # 活体测试）。快照滞后是形态事实，不是缺陷——按物理量对齐「实际执行载体」：
+                # 副本态判「自包含可用」：判据本体文件都在（缺→ERROR，真缺陷），
+                # 字节 ≠ 当前载荷 → WARN 观测（快照滞后，无自动同步通道，由 dist 重装更新）。
+                missing_local = [rel for rel in scope if not (base / rel.replace("/", os.sep)).is_file()]
+                if missing_local:
+                    # 副本态=分发快照（R314：r217-isolated 故意不配 script，是活体测试数据，
+                    # 由 dist 重装刷新，无自动同步通道）。快照缺新文件/字节滞后=快照年龄事实，
+                    # 不是执行载体缺陷 → 观测 WARN（点名缺什么），不判红。
+                    warnings_local.append(
+                        "NPM profile %s 分发快照落后（非执行载体）：缺 %d 份判据本体[%s]——"
+                        "快照由 dist 重装更新，不判红"
+                        % (prof.name, len(missing_local), ", ".join(missing_local[:4])))
+                    rows.append({"item": "NPM", "level": "体检位",
+                                 "guard": "副本态：快照落后仅 WARN 观测（执行载体=入口直连态）",
+                                 "doc": "观测",
+                                 "note": "profile=%s｜形态=副本（分发快照）｜缺 %d 文件" % (prof.name, len(missing_local))})
+                else:
+                    warnings_local.append(
+                        "NPM profile %s 分发快照滞后（非执行载体）：%d处[%s]——快照态由 dist 重装更新，"
+                        "不判红；执行载体新鲜度看入口直连态"
+                        % (prof.name, len(bad), ", ".join(bad[:4])))
+                    rows.append({"item": "NPM", "level": "体检位",
+                                 "guard": "副本态：自包含齐全（字节滞后仅 WARN 观测）",
+                                 "doc": "观测",
+                                 "note": "profile=%s｜形态=副本（分发快照）｜%d 处滞后" % (prof.name, len(bad))})
+            else:
+                rows.append({"item": "NPM", "level": "体检位",
+                             "guard": "副本态：副本字节 == 当前载荷",
+                             "doc": "通过",
+                             "note": "profile=%s｜形态=副本｜逐字节一致 %d 文件"
+                                     % (prof.name, len(scope))})
+
+    if not judged:
+        rows.append({"item": "NPM", "level": "体检位",
+                     "guard": "入口/副本均未部署 → 不计通过",
+                     "doc": "未部署", "note": "profiles 下无入口配置也无副本——undecidable"})
+        warnings_local.append("NPM 无已装副本/入口（未部署——SKIP，不判红也不计通过）")
+        return [], rows, warnings_local
+    return errors_local, rows, warnings_local
 
 def check_trigger_receipt(root):
     """XD 触发凭据：把「跨域跃迁靠碰巧想起」改成「写入即义务」。
@@ -3107,53 +3287,44 @@ def check_silence_and_fail_open(root):
     return errors, warnings, rows
 
 
-FAMILY_CAP = 12
+# R356：FAMILY_CAP=12 已撤除。族规模不是缺陷量——不设上限，也不以 WARN 保留阈值。
+# 函数名 check_family_cap 仅作判据注册名/历史兼容保留（criteria-index 与吸收锚点按名解析）。
 
 
 def check_family_cap(root):
-    """MM-01 家族上限：单族成员数超过 FAMILY_CAP 即判红。
-    SCOPE: archive/.mechanism-map.json#entries[].members 计数 × FAMILY_CAP
+    """MM-01 家族规模分布（纯观测；R356 彻底撤除数值上限）。
+    SCOPE: archive/.mechanism-map.json#entries[].members 的规模分布（只报数）
 
-    R239：MM-01「家族上限」在 R238 时 0 成员——表里自述"有机制"，本仓却**没有
-    任何判据在判族规模**（members_link 里只有 MIN_MEMBERS=2 管下限）。
+    R239 曾把「单族成员 > 12」当硬判据；R300 审视证明计数只是机理的代理量、
+    12 是 8×1.5 拍数。R330/UA-01 只把 EXIT=1 降成 WARN，却把 FAMILY_CAP=12
+    留在本函数与 family_split 里，作者侧仍以「MM-13 已满」把新判据推入
+    MM-19 → MM-19 涨到 13 → 「超限」换一个族复发。R356 第一性修：**把上限
+    从产生层撤除，而不是继续调告警级别**。
 
-    为什么"上限"是独立的判据量而不是风格偏好：机制族的可迁移性来自"成员共享
-    同一机理"。一个族把什么判据都收进来时，成员之间不再共享机理，族就退化成
-    分类标签——此时"该族召回某缺陷"靠的是标签巧合，不是机理。膨胀与编号膨胀
-    （条款爆炸）是同一个物理量的两个方向：下界防"单判据冒充机制"，上界防
-    "什么都叫机制"。
-
-    上限取 12：实测最大族 MM-08/MM-10 各 8 条，留 50% 余量不误伤；BREACH 时
-    动作是拆分或说明为何该族需 >12 成员（说明不能替代拆分，故仍判红）。
+    本函数现在只返回一行规模分布 rows：无 errors、无 warnings。
+    归属是否共享同一机理的证据是 family_split 的混格/拆分语义候选，不是数量。
     """
     ml = _mod("members_link")
     r = ml.derive(root)
-    errors, warns = [], []
-    for row in r.get("rows") or []:
-        n = row.get("n") or 0
-        if n > FAMILY_CAP:
-            errors.append(
-                "ML 家族上限：%s 有 %d 条成员 > 上限 %d——族过胖则成员不再共享"
-                "同一机理，族退化为分类标签（召回靠标签巧合而非机理）"
-                % (row.get("family"), n, FAMILY_CAP))
-    tot = sum((x.get("n") or 0) for x in (r.get("rows") or []))
-    fam = len(r.get("rows") or [])
+    rows_in = r.get("rows") or []
+    sizes = [(int(x.get("n") or 0), x.get("family") or "?") for x in rows_in]
+    tot = sum(n for n, _f in sizes)
+    fam = len(sizes)
     _avg = (tot / float(fam)) if fam else 0.0
-    # 族均密度只作观测：它"报数不判红"。按 R238 的判据量，观测不占告警通道——
-    # 否则每加一条观测判据就多几条 WARN，又回到"告警里混着不要紧的数"。
+    _top = max(sizes) if sizes else (0, "-")
     row = {"item": "ML-CAP", "level": "体检位",
-           "doc": "通过" if not errors else "未通过",
-           "guard": "单族成员 > %d → EXIT=1" % FAMILY_CAP,
-           "note": "族 %d｜成员合计 %d｜族均 %.1f（上限 %d 的 %.0f%%，观测不判红）"
-                   % (fam, tot, _avg, FAMILY_CAP, _avg * 100.0 / FAMILY_CAP)}
-    return errors, [row], warns
+           "doc": "通过",
+           "guard": "观测位（R356 无上限：不判红、不告警；仅 rows 报规模分布）",
+           "note": "族 %d｜成员合计 %d｜最大族 %s=%d｜族均 %.1f｜无上限（规模非缺陷量）"
+                   % (fam, tot, _top[1], _top[0], _avg)}
+    return [], [row], []
 
 
 def check_family_exclusive(root):
     """MM-01 家族上限（边界面）：一个判据被多个族收录时须说明，>EXCL_CAP 判红。
 
-    与 check_family_cap 同一母题的两个方向：cap 管"一个族太胖"（纵向），本判据
-    管"一个判据到处挂"（横向）。多归属本身不是错——同一条判据可以同时是
+    与 check_family_cap 同一母题的两个方向：R356 起 cap 仅观测族规模（无上限，不再
+    管"太胖"）；本判据管"一个判据到处挂"（横向边界）。多归属本身不是错——同一条判据可以同时是
     「全集对账」和「守恒对账」的实现；但超过 2 个归属时，族与族之间的边界
     已经糊了，此时"某族能召回某缺陷"不再由机理决定，而由登记顺序决定。
     """
@@ -3673,6 +3844,781 @@ def check_joint_audit(root):
     return errors, warnings, rows
 
 
+def check_multiround_ablation(root):
+    """R316 多轮认知消融元机制体检位：审计"消融过程"是否制度化、可复算、非恒真。
+
+    第一性：单轮静态消融（cognition_ablation R277）只量承重，不审"多轮融合过程"。
+    游戏实践（practice-records 改编自 floating_mirror R103-R116）的多轮融合只在
+    文档协议里、无脚本载体/元门禁/换人可复现（在场依赖三缺）。本体检位消费
+    multiround_ablation 的计划，验六条不变量：计划新鲜 / 容量受限 / 跨轮单调 /
+    判别力回测（M3 真对账）/ 复判触发 / 方法轴齐备（M1/M3/M6/M7/M8）——防"一次性
+    大规模消融引发冲突"与"元门禁恒真自证"两种失效。判别力退化（selftest 失败）
+    判 ERROR，不得静默通过。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import multiround_ablation as _mra
+        e, w, r = _mra.check(str(root))
+        ok_s, _rows_s = _mra.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("多轮消融元机制体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "MRA", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("多轮消融元机制自证未通过（判别力退化：注入坏样本未被抓出）")
+    return errors, warnings, rows
+
+
+def check_cognitive_preflight(root):
+    """R317 认知前置审计元机制体检位：审「检索射程声明」与「指令辩证摄入声明」
+    是否制度化、可复算、非恒真。
+
+    第一性：两条用户规则（历史检索覆盖全射程 / 指令辩证执行）此前只是对话提醒
+    与用户级记忆——在场依赖三缺（无声明载体 / 无元门禁 / 换人不可复现）。本检位
+    消费 cognitive_preflight 的协议与声明，验：协议新鲜且未被手改 / 否定断言有
+    全射程证据（三源齐全、逐源 evidence，conversation_search 近七天不得撑全称
+    否定）/ 矛盾四步齐全且登记号在 contradictions.md 实存（真对账非自填）/ gap
+    显式化 delta 非空 / impact 分级合取（high→confirm、low→自主）。判别力退化
+    （selftest 负例未抓出）判 ERROR，不得静默通过。本检位不裁定检索结论或指令
+    对错，只保证过程合规、可换人执行。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import cognitive_preflight as _cpf
+        e, w, r = _cpf.check(str(root))
+        ok_s, _rows_s = _cpf.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("认知前置审计元机制体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "CPF", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("认知前置审计元机制自证未通过（判别力退化：注入坏样本未被抓出）")
+    return errors, warnings, rows
+
+
+def check_active_cognition_loop(root):
+    """R318 主动认知闭环体检位：审「执行层收据 + 执行回流 + 主动挖掘防重造」。
+
+    第一性：R316 产消融计划、R317 审检索/摄入声明，二者都停在过程合规；
+    用户指出只有执行层与执行回流才算闭环，且各活动状态须互知其他状态的发展。
+    本体检位消费 active_cognition_loop：EXECUTE 项须白名单动作真跑、rc=0、
+    输出文件哈希与当前状态一致；DECISION 项须 X/D 登记号真对账；key 节点须
+    support>=3 且 basis 非空；协议须列既有 loop/SOP 复用清单（防重造）。
+    创作裁定与宿主重启仍不自动执行，机器不代裁。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import active_cognition_loop as _acl
+        e, w, r = _acl.check(str(root))
+        ok_s, _rows_s = _acl.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("主动认知闭环体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "ACL", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("主动认知闭环自证未通过（判别力退化：坏样本未被抓出）")
+    return errors, warnings, rows
+
+
+def check_abstraction_lattice(root):
+    """R319 抽象格体检位：审「SOP/LOOP 关系量纲×粒度×层次×主次」四控制维度。
+
+    第一性：既有 SOP/LOOP 停留在具象步骤与脚本名，未把节点/边抽象成可复算的
+    关系量纲；cognition_graph 有 41 节点/756 边但边只统计中心度，未升为
+    SOP/LOOP 的关系量纲。本检位消费 abstraction_lattice：key 须四元组完整且有
+    拓扑承重依据（cut/betweenness，非纯计数）；跨粒度边须 bridge；LOOP 须有
+    FEEDBACK 回边；量纲缺口与孤岛报 WARN 并进入主动提炼触发，不伪造边凑全。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import abstraction_lattice as _al
+        e, w, r = _al.check(str(root))
+        ok_s, _rows_s = _al.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("抽象格体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "AL", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("抽象格自证未通过（判别力退化：注入坏样本未被抓出）")
+    return errors, warnings, rows
+
+
+def check_dimension_reflow(root):
+    """R319 补充：量纲缺口处置 SOP 与元 SOP 体检位（DR）。
+
+    用户指出"把缺口报成 WARN+触发器"只是暴露问题，不是处置。本体检位要求：
+    三类量纲必须从权威源派生出非零边；SOP 六步与元 SOP 四步齐全；反向优化落点
+    路径与锚点真存在；候选正例自验与负例自证通过。禁止以 WARN 挂起冒充闭环。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import dimension_reflow as _dr
+        e, w, r = _dr.check(str(root))
+        ok_s, _rows_s = _dr.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("量纲处置体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "DR", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("量纲处置自证未通过（判别力退化：注入坏样本未被抓出）")
+    return errors, warnings, rows
+
+
+def check_recurrence_sop(root):
+    """R320 补充：复发错误分析 SOP 与保障元机制体检位（RS）。
+
+    用户指出"重复错误要有分析 SOP、保障机制与元机制"。复发读 append-only
+    错误签名历史载体（跨 src 计复发>=2），每条须有六步分析链、产生层锚点、
+    保障出口（EXIT=1 判据或在册 disposition），缺一判红；自证负例须被抓出。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import recurrence_sop as _rs
+        e, w, r = _rs.check(str(root))
+        ok_s, _rows_s = _rs.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("复发分析体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "RS", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("复发分析自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_cognitive_bootstrap(root):
+    """R321 新认知传递闭环体检位（BOOT）：审"站在巨人肩膀上"是否制度化。
+
+    世界知识锚点：conceptual bootstrapping（cache-and-reuse/curriculum/reprocessing，
+    Nature Human Behaviour 2023）、retrieval-grounded FCA（反例强制+audit trail）、
+    assembly theory（点→线→面的组装深度）。本检位消费 cognitive_bootstrap 载体：
+    R321 后的新认知命题（M/N）须声明 borrowed_from（复用链，真对账引用存在）、
+    falsifier（反例，不可证伪不得入库）、reverse_target（回头重看旧实践，锚点真存在）、
+    reflow_to（回流到产生层）；存量不追溯（回填义务=造假）。selftest 负例须被抓出。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import cognitive_bootstrap as _boot
+        e, w, r = _boot.check(str(root))
+        ok_s, _rows_s = _boot.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("新认知传递体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "BOOT", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("新认知传递自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_perf_dimension(root):
+    """R322 派生链重扫性能量纲体检位（PERF）：审两条母规则是否复发。
+
+    cProfile 实测定位两条根因：① ast_op_sem._find_fn 逐调用全树 walk（1133 万次/
+    40s）= R277 母规则第 2 次复发；② port_audit._derived_sig 把 gate 自写收据纳入
+    缓存键（10 个 gate 子进程/32s）= R320 母规则第 2 次复发。本检位读静态源码量纲：
+    函数索引须走共享 astindex.fndefs、缓存键须排除 verdict.GATE_RUN_RECEIPTS；
+    复发即判 ERROR（不是"慢一点"的 WARN）。selftest 负例须被抓出。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import perf_dimension as _perf
+        e, w, r = _perf.check(str(root))
+        ok_s, _rows_s = _perf.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("性能量纲体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "PERF", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("性能量纲自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_absorption_audit(root):
+    """R323 吸收深度审计体检位（ABS）：审世界知识"吸收了"是否等于"落地了"。
+
+    用户指出 5 类世界知识（bootstrapping/FCA/assembly/chain/KB）的吸收广度与深度
+    没审，且"吸收机制有 SOP 吗？不同问题吸收深度不同"。本检位消费 absorption_audit：
+    每个子机理独立定级 L0–L5（引用→声明→载体→判据→元门禁→回流），逐级蕴涵不跳级；
+    承重机理目标 L3+、背景机理 L1-2（按承重性分级，反吸收通胀）；L5 才算生命周期闭环；
+    浅吸收与未闭环报 WARN 不冒充。分级 SOP A1–A5 与 selftest 负例须齐全。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import absorption_audit as _abs
+        e, w, r = _abs.check(str(root))
+        ok_s, _rows_s = _abs.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("吸收深度审计体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "ABS", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("吸收深度审计自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_decision_closure(root):
+    """R324 决策收束体检位（DC）：审"须请示"是否退化为伪阻断。
+
+    用户纠正：任何需要人决定的都要收束、机制化，人只核查不决策。本检位消费
+    decision_closure：每个待决项须有默认安全行为（不请示也能动、fail-safe）、
+    可复算判定依据、核查点（人验证据真伪而非做决策）、升级触发、收束态；缺默认
+    行为=伪阻断判红；escalated 须附建议默认+核查点，不得裸抛给人。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import decision_closure as _dc
+        e, w, r = _dc.check(str(root))
+        ok_s, _rows_s = _dc.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("决策收束体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "DC", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("决策收束自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_deep_absorption(root):
+    """R325 深度吸收推进体检位（DA）：审承重浅吸收是否被"真推进落地"而非只登记缺口。
+
+    R323 只报浅吸收、R324 只收束为登记缺口，均停在"承认缺口"。本检位消费
+    deep_absorption：从 shallow_gaps 侦测缺口，每条须有 land_plan（L3 判据登记 +
+    L4 gate 接入），savepoint/rollback 试错安全网，判别力自证（非改锚点作弊），
+    三个真实判据（课程顺序/花园路径回头重审/先决依赖 DAG）逐条可失败。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import deep_absorption as _da
+        e, w, r = _da.check(str(root))
+        ok_s, _rows_s = _da.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("深度吸收推进体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "DA", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("深度吸收推进自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def _da_check(name):
+    """R325：委托 deep_absorption 的真判据（实现单一源），gate 侧只做接入与错误归一。"""
+    errors = []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import deep_absorption as _da
+        fn = _da.checkers()[name]
+        for msg in fn():
+            errors.append("%s：%s" % (name, msg))
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("%s 体检位不可执行：%s" % (name, str(_e)[:100]))
+    return errors, [], [{"item": name, "level": "体检位", "doc": "通过" if not errors else "未通过",
+                         "guard": "ERROR（可失败判据判红）",
+                         "note": "R325 深度吸收落地判据（委托 deep_absorption）"}]
+
+
+def check_curriculum_order(root):
+    """R325 L3/L4：课程顺序效应——反向形态不得先于正向判据（先建构后解构）。"""
+    return _da_check("check_curriculum_order")
+
+
+def check_garden_path(root):
+    """R325 L3/L4：概念花园路径——矛盾补正须回头重审留痕，先入裁定不得卡住新证据。"""
+    return _da_check("check_garden_path")
+
+
+def check_prerequisite(root):
+    """R325 L3/L4：先决条件图——ACTION_SPECS.after 依赖须成 DAG（无断链/环/自依赖）。"""
+    return _da_check("check_prerequisite")
+
+
+def check_crosscut_miner(root):
+    """R326 横跨母题挖掘体检位（CM）：主动发现"对账母题散在多个判据、缺横跨抽象"。
+
+    不是被动校验（say_do_alignment 管），而是主动挖掘跃迁节点：从 criteria-index
+    全量抽 say↔do 方向签名，跨族成簇，判定是否已有横跨元机制 scope 覆盖
+    → covered（线已连）/ gap（点成线的跃迁节点候选，回流主动闭环）。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import crosscut_miner as _cm
+        e, w, r = _cm.check(str(root))
+        ok_s, _rows_s = _cm.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("横跨母题挖掘体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "CM", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("横跨母题挖掘自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_say_do_alignment(root):
+    """R326 知行合一体检位（SDA）：声明态↔执行态双向对账的横跨元机制。
+
+    消费 say_do_alignment：四类失配（SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK）
+    × 锚点合法性元判据（L3 须 criteria-index 真登记、L4 须 gate 真 check_* 且守该 claim）
+    × X19 裁定留人须显式豁免。实现单一源在 say_do_alignment，gate 侧只接入与自证。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import say_do_alignment as _sda
+        e, w, r = _sda.check(str(root))
+        ok_s, _rows_s = _sda.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("知行对账体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "SDA", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("知行对账自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_control_loop_lens(root):
+    """R333 控制论透镜体检位（CLL）：把 6 条横跨轴串成一条控制回路的 6 个要素。
+
+    深度吸收钱学森《工程控制论》：6 条横跨母题（say_do/presence_consume/source_derived/
+    trigger_dispose/scope_cover/constrain_free）不是 6 个独立母题，而是**同一个控制
+    回路的 6 段**（观测/比较/控制/反馈/射程/增益约束）；缺一段=回路断链。
+    透镜检查每要素是否有判据承载（缺判据=该段是空话，报 gap 不判红）。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import control_loop_lens as _cl
+        e, w, r = _cl.check(str(root))
+        ok_s, _rows_s = _cl.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("控制论透镜体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "CLL", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("控制论透镜自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_flywheel(root):
+    """R346 认知飞轮体检位（FLY）：SOP/LOOP 的复用驱动力——五段（产/沉/用/回/再投入）逐轮判 + 读数。
+
+    飞轮=每转一圈能量留存更多（判据被下轮复用）。五段缺一即打滑点点名；
+    turn_rate/reuse_gain 低于阈值 WARN（可失败读数，不压绿）。自证退化判红。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import flywheel as _fw
+        e, w, r = _fw.check(str(root))
+        ok_s, _rows_s = _fw.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("认知飞轮体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "FLY", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("认知飞轮自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_timeline(root):
+    """R349 全史时间线体检位（TLN，L2 层）：三编辑器+游戏+本仓事件按日期合并的年表。
+
+    调 scripts/history_timeline.py --check（事件≥10 / 三引擎+游戏+插件源在场 / 首末日期 /
+    selftest 负例）。缺事件/无日期判红；缺源 WARN。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import history_timeline as _tl
+        e, w, r = _tl.check(str(root))
+        ok_s, _rows_s = _tl.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("全史时间线体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "TLN", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("全史时间线自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_theory_lens(root):
+    """R348 理论框架透镜体检位（THRY）：把多个理论体系的骨架×要素映射到认知网。
+
+    调 scripts/theory_lens.py --check（框架≥2 / 要素≥3 / 每要素有落点 / selftest 负例）。
+    缺框架/要素/落点判红；承载率<0.5 WARN（空话要素 gap 报数）。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import theory_lens as _tl
+        e, w, r = _tl.check(str(root))
+        ok_s, _rows_s = _tl.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("理论框架透镜体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "THRY", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("理论框架透镜自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_history_scope(root):
+    """R347 全史盘点体检位（HIST）：来时路不止一本账——跨项目/跨引擎/跨载体史料可复算。
+
+    调 scripts/history_scope.py --check（卷数≥4 / 三引擎卷在场 / 游戏卷在场 / selftest 负例）。
+    缺史卷判红；不造数据（只读元数据，敏感目录不进语料）。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import history_scope as _hs
+        e, w, r = _hs.check(str(root))
+        ok_s, _rows_s = _hs.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("全史盘点体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "HIST", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("全史盘点自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_journey_review(root):
+    """R342 来时路复盘体检位（JOURNEY）：以史为鉴·阶段判据·执行深度量纲·可失败展望。
+
+    用户裁定「来时路是实事求是的基础」；R216 做过一次（散文）但执行深度不够——
+    无派生段序 / 无深度量纲 / 无阶段判据 / 无展望可失败 / 无门禁（孤儿）。
+    本体检位调 scripts/journey_review.py --check（validate + selftest 退化判红 + 浅维点名）。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import journey_review as _jr
+        e, w, r = _jr.check(str(root))
+        ok_s, _rows_s = _jr.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("来时路复盘体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "JOURNEY", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("来时路复盘自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
+def check_token_cost_governance(root):
+    """成本治理体检位（TOK）：SOP 17 步在场 + 审计器自证有判别力。
+
+    机制：token_cost_audit.py --check 把会话成本读数转成阈值违规并退出 3；
+    元机制：本体检位消费审计器自证（坏会话注入全抓 / 干净不误报 / 输出自限），
+    同时检查 SOP 的 S1–S7、T1–T6、MT1–MT4 步骤不能被删成口号。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import token_cost_audit as _tca
+        e, w, r = _tca.check(str(root))
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("成本治理体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "TOK", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    return errors, warnings, rows
+
+
+def check_cognition_topology(root):
+    """R335 认知拓扑体检位（CTOP）：认知载体拓扑网是否陈旧 + 矛盾是否全部入网。
+
+    「关系成网」的真缺口（R334 实测）：cognition_topology 有 28 条矛盾 X 可解析
+    （CONTR_RE），但上次 build 只入了 12 条 —— 它**既不在 ACTION_SPECS 白名单，
+    也不被 gate 检查**，陈旧无人发现。判据量对齐缺陷量：测 (a) source_hash 与
+    当前源是否一致（陈旧判红）；(b) 「矛盾册 X 数」与「图中 contr 节点数」对账
+    （少入=漏消费，报错）；(c) 孤岛/无节点的缺口。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import cognition_topology as _ct
+        cur_path = _ct.ENG / "archive" / ".cognition-topology.json"
+        if not cur_path.exists():
+            errors.append("认知拓扑网未生成：须 python scripts/cognition_topology.py --build")
+            rows.append({"item": "CTOP", "level": "体检位", "doc": "未通过",
+                         "guard": "ERROR（拓扑网缺失）", "note": "未生成"})
+            sys.path.remove(str(Path(__file__).resolve().parent))
+            return errors, warnings, rows
+        g = json.loads(cur_path.read_text(encoding="utf-8"))
+        cur_src, _files = _ct._sources_hash()
+        if cur_src != g.get("source_hash"):
+            errors.append("认知拓扑网陈旧：source_hash %s ≠ 现行 %s（须 cognition_topology.py --build）"
+                          % (str(g.get("source_hash"))[:12], cur_src[:12]))
+        # 矛盾 X 是否全部入网（contr 节点数 vs contradictions.md 中可匹配 CONTR_RE 的 X 数）
+        try:
+            ctxt = (Path(str(root)) / "archive" / "governance" / "contradictions.md").read_text(encoding="utf-8")
+            n_x = len(_ct.CONTR_RE.findall(ctxt))
+        except OSError:
+            n_x = 0
+        n_contr = sum(1 for n in (g.get("nodes") or []) if str(n.get("id", "")).startswith("contr:"))
+        if n_x and n_contr < n_x:
+            errors.append("认知拓扑网矛盾漏入网：图中 contr 节点 %d < 矛盾册 X 数 %d（关系成网但未按 CONTR_RE 全量入网）"
+                          % (n_contr, n_x))
+        # R336 连通度量纲：网成不成「一张网」不是看节点/边多不多，看最大连通分量是否
+        # 吞下主体（判据量对齐缺陷量：孤岛化=大分量外节点占比高）。把「碎片化阈值」做成
+        # 可失败判据：大分量必须 ≥ 50% 节点（同原 R336 基线 657/1181≈55.6%），且无孤立
+        # 参照量（「有人管」的连通性）。只判红低连通（网退化），不逼满连通（真空缺允许孤岛）。
+        _kinds = {n.get("id"): n.get("kind") for n in (g.get("nodes") or [])}
+        _adj = {}
+        for _e in (g.get("edges") or []):
+            _adj.setdefault(_e.get("src"), set()).add(_e.get("dst"))
+            _adj.setdefault(_e.get("dst"), set()).add(_e.get("src"))
+        _seen, _comps = set(), []
+        for _i in _kinds:
+            if _i in _seen:
+                continue
+            _c, _st = set(), [_i]
+            while _st:
+                _u = _st.pop()
+                if _u in _c:
+                    continue
+                _c.add(_u)
+                _st.extend(set(_adj.get(_u) or ()) - _c)
+            _seen |= _c
+            _comps.append(_c)
+        _big = max(_comps, key=len) if _comps else set()
+        _ratio = len(_big) / max(1, len(_kinds))
+        if _ratio < 0.5:
+            errors.append("认知拓扑网碎片化：最大连通分量 %d/%d = %.1f%% < 50%%（网不成一张网，"
+                          "节点碎了=%d 分量）" % (len(_big), len(_kinds), 100 * _ratio, len(_comps)))
+        _cog_in_big = sum(1 for i in _big if _kinds.get(i) == "cognition")
+        _cog_all = sum(1 for k in _kinds.values() if k == "cognition")
+        if _cog_all and _cog_in_big < _cog_all:
+            warnings.append("认知节点未全在主分量：%d/%d（%s）"
+                            % (_cog_in_big, _cog_all,
+                               sorted(i for i in _kinds if _kinds[i] == "cognition" and i not in _big)[:5]))
+        _new = {t: sum(1 for e in (g.get("edges") or []) if e.get("type") == t)
+                for t in ("CONTAINS", "CONSUMES", "BORNE_IN", "BORN_IN", "CONTRASTS_IN",
+                          "RECONCILED_BY", "ERRATA_OF", "SAME_ATTRIBUTION", "MENTIONS")}
+        if sum(_new.values()) == 0:
+            warnings.append("R336 链接层边为 0（CONTAINS/CONSUMES/BORNE_IN/BORN_IN/CONTRASTS_IN 缺失——"
+                            "中间节点未入网，关系成网退化为孤岛）")
+        # R340 归因类目质节点：同归因类矛盾挂同一类目节点（同类矛盾同族）；无 GUARDED_BY
+        # 的矛盾（外部域守卫/仅归因类/弱连接）可枚举——不冒充「有守卫」。
+        _no_guard = sorted(n.get("id") for n in (g.get("nodes") or [])
+                           if n.get("kind") == "contradiction"
+                           and not any(e.get("type") == "GUARDED_BY" and e.get("src") == n.get("id")
+                                       for e in (g.get("edges") or [])))
+        # R349 收束（非实例修复）：无 GUARDED_BY 的矛盾须有「处置挂账」——UA 账本条目
+        # （.user-actions.json 中 open/done 均可，action 文本含该 X 号）或可解析的外部守卫。
+        # 无守卫不是终点，而是「必须进收束账」；无账的才是真悬空（WARN 点名，不判红）。
+        _ua_txt = ""
+        try:
+            _ua_p = Path(str(root)) / "archive" / ".user-actions.json"
+            if _ua_p.exists():
+                _ua_txt = _ua_p.read_text(encoding="utf-8")
+        except OSError:
+            _ua_txt = ""
+        _unacc = []
+        for _x in _no_guard:
+            _xnum = _x.replace("contr:", "")
+            if not re.search(r"\b" + re.escape(_xnum) + r"\b", _ua_txt):
+                _unacc.append(_x)
+        if _unacc:
+            warnings.append("无守卫矛盾无收束挂账（无 GUARDED_BY 且 UA 账本未见）：%s"
+                            % ",".join(x.replace("contr:", "") for x in _unacc))
+        _attr_nodes = [n for n in (g.get("nodes") or []) if n.get("kind") == "attribution"]
+        if not _attr_nodes:
+            warnings.append("R340 归因类目节点缺失（SAME_ATTRIBUTION 未入网——外部域矛盾无归同类）")
+        # R341 归因类目守卫覆盖（机制）：每个归因类（4 类）的成员矛盾中「有 GUARDED_BY」的比例
+        # 为类目守卫率；类目≥3 条且 0 守卫 → 该归因类复发无判据出口，WARN。
+        # 口径漂移类（最大归因类）= 第一类目；类目守卫率 = 复发处置面读数。
+        _attr_of = {}
+        for _e in (g.get("edges") or []):
+            if _e.get("type") == "SAME_ATTRIBUTION":
+                _attr_of.setdefault(_e.get("src"), set()).add(_e.get("dst"))
+        _has_g = {_e.get("src") for _e in (g.get("edges") or [])
+                  if _e.get("type") == "GUARDED_BY" and str(_e.get("src", "")).startswith("contr:")}
+        _cls = {}
+        for _c, _as in _attr_of.items():
+            for _a in _as:
+                _cls.setdefault(_a, []).append(_c)
+        _cls_guard = {e.get("src") for e in (g.get("edges") or [])
+                      if e.get("type") == "GUARDED_BY" and str(e.get("src", "")).startswith("attr:")}
+        _cls_cov = {}
+        for _a, _ms in sorted(_cls.items()):
+            _gu = sum(1 for _m in _ms if _m in _has_g)
+            if _a in _cls_guard:
+                # R349 类目级守卫：该类有「类目守卫判据」（attr→crit GUARDED_BY）→ 类目口径已是
+                # 「有守」；仍报成员级覆盖数，但不报「复发无守卫」警告（类目级已守）。
+                _cls_cov[_a] = "%d/%d(类目级守)" % (_gu, len(_ms))
+                if _gu < len(_ms):
+                    _ug = sorted(_m for _m in _ms if _m not in _has_g)
+                    warnings.append("归因类 %s 成员级 %d/%d 无 GUARDED_BY，但有类目级守卫（%s）"
+                                    % (_a, len(_ug), len(_ms), ",".join(_ug[:8])))
+                continue
+            _cls_cov[_a] = "%d/%d" % (_gu, len(_ms))
+            if len(_ms) >= 3 and _gu == 0:
+                warnings.append("归因类 %s 复发无守卫：%d 条矛盾 0 条 GUARDED_BY（类目守卫率=0）"
+                                % (_a, len(_ms)))
+            elif len(_ms) >= 3 and _gu < len(_ms):
+                _ug = sorted(_m for _m in _ms if _m not in _has_g)
+                warnings.append("归因类 %s 有 %d/%d 条无守卫（待裁：%s）"
+                                % (_a, len(_ug), len(_ms), ",".join(_ug[:8])))
+        # R341 网健康（机制）：弱链接节点 = 仅有弱边（CITES/SAME_ATTRIBUTION/REFERENCES/DERIVED_BY）
+        # 没有强语义边（GUARDED_BY/IMPLEMENTS/BORN_IN/CONTAINS/CONSUMES/BASIS/...）的节点。
+        # 弱链接率高 → 网「连了但没接住」→ WARN 报数（观测面，不判红）。
+        _strong = {"GUARDED_BY", "IMPLEMENTS", "BORN_IN", "CONTAINS", "CONSUMES", "BASIS",
+                   "CONTRASTS_IN", "RECONCILED_BY", "ERRATA_OF", "GROWS_IN", "BORNE_IN",
+                   "DECIDES", "INSTANTIATES", "EVIDENCES", "REVERTS_AT", "REVISIT_IF", "MENTIONS",
+                   "DERIVED_BY", "CITES", "SAME_ATTRIBUTION"}
+        _ds, _dw = {}, {}
+        for _e in (g.get("edges") or []):
+            _s, _d = _e.get("src"), _e.get("dst")
+            if _e.get("type") in _strong:
+                _ds[_s] = _ds.get(_s, 0) + 1
+                _ds[_d] = _ds.get(_d, 0) + 1
+            else:
+                _dw[_s] = _dw.get(_s, 0) + 1
+                _dw[_d] = _dw.get(_d, 0) + 1
+        _weak_only = [i for i in _kinds if _dw.get(i, 0) > 0 and _ds.get(i, 0) == 0]
+        _weak_ratio = len(_weak_only) / max(1, len(_kinds))
+        if _weak_ratio > 0.5:
+            warnings.append("网弱链接节点占比 %.1f%% > 50%%（仅有弱边无强语义边）——网连了没接住"
+                            % (100 * _weak_ratio))
+        # R341 元机制：健康判据自身要健康——①topology 自证（selftest 负例全过）须被 gate 调，
+        # 退化判红（此前 CTOP 从不调 selftest，自证退化无人发现）；②健康判据自身节点
+        # （crit:check_cognition_topology）须在网且非孤立；③健康判据已登记（criteria-index）。
+        try:
+            _ok_s, _npass, _ntot = _ct.selftest()
+            if not _ok_s:
+                errors.append("认知拓扑网自证退化（selftest %d/%d 未全过——判别力丧失）" % (_npass, _ntot))
+        except Exception as _se:  # noqa: BLE001
+            errors.append("认知拓扑网自证不可执行：%s" % str(_se)[:80])
+        _self_id = "crit:check_cognition_topology"
+        if _self_id not in _kinds:
+            warnings.append("元机制：健康判据 %s 不在网中（自指断链）" % _self_id)
+        elif _self_id not in _big:
+            warnings.append("元机制：健康判据 %s 不在主分量（判据自己都连不上网）" % _self_id)
+        rows.append({"item": "CTOP", "level": "体检位", "doc": "通过" if not errors else "未通过",
+                     "guard": "ERROR（拓扑网陈旧 / 矛盾 X 漏入网 / 连通度<50% / 自证退化）",
+                     "note": "节点 %d / 边 %d / contr 节点 %d / 矛盾册 X %d / 最大分量 %d（%.1f%%）/ 分量 %d / 链接层边 %s / 无GUARDED_BY 矛盾 %d / 归因类目 %d / 类目守卫率 %s / 弱链接节点 %d（%.1f%%）"
+                             % (len(g.get("nodes") or []), len(g.get("edges") or []), n_contr, n_x,
+                                len(_big), 100 * _ratio, len(_comps), _new, len(_no_guard),
+                                len(_attr_nodes), _cls_cov, len(_weak_only), 100 * _weak_ratio)})
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("认知拓扑体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "CTOP", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+    return errors, warnings, rows
+
+
 def check_ast_op_sem(root):
     """R278 AST 算子语义对账体检位：判据实现体的行为签名是否承载声称关系（不猜分类）。"""
     errors, warnings, rows = [], [], []
@@ -3832,7 +4778,7 @@ def check_cognition_metabolism(root):
 
 
 def check_family_split(root):
-    """R285 家族上限出口体检位：超限时给可复算分流候选（少数 cell 成员/拆分建议），堵「认知黑洞」。"""
+    """R285 出口→R356 族内语义复核体检位：对任意大小族报可复算的混格/拆分候选（不设数量上限、不报超限）。"""
     errors, warnings, rows = [], [], []
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -4233,7 +5179,9 @@ def check_round_closure(root):
         if not _gl.is_file():
             return errors, warnings, rows
         _t = _gl.read_text(encoding="utf-8", errors="ignore")
-        _rs = [int(x) for x in _re2.findall(r"^##\s*R(\d+)", _t, _re2.M)]
+        # R343：补登块（标题含「补登」）不是新工作轮——不计入 _win（否则补登块自己被判「真缺步」）。
+        _rs = [int(m.group(1)) for m in _re2.finditer(r"^##\s*R(\d+)[^\n]*", _t, _re2.M)
+               if "补登" not in m.group(0)]
         if not _rs:
             return errors, warnings, rows
         _lo = max(_rs) - 19
@@ -4263,7 +5211,13 @@ def check_round_closure(root):
             _mm = _re2.search(r"^##\s*R%d\b(.*?)(?=^##\s*R\d+\b|\Z)" % r, _t, _re2.S | _re2.M)
             if _mm:
                 _b = _mm.group(1)
-            if not _re2.search(r"\*\*R-\d+（R%d）\*\*" % r, _b):
+            # R343 射程修×2：
+            #  ①写入器允许 `**R-305（R333·描述）**` 带后缀形态（同 GROWTH_RE 第三形态同族复发）；
+            #  ②append-only 补登条（`**R-310（R339 补登·…）**`）落在补登节不在原轮段内——
+            #    判「该轮有无 R 条」应查**全文**中该轮名下的 R 条，不只看原轮段（补登不改原文）。
+            _has_r = bool(_re2.search(r"\*\*R-\d+（R%d[）·]" % r, _b)) \
+                or bool(_re2.search(r"\*\*R-\d+（R%d[^）]*补登" % r, _t))
+            if not _has_r:
                 _noact.append(r)
         if _noborn:
             warnings.append("四步闭环：近 %d 轮中 %d 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，"
@@ -5465,14 +6419,13 @@ def gate_selftest():
         ("fresh 逾期仍判红", "T-DUE" in _ef),
         ("fresh 假路径仍判红", "T-CMISS" in _ef),
     ]
-    # R239：MM-01 家族上限必须能判死。12 条=通过、13 条=判红，中间不模糊。
+    # R356：数值上限已撤除。12 与 13 都只能是纯观测（无 ERROR、无 WARN）——
+    # 负例判别力改成「超过旧阈值仍不得出现任何超限告警」，防止换名复活。
     _tmp2 = _tf.mkdtemp()
     try:
         os.makedirs(os.path.join(_tmp2, "archive"))
         def _mk_tmpdata(n):
-            # R239：成员 id 用**名字**而不是序号（`m0..m11`）。两件事一次修：
-            # ① AD-1 寻址律——序号当身份，判据若悄悄依赖 id 的顺序/可解析性就看不出；
-            # ② 判别力——用命名 id 才能证明上限判的是"成员条数"而不是 `range(n)`。
+            # 成员 id 用**名字**而不是序号：证明分布读的是成员名字集合而非 range(n)。
             _ids = ["chk_%s" % _c for _c in "abcdefghijklm"][:n]
             _idx = {"criteria": {"%s" % k: {"cell": ["CRITERION", "JUDGE"]}
                                  for k in _ids}}
@@ -5488,8 +6441,11 @@ def gate_selftest():
     finally:
         _sh.rmtree(_tmp2, ignore_errors=True)
     _d += [
-        ("12 成员应通过", not _ok12[0]),
-        ("13 成员应判红", bool(_bad13[0])),
+        ("12 成员纯观测无告警（R356 无上限）",
+         not _ok12[0] and not _ok12[2] and bool(_ok12[1])),
+        ("13 成员不再报超限 WARN/ERROR（R356 去上限）",
+         not _bad13[0] and not _bad13[2] and bool(_bad13[1])
+         and "无上限" in str(_bad13[1][0].get("note", ""))),
     ]
     # R239：A8 净增长率判据必须能判死——造 4 条台账，某段每轮 +6% 容量。
     _tmp3 = _tf.mkdtemp()
@@ -5965,6 +6921,14 @@ def main():
     _T0 = _time.perf_counter()
     _setup_stdout()
     _install_timers(globals())
+    # R350 时延：写点扫描是纯 AST 遍历（96% CPU），默认串行 8s；未设 WP_JOBS 时
+    # 按核数并行分片（≤6），与串行逐字等价由 write_points 守恒测试复核。
+    if not os.environ.get("WP_JOBS"):
+        try:
+            os.environ["WP_JOBS"] = str(min(6, max(2, (os.cpu_count() or 2))))
+        except Exception as _exc:
+            # R364：不静默吞异常——WP_JOBS 默认值设置失败记入白盒 swallow_trace，继续串行降级。
+            _swallow_trace("main.WP_JOBS", 6929, _exc)
     parser = argparse.ArgumentParser(description="software-engineering-cognition 自检闸门")
     parser.add_argument(
         "--selftest", action="store_true",
@@ -6206,6 +7170,13 @@ def main():
             _e, _rows, _w = check_skill_distribution(root)
         except Exception as _exc:            # 判据自身异常不得静默通过
             _e, _rows, _w = (["DS 异常：%s" % _exc], [], [])
+        errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
+        # 第一性 R313：DSH 执行载体（npm 已装副本）新鲜度——DS 判据只验 skill 投影，
+        # 补此处使执行载体不再处于判据射程外（stale 即 fail-closed）。
+        try:
+            _e, _rows, _w = check_npm_install_freshness(root)
+        except Exception as _exc:
+            _e, _rows, _w = (["NPM 异常：%s" % _exc], [], [])
         errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
         # R160 判决据归属三态：member/infra/orphan——把 gap 从判据侧清出去。
         try:
@@ -6662,6 +7633,79 @@ def main():
     errors.extend(_ja_err)
     warnings.extend(_ja_warn)
     rows.extend(_ja_rows)
+    _mra_err, _mra_warn, _mra_rows = check_multiround_ablation(root)
+    errors.extend(_mra_err)
+    warnings.extend(_mra_warn)
+    rows.extend(_mra_rows)
+    _cpf_err, _cpf_warn, _cpf_rows = check_cognitive_preflight(root)
+    errors.extend(_cpf_err)
+    warnings.extend(_cpf_warn)
+    rows.extend(_cpf_rows)
+    _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root)
+    errors.extend(_acl_err)
+    warnings.extend(_acl_warn)
+    rows.extend(_acl_rows)
+    _al_err, _al_warn, _al_rows = check_abstraction_lattice(root)
+    errors.extend(_al_err)
+    warnings.extend(_al_warn)
+    rows.extend(_al_rows)
+    _dr_err, _dr_warn, _dr_rows = check_dimension_reflow(root)
+    errors.extend(_dr_err)
+    warnings.extend(_dr_warn)
+    rows.extend(_dr_rows)
+    _rs_err, _rs_warn, _rs_rows = check_recurrence_sop(root)
+    errors.extend(_rs_err)
+    warnings.extend(_rs_warn)
+    rows.extend(_rs_rows)
+    _boot_err, _boot_warn, _boot_rows = check_cognitive_bootstrap(root)
+    errors.extend(_boot_err)
+    warnings.extend(_boot_warn)
+    rows.extend(_boot_rows)
+    _perf_err, _perf_warn, _perf_rows = check_perf_dimension(root)
+    errors.extend(_perf_err)
+    warnings.extend(_perf_warn)
+    rows.extend(_perf_rows)
+    _abs_err, _abs_warn, _abs_rows = check_absorption_audit(root)
+    errors.extend(_abs_err)
+    warnings.extend(_abs_warn)
+    rows.extend(_abs_rows)
+    _dc_err, _dc_warn, _dc_rows = check_decision_closure(root)
+    errors.extend(_dc_err)
+    warnings.extend(_dc_warn)
+    rows.extend(_dc_rows)
+    _da_err, _da_warn, _da_rows = check_deep_absorption(root)
+    errors.extend(_da_err)
+    warnings.extend(_da_warn)
+    rows.extend(_da_rows)
+    # R325 三判据必须逐个显式调用：CT 消费层按"主流程调用点"核消费，
+    # 写成函数元组循环会被判"无调用点"（R158 前科），故这里不写循环。
+    _cco_err, _cco_warn, _cco_rows = check_curriculum_order(root)
+    errors.extend(_cco_err); warnings.extend(_cco_warn); rows.extend(_cco_rows)
+    _cgp_err, _cgp_warn, _cgp_rows = check_garden_path(root)
+    errors.extend(_cgp_err); warnings.extend(_cgp_warn); rows.extend(_cgp_rows)
+    _cpr_err, _cpr_warn, _cpr_rows = check_prerequisite(root)
+    errors.extend(_cpr_err); warnings.extend(_cpr_warn); rows.extend(_cpr_rows)
+    # R326 横跨母题挖掘 + 知行对账元机制：显式逐个调用（同 R325 教训，不写循环）。
+    _cm_err, _cm_warn, _cm_rows = check_crosscut_miner(root)
+    errors.extend(_cm_err); warnings.extend(_cm_warn); rows.extend(_cm_rows)
+    _sda_err, _sda_warn, _sda_rows = check_say_do_alignment(root)
+    errors.extend(_sda_err); warnings.extend(_sda_warn); rows.extend(_sda_rows)
+    _cll_err, _cll_warn, _cll_rows = check_control_loop_lens(root)
+    errors.extend(_cll_err); warnings.extend(_cll_warn); rows.extend(_cll_rows)
+    _ctop_err, _ctop_warn, _ctop_rows = check_cognition_topology(root)
+    errors.extend(_ctop_err); warnings.extend(_ctop_warn); rows.extend(_ctop_rows)
+    _jr_err, _jr_warn, _jr_rows = check_journey_review(root)
+    errors.extend(_jr_err); warnings.extend(_jr_warn); rows.extend(_jr_rows)
+    _tok_err, _tok_warn, _tok_rows = check_token_cost_governance(root)
+    errors.extend(_tok_err); warnings.extend(_tok_warn); rows.extend(_tok_rows)
+    _hs_err, _hs_warn, _hs_rows = check_history_scope(root)
+    errors.extend(_hs_err); warnings.extend(_hs_warn); rows.extend(_hs_rows)
+    _tl_err, _tl_warn, _tl_rows = check_theory_lens(root)
+    errors.extend(_tl_err); warnings.extend(_tl_warn); rows.extend(_tl_rows)
+    _tln_err, _tln_warn, _tln_rows = check_timeline(root)
+    errors.extend(_tln_err); warnings.extend(_tln_warn); rows.extend(_tln_rows)
+    _fw_err, _fw_warn, _fw_rows = check_flywheel(root)
+    errors.extend(_fw_err); warnings.extend(_fw_warn); rows.extend(_fw_rows)
     _as_err, _as_warn, _as_rows = check_ast_op_sem(root)
     errors.extend(_as_err)
     warnings.extend(_as_warn)

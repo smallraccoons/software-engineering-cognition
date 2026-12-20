@@ -1,14 +1,68 @@
 {
  "schema": 2,
- "n": 49,
- "no_basis": 31,
+ "n": 59,
+ "no_basis": 37,
  "tiers": {
-  "code": 10,
-  "doc": 8,
-  "none": 31
+  "code": 12,
+  "doc": 10,
+  "none": 37
  },
  "why": "R301 阈值依据体检；R305 判据量修正：依据=绑定常量名的依据文本（code/doc/none 三档）",
  "rows": [
+  {
+   "file": "abstraction_lattice.py",
+   "name": "MAX_TRAVERSE_DEPTH",
+   "line": 68,
+   "value": "5",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "abstraction_lattice.py",
+   "name": "MIN_SUPPORT",
+   "line": 91,
+   "value": "3",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "abstraction_lattice.py",
+   "name": "MIN_BORROWED",
+   "line": 92,
+   "value": "3",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "active_cognition_loop.py",
+   "name": "MIN_SUPPORT",
+   "line": 62,
+   "value": "3",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "active_cognition_loop.py",
+   "name": "MAX_ACTIVE",
+   "line": 63,
+   "value": "12",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
+   "file": "active_cognition_loop.py",
+   "name": "ACTION_TIMEOUT",
+   "line": 64,
+   "value": "900",
+   "basis": true,
+   "tier": "code",
+   "ctx": "specimens --run 实测可超 300s；超时也写收据，不吞半途状态"
+  },
   {
    "file": "bootstrap.py",
    "name": "FRESH_MAX_DAYS",
@@ -120,7 +174,7 @@
   {
    "file": "cognition_gate.py",
    "name": "FAMILY_CAP",
-   "line": 3076,
+   "line": 3261,
    "value": "12",
    "basis": true,
    "tier": "code",
@@ -129,7 +183,7 @@
   {
    "file": "cognition_gate.py",
    "name": "CAP_RATE_WARN_PCT",
-   "line": 3145,
+   "line": 3330,
    "value": "3.0",
    "basis": false,
    "tier": "none",
@@ -138,7 +192,7 @@
   {
    "file": "cognition_gate.py",
    "name": "CAP_RATE_CRIT_PCT",
-   "line": 3146,
+   "line": 3331,
    "value": "5.0",
    "basis": false,
    "tier": "none",
@@ -147,7 +201,7 @@
   {
    "file": "cognition_gate.py",
    "name": "TIMING_SHARE_WARN_PCT",
-   "line": 5524,
+   "line": 6172,
    "value": "40.0",
    "basis": false,
    "tier": "none",
@@ -161,6 +215,15 @@
    "basis": false,
    "tier": "none",
    "ctx": ""
+  },
+  {
+   "file": "cognitive_bootstrap.py",
+   "name": "EFFECTIVE_ROUND",
+   "line": 78,
+   "value": "321",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "references/66-新认知传递闭环与站在巨人肩膀.md 提及 EFFECTIVE_ROUND"
   },
   {
    "file": "criterion_synth.py",
@@ -289,6 +352,24 @@
    "ctx": ""
   },
   {
+   "file": "multiround_ablation.py",
+   "name": "CAP_PER_ROUND",
+   "line": 55,
+   "value": "10",
+   "basis": true,
+   "tier": "code",
+   "ctx": "每轮对象数上限——防一次性大规模消融冲突"
+  },
+  {
+   "file": "multiround_ablation.py",
+   "name": "SELF_ASSESS_EVERY",
+   "line": 56,
+   "value": "5",
+   "basis": false,
+   "tier": "none",
+   "ctx": ""
+  },
+  {
    "file": "naming_lint.py",
    "name": "MIN_N",
    "line": 66,
@@ -305,6 +386,15 @@
    "basis": false,
    "tier": "none",
    "ctx": ""
+  },
+  {
+   "file": "recurrence_sop.py",
+   "name": "REPEAT_MIN",
+   "line": 68,
+   "value": "2",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "references/65-复发错误分析SOP与保障元机制.md 提及 REPEAT_MIN"
   },
   {
    "file": "redemption_integrity.py",

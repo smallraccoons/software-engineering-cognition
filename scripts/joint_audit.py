@@ -83,9 +83,14 @@ def parse_table(text):
 
 
 def _exists(rel_hint):
-    """落点是否可解析：从落点文本里抽脚本/文件路径并查存在。"""
+    """落点是否可解析：从落点文本里抽脚本/文件路径并查存在。
+
+    R333 修复：原正则 raw-string 里的 `\\u4e00-\\u9fff` 是字面量而不是 unicode 范围
+    → 中文路径被截断（references/30-三条…md → references/30-），落点误判「不存在」。
+    改用 Unicode 范围（Python 3 标识符/中文可直接在 class 里）。
+    """
     import re
-    paths = re.findall(r"(?:scripts/|archive/|references/)[A-Za-z0-9_./\\u4e00-\\u9fff-]+",
+    paths = re.findall(r"(?:scripts/|archive/|references/)[A-Za-z0-9_./\u4e00-\u9fff\uff00-\uffef-]+",
                        rel_hint or "")
     out = []
     for p in paths:

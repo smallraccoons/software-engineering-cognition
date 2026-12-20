@@ -1,14 +1,12 @@
 {
- "schema": 1,
+ "schema": 2,
  "role": "derived",
- "why": "家族上限出口：超限族的可复算分流候选（少数 cell 成员→移出；按 cell 找主导族→归族）",
- "cap": 12,
+ "why": "族内语义一致性复核候选：少数 cell 成员/跨格拆分建议；无成员数上限（R356），不自动改 members",
  "families": [
   {
    "id": "MM-02",
    "family": "分段预算",
    "n": 2,
-   "over_cap": false,
    "cells": [
     [
      "CAPACITY",
@@ -26,7 +24,6 @@
    "id": "MM-03",
    "family": "软引用解耦",
    "n": 5,
-   "over_cap": false,
    "cells": [
     [
      "CRITERION",
@@ -58,7 +55,6 @@
    "id": "MM-04",
    "family": "生成器派生",
    "n": 5,
-   "over_cap": false,
    "cells": [
     [
      "CRITERION",
@@ -69,14 +65,23 @@
      "JUDGE"
     ]
    ],
-   "minority_candidates": [],
+   "minority_candidates": [
+    {
+     "member": "check_generated_block",
+     "cell": [
+      "CRITERION",
+      "ALIGN"
+     ],
+     "suggest_family": "双表征互证",
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
+    }
+   ],
    "split_suggested": false
   },
   {
    "id": "MM-05",
    "family": "冷热分层",
    "n": 3,
-   "over_cap": false,
    "cells": [
     [
      "CAPACITY",
@@ -90,7 +95,6 @@
    "id": "MM-06",
    "family": "射程声明",
    "n": 6,
-   "over_cap": false,
    "cells": [
     [
      "CRITERION",
@@ -121,7 +125,7 @@
       "CRITERION",
       "JUDGE"
      ],
-     "suggest_family": "判据自指体检",
+     "suggest_family": "双表征互证",
      "why": "cell 与族 cell ['CRITERION', 'COVER'] 不一致且占比<30%"
     }
    ],
@@ -131,7 +135,6 @@
    "id": "MM-07",
    "family": "格坐标检索",
    "n": 4,
-   "over_cap": false,
    "cells": [
     [
      "FACT",
@@ -149,7 +152,6 @@
    "id": "MM-08",
    "family": "判据自指体检",
    "n": 12,
-   "over_cap": false,
    "cells": [
     [
      "CRITERION",
@@ -212,7 +214,6 @@
    "id": "MM-09",
    "family": "全集对账",
    "n": 12,
-   "over_cap": false,
    "cells": [
     [
      "LEDGER",
@@ -243,7 +244,7 @@
       "COVER"
      ],
      "suggest_family": "射程声明",
-     "why": "cell 与族 cell ['LEDGER', 'COVER'] 不一致且占比<30%"
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
     },
     {
      "member": "index_audit.py#check_cross_project_reflow",
@@ -252,7 +253,7 @@
       "REFER"
      ],
      "suggest_family": "消费守卫",
-     "why": "cell 与族 cell ['LEDGER', 'COVER'] 不一致且占比<30%"
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
     },
     {
      "member": "target_audit.py#check_target_contract",
@@ -261,7 +262,7 @@
       "ALIGN"
      ],
      "suggest_family": "全集对账",
-     "why": "cell 与族 cell ['LEDGER', 'COVER'] 不一致且占比<30%"
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
     }
    ],
    "split_suggested": true
@@ -270,7 +271,6 @@
    "id": "MM-10",
    "family": "消费守卫",
    "n": 10,
-   "over_cap": false,
    "cells": [
     [
      "OBJ",
@@ -306,7 +306,6 @@
    "id": "MM-11",
    "family": "迁移边闭合",
    "n": 7,
-   "over_cap": false,
    "cells": [
     [
      "OBJ",
@@ -376,7 +375,7 @@
       "CRITERION",
       "JUDGE"
      ],
-     "suggest_family": "判据自指体检",
+     "suggest_family": "双表征互证",
      "why": "cell 与族 cell ['OBJ', 'JUDGE'] 不一致且占比<30%"
     }
    ],
@@ -386,7 +385,6 @@
    "id": "MM-12",
    "family": "入口落盘",
    "n": 7,
-   "over_cap": false,
    "cells": [
     [
      "LEDGER",
@@ -417,8 +415,7 @@
   {
    "id": "MM-13",
    "family": "双表征互证",
-   "n": 10,
-   "over_cap": false,
+   "n": 19,
    "cells": [
     [
      "CRITERION",
@@ -439,13 +436,40 @@
    ],
    "minority_candidates": [
     {
+     "member": "check_generated_block",
+     "cell": [
+      "CRITERION",
+      "ALIGN"
+     ],
+     "suggest_family": "双表征互证",
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
+    },
+    {
      "member": "index_audit.py#check_operators",
      "cell": [
       "CRITERION",
       "CONTAIN"
      ],
      "suggest_family": "入口落盘",
-     "why": "cell 与族 cell ['CRITERION', 'ALIGN'] 不一致且占比<30%"
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
+    },
+    {
+     "member": "check_semantic_drift",
+     "cell": [
+      "CRITERION",
+      "ALIGN"
+     ],
+     "suggest_family": "双表征互证",
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
+    },
+    {
+     "member": "cogledger.py#check_cross",
+     "cell": [
+      "CRITERION",
+      "ALIGN"
+     ],
+     "suggest_family": "双表征互证",
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
     },
     {
      "member": "ledger_append.py#check_numbers",
@@ -454,16 +478,33 @@
       "ALIGN"
      ],
      "suggest_family": "判据自指体检",
-     "why": "cell 与族 cell ['CRITERION', 'ALIGN'] 不一致且占比<30%"
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
+    },
+    {
+     "member": "check_skill_distribution",
+     "cell": [
+      "CRITERION",
+      "ALIGN"
+     ],
+     "suggest_family": "双表征互证",
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
+    },
+    {
+     "member": "check_npm_install_freshness",
+     "cell": [
+      "CRITERION",
+      "ALIGN"
+     ],
+     "suggest_family": "双表征互证",
+     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
     }
    ],
-   "split_suggested": true
+   "split_suggested": false
   },
   {
    "id": "MM-14",
    "family": "守恒对账",
    "n": 6,
-   "over_cap": false,
    "cells": [
     [
      "CRITERION",
@@ -485,7 +526,7 @@
       "CRITERION",
       "JUDGE"
      ],
-     "suggest_family": "判据自指体检",
+     "suggest_family": "双表征互证",
      "why": "cell 与族 cell ['CRITERION', 'CONSERVE'] 不一致且占比<30%"
     }
    ],
@@ -495,7 +536,6 @@
    "id": "MM-01",
    "family": "家族上限",
    "n": 4,
-   "over_cap": false,
    "cells": [
     [
      "CRITERION",
@@ -513,7 +553,6 @@
    "id": "MM-15",
    "family": "读者分层交付",
    "n": 1,
-   "over_cap": false,
    "cells": [
     [
      "CRITERION",
@@ -527,7 +566,6 @@
    "id": "MM-17",
    "family": "补正覆盖",
    "n": 2,
-   "over_cap": false,
    "cells": [
     [
      "LEDGER",
@@ -541,7 +579,6 @@
    "id": "MM-18",
    "family": "坐标口径声明",
    "n": 2,
-   "over_cap": false,
    "cells": [
     [
      "CRITERION",
@@ -554,8 +591,20 @@
   {
    "id": "MM-19",
    "family": "问题发现探针",
-   "n": 6,
-   "over_cap": false,
+   "n": 7,
+   "cells": [
+    [
+     "CRITERION",
+     "JUDGE"
+    ]
+   ],
+   "minority_candidates": [],
+   "split_suggested": false
+  },
+  {
+   "id": "MM-20",
+   "family": "治理收束探针",
+   "n": 12,
    "cells": [
     [
      "CRITERION",
@@ -566,6 +615,77 @@
    "split_suggested": false
   }
  ],
- "overflow": [],
- "src_hash": "794cfe46be6d0fab"
+ "review_candidates": [
+  {
+   "id": "MM-03",
+   "family": "软引用解耦",
+   "n": 5,
+   "minority": 1,
+   "split_suggested": true
+  },
+  {
+   "id": "MM-04",
+   "family": "生成器派生",
+   "n": 5,
+   "minority": 1,
+   "split_suggested": false
+  },
+  {
+   "id": "MM-06",
+   "family": "射程声明",
+   "n": 6,
+   "minority": 2,
+   "split_suggested": false
+  },
+  {
+   "id": "MM-08",
+   "family": "判据自指体检",
+   "n": 12,
+   "minority": 4,
+   "split_suggested": false
+  },
+  {
+   "id": "MM-09",
+   "family": "全集对账",
+   "n": 12,
+   "minority": 3,
+   "split_suggested": true
+  },
+  {
+   "id": "MM-10",
+   "family": "消费守卫",
+   "n": 10,
+   "minority": 1,
+   "split_suggested": true
+  },
+  {
+   "id": "MM-11",
+   "family": "迁移边闭合",
+   "n": 7,
+   "minority": 5,
+   "split_suggested": true
+  },
+  {
+   "id": "MM-12",
+   "family": "入口落盘",
+   "n": 7,
+   "minority": 1,
+   "split_suggested": true
+  },
+  {
+   "id": "MM-13",
+   "family": "双表征互证",
+   "n": 19,
+   "minority": 7,
+   "split_suggested": false
+  },
+  {
+   "id": "MM-14",
+   "family": "守恒对账",
+   "n": 6,
+   "minority": 1,
+   "split_suggested": false
+  }
+ ],
+ "src_hash": "a55aec256135c585"
 }

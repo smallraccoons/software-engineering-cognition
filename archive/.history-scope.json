@@ -1,0 +1,227 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "R347 全史盘点：来时路不止一本账——跨项目/跨引擎/跨载体史料可复算",
+ "protocol": {
+  "dimensions": [
+   "project 项目卷",
+   "engine 引擎卷",
+   "carrier 载体卷",
+   "lineage 来路"
+  ],
+  "meta": [
+   "M1 史不独卷",
+   "M2 史料可信分级",
+   "M3 只读不抄（敏感目录不进语料）",
+   "M4 自指（本盘点自成一卷）"
+  ],
+  "scope_note": "只读元数据，不扫全文；大库（opencode 6.4G sqlite）只查 counts"
+ },
+ "volumes": [
+  {
+   "key": "game:floating_mirror",
+   "project": "floating_mirror",
+   "engine": "workbuddy",
+   "carrier": "files",
+   "available": true,
+   "path": "D:\\pythonWorkSpace\\projects\\floating_mirror",
+   "n_detail_archive": 223,
+   "n_detail_recent": 52,
+   "n_versions_log": 33,
+   "version_min": 9,
+   "version_max": 348,
+   "n_rules": 349,
+   "n_c_family": 58,
+   "n_governance_books": 5,
+   "has_git": true,
+   "note": "游戏《人物志》实践认知：223 份版本详情 + 386 原则 + 58 C 编号"
+  },
+  {
+   "key": "skill:bid-tech-proposal",
+   "project": "bid-tech-proposal",
+   "engine": "workbuddy",
+   "carrier": "files",
+   "available": true,
+   "path": "C:\\Users\\small\\.workbuddy",
+   "n_refs": 0,
+   "n_round_tokens": 0,
+   "round_max": null,
+   "note": "标书技能：45 份 references；R 编号跨到 138"
+  },
+  {
+   "key": "engine:workbuddy",
+   "engine": "workbuddy",
+   "project": "workspace",
+   "carrier": "sqlite+jsonl",
+   "available": true,
+   "n_sessions_db": 95,
+   "n_workspaces": 68,
+   "n_spaces": 35,
+   "n_project_dirs": 76,
+   "n_jsonl": 86,
+   "n_tasks": 30,
+   "time_min": 1773106731857,
+   "time_max": 1797680509298,
+   "note": "WorkBuddy 本宿主：工作空间 sessions/workspaces/spaces + 任务"
+  },
+  {
+   "key": "engine:opencode",
+   "engine": "opencode",
+   "project": "workspace",
+   "carrier": "sqlite",
+   "available": true,
+   "path": "C:\\Users\\small\\.local\\share\\opencode\\opencode.db",
+   "size_bytes": 6370205696,
+   "n_sessions": 42,
+   "n_messages": 16410,
+   "time_min": 1776159045104,
+   "time_max": 1789969549276,
+   "by_directory": [
+    {
+     "directory": "D:/纵横天下-A0C964/华为家庭存储/My_Document/projects/floating_mirror",
+     "n": 23
+    },
+    {
+     "directory": "D:/pythonWorkSpace/deepseek-harness",
+     "n": 10
+    },
+    {
+     "directory": "D:/pythonWorkSpace/zhuanli",
+     "n": 4
+    },
+    {
+     "directory": "D:/pythonWorkSpace/AI-agent",
+     "n": 3
+    },
+    {
+     "directory": "D:/pythonWorkSpace/connect2",
+     "n": 1
+    },
+    {
+     "directory": "D:/pythonWorkSpace/agent-cc",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "key": "engine:deepseek-harness",
+   "engine": "deepseek-harness",
+   "project": "workspace",
+   "carrier": "jsonl.zstd",
+   "available": true,
+   "path": "C:\\Users\\small\\.dsh\\sessions",
+   "n_sessions": 46,
+   "n_session_files": 48,
+   "by_workspace": {
+    "--C-Users-small--": 1,
+    "--D-pythonWorkSpace-deepseek-harness--": 7,
+    "--D-pythonWorkSpace-local-service--": 12,
+    "--D-pythonWorkSpace-projects--": 1,
+    "--D-pythonWorkSpace-projects-floating_mirror--": 19,
+    "--D-pythonWorkSpace-software-engineering-cognition--": 1,
+    "--D-~7EB5~6A2A~5929~4E0B-A0C964-~534E~4E3A~5BB6~5EAD~5B58~50A8-My_Document-projects-floating_mirror--": 5
+   },
+   "n_workspace_dirs": 7
+  },
+  {
+   "key": "carrier:本仓 growth-ledger",
+   "carrier": "archive/governance/growth-ledger.md",
+   "project": "software-engineering-cognition",
+   "engine": "workbuddy",
+   "available": true,
+   "bytes": 925416,
+   "n_round_headings": 221
+  },
+  {
+   "key": "carrier:矛盾册",
+   "carrier": "archive/governance/contradictions.md",
+   "project": "software-engineering-cognition",
+   "engine": "workbuddy",
+   "available": true,
+   "bytes": 55236,
+   "n_round_headings": 0
+  },
+  {
+   "key": "carrier:联合评审",
+   "carrier": "archive/governance/joint-reviews.md",
+   "project": "software-engineering-cognition",
+   "engine": "workbuddy",
+   "available": true,
+   "bytes": 300154,
+   "n_round_headings": 7
+  },
+  {
+   "key": "carrier:审计日志",
+   "carrier": "archive/governance/audit-log.md",
+   "project": "software-engineering-cognition",
+   "engine": "workbuddy",
+   "available": true,
+   "bytes": 186466,
+   "n_round_headings": 122
+  },
+  {
+   "key": "carrier:workbuddy-skills",
+   "carrier": "~/.workbuddy/skills",
+   "project": "workbuddy",
+   "engine": "workbuddy",
+   "available": true,
+   "n_skills_with_history": 11,
+   "top": [
+    {
+     "skill": "_cog_backup_r151",
+     "n_round_tokens": 13917
+    },
+    {
+     "skill": "software-engineering-cognition",
+     "n_round_tokens": 6908
+    },
+    {
+     "skill": "bid-tech-proposal",
+     "n_round_tokens": 876
+    },
+    {
+     "skill": "collab-topology-audit",
+     "n_round_tokens": 92
+    },
+    {
+     "skill": "collab-topology-audit.bak-20261117-1415",
+     "n_round_tokens": 30
+    },
+    {
+     "skill": "collab-topology-audit.bak-20261117-1340",
+     "n_round_tokens": 26
+    },
+    {
+     "skill": "ppt-craft",
+     "n_round_tokens": 8
+    },
+    {
+     "skill": "social-frame-lens",
+     "n_round_tokens": 5
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "n_volumes": 10,
+  "n_available": 10,
+  "projects": [
+   "bid-tech-proposal",
+   "floating_mirror",
+   "software-engineering-cognition",
+   "workbuddy",
+   "workspace"
+  ],
+  "engines": [
+   "deepseek-harness",
+   "opencode",
+   "workbuddy"
+  ],
+  "game_versions": 33,
+  "game_detail_files": 223,
+  "game_rules": 349,
+  "engine_sessions_total": 183
+ },
+ "src_hash": "b7c931be3e56a701",
+ "at": "2026-12-19 19:54:13"
+}

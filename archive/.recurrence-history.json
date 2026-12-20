@@ -1,0 +1,844 @@
+{
+ "schema": 1,
+ "entries": [
+  {
+   "h": "3a3566c9bb09",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "663b72592073",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "cca7703fbe67",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scrip",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：7处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scripts/cognition_gate.py]——须 remove+add ",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "fb5297c24694",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "b71ff22c0681",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "dc226a79c5f9",
+   "k": "PORT P# 隔离副本门禁未通过：多轮消融计划陈旧：src_hash #d#f#e# ≠ 现行 d#d#",
+   "m": "PORT P1 隔离副本门禁未通过：多轮消融计划陈旧：src_hash 3d6f2e860096 ≠ 现行 d40d45821107",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "a28ab44b8066",
+   "k": "PORT P# 隔离副本门禁未通过：家族分流清单陈旧：src_hash 不等于现行索引",
+   "m": "PORT P1 隔离副本门禁未通过：家族分流清单陈旧：src_hash 不等于现行索引",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "84430c476820",
+   "k": "PORT P# 隔离副本门禁未通过：自身健康视图陈旧：src_hash 不等于现行读数",
+   "m": "PORT P1 隔离副本门禁未通过：自身健康视图陈旧：src_hash 不等于现行读数",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "582e8e4c8800",
+   "k": "PORT 隔离副本另有 # 项缺口",
+   "m": "PORT 隔离副本另有 1 项缺口",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "d6096e6b5616",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=4（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "5bdfc37013e3",
+   "k": "多轮消融计划陈旧：src_hash #d#f#e# ≠ 现行 d#d#",
+   "m": "多轮消融计划陈旧：src_hash 3d6f2e860096 ≠ 现行 d40d45821107",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "851d431c6e4d",
+   "k": "家族分流清单陈旧：src_hash 不等于现行索引",
+   "m": "家族分流清单陈旧：src_hash 不等于现行索引",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "97b45ec7fd80",
+   "k": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "m": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "a6d40b2498d1",
+   "k": "红形态清单陈旧：清单 src_hash #ed#af#fef# ≠ 现行 ea#f#bc#bbecf#——改了判据未重扫，清单成了第二真相",
+   "m": "红形态清单陈旧：清单 src_hash 32ed1af4943fef30 ≠ 现行 ea95f5bc6bbecf81——改了判据未重扫，清单成了第二真相",
+   "src": "seed:r318-gate-final.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final.json"
+  },
+  {
+   "h": "3a3566c9bb09",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r318-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final2.json"
+  },
+  {
+   "h": "663b72592073",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r318-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final2.json"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "seed:r318-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final2.json"
+  },
+  {
+   "h": "cca7703fbe67",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scrip",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：7处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scripts/cognition_gate.py]——须 remove+add ",
+   "src": "seed:r318-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final2.json"
+  },
+  {
+   "h": "fb5297c24694",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r318-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final2.json"
+  },
+  {
+   "h": "b71ff22c0681",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r318-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final2.json"
+  },
+  {
+   "h": "84430c476820",
+   "k": "PORT P# 隔离副本门禁未通过：自身健康视图陈旧：src_hash 不等于现行读数",
+   "m": "PORT P1 隔离副本门禁未通过：自身健康视图陈旧：src_hash 不等于现行读数",
+   "src": "seed:r318-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final2.json"
+  },
+  {
+   "h": "d6096e6b5616",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=4（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "seed:r318-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final2.json"
+  },
+  {
+   "h": "97b45ec7fd80",
+   "k": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "m": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "src": "seed:r318-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final2.json"
+  },
+  {
+   "h": "3a3566c9bb09",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r318-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final3.json"
+  },
+  {
+   "h": "663b72592073",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r318-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final3.json"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "seed:r318-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final3.json"
+  },
+  {
+   "h": "cca7703fbe67",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scrip",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：7处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scripts/cognition_gate.py]——须 remove+add ",
+   "src": "seed:r318-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final3.json"
+  },
+  {
+   "h": "fb5297c24694",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r318-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final3.json"
+  },
+  {
+   "h": "b71ff22c0681",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r318-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final3.json"
+  },
+  {
+   "h": "d6096e6b5616",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=4（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "seed:r318-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r318-gate-final3.json"
+  },
+  {
+   "h": "3a3566c9bb09",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "663b72592073",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 14 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "cca7703fbe67",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scrip",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：6处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scripts/cognition_gate.py]——须 remove+add ",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "fb5297c24694",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "b71ff22c0681",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 14 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "84430c476820",
+   "k": "PORT P# 隔离副本门禁未通过：自身健康视图陈旧：src_hash 不等于现行读数",
+   "m": "PORT P1 隔离副本门禁未通过：自身健康视图陈旧：src_hash 不等于现行读数",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "123a5a6df8c7",
+   "k": "PORT P# 隔离副本门禁未通过：SELF_OUTPUTS 漏登记 # 个 derived 文件（在 impl_hash 里但非 SELF_OUTPUTS）：archive/.active-cognition-loop.json, archive/.execution-receipts.json——重扫即让 spec",
+   "m": "PORT P1 隔离副本门禁未通过：SELF_OUTPUTS 漏登记 2 个 derived 文件（在 impl_hash 里但非 SELF_OUTPUTS）：archive/.active-cognition-loop.json, archive/.execution-receipts.json——重扫即让 specimens 失配；须加入 verdict.SELF_OUTPUTS",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "d6096e6b5616",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=5（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "97b45ec7fd80",
+   "k": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "m": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "2e8e262bcc9b",
+   "k": "SELF_OUTPUTS 漏登记 # 个 derived 文件（在 impl_hash 里但非 SELF_OUTPUTS）：archive/.active-cognition-loop.json, archive/.execution-receipts.json——重扫即让 specimens 失配；须加入 verdi",
+   "m": "SELF_OUTPUTS 漏登记 2 个 derived 文件（在 impl_hash 里但非 SELF_OUTPUTS）：archive/.active-cognition-loop.json, archive/.execution-receipts.json——重扫即让 specimens 失配；须加入 verdict.SELF_OUTPUTS",
+   "src": "seed:r318-gate.json",
+   "at": "imported",
+   "imported_from": "r318-gate.json"
+  },
+  {
+   "h": "3a3566c9bb09",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "663b72592073",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "295cd7761a04",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, references/#-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：11处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, references/63-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md, references/64-量纲缺口处置SOP与元SOP.md]",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "fb5297c24694",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "b71ff22c0681",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "f2965807c1da",
+   "k": "PORT P# 隔离副本门禁未通过：X#：归因「粒度错配 + 量纲缺失（现有机制测\"步骤是否齐全/节点连接数\"，未测\"步间是何种关系、判定对象粒度、关键节点是否结构承重\"，故具象层全绿也不能证明抽象层成立）。」越出四类枚举且无有效 X#-E 补正",
+   "m": "PORT P1 隔离副本门禁未通过：X21：归因「粒度错配 + 量纲缺失（现有机制测\"步骤是否齐全/节点连接数\"，未测\"步间是何种关系、判定对象粒度、关键节点是否结构承重\"，故具象层全绿也不能证明抽象层成立）。」越出四类枚举且无有效 X21-E 补正",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "962ef0fffd0a",
+   "k": "PORT P# 隔离副本门禁未通过：X#：归因「把\"不伪造\"误用为\"不处置\"——诚实边界与行动边界混同；同时缺 SOP 与元 SOP，导致遇到规模就退回到\"不可知/害怕解决\"。」越出四类枚举且无有效 X#-E 补正",
+   "m": "PORT P1 隔离副本门禁未通过：X22：归因「把\"不伪造\"误用为\"不处置\"——诚实边界与行动边界混同；同时缺 SOP 与元 SOP，导致遇到规模就退回到\"不可知/害怕解决\"。」越出四类枚举且无有效 X22-E 补正",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "bd1e8c54c3f1",
+   "k": "PORT P# 隔离副本门禁未通过：抽象格清单陈旧：src_hash 不等于现行语料",
+   "m": "PORT P1 隔离副本门禁未通过：抽象格清单陈旧：src_hash 不等于现行语料",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "d6096e6b5616",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=16（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "7b9204403d3b",
+   "k": "X#：归因「粒度错配 + 量纲缺失（现有机制测\"步骤是否齐全/节点连接数\"，未测\"步间是何种关系、判定对象粒度、关键节点是否结构承重\"，故具象层全绿也不能证明抽象层成立）。」越出四类枚举且无有效 X#-E 补正",
+   "m": "X21：归因「粒度错配 + 量纲缺失（现有机制测\"步骤是否齐全/节点连接数\"，未测\"步间是何种关系、判定对象粒度、关键节点是否结构承重\"，故具象层全绿也不能证明抽象层成立）。」越出四类枚举且无有效 X21-E 补正",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "2d8f59b82760",
+   "k": "X#：归因「把\"不伪造\"误用为\"不处置\"——诚实边界与行动边界混同；同时缺 SOP 与元 SOP，导致遇到规模就退回到\"不可知/害怕解决\"。」越出四类枚举且无有效 X#-E 补正",
+   "m": "X22：归因「把\"不伪造\"误用为\"不处置\"——诚实边界与行动边界混同；同时缺 SOP 与元 SOP，导致遇到规模就退回到\"不可知/害怕解决\"。」越出四类枚举且无有效 X22-E 补正",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "e4b3c811776f",
+   "k": "抽象格清单陈旧：src_hash 不等于现行语料",
+   "m": "抽象格清单陈旧：src_hash 不等于现行语料",
+   "src": "seed:r319-gate-final.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final.json"
+  },
+  {
+   "h": "3a3566c9bb09",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r319-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final2.json"
+  },
+  {
+   "h": "663b72592073",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r319-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final2.json"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "seed:r319-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final2.json"
+  },
+  {
+   "h": "295cd7761a04",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, references/#-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：11处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, references/63-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md, references/64-量纲缺口处置SOP与元SOP.md]",
+   "src": "seed:r319-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final2.json"
+  },
+  {
+   "h": "fb5297c24694",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r319-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final2.json"
+  },
+  {
+   "h": "b71ff22c0681",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r319-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final2.json"
+  },
+  {
+   "h": "617daa209bf9",
+   "k": "PORT P# 隔离副本门禁未通过：主动闭环源哈希陈旧：c#f#abb#df# ≠ #ad#bc#e#bcd#（须 --write 重派生）",
+   "m": "PORT P1 隔离副本门禁未通过：主动闭环源哈希陈旧：c6f7abb2df06 ≠ 335ad4bc06e1bcd6（须 --write 重派生）",
+   "src": "seed:r319-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final2.json"
+  },
+  {
+   "h": "d6096e6b5616",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=16（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "seed:r319-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final2.json"
+  },
+  {
+   "h": "8d011e29c82f",
+   "k": "主动闭环源哈希陈旧：c#f#abb#df# ≠ #ad#bc#e#bcd#（须 --write 重派生）",
+   "m": "主动闭环源哈希陈旧：c6f7abb2df06 ≠ 335ad4bc06e1bcd6（须 --write 重派生）",
+   "src": "seed:r319-gate-final2.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final2.json"
+  },
+  {
+   "h": "3a3566c9bb09",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r319-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final3.json"
+  },
+  {
+   "h": "663b72592073",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r319-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final3.json"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "seed:r319-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final3.json"
+  },
+  {
+   "h": "295cd7761a04",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, references/#-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：11处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, references/63-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md, references/64-量纲缺口处置SOP与元SOP.md]",
+   "src": "seed:r319-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final3.json"
+  },
+  {
+   "h": "fb5297c24694",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r319-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final3.json"
+  },
+  {
+   "h": "b71ff22c0681",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r319-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final3.json"
+  },
+  {
+   "h": "d6096e6b5616",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=16（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "seed:r319-gate-final3.json",
+   "at": "imported",
+   "imported_from": "r319-gate-final3.json"
+  },
+  {
+   "h": "3a3566c9bb09",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "663b72592073",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "cca7703fbe67",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scrip",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：7处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scripts/cognition_gate.py]——须 remove+add ",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "fb5297c24694",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "b71ff22c0681",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "bcc941040d79",
+   "k": "PORT P# 隔离副本门禁未通过：认知关系网清单陈旧：src_hash 不等于现行语料",
+   "m": "PORT P1 隔离副本门禁未通过：认知关系网清单陈旧：src_hash 不等于现行语料",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "f312c247ac8e",
+   "k": "PORT P# 隔离副本门禁未通过：多域元认知清单陈旧：src_hash 不等于现行语料",
+   "m": "PORT P1 隔离副本门禁未通过：多域元认知清单陈旧：src_hash 不等于现行语料",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "d6096e6b5616",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=4（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "c8e908cf2c7e",
+   "k": "认知关系网清单陈旧：src_hash 不等于现行语料",
+   "m": "认知关系网清单陈旧：src_hash 不等于现行语料",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "0238e4559cd8",
+   "k": "多域元认知清单陈旧：src_hash 不等于现行语料",
+   "m": "多域元认知清单陈旧：src_hash 不等于现行语料",
+   "src": "seed:r319-gate-pre.json",
+   "at": "imported",
+   "imported_from": "r319-gate-pre.json"
+  },
+  {
+   "h": "2963e23f9859",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "4e57676369af",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "4a5e359a969c",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md,",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：11处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, references/63-抽象格：SOP与LOOP的关系量纲粒度层",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "9b26eba5d16d",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "249ade75b03d",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "c700188ea8c6",
+   "k": "PORT P# 隔离副本门禁未通过：认知关系网清单陈旧：src_hash 不等于现行语料",
+   "m": "PORT P1 隔离副本门禁未通过：认知关系网清单陈旧：src_hash 不等于现行语料",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "21e06a576031",
+   "k": "PORT P# 隔离副本门禁未通过：多域元认知清单陈旧：src_hash 不等于现行语料",
+   "m": "PORT P1 隔离副本门禁未通过：多域元认知清单陈旧：src_hash 不等于现行语料",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "62ab4ba0f1f9",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=16（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "c8e908cf2c7e",
+   "k": "认知关系网清单陈旧：src_hash 不等于现行语料",
+   "m": "认知关系网清单陈旧：src_hash 不等于现行语料",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "0238e4559cd8",
+   "k": "多域元认知清单陈旧：src_hash 不等于现行语料",
+   "m": "多域元认知清单陈旧：src_hash 不等于现行语料",
+   "src": "3311e3cf005d29b4",
+   "at": "2026-12-18 12:11:51"
+  },
+  {
+   "h": "2963e23f9859",
+   "k": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "4e57676369af",
+   "k": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "f633f0db4571",
+   "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "4d45e0fa03dc",
+   "k": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md,",
+   "m": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：13处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, references/63-抽象格：SOP与LOOP的关系量纲粒度层",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "9b26eba5d16d",
+   "k": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "m": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "249ade75b03d",
+   "k": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "m": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "7ed10f08b8ca",
+   "k": "PORT P# 隔离副本门禁未通过：取号消费体检位：# 处台账行未先取号（复合索引域+号码被绕过）【G# R# 硬判红】",
+   "m": "PORT P1 隔离副本门禁未通过：取号消费体检位：1 处台账行未先取号（复合索引域+号码被绕过）【G31 R56 硬判红】",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "7469baf4941a",
+   "k": "PORT P# 隔离副本门禁未通过：EXEC-lattice_refresh 执行层缺有效收据或输出已陈旧",
+   "m": "PORT P1 隔离副本门禁未通过：EXEC-lattice_refresh 执行层缺有效收据或输出已陈旧",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "f6b80086194f",
+   "k": "PORT P# 隔离副本门禁未通过：EXEC-metabolism_refresh 执行层缺有效收据或输出已陈旧",
+   "m": "PORT P1 隔离副本门禁未通过：EXEC-metabolism_refresh 执行层缺有效收据或输出已陈旧",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "8f91695334d1",
+   "k": "PORT 隔离副本另有 # 项缺口",
+   "m": "PORT 隔离副本另有 1 项缺口",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "7ca55e2519c6",
+   "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "m": "PKA K1 初始化后仍有缺口：rc=1 err=20（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "7b03f66e721e",
+   "k": "取号消费体检位：# 处台账行未先取号（复合索引域+号码被绕过）【G# R# 硬判红】",
+   "m": "取号消费体检位：1 处台账行未先取号（复合索引域+号码被绕过）【G31 R56 硬判红】",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "08b333392f33",
+   "k": "EXEC-lattice_refresh 执行层缺有效收据或输出已陈旧",
+   "m": "EXEC-lattice_refresh 执行层缺有效收据或输出已陈旧",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "8c1be28b8768",
+   "k": "EXEC-metabolism_refresh 执行层缺有效收据或输出已陈旧",
+   "m": "EXEC-metabolism_refresh 执行层缺有效收据或输出已陈旧",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  },
+  {
+   "h": "97b45ec7fd80",
+   "k": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "m": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "src": "0a65bbbda51af5dc",
+   "at": "2026-12-18 12:26:32"
+  }
+ ],
+ "why": "R320：错误签名跨轮归档（append-only），供复发 SOP 读；补 verdict.write 只留 warns 的接口缺口"
+}

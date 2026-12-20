@@ -1,0 +1,528 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "多轮认知消融：分层逐轮、容量受限、跨轮单调、判别力回测、复判触发（吸收游戏实践多轮融合）",
+ "n_criteria": 152,
+ "cap_per_round": 10,
+ "self_assess_every": 5,
+ "layers": {
+  "empty_family": {
+   "label": "机制族层",
+   "note": "0 成员空族——声明无承载，可消融",
+   "n": 1
+  },
+  "dormant_operator": {
+   "label": "算子类层",
+   "note": "声明但 0 判据承载，可消融",
+   "n": 1
+  },
+  "empty_quantum": {
+   "label": "量子类层",
+   "note": "量子类 0 判据，可消融",
+   "n": 1
+  },
+  "broken_provenance": {
+   "label": "来源层",
+   "note": "born_from 断链——repair_only，补来源不删判据",
+   "n": 29
+  }
+ },
+ "n_rounds": 6,
+ "rounds": [
+  {
+   "round": 1,
+   "layer": "empty_family",
+   "layer_label": "机制族层",
+   "layer_note": "0 成员空族——声明无承载，可消融",
+   "chunk": 1,
+   "objects": [
+    {
+     "name": "MM-16",
+     "impact": 0,
+     "repair_only": false,
+     "revisit_if": "该族新增 member（重新承重）"
+    }
+   ],
+   "remaining_after": 152,
+   "replay": {
+    "prev_round": 0,
+    "prev_objects": [],
+    "prev_remaining": null,
+    "remaining_after": 152,
+    "verdict": "no_bearing_deleted"
+   },
+   "produced": [
+    "MM-16"
+   ],
+   "merged_to": "消融:结构债清理",
+   "feedforward": {
+    "next_layer": "dormant_operator",
+    "note": "下一轮处理 算子类层"
+   },
+   "prev_guide_check": {
+    "verdict": "首轮无上轮指引",
+    "expect": null,
+    "actual": "empty_family",
+    "match": null
+   },
+   "backlog_recovered": [
+    "empty:本轮无 repair_only 积压"
+   ],
+   "self_assess": null
+  },
+  {
+   "round": 2,
+   "layer": "dormant_operator",
+   "layer_label": "算子类层",
+   "layer_note": "声明但 0 判据承载，可消融",
+   "chunk": 1,
+   "objects": [
+    {
+     "name": "ORDER",
+     "impact": 0,
+     "repair_only": false,
+     "revisit_if": "该算子新增判据承载"
+    }
+   ],
+   "remaining_after": 152,
+   "replay": {
+    "prev_round": 1,
+    "prev_objects": [
+     "MM-16"
+    ],
+    "prev_remaining": 152,
+    "remaining_after": 152,
+    "verdict": "no_bearing_deleted"
+   },
+   "produced": [
+    "ORDER"
+   ],
+   "merged_to": "消融:结构债清理",
+   "feedforward": {
+    "next_layer": "empty_quantum",
+    "note": "下一轮处理 量子类层"
+   },
+   "prev_guide_check": {
+    "verdict": "命中",
+    "expect": "dormant_operator",
+    "actual": "dormant_operator",
+    "match": true
+   },
+   "backlog_recovered": [
+    "empty:本轮无 repair_only 积压"
+   ],
+   "self_assess": null
+  },
+  {
+   "round": 3,
+   "layer": "empty_quantum",
+   "layer_label": "量子类层",
+   "layer_note": "量子类 0 判据，可消融",
+   "chunk": 1,
+   "objects": [
+    {
+     "name": "existence",
+     "impact": 0,
+     "repair_only": false,
+     "revisit_if": "该量子类新增判据"
+    }
+   ],
+   "remaining_after": 152,
+   "replay": {
+    "prev_round": 2,
+    "prev_objects": [
+     "ORDER"
+    ],
+    "prev_remaining": 152,
+    "remaining_after": 152,
+    "verdict": "no_bearing_deleted"
+   },
+   "produced": [
+    "existence"
+   ],
+   "merged_to": "消融:结构债清理",
+   "feedforward": {
+    "next_layer": "broken_provenance",
+    "note": "下一轮处理 来源层"
+   },
+   "prev_guide_check": {
+    "verdict": "命中",
+    "expect": "empty_quantum",
+    "actual": "empty_quantum",
+    "match": true
+   },
+   "backlog_recovered": [
+    "empty:本轮无 repair_only 积压"
+   ],
+   "self_assess": null
+  },
+  {
+   "round": 4,
+   "layer": "broken_provenance",
+   "layer_label": "来源层",
+   "layer_note": "born_from 断链——repair_only，补来源不删判据",
+   "chunk": 1,
+   "objects": [
+    {
+     "name": "check_metacognitions",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_status_axis",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_semantic_drift",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_general_layer",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_growth_ledger",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_cases",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_signal_consumption",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "cogledger.py#check_consumption",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "cogledger.py#check_exit",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "cogledger.py#check_layers",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    }
+   ],
+   "remaining_after": 152,
+   "replay": {
+    "prev_round": 3,
+    "prev_objects": [
+     "existence"
+    ],
+    "prev_remaining": 152,
+    "remaining_after": 152,
+    "verdict": "no_bearing_deleted"
+   },
+   "produced": [
+    "check_metacognitions",
+    "check_status_axis",
+    "check_semantic_drift",
+    "check_general_layer",
+    "check_growth_ledger",
+    "check_cases",
+    "check_signal_consumption",
+    "cogledger.py#check_consumption",
+    "cogledger.py#check_exit",
+    "cogledger.py#check_layers"
+   ],
+   "merged_to": "repair_only:补来源",
+   "feedforward": {
+    "next_layer": "broken_provenance",
+    "note": "本层继续分片（余 19 对象）"
+   },
+   "prev_guide_check": {
+    "verdict": "命中",
+    "expect": "broken_provenance",
+    "actual": "broken_provenance",
+    "match": true
+   },
+   "backlog_recovered": [
+    "check_metacognitions",
+    "check_status_axis",
+    "check_semantic_drift",
+    "check_general_layer",
+    "check_growth_ledger",
+    "check_cases",
+    "check_signal_consumption",
+    "cogledger.py#check_consumption",
+    "cogledger.py#check_exit",
+    "cogledger.py#check_layers"
+   ],
+   "self_assess": null
+  },
+  {
+   "round": 5,
+   "layer": "broken_provenance",
+   "layer_label": "来源层",
+   "layer_note": "born_from 断链——repair_only，补来源不删判据",
+   "chunk": 2,
+   "objects": [
+    {
+     "name": "index_audit.py#check_operators",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "ledger_append.py#check_attribution",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "ledger_append.py#check_numbers",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_capacity_governance",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_generated_block",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_judge_quantum",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_landing_link",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_cell_gap_queue",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_landing_forms",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_origin",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    }
+   ],
+   "remaining_after": 152,
+   "replay": {
+    "prev_round": 4,
+    "prev_objects": [
+     "check_metacognitions",
+     "check_status_axis",
+     "check_semantic_drift",
+     "check_general_layer",
+     "check_growth_ledger",
+     "check_cases",
+     "check_signal_consumption",
+     "cogledger.py#check_consumption",
+     "cogledger.py#check_exit",
+     "cogledger.py#check_layers"
+    ],
+    "prev_remaining": 152,
+    "remaining_after": 152,
+    "verdict": "no_bearing_deleted"
+   },
+   "produced": [
+    "index_audit.py#check_operators",
+    "ledger_append.py#check_attribution",
+    "ledger_append.py#check_numbers",
+    "check_capacity_governance",
+    "check_generated_block",
+    "check_judge_quantum",
+    "check_landing_link",
+    "check_cell_gap_queue",
+    "check_landing_forms",
+    "check_origin"
+   ],
+   "merged_to": "repair_only:补来源",
+   "feedforward": {
+    "next_layer": "broken_provenance",
+    "note": "本层继续分片（余 9 对象）"
+   },
+   "prev_guide_check": {
+    "verdict": "命中",
+    "expect": "broken_provenance",
+    "actual": "broken_provenance",
+    "match": true
+   },
+   "backlog_recovered": [
+    "index_audit.py#check_operators",
+    "ledger_append.py#check_attribution",
+    "ledger_append.py#check_numbers",
+    "check_capacity_governance",
+    "check_generated_block",
+    "check_judge_quantum",
+    "check_landing_link",
+    "check_cell_gap_queue",
+    "check_landing_forms",
+    "check_origin"
+   ],
+   "self_assess": "L2 自觉：分层按册推进、每轮回测"
+  },
+  {
+   "round": 6,
+   "layer": "broken_provenance",
+   "layer_label": "来源层",
+   "layer_note": "born_from 断链——repair_only，补来源不删判据",
+   "chunk": 3,
+   "objects": [
+    {
+     "name": "target_audit.py#check_target_contract",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "port_audit.py#check_port",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "pack_audit.py#check_pack",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "method_index.py#check_methods",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "index_audit.py#check_satisfaction_relation",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "ledger_append.py#check_jr_blocks",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "semantic_alignment.py#check_coordinate_authority",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "semantic_alignment.py#check_struct_alignment",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_token_cost_governance",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    }
+   ],
+   "remaining_after": 152,
+   "replay": {
+    "prev_round": 5,
+    "prev_objects": [
+     "index_audit.py#check_operators",
+     "ledger_append.py#check_attribution",
+     "ledger_append.py#check_numbers",
+     "check_capacity_governance",
+     "check_generated_block",
+     "check_judge_quantum",
+     "check_landing_link",
+     "check_cell_gap_queue",
+     "check_landing_forms",
+     "check_origin"
+    ],
+    "prev_remaining": 152,
+    "remaining_after": 152,
+    "verdict": "no_bearing_deleted"
+   },
+   "produced": [
+    "target_audit.py#check_target_contract",
+    "port_audit.py#check_port",
+    "pack_audit.py#check_pack",
+    "method_index.py#check_methods",
+    "index_audit.py#check_satisfaction_relation",
+    "ledger_append.py#check_jr_blocks",
+    "semantic_alignment.py#check_coordinate_authority",
+    "semantic_alignment.py#check_struct_alignment",
+    "check_token_cost_governance"
+   ],
+   "merged_to": "repair_only:补来源",
+   "feedforward": {
+    "next_layer": null,
+    "note": "全层完成→复判窗口"
+   },
+   "prev_guide_check": {
+    "verdict": "命中",
+    "expect": "broken_provenance",
+    "actual": "broken_provenance",
+    "match": true
+   },
+   "backlog_recovered": [
+    "target_audit.py#check_target_contract",
+    "port_audit.py#check_port",
+    "pack_audit.py#check_pack",
+    "method_index.py#check_methods",
+    "index_audit.py#check_satisfaction_relation",
+    "ledger_append.py#check_jr_blocks",
+    "semantic_alignment.py#check_coordinate_authority",
+    "semantic_alignment.py#check_struct_alignment",
+    "check_token_cost_governance"
+   ],
+   "self_assess": null
+  }
+ ],
+ "game_practice_axes": [
+  "M1 三连(produced/merged_to/feedforward)",
+  "M3 递归核验(replay)",
+  "M6 积压回收(backlog_recovered)",
+  "M7 上轮指引核验(prev_guide_check)",
+  "M8 周期自评(self_assess)"
+ ],
+ "verbatim": "只登记可机读结构债务；未决矛盾台账若为散文指针则记 0 不机读",
+ "validation": {
+  "errors": [],
+  "warnings": []
+ },
+ "src_hash": "a19b3bc9ded49c6c"
+}

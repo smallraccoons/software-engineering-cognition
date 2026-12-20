@@ -1028,3 +1028,40 @@ cogledger.STATES、映射 landed(A/B/C)/waived(D/E)/open/retired；check_error_t
 
 **验证证据**：①G2 消除——gap_probe --project/--skill 实测 0 项缺口（cognition-gaps.json：gaps count 0、G2 present False），上轮钩子强制动作闭环。②npm 重建 0.1.12 全链 7 步——版本 bump（SKILL.md L3＋package.json）→ build_plugin（232 文件落 python/）→ pack --verify（真解包＋bootstrap＋门禁全绿）→ npm run build（tsc）＋selftest 9/9（C1-C9）→ npm pack（tgz 247 文件、4.6 MB unpacked、shasum 8695fb70d4a9feeaab509407f2b50fea63fa1773）→ audit_tarball A1-A4 全 PASS（关键件齐全／私存零泄漏／tsc 重编译哈希一致／main 可解析）→ build_plugin --check（232 文件与当前源包逐字节一致）。③派生链——R310 落账后门禁 FAIL 7 项，rescan --auto 2 轮收敛；DS 知识态重派发 --verify-only PASS；门禁 FAIL(7)→FAIL(2)→FAIL(2)→PASS（26 WARN）；zip 构建后载荷区（scripts/*.py、references/*.md、archive 根 json、SKILL.md）零变更，0.1.12 zip/tgz 无需重打。④三宿主——install_hosts --apply --prune-state 三宿主 installed，--verify 全 in-sync @7eda1877fc9a（232 文件）；workbuddy 包络清理：工具 prune 5 件（含 3 个 .bak-spiral）＋人工删 24 件（23 根级调试产物＋1 跨技能污染目录），29 件全量备份至 output/prune-backup-20261217/，余 32 件 .workbuddy/** 状态保留（工具有意保护）。⑤JR 覆盖——JR-215（R311）先于审计条目落账（append 顺序 growth→joint-reviews→audit-log），覆盖判据成立。
 **诚实边界**：npm registry 对外发布须用户点头（publish.sh 需 GH_TOKEN/NPM_TOKEN，外部动作），本轮只交付本地产物审计终态；32 件 .workbuddy/** 状态残留登记观测不硬删；MA 多归属、MM-19 无 case、(ARTIFACT,CONTAIN) 族缺口、WO 未声明角色为观测级 WARN 存量口径；余数台账 6 项非阻塞；包络判据错位（checker 严/repairer 保守）属观测级，门禁不消费包络状态。
+
+
+## R312 审计（判据载体对齐域 · 跨盘符体检位 fail-closed + 开发根/发布链三载体分离）
+
+**验证证据**：①P0 双向自证——旧基准 hp.check(D-state) 从 C-镜像复现 ValueError(path on mount C:, start on mount D:)，新基准返回 scripts/harden_probe.py，gate 跨盘态 HC 体检位由 WARN 转正常(H1=0/H2=0/undecided=4/扫123脚本)，源仓本地(ENG==STATE)零回归。②派生链——negderived 127 判据/302 红形态→specimens 全命中→topology 970 节点/923 边→rescan --auto 4 轮收敛(stale 10→2→2→0)；门禁 FAIL(3)→FAIL(11)→FAIL(1)→PASS(0 err/24 warn)。③三载体对齐——开发根/WorkBuddy 镜像/npm 包 python//DS skill 投影四处 harden_probe hash 全等 865e557c；npm 链 build_plugin --check 232 文件逐字节一致、selftest 9/9、tarball A1-A4 PASS、新 tgz 含 R312 标记；DS 投影经 install_hosts --apply 重同步(232 文件 changed=2，artifact 6aab4d1c→4ccc8181)，dsh_skill_adapter --verify-only PASS。④台账号 L=A=312/JR=215，五类登记齐全(N 如实记无)，JR 三问逐条作答(修正位置/判据落点/同一样本复验)。
+
+**诚实边界**：npm registry 对外 publish 须用户点头(publish.sh 需 GH_TOKEN/NPM_TOKEN)，本轮只交付本地构建产物；DSH 两 profile(destruct/r217-isolated)的 node_modules 已安装副本仍为旧字节(desktop hash 570d76、r217 hash 75f301)，须 remove+add 重装才生效，属运行时外部动作，未擅执行、不宣称已生效；workbuddy 镜像 hook-state 的检视载体未更新到 R312(last_review.turn 仍 4，gate 从源仓跑已 PASS 因 turn=2 在容忍窗内)，如实登记为观测项；语义级越界/WARN 存量(MA 多归属、MM-19、WO 未声明)非本轮范围，不冒充已收敛。
+
+
+## R313 审计（第一性推进域 · DSH 执行载体新鲜度纳入判据射程）
+
+**验证证据**：①缺口实证——同步 skill 投影后 gate PASS 而两 profile 副本仍 0.1.11/旧字节/R312 标记=0，门禁全绿漏检第三载体（射程外静默通过）；README R297 记 DSH 会话调用认知工具 114 次（在用）。②NPM 体检位双向自证——精确射程 180 文件（scripts/*.py+SKILL.md+references/*.md，排除状态/投影 json），PASS 基线两副本 mismatch=0；注入 stale 字节→准确抓出 harden_probe.py、报 EXIT=1；还原后恢复；最终 NPM 行 doc=通过/profiles=desktop,r217-isolated/逐字节一致 180 文件。③合规修复——Path.home()→peers.home() 消 PORT P2 home 依赖；criteria-index 登记 cell=CRITERION×ALIGN；mechanism-map MM-13 members +1 消 MA 归属；negderived 307 红形态、rescan 3 轮收敛 stale=0；specimens 回归全命中（新判据未破坏既有检测）。④四载体同步——dist npm 包 build_plugin --check 232 文件逐字节一致；两 profile remove+add 重装含新判据；DS 投影+WB 镜像 install_hosts --apply 对齐 artifact 36415511。⑤门禁 FAIL(18)→FAIL(2)→PASS(0 err/22 warn)，warnings 22→25→22 净增为 0（新增判据的临时追尾项全收敛）。
+
+**诚实边界**：本轮只做到「执行载体滞后可见且 fail-closed」——补的是必要条件（可观测），未做「自动最新」的配置化入口（script 指向开发根）或 junction 方案，因两者牺牲 npm 包可移植性，属设计取舍待用户定夺；已出架构审视报告 .workbuddy/DSH插件更新机制架构审视报告.md 如实记录三方案权衡。desktop profile remove 阶段仍撞第三方插件版本门禁（dsh-remote/talk-map/ops，与本轮无关），add 成功完成；DSH 运行时热重载未触发（8 进程运行中，重启/插件管理器 set_plugin 属用户动作，未擅执行）。余 22 WARN 为观测级（MA 多归属、阈值依据、MM-19、白名单进度条等），按既有口径报数不伪造收敛。
+
+## R314 审计（第一性推进域 · DSH 执行载体入口形态感知 + 人判断未知收敛）
+
+**验证证据**：①约束拆分+联合审计——『装好的 npm 如何一直最新』拆成 4 可判定约束（在场性剥离/可移植性/判据-缺陷对齐/射程=全集），第一性（认知判据 R245/R251/R178/在场性剥离）与世界知识（12-factor config、MCP script/env 惯例）联合审计，自行收敛出唯一方案并落可追溯文档，撤回上一轮『抛选择题给用户』的做法。②物理事实取证——bridge.ts#start 透传 process.env、index.ts#resolveScriptSpec 支持绝对路径 script、paths.ENGINE_ROOT=__file__.parent.parent 由 mcp_server.py 自身位置决定；cordis.patch.yml 是 id-targeted 配置覆盖层，desktop 现状无 dsh-plugin 配置块。③判据双向自证——基线 desktop 入口直连/r217 副本态并存（errors 1 仅 r217 stale）；注入 desktop script=NOPE.py→errors 2 且精确命中『入口 script 无效』（先断言 bad!=orig、解析读到坏值，避免假自证）；还原恢复 errors 1、desktop 通过。④派生链——negderived --scan 128 判据/306 红形态（src_hash e400c64c）→specimens 回归全命中→红形态清单 stale=0（rescan.py --write 空转缺陷另记观测）；gate FAIL(4)→PASS(0 err/22 warn)，warnings 22→22 净增 0。⑤四载体同步——dist build_plugin 重建 232 文件 --check PASS、判据 hash bc62a416=开发根；r217 副本从 dist files 白名单恢复 246 文件+sec-mcp shim；DS 投影/WB 镜像 install_hosts --apply in-sync（artifact 10a96354）。⑥台账号 L=A=314/JR=218。
+
+**诚实边界**：入口直连态字节比对恒真，判据不造假比对、改验可判红的入口有效性；本机 DSH 仍依赖创作根存在（在场依赖从『每次重装』降为『配置一次』），不宣称零依赖。desktop 的 script 配置需 DSH 重启才进入运行时（8 进程在跑，本轮未重启，属用户动作）；因未重启，desktop 运行时此刻仍用旧副本，『入口直连生效』是配置就位态非运行时态。pnpm --force 重装 r217 曾清空 node_modules，已完整恢复（副本来自 dist files 白名单=file: 安装字节结果，hash 一致），但 DSH 运行时热重载未触发。npm registry publish 未执行（外部动作需 token）。rescan.py 用 --write 调 negderived.py（只认 --scan）的空转缺陷为既有工具问题，本轮手工正确 --scan 收敛，未改 rescan.py（非本轮目标、避免扩大改动面）。余 22 WARN 为观测级/人决策项（MA 多归属、阈值依据、RUL-021 过期裁定、FAMILY_CAP 降级取舍等），按既有口径报数不伪造清零。
+
+## R315 审计（生命周期新陈代谢 + npm 发布 + 派生链循环证伪）
+
+**验证证据**：①循环证伪——受控实验 STEP1 apply 前后 artifact 均 2e698d98、STEP2 apply 后 rescan round1 stale=0；稳定性压测连跑 3 轮 gate+artifact 全部 artifact=2e698d98/stale=0；加基线两次共 5 次验证。结论：稳定态无 rescan↔install_hosts 循环，上一轮『循环』是写入序列中途观测时序假象。②npm publish——NPM_TOKEN 前缀 npm_Om…（len40）、npmrc @coco_water:registry=npmjs、whoami=coco_water；本地 0.1.12>线上 0.1.11；dist build_plugin 重建（消除 harvest-queue.json 漂移，--check PASS 232 文件）；npm publish --registry=npmjs --access public 返回 +@coco_water/dsh-plugin@0.1.12（247 文件/1.4MB）。③生命周期停滞收敛——全量审计：warn-disposition 51 条（closed30/obs9/waived9/debt3，9 条 obs 头部纪律明定不占告警通道且 WD-50/51/52 带 revisit_if，无 due 是设计预期）、obs-disposition 4 条全有 due 2027-03-31 无逾期、user-actions 4 条 open 全 due 2027-03-31 无逾期、rulings 24 active、hungry=0、remaining 逾期 0；真停滞仅容量台账 R312→R314（budget_governor --auto 收敛，源码确认 dry 不写、上一轮记忆误记已更正）。④台账 R315 五类+JR，title 先行（验证 R314 写入口守卫幂等：标题已存在不重复补）。
+
+**诚实边界**：①未改任何判据本体（无产生层代码变更），无 negderived/specimens 重扫需求；②余 22 WARN（23→22 预期）为观测级（MA 族归属/阈值依据/RUL-021 期限未到/FAMILY_CAP 降级取舍/白名单进度条需拆分判断），按不造假达标如实报数，未伪造清零；③owner=user 的 UA-01/02/03/05 不代裁（创作/取向决策须留人，due 2027-03-31）；④DSH 运行时未重启、npm publish 已执行（本轮完成）；⑤『声称处理超三天』全仓扫描仅 1 个外部 PR 证据文件（pr-22388-evidence.json，非本仓欠账），本仓无此存量。
+
+## R316 审计（多轮认知消融制度化：机制+元机制+游戏实践联合审计吸收）\n\n**验证证据**：①取证充分——确认 cognition_ablation(R277)单轮静态、joint_audit单轮落点解析、JR手写散文；游戏实践 practice-records（改编自 floating_mirror R103-R116）M1/M3/M6/M7/M8+AP4 原仅文档协议无载体门禁（在场依赖三缺）。②机制 scripts/multiround_ablation.py：6轮/4层/容量≤10，从实体派生结构债（空族MM-16/dormant ORDER/空量子existence/28条born_from断链），每层带replay+复判触发+方法轴。③真对账纠偏（关键）：首版 M3/M7 用文本自填=恒真摆设，selftest 真对账当场判红（R5/R6 指引断裂2 err，因同层分片 feedforward 误写None）；改为真实派生（prev_remaining取上轮真实值、guide_check.match由feedforward实算、同层分片正确指向），最终10项selftest全PASS（6负例：单调破坏/超容量/删承重/缺方法轴/M7断裂/M3造假全抓）。④联合审计：references/58 第7行游戏实践吸收，joint_audit --write 落点可解析(n_rows=7,n_slogan=0)，selftest PASS。⑤产生层改动→派生链：negderived 309红形态(src_hash 06697c3c)、check_multiround_ablation红形态3个fail-closed点、specimens回归全命中、rescan --auto 3轮stale=0。⑥四载体：dist build_plugin 234文件--check PASS、r217白名单刷新248文件(gate hash 0c50da11=dev、新脚本在位)、DS投影artifact 4ac4cff6、install_hosts三宿主in-sync。⑦台账号 L=A=316/JR=221。\n\n**诚实边界**：机制产计划不执行消融（D消融属创作/裁定，留人+走growth-ledger）；承重判据标repair_only补来源不删（不造假达标）；未执行实际消融动作；DSH运行时未重启；未见大规模认知冲突被『假修复』（机制只保障过程可复算非恒真可换人执行，不替人裁定消融对错）。
+
+@
+## R317 认知前置审计（2026-12-18）
+
+**审计范围**：用户两条规则的内化——历史检索全射程、指令辩证执行。①取证：conversation_search 早日期HTTP400/无参近七天(window 2026-12-11→18)实测；本地transcript 7文件(12-12→18)；library_search 全源无相关命中(如实记0)；Grep命中harvest-queue全射程提醒(无机制)。②辩证消融：X17(确认vs守夜人→分级合取)、X18(全射程vs七天→换载体三源)，均走矛盾四步登记。③机制：cognitive_preflight.py 双面(RECALL三源守卫/INTAKE闭环+矛盾+delta+gap分级)，13项selftest(11负例)全抓；元门禁check_cognitive_preflight消费check+selftest；判据入MM-13族。④自证：两条真实声明落盘、矛盾号实读对账通过、0err。⑤派生链：negderived 312红形态、specimens回归、rescan重扫。⑥载体：待DS投影/npm副本同步。
+**诚实边界**：机制产声明不执行检索、不裁定指令对错；conversation_search 七天硬限制靠换载体不靠自觉；无阻塞式请人确认的明显差距（impact=high通道留X17）；台账写入口首版误写JUDGE/孤立减号均已fail-closed拦截或回退清理，未污染真值。
+@
+
+R328 审计：吸收协议解耦(LSP/MCP)与对抗式评审两类世界知识；自查纠正 critique 错锚；dist 派生物陈旧24文件挂账待裁。

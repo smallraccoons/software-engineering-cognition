@@ -53,6 +53,21 @@ IDX = "archive/.criteria-index.json"
 MD = "archive/.meta-distill.json"
 
 
+def _as_list(value):
+    """R318 修：consumes/consuming 存量既可 list 也可 str；先归一再并集。
+
+    缺陷量＝体检位因 TypeError 不可执行；判据量＝字段类型归一后仍可复算，
+    不把 str 当字符集合（那会把 'abc' 误拆成 a/b/c 三个消费者）。
+    """
+    if value is None:
+        return []
+    if isinstance(value, (list, tuple, set)):
+        return [str(x) for x in value if x]
+    if isinstance(value, str):
+        return [value] if value else []
+    return [str(value)]
+
+
 def _read_json(rel):
     try:
         return json.loads(Path(str(_P.eng(rel))).read_text(encoding="utf-8"))
@@ -87,6 +102,24 @@ def _call_sites():
     return out
 
 
+def _drive_contradiction():
+    """R354 三力总表·矛盾读数：从 cognition-topology 真读（非写死）。"""
+    g = _read_json("archive/.cognition-topology.json")
+    nodes = g.get("nodes") or []
+    edges = g.get("edges") or []
+    contr = [n for n in nodes if n.get("kind") == "contradiction"]
+    has_guard = {e.get("src") for e in edges
+                 if e.get("type") == "GUARDED_BY" and str(e.get("src", "")).startswith("contr:")}
+    n_guard = sum(1 for c in contr if c.get("id") in has_guard)
+    n_ng = len(contr) - n_guard
+    attrs = [n for n in nodes if n.get("kind") == "attribution"]
+    cls_guard = {e.get("src") for e in edges
+                 if e.get("type") == "GUARDED_BY" and str(e.get("src", "")).startswith("attr:")}
+    return {"n_contradictions": len(contr), "n_guarded": n_guard, "n_no_guard": n_ng,
+            "n_attr_classes": len(attrs), "n_attr_class_guarded": len(cls_guard),
+            "attr_class_guard_rate": round(len(cls_guard) / max(1, len(attrs)), 2)}
+
+
 def mine():
     idx = _read_json(IDX)
     crit = idx.get("criteria") or {}
@@ -95,7 +128,7 @@ def mine():
     hungry = []
     for name, v in crit.items():
         producer = v.get("born_from") or v.get("origin") or v.get("derived_by") or ""
-        declared = sorted(set((v.get("consumes") or []) + (v.get("consuming") or [])))
+        declared = sorted(set(_as_list(v.get("consumes")) + _as_list(v.get("consuming"))))
         fn = name.split("#")[-1]
         called_by = sorted(_calls.get(fn, ()))
         consumer = sorted(set(declared) | set(called_by))
@@ -108,10 +141,31 @@ def mine():
     # 元认知：从 meta-distill 的 M 条目（meta_headings）看有无消费者
     md = _read_json(MD)
     meta = []
+    # R354 落地：元认知的消费者不再写死 [] —— 从 criteria-index 的 method 引用派生
+    # （判据的 method 数组含 "M1" 即该元认知被这条判据消费）。这修的是「未建模」，
+    # 之前写死 [] 不是「没有被消费」，是尺子看不见。
     for k, title in (md.get("meta_headings") or []):
-        meta.append({"id": k, "title": title,
+        _k = str(k)
+        _cons = sorted(n for n, v in crit.items()
+                       if _k in (v.get("method") or []))
+        meta.append({"id": _k, "title": title,
                      "producer": "growth-ledger M条 / 元认知提炼",
-                     "consumer": []})   # 元认知的消费者=引用它的判据/机制（未建）
+                     "consumer": _cons,
+                     "n_consumer": len(_cons),
+                     "hungry": len(_cons) == 0})
+    # 三力总表（R354）：把自驱三力的读数合成一处（可失败）
+    _n_meta = len(meta)
+    _hungry_meta = sorted(m["id"] for m in meta if m.get("hungry"))
+    _n_meta_consumed = _n_meta - len(_hungry_meta)
+    _drive = {
+        "hunger": {"n_criteria": len(rows), "n_hungry": len(hungry),
+                   "hungry_pct": round(100.0 * len(hungry) / max(1, len(rows)), 1),
+                   "n_meta": _n_meta, "n_meta_consumed": _n_meta_consumed,
+                   "meta_hungry_pct": round(100.0 * len(_hungry_meta) / max(1, _n_meta), 1),
+                   "meta_hungry": _hungry_meta},
+        "contradiction": _drive_contradiction(),    # 真读 topology（矛盾数/归因类目/无守卫）
+        "lifecycle": {"has_admission": True, "has_lifecycle_29": True, "absorption_l5": True},
+    }
     n = len(rows) or 1
     contradictions = [{"kind": "hungry", "target": h, "why": "认知无消费者（hungry）"} for h in hungry[:20]]
     return {"schema": 1, "role": "derived",
@@ -119,6 +173,7 @@ def mine():
             "n_criteria": len(rows), "n_hungry": len(hungry),
             "hungry": hungry, "criteria": rows,
             "meta": meta, "contradictions": contradictions,
+            "drive": _drive,
             "hungry_pct": round(100.0 * len(hungry) / n, 1)}
 
 
@@ -188,12 +243,18 @@ def check(root=None):
     if _uh:
         warnings.append("认知代谢：%d 条 hungry 无出口（未 dispose）——hungry 须有出口（consume/retire/waive+due）"
                         % len(_uh))
+    _dr = cur.get("drive") or {}
+    _hg = _dr.get("hunger") or {}
+    _ct = _dr.get("contradiction") or {}
     rows.append({"item": "MET", "level": "体检位",
                  "doc": "通过" if not errors else "未通过",
                  "guard": "ERROR（清单陈旧）；hungry 无出口报 WARN",
-                 "note": "认知代谢：判据 %d，hungry（无消费者）%d（%.1f%%）；hungry 无出口 %d"
+                 "note": "认知代谢：判据 %d，hungry（无消费者）%d（%.1f%%）；hungry 无出口 %d｜三力总表：元认知消费 %d/%d｜矛盾 守%d/无守%d｜归因类目级守 %d/%d"
                          % (cur.get("n_criteria", 0), cur.get("n_hungry", 0),
-                            cur.get("hungry_pct", 0), len(_uh))})
+                            cur.get("hungry_pct", 0), len(_uh),
+                            _hg.get("n_meta_consumed", 0), _hg.get("n_meta", 0),
+                            _ct.get("n_guarded", 0), _ct.get("n_no_guard", 0),
+                            _ct.get("n_attr_class_guarded", 0), _ct.get("n_attr_classes", 0))})
     return errors, warnings, rows
 
 

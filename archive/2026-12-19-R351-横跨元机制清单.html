@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>横跨元机制挖掘与落地清单（R351）</title>
+<style>body{font-family:system-ui,"Microsoft YaHei";margin:24px;color:#1f2328;background:#fafbfc}
+h1{font-size:20px}h2{font-size:16px;margin-top:22px}table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid #d0d7de;padding:4px 8px;font-size:13px;text-align:left}th{background:#f6f8fa}
+.muted{color:#6e7781;font-size:12px}</style>
+<h1>横跨元机制挖掘与落地清单 <span class="muted">（由 archive/.crosscut-mining.json 机械生成，R351）</span></h1>
+<p class="muted">回答：除 say-do 外还有哪些横跨机制、有没有文件。数据源：crosscut_miner.py（R326/R349 扩面）；判据 check_crosscut_miner；轴簇 6 / 簇 1 / 面 5 / 发现 44 条。</p>
+<h2>一、轴簇（axis_clusters：6）</h2>
+<table><tr><th>轴</th><th>签名</th><th>成员数</th></tr><tr><td>say_do</td><td>say_do</td><td>14</td></tr></table>
+<h2>二、认知面（surfaces：5，多簇交汇）</h2>
+<table><tr><th>轴交汇</th><th>成员数</th></tr><tr><td>presence_consume × say_do</td><td>26</td></tr><tr><td>presence_consume × source_derived</td><td>19</td></tr><tr><td>presence_consume × scope_cover</td><td>15</td></tr><tr><td>say_do × scope_cover</td><td>15</td></tr><tr><td>source_derived × trigger_dispose</td><td>11</td></tr></table>
+<h2>三、跃迁候选（leap_candidates：5）</h2>
+<table><tr><th>类型</th><th>轴</th><th>成员数</th></tr><tr><td>line</td><td></td><td>14</td></tr><tr><td>line</td><td></td><td>2</td></tr><tr><td>line</td><td></td><td>2</td></tr><tr><td>surface</td><td>presence_consume × scope_cover</td><td>15</td></tr><tr><td>surface</td><td>say_do × scope_cover</td><td>15</td></tr></table>
+<h2>四、发现（discovered：44）</h2>
+<pre class="muted">[
+ {
+  &quot;criterion&quot;: &quot;check_process_gates&quot;,
+  &quot;axis&quot;: &quot;presence_consume&quot;,
+  &quot;signature&quot;: [
+   &quot;presence_consume&quot;
+  ],
+  &quot;family&quot;: null
+ },
+ {
+  &quot;criterion&quot;: &quot;check_status_axis&quot;,
+  &quot;axis&quot;: &quot;presence_consume&quot;,
+  &quot;signature&quot;: [
+   &quot;presence_consume&quot;
+  ],
+  &quot;family&quot;: null
+ },
+ {
+  &quot;criterion&quot;: &quot;check_a4_self_audit&quot;,
+  &quot;axis&quot;: &quot;presence_consume&quot;,
+  &quot;signature&quot;: [
+   &quot;presence_consume&quot;
+  ],
+  &quot;family&quot;: &quot;MM-10&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;check_signal_consumption&quot;,
+  &quot;axis&quot;: &quot;presence_consume&quot;,
+  &quot;signature&quot;: [
+   &quot;presence_consume&quot;
+  ],
+  &quot;family&quot;: &quot;MM-10&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;check_cognition_ledger&quot;,
+  &quot;axis&quot;: &quot;trigger_dispose&quot;,
+  &quot;signature&quot;: [
+   &quot;trigger_dispose&quot;
+  ],
+  &quot;family&quot;: null
+ },
+ {
+  &quot;criterion&quot;: &quot;check_scope&quot;,
+  &quot;axis&quot;: &quot;scope_cover&quot;,
+  &quot;signature&quot;: [
+   &quot;scope_cover&quot;
+  ],
+  &quot;family&quot;: &quot;MM-08&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;cogledger.py#check_consumption&quot;,
+  &quot;axis&quot;: &quot;presence_consume&quot;,
+  &quot;signature&quot;: [
+   &quot;presence_consume&quot;
+  ],
+  &quot;family&quot;: &quot;MM-10&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;index_audit.py#check_cross_project_reflow&quot;,
+  &quot;axis&quot;: &quot;presence_consume&quot;,
+  &quot;signature&quot;: [
+   &quot;presence_consume&quot;
+  ],
+  &quot;family&quot;: &quot;MM-09&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;index_audit.py#check_cross_project_reflow&quot;,
+  &quot;axis&quot;: &quot;source_derived&quot;,
+  &quot;signature&quot;: [
+   &quot;source_derived&quot;
+  ],
+  &quot;family&quot;: &quot;MM-09&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;index_audit.py#check_operators&quot;,
+  &quot;axis&quot;: &quot;say_do&quot;,
+  &quot;signature&quot;: [
+   &quot;say_do&quot;
+  ],
+  &quot;family&quot;: &quot;MM-13&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;check_mechanism_map&quot;,
+  &quot;axis&quot;: &quot;say_do&quot;,
+  &quot;signature&quot;: [
+   &quot;say_do&quot;
+  ],
+  &quot;family&quot;: &quot;MM-07&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;check_trigger_receipt&quot;,
+  &quot;axis&quot;: &quot;say_do&quot;,
+  &quot;signature&quot;: [
+   &quot;say_do&quot;
+  ],
+  &quot;family&quot;: &quot;MM-08&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;check_landing_forms&quot;,
+  &quot;axis&quot;: &quot;constrain_free&quot;,
+  &quot;signature&quot;: [
+   &quot;constrain_free&quot;
+  ],
+  &quot;family&quot;: &quot;MM-03&quot;
+ },
+ {
+  &quot;criterion&quot;: &quot;check_skill_distribution&quot;,
+  &quot;axis&quot;: &quot;source_derived&quot;,
+  &quot;signature&quot;: [
+   &quot;source_derived&quot;
+  ],
+  &quot;family&quot;: &quot;</pre>
+</html>

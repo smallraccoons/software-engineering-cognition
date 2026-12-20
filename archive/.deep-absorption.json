@@ -1,0 +1,102 @@
+{
+ "schema": 1,
+ "role": "state",
+ "why": "R325 深度吸收推进：承重浅吸收缺口真落地(L2→L5)+D1-D5 SOP+savepoint/rollback试错+判别力自证",
+ "protocol": {
+  "sop": [
+   {
+    "step": "D1",
+    "name": "detect",
+    "meaning": "从 absorption_audit.shallow_gaps 取承重缺口（不靠人报）"
+   },
+   {
+    "step": "D2",
+    "name": "savepoint",
+    "meaning": "推进前 hash 快照被改载体（可回滚）"
+   },
+   {
+    "step": "D3",
+    "name": "land",
+    "meaning": "按目标级逐级落：L2 载体→L3 判据→L4 元门禁→L5 回流，不跳级"
+   },
+   {
+    "step": "D4",
+    "name": "verify",
+    "meaning": "重跑审计确认 met_target 变真、shallow_gaps 下降（判别力自证）"
+   },
+   {
+    "step": "D5",
+    "name": "commit",
+    "meaning": "成功 commit 解锁回流；失败/判别力退化回滚到 savepoint"
+   }
+  ],
+  "levels": {
+   "L0": 0,
+   "L1": 1,
+   "L2": 2,
+   "L3": 3,
+   "L4": 4,
+   "L5": 5
+  },
+  "invariant": "承重缺口不得长期停L2；逐级蕴涵不跳级；试错可回滚；判别力自证非改锚点；rollback幂等",
+  "boundary": "判据保证缺口有配方+试错可回滚+判别力可证；语义真伪属 META/MANUAL",
+  "borrowed_from": "active_cognition_loop.execute 的 after 依赖拓扑排序（D3 逐级）迁移到吸收域"
+ },
+ "detected_gaps": [],
+ "land_plans": [
+  {
+   "gap": "curriculum_order",
+   "system": "conceptual_bootstrapping",
+   "criterion": "check_curriculum_order",
+   "target": "L4",
+   "meaning": "先建构后解构：neg-form 不得先于正向判据出现",
+   "landing": [
+    "scripts/absorption_audit.py#curriculum_order",
+    "criteria-index#check_curriculum_order",
+    "cognition_gate.py#check_curriculum_order",
+    "references/66#课程顺序"
+   ],
+   "criterion_registered": true,
+   "gate_connected": true,
+   "in_shallow_gaps": false
+  },
+  {
+   "gap": "garden_pathing",
+   "system": "conceptual_bootstrapping",
+   "criterion": "check_garden_path",
+   "target": "L4",
+   "meaning": "矛盾补正须回头重审留痕，先入裁定不得卡住新证据",
+   "landing": [
+    "scripts/absorption_audit.py#garden_pathing",
+    "criteria-index#check_garden_path",
+    "cognition_gate.py#check_garden_path",
+    "references/66#花园路径"
+   ],
+   "criterion_registered": true,
+   "gate_connected": true,
+   "in_shallow_gaps": false
+  },
+  {
+   "gap": "prerequisite_graph",
+   "system": "chain_structured_knowledge",
+   "criterion": "check_prerequisite",
+   "target": "L4",
+   "meaning": "after 依赖成 DAG：目标存在、无环、无自依赖",
+   "landing": [
+    "scripts/absorption_audit.py#prerequisite_graph",
+    "criteria-index#check_prerequisite",
+    "cognition_gate.py#check_prerequisite",
+    "references/66#先决条件图"
+   ],
+   "criterion_registered": true,
+   "gate_connected": true,
+   "in_shallow_gaps": false
+  }
+ ],
+ "savepoint": {
+  "scripts/cognition_gate.py": "831f2878c4890531",
+  "archive/.criteria-index.json": "8ddaf260385e259c",
+  "archive/.absorption-audit.json": "7527d216fcf4b22c"
+ },
+ "src_hash": "dd799889cac4bc2b"
+}

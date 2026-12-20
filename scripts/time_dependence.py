@@ -111,7 +111,7 @@ def scan_source(src):
     parent = {}
     # R50 性能（同类）：同一棵树 ast.walk 两次（建 parent / 找 now 调用）→ 共享一次
     # 节点列表（walk 顺序不变 → 命中集合与顺序等价，改前输出逐字节机检）。
-    _nodes = list(ast.walk(tree))
+    _nodes = _ai.walk(tree)  # R358：共享整树节点全集（tuple，顺序同 ast.walk）
     for node in _nodes:
         for ch in ast.iter_child_nodes(node):
             parent[id(ch)] = node

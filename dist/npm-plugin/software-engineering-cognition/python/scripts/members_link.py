@@ -161,14 +161,71 @@ def adopt(root, criterion, family, note=""):
              "⚠ 漂移" if row["drift"] else ""))
 
 
+def rehome(root, criterion, from_family, to_family, note=""):
+    """R357：按共享失败机理把判据从一族迁到另一族（唯一迁移写入口，保留举证）。
+
+    第一性：多归属/错归属要能修，但修不能是手改 JSON 丢证据。迁移是**归属决策**：
+    必须带 why；源族 member_moves 留 {member,from,to,why,by}，源/目标 members_by
+    同步追加轨迹。数量不参与任何条件——R356 已撤 FAMILY_CAP。
+    """
+    root = Path(root)
+    idx = (_load(root / IDX_REL, {}) or {}).get("criteria") or {}
+    mm = _load(root / MAP_REL, {}) or {}
+    if criterion not in idx:
+        raise SystemExit("判据不存在：%s（归属不能指向空气）" % criterion)
+    why = str(note or "").strip()
+    if not why:
+        raise SystemExit("迁族必须带 --note（共享失败机理的举证；无理由不得挪人）")
+    ents = mm.get("entries") or []
+    src = tgt = None
+    for e in ents:
+        if from_family in (e.get("family"), e.get("id")):
+            src = e
+        if to_family in (e.get("family"), e.get("id")):
+            tgt = e
+    if src is None or tgt is None:
+        raise SystemExit("源族或目标族不存在：%s → %s" % (from_family, to_family))
+    if src is tgt:
+        raise SystemExit("源族与目标族相同：%s" % from_family)
+    if criterion not in (src.get("members") or []):
+        raise SystemExit("判据 %s 不在源族 %s 的 members（拒绝凭声明迁移）"
+                         % (criterion, src.get("family")))
+    if criterion in (tgt.get("members") or []):
+        raise SystemExit("判据 %s 已在目标族 %s（多归属请走 --adopt，不冒充迁移）"
+                         % (criterion, tgt.get("family")))
+    src["members"] = [m for m in src["members"] if m != criterion]
+    tgt.setdefault("members", []).append(criterion)
+    src.setdefault("member_moves", []).append({
+        "member": criterion, "from": src.get("id"), "to": tgt.get("id"),
+        "why": why, "by": "R357"})
+    tgt["members_by"] = (tgt.get("members_by") or "") + " +R357：%s（%s）" % (why, criterion)
+    src["members_by"] = (src.get("members_by") or "") + " −R357：%s 迁出→%s（%s）" % (
+        criterion, tgt.get("family"), why)
+    (root / MAP_REL).write_text(
+        json.dumps(mm, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    r = derive(root)
+    row = [x for x in r["rows"] if x["family"] == tgt["family"]][0]
+    return {"moved": criterion, "from": src["family"], "to": tgt["family"],
+            "target_n": row.get("n"), "target_cell": row.get("derived")}
+
+
 def _cli():
     ap = argparse.ArgumentParser(description="族—判据成员链接（cell 派生 + 覆盖）")
     ap.add_argument("--root", default=".")
     ap.add_argument("--adopt", help="收判据进族：criterion 名")
     ap.add_argument("--family", help="目标族名或 id")
     ap.add_argument("--note", default="")
+    ap.add_argument("--rehome", help="R357：按共享失败机理迁族：criterion 名")
+    ap.add_argument("--from-family", help="rehome 源族名或 id")
+    ap.add_argument("--to-family", help="rehome 目标族名或 id")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
+    if a.rehome:
+        if not (a.from_family and a.to_family):
+            raise SystemExit("--rehome 须配 --from-family 与 --to-family")
+        r = rehome(a.root, a.rehome, a.from_family, a.to_family, a.note)
+        print(json.dumps(r, ensure_ascii=False))
+        return
     if a.adopt:
         if not a.family:
             raise SystemExit("--adopt 须配 --family")

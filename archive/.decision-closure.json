@@ -1,0 +1,139 @@
+{
+ "schema": 1,
+ "role": "state",
+ "why": "R324 决策收束：任何待决都有默认安全行为+可复算依据+核查点，人只核查不决策",
+ "protocol": {
+  "elements": [
+   "id",
+   "question",
+   "impact",
+   "default_action",
+   "decision_basis",
+   "checkpoint",
+   "escalate_if",
+   "status"
+  ],
+  "states": [
+   "resolved",
+   "waived",
+   "escalated"
+  ],
+  "invariant": "pending 缺默认行为=伪阻断判红；人只在核查点/升级触发出现；默认行为须 fail-safe",
+  "boundary": "不替人做价值取舍（E5）；真冲突走 escalated 且附建议默认，人核查/推翻非从零决策",
+  "borrowed_from": "obs_disposition 五态生命周期（active/accept/resolve/waive/close）迁移到决策域"
+ },
+ "items": [
+  {
+   "id": "DEC-SPECIMENS-SCOPE",
+   "question": "specimens 每样本全量 gate（26×~19s=497s）是否收窄为按样本最小判据集",
+   "impact": "high",
+   "default_action": "保持全量 gate（不降级回归强度）——收窄与否由可复算判别力证据判定，人不做决策",
+   "decision_basis": [
+    "每个样本须声明 guard_scope（触发的判据清单）",
+    "收窄前须判别力回测：最小集须仍检出该样本注入的红形态（全量 gate 结果作 oracle）",
+    "判别力等价（最小集检出 == 全量检出）才可用最小集；否则维持全量"
+   ],
+   "checkpoint": "人核查：判别力回测的 oracle 是否真是全量 gate、guard_scope 是否覆盖注入缺陷；不核查'要不要收窄'",
+   "escalate_if": "判别力回测出现不一致（最小集检出≠全量）且无法定位是 scope 漏配还是判据失效",
+   "status": "resolved",
+   "resolution": "机制判定：先建 guard_scope 声明 + 判别力回测证据；未过回测前默认全量（fail-safe）。人只核查证据。"
+  }
+ ],
+ "guard_scope_evidence": {
+  "n_active": 24,
+  "n_criteria_scoped": 19,
+  "undeclared_scope": [],
+  "sample_to_criterion": {
+   "SP-IN-NOFORM": "check_intake_carrier",
+   "SP-SP-BROKEN": "check_spaces",
+   "SP-SP-CONTRADICT": "check_spaces",
+   "SP-NV-FAILOPEN": "check_silence_and_fail_open",
+   "SP-MU-UNREACH": "check_mu_nu",
+   "SP-EXIT-CONS": "check_skill_exit_conservation",
+   "SP-L3-FAILED": "check_specimens",
+   "SP-FAILCLOSED": "check_semantic_drift",
+   "SP-HC-ABS": "check_hardcode",
+   "SP-TR-POLLUTE": "check_trajectory",
+   "SP-JR-MARK2": "check_joint_reviews",
+   "SP-TR-REGRESS": "check_trajectory",
+   "SP-LC-ORPHAN": "index_audit.py#check_landing_consume",
+   "SP-OP-NA": "index_audit.py#check_operators",
+   "SP-XD-NO-RCPT": "check_trigger_receipt",
+   "SP-LL-DANGLING": "check_landing_link",
+   "SP-CGQ-FAKE-NAME": "check_cell_gap_queue",
+   "SP-RA-DUP": "check_reduce_audit",
+   "SP-WO-NOWRITER": "write_points.audit",
+   "SP-WO-AIRDECL": "write_points.audit",
+   "SP-CLG-NOPROBE": "check_closure_domains",
+   "SP-CLG-NOSPEC": "check_closure_domains",
+   "SP-CLG-BADTARGET": "check_closure_domains",
+   "SP-RF-NO-RECEIPT": "index_audit.py#check_cross_project_reflow"
+  },
+  "criterion_to_samples": {
+   "check_intake_carrier": [
+    "SP-IN-NOFORM"
+   ],
+   "check_spaces": [
+    "SP-SP-BROKEN",
+    "SP-SP-CONTRADICT"
+   ],
+   "check_silence_and_fail_open": [
+    "SP-NV-FAILOPEN"
+   ],
+   "check_mu_nu": [
+    "SP-MU-UNREACH"
+   ],
+   "check_skill_exit_conservation": [
+    "SP-EXIT-CONS"
+   ],
+   "check_specimens": [
+    "SP-L3-FAILED"
+   ],
+   "check_semantic_drift": [
+    "SP-FAILCLOSED"
+   ],
+   "check_hardcode": [
+    "SP-HC-ABS"
+   ],
+   "check_trajectory": [
+    "SP-TR-POLLUTE",
+    "SP-TR-REGRESS"
+   ],
+   "check_joint_reviews": [
+    "SP-JR-MARK2"
+   ],
+   "index_audit.py#check_landing_consume": [
+    "SP-LC-ORPHAN"
+   ],
+   "index_audit.py#check_operators": [
+    "SP-OP-NA"
+   ],
+   "check_trigger_receipt": [
+    "SP-XD-NO-RCPT"
+   ],
+   "check_landing_link": [
+    "SP-LL-DANGLING"
+   ],
+   "check_cell_gap_queue": [
+    "SP-CGQ-FAKE-NAME"
+   ],
+   "check_reduce_audit": [
+    "SP-RA-DUP"
+   ],
+   "write_points.audit": [
+    "SP-WO-NOWRITER",
+    "SP-WO-AIRDECL"
+   ],
+   "check_closure_domains": [
+    "SP-CLG-NOPROBE",
+    "SP-CLG-NOSPEC",
+    "SP-CLG-BADTARGET"
+   ],
+   "index_audit.py#check_cross_project_reflow": [
+    "SP-RF-NO-RECEIPT"
+   ]
+  },
+  "note": "每样本已声明 criterion=最小判据集；判别力回测须证'最小集检出==全量检出'，未证前默认全量"
+ },
+ "src_hash": "e9971204d03e7bfa"
+}

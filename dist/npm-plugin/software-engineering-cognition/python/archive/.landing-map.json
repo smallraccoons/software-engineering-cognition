@@ -463,6 +463,20 @@
    "by": "R158",
    "src": "rule_impl",
    "note": "规则 R-RULE-05 已实现，消费单位=规则，经 impl 判据落链"
+  },
+  {
+   "cog": "H-0521",
+   "criterion": "check_mcp_dispatch",
+   "by": "manual",
+   "src": "manual",
+   "note": "H-0521 正文三条约束（未知方法/工具 fail-closed、harvest_promote 默认 dry-run、selftest S5 真调用只读工具）即 check_mcp_dispatch 的物理量；候选算法未含 infra 判据，人工裁定链接"
+  },
+  {
+   "cog": "H-0674",
+   "criterion": "check_host_capability",
+   "by": "manual",
+   "src": "manual",
+   "note": "H-0674 正文：机制进宿主无关核心、实例进 per-host adapter、三态 R198——与 check_host_capability 的 auto/passive/adapter 三态声明-证据自洽判据直接对应"
   }
  ],
  "suggested": [],
@@ -475,19 +489,20 @@
    ],
    "family": "判据形态",
    "origin": "bid:zero-carbon-freight",
-   "why": "族→格候选判据（有判别力，待裁定）",
+   "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
    "evidence": {
     "max_overlap": 11,
-    "top_option": "check_lattice",
-    "margin": 1
+    "top_option": "check_cognitive_preflight",
+    "margin": 0,
+    "discrimination": false
    },
    "options": [
+    "check_cognitive_preflight",
     "check_lattice",
     "check_silence_and_fail_open",
+    "check_cognitive_bootstrap",
     "index_audit.py#check_satisfaction_relation",
-    "check_criterion_synth",
-    "check_cognition_ablation",
-    "check_gap_injection_hard"
+    "check_criterion_synth"
    ]
   },
   {
@@ -498,19 +513,20 @@
    ],
    "family": "判据形态",
    "origin": "bid:zero-carbon-freight",
-   "why": "族→格候选判据（有判别力，待裁定）",
+   "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
    "evidence": {
     "max_overlap": 12,
     "top_option": "check_lattice",
-    "margin": 2
+    "margin": 0,
+    "discrimination": false
    },
    "options": [
     "check_lattice",
-    "check_operator_adopt",
-    "check_operator_mine",
-    "index_audit.py#check_satisfaction_relation",
-    "check_criterion_synth",
-    "check_cognition_ablation"
+    "check_say_do_alignment",
+    "check_cognitive_preflight",
+    "check_crosscut_miner",
+    "check_dimension_reflow",
+    "check_disposition_matrix"
    ]
   },
   {
@@ -565,20 +581,19 @@
    ],
    "family": "判据形态",
    "origin": "bid:zero-carbon-freight",
-   "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
+   "why": "族→格候选判据（有判别力，待裁定）",
    "evidence": {
-    "max_overlap": 9,
-    "top_option": "check_cognition_ablation",
-    "margin": 0,
-    "discrimination": false
+    "max_overlap": 12,
+    "top_option": "check_multiround_ablation",
+    "margin": 1
    },
    "options": [
+    "check_multiround_ablation",
+    "check_cognitive_preflight",
     "check_cognition_ablation",
+    "check_error_traverse",
     "check_operator_mine",
-    "check_criterion_synth",
-    "check_judge_quantum",
-    "check_lattice",
-    "check_operator_adopt"
+    "check_cognitive_bootstrap"
    ]
   },
   {
@@ -589,19 +604,20 @@
    ],
    "family": "判据形态",
    "origin": "bid:zero-carbon-freight",
-   "why": "族→格候选判据（有判别力，待裁定）",
+   "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
    "evidence": {
     "max_overlap": 5,
-    "top_option": "check_motif_carrier",
-    "margin": 2
+    "top_option": "check_cognitive_preflight",
+    "margin": 0,
+    "discrimination": false
    },
    "options": [
+    "check_cognitive_preflight",
     "check_motif_carrier",
     "check_gap_injection_hard",
-    "check_criterion_synth",
-    "check_silence_and_fail_open",
-    "index_audit.py#check_satisfaction_relation",
-    "check_cognition_ablation"
+    "check_multiround_ablation",
+    "check_active_cognition_loop",
+    "check_criterion_synth"
    ]
   },
   {
@@ -612,20 +628,19 @@
    ],
    "family": "判据形态",
    "origin": "bid:zero-carbon-freight",
-   "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
+   "why": "族→格候选判据（有判别力，待裁定）",
    "evidence": {
-    "max_overlap": 13,
-    "top_option": "check_mu_nu",
-    "margin": 0,
-    "discrimination": false
+    "max_overlap": 18,
+    "top_option": "check_cognitive_preflight",
+    "margin": 5
    },
    "options": [
+    "check_cognitive_preflight",
+    "check_meta_distill",
     "check_mu_nu",
     "check_operator_mine",
-    "index_audit.py#check_satisfaction_relation",
-    "check_judge_quantum",
-    "check_lattice",
-    "check_operator_adopt"
+    "check_recurrence_sop",
+    "check_say_do_alignment"
    ]
   },
   {
@@ -645,10 +660,10 @@
    "options": [
     "check_motif_carrier",
     "check_gap_injection_hard",
-    "index_audit.py#check_satisfaction_relation",
-    "check_mu_nu",
-    "check_silence_and_fail_open",
-    "check_trajectory"
+    "check_absorption_audit",
+    "check_cognitive_preflight",
+    "check_curriculum_order",
+    "check_deep_absorption"
    ]
   },
   {
@@ -661,17 +676,17 @@
    "origin": "bid:zero-carbon-freight",
    "why": "族→格候选判据（有判别力，待裁定）",
    "evidence": {
-    "max_overlap": 8,
-    "top_option": "check_trigger_receipt",
-    "margin": 2
+    "max_overlap": 9,
+    "top_option": "check_prerequisite",
+    "margin": 1
    },
    "options": [
+    "check_prerequisite",
+    "check_ast_op_sem",
+    "check_perf_dimension",
     "check_trigger_receipt",
-    "check_lattice",
-    "check_operator_adopt",
-    "check_operator_mine",
-    "check_judge_quantum",
-    "check_cognition_ablation"
+    "check_abstraction_lattice",
+    "check_cognition_graph"
    ]
   },
   {
@@ -684,17 +699,17 @@
    "origin": "bid:zero-carbon-freight",
    "why": "族→格候选判据（有判别力，待裁定）",
    "evidence": {
-    "max_overlap": 12,
-    "top_option": "check_criterion_synth",
-    "margin": 1
+    "max_overlap": 15,
+    "top_option": "check_cognition_graph",
+    "margin": 2
    },
    "options": [
+    "check_cognition_graph",
+    "check_say_do_alignment",
     "check_criterion_synth",
+    "check_cognitive_preflight",
     "check_judge_quantum",
-    "check_lattice",
-    "check_operator_adopt",
-    "check_operator_mine",
-    "index_audit.py#check_satisfaction_relation"
+    "check_lattice"
    ]
   },
   {
@@ -713,11 +728,11 @@
    },
    "options": [
     "check_motif_carrier",
-    "check_judge_quantum",
-    "check_lattice",
-    "check_operator_adopt",
-    "check_operator_mine",
-    "check_trigger_receipt"
+    "check_abstraction_lattice",
+    "check_cognition_graph",
+    "check_crosscut_miner",
+    "check_dimension_reflow",
+    "check_judge_quantum"
    ]
   },
   {
@@ -736,11 +751,11 @@
    },
    "options": [
     "check_motif_carrier",
+    "check_absorption_audit",
+    "check_curriculum_order",
+    "check_deep_absorption",
     "check_gap_injection_hard",
-    "index_audit.py#check_satisfaction_relation",
-    "check_criterion_synth",
-    "check_generalized_mechanisms",
-    "check_judge_quantum"
+    "index_audit.py#check_satisfaction_relation"
    ]
   },
   {
@@ -775,19 +790,20 @@
    ],
    "family": "判据形态",
    "origin": "bid:zero-carbon-freight",
-   "why": "族→格候选判据（有判别力，待裁定）",
+   "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
    "evidence": {
     "max_overlap": 13,
-    "top_option": "check_trigger_receipt",
-    "margin": 1
+    "top_option": "check_ast_op_sem",
+    "margin": 0,
+    "discrimination": false
    },
    "options": [
-    "check_trigger_receipt",
-    "check_judge_quantum",
-    "check_lattice",
-    "check_operator_mine",
-    "check_operator_adopt",
-    "check_trajectory"
+    "check_ast_op_sem",
+    "check_perf_dimension",
+    "check_prerequisite",
+    "check_say_do_alignment",
+    "check_self_outputs",
+    "check_trigger_receipt"
    ]
   },
   {
@@ -820,19 +836,20 @@
    ],
    "family": "判据形态",
    "origin": "traffic:1",
-   "why": "族→格候选判据（有判别力，待裁定）",
+   "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
    "evidence": {
-    "max_overlap": 14,
-    "top_option": "check_lattice",
-    "margin": 2
+    "max_overlap": 20,
+    "top_option": "check_dimension_reflow",
+    "margin": 0,
+    "discrimination": false
    },
    "options": [
-    "check_lattice",
-    "check_criterion_synth",
-    "check_judge_quantum",
-    "check_motif_carrier",
-    "check_operator_adopt",
-    "check_operator_mine"
+    "check_dimension_reflow",
+    "check_error_traverse",
+    "check_round_closure",
+    "check_cognitive_preflight",
+    "check_counter_map",
+    "check_meta_distill"
    ]
   },
   {
@@ -855,29 +872,6 @@
     "cogledger.py#check_scope",
     "target_audit.py#check_target_selfproof",
     "cogledger.py#check_layers"
-   ]
-  },
-  {
-   "cog": "H-0521",
-   "cell": [
-    "CRITERION",
-    "REFER"
-   ],
-   "family": "载体",
-   "origin": "traffic:1",
-   "why": "族→格候选判据（有判别力，待裁定）",
-   "evidence": {
-    "max_overlap": 22,
-    "top_option": "index_audit.py#check_cross_project_reflow",
-    "margin": 3
-   },
-   "options": [
-    "index_audit.py#check_cross_project_reflow",
-    "check_landing_forms",
-    "check_essence_contract",
-    "check_host_capability",
-    "semantic_alignment.py#check_coordinate_authority",
-    "check_landing_link"
    ]
   },
   {
@@ -911,19 +905,20 @@
    ],
    "family": "判据形态",
    "origin": "traffic:1",
-   "why": "族→格候选判据（有判别力，待裁定）",
+   "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
    "evidence": {
     "max_overlap": 6,
     "top_option": "check_judge_quantum",
-    "margin": 1
+    "margin": 0,
+    "discrimination": false
    },
    "options": [
     "check_judge_quantum",
-    "check_mu_nu",
-    "check_operator_mine",
-    "check_cognition_ablation",
-    "check_criterion_synth",
-    "check_silence_and_fail_open"
+    "check_say_do_alignment",
+    "check_ast_op_sem",
+    "check_cognition_graph",
+    "check_counter_map",
+    "check_crosscut_miner"
    ]
   },
   {
@@ -936,17 +931,17 @@
    "origin": "traffic:1",
    "why": "族→格候选判据（有判别力，待裁定）",
    "evidence": {
-    "max_overlap": 19,
-    "top_option": "index_audit.py#check_satisfaction_relation",
+    "max_overlap": 20,
+    "top_option": "check_cognition_graph",
     "margin": 1
    },
    "options": [
+    "check_cognition_graph",
+    "check_family_split",
     "index_audit.py#check_satisfaction_relation",
     "check_lattice",
     "check_operator_mine",
-    "check_criterion_synth",
-    "check_trigger_receipt",
-    "check_judge_quantum"
+    "check_criterion_synth"
    ]
   },
   {
@@ -996,28 +991,6 @@
    ]
   },
   {
-   "cog": "H-0674",
-   "cell": [
-    "CRITERION",
-    "COVER"
-   ],
-   "family": "作用域",
-   "origin": "x-06dca756:1",
-   "why": "族→格候选判据（有判别力，待裁定）",
-   "evidence": {
-    "max_overlap": 7,
-    "top_option": "check_source_coverage",
-    "margin": 3
-   },
-   "options": [
-    "check_source_coverage",
-    "cogledger.py#check_layers",
-    "cogledger.py#check_scope",
-    "check_cell_gap_queue",
-    "target_audit.py#check_target_selfproof"
-   ]
-  },
-  {
    "cog": "H-0675",
    "cell": [
     "CRITERION",
@@ -1059,6 +1032,75 @@
     "cogledger.py#check_scope",
     "cogledger.py#check_layers",
     "target_audit.py#check_target_selfproof"
+   ]
+  },
+  {
+   "cog": "H-0728",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": "cognition:1",
+   "why": "族→格候选判据（证据重叠但无区分 margin=0；判别力不足）",
+   "evidence": {
+    "max_overlap": 13,
+    "top_option": "check_abstraction_lattice",
+    "margin": 0,
+    "discrimination": false
+   },
+   "options": [
+    "check_abstraction_lattice",
+    "check_dimension_reflow",
+    "check_cognitive_bootstrap",
+    "check_active_cognition_loop",
+    "check_user_actions",
+    "check_cognitive_preflight"
+   ]
+  },
+  {
+   "cog": "H-0746",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "family": "判据形态",
+   "origin": "cognition:1",
+   "why": "族→格候选判据（有判别力，待裁定）",
+   "evidence": {
+    "max_overlap": 10,
+    "top_option": "check_neg_forms",
+    "margin": 2
+   },
+   "options": [
+    "check_neg_forms",
+    "check_motif_carrier",
+    "check_multiround_ablation",
+    "check_control_loop_lens",
+    "check_crosscut_miner",
+    "check_judge_quantum"
+   ]
+  },
+  {
+   "cog": "H-0750",
+   "cell": [
+    "CRITERION",
+    "COVER"
+   ],
+   "family": "作用域",
+   "origin": "cognition:1",
+   "why": "族→格候选判据（有判别力，待裁定）",
+   "evidence": {
+    "max_overlap": 9,
+    "top_option": "check_source_coverage",
+    "margin": 1
+   },
+   "options": [
+    "check_source_coverage",
+    "cogledger.py#check_scope",
+    "check_cell_gap_queue",
+    "target_audit.py#check_target_selfproof",
+    "cogledger.py#check_layers"
    ]
   }
  ],
@@ -1131,6 +1173,86 @@
     "max_overlap": 1
    },
    "verdict": "reject"
+  },
+  {
+   "cog": "H-0129",
+   "family": "判据形态",
+   "why": "低证据重叠（max_overlap=2<3）且无区分——机器自动裁定不成立（R277 收束：可复算、可逆）",
+   "by": "assistant:landing_link.build",
+   "verdict": "reject",
+   "basis": {
+    "options": [
+     "check_generalized_mechanisms",
+     "check_self_awareness",
+     "check_gap_injection_hard",
+     "check_mu_nu",
+     "check_silence_and_fail_open",
+     "check_trajectory"
+    ],
+    "option_overlap": {
+     "check_generalized_mechanisms": 0,
+     "check_self_awareness": 0,
+     "check_gap_injection_hard": 0,
+     "check_mu_nu": 0,
+     "check_silence_and_fail_open": 0,
+     "check_trajectory": 0,
+     "check_judge_quantum": 0,
+     "check_trigger_receipt": 0,
+     "check_neg_forms": 0,
+     "check_motif_carrier": 2,
+     "index_audit.py#check_satisfaction_relation": 0,
+     "check_lattice": 1,
+     "check_operator_mine": 0,
+     "check_operator_adopt": 0,
+     "check_criterion_synth": 0,
+     "check_cognition_ablation": 0,
+     "check_joint_audit": 0,
+     "check_ast_op_sem": 0,
+     "check_cognition_graph": 0,
+     "check_meta_distill": 0,
+     "check_dimension_map": 2,
+     "check_meta_domain": 0,
+     "check_cognition_metabolism": 2,
+     "check_family_split": 0,
+     "check_self_health": 0,
+     "check_self_outputs": 0,
+     "check_counter_map": 0,
+     "check_human_bandwidth": 0,
+     "check_gate_sections": 0,
+     "check_remaining_work": 0,
+     "check_scale_redline": 0,
+     "check_dep_observe": 0,
+     "check_obs_disposition": 1,
+     "check_members_basis": 0,
+     "check_round_closure": 2,
+     "check_meta_probe": 1,
+     "check_threshold_basis": 0,
+     "check_error_traverse": 0,
+     "check_user_actions": 0,
+     "check_disposition_matrix": 0,
+     "check_collision_selftest": 1,
+     "check_multiround_ablation": 0,
+     "check_cognitive_preflight": 2,
+     "check_active_cognition_loop": 1,
+     "check_abstraction_lattice": 0,
+     "check_dimension_reflow": 1,
+     "check_recurrence_sop": 0,
+     "check_cognitive_bootstrap": 1,
+     "check_perf_dimension": 0,
+     "check_absorption_audit": 1,
+     "check_decision_closure": 1,
+     "check_garden_path": 0,
+     "check_curriculum_order": 0,
+     "check_prerequisite": 0,
+     "check_deep_absorption": 0,
+     "check_say_do_alignment": 0,
+     "check_crosscut_miner": 1,
+     "check_control_loop_lens": 2
+    },
+    "max_overlap": 2,
+    "margin": 0,
+    "auto": "no_discrimination"
+   }
   },
   {
    "cog": "H-0150",
@@ -1667,7 +1789,33 @@
     "max_overlap": 1
    },
    "verdict": "reject"
+  },
+  {
+   "cog": "H-0711",
+   "family": "自证",
+   "why": "低证据重叠（max_overlap=0<3）且无区分——机器自动裁定不成立（R277 收束：可复算、可逆）",
+   "by": "assistant:landing_link.build",
+   "verdict": "reject",
+   "basis": {
+    "options": [
+     "cogledger.py#check_layers",
+     "cogledger.py#check_scope",
+     "check_cell_gap_queue",
+     "check_source_coverage",
+     "target_audit.py#check_target_selfproof"
+    ],
+    "option_overlap": {
+     "cogledger.py#check_layers": 0,
+     "cogledger.py#check_scope": 0,
+     "check_cell_gap_queue": 0,
+     "check_source_coverage": 0,
+     "target_audit.py#check_target_selfproof": 0
+    },
+    "max_overlap": 0,
+    "margin": 0,
+    "auto": "no_discrimination"
+   }
   }
  ],
- "pruned_stale": 13
+ "pruned_stale": 1
 }

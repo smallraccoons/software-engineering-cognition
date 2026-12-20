@@ -2,7 +2,7 @@
  "schema": 1,
  "role": "derived",
  "why": "判据合成候选：矩阵 (对象×关系×量子) 的空位（由语料枚举，非手写）",
- "n_criteria": 127,
+ "n_criteria": 152,
  "grid": 280,
  "filled": 20,
  "candidates": [
@@ -13,8 +13,8 @@
     "JUDGE"
    ],
    "quantum": "existence",
-   "gain": 40,
-   "why": "CRITERION×JUDGE 有 41 条判据但无 existence 类判据（该格量子类缺席）",
+   "gain": 64,
+   "why": "CRITERION×JUDGE 有 65 条判据但无 existence 类判据（该格量子类缺席）",
    "evidence": [
     "check_generalized_mechanisms",
     "check_self_awareness",
@@ -121,8 +121,8 @@
     "ALIGN"
    ],
    "quantum": "coverage",
-   "gain": 9,
-   "why": "CRITERION×ALIGN 有 10 条判据但无 coverage 类判据（该格量子类缺席）",
+   "gain": 10,
+   "why": "CRITERION×ALIGN 有 11 条判据但无 coverage 类判据（该格量子类缺席）",
    "evidence": [
     "check_semantic_drift",
     "cogledger.py#check_cross",
@@ -139,8 +139,8 @@
     "ALIGN"
    ],
    "quantum": "existence",
-   "gain": 9,
-   "why": "CRITERION×ALIGN 有 10 条判据但无 existence 类判据（该格量子类缺席）",
+   "gain": 10,
+   "why": "CRITERION×ALIGN 有 11 条判据但无 existence 类判据（该格量子类缺席）",
    "evidence": [
     "check_semantic_drift",
     "cogledger.py#check_cross",
@@ -1210,5 +1210,5 @@
   "cell_gap": 36,
   "quantum_gap": 47
  },
- "src_hash": "4dbe230a74c6fdd4"
+ "src_hash": "8ddaf260385e259c"
 }

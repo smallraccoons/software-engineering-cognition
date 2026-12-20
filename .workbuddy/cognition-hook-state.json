@@ -1,20 +1,40 @@
 {
-  "turns": 2,
-  "last_prompt": "2026-12-12 19:28:19",
+ "turns": 2,
+ "last_prompt": "2026-12-12 19:28:19",
+ "scope": "skill",
+ "generated": "2026-12-01",
+ "note": "skill 作用域的 hook 状态。turns=1 是 hook 在 skill 目录下被触发的次数，与 project 作用域 turns 不是同一个计数器——二者永不相等，故不得用\"相等\"判一致性。R133：判据改为要求声明 scope + generated（派生指针），不再比 turns。",
+ "autonomous_growth_enabled": true,
+ "autonomous_growth_authorized_at": "2026-12-10 17:32:00",
+ "autonomous_growth_authorized_by": "user:R213-explicit-authorization",
+ "autonomous_growth_note": "用户明确授权启用机制（R213）；启用≠宣告达S3，仍须三源齐（候选事件+账本标记+trend=DOWN）方判自主档，R99纪律不变",
+ "last_silent_check": {
+  "t": "2026-12-18 16:12:00",
+  "turn": 4,
+  "gate_status": "exit1-15-preexisting-gaps",
+  "reason": "no_new_evidence",
   "scope": "skill",
-  "generated": "2026-12-01",
-  "note": "skill 作用域的 hook 状态。turns=1 是 hook 在 skill 目录下被触发的次数，与 project 作用域 turns 不是同一个计数器——二者永不相等，故不得用\"相等\"判一致性。R133：判据改为要求声明 scope + generated（派生指针），不再比 turns。",
-  "autonomous_growth_enabled": true,
-  "autonomous_growth_authorized_at": "2026-12-10 17:32:00",
-  "autonomous_growth_authorized_by": "user:R213-explicit-authorization",
-  "autonomous_growth_note": "用户明确授权启用机制（R213）；启用≠宣告达S3，仍须三源齐（候选事件+账本标记+trend=DOWN）方判自主档，R99纪律不变",
-  "last_review": {
-    "t": "2026-12-16 00:00:14",
-    "turn": 2,
-    "kind": "ledger"
+  "jr3": {
+   "t": "2026-12-18 16:12:00",
+   "round": 8,
+   "effective_turn": 4,
+   "Q1": "修正/扩展认知：无已落地修正——本轮仅做业界检索与辨析（AR结构化分歧、Belief-Delta证据驱动早停、MAR多角色批评、稀疏拓扑、Constitutional AI），形成三类吸收判定（同构已吸收/真增量可吸收/红线不吸收），未改动任何判据或产生层文件。吸收动作待用户裁定后才落地，故不冒充成长。",
+   "Q2": "新增/改动判据：无。辨析产物停在对话与 JR 留痕，未写入 references/ 或 scripts/。",
+   "Q3": "上轮判据本轮跑了吗：已跑 cognition_gate.py 刷新收据至 FAIL@25293978（exit=1、15项均为引擎存量缺口，与本次辨析无关；含 DS 知识态过期、NPM 回退副本判据滞后等）；mcp_server --selftest 10/10 PASS；registry 实测 @coco_water/dsh-plugin latest 0.1.13。五类 N/M/D/C/R 均不在产生层触发，记静默检视+JR提案待裁。"
   },
-  "post_ctx_turn": 2,
-  "effective_turns": 1,
-  "last_stop_nudge": "2026-12-12 20:19:01",
-  "last_stop_turn": 2
+  "note": "第8轮 JR 节点：辨析结论属吸收提案（待用户裁定），非已落地认知；G2 若仍报为存量产物mtime晚于链锚，不为此造假写账。",
+  "_reason_before": "no_new_evidence_in_production_layer"
+ },
+ "post_ctx_turn": 2,
+ "effective_turns": 1,
+ "last_stop_nudge": "2026-12-12 20:19:01",
+ "last_stop_turn": 2,
+ "last_review": {
+  "t": "2026-12-18 16:00:00",
+  "turn": 2,
+  "kind": "ledger",
+  "scope": "skill",
+  "round": "R326",
+  "note": "本轮知行合一对账元机制(say_do_alignment)+主动横跨母题挖掘(crosscut_miner)两项实质成长，五类账 N-312/N-313/M-229/M-230/D-217/C-293/R-301/R-302 + JR-229/JR-230 已显式登记；检视载体由 ledger 承载（与旧静默标记 turn=3 互斥，旧标记已过期不复用）。"
+ }
 }

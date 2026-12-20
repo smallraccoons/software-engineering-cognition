@@ -1,0 +1,973 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "R320 复发错误分析 SOP：跨轮复发判红 + 六步分析 + 四步元 SOP + 保障出口",
+ "protocol": {
+  "sop": [
+   {
+    "step": "S1",
+    "name": "detect",
+    "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数"
+   },
+   {
+    "step": "S2",
+    "name": "classify",
+    "meaning": "按 error_traverse 5 类根因形态归类（复用）"
+   },
+   {
+    "step": "S3",
+    "name": "institution",
+    "meaning": "定位制度缺陷：缺判据或 waive 无到期复核"
+   },
+   {
+    "step": "S4",
+    "name": "producer",
+    "meaning": "递归到产生层脚本与锚点"
+   },
+   {
+    "step": "S5",
+    "name": "guarantee",
+    "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition"
+   },
+   {
+    "step": "S6",
+    "name": "reverse",
+    "meaning": "反向优化落点真实存在（回流产生层）"
+   }
+  ],
+  "meta_sop": [
+   {
+    "step": "M1",
+    "meaning": "反例定位：SOP 哪一步未收敛"
+   },
+   {
+    "step": "M2",
+    "meaning": "接口升级：改产生层接口而非逐实例补"
+   },
+   {
+    "step": "M3",
+    "meaning": "重放收束：同裁定载体重跑旧复发被消或转出口"
+   },
+   {
+    "step": "M4",
+    "meaning": "认知回流：改法写回 D/M 账与协议文档"
+   }
+  ],
+  "repeat_min": 2,
+  "source": "archive/.recurrence-history.json (append-only) ← archive/.gate-verdict.json",
+  "boundary": "读 append-only 错误签名历史（跨 src 计复发）；不依赖 Temp；不自动 waive 静默续期",
+  "reuse": [
+   "scripts/error_traverse.py",
+   "scripts/evolution_signal.py",
+   "archive/.error-traverse-disposition.json"
+  ]
+ },
+ "n_signatures": 37,
+ "n_recurring": 16,
+ "analyses": [
+  {
+   "sig": "机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "msg": "机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "rounds": [
+    "0a65bbbda51af5dc",
+    "3311e3cf005d29b4",
+    "seed:r318-gate-final.json",
+    "seed:r318-gate-final2.json",
+    "seed:r318-gate-final3.json",
+    "seed:r318-gate.json",
+    "seed:r319-gate-final.json",
+    "seed:r319-gate-final2.json",
+    "seed:r319-gate-final3.json",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 10,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨10轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "A:判据量错配"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "判据已实现但等价表缺格坐标＝生成器派生未覆盖；硬判据 check_cell_gap_queue 在册（EXIT=1 部分），保障出口＝补等价表条目使 CRITERION×ALIGN 可召回"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/cell_synth.py#等价表"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_cell_gap_queue"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/cell_synth.py"
+    }
+   ],
+   "class": "A",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_cell_gap_queue",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "msg": "ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "rounds": [
+    "0a65bbbda51af5dc",
+    "3311e3cf005d29b4",
+    "seed:r318-gate-final.json",
+    "seed:r318-gate-final2.json",
+    "seed:r318-gate-final3.json",
+    "seed:r318-gate.json",
+    "seed:r319-gate-final.json",
+    "seed:r319-gate-final2.json",
+    "seed:r319-gate-final3.json",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 10,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨10轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "A:判据量错配"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "历史错类：R356 起 FAMILY_CAP=12 可从两个产生层撤除，规模只作纯观测；旧复发签名仍留在 append-only 历史中，但不再要求一个已被撤除的判据判红"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/cognition_gate.py#check_family_cap"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "retired:R356：FAMILY_CAP 数值上限撤除（不是 waive/降级）；check_family_cap 仅观测"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/cognition_gate.py"
+    }
+   ],
+   "class": "A",
+   "producer_ok": true,
+   "guarantee": "retired:R356：FAMILY_CAP 数值上限撤除（不是 waive/降级）；check_family_cap 仅观测",
+   "hard": false,
+   "retired": true,
+   "disposition": {}
+  },
+  {
+   "sig": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "msg": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+   "rounds": [
+    "0a65bbbda51af5dc",
+    "3311e3cf005d29b4",
+    "seed:r318-gate-final.json",
+    "seed:r318-gate-final2.json",
+    "seed:r318-gate-final3.json",
+    "seed:r318-gate.json",
+    "seed:r319-gate-final.json",
+    "seed:r319-gate-final2.json",
+    "seed:r319-gate-final3.json",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 10,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨10轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "源前进派生未跟＝数据-派生不同步，需重装出口"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/dsh_skill_adapter.py#install"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_npm_install_freshness"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/dsh_skill_adapter.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_npm_install_freshness",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scrip",
+   "msg": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：7处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, scripts/active_cognition_loop.py, scripts/cognition_gate.py]——须 remove+add ",
+   "rounds": [
+    "seed:r318-gate-final.json",
+    "seed:r318-gate-final2.json",
+    "seed:r318-gate-final3.json",
+    "seed:r318-gate.json",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 5,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨5轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "执行载体滞后＝数据-派生不同步，需 remove+add/重装出口"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/install_hosts.py#--apply"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_npm_install_freshness"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/install_hosts.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_npm_install_freshness",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "PORT P# 隔离副本门禁未通过：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "msg": "PORT P1 隔离副本门禁未通过：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回））",
+   "rounds": [
+    "0a65bbbda51af5dc",
+    "3311e3cf005d29b4",
+    "seed:r318-gate-final.json",
+    "seed:r318-gate-final2.json",
+    "seed:r318-gate-final3.json",
+    "seed:r318-gate.json",
+    "seed:r319-gate-final.json",
+    "seed:r319-gate-final2.json",
+    "seed:r319-gate-final3.json",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 10,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨10轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "A:判据量错配"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "判据已实现但等价表缺格坐标＝生成器派生未覆盖；硬判据 check_cell_gap_queue 在册（EXIT=1 部分），保障出口＝补等价表条目使 CRITERION×ALIGN 可召回"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/cell_synth.py#等价表"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_cell_gap_queue"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/cell_synth.py"
+    }
+   ],
+   "class": "A",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_cell_gap_queue",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "PORT P# 隔离副本门禁未通过：ML 家族上限：双表征互证 有 # 条成员 > 上限 #——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "msg": "PORT P1 隔离副本门禁未通过：ML 家族上限：双表征互证 有 13 条成员 > 上限 12——族过胖则成员不再共享同一机理，族退化为分类标签（召回靠标签巧合而非机理）",
+   "rounds": [
+    "0a65bbbda51af5dc",
+    "3311e3cf005d29b4",
+    "seed:r318-gate-final.json",
+    "seed:r318-gate-final2.json",
+    "seed:r318-gate-final3.json",
+    "seed:r318-gate.json",
+    "seed:r319-gate-final.json",
+    "seed:r319-gate-final2.json",
+    "seed:r319-gate-final3.json",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 10,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨10轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "A:判据量错配"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "历史错类：R356 起 FAMILY_CAP=12 可从两个产生层撤除，规模只作纯观测；旧复发签名仍留在 append-only 历史中，但不再要求一个已被撤除的判据判红"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/cognition_gate.py#check_family_cap"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "retired:R356：FAMILY_CAP 数值上限撤除（不是 waive/降级）；check_family_cap 仅观测"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/cognition_gate.py"
+    }
+   ],
+   "class": "A",
+   "producer_ok": true,
+   "guarantee": "retired:R356：FAMILY_CAP 数值上限撤除（不是 waive/降级）；check_family_cap 仅观测",
+   "hard": false,
+   "retired": true,
+   "disposition": {}
+  },
+  {
+   "sig": "PORT P# 隔离副本门禁未通过：自身健康视图陈旧：src_hash 不等于现行读数",
+   "msg": "PORT P1 隔离副本门禁未通过：自身健康视图陈旧：src_hash 不等于现行读数",
+   "rounds": [
+    "seed:r318-gate-final.json",
+    "seed:r318-gate-final2.json",
+    "seed:r318-gate.json"
+   ],
+   "n": 3,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨3轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "自身健康视图 src_hash 陈旧＝派生链未刷新，需 self_health --write 出口"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/self_health.py#--write"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_self_health"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/self_health.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_self_health",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "PORT 隔离副本另有 # 项缺口",
+   "msg": "PORT 隔离副本另有 1 项缺口",
+   "rounds": [
+    "0a65bbbda51af5dc",
+    "seed:r318-gate-final.json"
+   ],
+   "n": 2,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨2轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "PORT 隔离副本汇总缺口＝其下 PORT 子项的报数聚合，根因同源于派生链未刷新；保障出口＝刷新派生后重跑隔离副本门禁"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/rescan.py#--auto"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_self_outputs"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/rescan.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_self_outputs",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：机制 CAP-SUB(#) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "msg": "PKA K1 初始化后仍有缺口：rc=1 err=4（首条：机制 CAP-SUB(2) 生成器派生 已实现但等价表无格坐标 ['CRITERION', 'ALIGN']（本域已实现但等价表无对应条目（匿名沉淀，跨域不可召回）））",
+   "rounds": [
+    "0a65bbbda51af5dc",
+    "3311e3cf005d29b4",
+    "seed:r318-gate-final.json",
+    "seed:r318-gate-final2.json",
+    "seed:r318-gate-final3.json",
+    "seed:r318-gate.json",
+    "seed:r319-gate-final.json",
+    "seed:r319-gate-final2.json",
+    "seed:r319-gate-final3.json",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 10,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨10轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "A:判据量错配"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "判据已实现但等价表缺格坐标＝生成器派生未覆盖；硬判据 check_cell_gap_queue 在册（EXIT=1 部分），保障出口＝补等价表条目使 CRITERION×ALIGN 可召回"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/cell_synth.py#等价表"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_cell_gap_queue"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/cell_synth.py"
+    }
+   ],
+   "class": "A",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_cell_gap_queue",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "msg": "自身健康视图陈旧：src_hash 不等于现行读数",
+   "rounds": [
+    "0a65bbbda51af5dc",
+    "seed:r318-gate-final.json",
+    "seed:r318-gate-final2.json",
+    "seed:r318-gate.json"
+   ],
+   "n": 4,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨4轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "自身健康视图 src_hash 陈旧＝派生链未刷新，需 self_health --write 出口"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/self_health.py#--write"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_self_health"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/self_health.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_self_health",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md, references/#-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md",
+   "msg": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：11处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, references/63-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md, references/64-量纲缺口处置SOP与元SOP.md]",
+   "rounds": [
+    "seed:r319-gate-final.json",
+    "seed:r319-gate-final2.json",
+    "seed:r319-gate-final3.json"
+   ],
+   "n": 3,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨3轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "执行载体滞后＝数据-派生不同步，需 remove+add/重装出口"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/install_hosts.py#--apply"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_npm_install_freshness"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/install_hosts.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_npm_install_freshness",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "PORT P# 隔离副本门禁未通过：认知关系网清单陈旧：src_hash 不等于现行语料",
+   "msg": "PORT P1 隔离副本门禁未通过：认知关系网清单陈旧：src_hash 不等于现行语料",
+   "rounds": [
+    "3311e3cf005d29b4",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 2,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨2轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "src_hash 不等于现行语料＝派生链未刷新"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/rescan.py#--auto"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_self_outputs"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/rescan.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_self_outputs",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "PORT P# 隔离副本门禁未通过：多域元认知清单陈旧：src_hash 不等于现行语料",
+   "msg": "PORT P1 隔离副本门禁未通过：多域元认知清单陈旧：src_hash 不等于现行语料",
+   "rounds": [
+    "3311e3cf005d29b4",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 2,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨2轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "src_hash 不等于现行语料＝派生链未刷新"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/rescan.py#--auto"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_self_outputs"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/rescan.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_self_outputs",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "认知关系网清单陈旧：src_hash 不等于现行语料",
+   "msg": "认知关系网清单陈旧：src_hash 不等于现行语料",
+   "rounds": [
+    "3311e3cf005d29b4",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 2,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨2轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "src_hash 不等于现行语料＝派生链未刷新"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/rescan.py#--auto"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_self_outputs"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/rescan.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_self_outputs",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "多域元认知清单陈旧：src_hash 不等于现行语料",
+   "msg": "多域元认知清单陈旧：src_hash 不等于现行语料",
+   "rounds": [
+    "3311e3cf005d29b4",
+    "seed:r319-gate-pre.json"
+   ],
+   "n": 2,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨2轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "src_hash 不等于现行语料＝派生链未刷新"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/rescan.py#--auto"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_self_outputs"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/rescan.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_self_outputs",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  },
+  {
+   "sig": "NPM profile r#-isolated 回退副本判据过期（执行载体滞后）：#处[references/#-认知前置审计：全射程检索与指令辩证执行制度化.md, references/#-主动认知闭环：执行回流与元机制主动挖掘.md,",
+   "msg": "NPM profile r217-isolated 回退副本判据过期（执行载体滞后）：11处[references/61-认知前置审计：全射程检索与指令辩证执行制度化.md, references/62-主动认知闭环：执行回流与元机制主动挖掘.md, references/63-抽象格：SOP与LOOP的关系量纲粒度层",
+   "rounds": [
+    "0a65bbbda51af5dc",
+    "3311e3cf005d29b4"
+   ],
+   "n": 2,
+   "analysis": [
+    {
+     "step": "S1",
+     "name": "detect",
+     "meaning": "稳定裁定载体读 errs/prev.errs 归一签名计数",
+     "value": "跨2轮"
+    },
+    {
+     "step": "S2",
+     "name": "classify",
+     "meaning": "按 error_traverse 5 类根因形态归类（复用）",
+     "value": "B:数据-派生不同步"
+    },
+    {
+     "step": "S3",
+     "name": "institution",
+     "meaning": "定位制度缺陷：缺判据或 waive 无到期复核",
+     "value": "执行载体滞后＝数据-派生不同步，需 remove+add/重装出口"
+    },
+    {
+     "step": "S4",
+     "name": "producer",
+     "meaning": "递归到产生层脚本与锚点",
+     "value": "scripts/install_hosts.py#--apply"
+    },
+    {
+     "step": "S5",
+     "name": "guarantee",
+     "meaning": "保障出口：EXIT=1 判据或在册未过期 disposition",
+     "value": "hard-criterion:check_npm_install_freshness"
+    },
+    {
+     "step": "S6",
+     "name": "reverse",
+     "meaning": "反向优化落点真实存在（回流产生层）",
+     "value": "scripts/install_hosts.py"
+    }
+   ],
+   "class": "B",
+   "producer_ok": true,
+   "guarantee": "hard-criterion:check_npm_install_freshness",
+   "hard": true,
+   "retired": false,
+   "disposition": {}
+  }
+ ],
+ "src_hash": "b517883e94c8a54a"
+}

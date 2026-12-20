@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "infra 判据第二检索面：按 infra_by 治理产物 / infra_name 类别索引；不混入机制族",
+ "source": "archive/.criteria-index.json",
+ "by_artifact": {
+  "SKILL.md": [
+   "check_docnum",
+   "check_essence_contract",
+   "check_host_capability",
+   "check_host_sync",
+   "check_metacognitions",
+   "check_process_gates",
+   "check_status_axis",
+   "ledger_paths.py#check_ledger_class"
+  ],
+  "archive/.cognition-topology.json": [
+   "check_cognition_topology"
+  ],
+  "archive/.control-loop-lens.json": [
+   "check_control_loop_lens"
+  ],
+  "archive/.criteria-index.json": [
+   "check_mech_attribution",
+   "index_audit.py#check_domain_meta_ratio"
+  ],
+  "archive/.gate-verdict.json": [
+   "check_verdict"
+  ],
+  "archive/.landing-map.json": [
+   "redemption_integrity.py#check_redemption"
+  ],
+  "archive/.law-falsifier-map.json": [
+   "semantic_alignment.py#check_struct_alignment"
+  ],
+  "archive/.mechanism-cases.json": [
+   "check_cases"
+  ],
+  "archive/.mechanism-map.json": [
+   "check_generalized_mechanisms"
+  ],
+  "archive/.method-index.json": [
+   "method_index.py#check_methods"
+  ],
+  "archive/.rules.json": [
+   "check_contradictions"
+  ],
+  "archive/.rulings.json": [
+   "check_rulings"
+  ],
+  "archive/governance/growth-ledger.md": [
+   "check_self_awareness"
+  ],
+  "dist/npm-plugin/software-engineering-cognition/package.json": [
+   "check_mcp_dispatch",
+   "pack_audit.py#check_pack"
+  ],
+  "references/28-通用认知律.md": [
+   "check_general_layer"
+  ],
+  "references/74-调度与成本SOP.md": [
+   "check_token_cost_governance"
+  ],
+  "references/cognition-ledger.json": [
+   "check_cognition_ledger",
+   "cogledger.py#check_exit"
+  ],
+  "scripts/budget_governor.py": [
+   "check_layout_hygiene"
+  ],
+  "scripts/index_audit.py:R249": [
+   "index_audit.py#check_satisfaction_relation"
+  ],
+  "scripts/rotate_archive.py": [
+   "check_bak_recursion"
+  ],
+  "scripts/spaces.py": [
+   "check_spaces"
+  ],
+  "scripts/traj.py": [
+   "check_trajectory"
+  ]
+ },
+ "by_name": {
+  "INV_INDEX": [
+   "check_cases",
+   "check_cognition_topology",
+   "check_contradictions",
+   "check_control_loop_lens",
+   "check_generalized_mechanisms",
+   "check_mech_attribution",
+   "check_rulings",
+   "check_verdict",
+   "index_audit.py#check_domain_meta_ratio",
+   "method_index.py#check_methods",
+   "redemption_integrity.py#check_redemption",
+   "semantic_alignment.py#check_struct_alignment"
+  ],
+  "INV_LEDGER": [
+   "check_self_awareness"
+  ],
+  "INV_PACKAGE": [
+   "check_mcp_dispatch",
+   "pack_audit.py#check_pack"
+  ],
+  "INV_REF": [
+   "check_cognition_ledger",
+   "check_general_layer",
+   "check_token_cost_governance",
+   "cogledger.py#check_exit"
+  ],
+  "INV_SCRIPT": [
+   "check_bak_recursion",
+   "check_layout_hygiene",
+   "check_spaces",
+   "check_trajectory",
+   "index_audit.py#check_satisfaction_relation"
+  ],
+  "INV_SKILL": [
+   "check_docnum",
+   "check_essence_contract",
+   "check_host_capability",
+   "check_host_sync",
+   "check_metacognitions",
+   "check_process_gates",
+   "check_status_axis",
+   "ledger_paths.py#check_ledger_class"
+  ]
+ },
+ "by_role": {
+  "infra": [
+   "check_bak_recursion",
+   "check_cases",
+   "check_cognition_ledger",
+   "check_cognition_topology",
+   "check_contradictions",
+   "check_control_loop_lens",
+   "check_docnum",
+   "check_essence_contract",
+   "check_general_layer",
+   "check_generalized_mechanisms",
+   "check_host_capability",
+   "check_host_sync",
+   "check_layout_hygiene",
+   "check_mcp_dispatch",
+   "check_mech_attribution",
+   "check_metacognitions",
+   "check_process_gates",
+   "check_rulings",
+   "check_self_awareness",
+   "check_spaces",
+   "check_status_axis",
+   "check_token_cost_governance",
+   "check_trajectory",
+   "check_verdict",
+   "cogledger.py#check_exit",
+   "index_audit.py#check_domain_meta_ratio",
+   "index_audit.py#check_satisfaction_relation",
+   "ledger_paths.py#check_ledger_class",
+   "method_index.py#check_methods",
+   "pack_audit.py#check_pack",
+   "redemption_integrity.py#check_redemption",
+   "semantic_alignment.py#check_struct_alignment"
+  ]
+ },
+ "orphans": [],
+ "invalid": [],
+ "count": 32,
+ "src_hash": "8ddaf260385e259c"
+}

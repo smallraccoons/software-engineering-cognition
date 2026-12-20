@@ -504,8 +504,13 @@ def backfill(dry=False, correct_guards=None):
     changed = []
     for name, d in a["rows"].items():
         for f, (v, by) in (d or {}).items():
+            # R336 修：派生字段名已以 `_by` 结尾时不得再拼一层 `_by`——否则会
+            # 产出 `born_from_by_by` 这类垃圾键（harvest.py:1054 已有同规则，但
+            # 唯一写入口 backfill 漏了，26 条存量被污染）。依据字段 `xxx_by` 自带
+            # 含义（凭证），不再套第二层；只对非 `_by` 字段写派生凭据。
             idx[name][f] = v
-            idx[name][f + "_by"] = by
+            if not f.endswith("_by"):
+                idx[name][f + "_by"] = by
             changed.append((name, f, str(v)[:56], by))
     # R236/#44：陈旧 guard 纠正也走本写入器（唯一写盘入口），不另起写入器。
     if correct_guards:

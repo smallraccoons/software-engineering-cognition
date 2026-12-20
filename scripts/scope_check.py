@@ -187,10 +187,11 @@ def _unparse_cached(node):
 
 def _scan_one(tree, out, fn_file):
     """单文件扫描（与拆分前逐字等价，只多了来源前缀）。"""
+    import astindex as _ai  # R358：整树节点全集共享，别对同一棵共享树反复 ast.walk
     assigns = {}
     _tcalls = {}   # R49 性能：函数体 → 直接调用名集合（语法事实，整树收集一次）
     _local_fns = {}
-    for n in ast.walk(tree):
+    for n in _ai.walk(tree):
         if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
             if isinstance(n.value, (ast.List, ast.Tuple, ast.Set)):
                 assigns[n.targets[0].id] = True
@@ -198,23 +199,23 @@ def _scan_one(tree, out, fn_file):
             _local_fns[n.name] = n
         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
             _dir = set()
-            for nn in ast.walk(n):
+            for nn in _ai.subtree(n):
                 if isinstance(nn, ast.Call) and isinstance(nn.func, ast.Name):
                     _dir.add(nn.func.id)
             _tcalls[n.name] = _dir
-    for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)
+    for fn in [n for n in _ai.walk(tree) if isinstance(n, ast.FunctionDef)
                and n.name.startswith("check_")]:
         # 局部数据流（轻量）：把「x = finditer/glob/read/items...」的 x 标记为 derived 绑定。
         # 不做它，`heads = list(re.finditer(...)); for h in heads` 会被误判成 other，
         # 于是真实枚举被藏起来 —— 判据射程比实现更宽，正是本判据要防的错。
         derived_names = set()
-        for n in ast.walk(fn):
+        for n in _ai.subtree(fn):
             if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
                 rhs = _unparse_cached(n.value)
                 if DERIVE_CALL.search(rhs):
                     derived_names.add(n.targets[0].id)
         sites = []
-        for n in ast.walk(fn):
+        for n in _ai.subtree(fn):
             for it in _iters(n):
                 expr = _unparse_cached(it).strip()
                 if len(expr) > 90:
@@ -282,7 +283,7 @@ def _scan_one(tree, out, fn_file):
         # 语法事实：fn 体里有没有调用 local 里的函数，查 _tcalls[fn.name] 即可（O(1)）。
         # 没有候选就不 walk（cognition_gate.py 的 check_ 绝大多数不调用 local 函数）。
         if _tcalls.get(fn.name, set()) & (set(local) - {fn.name}):
-            for n in ast.walk(fn):
+            for n in _ai.subtree(fn):
                 if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
                     nm = n.func.id
                     if nm in local and nm != fn.name and _enumerates(local[nm]):
@@ -313,12 +314,12 @@ def _scan_one(tree, out, fn_file):
         # 此时 `src.get(` 与委托无关——按名字匹配就会认错人（实测把 check_self_awareness
         # 判成"委托 sources#get 落空"）。名字不是身份：重绑定即失效。
         rebind = set()
-        for _n in ast.walk(fn):
+        for _n in _ai.subtree(fn):
             if isinstance(_n, ast.Assign) and len(_n.targets) == 1 and isinstance(_n.targets[0], ast.Name):
                 if "_mod(" not in _unparse_cached(_n.value):
                     rebind.add(_n.targets[0].id)
         # from X import f as y 也是委托（不含 `_mod`），须认
-        for _n in ast.walk(fn):
+        for _n in _ai.subtree(fn):
             if isinstance(_n, ast.ImportFrom) and _n.module:
                 for _al in _n.names:
                     _y = _al.asname or _al.name
@@ -333,7 +334,7 @@ def _scan_one(tree, out, fn_file):
                 sites.append({"expr": "delegate:%s#%s" % (_modname, _m.group(1)),
                               "kind": "delegated", "at": "delegate-alias"})
                 deleg = deleg or _modname
-        for n in ast.walk(fn):
+        for n in _ai.subtree(fn):
             mods = []
             if isinstance(n, ast.Import):
                 mods = [al.asname or al.name.split(".")[0] for al in n.names]

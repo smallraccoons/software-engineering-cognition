@@ -40,6 +40,40 @@ NUM_RE_ROUND = re.compile(r'(?m)^#{2,3}\s*R(\d+)\s*\S')
 # `**N-290（R305）**`（后缀在内）；正文中段交叉引用不再误抓。
 NUM_RE_ITEM = re.compile(r'(?m)^[ \t]*(?:[-*][ \t]*)?\*\*([NMDCR])-(\d+)')
 
+# R314-g1 写入口结构守卫（根因修复 R137→G1→R314 第 3 次同族形态）：
+# 缺陷量＝「growth-ledger 条目 **X-n（R<m>） 所属轮次 m，在账本中缺行首 ## R<m>
+# 标题，或标题被追加在条目之后」。两种后果实测：①R314 漏标题→权威账本
+# latest_titles 口径(^#{2,3} R<n>)读到 L=313、gap_probe 连放 G1；②标题补在条目后
+# →四步闭环按 ^## R<n> 切块时 R 条落进上一块、误报「R314 无补正回流」。
+# 共性＝写入口不保证「写出的东西判据读得到」（R137 段落分隔同构），第 3 次复现
+# 按「多次错误必须提级」升为写入口机械守卫，不再逐实例补标题。
+# 第一性：在场性剥离（换人写也强制合规）、派生/创作分离（标题是结构、写入器生成，
+# 条目正文不动）、fail-closed（写前补，不等 gate 事后报）、射程全集（所有本类条目）、
+# 幂等（target/本批已有标题则不补）。世界知识：写入时校验 schema 是数据库/日志
+# 写入口的标准职责（write-time invariant），不是事后清洗。
+HEAD_R = re.compile(r'(?m)^#{2,3}\s*R(\d+)\b')
+ITEM_ROUND = re.compile(r'(?m)^[ \t]*(?:[-*][ \t]*)?\*\*[NMDCR]-(\d+)（R(\d+)）')
+
+
+def ensure_round_heading(text, target_text):
+    """写前结构守卫：本批条目所属轮次缺行首 `## R<m>` 标题则补在文本前。
+
+    只认行首条目头（缩进/`-`/`*` 前缀容忍），正文中间的交叉引用不命中——
+    `**见 R-288（R314）**` 带前缀、旧格式 `**R-288**` 无 `（Rm）` 均不误判。
+    幂等：target 已有标题或本批自带标题则不补。返回 (new_text, added_rounds)。
+    audit-log（## Rn 审计+无条目头）、joint-reviews（## JR-n+螺旋块）天然不命中。
+    """
+    items = {int(m) for _n, m in ITEM_ROUND.findall(text)}
+    if not items:
+        return text, []
+    have = {int(x) for x in HEAD_R.findall(target_text or "")}
+    have |= {int(x) for x in HEAD_R.findall(text)}
+    missing = sorted(items - have)
+    if not missing:
+        return text, []
+    head = "\n".join("## R%d 认知登记（写入器自动补标题）" % m for m in missing)
+    return head + "\n\n" + text + "\n", missing
+
 
 def _claimed(root):
     """号的全集 → {(kind, num)}。
@@ -251,6 +285,12 @@ def append(root, book, text, token, actor="ledger_append", root_layer="L2",
     # R50：真值写治理账本；暖层指针不得直接追加（否则又成治理增量推高 REF）。
     target = _resolve(root, book)
     target.parent.mkdir(parents=True, exist_ok=True)
+    # R314-g1 写入口结构守卫：在号码外键校验之后补标题（补的 ## R<m> 不喂给
+    # check_numbers，避免被当成新 round 号误判跳号——条目所属轮次派生自已校验的
+    # 条目正文，安全）。只影响最终落盘文本与链锚（链锚按最终字节算，天然准确）。
+    text, _heads_added = ensure_round_heading(text, _read_target(target))
+    if _heads_added:
+        rec["round_headings_added"] = _heads_added
     # R137：追加前必须保证段落分隔。首版直接 fh.write(text)，于是
     # 「…E2。## R137 实跑登记」粘在上一行末尾——段头不在行首，
     # check_growth_escalation 的 ^## 正则认不出，台账写了但门禁读不到。

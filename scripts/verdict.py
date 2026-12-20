@@ -95,6 +95,45 @@ SELF_OUTPUTS = frozenset((
     ".dsh-status.json",
     ".cognition-ablation.json",
     ".joint-audit.json",
+    # R352：三个由 execute-all 每轮重写的派生态（来时路/理论透镜/全史时间线）——漏登记
+    # 使 impl_hash 每轮都变 → specimens 永久「过期」→ 每轮被迫全量重跑 26 样本（10 min）。
+    # 与 R230/R285/R318/R319 同族：派生件不入判据实现射程。
+    ".journey-review.json",
+    # R360 第一性：.flywheel.json 是飞轮派生视图（每轮 --write 重算），不是判据实现。
+    # 漏登记使它进入 impl_hash → 刷新飞轮就让 specimens「陈旧」→ 重跑 specimens 又
+    # 让飞轮/指针视图陈旧，形成派生链互踩环。自产派生视图必须全部排除出判定输入。
+    ".flywheel.json",
+    ".theory-lens.json",
+    ".history-timeline.json",
+    # R318：主动闭环状态与执行收据是脚本每次重算的派生产物，排除出 impl_hash。
+    ".active-cognition-loop.json",
+    ".execution-receipts.json",
+    # R319：抽象格是从 cognition_graph / mechanism-map / criteria-index / ACL 重算的派生件。
+    ".abstraction-lattice.json",
+    # R319 补充：量纲处置候选声明，由 dimension_reflow 从权威源重算。
+    ".dimension-reflow.json",
+    # R320：复发分析声明与 append-only 错误签名历史，由 recurrence_sop 从裁定载体重算。
+    ".recurrence-sop.json",
+    ".recurrence-history.json",
+    # R321/R322：新认知传递声明与性能量纲读数，由各自脚本从权威源重算的派生件。
+    ".cognitive-bootstrap.json",
+    ".perf-dimension.json",
+    # R361：cProfile 实测 receipt 是自产派生态（聚合读数），不参与 source_hash/impl_hash。
+    ".cognition-gate-profile.json",
+    # R362：infra 判据第二检索面派生视图（criteria-index 派生，不参与源哈希）。
+    ".infra-index.json",
+    # R366：L4 语义反馈图（growth-ledger 显式 borrowed_from 编号派生）。
+    ".loop-feedback.json",
+    # R366：多轮消融计划/结果是派生视图（action multiround_ablation_refresh 每轮重算），
+    # 漏出 SELF_OUTPUTS 会被算进 impl_hash → 每轮刷新它即作废 specimens（R360/R366两次实测）。
+    ".multiround-ablation.json",
+    # R323/R324：吸收深度审计（派生）与决策收束册（状态，含 guard_scope 派生读数）。
+    ".absorption-audit.json",
+    ".decision-closure.json",
+    ".deep-absorption.json",
+    # R326：知行对账清单 + 横跨母题挖掘清单，均由各自脚本从权威源重算的派生件。
+    ".say-do-alignment.json",
+    ".crosscut-mining.json",
     ".operator-candidates.json",
     ".veto-log.jsonl",
     # R286：裁定台账（.rulings.json）是治理产物（每轮可新增裁定，同 growth-ledger）；
@@ -120,6 +159,23 @@ SELF_OUTPUTS = frozenset((
     ".scale-waivers.json",
     ".obs-disposition.json",
     ".dep-observe.json",
+    # R332：控制论透镜（6 横跨轴→控制回路 6 要素，由 control_loop_lens.py --write 重算）
+    ".control-loop-lens.json",
+))
+
+# R322：gate 每次运行期**自身重写**的收据子集（不是整个 SELF_OUTPUTS）。
+# 与 SELF_OUTPUTS 的区别（量纲：谁在写、何时写）：
+#   - SELF_OUTPUTS = 所有"脚本 --write 重算的派生产物"（含 ast-op-sem / cognition-graph…）；
+#     它们由**各自的产生脚本**在源变化时重写，是 PORT 缓存应当感知的输入。
+#   - GATE_RUN_RECEIPTS = 只有 gate 主循环本次运行末尾/中途写的文件：
+#       .gate-verdict.json ← verdict.write()（gate 末尾）
+#       .port-state.json   ← port_audit.dynamic()（PORT 检查内部）
+# 这两个若进"消费 gate 结果的缓存键"就成自指循环：写完即陈旧 → 缓存永不命中
+# （R320 recurrence.self_hash 排除 verdict 的同一母规则，第 2 次复发）。
+# 设为独立常量供 port_audit 等引用，避免各自硬编码造成第二真相源。
+GATE_RUN_RECEIPTS = frozenset((
+    ".gate-verdict.json",
+    ".port-state.json",
 ))
 
 _SKIP_DIRS = frozenset(("__pycache__", ".rollback", "negatives", ".git", "dist"))
@@ -373,7 +429,11 @@ def write(status, at=None, **kw):
                            "status": prev.get("status"),
                            "at": prev.get("at"),
                            "n_warn": prev.get("n_warn"),
-                           "warns": prev["warns"]}
+                           # R350 幂等：同源重写 prev 就是自己——不再复制 warns 数组
+                           # （每次复制 5-7B/条 → 收据文件逐跑变大 → archive 载荷
+                           # 漂移 → 「净增长为正」数值两次不同 → IDEMPOTENT 判红）。
+                           # same=True 表示「同源，差集=0」，diff 无需读 warns。
+                           "same": True}
         elif prev.get("prev"):
             # 同源但自己无清单（旧格式）：继承更早那张，至少不失真。
             rec["prev"] = prev["prev"]
@@ -473,6 +533,12 @@ def diff(at=None, base_file=None):
         base_rec = rec.get("prev") or {}
         src_note = "prev"
     prev = base_rec.get("warns")
+    # R350：同源重写 prev 不复制 warns（same=True）——同源差集必为 0（幂等证据）。
+    if base_rec.get("same") and cur is not None:
+        return {"status": "OK", "n_cur": len(cur), "n_prev": len(cur),
+                "prev_at": base_rec.get("at"), "same_source": True,
+                "added": [], "gone": [], "changed": [],
+                "same_count_diff_set": False}
     if cur is None or prev is None:
         return {"status": "NO_LIST",
                 "why": "缺少警告清单（%s 只有计数或不存在）——逐条比对不可判，"

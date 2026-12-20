@@ -21,6 +21,7 @@ R156 的实测失败
 """
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
 MAP_REL = "archive/.mechanism-map.json"
@@ -74,8 +75,12 @@ def refresh_cells(root, d):
     return d
 
 
+@lru_cache(maxsize=8192)
 def _frags(t, kmin=2, kmax=4):
     """把一个 term 展开成 2–4 字片段（中文无空格查询的唯一可行底）。
+
+    R357 性能第一性：同一 term 的片段只依赖字符串本身，是纯函数——缓存结果，
+    不按调用者重复切 27340 次（cProfile 实测）。返回 tuple（不可变，缓存安全）。
 
     为什么不引分词器：本项目零第三方依赖（跨宿主搬运的成本必须为零），
     而 2–4 字滑窗在中文里已覆盖绝大多数机制名与术语。**代价是噪声**，
@@ -83,14 +88,14 @@ def _frags(t, kmin=2, kmax=4):
     """
     t = "".join(str(t).split())
     if len(t) <= kmin:
-        return [t] if t else []
+        return (t,) if t else ()
     # 短 term 也要切（"4 条原则" 按空白切出来的是「条原则」——整串在任何机制名里
     # 都不出现，但其中的「原则」是 MM-01 的判据词）。只保留整串会把这个词吃掉。
     out = {t}
     for k in range(kmin, min(kmax, len(t)) + 1):
         for i in range(len(t) - k + 1):
             out.add(t[i:i + k])
-    return sorted(out, key=len, reverse=True)
+    return tuple(sorted(out, key=len, reverse=True))
 
 
 def lookup(root, cell=None, text=None):
@@ -124,8 +129,10 @@ def lookup(root, cell=None, text=None):
                 continue
             best = 0
             for f in _frags(t):
-                if len(f) < 2:
-                    continue
+                # 片段已按长度降序：最长命中已确定后，后续更短片段不可能改进 best。
+                # 只取「最长命中片段」的计分语义不变，省掉了确定性的无效扫描。
+                if len(f) < 2 or len(f) <= best:
+                    break
                 if any(f in x or (len(x) >= 2 and x in f) for x in pool if x):
                     best = max(best, len(f))
             n += best
@@ -179,6 +186,63 @@ def fmt(hits):
         out.append("  可迁移：" + (tr.get("可迁移") or ""))
         out.append("  不可迁移：" + (tr.get("不可迁移") or ""))
     return "\n".join(out)
+
+
+def refresh_write(root):
+    """R329 派生值刷新写入口：把 members 重算的 derived cell 写回落盘，
+    并把 used_cells 里已落空的坐标跟随 derived 刷新（消除 stale/uncovered）。
+
+    为什么需要：cell 是派生值（禁手填），members 增长后 derived 变了但落盘没跟，
+    于是 audit 报 stale（落盘≠派生）而 covered 用 derived 值 → used_cells 的旧坐标
+    落空 → CAP-SUB(2) 报"无格坐标"。这是"派生层未跟源"的非实例根因，
+    修法是刷新派生值而非手工补格。
+    """
+    d, err = load(root)  # load 内已 refresh_cells，e["cell"] 现为 derived
+    if err:
+        return {"ok": False, "why": err}
+    changed = 0
+    for e in d.get("entries") or []:
+        cur = list(e.get("cell") or [])
+        stored = e.get("cell_stored")
+        if stored and list(stored) != cur:
+            changed += 1
+        e["cell"] = cur
+        e.pop("cell_stored", None)  # 刷新后落盘=派生，不再留漂移对照的旧值
+        # 注意：不写 cell_declared——那是 registry.py#set_declared_cell 的字段，
+        # 写它会构成 WO 字段重叠（真双源）。派生刷新只动 cell/used_cells。
+    # used_cells：落空坐标跟随 derived 刷新（按机制名对应的 family 的 derived cell）
+    cov = {tuple(e.get("cell") or []) for e in d.get("entries") or []}
+    used = d.get("used_cells") or {}
+    refreshed = []
+    for name, cell in list(used.items()):
+        if tuple(cell) in cov:
+            continue
+        # 优先按 family 名匹配（如 "CAP-SUB(2) 生成器派生" 去掉编号前后缀 →
+        # family "生成器派生"），priority 高于 solutions 扫描（后者会误命中别族）。
+        base = str(name).split(" ")[0]
+        mech_name = str(name).split(" ", 1)[1] if " " in str(name) else ""
+        target = None
+        # ① family 名匹配
+        for e in d.get("entries") or []:
+            if mech_name and str(e.get("family") or "") == mech_name:
+                target = list(e.get("cell") or [])
+                break
+        # ② 回退：solutions 里 mech 名（含 base）命中
+        if not target:
+            for e in d.get("entries") or []:
+                for s in e.get("solutions") or []:
+                    if base and base in str(s.get("mech") or ""):
+                        target = list(e.get("cell") or [])
+                        break
+                if target:
+                    break
+        if target and tuple(target) in cov:
+            used[name] = target
+            refreshed.append({"mech": name, "before": list(cell), "after": target})
+    d["used_cells"] = used
+    p = Path(root) / MAP_REL
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"ok": True, "changed": changed, "used_cells_refreshed": refreshed, "path": str(p)}
 
 
 def audit(root):
@@ -556,7 +620,12 @@ def _cli():
     ap.add_argument("--selftest-recheck", action="store_true", help="R217 recheck 自证")
     ap.add_argument("--audit", action="store_true")
     ap.add_argument("--claim-rate", action="store_true")
+    ap.add_argument("--write", action="store_true",
+                    help="R329 派生值刷新：把 derived cell 写回落盘并刷新 used_cells 落空坐标")
     a = ap.parse_args()
+    if a.write:
+        print(json.dumps(refresh_write(a.root), ensure_ascii=False, indent=1))
+        return
     if a.selftest_recheck:
         import sys as _sys
         _sys.exit(recheck_selftest())

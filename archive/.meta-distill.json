@@ -2,7 +2,7 @@
  "schema": 1,
  "role": "derived",
  "why": "元认知提炼：M 迁移律里反复出现的同构模式 → 覆盖对账 → 候选元认知",
- "n_m": 80,
+ "n_m": 89,
  "n_meta": 11,
  "domains": {
   "domains": {
@@ -13,9 +13,11 @@
    "x-2cf7ba0d:1": 12,
    "x-2b0d8f91:1": 52,
    "x-69342b47:1": 9,
-   "x-06dca756:1": 41,
+   "x-06dca756:1": 48,
    "x-8b8e93f0:1": 3,
-   "x-ef78d893:1": 2
+   "x-ef78d893:1": 2,
+   "cognition:1": 43,
+   "x-ecfbcfff:1": 1
   },
   "l2_laws": 6
  },
@@ -67,7 +69,7 @@
  ],
  "patterns": {
   "dup_source": {
-   "n": 11,
+   "n": 13,
    "cues": [
     "双源",
     "重复",
@@ -79,14 +81,6 @@
     "各 parse"
    ],
    "evidence": [
-    {
-     "id": "M-172",
-     "round": "R267"
-    },
-    {
-     "id": "M-175",
-     "round": "R270"
-    },
     {
      "id": "M-181",
      "round": "R275"
@@ -102,6 +96,14 @@
     {
      "id": "M-210",
      "round": "R306"
+    },
+    {
+     "id": "M-217",
+     "round": "R313"
+    },
+    {
+     "id": "M-218",
+     "round": "R314"
     }
    ],
    "covered_by_meta": true
@@ -141,7 +143,7 @@
    "covered_by_meta": true
   },
   "level": {
-   "n": 14,
+   "n": 19,
    "cues": [
     "层级",
     "归并",
@@ -152,34 +154,34 @@
    ],
    "evidence": [
     {
-     "id": "M-196",
-     "round": "R292"
-    },
-    {
-     "id": "M-204",
-     "round": "R300"
-    },
-    {
-     "id": "M-209",
-     "round": "R305"
-    },
-    {
-     "id": "M-213",
-     "round": "R309"
-    },
-    {
-     "id": "M-214",
-     "round": "R310"
-    },
-    {
      "id": "M-215",
      "round": "R311"
+    },
+    {
+     "id": "M-216",
+     "round": "R312"
+    },
+    {
+     "id": "M-217",
+     "round": "R313"
+    },
+    {
+     "id": "M-218",
+     "round": "R314"
+    },
+    {
+     "id": "M-219",
+     "round": "R315"
+    },
+    {
+     "id": "M-220",
+     "round": "R316"
     }
    ],
    "covered_by_meta": true
   },
   "carrier": {
-   "n": 21,
+   "n": 25,
    "cues": [
     "载体",
     "落点",
@@ -189,33 +191,33 @@
    ],
    "evidence": [
     {
-     "id": "M-188",
-     "round": "R284"
-    },
-    {
-     "id": "M-193",
-     "round": "R289"
-    },
-    {
-     "id": "M-194",
-     "round": "R290"
-    },
-    {
-     "id": "M-197",
-     "round": "R293"
-    },
-    {
      "id": "M-203",
      "round": "R299"
     },
     {
      "id": "M-207",
      "round": "R303"
+    },
+    {
+     "id": "M-217",
+     "round": "R313"
+    },
+    {
+     "id": "M-218",
+     "round": "R314"
+    },
+    {
+     "id": "M-220",
+     "round": "R316"
+    },
+    {
+     "id": "M-227",
+     "round": "R323"
     }
    ],
    "covered_by_meta": true
   }
  },
  "candidates": [],
- "src_hash": "48f463df94e3ad21"
+ "src_hash": "df157e45755a20ee"
 }

@@ -2,7 +2,7 @@
  "schema": 1,
  "role": "derived",
  "why": "联合审计：本仓×业界同构对照，落点可解析性+可失败判据",
- "n_rows": 6,
+ "n_rows": 16,
  "n_slogan": 0,
  "rows": [
   {
@@ -102,11 +102,206 @@
    ],
    "landing_ok": true,
    "has_criterion": false
+  },
+  {
+   "industry": "**游戏实践·多轮融合**（floating_mirror R103-R116 → practice-records M 系）",
+   "idea": "认知不是一次性灌入而是逐轮生成→归并→反哺；每轮递归抽查历史认知(M3)、未核验项入积压管道强制回收(M6)、核验上轮指引(M7)、周期自觉性自评(M8)；防原则通胀(AP4)",
+   "landing": "`scripts/multiround_ablation.py`：把认知债按层拆轮（机制族/算子/量子/来源），每轮容量≤10 防大规模冲突、跨轮单调、判别力回测(M3 真对账)、复判触发、方法轴 M1/M3/M6/M7/M8 齐备；`archive/.multiround-ablation.json`；元门禁 `cognition_gate.py#check_multiround_ablation`",
+   "landing_paths": [
+    {
+     "path": "scripts/multiround_ablation.py",
+     "exists": true
+    },
+    {
+     "path": "archive/.multiround-ablation.json",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": true
+  },
+  {
+   "industry": "**Conceptual bootstrapping**（Zhao/Lucas/Bramley, Nature Human Behaviour 2023）",
+   "idea": "牛顿\"standing on shoulders of giants\"的计算模型：cache-and-reuse（洞见缓存为原语复用）+ curriculum order（Construct 44.7% vs Deconstruct 22.6%，顺序承重）+ reprocessing（新概念库回头重看旧证据）",
+   "landing": "`scripts/cognitive_bootstrap.py`：新认知须声明 borrowed_from（复用链真对账）+ falsifier（反例强制）+ reverse_target（回头重看旧实践，锚点真存在）+ reflow_to（回流产生层）；逐轮 assembly_depth/domain_coverage 单调；`references/66-新认知传递闭环与站在巨人肩膀.md`",
+   "landing_paths": [
+    {
+     "path": "scripts/cognitive_bootstrap.py",
+     "exists": true
+    },
+    {
+     "path": "references/66-新认知传递闭环与站在巨人肩膀.md",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**Retrieval-Grounded FCA / Assembly Theory / Chain-structured knowledge**（可验证知识扩张 / 组装深度 / 先决条件链传递）",
+   "idea": "FCA 逐轮扩展+被拒蕴含须给反例+audit trail；assembly index=最短产生链（突破位于前人之上）；先决条件图逐代传信、内容由具体转抽象",
+   "landing": "同上模块的 falsifier（假复用判红=FCA 反例）、assembly_depth（点线面跃迁量纲）、abstract_ratio 跨轮单调（内容转抽象）；`references/66-新认知传递闭环与站在巨人肩膀.md` §一",
+   "landing_paths": [
+    {
+     "path": "references/66-新认知传递闭环与站在巨人肩膀.md",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**深度吸收推进**（R325，将上述机理从\"引用/审计\"推到 L3/L4 可失败判据）",
+   "idea": "报缺口≠补缺口：承重浅吸收须真落地，且敢于尝试须配回滚安全网（犯错可回滚）；逐级蕴涵不跳级、判别力自证防改锚点作弊",
+   "landing": "`scripts/deep_absorption.py`：D1 detect→D2 savepoint→D3 land→D4 verify→D5 commit/rollback；三判据 check_curriculum_order（先建构后解构）/ check_garden_path（补正回头重审）/ check_prerequisite（依赖DAG）真落地；savepoint/rollback 三向对账实测；`references/70-深度吸收推进机制与可回滚试错.md`",
+   "landing_paths": [
+    {
+     "path": "scripts/deep_absorption.py",
+     "exists": true
+    },
+    {
+     "path": "references/70-深度吸收推进机制与可回滚试错.md",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": true
+  },
+  {
+   "industry": "**知行合一对账**（R326，吸收史回溯：声明态 say↔执行态 do 双向校验）",
+   "idea": "说和做的一致性：四个碎片（absorption L0-L5 / active_loop 收据 / docnum 读数 / scope R6）共有的 say-do 对账母题升抽象层；任一声明须有执行证据、任一执行须有声明登记；锚点合法性元判据防「改串刷绿」",
+   "landing": "`scripts/say_do_alignment.py`：四类失配 SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK × 双向对账 × 源锚点真对账（L3 须 criteria-index 登记 / L4 须 gate 真 check_* 且守该 claim）；吸收史实测锁定 counterexample_required 锚点错配→归位真判据→L3→L5 闭环；`references/71-知行合一对账：声明与执行的双向校验.md`",
+   "landing_paths": [
+    {
+     "path": "scripts/say_do_alignment.py",
+     "exists": true
+    },
+    {
+     "path": "references/71-知行合一对账：声明与执行的双向校验.md",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**横跨母题挖掘**（R326 补充，点成线的跃迁节点寻找）",
+   "idea": "校验已知横跨母题 ≠ 主动挖掘横跨母题：从全量判据机械发现\"对账方向同构却散在多族、缺横跨抽象\"的碎片簇，gap 簇回流跃迁节点候选；词表只是对账方向维度保守代理，判定靠结构（跨族/scope交叉）",
+   "landing": "`scripts/crosscut_miner.py`：X1 发现（say×do 方向签名）×X2 收敛（跨≥2族+support≥2）×X3 判定（scope 交叉覆盖→covered/gap）×X4 回流（gap 进 active_cognition_loop MINE）；实测 143 判据→14 条 say-do 判据跨 7 族已被横跨覆盖。<!-- @quote R326 -->`references/72-横跨母题挖掘：跃迁节点寻找.md`",
+   "landing_paths": [
+    {
+     "path": "scripts/crosscut_miner.py",
+     "exists": true
+    },
+    {
+     "path": "references/72-横跨母题挖掘：跃迁节点寻找.md",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**LSP/MCP 协议解耦**（R328 第9轮，多编辑器兼容辨析吸收）",
+   "idea": "M 能力 × N 编辑器＝M×N 适配爆炸 → 协议层解耦成 M+N：能力只写一次（L3 server），编辑器只需实现 client。信息同步（install_hosts）与定义域控制是**正交**维度，前者治版本漂移、后者治冲突；定义域重叠本身不是缺陷，缺的是重叠时的仲裁规则",
+   "landing": "已有载体经\"识别为吸收\"而非新建：`scripts/mcp_server.py`（stdio/NDJSON，8 工具＝协议层）、`archive/.host-capability.json`（能力声明＝negotiation）、`scripts/install_hosts.py`（artifact_hash 对账＝sync）；本仓 S6 禁 toolPrefix（逐字同源）＝故意保留重叠，靠单一真相源+对账仲裁",
+   "landing_paths": [
+    {
+     "path": "scripts/mcp_server.py",
+     "exists": true
+    },
+    {
+     "path": "archive/.host-capability.json",
+     "exists": true
+    },
+    {
+     "path": "scripts/install_hosts.py",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": false
+  },
+  {
+   "industry": "**Adversarial Review**（arXiv:2608.18167，R328 吸收）",
+   "idea": "三角色（coder/reviewer/critic），critic 专审 reviewer 的意见而非代码；分歧须结构化归类并绑定证据。反直觉实测：三 agent 结构化分歧 > 五 agent 堆人头；false-consensus 的修复门槛极低（一句\"分歧须归类并引用证据\"）",
+   "landing": "落点 `scripts/cognition_gate.py` `scripts/say_do_alignment.py`； 吸收其**判据形态**而非多 agent 实现（红线：LLM 只做提案器）：`check_mech_attribution` 归因四要素 + `check_say_do_alignment` 源锚点真对账已承载\"每条意见绑定证据锚点\"；新增\"审评审意见自身\"一层由 `check_mech_attribution` 守。过度编辑负例邻接\"修复器幂等\"",
+   "landing_paths": [
+    {
+     "path": "scripts/cognition_gate.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/say_do_alignment.py",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": true
+  },
+  {
+   "industry": "**工程控制论**（钱学森《Engineering Cybernetics》1954，R331 用户深度吸收回流）",
+   "idea": "用不可靠元件组成可靠系统：核心是**反馈控制**（输出回灌纠偏）+ **闭环稳定性**（避免自激振荡）+ **冗余容错**（不可靠元件组成可靠系统）；黑箱/传递函数（输入输出映射）；误差度量（稳态误差）",
+   "landing": "落点 `scripts/absorption_audit.py` `scripts/control_loop_lens.py` `scripts/say_do_alignment.py` `scripts/active_cognition_loop.py` `archive/.control-loop-lens.json`； R332 深度把握：新增 observability（可观性→presence_consume 轴）/ controllability（可控性→trigger_dispose 轴）/ control_loop_closure（6 要素串成回路→control_loop_lens）三承重子机理；control_loop_lens 把 6 条横跨轴串成一条控制回路（观测/比较/控制/反馈/射程/增益约束），判据 check_control_loop_lens。五子机理各锚定真实载体/判据：`feedback_loop`→`say_do_alignment`(声明↔执行双向对账)+`active_cognition_loop`(执行收据回流)；`loop_stability`→R330 拓扑完整性 `_topo_complete_errors`+`_src_hash` 循环破除（改源→派生旧→再派生的涟漪链=自激振荡）；`fault_tolerance`→selftest负例/fail-closed；`black_box_transfer`→`_src_hash`/`artifact_hash`；`steady_state_error`→n_err 收敛",
+   "landing_paths": [
+    {
+     "path": "scripts/absorption_audit.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/control_loop_lens.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/say_do_alignment.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/active_cognition_loop.py",
+     "exists": true
+    },
+    {
+     "path": "archive/.control-loop-lens.json",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": true
+  },
+  {
+   "industry": "**软件架构思想**（Parnas 1972 信息隐藏 / Clean Architecture / ISO/IEC 42010，R331 用户深度吸收回流）",
+   "idea": "关注点分离（引擎/状态/目标三层分离，载荷/引擎/状态/知识四层）；单一真相源（唯一写入口）；高内聚低耦合（机制族/细胞格/族内语义复核，R356 去数值上限）；依赖单向（无反向边，Parnas 分层架构）",
+   "landing": "落点 `scripts/cognition_gate.py` `scripts/family_split.py` `scripts/paths.py` `scripts/skill_gen.py`； 四子机理锚定真实判据：`separation_of_concerns`→`check_scope_split`(作用域分档)+`paths.py`；`single_source_of_truth`→`check_skill_distribution`(两侧哈希对账)+`registry.py`；`module_cohesion`→`check_family_split`(混格/拆分复核候选)+`mechanism-map`（R356：`check_family_cap` 仅观测族规模，不再判上限）；`dependency_direction`→`check_scope_split`(作用域归属)；此前 `references/30-三条非法反向边软件域.md` 只有散文提及零判据",
+   "landing_paths": [
+    {
+     "path": "scripts/cognition_gate.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/family_split.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/paths.py",
+     "exists": true
+    },
+    {
+     "path": "scripts/skill_gen.py",
+     "exists": true
+    },
+    {
+     "path": "references/30-三条非法反向边软件域.md",
+     "exists": true
+    }
+   ],
+   "landing_ok": true,
+   "has_criterion": true
   }
  ],
  "boundary": [
+  "| **Adversarial Review**（arXiv:2608.18167，R328 吸收） | 三角色（coder/reviewer/critic），critic 专审 reviewer 的意见而非代码；分歧须结构化归类并绑定证据。反直觉实测：三 agent 结构化分歧 > 五 agent 堆人头；false-consensus 的修复门槛极低（一句\"分歧须归类并引用证据\"） | 落点 `scripts/cognition_gate.py` `scripts/say_do_alignment.py`； 吸收其**判据形态**而非多 agent 实现（红线：LLM 只做提案器）：`check_mech_attribution` 归因四要素 + `check_say_do_alignment` 源锚点真对账已承载\"每条意见绑定证据锚点\"；新增\"审评审意见自身\"一层由 `check_mech_attribution` 守。过度编辑负例邻接\"修复器幂等\" | 承重 `check_say_do_alignment`（ANCHOR_WEAK＝评审意见锚点非真判据不得作为修改依据，L3/L4 真接入）；不吸收：LLM 判定/多 agent 编排/4.5x token 常态（见下方不吸收表） |",
   "**不吸收的（诚实边界）**：不引入 LLM/embedding/梯度学习——判据须可复算、可证伪；LLM 只能做"
  ],
- "n_boundary": 1,
- "src_hash": "3712cfedd79d23f4"
+ "n_boundary": 2,
+ "src_hash": "e242368a904ef878"
 }

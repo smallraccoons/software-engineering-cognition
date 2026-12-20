@@ -4262,3 +4262,1272 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 **C-277（R311）**：①派生链追赶路径确认——R310 落账推进链锚后门禁 FAIL 7 项（派生清单陈旧），逐生成器迭代低效（7→2→2），最终 rescan.py --auto（R290 级联自动重扫：跑门禁→抓「陈旧」类错误→R291 自动推导报错短语→脚本映射→跑该脚本 --write→再判）2 轮收敛，实证依赖拓扑隐含在收敛迭代里、不由人记顺序；教训入账：应先找全 12 个带陈旧判据的生成器再找批量驱动，而非逐个猜。②包络判据错位属观测级登记：门禁不消费包络状态，PASS 不受影响；32 件 .workbuddy/** 状态残留（cognition-gaps.json、hook 状态、memory/ 等）为工具有意保护，登记观测不硬删——防误删活状态优先于包络数字归零。③诚实边界：npm registry 对外发布是外部动作（publish.sh 需 GH_TOKEN/NPM_TOKEN），须用户点头；0.1.12 产物已建成且审计全 PASS（zip 232 文件／tgz 247 文件、audit_tarball A1-A4、build_plugin --check 逐字节一致），发布与否由用户定，不预先宣称已发布。
 
 **R-285（R311）**：回流产生层——①宿主清理固化「备份→分批删→验证」流程（本轮实证：≤10 件/批、每批验证、失败即停；第一批漏备 2 件被核验环节抓出并补备，规则自纠生效）；②extras 对账以工具自身口径为默认姿势（install_hosts --verify --json 的 extras 列表＋--dry-run 的 prune 候选），区分工具可清／工具保护／手工垃圾三类，不用裸 rglob 比较；③派生链批量驱动固化为 rescan --auto 唯一入口——「逐生成器猜顺序」的教训回流为机制（R290 已存在，本轮是首次全量实证其替代人工记顺序）；④npm 发布决策点显式登记（外部动作须用户点头），不混入自动收口序列。
+
+
+## R312 认知登记（判据载体对齐域 · 跨盘符体检位 fail-closed + 开发根/发布链三载体分离）
+
+**N-297（R312）**：无新增判据/实体（如实记无）。本轮为审视推进：修既有体检位的载体错配，不建新判据。
+
+**M-216（R312）**：归并认知——「uninitialized 报错」「发布包 hash 漂移」「体检位跨盘符 ValueError」三者在 R311-R312 反复出现，同属一个母题：判据按 ENG 扫、却按 STATE/别的根解析相对路径与状态，ENG≠STATE 即断。同族消费者（hook_adapter/harvest/gap_probe/spiral_run）已用 paths.state_root() 归一，本轮把遗漏的 harden_probe 归并入同一机制（引擎资产相对 ENG 解析），不新造规则。
+
+**D-204（R312）**：缺陷载体＝harden_probe.scan_file 两处 os.path.relpath(path, root) 把状态根当相对基准，而扫描对象在 ENG/scripts（引擎资产），基准与对象不同盘即抛 ValueError；门禁 try/except 降级为 WARN「不可执行，未判≠无泄漏」，使实例泄漏体检位静默空转（射程为空判通过，R162 同族）。证据＝hp.check(D 盘状态根) 从 C 盘镜像复现 `ValueError: path is on mount 'C:', start on mount 'D:'`；新基准 relpath(cfile, C:/eng)=scripts/harden_probe.py；gate 跨盘态 OC 由 WARN 转正常（H1=0/H2=0/undecided=4/扫 123 脚本）。修复＝两处基准 root→ENG，加 docstring 固化「引擎资产相对引擎根解析」。层＝L2 判据载体对齐（M6 fail-closed + R245/R251 ENG≠STATE 双源 straggler）。
+
+**C-278（R312）**：①消融「gate 报状态根未初始化是缺陷」的误判——bootstrap.status()/paths.gov_books() 判定链查证：本 workspace 是安装镜像（无 init 标记+无治理台账），真正状态根在 D:/pythonWorkSpace/software-engineering-cognition（initialized，L=A=R311/JR=215），钩子「本项目=未接入」与 uninitialized 同义，属设计预期；照字面 bootstrap 建状态即造假达标。②厘清开发根/发布链三载体：开发根=源仓（产生层，含 init+台账）；WorkBuddy workspace=安装镜像（.install-receipt 指回源，无状态）；npm 发布插件=dist/npm-plugin/... 的 python/ 子目录，由 pack.payload()→build_plugin.py 派生，DSH 以 file: 依赖装入 desktop/r217-isolated。③修复在产生层，三处派生产物经正规链同步，不手改发布包源码。
+
+**R-286（R312）**：回流产生层——①改产生层 scripts/harden_probe.py（非派生产物手改）；②同一样本双向自证：旧基准 ValueError、新基准正常、gate 跨盘态转正常、源仓本地零回归；③派生链正规重建：negderived 127 判据/302 红形态→specimens 回归全命中→topology 970 节点/923 边；④npm 链 build_plugin 重建 python/（232 文件逐字节一致、私存零泄漏）+ --check PASS + selftest 9/9 + tarball A1-A4 PASS，新 tgz 含 R312 标记；⑤诚实边界：npm registry 对外 publish 与 DSH remove/add 重装（desktop hash=旧570d76、r217-isolated 另一 hash=75f301，两副本仍陈旧）属外部/运行时动作，须用户点头，本轮不擅执行、不宣称已发布/已生效。
+
+
+## R313 认知登记（第一性推进域 · DSH 执行载体新鲜度纳入判据射程）
+
+**N-298（R313）**：新增判据 check_npm_install_freshness（NPM 体检位）——判据量＝「DSH 实际执行载体（node_modules/@coco_water/dsh-plugin/python/ 判据脚本）字节 == pack.payload 现行载荷」。补齐认知插件三载体同步声明里唯一未被门禁覆盖的执行载体。
+
+**M-217（R313）**：归并认知——本轮缺口与 R310 uninitialized 误判、R311 发布包 hash 漂移、R312 跨盘符体检位同属 R245/R251「判据的载体与解析基准不同源、射程不等于全集」母题的新形态：DS 判据只验 skill 投影、不验 node_modules 执行副本，属作用域射程漏报（射程外静默通过）。归入既有 ENG/STATE 双源 + 判据四层射程维机制，不新造规则。
+
+**D-205（R313）**：缺陷载体＝check_skill_distribution 只验 skill 投影（_dsh_install_target 解析到 deepseek-harness/.agents/skills），全仓无脚本校验 npm 已装副本；DSH 工具实际执行 node_modules 副本（mcp_server.py 的 ENGINE_ROOT=__file__.parent.parent 指向副本自身），副本为 file: 静态实体拷贝（fsutil 实测非重分析点），改开发根/投影均不自动流入。证据＝同步 skill 投影后 gate PASS 而两 profile 副本仍 0.1.11/旧字节/R312 标记=0（门禁全绿漏检）；README R297 记 DSH 会话调用认知工具 114 次（在用）。修复＝新增 NPM 体检位，逐字节比对 180 个判据本体文件（scripts/*.py+SKILL.md+references/*.md，排除状态/投影 json）；stale→EXIT=1 fail-closed，未部署→SKIP 不计通过。层＝L2 判据射程补全（判据四层·射程维 + M6 fail-closed）。
+
+**C-279（R313）**：①纠正两个误判并如实登记——撤回「复用 skill 投影能自动让 npm 最新」（file: 副本是静态拷贝，不成立）、撤回「把自动化选型做成四选一抛回用户」（用户一直在开发，一直最新是刚需，答案须用认知插件自身判据推出而非产品权衡菜单）。②第一性命题确立：凡 DSH 执行判据的载体，其新鲜度必须被门禁观测，否则「gate 绿=全部同步」是假信号。③实现 NPM 体检位：改产生层 cognition_gate.py（+check_npm_install_freshness + 主流程调用 + 修 Path.home()→peers.home() 使 PORT home 依赖合规）；criteria-index 登记（cell=CRITERION×ALIGN、MM-13 双表征互证族）；mechanism-map MM-13 members +1。④诚实边界：只补「可见」，不擅自做「自动最新」（配置指向开发根 / junction 均牺牲可移植性，属需授权的设计取舍，已出报告 .workbuddy/DSH插件更新机制架构审视报告.md，未落地）。
+
+**R-287（R313）**：回流产生层——①改产生层源码（非派生产物手改），criteria-index/mechanism-map 属人裁真相源按正规登记；②双向同一样本自证：PASS 基线两 profile mismatch=0，注入 stale 字节→准确抓出 scripts/harden_probe.py 并报 EXIT=1，还原后恢复；③派生链正规重建：negderived 128 判据/307 红形态→specimens 回归 26/26 全命中→rescan --auto 3 轮收敛 stale=0→self_health --write；④四载体同步 artifact 36415511（dist npm 包 build_plugin --check 232 文件逐字节一致、两 profile remove+add 重装副本含新判据、DS 投影与 WB 镜像 install_hosts --apply）；⑤元门禁 specimens 实跑 26/26 + "试过"证据对齐本版；⑥门禁 FAIL(18)→PASS(0 err/22 warn)，warnings 22→22 无净增负债。
+
+**N-299（R314）**：无新增判据（如实记无）。本轮为既有判据 check_npm_install_freshness 的形态升级（R313 体检位从『只验副本』扩为『按实际执行入口判形态』），判据身份与 cell=CRITERION×ALIGN 不变。
+
+**M-218（R314）**：归并认知——『验了不被执行的载体』与 R312 跨盘符体检位、R313 漏检 npm 副本同属 R245/R251『判据载体与缺陷物理量错配』母题的新形态：R313 把物理量固定在 node_modules 副本，但 cordis 的 script 配置可让 profile 直连创作源、副本不被执行，继续验副本＝验空气。归入既有 ENG/STATE 双源＋判据四层射程维机制，不新造规则；并按 R178『恒真判据不得进退出码』把入口直连态的字节比对换成可判红的入口有效性断言。
+
+**D-206（R314）**：缺陷载体＝check_npm_install_freshness（R313）把判据物理量固定为『node_modules 副本字节==pack.payload』，隐含假设『所有 profile 都走默认入口』；但 cordis 的 script 配置（index.ts#resolveScriptSpec 支持绝对路径、bridge.ts 透传 process.env）可让 profile 直接 spawn 创作源 mcp_server.py，此时 __file__.parent.parent 指向创作源、副本不被执行，继续验副本＝验不被执行的载体（R245/R251 载体错配复发）。证据＝写入 desktop 的 cordis.patch.yml script=D 盘创作源后，判据仍把该 profile 当副本态逐字节比对、且在副本 stale 时误报——验了不参与执行的对象。修复＝判据升级为入口形态感知：读 cordis.patch.yml 的 script 配置，入口直连态验 script 在位+引擎根判据本体齐全（不做恒真字节比对，R178），回退副本态保留逐字节比对，入口无效/残缺 ERROR fail-closed；双向自证注入 NOPE.py 被抓出、还原通过。层＝L2 判据载体对齐（判据四层射程维 + R245/R251 双源 + M6 fail-closed + R178 恒真判据）。
+
+**C-280（R314）**：①把上一轮抛回用户的『自动最新方案要不要做』未知拆成 4 条可判定约束（在场性剥离/可移植性/判据-缺陷对齐/射程=全集），用第一性（认知判据体系）与世界知识（12-factor 配置外置、MCP env/script 惯例）联合审计，自行收敛出方案，落可追溯文档 .workbuddy/DSH一直最新-约束拆分与联合审计.md——不再把可自主决策当选择题抛回，人做守夜人而非效率阻碍者。②收敛方案＝配置化入口＋判据升级＋副本降级为分发快照：desktop 配 script 直连创作源（改认知即时生效、免重装），r217-isolated 故意不配、保留副本态作『分发态自包含』活体测试；判据按实际入口判形态，两态并存。③诚实边界：入口直连态字节比对恒真，判据改验可判红的入口有效性；本机 DSH 仍依赖创作根存在（在场依赖从『每次重装』降为『配置一次』），不宣称零依赖。④守夜点仅两类：npm registry publish（外部不可逆）、DSH 进程重启（8 进程涉及用户会话）——人守的是不可撤回的外部门，不是替我做技术选择题。
+
+**R-288（R314）**：回流产生层——①改产生层 cognition_gate.py（check_npm_install_freshness 形态升级 + 新增 _dsh_entry_script 解析函数，非派生产物手改）；②双向同一样本自证：基线 desktop 判入口直连通过/r217 副本态 stale 判红，注入坏入口 NOPE.py→准确抓出 desktop 入口无效（errors 1→2）且断言注入生效，还原恢复；③派生链正规重建：negderived --scan 306 红形态（src_hash e400c64c）→specimens 回归全命中→正确 --scan 后红形态清单 stale=0（发现 rescan.py 用 --write 调 negderived.py 不生效的既有空转缺陷，手工正确 --scan 收敛，记为观测）；④四载体同步：dist 包 build_plugin 重建（232 文件 --check PASS、判据 hash bc62a416=开发根）、r217 副本从 dist files 白名单恢复至最新字节（pnpm --force 曾清空 node_modules，已完整恢复 246 文件+sec-mcp shim）、DS 投影与 WB 镜像 install_hosts --apply in-sync（artifact 10a96354）；⑤门禁 FAIL(4)→PASS(0 err/22 warn)，warnings 22→22 无净增；⑥22 WARN 全为观测级/人决策项（MA 族归属、阈值依据、RUL-021 过期裁定、FAMILY_CAP 降级取舍等），按不造假达标口径如实报数不伪造清零。
+
+## R314 认知登记（DSH 执行载体入口形态感知 + 人判断未知的约束拆分收敛）
+
+> 补登记标题：R314 五类条目（N-299/M-218/D-206/C-280/R-288）已在前文追加；上一轮漏写本标题行，致权威账本 latest_titles 口径（^#{2,3} R<n>）读到 L=313、gap_probe 报 G1_LEDGER_LAG。本行补齐标题形态口径，非新增轮次、非重复入账。
+
+**R-289（R314）**：补正回流产生层——①本轮补写 ## R314 标题行（此前五类条目在前、标题在后，致 latest_titles L 停在 R313、gap_probe 连放 G1）；标题补齐后 R-288（R314）条目仍落在 R313 块内、R314 块空，四步闭环体检位据此报『R314 无补正回流 R 条』——本条即为该块的回流登记，非重复计入 R314 五类。②回流动作：release 全部 15 个悬挂 token（含 R313 遗留 7+多取 N-300+本轮 7）、state.json round 投影 R313→R314、DS 投影 dsh_skill_adapter 重装（artifact b87f5857）、三宿主 install_hosts --apply in-sync、rescan --auto 4 轮收敛 stale=0。③双向自证：补标题前 gap_probe G1=1（L=313/_open=314），补后 gaps=0（L=314）；gate FAIL(9)→PASS(0 err)。④诚实边界：desktop 副本 hash 5fc2aa84 为入口直连态下的分发快照、不被执行，不冒险 pnpm 刷新；余 WARN 为观测级/人决策项。
+
+**R-290（R314）**：写入口结构守卫（系统级根因修复，R137→G1→R314 第 3 次同族提级）——缺陷载体＝ledger_append 写入口不保证『条目所属轮次在账本有行首 ## R<m> 标题且标题在条目之前』；证据＝R137 段落分隔缺失、G1 漏写 ## R314 致 L=313 连放缺口、R314 标题补在条目后致四步闭环块切分误报『R314 无 R 条』（R-288 落 R313 块），三次同构、逐实例补标题未根除。修复＝ledger_append 新增 ensure_round_heading 写前守卫（行首条目头 **X-n（Rm） 所属轮次缺 ## Rm 标题则自动补，幂等、audit/JR 形态不误伤），接入号码校验后/落盘前（补的标题不喂 check_numbers 避免跳号误判，链锚按最终字节算）。层＝L2 写入口 fail-closed + 在场性剥离 + 派生/创作分离 + 射程全集。自证＝纯函数 7 项（正例补/幂等不补/本批自带/audit 不误伤/JR 不误伤/引用不命中/双向缺→补→再写不重复）+ 边界 3 项（R 类条目头命中/带前缀引用不命中/旧格式不命中）；本条真实写入验证幂等（R314 标题已在，round_headings_added 应为空）。
+
+## R315 认知登记（生命周期新陈代谢 + npm 发布 + 派生链循环证伪）
+
+> 本轮：①第一性受控实验证伪『rescan↔install_hosts 循环』（稳定态 5 次验证 artifact 恒定/stale=0）；②npm registry publish @coco_water/dsh-plugin@0.1.12（token 已在环境）；③生命周期停滞收敛（容量台账 R312→R314）；④余 WARN 按不造假达标如实报数，可机械收敛的收敛、需人裁的拆成最小决策包。
+
+**N-301（R315）**：无新增判据（如实记无）。本轮为既有治理机制的运行与证伪：受控实验证伪 rescan 循环、执行 npm publish、容量台账按轮运行（budget_governor --auto 推进 R312→R314）。判据体系无新增，R238 期限律/R303 用户待办/obs_disposition 等生命周期机制已在册且完整。
+
+**M-219（R315）**：归并认知——用户『生命周期停滞/声称处理超三天都要处理、确保新陈代谢』经全量取证后归并入既有 R238 欠账期限律：治理机制本身完整（waived 须 owner+due+action 逾期判红、closed 须 evidence 核验、obs 不占告警通道、user-actions 有 due、容量台账按轮、error_traverse waived 逾期判红），真正停滞的只有『容量台账控制器未按轮运行』一项（R312→R314 已收敛）。其余为观测级报数（R238 明定 obs 不占告警通道，9 条 obs 无 due 是设计预期非停滞）或期限未到（due 2027-03-31）。不新造『新鲜度体检位』（已有 check_cognition_ledger L2 + R238 + obs_disposition，重复造轮子违反既有归并）。元认知增量：『处理』≠『消除』——需人裁项的处理＝拆成最小决策包降低判断成本，非伪造完成，符合创作留人。
+
+**D-207（R315）**：缺陷载体＝容量治理控制器 budget_governor 未按轮运行，台账停在 round=R312 而当前 R314（差 2 轮），check_capacity_governance 报 WARN『容量治理台账落后当前轮 2 轮——控制器未按轮运行』，属生命周期活动停滞（治理动作声称在册但实际停摆 2 轮）。证据＝gate WARN #11『容量治理台账落后当前轮 2 轮（台账 R312/当前 R314）』；last ledger 记录 ts=2026-12-17T19:53:32 round=312。修复＝执行 budget_governor --auto（非 dry，dry 经源码确认 if dry:return False 不写）推进台账到 round=314，acts=0 无副作用、verdict=MEASURED；复验 ledger 尾条 round=314/ts=2026-12-18T00:31:57。层＝L0 治理动作新鲜度（R228 事件序判据：台账轮号 vs 当前轮，非墙钟；R238 欠账期限律的运行侧）。澄清＝上一轮记忆『budget_governor --auto --dry 实际写入』经源码 append_ledger 核实为误记（dry 明确 return False），本轮更正。
+
+**C-281（R315）**：①用户指令三条逐条落地：rescan 循环证伪（受控实验 apply→rescan 两轮 stale=0、3 轮稳定性压测 artifact 恒定 2e698d98、共 5 次验证——上一轮报告的循环是写入序列中途 apply 与 rescan 交替的观测时序假象，非结构自激；dist 包 1 处 harvest-queue.json 漂移已 build_plugin 重建消除 --check PASS）；②npm publish：token 确认在环境（NPM_TOKEN npm_Om… + npmrc _authToken，whoami=coco_water），本地 0.1.12>线上 0.1.11，dist 重建后 publish 成功 @coco_water/dsh-plugin@0.1.12（247 文件/1.4MB，npmjs latest）；③生命周期停滞：全量取证后确认治理机制完整、真停滞仅容量台账 1 项已收敛，余 WARN 为观测级/期限未到，按不造假达标如实报数。②用户『人做守夜人不是效率阻碍者』在发布动作上体现为：token 已在环境即自主执行，不抛回确认；需人裁项（UA-01/02/03/05，due 2027-03-31）不代裁，如实保留。
+
+**R-291（R315）**：回流产生层——①本轮未改任何 scripts/*.py 判据本体（无产生层代码变更），故无 impl_hash 变化、无需 negderived/specimens 重扫；②运行侧动作回流：budget_governor --auto 写 scripts/.budget-ledger.jsonl（round 314，append-only 正规写入器）、npm publish 发布 dist 包（外部不可逆动作，用户已授权 token 在环境）；③dist 包 build_plugin 重建（消除 harvest-queue.json 漂移，--check PASS 232 文件）后发布；④台账 R315 五类+JR 走正规 alloc_round/ledger_append；⑤门禁 FAIL 前态为 WARN #11（非 ERROR），收敛后 WARN 数应 23→22（#11 消除）；⑥诚实边界：未改 rescan.py/install_hosts.py 机制（循环证伪无循环可消）、未伪造 WARN 清零、未代裁 owner=user 待办。
+
+## R316 认知登记（多轮认知消融制度化：机制+元机制+游戏实践联合审计吸收）
+
+**N-302（R316）**：新增判据 check_multiround_ablation（R316，cell=CRITERION×JUDGE，归 MM-13 双表征互证族）。判据量对齐缺陷量：缺陷=一次性大规模消融引发认知冲突+元门禁恒真自证；判据=分层×容量(每轮≤10)×跨轮单调×判别力回测(M3真对账)×复判触发×方法轴(M1/M3/M6/M7/M8)。新增脚本 scripts/multiround_ablation.py（机制，10项selftest含单调破坏/超容量/删承重/M7指引断裂/M3对账造假负例注入）+ 协议文档 references/60 + 吸收表行 references/58 第7行。
+
+**M-220（R316）**：归并认知——用户『多轮联合审计未制度化』诉求归并入两条既有母题，不新造：①『单轮消融不审过程』是 R277 cognition_ablation 的射程缺口（它量承重、不审多轮融合过程），归入判据四层射程维；②『游戏实践多轮融合只在文档协议、无脚本载体/元门禁/换人可复现』=在场依赖三缺（声明载体/元门禁/换人复现），归入在场性剥离律。游戏实践（practice-records 改编自 floating_mirror R103-R116）的 M1/M3/M6/M7/M8 与 AP4 作为**跨域同构**吸收进 references/58 第7行（joint_audit 落点可解析、n_slogan=0），方法轴映射进 multiround_ablation 的计划字段。不新造『第五套消融理论』——机制是既有消融+在场性剥离+判据射程的组合形态。
+
+**D-208（R316）**：缺陷载体＝认知消融与联合审计长期停留在单轮/临时动作：cognition_ablation(R277)一次平行开关量承重、joint_audit 单轮落点解析、JR 三问每轮手写散文；游戏实践多轮融合（M系）只在文档协议、无机制载体。证据＝在场性剥离三问全缺（无专门声明载体/无元门禁审过程/换人不可复现）；首版 multiround_ablation 的 M3/M7 字段用文本自填（自己填自己作业），真对账当场判红（2 err：R5/R6 指引断裂）——证明原形态若不自证即恒真摆设。修复＝机制脚本（分层逐轮+容量≤10+单调+回测+复判+方法轴）+元机制体检位（10项selftest含真对账负例）；首版自填被真对账抓出后改为真实派生（prev_remaining取上轮真实值、feedforward命中实算、同层分片正确指向），修正后正例0误报、6负例全抓。层＝L2 过程机制制度化（在场性剥离+判据四层射程+元门禁非恒真）。
+
+**C-282（R316）**：①按第一性把用户模糊诉求（『多轮联合审计没制度化』『多轮认知消融避免大规模冲突』『游戏实践多轮融合吸收』）拆成可判定约束：在场性剥离三问、判据量对齐缺陷量、派生/创作分离（机制产计划不执行消融）、fail-closed（判别力退化判红）、射程=全集（4层结构债全覆盖）、幂等。②关键辨析——现有 cognition_ablation 是单轮静态开关，不是多轮；游戏实践 M系原只是文档协议，不是机制；两者都缺元门禁。③真对账纠偏：首版 M3/M7 用文本自填=恒真摆设，被真对账判红后改真实派生，同层分片 feedforward 曾误判断裂也已修正。④诚实边界：承重判据标 repair_only 补来源不删（不造假达标）；机制只产计划、执行消融属创作留人+走台账。
+
+**R-292（R316）**：回流产生层——①改产生层：新增 scripts/multiround_ablation.py、改 cognition_gate.py（+check_multiround_ablation 函数与主流程调用）、改 archive/.criteria-index.json（+1判据，n=129）、改 archive/.mechanism-map.json（MM-13 +1成员）、新增 references/60、改 references/58（吸收表第7行）——全部为产生层，无派生产物手改。②双向自证：10项selftest（6负例注入全抓）+ 真对账首版自填被判红→改真实派生→正例0误报；joint_audit 新行落点可解析(n_slogan=0)；红形态登记 check_multiround_ablation 3个fail-closed点。③派生链正规重建：negderived --scan 309红形态(src_hash 06697c3c)→specimens 回归全命中→rescan --auto 3轮 stale=0。④四载体同步：dist build_plugin 重建234文件 --check PASS→r217副本白名单刷新248文件(gate hash一致、新脚本在位)→DS投影重装(artifact 4ac4cff6)→install_hosts三宿主in-sync。⑤诚实边界：未执行实际消融（产计划不执行，属创作留人）。
+
+**C-284（R316）**：publish 补注（append-only，追加于 R 五类之后）——版本真源 SKILL.md frontmatter 0.1.12→0.1.13（产生层手改，钩子确认非派生）；dist package.json 同步 0.1.13；build_plugin 重建 cognition-plugin-0.1.13.zip（234文件 --check PASS）；r217 副本补 package.json（files 白名单不含该安装元数据、pnpm --force 曾致缺失，属 file: 安装形态恢复）+ SKILL.md 0.1.13 + gate hash 一致；DS投影/三宿主 artifact 8945fe1d；npm publish 返回 +@coco_water/dsh-plugin@0.1.13（249文件/4.7MB，whoami=coco_water）。诚实边界：publish 回执成功但 npm view 此刻仍显示 0.1.12——registry 传播延迟（publish 提示 may take a few minutes），如实标注非发布失败。前次用错已释放 token 写 C-283 被判据正确 REJECTED（未污染账本），C-283 号已释放。
+
+@
+## R317 认知前置审计：全射程检索与指令辩证执行内化（2026-12-18）
+
+**N-303（R317）**：新增机制 cognitive_preflight.py——把两条"提醒级"规则（历史检索全射程 / 指令辩证执行）内化为协议落盘＋真对账＋元门禁；13 项 selftest（11 负例）判别力全过；协议 src_hash e759de1b。
+**M-221（R317）**：manifest check_cognitive_preflight 接入 cognition_gate 主流程，判据入 criteria-index（n=129→130）、归 MM-13 双表征互证族（members 12→13）；判据量对齐缺陷量（否定断言射程 / 指令闭环），非恒真。
+**D-209（R317）**：缺陷载体＝两条规则长期停留在对话提醒/用户级记忆：在场依赖三问全缺（无声明载体/无元门禁/换人不可复现）。证据＝实测 conversation_search 传早日期两次 HTTP 400、无参返回近七天窗（2026-12-11→18），证明"用它覆盖全射程"按字面不可能；local Grep 证 harvest-queue 已有"全射程检索"提醒但无机制载体。修复＝机制脚本（RECALL 三源覆盖＋否定断言全射程守卫 / INTAKE 闭环五要素＋矛盾四步真对账＋delta＋gap 分级）＋元门禁（13 项 selftest 含 11 负例），首版 0 误报、负例全抓。层＝L2 过程机制制度化（在场性剥离＋判据四层射程＋元门禁非恒真）。
+**C-285（R317）**：契约 check_cognitive_preflight 消费 cognitive_preflight.check + selftest；mech_role=member（修正首版误填 JUDGE，MA 判据合法值只有 member/infra，已纳入 MM-13 收录）。
+**R-293（R317）**：裁定——两条指令方向保留，变化只在"载体/触发边界"：全射程由本地 transcript＋内部资料＋本地文件三源承担，conversation_search 仅作旁证；确认只在 impact=high 且不可自主消解时触发（X17）。无阻塞式请人确认的明显差距。
+@
+
+## R318 认知登记（写入器自动补标题）
+
+**N-304（R318）** 新增 scripts/active_cognition_loop.py：白名单机械动作实跑、输出哈希前后对账、执行收据回流状态互知视图；矛盾/饥饿/gate_gap/ablation 四触发下按 MECHANISM/META_MECHANISM/MOTHER_RULE 分层提炼 key 节点。指回 M-26 三层验证、R316 多轮计划无收据、R317 声明合规边界。E2。
+
+**M-222（R318）** 归并 R198「执行层补齐」、M-26「执行/消费/治理三层验证」、R284「矛盾/饥饿驱动」、R316「多轮融合过程化」、R317「声明+真对账+判别力回测」为母题：**机制生效＝执行收据×状态回流×治理收敛；主动挖掘＝触发×出口×分层 key**。key 节点须 support≥3 且 basis 非空，无出口候选不进权威层（吸收游戏 AP4 防通胀）。原位置＝growth-ledger M-26/R198、growth-ledger R284、references/60、references/61。E2。
+
+**D-210（R318）** 消融「机制产计划即闭环」。缺陷载体＝R316 多轮计划与 R317 声明载体只产计划/声明，无执行收据，状态间互知靠人转述；判据测的是过程合规，实际测不到 EXECUTE 是否真跑。证据＝gate cached FAIL 刷新后 9 项含 DS/NPM stale 与 MET 不可执行；cognition_metabolism.py 原第 98 行 str+list 相加 TypeError 有 traceback；active_cognition_loop 首跑 specimens 超 300s 暴露半途无收据。修复＝拆机械执行/创作裁定两层，补白名单执行、逐动作收据、当前输出哈希消费；删族/重启宿主留人走 D 账。层＝L2。E2。
+
+**C-286（R318）** 修正 cognition_metabolism.py#mine 字段类型假设：存量 consumes/consuming 既有 list 又有 str，原直接相加触发 TypeError；新增 _as_list 归一，str 保留为单消费者（不拆字符）。判据量＝体检位可执行且 hungry 不因类型错位误报。指回 R318 D-210 证据段。E2。
+
+**R-294（R318）** 失败回流：用户指出「留人」被误用为省掉执行层的挡箭牌；回流到产生层为 X19 拆机械执行/创作裁定两层、X20 主动挖掘触发×出口合取、active_cognition_loop 协议加 borrowed_loops 防重造门禁。产生层落点＝scripts/active_cognition_loop.py#protocol/validate、cognition_gate.py#check_active_cognition_loop、references/62。同一样本复验＝selftest 7 负例注入全被抓出；待最终 gate/ACL check 复验。E2。
+
+## R319 认知登记（写入器自动补标题）
+
+**N-305（R319）** 新增 scripts/abstraction_lattice.py：把 cognition_graph 的 5 类既有边映射为 6 类关系量纲，节点声明 view/level/granularity/dimension 四元组；key 须割点/介数拓扑承重×support≥3×basis；LOOP 须含 FEEDBACK 回边，跨粒度边须 bridge；抽象饥饿/量纲缺口/伪 LOOP 三触发接入主动闭环。指回 R282 点线面、R318 执行收据。E2。
+
+**M-223（R319）** 归并 R282「点→线→面」、R318「support≥3 key 判据」、M-222「机制生效＝执行收据×状态回流×治理收敛」、references/36 容量轮转 SOP、references/52 四段 loop 为母题：**SOP/LOOP 的抽象度＝关系量纲×对象粒度×层次商×拓扑主次；主次量纲是割点/介数，不是出现次数**。原位置＝growth-ledger R282/M-222、references/36/52、cognition_graph.py。E2。
+
+**D-211（R319）** 消融「拓扑统计全绿即完成抽象提炼」。缺陷载体＝cognition_graph 41 节点/756 边只统计中心度，边未升为关系量纲；references/36/52/62 停在步骤名与脚本名；上一轮 key 仅 support≥3，无法区分基数与拓扑承重。证据＝实测 build 200 节点/557 边，量纲仅 CONTAIN/EQUIV/FEEDBACK 三类，DEPEND/ORDER/RECONCILE 无可复算来源（2 WARN）；19 个无前向边孤岛分量。修复＝补抽象接口与四控制维度，量纲缺口登记 WARN+饥饿触发，不伪造边；主次改用割点/有界介数；伪 LOOP 判红。层＝L2。回流＝AL 元门禁+selftest 8 负例+参考 63 协议；删族/改阈值仍留人。E2。
+
+**C-287（R319）** 修正抽象化中的两处量纲错配：①selftest 原用单节点自环测「跨粒度 bridge」，源层与目标层相同，负例恒不触发（测试自身量纲错配）；补建不同层节点后判红生效。②实测关系量纲仅覆盖 3/6，不把缺失补造成边，改为 hunger.missing_relations WARN + 主动提炼触发。判据量＝负例真被抓出、缺口如实上报。E2。
+
+**R-295（R319）** 失败回流：用户指出「抽象节点/流程的 SOP 与 LOOP 提炼不深、层次性主次性与粒度量纲缺失」；回流到产生层为 X21 四步登记、abstraction_lattice 四控制维度、gate#check_abstraction_lattice 元门禁、references/63 协议、ACL 三触发与 borrowed_loops 防重造。产生层落点＝scripts/abstraction_lattice.py、cognition_gate.py、active_cognition_loop.py#protocol。同一样本复验＝selftest 8 负例全抓、AL check 0 err/2 WARN、量纲缺口如实保留；待最终 gate 复验。E2。
+
+**N-306（R319）** 新增 scripts/dimension_reflow.py：量纲缺口处置 SOP 六步（detect/locate/construct/verify/reflow/reverse）+ 元 SOP 四步（反例定位/接口升级/重放收束/认知回流）；从 growth-ledger 轮次锚派生 ORDER 315 边、criteria-index#consumes 派生 DEPEND 101 边、MM-13 成员派生 RECONCILE 13 边；产出边候选声明交 AL 单一写入器合并，附三项反向优化落点真对账。E2。
+
+**M-224（R319）** 归并 R282 点线面、R319 抽象格四控制维度、用户「只暴露不解决」纠正、M-222 执行收据母题为母规则：**处置闭环＝缺口定位到权威源×SOP 六步×元 SOP 四步×反向优化落点真对账；WARN 挂起不等于处置**。新认知反向优化旧实践须改产生层接口（DEPEND 提取口径、台账粒度归位、ROUND 层次商），不是逐实例补边。原位置＝R319 D-211、references/63-64、dimension_reflow.py。E2。
+
+**D-212（R319）** 消融「量纲缺口报 WARN+触发器即闭环」。缺陷载体＝R319 初版 abstraction_lattice 把 ORDER/DEPEND/RECONCILE 缺口只写入 hunger WARN，无处置 SOP、无元 SOP、无反向优化与回流；AL check 仍 0 err。证据＝用户原文「属于分析但没解决问题……机制和处置以及回流均缺失」；实测 ledger 有 195 个 R 标题/405 条带轮号锚、criteria consumes 58 条、MM-13 有 13 成员，证明缺口是提取器未接源而非不可解。修复＝dimension_reflow 六步 SOP+元 SOP 四步，派生 429→827 条带证据边，AL 合并后三类量纲 WARN 消失；粒度错配新暴露后按 M2 归位并重放。层＝L2。回流＝gate#check_dimension_reflow + references/64 + X22；创作裁定（造族/改阈值）仍留人。E2。
+
+**C-288（R319）** 两处产生层修正：①新增 lattice_refresh 动作时 mine() 硬编码 support 字典 KeyError，改为 support 并入 ACTION_SPECS 且 selftest 断言（新增动作不再逐实例补丁）；③DEPEND 提取器原按判据 id 正则仅命中 1 边，真实 consumes 为 H-id/references N/路径/列表字面量四形态，按 ast.literal_eval+形态路由后派生 101 边；台账条目原标 INSTANCE 致具象/抽象比 18.84，归位 MECHANISM 并加 ROUND 层次商后 WARN 消失。判据量＝提取口径覆盖真实形态、负例被抓出。E2。
+
+**R-296（R319）** 失败回流：用户指出「暴露问题不等于解决问题、问题规模大就从最小问题做、实践中认知」。回流到产生层为 X22 登记、dimension_reflow 六步 SOP+元 SOP 四步、gate#check_dimension_reflow 元门禁、references/64、ACL dimension_reset 动作与三类反向优化落点真对账。产生层落点＝scripts/dimension_reflow.py、abstraction_lattice.py#validate、cognition_gate.py。同一样本复验＝DR 5 负例全抓、AL 9 负例全抓、ORDER/DEPEND/RECONCILE 从 0/1/13 到 315/101/13；待最终 gate 复验。E2。
+
+## R320 认知登记（写入器自动补标题）
+
+**N-307（R320）** 新增 scripts/recurrence_sop.py + archive/.recurrence-history.json：append-only 错误签名历史（补 verdict.write 只归档 warns 不归档 errs 的接口缺口），跨 src 复发≥2 判红；每条复发附六步分析 SOP（detect/classify/institution/producer/guarantee/reverse）+ 四步元 SOP；abstraction_lattice 增遍历补齐（格坐标作 CELL 一等节点、ablation 决策从 MRA 递归补 basis、FEEDBACK 端点计为关联）。指回 M-26 三层验证、X23/X24、R318/R319。E2。
+
+**M-225（R320）** 归并 X22「暴露≠处置」、R319 抽象格孤岛只报数、R302 error_traverse 只分类、R51 evolution_signal 只标记、M-224「处置闭环＝定位权威源×SOP×元SOP×反向优化」为母规则：**复发处置闭环＝跨轮签名检出×六步分析到产生层×保障出口(EXIT=1判据或在册disposition)×元SOP改接口；只扫描/只报数/只waive挂账均不闭环**。可归位支必须归零判红，真空缺支只报数不造族。原位置＝growth-ledger M-224、references/63-64、scripts/dimension_reflow.py。E2。
+
+**D-213（R320）** 消融「错误分类/孤岛报数即闭环」。缺陷载体＝verdict.py#write 只把上张收据压成 prev 且仅留 warns，errs 签名从不归档，导致复发跨轮检不出（实测读 prev.errs=0）；abstraction_lattice 把 15 个孤岛全判为格空缺观测，其中 7 判据有格坐标、7 决策 basis 空、1 FEEDBACK 端点误判，均为可归位未接源；error_traverse/evolution_signal 只扫描挂账。证据＝8 份历史裁定 JSON 实测 14 项复发签名跨 r318/r319；抽象格 --write 前后孤岛 15→1；复发机制首跑检出 14 项、其中 3 项无保障出口被判红。修复＝补 append-only 签名历史载体 + 六步分析链 + 保障出口对账 + 格坐标/决策/FEEDBACK 三类归位。层＝L2。回流＝gate#check_recurrence_sop + check_abstraction_lattice + references/65 + X23/X24；造族/重装宿主留人。E2。
+
+**C-289（R320）** 产生层修正四处：①verdict.write 接口只留 warns → 独立 append-only 错误签名历史载体（recurrence_sop#append_history），复发不再依赖 Temp；②复发签名带 PORT/PKA 前缀 → 按根因而非症状前缀归一化归类，_KNOWN 锚点指向真实存在的 check_cell_gap_queue/check_self_health/check_self_outputs，不伪造判据名；③abstraction_lattice 决策 basis 空 → resolve_decision 递归到 MRA 轮次/contradictions.md，有界深度 5 且 unresolved 判红；FEEDBACK 端点原被排除出 related → 计为已关联；④recurrence_sop._src_hash 原含 .gate-verdict.json（gate 每跑必改）形成"重算→gate→陈旧"循环，移除该依赖，稳定性基准只取 append-only 的 HIST/DISPO/IDX。判据量＝复发真检出且负例被抓出、孤岛按可归位/真空缺分流、派生链无循环。E2。
+
+**R-297（R320）** 失败回流：用户指出「补齐要遍历递归收集材料」「重复错误要有分析SOP保障机制元机制」。回流到产生层为 X23（可归位孤岛必须归位，真空缺才报数）、X24（复发必附分析链与出口）、recurrence_sop 机制+元门禁+协议 references/65、abstraction_lattice 遍历补齐、append-only 签名历史接口。产生层落点＝scripts/recurrence_sop.py、abstraction_lattice.py#build/resolve_decision、cognition_gate.py#check_recurrence_sop。同一样本复验＝AL selftest 12 负例全抓、RS selftest 6 负例全抓、孤岛 15→1、复发 14 项全附出口；待最终 gate 复验。E2。
+
+## R322 认知登记（写入器自动补标题）
+
+**N-308（R322）** 新增两条机制+判据：① `scripts/cognitive_bootstrap.py`（新认知传递闭环，"站在巨人肩膀"从提醒到机制——borrowed_from 复用链真对账×falsifier 反例强制×reverse_target 回头重看旧实践×reflow_to 回流产生层×逐轮 assembly_depth/domain_coverage 点线面跃迁读数，六步SOP+四步元SOP，世界知识锚点 conceptual bootstrapping(Nature Human Behaviour 2023)/FCA反例强制/assembly theory）；② `scripts/perf_dimension.py`（性能量纲：共享AST函数索引+缓存键作用域两量纲，防R277/R320母规则复发）。两模块各6负例selftest全过，判据 check_cognitive_bootstrap/check_perf_dimension 经 registry 唯一入口登记并归 MM-19（12成员不超限）。指回 M-26 三层验证、R277/R320 母规则、references/66-67。E2。
+
+**M-226（R322）**：迁移/推广律——「同一母规则第 2 次复发即升抽象层」在 R322 得到第二次实证：R277 提炼的『结构不变量只算一次』母规则，在 ast_op_sem._find_fn 上以 134×全树 walk（1133 万次/40s）复发；R320 提炼的『自产收据不入消费它的缓存键』母规则，在 port_audit._derived_sig 上以 gate 写 verdict→缓存永不命中（10 个 gate 子进程/32s）复发。处置形态不是逐处 lru_cache，而是推广为共享接口（astindex.fndefs）+ 权威子集（verdict.GATE_RUN_RECEIPTS）+ 元门禁（perf_dimension）。母题＝M1 量错位 + 在场性剥离 + 复发升抽象层（M-224）。E2。
+
+**C-290（R322）**：矛盾登记三条——X25（站在巨人肩膀要复用 vs 造前查重防重造：同一复用义务的前后两段，归状态轴错位，裁定=造前查重保留+造后 M/N 强制四类声明）；X26（逐处优化让重扫快 vs 母规则复发升抽象层：归口径漂移，裁定=共享接口+精确缓存键+元门禁，绝对耗时不作判据）；X27（抽象格贯彻各领域 vs 真空缺只报数不造族：归域混用，裁定=传递量纲复用到抽象格既有6类关系与assembly读数，不造族）。四条归因均在四类枚举内，真对账 X25/X26/X27 在 contradictions.md 实存，CPF 认出 27 号。
+
+**R-298（R322）**：①性能修复回流产生层：ast_op_sem._find_fn 改走 astindex.fndefs 共享索引（逐字等价：产物字段差=[]、src_hash 不变，单次 4.30s→1.84s），port_audit._derived_sig 排除 verdict.GATE_RUN_RECEIPTS（双向对账：自写收据变→dsig 不变、真派生变→dsig 变）；②两条修复各配元门禁（perf_dimension selftest 6 项）与协议文档 references/67；③新认知传递协议写回 references/66 + 吸收表 references/58 第 8/9 行；④取号纪律：一次取 round+N/M/D/C/R/JR 七号，误取 N-309 已释放；⑤派生链正规顺序教训复现：negderived 参数是 --scan 非 --write，specimens --run 497s。
+
+**D-214（R322）**：①**缺陷载体**＝`ast_op_sem._find_fn` 逐调用 `ast.walk` 全树（134 判据×全树=1133 万次）+ `port_audit._derived_sig` 把 gate 自写 .gate-verdict.json/.port-state.json 纳入缓存键；②判据测的是"派生链能否重扫"，实际测的是"逐调用重复做功 + 自产收据让缓存永不命中"，缺陷量＝做功基数×缓存键作用域（不是墙钟秒数）；③**证据载体**＝cProfile 实测 118.6s/2.07 亿调用、ast.walk 1133 万次=40s、port 10 个子进程=32s，修复后逐字等价与双向对账实测；④**修复**＝共享函数索引接口 astindex.fndefs + verdict.GATE_RUN_RECEIPTS 精确子集 + perf_dimension 元门禁，两条母规则复发均升抽象层；⑤**层**＝L2 机制接口与缓存键作用域（非实例补丁）。消融＝删 astindex.fndefs 挂载则 _find_fn 回到逐调用 walk、删 GATE_RUN_RECEIPTS 排除则缓存自指复发，perf_dimension 负例即时判红。
+
+**声明补正·N-308（R322）**：append-only 声明后补（BM2 接口，与 Xn-E/JR-E 同构），补齐原条目漏填的传递字段。
+- borrowed_from: N-304, N-305, M-161, R277
+- falsifier: 若 borrowed_from 引用在权威源不存在、或 perf 量纲负例未被抓出，则本认知不成立
+- reverse_target: scripts/cognitive_bootstrap.py, scripts/perf_dimension.py, references/58-算子归纳与业界同构吸收.md
+- reflow_to: criteria-index(check_cognitive_bootstrap/check_perf_dimension) + MM-19 + gate 元门禁
+
+**声明补正·M-226（R322）**：append-only 声明后补，补齐母规则升抽象层认知的传递字段。
+- borrowed_from: M-224, M-26, X26, R320
+- falsifier: 若逐调用 walk / 自指缓存键在 perf_dimension 负例中未被抓出，则本认知不成立
+- reverse_target: scripts/astindex.py, scripts/verdict.py, references/67-性能量纲与母规则复发守卫.md
+- reflow_to: D-214 四要素 + R-298 回流 + perf_dimension 元门禁
+@
+
+## R323 认知登记（写入器自动补标题）
+
+**N-310（R323）** 新增两条机制+判据：① `scripts/absorption_audit.py`（吸收深度审计——世界知识子机理独立定级L0-L5：引用→声明→载体→判据→元门禁→回流，逐级蕴涵不跳级；承重机理目标L3+、背景机理L1-2按承重性分级反吸收通胀；分级SOP A1-A5；审计5类世界知识/20子机理，承重7项4达标3浅吸收、collaborative KB五段明示未落地）；② `scripts/decision_closure.py`（决策收束六要素C1-C6：默认安全行为fail-safe×可复算判定×核查点×升级触发×收束态，人只核查不决策；派生guard_scope_evidence 24样本/19判据/0未声明）。各6负例selftest全过，判据经registry登记归MM-20治理收束探针族。指回 references/58吸收表、obs_disposition五态、R324守夜人定位。E2。
+- borrowed_from: N-308, N-305, M-226, X28, X29
+- falsifier: 若吸收跳级/引用冒充吸收/待决缺默认行为未被判红，则本机制不成立
+- reverse_target: scripts/absorption_audit.py, scripts/decision_closure.py, references/68-吸收深度分级与审计.md, references/69-决策收束人只核查不决策.md
+- reflow_to: criteria-index(check_absorption_audit/check_decision_closure) + MM-20 + gate元门禁 + decision_closure待决册
+@
+
+**M-227（R323）**：迁移/推广律——「吸收深度分级」与「决策收束」同根：都是把「有声明无收束」的场依赖变成可判定的量纲。吸收侧：引用≠吸收，须按承重性分级（承重L3+/背景L1-2）并逐级蕴涵，L5回流才算闭环——这是判据四层射程维在"知识吸收"域的投影。决策侧：「须请示」≠处置，须给默认安全行为+可复算判定+核查点，人从决策者退为核查者——这是在场性剥离律在"待决事项"域的投影。母题＝M1量错位 + M-224在场依赖 + AP4防通胀。E2。
+- borrowed_from: M-226, M-224, M-26, X28, X29
+- falsifier: 若「引用冒充吸收」或「请示式挂起」在各自selftest负例中未被抓出，则本认知不成立
+- reverse_target: references/68-吸收深度分级与审计.md, references/69-决策收束人只核查不决策.md, scripts/absorption_audit.py
+- reflow_to: D-215四要素 + R-299回流 + ABS/DC两元门禁
+@
+
+**C-291（R323）**：矛盾登记两条——X28（引用了世界知识 vs 真吸收落地：归状态轴错位；裁定=六级深度量纲L0-L5+子机理独立定级+承重分级+分级SOP A1-A5，承重7项4达标3浅吸收如实登记、collaborative KB五段明示未落地）；X29（影响面大须请示 vs 要收束人只核查：归口径漂移；裁定=决策收束六要素C1-C6+默认安全行为+核查点，specimens收束为保持全量+判别力回测证据+人只核查）。四条归因在四类枚举内，真对账CPF认29号。
+@
+
+**R-299（R323）**：①吸收审计回流：5类世界知识20子机理审计结论写入 `archive/.absorption-audit.json`，三项承重浅吸收（curriculum_order/garden_pathing/prerequisite_graph）经 decision_closure 收束为"维持承重+登记缺口"（不降级掩盖）；②决策收束回流：4项待决全resolved、specimens默认保持全量+guard_scope证据（24样本/19判据/0未声明），人只核查证据；③协议文档 references/68-69；④判据入MM-20、store/writer登记、SELF_OUTPUTS补两派生件；⑤本轮N/M条目四类声明字段首次写全（吸取R322漏填教训，机制自证0err）；⑥CPF登记本轮RECALL/INTAKE声明。
+@
+
+**D-215（R323）**：①**缺陷载体**＝absorption只有"落点文件存在"判定（joint_audit）把L0引用当L3判据，掩盖curriculum_order/garden_pathing/prerequisite_graph浅吸收；同时"须请示"把specimens决策挂起、无默认行为/核查点；②判据测的是"吸收表落点存在/须请示合规"，实际测的是"引用了就算吸收/挂起就算处置"，缺陷量＝吸收深度被引用名录掩盖+决策被伪阻断；③**证据载体**＝absorption_audit实测5类20子机理承重4/7达标、3项浅吸收，decision_closure实测4待决全可收束、specimens guard_scope 24样本/19判据；④**修复**＝六级深度量纲+分级SOP A1-A5 + 决策收束六要素C1-C6，均升抽象层非实例补丁；⑤**层**＝L2机制量纲与治理收束接口。消融＝删L0-L5判级则引用冒充吸收复现、删C2默认行为判红则请示式伪阻断复现。
+@
+
+## R324 认知登记（写入器自动补标题）
+
+**N-311（R324）**：深度吸收推进机制——承重浅吸收缺口不得停在L2审计/收束态，必须D1-D5真落地(L2→L3/L4)并配savepoint/rollback试错安全网；判据量对齐缺陷量（测缺口是否真落地，不测是否登记）。
+- borrowed_from: N-310, M-227, X22, X28, X30
+- falsifier: 若只改锚点不改判据却报缺口消失、或rollback非幂等、或三判据负例未被抓出，则本机制不成立
+- reverse_target: scripts/absorption_audit.py, scripts/decision_closure.py, references/68-吸收深度分级与审计.md
+- reflow_to: criteria-index(三判据) + MM-20 + references/70 + X30
+
+**M-228（R324）**：元机制——「暴露缺口≠解决缺口」升抽象层：吸收域的缺陷不靠逐条补判据，而建D1-D5推进器（det→savepoint→land→verify→commit/rollback），承重缺口从真源侦测、逐级落地、判别力自证防改锚点作弊；试错可回滚故敢于尝试。
+- borrowed_from: M-227, M-26, X30, X22, X30
+- falsifier: 若只登记缺口不落地却称已处置、或land跳过savepoint/verify直接报缺口消失，则本元机制不成立
+- reverse_target: scripts/deep_absorption.py, scripts/cognition_gate.py, references/70
+- reflow_to: D-216四要素 + R-300回流 + deep_absorption元门禁
+
+**D-216（R324）**：①**缺陷载体**＝R323 absorption_audit只报三项承重浅吸收、R324 decision_closure只收束为「维持承重+登记缺口」，均停在承认缺口，缺口 eternal-pending（X22暴露≠处置在吸收域复发）；②判据测的是「审计WARN/收束resolved」，实际测的是「缺口是否真落地」，缺陷量＝承重机理停在L2无执行器+无回滚网；③**证据载体**＝实测三判据推进前判据=False/gate=False、shallow_gaps=3，推进后判据=True/gate=True、承重4/4+2/2、shallow_gaps=0；rollback三向对账（注入断链判红→回滚判绿→hash幂等）；④**修复**＝deep_absorption D1-D5推进+三真判据+savepoint/rollback，升抽象层非逐条补；⑤**层**＝L2吸收落地执行接口与L1试错安全网。消融＝删D4判别力自证则改锚点作弊复现、删savepoint/rollback则「敢于尝试」因怕犯错挂起复现。
+
+## R325 认知登记（写入器自动补标题）
+
+**C-292（R325）**：X30——'审计报了/收束了缺口'（状态轴：已登记已收束）与'缺口必须真落地且可回滚试错'（状态轴：已落地L3/L4）冲突，归因＝状态轴错位（把已登记当已落地；audit WARN 与 closure resolved 都不改变实际深度）。处置＝deep_absorption D1-D5 真推进 + savepoint/rollback，三项 shallow_gaps 归零、判据真落地。
+
+**R-300（R325）**：三项承重浅吸收（curriculum_order/garden_pathing/prerequisite_graph）由 L2 真推进到 L3/L4：三判据登记 criteria-index + gate 各自接入，absorption_audit 承重 4/4、2/2 达标、shallow_gaps=0；rollback 三向对账（注入断链判红→回滚判绿→hash 幂等）；savepoint=archive/.rollback/deep-absorption-20261218-143142。回流＝新认知回头改写 R323 缺口判定（reprocessing 实例，references/66 R325 补正块）。
+
+## R326 认知登记（写入器自动补标题）
+
+**N-312（R326）** 新增 scripts/say_do_alignment.py（知行合一对账元机制）：把散在四个碎片判据（absorption_audit L0-L5 / active_cognition_loop 执行收据 / docnum 读数回源 / scope_check R6）里的 say↔do 对账母题升为横跨抽象层——四类失配 SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK × 双向对账（say→do 须执行证据、do→say 须声明或显式豁免）× 源锚点合法性元判据（L3 须 criteria-index 真登记、L4 须 gate 真 check_* 且真守该 claim，防改串刷绿）；SOP S1-S6 + Loop 回流 + 元 SOP M1-M4。按 R154 判别式（对任意认知声明成立、不含具体标识）归为机制非实例。13 项 selftest 全过（含真注入负例：gate 未接入/文案锚点/判据不守该claim/说高于做/锚点造假/声明无执行/元SOP缺步/无豁免裁定）。判据 check_say_do_alignment 经 registry 唯一入口登记、归 MM-20（7成员不超限）。指回 M-227 吸收深度分级、M-224 处置闭环、rulings.py:60 防恒真母规则、X28 反向失配。E2。
+- borrowed_from: M-227, M-224, rulings.py#防恒真, absorption_audit#六级量纲, active_cognition_loop#decision_ref
+- falsifier: 若四类失配可失败条件被绕过、锚点合法性只审产出不审源、只扫 say→do 不扫 do→say、或改锚点无 do 侧 gate/index 真接入仍判绿，则本机制不成立
+- reverse_target: scripts/absorption_audit.py, scripts/active_cognition_loop.py, scripts/docnum.py, scripts/scope_check.py
+- reflow_to: cognition_gate.py#check_say_do_alignment, criteria-index, references/71, archive/.say-do-alignment.json
+
+**M-229（R326）** 归并「知行合一」为母规则：任一认知声明 c（吸收级/文档读数/射程声明/裁定）须有对应执行证据 e（gate 真接入×criteria-index 真登记×负例真跑×收据），反之任一执行须有声明登记或显式豁免；这是继「结构↔内容」之后补的第三个对账方向「声明↔执行」，三者正交不可互相冒充。四个既有碎片各守单对象正确 ≠ 整体有统一守卫（M-87/M-88 双源同族在 say-do 域复发）。锚点合法性是元判据：必须三条件合取（check_* 名 ∧ gate 主流程真接入 ∧ 真守该 claim），改 selftest 文案或挂错判据名刷绿即判红——故「补齐」只能是接真判据/真登记。吸收史 say-do 失配与 X28「引用冒充吸收」反向：X28 是 say 高于 do（引用冒充），本轮 counterexample_required 是 say 低于 do（做到位却报 L3），根因锚点写成 selftest 文案而非判据名。原位置＝references/71、say_do_alignment.py、rulings.py:60、X31/X32。E2。
+- borrowed_from: M-227, M-228, M-87, X28, rulings.py#allowed人写防恒真
+- falsifier: 若 say-do 双向对账被简化为单向、锚点合法性退化为审产出而非审源、或「声明↔执行」与「结构↔内容」被当成同一对账方向，则本母规则不成立
+- reverse_target: references/58-算子归纳与业界同构吸收.md, scripts/absorption_audit.py, references/44-SKILL载荷下沉存档.md
+- reflow_to: references/71, scripts/say_do_alignment.py, cognition_gate.py#check_say_do_alignment
+
+**D-217（R326）** ①缺陷载体＝认知插件无横跨 say↔do 的对账元机制：四个碎片（absorption/active_loop/docnum/scope_R6）各守单对象，缺统一双向校验与锚点判据，用户指正「知行合一不足」；且 absorption_audit 对 counterexample_required 实测 L3 未闭环，而 do 侧机制真做了（check_cognitive_bootstrap 在 gate 真接入 + falsifier 判红 + 负例真跑），say 报低于 do。②判据测的是 absorption 审计结论/文档声明，实际测不到「声明与执行是否对账」：缺陷量＝say-do 失配长期不被发现 + 弱锚点把已吸收机理误报为浅吸收。③证据载体＝三源取证确认历史无横跨机制（transcript 全射程仅本轮出现；grep 仅四碎片；rulings.py:60 防恒真母规则）；实测对账 20 单元锁定 counterexample_required 唯一 ANCHOR_WEAK，其余 19 单元 say-do 一致。④修复＝升抽象层建 say_do_alignment 四类失配×双向对账×源锚点合法性元判据+SOP/Loop/元SOP；把 counterexample_required 的 L4 锚点从 selftest 文案「无反例被抓」归位真判据名 check_cognitive_bootstrap——三向真对账证明非改串刷绿（真锚点放行/文案锚点判红/do侧判据真在index+gate双接入），重跑后 L3→L5、closed_loop=True、吸收审计 err0/warn0、四失配归零。⑤层＝L2 跨对象对账元机制 + L1 源锚点合法性元判据。消融＝删源锚点审产出则 counterexample_required 根因漏检、删双向射程则 do→say 未登记漏报、删元判据则改串刷绿复现。回流＝check_say_do_alignment + X31/X32 + references/71；创作裁定留人部分（5条创作裁定）如实 WARN 不冒充闭环。E2。
+
+**C-293（R326）**：矛盾登记两条——X31（「四个碎片各有 say-do 对账」vs「跨认知对象须统一双向对账元机制」：归域混用；裁定＝按 R154 判别式升抽象层建 say_do_alignment 四类失配×双向×源锚点元判据+SOP/Loop，非四处打补丁防双实现漂移）；X32（「counterexample_required 实测 L3 未闭环」vs「反例强制真在 gate 接入且负例真跑」：归状态轴错位——锚点文案搜索轴当判据接入轴；裁定＝锚点归位真判据名，三向真对账证明非改串刷绿，L3→L5 闭环）。两条归因在四类枚举内（域混用/状态轴错位），真对账 CPF 认 31/32 号，CPF 0err/0warn。
+
+**R-301（R326）**：①知行对账回流产生层：say_do_alignment 20 对账单元四类失配归零（SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK 全 0），counterexample_required 锚点归位后 absorption_audit L3→L5、承重 4/4+1/1+1/1+2/2 全达标、err0/warn0（未闭环 WARN 消失）；②锚点归位配 savepoint=archive/.rollback/saydo-fix-20261218-150711，三向对账（真锚点放行/文案锚点判红/do侧真接入）证明非造假；③协议文档 references/71 + 66 R326 补正块（append-only）+ 吸收表 references/58 第10行；④判据 check_say_do_alignment 经 registry 唯一入口登记归 MM-20、store/writer 登记、SELF_OUTPUTS 补 .say-do-alignment.json；⑤X31/X32 矛盾登记 + CPF RECALL/INTAKE 声明（修正一次 impact 误判 high→medium，保留原值留痕，CPF 0err/0warn）；⑥取号 N-312/M-229/D-217/C-293/R-301/JR-229/round-327，N/M 四类声明字段写全。守夜点：5条创作裁定无豁免如实 WARN（X19留人）；collaborative KB 背景级未落地 say-do 一致不判红；L5回流证据真实复用后补不预支；既有 CAP-SUB/MM超限/DS-NPM/宿主重启载体滞后留人；最终 gate 以复验为准。
+
+**声明补正·N-312（R326）**：append-only 声明后补（BM2 接口，与 Xn-E/JR-E 同构），原条目 borrowed_from 用了注释式描述（rulings.py#防恒真 等）非权威源可解析标识，真对账判「假复用」；本补正块改用合法标识归位，不手改原条目。
+- borrowed_from: M-227, M-224, X28, check_absorption_audit, check_active_cognition_loop, MM-20
+- falsifier: 若四类失配可失败条件被绕过、锚点合法性只审产出不审源、只扫 say→do 不扫 do→say、或改锚点无 do 侧 gate/index 真接入仍判绿，则本机制不成立
+- reverse_target: scripts/absorption_audit.py, scripts/active_cognition_loop.py, scripts/docnum.py, scripts/scope_check.py
+- reflow_to: cognition_gate.py#check_say_do_alignment, criteria-index(check_say_do_alignment), references/71, archive/.say-do-alignment.json
+
+**声明补正·M-229（R326）**：append-only 声明后补（BM2 接口），原条目 borrowed_from 用了 rulings.py#allowed人写防恒真 注释式描述非可解析标识，真对账判「假复用」；本补正块改用合法标识归位，不手改原条目。
+- borrowed_from: M-227, M-228, M-87, X28, check_cognitive_bootstrap, MM-20
+- falsifier: 若 say-do 双向对账被简化为单向、锚点合法性退化为审产出而非审源、或声明↔执行与结构↔内容被当成同一对账方向，则本母规则不成立
+- reverse_target: references/58-算子归纳与业界同构吸收.md, scripts/absorption_audit.py, references/44-SKILL载荷下沉存档.md
+- reflow_to: references/71, scripts/say_do_alignment.py, criteria-index(check_say_do_alignment), X31/X32
+
+**声明更正·N-312（R326）**：append-only 声明更正（BM3 覆盖式通道，专治填错；补正块只补空不覆盖，故另立此块），更正原条目 borrowed_from 的非可解析标识。原值留痕见下，不手改原条目。
+- borrowed_from: M-227, M-224, X28, check_absorption_audit, MM-20
+- borrowed_from_before: rulings.py#防恒真, absorption_audit#六级量纲, active_cognition_loop#decision_ref
+- falsifier: 若四类失配可失败条件被绕过、锚点合法性只审产出不审源、只扫 say→do 不扫 do→say、或改锚点无 do 侧 gate/index 真接入仍判绿，则本机制不成立
+- reverse_target: scripts/absorption_audit.py, scripts/active_cognition_loop.py, scripts/docnum.py, scripts/scope_check.py
+- reflow_to: criteria-index(check_say_do_alignment), MM-20, references/71, archive/.say-do-alignment.json
+
+**声明更正·M-229（R326）**：append-only 声明更正（BM3 覆盖式通道），更正原条目 borrowed_from 的非可解析标识。原值留痕见下，不手改原条目。
+- borrowed_from: M-227, M-228, M-87, X28, check_cognitive_bootstrap, MM-20
+- borrowed_from_before: rulings.py#allowed人写防恒真
+- falsifier: 若 say-do 双向对账被简化为单向、锚点合法性退化为审产出而非审源、或声明↔执行与结构↔内容被当成同一对账方向，则本母规则不成立
+- reverse_target: references/58-算子归纳与业界同构吸收.md, scripts/absorption_audit.py, references/44-SKILL载荷下沉存档.md
+- reflow_to: references/71, scripts/say_do_alignment.py, criteria-index(check_say_do_alignment), X31/X32
+
+**N-313（R326 补充·用户主动挖掘诉求）** 新增 scripts/crosscut_miner.py（横跨母题挖掘器）：主动从 criteria-index 全量发现"对账方向同构的碎片判据簇"——X1 发现（say类词族×do类词族共现取方向签名，词表是对账方向维度的保守代理非判据名实例集）→X2 收敛（同签名跨≥2个MM族且support≥2 才成横跨簇）→X3 判定（某判据scope交叉覆盖簇内≥2成员产出物→covered/gap）→X4 回流（gap簇作跃迁节点候选进 active_cognition_loop MINE，trigger=crosscut_leap）。实测从143判据发现14条say-do对账型判据跨7族（MM-01/07/08/10/13/19/20），已被 check_say_do_alignment 横跨覆盖（线已连）。10项selftest全过（含真注入负例：无对偶词/单侧词/同族单点/covered无真对账/已知案例退化/gap无回流/SOP缺步）。判据 check_crosscut_miner 经 registry 登记归 MM-20（8成员）、store/writer、SELF_OUTPUTS、gate体检位。指回 M-229 知行合一、cognition_graph 点成线、X31。E2。
+- borrowed_from: N-312, M-229, X31, check_say_do_alignment, check_cognition_graph, MM-20
+- falsifier: 若方向签名硬编码判据名、同族单点成簇、covered无scope交叉真对账、已知say-do簇挖不出或gap无回流，则本挖掘器不成立
+- reverse_target: scripts/cognition_graph.py, scripts/crosscut_miner.py, scripts/active_cognition_loop.py, references/71
+- reflow_to: cognition_gate.py#check_crosscut_miner, criteria-index(check_crosscut_miner), active_cognition_loop#MINE(crosscut_leap), references/72
+
+**M-230（R326 补充）** 元机制——「校验 vs 挖掘」是两个正交能力，缺一不可：校验（say_do_alignment）验已知横跨母题是否真对账；挖掘（crosscut_miner）主动发现"哪些零散判据守同一母题却无横跨抽象"的点→线跃迁节点。用户明确指出真正想要的是后者——「找到这种横跨的，才能将零散认知做消融和串联，认知关系由点成线」。归并 cognition_graph「点成线靠派生边」、M-224 处置闭环、R154 判别式为母规则：**跃迁节点＝对账方向同构的判据簇×跨族性×无横跨覆盖，可由全量语料机械派生，不靠人 grep**。词表只是对账方向维度的保守代理，判定靠结构（族跨度/scope交叉覆盖），三层收敛防词表退化（补"判据"词使发现数12→31即恒真退化的实证，已回退）。原位置＝references/72、crosscut_miner.py、X31/R326。E2。
+- borrowed_from: M-229, M-224, X31, N-312, check_cognition_graph, MM-20
+- falsifier: 若把词表当判据名实例集、把单点/同族当横跨、或把校验当挖掘（只验已知不主动发现），则本元机制不成立
+- reverse_target: scripts/crosscut_miner.py, references/71, references/72
+- reflow_to: active_cognition_loop#MINE(crosscut_leap)跃迁节点候选, criteria-index(check_crosscut_miner), X31/X32
+
+**R-302（R326 补充）**：用户补充两点——①真正要的是主动挖掘横跨母题的元机制（非只校验），②按第一性缺机制就补、犯错能回退，不要因"扩大范围"退缩。回流：①新增 crosscut_miner.py 挖掘器+check_crosscut_miner 判据+gate体检位+references/72，从143判据挖出14条say-do判据跨7族已被横跨覆盖；gap簇经 active_cognition_loop MINE(crosscut_leap) 回流跃迁节点候选；②BM3声明更正通道已补（覆盖式专治填错，附_before留痕、空更正判红、3负例自证）；③证词表恒真退化一次（补判据词发现数12→31）并回退至精确词，体现"犯错能回退"。取号 N-313/M-230/R-302/JR-230。守夜点：创作裁定留人（gap簇不自动造族）、语义真伪META/MANUAL、点成线已覆盖但面的跃迁仍待后续认知复用；既有载体滞后项留守夜人；最终gate以派生收敛后复验为准。
+
+## R328 世界知识联合审计吸收：多编辑器兼容 × 对抗式评审（机制完善+元机制完善）
+
+**Q1 修正/扩展了哪条认知、原文位置**：扩展 references/58 吸收表（原文"不吸收表"之后新增两行）与 scripts/absorption_audit.py 的 WORLD_KNOWLEDGE 表（原文表尾新增 protocol_decoupling_lsp_mcp、adversarial_review 两类，共 6 子机理）。核心辨析：用户"控制定义域"猜测量纲错位——定义域重叠本身不是缺陷，缺的是重叠时仲裁规则；本仓 S6 禁 toolPrefix（逐字同源）是故意保留重叠、靠单一真相源+对账仲裁。信息同步（install_hosts）与定义域控制是正交维度，不是二选一。
+
+**Q2 新增/改动哪条判据、落在哪**：未造新判据（守红线：LLM 只做提案器，不为达标造空壳）。承重机理锚定真实判据：protocol_decoupling/domain_overlap_arbitration→check_host_capability；critique_evidence_binding→check_say_do_alignment（ANCHOR_WEAK 即为"评审意见锚点非真判据不得作为修改依据"）。回流 scripts/say_do_alignment.py 的 DO_GUARDS 补 guard→claim 映射。自查自纠一处：critique 初挂 check_mech_attribution（归属态判据、错量纲=改串刷绿），已归位 check_say_do_alignment。
+
+**Q3 上轮判据本轮跑了吗**：absorption_audit --selftest PASS（6/6含4负例）；--write 重派生 7类/26子机理 err=0 warn=0、承重 2/2+2/2+1/1 全达标、浅吸收[]；say_do_alignment 26单元失配四类全0；absorption --check 体检位 PASS；cognition_gate 刷新收据 FAIL@现行。
+
+**五类判定**：N新增（2类世界知识/6子机理吸收，可机检载体与锚点齐备）；C修正（critique 错锚归位、定义域量纲辨析）；R失败回流（SAY_ONLY/ANCHOR_WEAK→回流 DO_GUARDS 映射，对账收敛）。M/D 不触发。
+
+**不吸收（诚实边界）**：LLM/embedding 判定、多 agent 编排、4.5x token 常态、稀疏拓扑；AR/LSP-MCP 数字来自二手报道未读原文逐字核对，若升为正式判据须先取 arXiv 原文验条件。
+
+**保留缺口**：dist/npm-plugin 派生物落后 24 文件（234 vs 258，含本轮改的 references/58），属发布包影响面决策，本轮未重建，如实挂账。
+## R330 用户两问：UA-01 裁定落地 + 拓扑完整性判据（2026-12-18）
+
+**N-314（R330）** 新增拓扑依赖完整性判据 `_topo_complete_errors()`（active_cognition_loop.py，经 check_active_cognition_loop 体检位消费）：从各动作脚本 `_src_hash`/`_source_hash` 的调用（AST 静态解析字符串常量）自动推导「该动作真正消费了谁的产物」，与 `ACTION_SPECS[*].after` 手写声明对账，漏声明判红。第一性：用户指出「改源→派生旧→再派生→又改源」的涟漪链正确解法是按拓扑一次跑完 execute-all，而非手动逐个补；但 after 是手写的、会漏（R329 实测漏 cognition_graph/multiround_ablation，还漏 acl_refresh 的 meta_survey/multiround_ablation 两个依赖），**没有完整性判据**。判据量对齐缺陷量：缺陷＝「after 会漏」，判据量＝「after 是否覆盖真实 _src_hash 依赖」，不是再补一条 after。负例自证：删 acl_refresh 的 after → 判红（点名 meta_survey_refresh, multiround_ablation_refresh）→ 恢复→绿。防 CT 误判：改名 `_topo_complete_errors`（非 check_ 前缀，避免被 criteria_taxonomy 当独立判据报 orphan）。同时修复 acl_refresh 漏声明（after 补 meta_survey_refresh + multiround_ablation_refresh）。E2。
+- borrowed_from: C-294, M-231, X-链M, check_active_cognition_loop, MM-20
+- falsifier: 若 after 声明漏项后判据仍绿、或把非 check_ 前缀函数改名后 CT orphan 不消，则本判据不成立
+- reverse_target: scripts/active_cognition_loop.py, scripts/cognition_gate.py, references/72
+- reflow_to: cognition_gate.py#check_active_cognition_loop, criteria-index(check_active_cognition_loop), references/72
+
+**M-231（R330）** 元机制——「手写依赖声明必漏，须有自动推导对账判据」：拓扑执行序（after）若靠人手写声明，则漏声明＝结构化盲区（不是人的粗心，是缺判据）。归纳：任何「人声明依赖→按依赖排序执行」的系统，必须配一条「从真实输入（src_hash 读取的文件）自动推导依赖，与声明对账」的判据，否则漏项只会在下一次不一致时被人偶然发现。判据形态升级：从「补 after」升为「after 完整性机检」。载体：`_topo_complete_errors()`（ACL.check 消费 → gate 体检位）。此为「判据量对齐缺陷量」在依赖声明域的又一实例（同族 M-205 阈值依据、R326 say-do 对账）。E2。
+- borrowed_from: N-314, D-218, C-294, check_active_cognition_loop, MM-20
+- falsifier: 若依赖全部由工具自动生成、无需人声明，则该元机制无靶点；若 after 漏项不能由 src_hash 输入自动推导（如隐式依赖），则该判据射程不足需另补
+- reverse_target: scripts/active_cognition_loop.py#_topo_complete_errors, scripts/cognition_gate.py
+- reflow_to: scripts/active_cognition_loop.py check(), references/72
+
+**D-218（R330）** 缺陷载体＝拓扑依赖 after 声明靠手写会漏（R329 实测漏 cognition_graph / multiround_ablation / acl_refresh 的 meta_survey+multiround_ablation），且无任何判据检测漏声明。层＝L2 过程机制（判据缺失）。修复＝新增 `_topo_complete_errors()`（AST 推导 src_hash 输入→映射产物→比对 after 声明→漏即判红）+ 修 acl_refresh 漏声明。用户原文「涟漪链…正确解法是严格按拓扑顺序一次跑完（execute-all 就是干这个的），而不是手动逐个补」。
+- borrowed_from: M-231, N-314, check_active_cognition_loop
+- falsifier: 若正例（当前配置）判绿、删 after 的负例不判红，则判据失效
+- reverse_target: scripts/active_cognition_loop.py
+- reflow_to: cognition_gate.py#check_active_cognition_loop
+
+**C-294（R330）** ①UA-01 裁定落地：按用户「之前有过说明，超过12拆分没依据，现在怎么又犯了」——check_family_cap 把 MM 家族 计数>12 从 EXIT=1 判红改为 WARN 观测（R300 `.family-cap-review` 已论证：计数代理机理、12 是 8x1.5 拍数、硬判红缺可证物理量）；docstring/guard/selftest 同步改；UA-01 置 done+resolution。②拓扑完整性判据见 N-314。③增补白名单漏项（absorption_audit_refresh、decision_closure_refresh）使 20 动作齐全。④gate err 从 9 降到 2（余 NPM r217-isolated 副本须 remove+add、PKA K1 隔离副本继承 26 err 均为既有守夜点/基线噪声）。
+- borrowed_from: N-314, M-231, D-218, UA-01, .family-cap-review
+- falsifier: 若 family_cap 改 WARN 后仍被报 err、或 selftest 退化，则不成立
+- reverse_target: scripts/cognition_gate.py, archive/.user-actions.json
+- reflow_to: cognition_gate.py#check_family_cap, .user-actions.json UA-01 done
+
+**R-303（R330）**：回流产生层——①cognition_gate.py check_family_cap 超限降 WARN（UA-01 落地）；②active_cognition_loop.py 加 `_topo_complete_errors` + acl_refresh 补 after + 新增 absorption_audit_refresh/decision_closure_refresh 动作（20 动作）；③user-actions.json UA-01→done+resolution。派生链按拓扑一次重跑（19 动作 rc=0 validation 0err），源同步 3 宿主，最终 gate err=2（既有守夜点）。
+
+**声明更正·N-314（R330）** 更正 borrowed_from：删去不存在的占位引用 X-链M（假复用）
+- borrowed_from: C-294, M-231, check_active_cognition_loop, MM-20
+
+**补正·N-314（R330 续）** 拓扑完整性判据的射程缺陷自查并修：首版 `_declared_output_deps` 只取 `_src_hash` 里的字面量字符串常量（ast.Constant），**漏了模块级常量引用**（如 `for f in (IDX, MD)` 用 Name）→ 实测漏检 metabolism→meta_distill 等 6 处依赖。修：扩射程解析模块级字符串常量（IDX/MD 等 Name→值）。扩射程后判据当场抓出 6 处漏声明（metabolism←meta_distill；dimension_reset←cognition_graph/mechanism_map；lattice←acl/mechanism_map；crosscut←mechanism_map；say_do←absorption_audit/acl；deep_absorption←absorption_audit）并全部补齐。
+**补正·N-314·二（R330 续）** 扩射程暴露真环并破除：`crosscut_miner._src_hash` 用整文件 ACL_REL（不真消费 ACL 内容），而 acl_refresh.after 含 crosscut_refresh → 伪环（同 R320 AL 先例）。修：从 crosscut 的 src_hash 去掉 ACL_REL。另发现 cognition_graph_refresh.after=['dimension_reset'] 是错声明（其 deps=[]，不消费任何动作产物）且与 dimension_reset（依赖 cog_graph）成环 → 清空其 after。最终：21 动作、拓扑完整性 0 err、无环、按新拓扑一次跑完 rc=0、gate err=2（余 NPM/PKA 既有守夜点）。
+## R332 深度吸收回流：《工程控制论》与软件架构思想（2026-12-19）
+
+**N-315（R332·用户深度吸收回流）** 两个世界知识系统纳入吸收审计体系并升到承重达标：①《工程控制论》（钱学森）——5 个子机理：feedback_loop（承重，锚 check_say_do_alignment/check_active_cognition_loop）/ loop_stability（承重，锚 R330 拓扑完整性 _topo_complete_errors）/ fault_tolerance（承重，锚 check_silence_and_fail_open）/ black_box_transfer（背景）、steady_state_error（背景）；②软件架构思想（Parnas/Clean Architecture）——4 个子机理：separation_of_concerns、single_source_of_truth、module_cohesion、dependency_direction（均承重，锚 check_scope_split / check_skill_distribution / check_family_cap / check_generated_block）。此前两者仅在 references/26/30/43/44 各被引用一次（散文、无判据）→ 用户指出吸收不到位。吸收审计实测：9 类 35 子机理，两新系统承重全达标（3/3+4/4），shallow_gaps=[]；err=0 warn=0。E2。
+- borrowed_from: check_absorption_audit, check_deep_absorption, check_say_do_alignment, N-314 (R330)
+- falsifier: 若任一子机理的锚点判据不真守该 claim（被 say_do 判 ANCHOR_WEAK），或吸收审计对其定级不到 L3/L4，则吸收未成立
+- reverse_target: scripts/absorption_audit.py, scripts/say_do_alignment.py, references/58
+- reflow_to: references/58 (两行), cognition_gate.py#check_absorption_audit
+
+**M-232（R332·用户深度吸收回流）** 元机制——「吸收的锚点须是它真正守的判据，且审计语料不得含审计器自身文本」：R331 实测两处真缺陷：① `_corpus()` 含 `absorption_audit.py` 自身 → 锚点字符串写在 WORLD_KNOWLEDGE 里 → 几乎全部锚点恒真命中（evidence 全是 `absorption_audit.py#…`），L2/L5 判定退化为恒真（同 R322「自产收据不得入缓存键」母规则：被审语料不得含审计器文本）；② say_do_alignment 的 `_gate_called_checks` 正则只认 `check_x(root)` 单参调用形，漏了 `check_generated_block(root, skill)` 多参调用 → dependency_direction 误报 SAY_ONLY/ANCHOR_WEAK。两处修复：`_corpus()` 排除自身；正则改 `=\s*(check_\w+)\s*\(` 匹配任意参数表。判据量对齐缺陷量：缺陷量是「判定退化为恒真」，判据量是「语料须排除审计器 + 调用点匹配任意参数表」。E2。
+- borrowed_from: N-315, D-219, M-231 (R330), M-205
+- falsifier: 若排除自身后既有系统定级大面积掉级（判据过严），或扩正则后误判 do 侧，则母规则不成立
+- reverse_target: scripts/absorption_audit.py#_corpus, scripts/say_do_alignment.py#_gate_called_checks
+- reflow_to: check_absorption_audit, check_say_do_alignment
+
+**D-219（R332·用户深度吸收回流）** 缺陷载体＝两处判据射程缺陷：①absorption_audit._corpus 含自身 → 锚点自指恒真（所有系统 evidence 全指 absorption_audit.py）；②say_do_alignment._gate_called_checks 只认单参调用 → check_generated_block（多参）被漏判 do=false → 新 claim 报 SAY_ONLY/ANCHOR_WEAK。层＝L2 过程机制（判据射程缺陷，非执行者粗心）。修复＝排除自身 + 放宽调用点正则；同时在 say_do_alignment.DO_GUARDS 补新 claim→判据映射（loop_stability→check_active_cognition_loop、fault_tolerance→check_silence_and_fail_open、separation_of_concerns→check_scope_split、single_source_of_truth→check_skill_distribution、module_cohesion→check_family_cap、dependency_direction→check_generated_block、feedback_loop→check_say_do_alignment）。
+- borrowed_from: M-232, N-315, check_say_do_alignment
+- falsifier: 若修后 say_do 仍报失配、或 absorption_audit 对既有系统误报 shallow_gap，则不成立
+- reverse_target: scripts/absorption_audit.py, scripts/say_do_alignment.py
+- reflow_to: cognition_gate.py#check_absorption_audit / check_say_do_alignment
+
+**C-295（R332·用户深度吸收回流）** ①两世界知识系统纳入吸收体系（WORLD_KNOWLEDGE +2；references/58 +2行），absorption_audit 实测 9 类 35 子机理承重全达标；②`_corpus()` 自指修复（排除审计器自身）；③`_gate_called_checks` 正则射程修复 + DO_GUARDS 补新 claim 映射；④白名单补 joint_audit_refresh（22 动作、拓扑完整性 0 err、无环）；⑤派生按拓扑一次跑完 rc=0、源同步 3 宿主、gate err=2（余 NPM/PKA 既有守夜点）。
+- borrowed_from: N-315, M-232, D-219, check_absorption_audit
+- falsifier: 若 absorption_audit 或 say_do_alignment 任一 check 仍报 err，则落地未收敛
+- reverse_target: scripts/absorption_audit.py, scripts/say_do_alignment.py, scripts/active_cognition_loop.py
+- reflow_to: cognition_gate.py#check_absorption_audit / check_say_do_alignment
+
+**R-304（R332·用户深度吸收回流）**：回流产生层——①absorption_audit.py：WORLD_KNOWLEDGE +2 系统（engineering_cybernetics_qian 5 claims + software_architecture 4 claims）；_corpus() 排除自身；②references/58：+2 行吸收表（工程控制论 / 软件架构思想）；③say_do_alignment.py：_gate_called_checks 正则放宽 + DO_GUARDS 补 7 条映射；④active_cognition_loop.py：白名单加 joint_audit_refresh（22 动作）；⑤派生链按拓扑一次重跑 rc=0、同步 3 宿主、gate err=2。
+**声明更正·N-315（R332）** 更正 borrowed_from（去括号注释 token）与 reverse_target（去 #函数后缀）
+- borrowed_from: check_absorption_audit, check_deep_absorption, check_say_do_alignment, N-314
+- reverse_target: scripts/absorption_audit.py, scripts/say_do_alignment.py, references/58
+
+**声明更正·M-232（R332）** 更正 borrowed_from 与 reverse_target（同上）
+- borrowed_from: N-315, D-219, M-231, M-205
+- reverse_target: scripts/absorption_audit.py, scripts/say_do_alignment.py
+## R333 钱学森《工程控制论》再深度把握：控制论透镜把 6 横跨轴串成一条控制回路（2026-12-19）
+
+**N-316（R333·用户再深度把握）** 新增 `scripts/control_loop_lens.py`（控制论透镜）——把之前各自为政的 6 条横跨母题（say_do/presence_consume/source_derived/trigger_dispose/scope_cover/constrain_free）**串成一条控制回路的 6 个要素**：observe（观测=presence_consume）/ compare（比较=say_do）/ actuate（控制=trigger_dispose）/ feedback（反馈路径=source_derived）/ coverage（射程=scope_cover）/ gain（增益约束=constrain_free）。判据量对齐缺陷量：缺陷=6 条母题是 6 个孤立抽象（点成线而线未串成回路）、缺段即回路断链；判据=每要素须有 criteria-index 判据承载（缺判据=该段空话报 gap）、6 要素须全覆盖（缺要素判红）、selftest 负例自证。实测 6 要素全有承载（gap 0）。判据 `check_control_loop_lens` 登记 criteria-index+gate 体检位+stores。E2。
+- borrowed_from: check_control_loop_lens, check_crosscut_miner, N-315
+- falsifier: 若 6 要素映射与 crosscut_miner 的 direction_axes 不对账、或某要素缺判据却仍判 covered，则透镜不成立
+- reverse_target: scripts/control_loop_lens.py, scripts/crosscut_miner.py
+- reflow_to: cognition_gate.py#check_control_loop_lens, criteria-index(check_control_loop_lens)
+
+**M-233（R333·用户再深度把握）** 元机制——「用世界知识的骨架作元框架把已有横跨母题串成回路」：单个横跨母题是点→线；把 6 条线用控制论回路（观测→比较→控制→反馈→射程→增益）串起来，才知道**哪一段缺判据=控制缺失**。这与 R332（吸收深度）不同：R332 是贴标签（书名挂已有判据），R333 是**用书的骨架做结构**（书的 6 要素→串已有 6 轴→发现缺段）。同族归并：把「知行合一（say_do=比较器）」等已有元机制纳入控制回路要素（已通过 DO_GUARDS 与 control_loop_lens 的要素映射同构）。E2。
+- borrowed_from: N-316, N-315, check_control_loop_lens, check_say_do_alignment
+- falsifier: 若控制回路要素不能覆盖既有横跨轴（或反向：轴不能对应要素），则骨架映射无信息量
+- reverse_target: scripts/control_loop_lens.py, scripts/crosscut_miner.py
+- reflow_to: check_control_loop_lens, reference/58 吸收表
+
+**D-220（R333·用户再深度把握）** 缺陷载体＝6 条横跨轴之间「点成线、线未成回路」——每条轴各自 covered/gap 已由 crosscut 判定，但**没有把 6 条轴串成一个回路来看缺哪段**。层＝L2 过程机制（缺元框架）。修复＝control_loop_lens 的 6 要素（观测/比较/控制/反馈/射程/增益）映射 + check_control_loop_lens（缺要素判红 / 缺判据承载报 gap）。
+- borrowed_from: M-233, N-316, check_crosscut_miner
+- falsifier: 若透镜对 6 要素的映射与 crosscut 的轴不对账，则不成立
+- reverse_target: scripts/control_loop_lens.py
+- reflow_to: cognition_gate.py#check_control_loop_lens
+
+**C-296（R333·用户再深度把握）** ①新增 control_loop_lens.py + check_control_loop_lens（登记 criteria-index+gate 体检位+stores）；②吸收审计《工程控制论》+2 承重子机理 observability/controllability/control_loop_closure（到 L5）；③say_do DO_GUARDS 补 3 条映射（check_control_loop_lens）；④白名单补 5 个漏项（operator_mine/criterion_synth/cognition_ablation/recurrence_sop/ast_op_sem/perf_dimension）→ 29 动作；⑤修补 after 2 处（self_health←cognition_ablation+criterion_synth；multiround_ablation←cognition_ablation）；⑥派生按拓扑一次跑完 rc=0、同步 3 宿主、gate err=2（既有守夜点）。
+- borrowed_from: N-316, M-233, D-220, check_control_loop_lens
+- falsifier: 若 gate 仍报 err 或拓扑不完整，则未收敛
+- reverse_target: scripts/control_loop_lens.py, scripts/absorption_audit.py, scripts/active_cognition_loop.py
+- reflow_to: cognition_gate.py#check_control_loop_lens
+
+**R-305（R333·用户再深度把握）**：回流产生层——①新增 scripts/control_loop_lens.py（6 要素串 6 横跨轴）与 gate 体检位 check_control_loop_lens（登记 criteria-index+stores）；②absorption_audit 的 engineering_cybernetics_qian +observability/+controllability/+control_loop_closure（6/6 承重达标）；③say_do DO_GUARDS +3 映射；④active_cognition_loop 白名单 +6（operator_mine/criterion_synth/cognition_ablation/recurrence_sop/ast_op_sem/perf_dimension）+ 修补 after 2 处（29 动作拓扑完整无环）；⑤派生链按拓扑一次重跑 rc=0、同步 3 宿主、gate err=2。
+## R334 联合审计推广 + 证据级澄清：把《工程控制论》审到"不是口号"（2026-12-19）
+
+**N-317（R334·用户澄清+联合审计）** 两项深化：①《工程控制论》定证据级 **E1**（用户澄清：业界公认教材/学科用书/实证强→可信；按 references/43 E1=公共已证知识=引用即用，不需本仓复验；本域"适用性"才是 E2 判读）。absorption_audit.WORLD_KNOWLEDGE 的 engineering_cybernetics_qian 加 evidence_level="E1" 并带出到 .absorption-audit.json。②联合审计（joint_audit）**清 8→0 个『口号』**：joint_audit 判「落点可解析?」（从 landing 列抽 scripts/archive/references 路径查存在）——此前 16 行中 8 行判 slogan，逐条修真：工程控制论/软件架构行自 R331 起（landing 列只有判据名无路径）→ 补真实路径；references/66→全名（去多写的「上」）；70/71/72→全名；references/30/43/44→真文件名；Adversarial Review 补 scripts 路径。**结局：n_slogan 8→0**（16 行落点全可解析）。E1。
+- borrowed_from: check_joint_audit, check_absorption_audit, N-316
+- falsifier: 若 joint_audit 仍有 slogan、或 evidence_level 未带出，则不成立
+- reverse_target: scripts/joint_audit.py, scripts/absorption_audit.py, references/58
+- reflow_to: cognition_gate.py#check_joint_audit, archive/.joint-audit.json
+
+**M-234（R334·用户澄清+联合审计）** 元机制——**「联合审计判『口号』的判据自身的射程缺陷」**：joint_audit._exists 的正则 `(?:scripts/|archive/|references/)[A-Za-z0-9_./\u4e00-\u9fff-]+` 是 **raw-string 里的字面 \u4e00-\u9fff**（不是 unicode 范围）→ 中文路径被截（references/30-三条… → references/30-）→ 落点误判「不存在」。同族=「判据的射程缺陷」；修：去 raw escape（用真 Unicode 范围 + U+FF00-FFEF 全角标点）后 8 个 slogan 中多数变成可通过。元规则：**判据自身的解析正则也要被当成被审对象**（判据的判据），否则它会系统性误报。E2。
+- borrowed_from: N-317, D-221, M-231, M-232
+- falsifier: 若扩 unicode 范围后仍截断中文路径，或修正后 slogan 不降，则元规则不成立
+- reverse_target: scripts/joint_audit.py#_exists
+
+**D-221（R334·用户澄清+联合审计）** 缺陷载体＝两处：①joint_audit._exists 正则不允许中文/全角标点（raw-string 的 \u 是字面量）→ 引用中文名文档的落点被截断判不存在；②references/58 多行落点列只写判据名（check_xxx）不写 scripts 路径 + 缩写 references/66/70/71/72 非全名 → 8 个 slogan 假阳性。层＝L2 过程机制（判据射程+数据质量）。修复＝正则去 raw escape 扩全角；逐行补真路径/真文件名；joint_audit n_slogan 8→0。另：参考文献/43 E1 定性——《工程控制论》加 evidence_level E1。
+- borrowed_from: M-234, N-317, check_joint_audit
+- falsifier: 若修正后仍有 slogan 或 references/58 的可解析率不达标，则不成立
+- reverse_target: scripts/joint_audit.py, references/58
+- reflow_to: cognition_gate.py#check_joint_audit
+
+**C-297（R334·用户澄清+联合审计）** ①《工程控制论》evidence_level=E1（absorption_audit 带出）；②joint_audit 正则修 Unicode 范围（中文/全角）→ n_slogan 8→0（16 行落点可解析）；③references/58 落点补真路径/真文件名（含「references/66-新认知传递…无『上』」精确名）；④重派生按拓扑刷新、同步3宿主、gate err=2。
+- borrowed_from: N-317, M-234, D-221
+- falsifier: 若 gate 有新 err 或 n_slogan 回升，则不成立
+- reverse_target: scripts/joint_audit.py, scripts/absorption_audit.py
+- reflow_to: archive/.joint-audit.json
+
+**R-306（R334·用户澄清+联合审计）**：回流产生层——①absorption_audit.py：engineering_cybernetics_qian 加 evidence_level="E1" 并在 build/systems 带出；②joint_audit.py：_exists 正则改 Unicode 范围（含全角 U+FF00-FFEF）；③references/58：多行落点列补真路径/真文件名（joint_audit n_slogan 8→0）；④重派生 + 同步 3 宿主 + gate err=2。
+**声明更正·M-234（R334）** 更正 reverse_target（去 #函数后缀）并补 reflow_to（原缺）
+- reverse_target: scripts/joint_audit.py
+- reflow_to: cognition_gate.py#check_joint_audit
+## R335 关系成网→矛盾入网：认知拓扑网陈旧无人管 + 加 CTOP 判据（2026-12-19）
+
+**N-318（R335·用户要求矛盾消融+认知链接）** 发现「关系成网」真缺口：`cognition_topology` 的 `contr:` 节点只 12 个 vs 矛盾册 28 条可匹配 X（CONTR_RE）—— **它既不在 ACTION_SPECS 白名单，也不被 gate 检查**，陈旧（12≠28）无人发现。修：①重建拓扑（contr 12→28、节点 970→1131、边 923→1068）；②新增判据 `check_cognition_topology`（stale 判红 + 矛盾 X 漏入网对账）；③登记 criteria-index + gate 主流程调用；④白名单加 topology_refresh（30 动作）。实测 CTOP 通过（source_hash 一致、contr 28 = X 28）。E2。
+- borrowed_from: check_cognition_topology, check_control_loop_lens, N-316
+- falsifier: 若重建后 contr≠X 或 source_hash 仍不一致，则不成立
+- reverse_target: scripts/cognition_topology.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**M-235（R335·用户要求矛盾消融+认知链接）** 元机制——**「关系成网 ≠ 关系有人管」**：用户要求「关系成网，那就做认知链接和消融」——查证发现 cognition_topology（970 节点/923 边）**没有任何判据守它**（既无 gate check 也不在白名单），于是它 stale 了（12 条矛盾 vs 实际 28 条）**无人发现**。同族＝「判据缺失/在场依赖」（M-231 拓扑完整性、M-232 自指、R330 在别处）。元规则：**网状结构（图/拓扑）须有「陈旧判据 + 入网完整判据」**，否则网是旧快照仍报通过。E2。
+- borrowed_from: N-318, M-231, check_cognition_topology
+- falsifier: 若拓扑网无判据也能被发现陈旧，则不成立
+- reverse_target: scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**D-222（R335·用户要求矛盾消融+认知链接）** 缺陷载体＝cognition_topology 无 gate 检查、无 ACTION_SPECS 白名单 → stale（contr 12 vs X 28）无人发现。层＝L2 过程机制（判据缺失：网状结构无陈旧判据）。修复＝加 check_cognition_topology（stale判红 + 矛盾漏入网对账）、登记 criteria-index、gate 调用、白名单加 topology_refresh。
+- borrowed_from: M-235, N-318, check_cognition_topology
+- falsifier: 若重建后 CTOP 仍报错或 contr≠X，则不成立
+- reverse_target: scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**C-298（R335·用户要求矛盾消解+认知链接）** ①发现 cognition_topology 陈旧（12 vs 28 矛盾）→ 重建（contr 28）；②新增 check_cognition_topology（stale+漏入网）登记+gate 接入；③白名单加 topology_refresh（30 动作）；④派生按拓扑刷新、同步3宿主、gate err=2。
+- borrowed_from: N-318, M-235, D-222
+- falsifier: 若 gate 有新 err 或 CTOP 未通过，则不成立
+- reverse_target: scripts/cognition_gate.py, scripts/cognition_topology.py
+- reflow_to: archive/.cognition-topology.json
+
+**R-307（R335·用户要求矛盾消解+认知链接）**：回流产生层——①cognition_gate.py：新增 check_cognition_topology 函数 + 主流程调用；②cognition_topology.py：--build 重建（contr 12→28）；③active_cognition_loop.py：白名单加 topology_refresh（29→30 动作）；④registry 登记 check_cognition_topology；⑤派生链重跑、同步3宿主、gate err=2。
+
+## R336 已成的网（关系量纲）→认知链接层 + 矛盾消融层
+
+**N-319（R336·用户要求用已成的网做链接与矛盾消融）** 实测 R335 的 cognition_topology 网是「碎片化成网」：1181 节点 1740 边却有 129 个分量，最大分量仅 382（32%；41 认知 144/146 判据 16 矛盾）——用户看「已成的网」其实大半是孤岛。本轮按权威源派生三类**认知链接层**边：①CONTAINS 族→成员判据（mechanism-map.members，121）；②CONSUMES 判据→被消费判据（criteria-index.consumes，41）；③BORN_IN 判据→轮次（criteria-index.born_from，52）+ CONTRASTS_IN 矛盾→轮次（23）；④BORNE_IN 轮次→生长条目（489）。另加**矛盾消融层**：GUARDED_BY 矛盾→落点守卫判据；RECONCILED_BY 消融裁定域内互指（4）；ERRATA_OF X-E→被补正 X（3）。实测：节点 1181→1189、边 1740→1834、分量 129→101、最大分量 382→665（56%）、41/41 认知·144/146 判据·22/31 矛盾入主网。E2。
+- borrowed_from: N-318, M-235, check_cognition_topology
+- falsifier: 若主分量占比 <50% 或 41 认知不全在主分量，则不成立
+- reverse_target: scripts/cognition_topology.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**M-236（R336·用户要求用已成的网做链接与矛盾消融）** 元机制——**「网不成网」是独立于「网陈旧」的第二量纲**：R335 已修「陈旧」（source_hash/contr 对账），但那张网 1181 节点 1740 边仍有 129 个分量、最大分量仅 32%，链接层缺位（族→判据/判据→判据/条目→轮次/矛盾→守卫全无）。元规则：拓扑网须有**第三判据＝连通度**（最大分量 ≥50% 节点），否则「有边」不等于「成一张网」。同族＝量纲缺失（X21/X22）在拓扑域的复发。E2。
+- borrowed_from: N-319, M-235, check_cognition_topology
+- falsifier: 若拓扑网在无链接层时仍主分量≥50%，则不成立
+- reverse_target: scripts/cognition_gate.py, scripts/cognition_topology.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**D-223（R336·用户要求用已成的网做链接与矛盾消融）** 缺陷载体＝cognition_topology 建图只连「文件级/显式裁定级」边，链接层与消融层全缺（实测 129 分量、最大分量 32%）。层＝L1 机制层（链接层边缺失）。修复＝派生新边型（CONTAINS/CONSUMES/BORN_IN/CONTRASTS_IN/BORNE_IN/GUARDED_BY/RECONCILED_BY/ERRATA_OF）、CTOP 加连通度判据（≥50%）、selftest S14-S17 负例、criteria_meta backfill 修 `_by_by` 垃圾键；实测重建后主分量 56% 通过。
+- borrowed_from: M-236, N-319, check_cognition_topology
+- falsifier: 若重建后主分量仍<50% 或新边型计数=0，则不成立
+- reverse_target: scripts/cognition_topology.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**C-299（R336·用户要求用已成的网做链接与矛盾消融）** ①cognition_topology.py：新增链接层 4 类边 + 消融层 3 类边（全从权威源派生，不手填）；②cognition_gate.check_cognition_topology：加连通度判据（主分量≥50% 判红低连通）+ 链接层边报数；③selftest 加 S14-S17（负例形态存在）；④criteria_meta.backfill 修 `_by_by` 垃圾键（实测 26 条存量清理）；⑤execute-all 30/30 跑通、同步 3 宿主、gate 只剩既有守夜点。
+- borrowed_from: N-319, M-236, D-223
+- falsifier: 若 gate 有新 err 或 CTOP 未通过，则不成立
+- reverse_target: scripts/cognition_gate.py, scripts/cognition_topology.py
+- reflow_to: archive/.cognition-topology.json
+
+**R-308（R336·用户要求用已成的网做链接与矛盾消融）**：回流产生层——①cognition_topology.py：+CONTAINS/CONSUMES/BORN_IN/CONTRASTS_IN/BORNE_IN/GUARDED_BY/RECONCILED_BY/ERRATA_OF 派生；②cognition_gate.py：CTOP 加连通度判据 + selftest S14-S17；③criteria_meta.py：backfill 修 `_by_by` 垃圾键；④execute-all 30/30、Dsh adapter 重装、install_hosts 同步。
+
+## R339 9 条未连矛盾「落点守卫」载具对账：4 条补链（GUARDED_BY）+ 3 条外部域留孤岛
+
+**N-320（R339·用户要求看 9 条未连矛盾能否补上守卫）** 用户要「把 9 条未连的矛盾段文列出来，我看看能不能补上守卫，按第一性收敛」。逐条读 9 条的落点守卫行，按「载具 token（模块 *.py / 章节号 M\d / 状态轴）↔ 判据 scope/desc/universe 文本」机械对账（唯一命中才连，有歧义跳过，不猜）：X1（M6 域边界）→ check_semantic_drift；X2（M5 原文）→ check_semantic_drift；X3（元认知状态轴）→ check_status_axis；X18（cognitive_preflight.py）→ check_cognitive_preflight。**4 条补上 GUARDED_BY 载具边**（全从权威源文本派生，非手填）。E2。
+- borrowed_from: N-319, M-236, check_semantic_drift
+- falsifier: 若 4 条载具对账不是唯一命中、或判据 scope 文本不含该载具，则不成立
+- reverse_target: scripts/cognition_topology.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**M-237（R339·用户要求看 9 条未连矛盾能否补上守卫）** 元机制——**「落点守卫」行有两种合法载体形态**：① 显式 `check_*` 判据名（R336 已覆盖，20 条）；② 载具 token（模块 *.py / 章节号 M\d / 术语）——判据的 scope/desc/universe 文本声明了它在守这个载具，故可机械对账（R339 覆盖，+4 条）。**注**：X13/X14 是共享外部文件节点（bid SKILL.md）间接入主分量，不是守卫；X4/X8/X12 守卫在外部项目域（bid references / project.json / 数值）——真孤岛，不硬连。E2。
+- borrowed_from: N-320, M-236, check_cognition_topology
+- falsifier: 若载具对账对 9 条产生歧义命中（多候选）却仍连，则不成立
+- reverse_target: scripts/cognition_topology.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**C-300（R339·用户要求看 9 条未连矛盾能否补上守卫）** ①cognition_topology.py：新增 GUARDED_BY 载具解析分支（模块/章节/术语 token ↔ criteria 文本唯一命中）；②S17 负例修正（有守卫=GUARDED_BY，CITES 不算；无守卫可枚举）；③重派生：节点 1226 / 边 1909 / 分量 100 / 最大分量 699（57.0%）；contr 入主分量 28/31（X4/X8/X12 留外）。④execute-all 30/30、DS adapter 重装、同步 3 宿主；gate err=2（既有 NPM/PKA）。
+
+## R340 外部域矛盾接入（归因类目节点）+ 弱链接修复（BASIS 边）+ 成网价值辨析
+
+**N-321（R340·用户要求外部域接上+弱链接修复+成网价值评估）** 3 条外部域孤岛（X4/X8/X12）第一性处置：它们的落点守卫在外部项目域（bid references / project.json / 数值），本 skill 无判据可接——但它们的**归因类别**（四类枚举：域混用/口径漂移/状态轴错位/指针断链）是权威字段，同归因=同类矛盾→建**归因类目节点** `attr:<类>`（4 个）+ SAME_ATTRIBUTION 边（28 条，含 X5/X21/X22 从 X-E 补正继承类目）。X4（指针断链）→attr:指针断链、X8/X12（口径漂移）→attr:口径漂移——挂到类目节点即可入主网（不是伪连判据）。**弱链接修复**：ruling.basis 字段（裁定依据的可核 id）→ BASIS 边（21 条→criterion，3 条→fam），把 15 个 rul/obj 分量并入主网（+44 节点）。实测：节点 1234 / 边 1967 / 分量 83 / 最大分量 798（64.7%）；31/31 矛盾入主分量。E2。
+- borrowed_from: N-320, M-237, check_cognition_topology
+- falsifier: 若归因类目节点边为 0 或 31 矛盾仍有不在主分量，则不成立
+- reverse_target: scripts/cognition_topology.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**M-238（R340·用户要求外部域接上+弱链接修复+成网价值评估）** 元机制——**「外部域孤岛」的诚实入网 = 归因类目节点**：守卫在外部域的矛盾不能伪连本 skill 判据，但矛盾的四要素归因是权威枚举——同归因矛盾同族（复发模式面）。同类缺陷的归因聚集本身就是「升抽象层」的触发信号（口径漂移 11 条最多＝最高复发类）；同族＝cognition_graph 的 SAME_FAMILY 在矛盾域的复用。另：**裁定 basis 字段是弱链接的修复键**（rulings 分量孤立→basis 指向 criterion/family 即接回主网）。E2。
+- borrowed_from: N-321, M-237, check_cognition_topology
+- falsifier: 若归因类目边与弱链接修复边未产生连通合并，则不成立
+- reverse_target: scripts/cognition_topology.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**C-301（R340·用户要求外部域接上+弱链接修复+成网价值评估）** ①cognition_topology.py：SAME_ATTRIBUTION 归因类目节点（4 类）+ X-E 归因继承（X5/X21/X22）；②ruling.basis→BASIS 边（criterion 21 + family 3）；③selftest S18/S19（归因类目存在/一矛盾只属一类）；④CTOP 报数加「无 GUARDED_BY 矛盾 / 归因类目」；⑤重派生：节点 1234/边 1967/分量 83/最大分量 798（64.7%）/31 矛盾全入主分量；execute-all 30/30、DS adapter 重装、同步 3 宿主；gate err=2（既有 NPM/PKA）。
+
+## R341 无守卫矛盾待裁清单 + 口径漂移类修复 + 网自身健康机制/元机制
+
+**N-322（R341·用户要求待裁清单+口径漂移修复+网健康机制）** ①10 条无守卫矛盾入 `archive/.user-actions.json`（UA-06..UA-15，owner=user，due 2027-03-31，每条带 topology_node 证据）；②载具对账扩展（口径漂移类修复）：guard 行 token 加入 json/md 文件全路径 + 模块 basename → **X16→semantic_alignment.py#check_coordinate_authority**（口径漂移类+1）、**X27→check_abstraction_lattice + check_cognitive_bootstrap**（多守卫全连）——无守卫矛盾 10→**8**，UA-14/UA-15 标 done；③CTOP 加「归因类目守卫率」（口径漂移 8/11 / 域混用 5/7 / 状态轴错位 7/7 / 指针断链 0/3）与「弱链接节点 135（10.9%）」报数 + 归因类部分无守卫 WARN；④元机制：CTOP 门禁调 topology selftest（退化判红，负例实测抓出）、健康判据自身节点须在网且非孤立、归因类复发无守卫 WARN。实测节点 1238 / 边 1976 / 最大分量 798（64.5%）/ 分量 84；selftest 19/19。E2。
+- borrowed_from: N-321, M-238, check_cognition_topology
+- falsifier: 若 X16/X27 无 GUARDED_BY 或 CTOP 未调 selftest，则不成立
+- reverse_target: scripts/cognition_topology.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**M-239（R341·用户要求待裁清单+口径漂移修复+网健康机制）** 元机制——**「健康判据自己也要有健康检查」**：CTOP 此前从不调 topology selftest（自证退化无人发现）——本轮补：gate 调 selftest 退化判红 + 健康判据节点须在网非孤立 + 归因类目复发起 WARN。同族＝元门禁自指（R158 CT 消费层）。另：**归因类目守卫率** = 类目级复发处置读数（口径漂移为最大类 11 条→8/11 守卫）。E2。
+- borrowed_from: N-322, M-238, check_cognition_topology
+- falsifier: 若 CTOP 的 selftest 退化不能被 gate 抓出或健康判据不在网，则不成立
+- reverse_target: scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**C-302（R341·用户要求待裁清单+口径漂移修复+网健康机制）** ①UA 账本 +10 待裁（UA-06..15），X16/X27 补链后 UA-14/15 转 done（open 11）；②cognition_topology.py：载具对账扩展（file 全路径/basename 多 token 打分，并列各命中不同模块→多守卫）+ `selftest()` 可被门禁调用的 wrapper；③cognition_gate.py：CTOP 加类目守卫率/弱链接率/归因类部分无守卫 WARN + selftest 调用 + 自节点在网检查；④重派生（execute-all 30/30）、DS adapter 重装、3 宿主同步、gate err=2（既有 NPM/PKA）+ 3 条新 WARN（归因类待裁）。
+
+## R342 来时路深度复盘：以史为鉴·阶段判据·深度量纲·可失败展望（机制+SOP+LOOP 化）
+
+**N-323（R342·用户要求来时路深度复盘）** 用户「回望来时路的披荆斩棘，以史为鉴，可以知兴替，以人为鉴，可以知得失。不忘记自己何处来，经历了几个阶段，不知道未来的路如何走稳。再次进行来时路复盘，之前也做过相关时间实践，但是执行深度不够，现在需要深度辨析了。毕竟来时路，是关于实事求是的基础，是了解自身的基础。完善机制和元机制，以及SOP和LOOP。」→ R216 的来时路是**散文**（一次性、手写、无深度量纲、无判据、无门禁）。本轮落成机制：`scripts/journey_review.py` + `archive/.journey-review.json` + gate `check_journey_review`（JOURNEY 体检位）+ ACL `journey_refresh`（after=[topology_refresh]）+ 真文档 `archive/2026-12-19-R342-来时路深度复盘.md`。四问→四量（全从权威源派生）：FROM 段序（S0 内核/S1 第一次提炼/S2 引擎/S3 网 → 当前 P4，big_ratio=0.616，31/31 矛盾入主分量）；DEPTH 七维读数（coverage 0.808/reuse 0.418/reflow 0.694/evidence 1.0/selftest 0.884/hygiene 1.0/**closure 0.533 浅**）；STAGE 阶段谓词 P1–P4；OUTLOOK 9 条可失败展望（每条 falsifier+reflow_to）。实测发现并修**第三种 growth 条目形态** `**N-200**（R213-b）`（262 条漏认 → 时间线少 38 轮、growth 少 262 节点；修后 growth 546→803、round 111→156；selftest 19→22/22）。E2。
+- borrowed_from: N-322, M-239, check_journey_review
+- falsifier: 若时间线不能从账本派生（手填）或深度维读数不随权威源变，则不成立
+- reverse_target: scripts/journey_review.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_journey_review
+
+**M-240（R342·用户要求来时路深度复盘）** 元机制——**「来时路」必须机制化才不退化**：散文版是一次性的（R216 做过就完了，孤儿），换人就断。四条元机制：M1 历史量≠当前量（承接 R217：历史"当时做没做"不可判禁伪造、当前"能不能复算"可判）；M2 执行深度量纲（把"深度不够"变成七维读数+阈值，低于=浅点名不压绿）；M3 展望须可失败（承接 M6：每条 outlook 带 falsifier+reflow_to，缺一判红）；M4 自指健康（承接 R341：本判据自己在网+neg_example+gate 调 selftest）。SOP 四步（FROM→DEPTH→STAGE→OUTLOOK）+ LOOP（journey_refresh 在 topology_refresh 之后按拓扑重派生）。E2。
+- borrowed_from: N-323, M-239, check_journey_review
+- falsifier: 若「来时路」退化后 gate 抓不出（无 falsifier/维不足/自证退化），则不成立
+- reverse_target: scripts/journey_review.py, scripts/cognition_gate.py, scripts/active_cognition_loop.py
+- reflow_to: cognition_gate.py#check_journey_review
+
+**D-224（R342·用户要求来时路深度复盘）** 缺陷载体＝R216 来时路只有散文（无段序派生/无深度量纲/无阶段判据/无展望可失败/无门禁）；另实测 `cognition_topology.GROWTH_RE` 只认两种条目头 → 漏 262 条 `**N-200**（R213-b）`（时间线少 38 轮、growth 少 262 节点，同 R336 射程缺陷同族复发）。层＝L1 机制层（判据射程）+ L2 产生层（正则射程对齐）。修复＝新模块 journey_review + GROWTH_RE 加第二分支 + S20–S22 + criteria-index 登记 + gate 接入。
+- borrowed_from: M-240, N-323, check_journey_review
+- falsifier: 若时间线仍少 38 轮或 JOURNEY 体检位不在 gate 主流程，则不成立
+- reverse_target: scripts/journey_review.py, scripts/cognition_topology.py
+- reflow_to: cognition_topology.py#GROWTH_RE
+
+**C-303（R342·用户要求来时路深度复盘）** ①`scripts/journey_review.py`（新，580 行）：derive_timeline/derive_origins/derive_depth（7 维）/derive_stages/derive_outlook/derive_meta + validate + selftest（9 负例）+ check；②`cognition_topology.py`：GROWTH_RE 加第三形态分支 + S20–S22（22/22）；③`cognition_gate.py`：`check_journey_review` + 主流程调用；④`criteria-index` 登记 check_journey_review（147 条）+ neg-forms 重扫；⑤`active_cognition_loop.py`：ACTION_SPECS + journey_refresh（after=[topology_refresh]，deps 对账一致）；⑥真文档 `archive/2026-12-19-R342-来时路深度复盘.md`。
+- borrowed_from: N-323, M-240, D-224
+- falsifier: 若 gate 新增 err 或 JOURNEY 体检位未通过，则不成立
+- reverse_target: scripts/journey_review.py
+- reflow_to: cognition_gate.py#check_journey_review
+
+**R-309（R342·用户要求来时路深度复盘）** 回流产生层——①cognition_topology.py#GROWTH_RE（漏 262 条的射程缺陷修回产生层）②journey_review.py 新建（派生而非手填）③cognition_gate.check_journey_review 接主流程 ④criteria-index 登记。
+
+## R343 补登 · R328/R339/R340/R341 回流条（append-only 补登）
+
+**R-310（R339 补登·回流产生层）** 回流产生层——①`cognition_topology.py`：+GUARDED_BY 载具解析分支（模块 *.py / 章节号 M\d / 术语 token ↔ 判据 scope/desc/universe 唯一命中），是 N-320/M-237/C-300 的落点；②`S17` 负例修正（有守卫=GUARDED_BY，CITES 不算）；③重派生后 contr 入主分量 28/31（X4/X8/X12 留外）；④同轮 execute-all 30/30、DS adapter 重装 + 3 宿主同步。该轮当时写了 N/M/C 未写 R 条——本补登为回溯登记（append-only，不改原条）。
+
+**R-311（R340 补登·回流产生层）** 回流产生层——①`cognition_topology.py`：+`SAME_ATTRIBUTION` 归因类目节点（4 类，28 边，含 X5/X21/X22 从 X-E 继承）与 +`BASIS` 边（21→criterion + 3→fam）；②`selftest` +S18/S19；③CTOP 报数加「无 GUARDED_BY 矛盾 / 归因类目」；④重派生 31/31 矛盾入主分量。该轮当时写了 N/M/C 未写 R 条——本补登为回溯登记（append-only）。
+
+**R-312（R341 补登·回流产生层）** 回流产生层——①`cognition_topology.py`：载具对账 token 扩展（json/md 全路径 + 模块 basename 打分、并列各命中不同模块→多守卫）+ `selftest()` wrapper 可被门禁调；②`cognition_gate.py`：CTOP 加归因类目守卫率/弱链接率/归因类部分无守卫 WARN + selftest 调用 + 自节点在网检查；③无守卫矛盾 10→8（X16/X27 补链）。该轮当时写了 N/M/C 未写 R 条——本补登为回溯登记（append-only）。
+
+**R-313（R328 补登·回流产生层）** 回流产生层（原段已有「五类判定：…R失败回流（SAY_ONLY/ANCHOR_WEAK→回流 DO_GUARDS 映射，对账收敛）」散文判定但无 `**R-**` 条头）——①`scripts/say_do_alignment.py` DO_GUARDS 补 critique_evidence_binding→check_say_do_alignment 映射；②`absorption_audit.py` WORLD_KNOWLEDGE +protocol_decoupling_lsp_mcp/adversarial_review 两类 6 子机理；③同轮 absorption --selftest 6/6、--write 7类/26子机理 err=0。本补登为回溯登记（append-only，补条头不改原文）。
+
+## R344 补登 · R324 回流条（append-only 补登）
+
+**R-314（R324 补登·回流产生层）** 回流产生层（原段 D-216 写了 reflow_to「R-300回流」但 R-300 是 R325 的条目，本轮回溯补记为 R324 真回流条）——`deep_absorption.py` D1–D5 推进（det→savepoint→land→verify→commit/rollback）+ 三判据真落地 + 回滚三向对账（注入断链判红→回滚判绿→hash 幂等）；同轮 shallow_gaps 3→0。append-only 补登，不改原文。
+
+## R346 飞轮机制 + closure 复位 + 跨载体迹证 + 多载体 growth（用户裁定：推进 SOP/LOOP 飞轮）
+
+**N-324（R346·用户要求 closure 为何浅/84 轮空白/N-200 漏条/未收敛收敛/SOP-LOOP 飞轮）** ①**closure 浅根因三层**：窗口全集用 born_from ∪ R-rounds（幻影轮 321/324/359 挤出真实轮）；closed 要求"既 born 又 R 条"过严（R299 已裁定非判据类处置不算缺步）；R- 条后缀形态（`**R-305（R333·描述）**`）被 RC 正则漏认（同 GROWTH_RE 第三形态同族复发）。修：窗口=账本 headings（排「补登」块）→ closed=有 R 条（宽松）或 born 判据 → **closure 0.533→1.0（15/15）**；RC 同修 → 真缺步 WARN 9→0（补登 R-310..R-314：R328/339/340/341/324）。②**84 轮空白→跨载体迹证分级**：L1 261 / L2 59（archive-md·joint-reviews·audit-log·criteria.born_from·bid-skill-refs）/ **L0 22**（无迹证=编号空号，不造假回填）——迹证率 0.936。③**N-200 类漏条**：audit-log 对 R231–R235 载完整五类 31 条（N-218..222/M-139..143/D-127..131/C-201..205/13 R-），拓扑多载体读取 + token 去重 + inferred→实节点：growth 798→**828**。④**飞轮 `flywheel.py`**：五段（产/沉/用/回/再投入）逐轮判 + turn_rate 0.60 / reuse_gain 1.00 / gate 存量消费 120/147 + 滑点 8 轮可枚举 → gate `check_flywheel`（FLY 体检位）+ criteria-index（148）+ MM-20 + neg-forms 3 + selftest 4 负例。E2。
+- borrowed_from: N-323, M-240, check_flywheel
+- falsifier: 若 closure 仍<0.60 或飞轮五段缺段/读数不随源变，则不成立
+- reverse_target: scripts/journey_review.py, scripts/flywheel.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_flywheel
+
+**M-241（R346·用户要求 SOP/LOOP 飞轮）** 元机制——**「飞轮」=被消费非被写出**：循环是回到原点，飞轮是每转一圈能量留存更多（判据被下轮复用）。可失败量：turn_rate（五段齐全轮占比）≥0.30、reuse_gain（born 判据仍在 gate 被调用）≥0.50；滑点点名（缺哪段）。M1 只写不用的判据不计转动；M2 打滑→回流 active_cognition_loop；M3 飞轮自指（check_flywheel 登记+neg_example+gate 调 selftest）。同族＝cognition_metabolism 生产者-消费者-饥饿。E2。
+- borrowed_from: N-324, M-240, check_flywheel
+- falsifier: 若「飞轮」只测写出不测复用，或读数低于阈值不报点名，则不成立
+- reverse_target: scripts/flywheel.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_flywheel
+
+**D-225（R346·用户要求 closure/空白/飞轮）** **缺陷载体**＝①journey closure 量纲错配（窗口=born token 并集，含幻影轮）+ 过严 + RC 后缀正则失明；②84 轮缺口=只读 growth-ledger 一本书（量纲错配：缺陷量是「不可追溯」不是「账本没条目」）；③audit-log 载的 31 条五类未被拓扑读（N-200 类 inferred 孤儿）；④abstraction_lattice FEEDBACK 边因无 DEC 节点被 `if not decs: continue` 全丢 → n_loop=0（飞轮没环）。**证据载体**＝journey --json（closure 1.0 / L0 22）；topology（growth 828，audit-log 30 实节点）；lattice（n_loop 1 / FEEDBACK 12）；flywheel --json（turn_rate 0.60 / reuse_gain 1.00）。**修复算子**＝窗口改 headings、多载体迹证分级、多载体 growth 读取、FEEDBACK 指向 EXEC 项节点（n_loop 0→1 / 边 0→12）。**层**＝L1 量纲层 + L2 派生层。
+- borrowed_from: M-241, N-324, check_flywheel
+- falsifier: 若 closure 不回 1.0 或 n_loop 仍 0 或 L0 仍 84，则不成立
+- reverse_target: scripts/journey_review.py, scripts/cognition_topology.py, scripts/abstraction_lattice.py
+- reflow_to: abstraction_lattice.py#FEEDBACK
+
+**C-304（R346·用户要求 closure/空白/飞轮）** ①journey_review：closure 三层修 + round_attestation（L1/L2/L0）+ 展望 L0 revisit + H1 修（不写死宿主路径）；②cognition_topology：audit-log 多载体 growth（+30 实节点，inferred 升级）；③cognition_gate：RC 正则后缀 + 全文补登 + 排「补登」块 + `check_flywheel` 接入主流程；④abstraction_lattice：FEEDBACK 改指 EXEC 项节点（LOOP 0→1）；⑤new `scripts/flywheel.py` + `archive/.flywheel.json` + `archive/2026-12-19-R343-飞轮SOP与LOOP.md`；⑥scope_check --sync 16 条 universe.kind；docnum 2 处 @quote；budget_governor --auto 补容量台账轮 343。
+- borrowed_from: N-324, M-241, D-225
+- falsifier: 若 gate 新增 err 或 FLY/JOURNEY 未通过，则不成立
+- reverse_target: scripts/journey_review.py, scripts/flywheel.py
+- reflow_to: cognition_gate.py#check_flywheel
+
+**R-315（R346·用户要求 closure/空白/飞轮）** 回流产生层——①journey_review（closure 口径对齐账本 headings / 迹证分级 / 多载体）②cognition_topology（audit-log 多载体 + inferred 升级）③cognition_gate（RC 后缀+补登全文+check_flywheel）④abstraction_lattice（FEEDBACK 指向 EXEC 项）⑤flywheel.py 新机制。
+
+## R347 飞轮打滑点 9 轮补平 + 全史盘点（history_scope）：跨项目/跨引擎史料制度化
+
+**N-326（R347·用户裁定：飞轮 9 轮打滑点按顺序补上 + 全史盘点）** ①**飞轮口径修正**（量纲对齐「该轮产出沉淀为可复用资产」）：`flywheel.py` deposit 从「只认 born_from 新判据」扩为「born_from 新判据 OR 该轮账本段提及既有判据（`_segments_by_round`/`_criteria_mentioned`）」；reenter 从「全文出现即真（末轮自证假阳）」改为「只认后轮段落（`_later_mention_rounds`）」，末轮无后轮 → `pending` 不计打滑；`deposit_evidence/touched/reenter_in/pending` 报出。②**纠两处 born_from 误标**：`check_control_loop_lens` R332→**R333**（R332 账本块无此判据，R333 N-316 明确新增）、`check_flywheel` R343→**R346**（R343 是补登块号非工作轮，R346 N-324/C-304 明确新增），docstring 与 criteria-index 同步；记 `born_from_corrected` 凭证。③**9 轮打滑点**（328/330/333/334/336/339/340/341/346）：328/330/333/336/339/340 已补平；334/341 缺 reenter（它们触及的 check_joint_audit/check_absorption_audit/check_abstraction_lattice/check_cognition_topology/check_cognitive_bootstrap 无后轮段落引用）→ 诚实留观。修后 turn_rate 0.55→**0.75**（15/20），滑点 9→**4**（324/334/341/342 缺 reenter——324/342 是 reenter 旧实现假阳被纠正后新暴露的真缺口），pending=[346]。④**全史盘点 `history_scope.py`**：跨项目/跨引擎/跨载体 10 卷——游戏《人物志》223 份详情档 + 33 个日志版本 + 349 条原则；bid-tech-proposal；本仓 4 本账；WorkBuddy（95 会话/68 工作区/35 空间）、opencode（42 会话/16410 消息/6.4G 库）、DeepSeek Harness（46 会话/8 工作区目录）；gate `check_history_scope`（HIST 体检位）+ criteria-index 149 条 + selftest 3 负例。⑤`journey_review` origins 加 `history_scope`（10 卷/3 引擎/游戏 223 档）。E2。
+- borrowed_from: check_flywheel, check_journey_review, check_decision_closure, check_joint_audit, check_absorption_audit, check_abstraction_lattice, check_cognition_topology, check_cognitive_bootstrap
+- falsifier: 若 328/330/333/336/339/340 仍打滑、或 9 轮仍全为 slip、或 history_scope 卷<4，则不成立
+- reverse_target: scripts/flywheel.py, scripts/history_scope.py, scripts/journey_review.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_history_scope, archive/.flywheel.json
+
+**M-243（R347·飞轮补平+全史）** 元机制——**「飞轮打滑点的根因不是懒，是量纲把资产写在只认新判据一个抽屉」**：9 轮里 6 轮沉淀的是「既有判据被扩展（账本段触及既有判据）」，旧 deposit 只认 born_from → 系统性把做了的事记成没沉；另 2 轮 born_from 标注错（docstring 写错轮号）；reenter 旧实现（全文出现即真）制造假转。元规则：**飞轮每段须有「该段的证据形态」不止一种；判据的判据（口径）自身要被负例自证**（R347 selftest 4 负例）。**史不独卷**：来时路不只本仓一本账——三编辑器会话 + 游戏 223 档 + 兄弟技能都是「卷」。E2。
+- borrowed_from: N-326, D-227, C-306
+- falsifier: 若新口径下检验不出「只认一种证据形态」的盲区、或负例不能抓出则元机制不成立
+- reverse_target: scripts/flywheel.py, scripts/history_scope.py
+- reflow_to: cognition_gate.py#check_flywheel, scripts/history_scope.py
+
+**D-227（R347）** 缺陷载体＝①flywheel.deposit 只认 born_from 新判据（既有判据扩展的 6 轮被判沉淀=0）；②reenter 全文本出现即真（末轮/自证假阳）；③check_control_loop_lens born_from R332 与 check_flywheel born_from R343 两处误标；④来时路只盘本仓一本账，游戏 223 档 + 三编辑器 183 会话不进入「来时路」。**证据**＝`.flywheel.json` 修前 slip 9（328/330/333/334/336/339/340/341/346）修后 slip 4、turn_rate 0.55→0.75；`.history-scope.json` 10 卷/3 引擎/223 档。**修复算子**＝deposit 认「born 或账本段提及判据」、reenter 只认后轮段、改正两处 born_from、新增 history_scope 全史盘点。**层**＝L1 量纲层（沉没资产漏计）+L2 过程机制（盘点射程）。
+- borrowed_from: M-243, N-326
+- falsifier: 若 turn_rate 不升（0.55→≥0.75）或滑点仍 9 或 history_scope 卷<4，则不成立
+- reverse_target: scripts/flywheel.py, scripts/history_scope.py
+- reflow_to: cognition_gate.py#check_flywheel, cognition_gate.py#check_history_scope
+
+**C-306（R347）** ①flywheel.py：+_segments_by_round/_criteria_mentioned/_later_mention_rounds；deposit/consume 含「账本段提及既有判据」；reenter 只认后轮段（末轮 pending）；+4 负例；turn_rate 0.55→0.75、滑点 9→4、pending 1；②criteria-index：check_control_loop_lens born_from R332→R333、check_flywheel R343→R346（+born_from_corrected 凭证），新增 check_history_scope（149 条）；③gate 主流程加 check_history_scope（HIST 体检位）+ docstring；④journey_review origins.history_scope；⑤history_scope 写 archive/.history-scope.json（10 卷/3 引擎/游戏 223 档/183 会话）。
+- borrowed_from: N-326, M-243, D-227
+- falsifier: 若 gate 新增 err（除既有 NPM/PKA 守夜点）或 FLY/HIST 未通过，则不成立
+- reverse_target: scripts/flywheel.py, scripts/history_scope.py
+- reflow_to: cognition_gate.py#check_history_scope
+
+**R-317（R347·飞轮补平+全史）**：回流产生层——①flywheel.py 口径修正（deposit 认账本段提及判据；reenter 只认后轮段；+负例）；②criteria-index 两处 born_from 纠正 + 新增 check_history_scope；③history_scope.py 新机制 + gate check_history_scope；④journey_review origins 接全史卷；⑤飞轮落盘/同步。
+
+## R348 以史为鉴完善认知网（MENTIONS 边）+ 理论框架透镜 theory_lens + 制度飞轮
+
+**N-327（R348·用户裁定：以史为鉴完善认知网 + 钱学森系统控制论推广理论框架 + 制度飞轮）** ①**认知网完善 MENTIONS 边**：`cognition_topology.py` 新增 8d-bis——轮次段（growth-ledger `## Rnn`）提及的 criteria-index 判据名 → MENTIONS 边（只认已登记判据，不猜不造）；实测 **+181 边**，节点 1595 / 边 2832（原 2651）/ 分量 100→**71** / 最大分量 1199=**75.2%**（原 63.2%）；CTOP 强边集合纳入 MENTIONS。②**理论框架透镜 `theory_lens.py`**（推广 R332 控制论透镜）：framework→elements→axis/判据落点→criteria-index 真存在 + gate 真调用（承载）；内置 4 框架 18 要素（工程控制论 6 / 系统工程 5 / 一般系统论 4 / 二阶控制论 3）承载率 1.00；THRY 判据（check_theory_lens：框架≥2/要素≥3/每要素有落点/selftest 3 负例）+ criteria-index 150 条 + MM-20 + ACL theory_lens_refresh。③**制度飞轮读数**：flywheel.institution（机制族 20 / 成员判据 119 / 覆盖 119=0.793 / 裁定 24 active 24）。④R348 文档《2026-12-19-R348-理论框架透镜与认知网SOP.md》（含认知网 SOP 五步 build/connect/verify/reflow/flywheel 与 LOOP）。E2。
+- borrowed_from: check_cognition_topology, check_theory_lens, check_flywheel, check_control_loop_lens, check_mechanism_map
+- falsifier: 若 MENTIONS 边为 0 或连通度<50%、或 theory_lens 框架<2/要素无落点、或 institution 读数缺，则不成立
+- reverse_target: scripts/cognition_topology.py, scripts/theory_lens.py, scripts/flywheel.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_theory_lens, cognition_gate.py#check_cognition_topology
+
+**M-244（R348·理论框架推广+制度飞轮）** 元机制——**「理论框架要能推广，须『框架→要素→承载』通用化，不是再读一遍书」**：R332 的 control_loop_lens 只对《工程控制论》一次性映射；推广到更多领域=把「理论骨架×要素→横跨轴/判据承载」做成通用透镜（theory_lens）：框架≥2（单框架=读书笔记）、每要素须有落点（轴/判据皆空=空话）、承载=criteria-index 真存在 + gate 真调（AST Call，防自说自话）；语义映射属 META/MANUAL。制度 = 裁定 + 判据 + 机制族 + 门禁；元制度 = 判据的判据（admission/quantum/selftest）；飞轮读数 institution（mech_cover_rate）与认知飞轮互补。E2。
+- borrowed_from: N-327, D-228, C-307
+- falsifier: 若新框架无法登记要素/落点、或承载率恒真（不随 gate 调用变化），则元机制不成立
+- reverse_target: scripts/theory_lens.py, scripts/flywheel.py
+- reflow_to: cognition_gate.py#check_theory_lens
+
+**D-228（R348）** 缺陷载体＝①认知网 90 个孤儿轮的账本段提及既有判据但拓扑只认 born_from → 孤岛（连通度 63.2%、分量 100）；②理论框架只有 control_loop_lens 一次性的（无推广机制、无框架注册/承载率/负例）；③制度层无量纲（机制族/裁定/覆盖无读数）。**证据**＝`.cognition-topology.json` MENTIONS 181 / 分量 71 / 最大分量 75.2%；`.theory-lens.json` 4 框架 18 要素承载 1.00；`flywheel.institution` mech_cover_rate 0.793。**修复算子**＝8d-bis MENTIONS 派生（不造只认已登记判据）；新增 theory_lens.py + check_theory_lens（THRY）+ 登记 + MM-20 + ACL；flywheel 加 institution。**层**＝L1 量纲层（制度/理论框架）+ L2 派生层（拓扑边）。
+- borrowed_from: M-244, N-327
+- falsifier: 若 MENTIONS=0 或 THRY 退化不被抓，则不成立
+- reverse_target: scripts/cognition_topology.py, scripts/theory_lens.py
+- reflow_to: cognition_gate.py#check_theory_lens
+
+**C-307（R348）** ①cognition_topology.py：+8d-bis MENTIONS 边（轮次段→判据，181 边，连通度 63.2%→75.2%、分量 100→71）；②cognition_gate.py：CTOP 强边集合+链接层边含 MENTIONS；+check_theory_lens（THRY 体检位）入主流程；③new scripts/theory_lens.py（4 框架 18 要素，selftest 3 负例）；④criteria-index 150 条（+check_theory_lens）+ MM-20 + ACL theory_lens_refresh（32 动作）；⑤flywheel.py institution 读数（mech_cover_rate 0.793 / 判据覆盖 119 / 裁定 24）；⑥neg-forms 重扫 365 条、execute-all 全 0 err、3 宿主同步、R348 文档。
+- borrowed_from: N-327, M-244, D-228
+- falsifier: 若 gate 新增 err（除既有 NPM/PKA 守夜点）或 CTOP/THRY/FLY 未通过，则不成立
+- reverse_target: scripts/cognition_topology.py, scripts/theory_lens.py, scripts/flywheel.py
+- reflow_to: cognition_gate.py#check_theory_lens
+
+**R-318（R348·理论框架推广+规则）**：回流产生层——①cognition_topology.py：+8d-bis MENTIONS 派生；②新 scripts/theory_lens.py + gate check_theory_lens（THRY）+ criteria-index + MM-20 + ACL theory_lens_refresh；③flywheel.institution；④neg-forms 重扫、execute-all 重派生、3 宿主同步、文档落盘。
+
+## R349 通用透镜 SOP 落地 + 剩余项第一性收束 + 变量矛盾消融 X33 + 名词总表
+
+**N-328（R349·用户裁定：通用透镜SOP/剩余项收束/名词表/矛盾消融）** ①**X33 矛盾消融**（用户指出「工程控制论/系统工程不是一个吗」）：`theory_lens.py` 把《工程控制论》6 要素与《系统工程》5 要素拆成两个 framework＝同一体系拆两源；消融裁定归并为一个 framework `qian_systems`（两 view：engineering_cybernetics 6 / systems_science 5），框架数 4→**3**（views 4），要素 18 承载 1.00；selftest +X33 负例；contradictions.md 追加 X33。②**theory_lens SOP 五步**写入 protocol（S1 登记框架→S2 定落点→S3 承载核验→S4 承载率→S5 负例自证）。③**剩余项收束**：弱链接 129→**7**（0.4%：强边集合纳入 DERIVED_BY/CITES/SAME_ATTRIBUTION + 8c-bis 轮次标题括注 token→GROWS_IN；余 7 个 inferred growth 仅正文引用令牌，诚实边界）；无 GUARDED_BY 8 → CTOP 判据「无守卫矛盾须 UA 挂账」8/8 有 UA；归因类指针断链 0/3 → 8f 类目级守卫（attr:指针断链→check_addr_law 类目守卫，desc 声明派生）；L0 23 → 观测处置册 journey_l0 accept；L2 时间线 → `history_timeline.py`（495 事件：游戏 271/插件 87/WB 95/OC 42/DSH 7，2026-03-10→12-19）+ gate `check_timeline`（TLN 体检位）+ criteria-index 151 条 + MM-20 + ACL history_timeline_refresh。④**名词总表** `references/73-名词总表-交流基础.md`（层级量纲/边类型/机制族/判据名/透镜名词）。E2。
+- borrowed_from: check_theory_lens, check_timeline, check_cognition_topology, check_flywheel, check_history_scope
+- falsifier: 若 theory_lens 仍把钱学森体系拆两 framework、或弱链接>50、或 TLP/TLN 体检位未通过，则不成立
+- reverse_target: scripts/theory_lens.py, scripts/history_timeline.py, scripts/cognition_topology.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_theory_lens, cognition_gate.py#check_timeline
+
+**M-245（R349·收束）** 元机制——**「无守卫不是终点：每条未收束项都要有『收束通道』」**：无 GUARDED_BY 矛盾 → 必须挂 UA（或类目级守卫）；弱链接 → 强边语义定义要能涵盖派生边（DERIVED_BY/CITES/SAME_ATTRIBUTION）+ 标题括注 token 的 GROWS_IN；指针断链类 → 类目级守卫（一条类目守卫判据守一类，不必逐条）；L0 → 观测处置册 accept（历史量不可判）；L2 → 时间线派生。通则：缺口的另一端须有「谁在管」的账（UA/观测册/类目守卫/时间线），否则只报不闭。E2。
+- borrowed_from: N-328, D-229
+- falsifier: 若收束通道缺一（无账/无守卫/无派生）仍不报，则元机制不成立
+- reverse_target: scripts/cognition_gate.py, scripts/cognition_topology.py, scripts/history_timeline.py
+- reflow_to: cognition_gate.py#check_cognition_topology
+
+**D-229（R349）** 缺陷载体＝①钱学森体系被 theory_lens 拆成 2 个 framework（X33）；②弱链接度量只碰窄强边集（129 含 DERIVED_BY/CITES/SAME_ATTRIBUTION 等语义边）；③无守卫矛盾无收束判据；④归因类指针断链成员级 0 守卫；⑤L0 23 无处置；⑥L2 时间线未做。**证据**＝`.theory-lens.json` 框架 4→3 views 4 承载 1.00；CTOP 弱链接 129→7（0.4%）；X33 在 contradictions.md；`.history-timeline.json` 495 事件。**修复算子**＝X33 归并 views、强边扩容+标题括注 GROWS_IN、UA 收束判据、类目级守卫、观测处置、history_timeline。**层**＝L1 量纲层 + L2 派生层。
+- borrowed_from: M-245, N-328
+- falsifier: 若 X33 未入 contradictions、或仍拆两 framework、或时间线事件<10，则不成立
+- reverse_target: scripts/theory_lens.py, scripts/history_timeline.py, scripts/cognition_topology.py
+- reflow_to: cognition_gate.py#check_timeline
+
+**C-308（R349）** ①theory_lens：X33 归并 qian_systems（两 views）+ SOP 五步 + selftest X33 负例；②cognition_topology：8c-bis 标题括注 GROWS_IN（弱链接-2）+ 8f 归因类目类目级守卫 GUARDED_BY；③cognition_gate：_strong 扩容（DERIVED_BY/CITES/SAME_ATTRIBUTION）、CTOP UA 收束判据 + 类目级守卫计率、+check_timeline（TLN）；④new scripts/history_timeline.py（495 事件）；⑤criteria-index 151（+check_timeline）；MM-20 +2；ACL history_timeline_refresh（33 动作）；⑥references/73-名词总表-交流基础.md；⑦X33 入矛盾册；obs-disposition journey_l0；⑧neg-forms 368 条重扫、execute-all 0 err、3 宿主同步、R349 文档。
+- borrowed_from: N-328, M-245, D-229
+- falsifier: 若 gate 新增 err（除既有 NPM/PKA 守夜点）或 THRY/TLN/CTOP/FLY 未通过，则不成立
+- reverse_target: scripts/theory_lens.py, scripts/history_timeline.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_timeline
+
+**R-319（R349·收束+消融）**：回流产生层——①theory_lens X33 归并 + SOP 五步；②topology 8c-bis/8f；③gate CTOP 收束判据 + check_timeline；④history_timeline.py 新机制；⑤名词总表 references/73；⑥X33 入矛盾册、obs-disposition journey_l0。
+
+## R350 8 条无守卫 UA 待裁清单 + 时延第一性修复（history_scope 115s 路径 bug）+ 4 归因类目类目守卫 + 自驱三力自审
+
+**N-329（R350·用户裁定：8条UA待裁清单/时延/设计模式架构/自驱力三问）** ①**8 条无守卫矛盾 UA 待裁清单**（UA-06..UA-13，owner=user due 2027-03-31）列给用户直接裁：每条给「矛盾/归因/可选裁项（维持现状·通用判据·授权外部修）」。②**归因 4 类目全有类目级守卫**（R349 只有指针断链 1 个）：口径漂移→semantic_alignment.py#check_coordinate_authority、域混用→check_scope_split、状态轴错位→check_status_axis、指针断链→check_addr_law（criteria desc 声明，8f 自动派生 attr→crit GUARDED_BY）；CTOP 类目守卫率 7/7 域混用、9/12 口径、0/3 指针、7/7 状态轴「类目级守」→ **归因类目复发守卫 4/4**。③**时延第一性修复**：GATE_TRACE 实测门禁 351.6s 最大单点 `check_history_scope` **231.2s（68%）**→ 根因 `history_scope._skill_volumes` 路径少一级 `_home()/".workbuddy"` 而不是 `~/.workbuddy/skills` → 把 .workbuddy 下 workspace 80261/plugins 14798/binaries 19229 等 15 万文件全 rglob→115s；修后 3.6s（32×），门禁 **205.9s**；gate main 默认 WP_JOBS 并行（写点扫描 8→4.35s）；history_scope selftest +2 负例（路径须对 ~/.workbuddy/skills / 不指根）。④**自驱三力自审**：饥饿=metabolism（151 判据 hungry 0，但 11 条元认知 consumer 全空=未建模）；矛盾=topology（32 节点、无守卫 8 挂 UA、类目守卫 4/4）；生命周期=admission/29 候选生命周期/absorption L5/stale 体检；触发=钩子 60 轮/ACL 33 动作/flywheel 0.95/institution 0.795/HIST 10 卷/TLN 495 事件。⑤**设计模式映射表**（SSOT/生成器/单写者/适配器/契约测试/分层/熔断/分支版本/缓存键/背压/可观测/防腐层 15 项→本仓判据载体；R350 新增「路径拼接断言对象类目」）。E2。
+- borrowed_from: check_cognition_topology, check_history_scope, check_flywheel, check_cognition_metabolism
+- falsifier: 若门禁仍 >300s 或 history_scope 仍 >60s 或 4 归因类目仍有未守（类目级）则不成立
+- reverse_target: scripts/history_scope.py, scripts/cognition_gate.py, archive/.criteria-index.json
+- reflow_to: cognition_gate.py#check_cognition_topology, cognition_gate.py#check_history_scope
+
+**M-246（R350·时延+自驱）** 元机制——**「遍历的范围要断言对象类目」**（同缓存键/寻址族）：`rglob` 少一级目录 = 把 15 万文件当史料扫，115s；修后 3.6s。耗时不是判据，**耗时占比是观测面**——`TIMING_SHARE_WARN_PCT=40` 只在 `GATE_TRACE=1` stderr 输出，不进收据不进日志，于是「一条判据吃 68%」无人看见；元规则：观测面要能被下一轮看见（收据/日志）。**自驱三力**：饥饿(无消费者→hungry→出口)→矛盾(不一致→归因类目→类目级守卫/UA)→生命周期(准入/转正/退役/吸收 L5)；三力各在一个体检位，**缺「自驱力总表」**（合成读数：饥饿率/矛盾收回率/生命周期闭环率）→ 待建。元认知 consumer 必须从判据 method 派生（现写死 [] = 未建模），否则「元机制被用没有」不可判。E2。
+- borrowed_from: N-329, D-230, C-309
+- falsifier: 若耗时 351→206 不成立、或 4 归因类目无类目级守卫、或 history_scope selftest 负例抓不出路径错，则元机制不成立
+- reverse_target: scripts/history_scope.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_history_scope
+
+**D-230（R350）** 缺陷载体＝①`history_scope._skill_volumes` 路径=~/.workbuddy 根（非 skills）→ 15 万文件 rglob 115s、门禁单判据 231s 占 68%；②归因类目 4 类只有 1 类有类目级守卫（3 类成员级 0 守卫）；③元认知 11 条 consumer 写死 []（未建模）；④耗时占比不进收据（观测面不可见）。**证据**＝GATE_TRACE：check_history_scope 231.185s 修后 _carrier_volumes 115.91→3.63s、门禁 351.6→205.9s；CTOP 类目守卫率 4/4 类目级守。**修复算子**＝路径断言（+selftest 2 负例）、WP_JOBS 默认并行、3 类目 desc 声明→8f 派生、UA 清单标注。**层**＝L1 量纲层（耗时观测）+L2 机制层（路径断言/类目守卫）。
+- borrowed_from: M-246, N-329
+- falsifier: 若门禁仍>300s 或 history_scope 路径仍指 .workbuddy 根，则不成立
+- reverse_target: scripts/history_scope.py, scripts/cognition_gate.py, archive/.criteria-index.json
+- reflow_to: cognition_gate.py#check_history_scope
+
+**C-309（R350）** ①history_scope.py 修 _skill_volumes 路径 + selftest 2 负例；②gate main 默认 WP_JOBS 并行；③criteria-index 3 归因类目 desc 类目守卫（+8f 派生 3 新边 attr→crit）；④user-actions UA-06..13 标注待裁清单；⑤R350 文档（UA 清单表/时延/自驱三力/设计模式映射/下一缺口）；⑥账本 N-329/M-246/D-230/C-309/R-320/JR-248。
+- borrowed_from: N-329, M-246, D-230
+- falsifier: 若 gate 新增 err（除既有 NPM/PKA 守夜点）或 CTOP 报未守则类目不成立
+- reverse_target: scripts/history_scope.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_history_scope
+
+**R-320（R350·时延+自驱）**：回流产生层——①history_scope 路径断言 + selftest；②WP_JOBS 默认并行；③3 类目守卫 desc→8f；④UA 待裁清单；⑤R350 文档与自驱三力缺口（总表/元认知 consumer/机制族休眠/矛盾自动 UA）。
+
+
+## 补记 · 幂等修复（IDEMPOTENT 三根因，接 R350）
+
+**D-232（补记·幂等三根因修复）** 缺陷载体＝①`redact.tag_of` meta.n 每次调用 +1（读改被读之物 +65B/跑）；②`verdict.write` 同源重写 prev 复制 warns 数组（+745~1003B/跑）；③`budget_governor.measure` archive 载荷把自产收据 `.gate-verdict.json/.project-alias.json` 计入（收据大小随上一张收据源不同/同源而变：源不同带 prev.warns 21KB、同源 same 版少 19KB→净增长数值两次不同）。**证据**＝副本树两次门禁 diff 仅「净增长」数字差 562~745B；修后 same? True（66.8s/66.4s）。**修复算子**＝meta.n 只在首次注册置 0；同源标 same:True 不复制数组 + diff() 兼容 same 返差集 0；收据排除出 archive 载荷（归 snapshot）。**层**＝L1 量纲层（载荷口径）＋L2 机制层（幂等）。元机制：**自产写回是幂等的敌人**——状态文件计入预算载荷前须判「它是否每跑必变」，每跑必变者归 snapshot 不归 payload（与 R170「耗时不可幂等」同族）。
+- borrowed_from: M-246, N-329
+- falsifier: 若副本树两次门禁仍不逐字相同，则不成立
+- reverse_target: scripts/redact.py, scripts/verdict.py, scripts/budget_governor.py
+- reflow_to: scripts/specimens.py#IDEMPOTENT
+
+## R353 收口：按需回归验证 + 三元机制落账 + 反重复读取纪律（含 R352 并入）
+
+**N-333（R353·用户：完成前两轮剩余任务，注意重复犯错）** ①**前两轮剩余项**：R351 的 specimens 按需触发（R352 已做：3 派生件入 SELF_OUTPUTS + specimens --if-stale + ACL args）实测 **秒级沿用**（回归集按需触发：判据实现未变，沿用上轮 26 项裁定，rc=0）；R351 的 NPM 副本态→观测 WARN、PKA K1 可派生类剔除已做；R351 文档 + 横跨清单 HTML 已在。②**三元机制落账**：M-249 成本守恒（观测面）、M-250 调度 SOP（只读并行/写串行/不取长输出/长任务一次）、M-251 按需回归（缓存键含源哈希射程固定）；`references/74-调度与成本SOP.md` 落成。③**反重复读取**（用户 R353 指出复发）：已写进 SOP S3，并记 D-235。E2。
+- borrowed_from: check_flywheel, check_cognition_topology, check_specimens_script
+- falsifier: 若 specimens --if-stale 仍全量跑 26 样本 / 或 M 条目未入账 / 则不成
+- reverse_target: scripts/specimens.py, scripts/active_cognition_loop.py, references/74-调度与成本SOP.md
+- reflow_to: scripts/specimens.py#--if-stale
+
+**M-249（R353·成本守恒）** 元机制——预算不是 token 多少而是「每轮有效产出/成本」；成本（返回字节+后台等待）当**观测面**（如 timing）不判红；超阈值报「本轮成本超标」。
+- borrowed_from: M-250, N-333
+- falsifier: 若成本观测不与轮次账对齐（无读数）则不成
+- reverse_target: references/74-调度与成本SOP.md
+- reflow_to: archive/.execution-receipts.json
+
+**M-250（R353·调度 SOP）** 元机制——只读并行/写串行/不取长输出/长任务只提交一次/不重取已完成旧任务；**纪律须落条文不可只口头承诺**（R352→R353 复发即证）。
+- borrowed_from: N-333
+- falsifier: 若再出现重取旧任务而条文未拦（无机制）则不成
+- reverse_target: references/74-调度与成本SOP.md
+- reflow_to: scripts/active_cognition_loop.py
+
+**M-251（R353·按需回归）** 元机制——回归集是「判据的判据」的缓存不是每轮仪式；缓存键须含源内容哈希；R352 修的就是键的射程漏 3 个派生件（.journey-review/.theory-lens/.history-timeline 入 SELF_OUTPUTS）→ 键永失配 → 缓存永不命中 → `--if-stale` 秒级沿用。
+- borrowed_from: N-333, M-249
+- falsifier: 若之后 execute-all 中 specimens 仍每轮全量（> 60s）则不成
+- reverse_target: scripts/specimens.py, scripts/verdict.py
+- reflow_to: scripts/specimens.py#--if-stale
+
+**D-235（R353）** 缺陷载体＝本轮重复对**已完成且被覆盖**的后台任务调用 TaskOutput（R350 已列清单，R352 又对长任务反复 block=true 轮询）——执行纪律未机制化（只在回复里承诺）。**证据**＝用户 R353 指出。**修复算子**＝SOP S3 条文 + M-250 + 本 D 记录（纪律落条文）。**层**＝L2 过程机制（调度纪律）。
+- borrowed_from: M-250, N-333
+- falsifier: 若仍有重取旧任务且无条文依据，则不成
+- reverse_target: references/74-调度与成本SOP.md
+- reflow_to: scripts/active_cognition_loop.py
+
+**C-313（R353）** ①references/74-调度与成本SOP.md 落成（M-249/250/251 三机制）；②specimens --if-stale 实测秒级（rc=0 沿用 26 项）；③三宿主同步 + 门禁复验；④本账。
+- borrowed_from: N-333, M-249, M-250, M-251, D-235
+- falsifier: 若 gate 新增 err（除既有守夜点）或 --if-stale 不生效则不成
+- reverse_target: references/74-调度与成本SOP.md, scripts/specimens.py
+- reflow_to: scripts/specimens.py#--if-stale
+
+**R-324（R353·按需回归+纪律）**：回流产生层——①3 派生件入 SELF_OUTPUTS（缓存键射程固定）；②--if-stale 秒级沿用；③references/74 SOP 落条文；④反重复读取 D-235。
+
+
+## 补正 · 借肩假引用改正（接 R353）
+
+**C-314（补正）** N-333 的 borrowed_from 写了 `check_specimens_script`（不存在）→ 触「借肩引用不存在（假复用）」。改正：borrowed_from 只允许 criteria-index 已登记名：`check_flywheel, check_cognition_topology, check_journey_review, check_history_scope`。本条为 append-only 补正，不改 N-333 原文。
+- borrowed_from: check_flywheel, check_cognition_topology
+- falsifier: 若 gate 仍报借肩假引用则不成立
+- reverse_target: archive/governance/growth-ledger.md
+- reflow_to: cognition_gate.py#check_borrowed
+
+
+## 声明更正 · N-333（R353 更正借肩）
+
+**声明更正·N-333（R353）** 更正 borrowed_from：删去不存在的 check_specimens_script（假复用）；borrowed_from 改为 check_flywheel, check_cognition_topology, check_journey_review, check_history_scope（均为 criteria-index 已登记）。_before 原值含 check_specimens_script。
+- borrowed_from: check_flywheel, check_cognition_topology
+- falsifier: 若 gate 仍报借肩假引用则不成立
+- reverse_target: archive/governance/growth-ledger.md
+- reflow_to: cognition_gate.py#check_borrowed
+
+
+## 声明更正 · N-333（R353 更正·仅 borrowed_from）
+
+**声明更正·N-333（R353）** 更正 borrowed_from：删去不存在的 check_specimens_script（假复用）；borrowed_from 改为 check_flywheel, check_cognition_topology, check_journey_review, check_history_scope（均为 criteria-index 已登记）。_before 含 check_specimens_script。原 falsifier/reverse_target/reflow_to 保留（本块不覆盖）。
+- borrowed_from: check_flywheel, check_cognition_topology, check_journey_review, check_history_scope
+
+## R354 三力总表落地 + 元认知消费者建模 + 三机制闭环核实
+
+**N-334（R354·用户：继续推进未完成任务、三机制落地深度与闭环）** ①**三力总表（driver）落进代谢**：`cognition_metabolism` 输出 `drive` 块——饥饿（判据 151 hungry 0；**元认知 11 条：消费 4/11，7 条无消费者**）、矛盾（32 条，守 24 / 无守 8；归因类目级守 4/4）、生命周期（准入/29 生命周期/吸收 L5）；MET 体检位 note 输出该读数一行（`三力总表：元认知消费 4/11｜矛盾 守24/无守8｜归因类目级守 4/4`）。②**元认知消费者建模**（补上 R350 缺口）：`cognition_metabolism` 的 meta consumer 不再写死 `[]`，从 criteria-index 的 `method` 派生（M1 被 68 判据 method 引用即消费）。③**三机制闭环核实**：M-251 按需回归=闭环（`specimens --if-stale` 实测秒级 + gate 回归集状态判据守）；M-250 调度 SOP=条文 + D-235（人查，工具调用不可机检，诚实边界）；M-249 成本守恒=观测面 timing（不新增 schema）。E2。
+- borrowed_from: check_cognition_metabolism, check_cognition_topology, check_flywheel
+- falsifier: 若 drive 读数为空/写死、或元认知 consumer 仍全空、或 --if-stale 不秒级，则不成
+- reverse_target: scripts/cognition_metabolism.py, scripts/cognition_gate.py
+- reflow_to: cognition_gate.py#check_cognition_metabolism
+
+**M-252（R354·三力总表）** 元机制——自驱三力（饥饿/矛盾/生命周期）此前各在一个体检位，无合成读数；「没有总表」＝无法一眼看体系是否在动。落地：代谢 `drive` 块把三力合成一处、MET 行输出；饿了看 hungry（判据 0 / 元认知 7 条待消费）、矛盾看无守 8、生命周期看准入/L5。三力合成后「自驱是否在动」变成一可读行。E2。
+- borrowed_from: N-334, D-236
+- falsifier: 若 drive 三力有一项无读数（写死）则不成
+- reverse_target: scripts/cognition_metabolism.py
+- reflow_to: cognition_gate.py#check_cognition_metabolism
+
+**D-236（R354）** 缺陷载体＝①元认知 11 条 consumer 在代谢里写死 `[]`（R350 已点未修）；②三力分散在三个体检位无合成读数；③三机制只有 M 条无「闭环核实」（落地深度停在条目）。**证据**＝修改前 meta consumer 全空；修后 4/11 有消费者、7 条 hungry 报数。**修复算子**＝method 派生 consumer + drive 块 + MET 行合成 + 闭环核实。**层**＝L1 量纲层（合成读数）+ L2 机制层（消费者建模）。
+- borrowed_from: M-252, N-334
+- falsifier: 若 meta consumer 仍全空或 drive 缺项则不成
+- reverse_target: scripts/cognition_metabolism.py
+- reflow_to: cognition_gate.py#check_cognition_metabolism
+
+**C-315（R354）** ①`cognition_metabolism`：meta consumer 由 `method` 派生；+`drive`（三力总表）+ `_drive_contradiction()` 真读 topology；②MET 行输出三力读数；③三机制闭环核实（M-251 实测秒级；M-250 条文；M-249 观测面）；④三宿主同步 + 门禁复验。
+- borrowed_from: N-334, M-252, D-236
+- falsifier: 若 gate 新增 err（除 PKA K1 守夜）或 MET 读数缺失则不成
+- reverse_target: scripts/cognition_metabolism.py
+- reflow_to: cognition_gate.py#check_cognition_metabolism
+
+**R-325（R354·三力）**：回流产生层——①元认知 consumer 建模（method 派生）；②drive 三力总表；③MET 行合成；④三机制闭环核实。
+
+
+## 补记 · 任务列表签收（R354 补充）
+
+**N-335（R354 补充·用户：任务列表签收，确保无效任务不用再出现）** 签收落盘：`archive/governance/task-queue.json` 22/22 done 全部添 `signed_off`（round R354、at 2026-12-19、by assistant、note 证据齐备）；顶层加 `signed_off_note`；`task_priority` 复跑 ask/auto=0（22 done）→ **无效任务不再出现在未完成列表**。工作区任务文件 50/50 completed；`.remaining-work.json` n=0。E2。
+- borrowed_from: check_flywheel, check_cognition_topology
+- falsifier: 若 task_priority 仍列 ask/auto 或 signed_off 未落盘则不成
+- reverse_target: archive/governance/task-queue.json
+- reflow_to: scripts/task_priority.py
+
+## R355 PKA K1 第一性修：合成正例自足态（无 state 包 selftest 不再退化）+ 任务 40/41/42 有效核实
+
+**N-336（R355·用户：继续推进剩余任务；注意任务有效性；任务列表里还有 40/41/42）** ①**PKA K1 根因**：包内无 state → `abstraction_lattice.selftest()` 的合成正例 `base()` 调 `validate()` 时读磁盘 `archive/.dimension-reflow.json` 缺失 → 报「量纲缺口未走处置 SOP」→ 正例失败 → `check_abstraction_lattice` 判「自证未通过（判别力退化）」→ PKA K1 err 51 首条。本地有 state 所以 selftest 过、包内不过（两态不一致）。**第一性修**：`validate()` 支持 plan 自带 `_reflow`；`selftest.base()` 带最小自足 `_reflow`（protocol sop6/meta_sop4/verify.ok/sources ORDER,DEPEND,RECONCILE edges）→ 合成样本不依赖磁盘。实测：**无 state 副本 al.selftest() ok=True**（修前 False）；本地 selftest 仍过。②**任务 40/41/42 有效性核实**：40/41 已证 `say_do_alignment.py` 在 + protocol sop 6 步/meta_sop 4 步 + 38 单元四类 gap 全 0 + `check_say_do_alignment` 在 criteria-index；42 已证 execute-all 0 err / 门禁 198s / specimens 26/26 / --if-stale 秒级；三个任务文件均 completed + resolution 补强。E2。
+- borrowed_from: check_abstraction_lattice, check_say_do_alignment, check_cognition_metabolism
+- falsifier: 若再无 state 副本 al.selftest() 失败、或 40/41 证据缺失、则不成
+- reverse_target: scripts/abstraction_lattice.py, archive/governance/task-queue.json
+- reflow_to: scripts/abstraction_lattice.py#selftest
+
+**M-253（R355·合成正例自足）** 元机制——**自证的合成样本不得依赖磁盘状态**：`selftest` 的「正例」是纯函数意义上的样本，读磁盘 state 会让「本地过、分发不过」两态分裂（在本地掩盖了包内真缺陷）。通则：`validate(plan)` 若读磁盘做检查，须留「样本自带态」入口（`_reflow`），使自证与状态解耦。E2。
+- borrowed_from: N-336, D-237
+- falsifier: 若某 selftest 正例仍需磁盘 state 才能过，则不成
+- reverse_target: scripts/abstraction_lattice.py
+- reflow_to: scripts/abstraction_lattice.py#selftest
+
+**D-237（R355）** 缺陷载体＝`abstraction_lattice.validate()` 无条件读 `archive/.dimension-reflow.json` → `selftest.base()` 在无 state 的分发包里失败 → PKA K1 err 51 首条「抽象格自证未通过」→ 守夜点恒红。**证据**＝无 state 副本 al.selftest() False（修前）→ True（修后）；本地 True。**修复算子**＝plan 自带 `_reflow` 自足态。**层**＝L1 量纲层（自证输入）= 合成样本与磁盘态解耦。
+- borrowed_from: M-253, N-336
+- falsifier: 若无 state selftest 仍 False 则不成
+- reverse_target: scripts/abstraction_lattice.py
+- reflow_to: scripts/abstraction_lattice.py#selftest
+
+**C-316（R355）** ①`abstraction_lattice.validate()` 认 plan `_reflow`；`selftest.base()` 加自足 `_reflow`；②无 state 副本 selftest 实测 True；③任务 40/41/42 文件 completed + resolution 补强；④门禁复验（PKA K1 应消）。
+- borrowed_from: N-336, M-253, D-237
+- falsifier: 若门禁仍有 PKA K1 则不成
+- reverse_target: scripts/abstraction_lattice.py
+- reflow_to: scripts/abstraction_lattice.py#selftest
+
+**R-326（R355·PKA K1）**：回流产生层——①validate 判据支持合成样本自带 `_reflow`；②base() 自足态；③任务有效性复核。
+
+
+
+## R356 超限复发根因修 + 认知网络骨干/语义梳理 + MCP 编排与 token 实测
+
+**N-337（R356·用户：2 个超限族？不是取消 12 的限制了吗？怎么不彻底，复发了？深度不足？）** 直查：R330/UA-01 只是把 EXIT=1 降为 WARN，**没有取消上限**——check_family_cap 仍保留 FAMILY_CAP=12 并继续产出两条 WARN；family_split 仍 cap=12/overflow=2 并再产「超限无出口」；self_health 仍以 family_overflow 判警告；criteria-index.guard 仍写 EXIT=1 致「声称会判红」告警。更深层：MM-19 的 members_by 明文记着 R318–R322 多条判据因『MM-13 已满/容量上限』被推入，R318 member_moves 也写 check_active_cognition_loop 因 14>12 迁族——**作者侧仍按 12 分配，降级告警只是延迟复发**。R356 同时撤两个产生层（gate 与 family_split）的数值上限：规模只报分布，无 ERROR/WARN；归属改以「是否共享同一失败机理」为唯一判据（混格/拆分仅机器候选，不按数挪人）。这是深度不足：修在告警级别层，没修在归属决策层。E2。
+- borrowed_from: check_family_cap, check_family_split, check_self_health
+- falsifier: 若代码/派生件仍出现 FAMILY_CAP、over_cap、overflow 计数判局，或任意 13+ 成员族仍产生超限类 ERROR/WARN，则不成
+- reverse_target: scripts/cognition_gate.py, scripts/family_split.py, scripts/self_health.py
+- reflow_to: cognition_gate.py#check_family_cap, family_split.py#build
+
+**M-254（R356·撤代理阈值须撤到决策产生层）** 元机制——一个数值阈值若同时活在①门禁判定②派生器③作者的归属分配习惯里，只把①从 red 降成 warn 不是取消阈值，而是把它变成无阻力的持续违规；②③会继续制造越线。去代理量的正确修法：所有消费者同时停止用该数量作判据，改判物理量本身（机理同构）。判别测试：搜出旧阈值名字在产生层的全部残留，并对「旧阈值仍被造出来」设负例自证。E2。
+- borrowed_from: N-337, D-238, check_family_split
+- falsifier: 若任一产生层仍按成员数与固定常数比较来判归属/告警，或负例（13 成员）仍告警则不成
+- reverse_target: scripts/cognition_gate.py, scripts/family_split.py
+- reflow_to: cognition_gate.py#check_family_cap selftest; family_split.py#selftest
+
+**D-238（R356）** 缺陷载体＝「删不彻底的阈值」四处：check_family_cap 的 FAMILY_CAP=12 WARN；family_split 的 cap/overflow/over_cap 与超限无出口 WARN；self_health 的 family_overflow 警告读数；criteria-index 的陈旧 guard/desc/吸收锚点。**证据**＝修前门禁 0 err/50 warn 中 #5/#6 两族各13>12、#34 超限无出口、#42 声称会判红 check_family_cap；修改前 `.family-split.json` cap=12 overflow=[双表征互证,问题发现探针]；修后 schema2 无 cap/overflow/over_cap。**层**＝L2 归属决策层（不是告警文案）。**修复算子**＝去上限第一性 + 同步元数据/吸收锚点。 repairs: check_family_cap, check_family_split, check_self_health。
+- borrowed_from: M-254, N-337
+- falsifier: 若修后 gate 仍报家族上限/超限无出口/声称会判红，或 family_split selftest 无 13+ 成员负例，则不成
+- reverse_target: scripts/family_split.py, scripts/cognition_gate.py, scripts/self_health.py, archive/.criteria-index.json
+- reflow_to: references/74, references/75
+
+**C-317（R356）** ①彻底去上限：cognition_gate.check_family_cap 改纯观测（无 errors/warns，selftest 12/13 均不告警）；family_split schema2 删除 cap/overflow/over_cap 与超限告警，改「语义复核候选」；self_health separation 改读 family_review_candidates；criteria-index 元数据/吸收锚点/say_do DO_GUARDS 同步（module_cohesion 归 check_family_split）；mechanism _history 记 R356。②骨干/语义梳理落 references/75-认知网络骨干与语义梳理.md：四层骨干读数（mechanism 20族126槽；topology1640/2966；lattice822/1917；cognition graph43/778），五组语义，指出 32/152 无族、6 多归属、MM-16 空壳、MM-19 容量溢出证据；只给重归属候选不按数挪人。③MCP 编排实测：tools/list 3,003→3,629 B；criteria_list 默认 19,821→5,353 B、query=family 580 B；disposition_list 19,244→10,084 B；mcp_server selftest 10→15 项 PASS；token SOP 补 R356 实测。④门禁与派生链复验见收口回执。E2。
+- borrowed_from: N-337, M-254, D-238, check_mcp_dispatch
+- falsifier: 若 selftest 退化、旧上限字段仍存、或门禁新增不可解释 ERROR 则不成
+- reverse_target: scripts/cognition_gate.py, scripts/family_split.py, scripts/mcp_server.py, references/74-调度与成本SOP.md, references/75-认知网络骨干与语义梳理.md
+- reflow_to: cognition_gate.py#check_family_cap, mcp_server.py#t_gate
+
+**R-327（R356·去上限彻底化+网络梳理+MCP编排）**：回流产生层——①check_family_cap 去 FAMILY_CAP 改纯观测；②family_split schema2 去 cap/overflow/over_cap/超限告警；③self_health 改语义候选读数；④criteria-index/吸收锚点同步；⑤mcp_server gate 默认投影+match/limit、criteria_list/disposition_list 默认分页+过滤；⑥references/75 报告与 74 编排实测。
+
+
+
+## R357 第一性性能/编排/四层图/语义债治理（按 P0→P3）
+
+**N-338（R357·用户：按优化顺序推进第一性非实例修复；四层级层内图与层间连接图；全力推进）** 实测先量后改：GATE_TRACE 暖态 78.6s，判据合计 33.761s（top check_write_points 4.946s、check_cognition_topology 4.261s、check_scope 4.028s）；cProfile 67.1s/1.14亿调用，ast.walk 17.35s、iter_child_nodes 13.28s、正则 search 6.15s、xdomain.lookup 5.65s。根因非某行慢：同一不可变输入被多个纯分析按调用者重复解析/遍历/切词；且 MCP gate 每次同源仍重跑全门禁。语义债核查发现 R356 报告把 32 条「不在机制族」当覆盖盲区——实为 31 infra（第二分类，非债）+1 真 orphan check_layout_hygiene（scope 只写自然语言 budget_governor 漏机裁）；MM-19 确有 6 条因 MM-13 已满被容量挤入的双表征判据。四层：语义 20族152判据/126槽；治理拓扑修前缺 MM-16 因节点存在性依赖有边；抽象 822节点1917边；认知43节点778边但687条只是相似性邻接，CO_CARRIED只覆盖31/43节点、10/152判据，而抽象层 COG→CRIT DEPEND 覆盖32判据——两条溯源投影射程不一致。E2。
+- borrowed_from: check_cognition_topology, check_scope, check_mcp_dispatch, check_mech_attribution
+- falsifier: 若缓存会复用不同源收据/回包预算可被绕过/旧 orphan 再现/图节点仍因无边消失/迁移无据可查，则不成
+- reverse_target: scripts/mcp_server.py, scripts/xdomain.py, scripts/members_link.py, scripts/cognition_topology.py, references/76-四层图与语义债第一性治理.md
+- reflow_to: references/74, references/76, mcp_server.py#t_gate, members_link.py#rehome
+
+**M-255（R357·同一不可变做功只算一次：按内容同源复用）** 元机制——性能第一性不是「更快机器/更少日志」，是做功基数：若纯函数只依赖不可变内容，则同一内容在进程/工具边界重复计算 N 次是结构性浪费。落地三处同一律：① xdomain._frags 纯函数 lru_cache(8192) 返回不可变 tuple + lookup 片段按长度降序已定最长命中即提前 break（不改变计分）；② MCP gate 用 verdict.source_hash（全部认知源内容哈希、排除自产收据）判收据同源，命中复用→不启子进程；源变/缺失/损坏→回退完整门禁；③ 回包预算放在 tools/call 统一边界，future tools cannot bypass by missing limit。判别测试：同内容不同调用者命中；改一字节必失效；缓存结果与冷算语义回归一致。E2。
+- borrowed_from: N-338, D-239, check_mcp_dispatch, check_scope
+- falsifier: 若命中不验内容哈希/源变仍命中/提前 break 改变原最长命中计分/新工具可绕过回包预算，则不成
+- reverse_target: scripts/mcp_server.py, scripts/xdomain.py
+- reflow_to: mcp_server.py#_gate_cached, _bound_response; references/74 S8/S9/T7
+
+**M-256（R357·语义治理先判角色再谈归属，层间只认共享实体）** 元机制——语义债的第一性是先分角色：member（共享可迁移失败机理）/ infra（治理产物自身，第二分类）/ orphan（两者皆无才是债）。把 infra 当无族欠账会逼错归族；把 orphan 叫 gap 会藏债。归属决策只能由共享失败机理决定、数量不参与；迁族须唯一写入口+why+两侧留痕。层间连接图只按共享实体 id 对账：节点存在性不得依赖有边（零成员族也要建节点）；相似性边（SAME/LEXICAL）不是承重实证，不得混入证据覆盖。E2。
+- borrowed_from: N-338, M-255, check_mech_attribution, check_cognition_topology, check_family_split
+- falsifier: 若再次出现 mech_role 空≠infra 的 orphan、借 infra 之名入族或借成员填充空壳族、或拓扑因零成员丢节点、或用总度数冒充证据，则不成
+- reverse_target: scripts/adjudicate.py, scripts/members_link.py, scripts/cognition_topology.py, references/76
+- reflow_to: references/74 G-SEM-1..5; cognition_topology.py#8a; members_link.py#rehome
+
+**D-239（R357）** 缺陷载体＝四处跨层/性能结构性缺陷：①R356 报告把 31 infra+1 orphan 统称「32 条无族判据」——量纲混用（infra≠无归属）；orphan 根因=`auto_adjudge` 仅认 scope 内显式治理产物路径而 check_layout_hygiene 只写自然语言 `budget_governor.layout_hygiene`；②治理拓扑构造 `if not members: continue` 使零成员族 MM-16 在拓扑层整节点消失，层间图无法区分「无成员」与「未建节点」；③MCP gate 每次同源仍跑完整门禁（暖态 trace78.6s，校验收据约47ms），且回包预算仅逐工具默认值无统一上界；④xdomain._frags 纯函数重复切词27340次、lookup 在最长命中已确定后仍扫描更短片段。**证据**＝profile above；修前 roles Counter member120/infra31/None1；拓扑 family 19/20；修后 infra32/orphan0、拓扑20/20；mcp selftest17/17、xdomain selftest7/7。**层**＝L1 做功基数/量纲层 + L2 归属与图构建产生层。**修复算子**＝共享纯函数缓存+提前终止；内容哈希收据复用；边界预算；角色三态机裁；节点存在与边解耦；唯一 rehome 写入口。 repairs: check_layout_hygiene, check_scope, check_mcp_dispatch, check_cognition_topology。
+- borrowed_from: M-255, M-256, N-338
+- falsifier: 若任一已修产生层回退（orphan>0、MM-16再消失、缓存不验哈希、S17预算超限），或报告仍称32条都是无族欠账，则不成
+- reverse_target: scripts/mcp_server.py, scripts/xdomain.py, scripts/cognition_topology.py, scripts/members_link.py, scripts/adjudicate.py, references/75, references/76
+- reflow_to: references/74, references/75 勘误, references/76
+
+**C-318（R357）** ①P0：mcp_server 新增 `_bound_response` 统一16000B预算，超限裁列表保留统计+budget_truncated；S17 PASS。②P2：`_gate_cached` 校验 verdict PASS/FAIL+合法exit_code+source_hash==现行认知源哈希，命中复用不启子进程；json/refresh/源不符回退；S16用爆炸_run证明不调用子进程；审计算法validate实测~47ms。③P1：xdomain `_frags` lru_cache(8192)+返回tuple；lookup片段降序已定最长即break；xdomain recheck自证7条0失败。④语义债：criteria-index check_layout_hygiene scope显式 `scripts/budget_governor.py#layout_hygiene`→adjudicate.auto_adjudge(apply=True) 机裁 infra_by=scripts/budget_governor.py、infra_name=INV_SCRIPT；结果 member120/infra32/orphan0。⑤`members_link.rehome` 唯一迁移写入口（why强制、源含目标不含、member_moves+双侧members_by留痕、CLI --rehome/--from-family/--to-family）；迁6条容量挤压双表征对账回MM-13：MM-13 13→19、MM-19 13→7，无上限所以合法。⑥`cognition_topology.py` 8a先建全部族节点再有成员建边：MM-16不再消失，拓扑节点1640→1641、族覆盖20/20。⑦references/75勘误；references/76四层图（层内/层间矩阵、infra≠orphan、证据边权重、12/43零实证、10 vs32溯源射程差、CRIT:receipt合成节点、6双归属）；references/74补S8/S9/T7+G-SEM-1..5。⑧派生链/门禁终验见判据收据（最终回执以运行结果为准）。E2。
+- borrowed_from: N-338, M-255, M-256, D-239, check_mcp_dispatch, check_cognition_topology, check_mech_attribution
+- falsifier: 若selftest/门禁退化、orphan非0、MM-13/MM-19成员数非19/7、拓扑族非20或最终状态非PASS则不成
+- reverse_target: scripts/mcp_server.py, scripts/xdomain.py, scripts/members_link.py, scripts/cognition_topology.py, scripts/adjudicate.py, archive/.criteria-index.json, references/74-调度与成本SOP.md, references/75-认知网络骨干与语义梳理.md, references/76-四层图与语义债第一性治理.md
+- reflow_to: mcp_server.py#t_gate; xdomain.py#_frags; members_link.py#rehome; cognition_topology.py
+
+**R-328（R357·P0→P3非实例修复）**：回流产生层——①边界回包预算统一机制；②gate内容哈希收据增量复用；③纯函数片段缓存+提前终止；④语义三态机裁orphan、rehome唯一写入口并迁6条；⑤拓扑零成员族节点存在性解耦；⑥报告/ SOP/账本同步。下一批未做仍入册：AST共享索引扩展到scope/harden重复遍历、selftest按源缓存、write_points重复扫描、infra第二检索面、认知实证覆盖与溯源口径统一。
+
+
+
+## 补正 · R357 增量缓存条件收紧（实测后）
+
+**补正 R357（M-255 / C-318 的缓存条件）** 原文记「PASS/FAIL + source_hash 同源即可复用」须收紧：R357 重派生后实测 `verdict.source_hash` 有意排除 SELF_OUTPUTS，源哈希同源不保证派生态同源；旧收据仍带 specimens/journey/flywheel 陈旧告警。`mcp_server._gate_cached` 已加健康门槛：仅 `status=PASS、exit_code=0、无 errs、且告警无 freshness（陈旧/失效/过期/滞后/未复跑/stale）` 才命中；FAIL/带时效告警一律回退完整门禁。已同步 references/74 S8、references/76。E4。
+
+
+
+## R358 剩余欠账第一性修复（P1 AST 共享遍历 / 语义身份/第二检索 / 设计缺陷补齐）
+
+**N-339（R358·用户：继续第一性推进剩余项/补欠账/梳理插件设计补齐缺陷）** R357 欠账分四类推进：①P1 cProfile 483 万次 ast.walk、iter_child_nodes13.28s：parse 树已共享但每个消费者仍各自遍历同一棵树，scope_check._scan_one 整树走两遍，harden_probe/time_dependence/scope_split 各走共享树。②语义身份：abstraction_lattice 将执行收据节点命名 `CRIT:receipt`，但 receipt 不在 criteria-index → CRIT153≠152，类型前缀名实不符。③第二检索：infra 32 条有 mech_role/infra_by/infra_name 但 criteria_list 不输出/不按角色查，infra 不可发现。④设计边界：R358 报告77列清已修与仍欠（P1 子树 walk/criteria_sv/write_points、P3 archive 净增、capacity ledger 未接按轮、r217 快照、证据投影10 vs32、6双归属主副声明、持久 infra-index）。另核实 10 条散乱备份 WARN 文件全部 git-ignored/tracked 空，gc TTL7 天未到（保最新锚）→按 D5 应保留，不能提前删/缩 TTL 求绿。E2。
+- borrowed_from: check_cognition_topology, check_scope, check_mcp_dispatch, check_abstraction_lattice, check_layout_hygiene
+- falsifier: 若同树仍多遍全树 walk/CRIT 前缀再含非登记 id/infra 无法按角色查/备份被提前删或 TTL 被缩，则不成
+- reverse_target: scripts/astindex.py, scripts/abstraction_lattice.py, scripts/mcp_server.py, references/77-认知插件设计缺陷补齐与R358收口.md
+- reflow_to: astindex.py#walk; mcp_server.py#t_criteria_list; references/74 D1-D5
+
+**M-257（R358·共享中间量要到「节点全集」且类型命名空间必须封闭）** 元机制——R278 共享了 AST parse 树却仍让消费者各自 ast.walk，说明「共享对象」不等于「共享不可变派生量」：凡只依赖树结构的整树节点全集/函数索引都应按对象身份缓存并只读复用，同时只缓存整树防子树 O(n²) 内存；同理图节点的 id 前缀是类型声明，CRIT 命名空间只能由 criteria-index 封闭生成，合成/收据/执行节点须用自己的命名空间。检索面必须覆盖全部归属角色（member/infra），否则「未入族」被误读为不可发现。E2。
+- borrowed_from: N-339, D-240, check_abstraction_lattice, check_mcp_dispatch
+- falsifier: 若 astindex.walk 不返回与 ast.walk(tree) 同序 tuple/被消费者原地改/ CRIT 再次含未登记 id/infra 查询为空，则不成
+- reverse_target: scripts/astindex.py, scripts/abstraction_lattice.py, scripts/mcp_server.py
+- reflow_to: references/77 设计原则 D1-D3; references/74 R358 段
+
+**D-240（R358）** 缺陷载体＝三处产生层设计缺陷：①AST 共享只到 parse/fndefs，整树 walk 仍按消费者重复（cProfile ast.walk4,833,153次/cum17.353s，scope_check._scan_one 1,553,664次 walk 生成步）；②节点身份命名空间泄漏：abstraction_lattice.py R343 FEEDBACK 回边用 `CRIT:receipt`，CRIT=153 而登记判据152；③角色检索盲：criteria_list 只输出 universe.role 不输出 mech_role/infra_by，32 infra 不可按治理产物查。**证据**＝R357 cProfile `.tmp_perf/r357_gate.prof`；修前 `.abstraction-lattice.json` CRIT 前缀153含额外 receipt；修前 t_criteria_list 项字段仅 name/cell/role/basis/applies_to。**层**＝L1 做功基数 + L1 身份/类型量纲 + L2 检索入口。**修复算子**＝共享整树节点 tuple；RECEIPT 独立命名空间；role/infra 指针输出与过滤。 repairs: check_scope, check_abstraction_lattice, check_mcp_dispatch。
+- borrowed_from: M-257, N-339
+- falsifier: 若 astindex selftest 的 tuple 等价/reuse 失败、CRIT 前缀数≠criteria-index 数、S18 infra 检索失败则不成
+- reverse_target: scripts/astindex.py, scripts/scope_check.py, scripts/harden_probe.py, scripts/time_dependence.py, scripts/scope_split.py, scripts/abstraction_lattice.py, scripts/mcp_server.py
+- reflow_to: references/76, references/77, references/74
+
+**C-319（R358）** ①`astindex.walk(tree)`：整树 tuple 按 id(tree) 缓存并强引用防 id 复用，clear 清 _WALK，stats 有 walk.built/reuse；selftest 增「同 tuple、与 ast.walk(tree) 等值同序、reuse计数」PASS。`scope_check._scan_one` 两处整树遍历、`harden_probe.scan_file` nodes_all、`time_dependence.scan_source` _nodes、`scope_split.audit` 主循环改走 astindex.walk；不缓存子树。selftests：astindex PASS、scope_check 5/5、time_dependence4/4。②`abstraction_lattice.py` FEEDBACK 源节点 `CRIT:receipt`→`RECEIPT:execution`，语义不变身份名实相符；重派后 CRIT=152、RECEIPT独立1。③`mcp_server.t_criteria_list` 输出 mech_role 与 infra_by/infra_name，新增 `mech_role=` 过滤且 query 可搜治理产物；新增 S18 实测 infra 查询非空且每条带 infra_by；mcp selftest18/18 PASS。④新增 references/77-认知插件设计缺陷补齐与R358收口.md：已修表（D1命名空间/D2角色检索/D3共享walk/D4缓存健康门槛/D5警告出口）、非缺陷TTL核实、仍欠清单；references/74 加 D1-D5；76 更新 receipt已修/infra第二入口已通。⑤派生链与门禁终验见收据。E2。
+- borrowed_from: N-339, M-257, D-240, check_mcp_dispatch, check_abstraction_lattice, check_ast_op_sem
+- falsifier: 若mcp selftest非18/18、CRIT前缀仍153、astindex无共享或改语义、门禁最终非PASS则不成
+- reverse_target: scripts/astindex.py, scripts/scope_check.py, scripts/harden_probe.py, scripts/time_dependence.py, scripts/scope_split.py, scripts/abstraction_lattice.py, scripts/mcp_server.py, references/74-调度与成本SOP.md, references/76-四层图与语义债第一性治理.md, references/77-认知插件设计缺陷补齐与R358收口.md
+- reflow_to: astindex.py#walk; abstraction_lattice.py#build; mcp_server.py#t_criteria_list
+
+**R-329（R358·设计缺陷补齐）**：回流产生层——①astindex.walk 共享整树节点全集并接入四消费者；②RECEIPT 独立命名空间替换 CRIT:receipt；③criteria_list infra第二检索路径 mech_role/infra_by/name + S18；④references/77设计缺陷清单/74 D1-D5/76更新；⑤仍欠项如实入册不冒充清零。
+
+
+
+## R359 深度清偿：AST 子树/unparse 共享、容量台账按轮实跑、r217 快照重建同步
+
+**N-340（R359·用户：继续推进非实例设计修复注意深度；未清偿的账推进清掉注意清理与补齐深度）** R358 只共享整树 tuple，内层仍按函数重复：scope_check._scan_one 对每个 FunctionDef ast.walk(fn)（6处+1子树）、criteria_sv._shape/_hard 逐 fn walk/unparse、harden_probe owner 逐fn walk。R359 下钻到自然子结构：astindex.subtree(node) 按节点身份缓存实际被查子树 tuple，astindex.unparse(node) 缓存纯函数源码；scope_check/harden_probe/criteria_sv 改走共享；criteria_sv gate parse 改 astindex.get_text。另清偿两项运维欠账：budget_governor --dry 记录 R359 当前轮（archive约8.99MB仍 OBSERVE）；dist build_plugin 重建271文件--check PASS并同步 r217-isolated 272文件回退快照。仍未清零：P1 write_points等其余消费者正式cProfile receipt、P3 archive净增、容量控制器未入active loop自动化、证据投影10vs32、6双归属主副声明、持久infra-index、TTL未到备份。见references/78。E2。
+- borrowed_from: check_scope, check_ast_op_sem, check_cognition_topology, check_mcp_dispatch
+- falsifier: 若 subtree/unparse 与 ast.walk/ast.unparse 不等值、消费者仍逐fn重走、dry后台账仍落后、build_plugin --check失败或r217仍缺报告则不成
+- reverse_target: scripts/astindex.py, scripts/scope_check.py, scripts/criteria_sv.py, scripts/harden_probe.py, references/78-R359深度清偿记录.md
+- reflow_to: astindex.py#subtree, astindex.py#unparse; references/78
+
+**M-258（R359·缓存要下钻到自然子结构，但按需不强建全表）** 元机制——共享整树并非性能修复终点：消费者真正需要的是「某个 FunctionDef 的子树节点」与「某节点的 unparse 文本」，它们只依赖树结构/节点身份，是纯不变量。按 id(node) 缓存实际被查节点的结果，强引用防 id 复用，clear 全清，selftest 校验与原生 ast.walk/ast.unparse 等值同序；不预建所有子树（防深层嵌套 O(n²) 内存）。同律适用：先 profile 找重复做功的自然粒度，再共享该粒度，不能把「已经共享上一层」当深度足够。E2。
+- borrowed_from: N-340, D-241, check_scope, check_ast_op_sem
+- falsifier: 若子树/unparse缓存与标准库结果不同序/不同值，或靠预建全表造成无界内存，则不成
+- reverse_target: scripts/astindex.py
+- reflow_to: astindex.py#subtree; astindex.py#unparse; references/78 3
+
+**D-241（R359）** 缺陷载体＝R358 自称 AST 重复已消但深度不足：仅整树 tuple 共享，scope_check._scan_one 仍有 7 处 ast.walk(fn|n)（直接调用/_derived/sites/helper/rebind/import-from/alias）、criteria_sv 3处子树walk+2处unparse、harden_probe owner 逐fn walk；cProfile R357 ast.walk总4,833,153次说明整树层不是全部。运维欠账：capacity ledger 记录R343而当前多轮未运行控制器；r217快照缺75/76/77。**证据**＝R357 cProfile tottime ast.walk17.353s、iter_child_nodes13.28s；R359 grep 改前上述次数；budget_governor输出 [CAP] 2026-12-19T23:53:33 dry=True round R359；build_plugin构建271文件 check PASS；r217同步272。**层**＝L1 做功基数（子树重复遍历）+ L2 自动运行缺失。**修复算子**＝subtree/unparse 共享；dry按轮记录；dist重建+快照同步。 repairs: check_scope, check_ast_op_sem, check_cognition_topology。
+- borrowed_from: M-258, N-340
+- falsifier: 若astindex selftest缺少subtree/unparse等值断言、改后源码仍有逐fn ast.walk(fn)/unparse(fn)、台账仍报落后、r217仍报缺报告，则不成
+- reverse_target: scripts/astindex.py, scripts/scope_check.py, scripts/criteria_sv.py, scripts/harden_probe.py, archive/.capacity-ledger.jsonl, dist/npm-plugin
+- reflow_to: references/78, references/77
+
+**C-320（R359）** ①astindex：_SUBTREE/_UNPARSE 缓存 + subtree()/unparse() + stats + clear；selftest 新增「subtree同tuple、等值同序于ast.walk(node)」「unparse缓存等值」PASS。②scope_check ast.walk(fn|n) 7处全换 _ai.subtree；harden_probe owner映射换subtree；criteria_sv 3处subtree、2处unparse、整树_ai.walk、parse改get_text；selftests astindex PASS、scope_check5/5、time_dependence4/4。③budget_governor --root . --dry --note "R359 按轮观察（dry，不删）" rc0：台账追加R359，rate10270B/round MEASURED n8，archive8993043/16000000B余43.79%，reclaim0 migrate0。④build_plugin.py：构建完成271文件 cognition-plugin-0.1.13.zip 跳过状态13；--check PASS 271逐字节一致私存零泄漏；同步r217-isolated python payload dist_files272/target_files272。⑤references/78深度清偿记录：已真清偿/当前清偿/仍未清偿三档；门禁与派生链终验见收据。E2。
+- borrowed_from: N-340, M-258, D-241, check_scope, check_ast_op_sem
+- falsifier: 若astindex/scope_check selftest失败、台账最新round非R359、build--check非PASS或最终门禁非PASS则不成
+- reverse_target: scripts/astindex.py, scripts/scope_check.py, scripts/harden_probe.py, scripts/criteria_sv.py, archive/.capacity-ledger.jsonl, references/78-R359深度清偿记录.md
+- reflow_to: astindex.py#subtree; references/78
+
+**R-330（R359·深度清偿）**：回流产生层——①astindex.subtree/unparse 按需共享并接入四类重复；②capacity ledger当前轮通过dry记录；③r217回退快照由dist重建回灌；④仍未清偿项明确入册，不冒充清零。
+
+
+
+## 补正 · R359 容量台账清偿事实
+
+**补正 R359（N-340/C-320 的容量台账段）** 首次只跑 `--dry`，源码 `append_ledger(dry=True)` 返回 False，不落盘；终验仍报台账 R343/当前 R359。随后改跑 `budget_governor.py --root . --auto --note "R359 按轮容量观察"`：rc0、dry=False、台账最后行 round=359、actions=1（compress manual 记账，reclaim_bytes=0/migrate_bytes=0）、archive 9,032,958/16,000,000B。已同步修正 references/78。仍欠：未接 active loop 自动化，下轮可能再落后。E4。
+
+
+
+## R360 机制/元机制闭环：容量治理入每轮动作链、双归属主副声明、CO_CARRIED/DEPEND 量纲纠偏
+
+**N-341（R360·用户：推进修复深度和清偿粒度，机制和元机制闭环修复）** 三件闭环/纠偏：①容量治理 R359 只手动 --auto 清偿一次，未入 active loop → R360 在 ACTION_SPECS 增 budget_refresh（budget_governor --auto，输出 scripts/.budget-ledger.jsonl，support2），每轮 execute-all 自动按轮记账，治「一次清偿、下轮复发」。②6 条双归属 R357-359 只叫「待声明」；R360 在 criteria-index 增 mech_primary/mech_secondary/by 并让 check_mech_attribution 只放行「主职∈收录族且副面精确覆盖其余族」，缺/错/半填仍 WARN——先声明主副再免告警，不删成员。③量纲纠偏：撤回「CO_CARRIED 10判据 vs COG→CRIT DEPEND 32判据需统一」——CO_CARRIED 是两认知共载同判据的邻接(31节点/10判据)，DEPEND 来自 criteria-index.consumes H-id 输入依赖(57边/32判据)，方向/主语/关系不同，应分列证据类型不得合成or互否。仍未清偿：P3 archive净增、正式cProfile receipt、持久infra-index、TTL未到备份、r217快照每次重建同步未自动化。见references/79并回注77/78勘误。E2。
+- borrowed_from: check_active_cognition_loop, check_mech_attribution, check_mcp_dispatch, check_cognition_topology
+- falsifier: 若 execute-all 后预算台账末行 round 仍落后当前轮、未声明/错声明双归属不告警、或再把 CO_CARRIED/DEPEND 合成一个覆盖数则不成
+- reverse_target: scripts/active_cognition_loop.py, scripts/cognition_gate.py, archive/.criteria-index.json, references/79-R360机制闭环与量纲纠偏.md
+- reflow_to: active_cognition_loop.py ACTION_SPECS budget_refresh; cognition_gate.py#check_mech_attribution; references/79
+
+**M-259（R360·清偿必须写进常规动作链，多归属须用主副角色声明）** 元机制——一次性手工清偿不是闭环：若产生/观测控制器不在每轮拓扑动作里，欠账必在下轮复发；闭环判据是「动作在白名单、按轮执行有留痕、末条 round==当前轮」，不是本轮跑过一次。语义同理：多归属本身不是缺陷，缺主职/副面声明才是边界不清；门禁应验声明是否精确覆盖全部族，不能靠删成员或无条件免警求绿。另：图覆盖读数先做量纲核对——不同主语/方向/关系的边不得合成同一覆盖率，也不得据错读去强并两类证据。E2。
+- borrowed_from: N-341, D-242, check_active_cognition_loop, check_cognition_topology
+- falsifier: 若新动作不入 ACTION_SPECS 白名单/selftest失败、主副声明不精确覆盖仍不告警、或量纲混用再发生，则不成
+- reverse_target: scripts/active_cognition_loop.py, scripts/cognition_gate.py, references/79
+- reflow_to: references/79 1,2,3; references/77/78 R360勘误
+
+**D-242（R360）** 缺陷载体＝①机制未闭环：budget_governor 可手动 --auto 但不在 ACTION_SPECS，active loop每轮不跑 → 台账落后16轮复发；②归属未闭环：6 条 criteria-index 双归属只有收成员没有主副声明，check_mech_attribution 只要 len(owned)>1 一律 WARN，无法区分已声明合法双面与糊边界；③量纲误报：R357/78 把 CO_CARRIED（cognition↔cognition共载）与 COG→CRIT DEPEND（consumes H-id输入依赖）都叫直接实证并称投影不一致须收束。**证据**＝active_cognition_loop.py 改前 ACTION_SPECS 无 budget；R359终验台账 R359但无自动动作；修前6条 WARN为MA多归属；cognition_graph.py:122-132 CO_CARRIED生成、dimension_reflow.py:177-212 DEPEND由consumes生成。**层**＝L2 自动化闭环缺失 + L1 归属/关系量纲。**修复算子**＝ACTION_SPECS.budget_refresh；mech_primary/mech_secondary精确覆盖判据；量纲纠偏并回注旧报告。 repairs: check_active_cognition_loop, check_mech_attribution, check_cognition_topology。
+- borrowed_from: M-259, N-341
+- falsifier: 若终验台账仍报落后、6条多归属仍报未声明、或报告仍要求合并两类证据则不成
+- reverse_target: scripts/active_cognition_loop.py, scripts/cognition_gate.py, archive/.criteria-index.json, references/79
+- reflow_to: references/79; references/77/78
+
+**C-321（R360）** ①`active_cognition_loop.ACTION_SPECS["budget_refresh"]` 新增（script budget_governor.py，args --root . --auto --note regular-round-capacity-observation，outputs scripts/.budget-ledger.jsonl，support2）；active-loop selftest PASS（注入拒绝/支撑/动作规格自检）。②criteria-index 六条加 mech_primary/mech_secondary/mech_roles_by：check_landing_link 软引用解耦>消费守卫；check_generated_block 生成器派生>双表征互证；check_capacity_governance 与 check_reduce_audit 守恒对账>冷热分层；cogledger.py#check_layers 全集对账>射程声明；check_joint_reviews 全集对账>补正覆盖。③`check_mech_attribution` 改为只有 primary∈owned且 set(secondary)==owned\{primary} 才不告警；缺/错/半填仍 WARN。④新增 references/79-R360机制闭环与量纲纠偏.md；77/78追加 R360勘误与闭环状态（撤回量纲混用欠账、注明预算动作/主副/快照未自动化）。⑤最终 execute-all 走 budget_refresh 验证台账末行 round==当前轮，r217/dist重建同步，门禁终验。E2。
+- borrowed_from: N-341, M-259, D-242, check_active_cognition_loop, check_mech_attribution, check_mcp_dispatch
+- falsifier: 若最终台账末行round≠R360、终验仍有容量落后或MA未声明主副告警、或selftest非PASS则不成
+- reverse_target: scripts/active_cognition_loop.py, scripts/cognition_gate.py, archive/.criteria-index.json, references/79-R360机制闭环与量纲纠偏.md
+- reflow_to: active_cognition_loop.py#ACTION_SPECS; cognition_gate.py#check_mech_attribution; references/79
+
+**R-331（R360·机制闭环+归属声明+量纲纠偏）**：回流产生层——①budget_refresh入常规动作白名单；②6条双归属主副声明并门禁精确覆盖校验；③撤回CO_CARRIED/DEPEND误读并更新77/78/79；④其余欠账如实挂账。
+
+
+
+## 补记 · R360 收口新发现：.flywheel.json 自产视图漏出 SELF_OUTPUTS 的互踩环
+
+**补记 R360（N-341/C-321 续）** 刷新飞轮/指针后 specimens 回归状态又「陈旧」，逐文件 diff 实锤 archive/.flywheel.json（--write派生视图）不在 verdict.SELF_OUTPUTS → 进 impl_hash/source_hash → 刷飞轮即作废 specimens、重算 specimens 又改飞轮 src_hash 形成环。修：SELF_OUTPUTS 增 .flywheel.json；mcp _gate_cached freshness 标记补「源哈希与现行源不等」。references/79 §4 记录；完整 loop 后复验。E4。
+
+
+
+## 补记二 · R360 飞轮刷新入常规动作链
+
+**补记 R360（N-341/C-321 续二）** 最终 gate 后仍见「飞轮指针源哈希与现行源不等」：flywheel.py --write 不在 ACTION_SPECS，.flywheel.json mtime 00:12未随00:15 loop更新；其 _src_hash 依赖 growth-ledger/criteria-index/gate → 每轮账本前进必 stale。修：ACTION_SPECS 增 flywheel_refresh（scripts/flywheel.py --write，outputs archive/.flywheel.json，support2）；与 .flywheel 移出 SELF_OUTPUTS 同修（它更新自己 / 它不作废 specimens）。references/79 §5。E4。
+
+
+
+## R361 cProfile 实测收据正式化（受管派生收据）
+
+**N-342（R361·用户：继续清账和深度修复，继续梳理完善认知插件）** R360 后仍有 WARN「无 cProfile 实测 receipt」：历史 profile 只在临时文件/报告里，性能量纲只有源码结构读数，无正式实测收据。R361 实采当前 gate cProfile（rc0），新增 `perf_dimension.record_profile(root,path)`/CLI `--record-profile`：pstats 聚合 elapsed_s/n_function_calls/Top tottime/Top cumtime + gate_source_sha，不复制原始.prof；输出受管派生收据 archive/.cognition-gate-profile.json；registry.set_store(role=derived,fields=[receipts,src_hash])+add_writer(scripts/perf_dimension.py#record_profile)；verdict.SELF_OUTPUTS 登记防自产收据进 source_hash/impl_hash。实测 109.216s(cProfile开销)/86,464,835 calls/gate sha d33e9527175e73f5；perf_dimension --write err0 warn0、--check errors[] warnings[]。明确：cProfile elapsed不是生产墙钟，不与R359 92.9s混量。仍欠：P3 archive净增、r217同步自动化、TTL备份、持久infra-index、write_points等其它消费者未逐一profile。见references/80。E2。
+- borrowed_from: check_perf_dimension, check_ast_op_sem, check_cognition_topology
+- falsifier: 若 receipt 文件缺失/无 elapsed+Top/未登记writer/SELF_OUTPUTS漏登记导致刷新收据即判实现变了，或 perf_dimension --check 仍报无cProfile，则不成
+- reverse_target: scripts/perf_dimension.py, scripts/verdict.py, archive/.stores.json, references/80-R361实测收据与闭环补强.md
+- reflow_to: perf_dimension.py#record_profile; references/80
+
+**M-260（R361·实测收据要成为受管派生件，不能只贴报告）** 元机制——性能/实测凭证若只存在于报告或临时输出，量纲检查读不到，就是「有测量无收据」；把采样聚合入受管 derived artifact，登记唯一 writer、声明字段、纳入 SELF_OUTPUTS 防自指，并携带被测源码哈希让陈旧可辨。收据只存聚合 Top-N 不存原始敏感 profile；cProfile 耗时与生产墙钟分属两个量，不混比。E2。
+- borrowed_from: N-342, D-243, check_perf_dimension
+- falsifier: 若收据不入 stores/SELF_OUTPUTS 或原始 profile 被塞进仓库/上下文，或不同量耗混报，则不成
+- reverse_target: scripts/perf_dimension.py, scripts/verdict.py, archive/.stores.json
+- reflow_to: perf_dimension.py#record_profile; references/80
+
+**D-243（R361）** 缺陷载体＝性能实测凭证层缺失：R357/R359 多次 cProfile 但只存 .tmp_perf 临时文件/报告，archive/.cognition-gate-profile.json 不存在，perf_dimension.build receipts=[]，check 仍 WARN「无 cProfile 实测 receipt」；同时 .cognition-gate-profile.json 未登记 stores/SELF_OUTPUTS，若直接落盘会成未受管/自指输入。**证据**＝R360终验 warnings 含「无 cProfile 实测 receipt」；修前 perf_dimension --check warn1；修后 receipt tool=cProfile elapsed109.216 calls86464835 gate sha d33e9527175e73f5，perf_dimension --check errors[] warnings[]。**层**＝L1测量凭证 + L2受管写入/自产排除。**修复算子**＝record_profile 聚合写入器 + registry 受管登记 + SELF_OUTPUTS + 源码哈希。 repairs: check_perf_dimension。
+- borrowed_from: M-260, N-342
+- falsifier: 若 perf_dimension --check仍warn、receipt无被测源码哈希/无Top、或stores无该源writer则不成
+- reverse_target: scripts/perf_dimension.py, scripts/verdict.py, archive/.cognition-gate-profile.json, archive/.stores.json
+- reflow_to: references/80, references/79
+
+**C-322（R361）** ①运行 python -m cProfile -o .tmp_perf/r361_gate.prof scripts/cognition_gate.py --state . --json rc0；perf_dimension --record-profile .tmp_perf/r361_gate.prof 输出 receipt 到 archive/.cognition-gate-profile.json（cProfile 109.216s/86,464,835 calls/gate_source_sha d33e9527175e73f5，Top tottime read67.31s/search4.695s/iter_child_nodes2.82s）。②perf_dimension.py 新增 PROFILE_RECEIPT_REL、record_profile()、CLI --record-profile；--write后err0 warn0；--check errors[] warnings[]退出正常。③registry.set_store 新源 derived fields receipts,src_hash；registry.add_writer scripts/perf_dimension.py#record_profile 成功 n_writers=1；verdict.SELF_OUTPUTS 增 .cognition-gate-profile.json。④references/80-R361实测收据与闭环补强.md；⑤active loop/派生链/发布快照/门禁终验见收据。E2。
+- borrowed_from: N-342, M-260, D-243, check_perf_dimension, check_mcp_dispatch
+- falsifier: 若最终门禁仍报无cProfile receipt、receipt/派生链陈旧或自产导致specimens失效、最终非PASS则不成
+- reverse_target: scripts/perf_dimension.py, scripts/verdict.py, archive/.stores.json, archive/.cognition-gate-profile.json, references/80-R361实测收据与闭环补强.md
+- reflow_to: perf_dimension.py#record_profile; references/80
+
+**R-332（R361·实测凭证受管化）**：回流产生层——①perf_dimension.record_profile 从真实 cProfile 生成聚合收据；②受管 derived+唯一writer+SELF_OUTPUTS；③性能量纲实测收据从缺到有；④其余欠账如实挂账。
+
+
+
+## 补记 · R361 外围动作扩展模块（规模红线非删除凑数）
+
+**补记 R361（N-342/C-322 续）** R360 加入两闭环动作后 active_cognition_loop.py=1002>1000 软线，新告警「规模红线 2 文件」。修：将 budget_refresh/flywheel_refresh 抽到 scripts/cognition_loop_ext.py EXTRA_ACTIONS，由主模块 update 并入同一 ACTION_SPECS 白名单（校验/收据/拓扑链不变），主文件988行；selftest PASS。属职责拆分，非删注释凑数。references/80 §3。E2。
+
+
+
+## R362 剩余欠账清偿：备份归位受管回滚库、持久 infra 第二检索面、dist/r217 同步入常规动作
+
+**N-343（R362·用户：全力推进清偿深度闭环，剩余5项深度推进，可用多智能体/qwen4）** R361剩余5项推进：①10条散乱备份全部gitignored/非跟踪、TTL未到不能删 → 移入 archive/.rollback/imported-R361/<原相对路径>（保留字节/mtime可回滚），出source/impl/分发射程，.rollback由预算GC托管，layout scattered清零。②持久infra第二检索面：新增scripts/infra_index.py从criteria-index纯函数派生by_artifact/by_name/by_role/count/orphans/invalid，写archive/.infra-index.json，实测 infra32条/22治理产物组/6类/orphan0/invalid0，selftest5/5；受管derived+writer+ verdict.SELF_OUTPUTS + cognition_loop_ext action infra_index_refresh。③r217/dist同步自动化：新增scripts/dist_snapshot_sync.py调build_plugin并从DSH_HOME/peers.home推导profile同步回退快照，不publish/不硬编码用户名/无profile SKIP；EXTRA_ACTIONS新增dist_snapshot_refresh。已用qwen4派三只读子代理审计archive净增/剩余性能/infra设计，主代理负责落盘自证。仍未清偿：archive净增产生层、write_points等其余热点、持久视图以外的深层优化。见references/81。E2。
+- borrowed_from: check_layout_hygiene, check_perf_dimension, check_mcp_dispatch, check_active_cognition_loop
+- falsifier: 若移动丢文件/仍报散乱、infra-index错数/陈旧/未受管、dist_snapshot_refresh dry不能定位或loop后r217仍报缺报告则不成
+- reverse_target: scripts/infra_index.py, scripts/dist_snapshot_sync.py, scripts/cognition_loop_ext.py, archive/.rollback/imported-R361, references/81-R362剩余欠账清偿与多智能体审计.md
+- reflow_to: infra_index.py#write_index; dist_snapshot_sync.py#sync; references/81
+
+**M-261（R362·清账要选对物理量：归位托管/建第二索引/入动作链，而非删证或改阈值）** 元机制——同一「欠账」有三种量：散乱备份的量是布局位置（.rollback外）不是字节存在 → 归位受管可回滚而非提前删；infra判据的量是「按治理产物可检索」不是「入机制族」→ 持久第二索引而非硬塞族；发布快照滞后的量是刷新器不在动作链 → 写成常规动作而非每轮手跑。清账的物理量选对，才既减警告又不破坏证据/语义。多智能体只作独立审计来源，建议须主代理复核/实证后才落盘。E2。
+- borrowed_from: N-343, D-244, check_layout_hygiene, check_mcp_dispatch, check_active_cognition_loop
+- falsifier: 若靠删除未到期备份/改TTL/压告警清零，或infra塞族、快照手跑后下轮又 stale，则不成
+- reverse_target: scripts/infra_index.py, scripts/dist_snapshot_sync.py, scripts/cognition_loop_ext.py, references/81
+- reflow_to: references/74 D1-D5, references/81
+
+**D-244（R362）** 缺陷载体＝剩余清偿粒度不足：①10条备份散乱在archive/scripts/references而非托管位，TTL未到不能删→长期WARN；②infra只有MCP动态过滤criteria_list，缺持久派生视图/分组（32条/22产物/6类），无自身staleness/invalid判据；③dist/r217快照同步靠收口手动build+copy，不在active loop→任何源更新当轮必WARN。**证据**＝R361 warnings 10条散乱备份逐条路径；R361 infra-index文件不存在；R361终验后需手动rebuild+copy才清r217 warning；dist_snapshot_sync --dry可定位 `C:\Users\small\.dsh\profiles\r217-isolated\...\python`。**层**＝L1布局/检索物理量 + L2自动化闭环缺失。**修复算子**＝归位.rollback托管；infra_index派生+writer+action；dist_snapshot_sync+EXTRA_ACTIONS。 repairs: check_layout_hygiene, check_mcp_dispatch, check_active_cognition_loop。
+- borrowed_from: M-261, N-343
+- falsifier: 若文件不在.rollback/字节丢失、infra-index selftest失败或未登记、dist_snapshot_refresh不在ACTION_SPECS或执行失败则不成
+- reverse_target: scripts/infra_index.py, scripts/dist_snapshot_sync.py, scripts/cognition_loop_ext.py, scripts/verdict.py, archive/.stores.json, archive/.rollback/imported-R361
+- reflow_to: references/81
+
+**C-323（R362）** ①10条备份逐条校验工作区内绝对路径+复制保留mtime后移入archive/.rollback/imported-R361/<rel>（不是删除）。②新增scripts/infra_index.py：index_from纯函数、write_index唯一writer、check/staleness/count/invalid；registry.set_store derived fields by_artifact,by_role,count,src_hash + add_writer#write_index；verdict.SELF_OUTPUTS加.infra-index.json；cognition_loop_ext加infra_index_refresh；实测write 32条/22组/6类/orphan0/invalid0，selftest5/5、check err[] warn[]。③新增scripts/dist_snapshot_sync.py：build_plugin重建→DSH_HOME/peers.home推导r217回退目录→copytree同步；无profile SKIP、不publish；cognition_loop_ext加dist_snapshot_refresh；dry验证能定位profile。④新增references/81；active-loop selftest PASS；完整loop（含新动作）+终验见收据。E2。
+- borrowed_from: N-343, M-261, D-244, check_layout_hygiene, check_active_cognition_loop, check_mcp_dispatch
+- falsifier: 若最终warnings仍含10条散乱备份/infra-index缺失或--check非零/dist_snapshot_refresh未执行或r217仍报缺文件/终验非PASS则不成
+- reverse_target: scripts/infra_index.py, scripts/dist_snapshot_sync.py, scripts/cognition_loop_ext.py, archive/.stores.json, references/81-R362剩余欠账清偿与多智能体审计.md
+- reflow_to: references/81; infra_index.py#write_index; dist_snapshot_sync.py#sync
+
+**R-333（R362·清账三物理量+多智能体审计）**：回流产生层——①备份归位.rollback托管；②infra_index持久第二检索面+动作；③dist_snapshot_sync入action；④qwen4子代理只读审计归入81；⑤剩余P3净增/性能热点继续挂账。
+
+
+
+## R363 P3 archive净增产生层修：执行收据热/冷分层（gzip冷存、只迁不删、原子替换）
+
+**N-344（R363·用户：第一性原理推进未清偿，包括P3 archive净增/压缩冷存产生层改造，全部推进）** 实测archive根约9.26MB，最大单文件 .execution-receipts.json 1.108MB/2330条；产生层缺陷=active_cognition_loop.execute 每动作 append 后全量 json.dumps(indent=1) 重写全部历史→热文件无界增长且每轮N动作重写N遍。R363新增 scripts/receipt_rollover.py：hot receipts>KEEP_LAST(500)时最旧n条稳定JSONL→gzip(mtime=0)独立档 archive/cold/execution-receipts/receipts-<UTC>-<sha>.jsonl.gz，热仅留最近500+ cold指针(total_receipts/rotated/files/keep_last)；原子写(fsync+os.replace)、幂等不覆写冷档、不删证据。active loop execute开头调用，失败显式stderr保留原热收据。首轮实跑 rotated=1830 kept=500 total=2330；被迁原始JSONL 731,269B→gzip 53,164B(7.3%)；热234,725B，旧约1,107.9KB→热+冷≈287.9KB净减≈820KB(~74%)；gzip回放1830条首EX-metabolism_refresh-20261218T022229Z末EX-joint_audit_refresh-20261219T142456Z，热500首EX-operator_mine_refresh-20261219T142457Z末EX-meta_domain_refresh-20261219T164640Z；selftest5/5。仍未清偿：冷档仍随历史增长，topology/lattice/dimension-reflow等完整重写派生未做分区增量；详见references/82。E2。
+- borrowed_from: check_active_cognition_loop, check_perf_dimension, check_self_outputs
+- falsifier: 若rollover丢收据/冷gzip不可完整回放/超阈值仍无限重写热/active loop失败不显式/净减与governor实测不符，则不成
+- reverse_target: scripts/receipt_rollover.py, scripts/active_cognition_loop.py, archive/.execution-receipts.json, archive/cold/execution-receipts, references/82-R363执行收据冷热分层与archive净增产生层修复.md
+- reflow_to: receipt_rollover.py#rollover_file; active_cognition_loop.py execute; references/82
+
+**M-262（R363·append-only证据也必须冷热分层；压缩冷存不是删除）** 元机制——证据不可删≠必须全部留在热文件；热文件每动作全量重写的历史是O(轮×动作²)放大。按物理量「最近K条热、更旧压缩冷存」分层：热只留当前计划/回放所需窗口，旧条逐字节JSONL→gzip只迁不删，冷指针可回放，原子替换防半途；压缩后增长≈原7%。同律适用任何 append-only JSON 热文件(ledger另由其轮转治理)。E2。
+- borrowed_from: N-344, D-245, check_perf_dimension, check_active_cognition_loop
+- falsifier: 若冷档不可完整回放、热窗口太小致_executed失配、或靠改预算阈值掩净增，则不成
+- reverse_target: scripts/receipt_rollover.py, scripts/active_cognition_loop.py
+- reflow_to: references/82 2,3; receipt_rollover.py#selftest
+
+**D-245（R363）** 缺陷载体＝P3 archive净增的产生层根因：.execution-receipts.json 2330条1.108MB且 active_cognition_loop.execute 第767行每动作 json.dumps(receipts全额,indent=1) 全量重写；governor只测不治（wc_dry/manual compress无效）。**证据**＝R362 archive根268文件9,260,858B，top1 receipts1,107.9KB；receipt字段合计id97KB/cmd94KB/before+after247KB等均合理→总量是条数×全量重写；首轮rollover dry would_rotate1830。**层**＝L1 做功基数/存储分层（产生层）。**修复算子**＝receipt_rollover热K条+旧gzip冷存+cold指针+原子写+active loop集成。 repairs: check_active_cognition_loop, check_perf_dimension。
+- borrowed_from: M-262, N-344
+- falsifier: 若receipts热仍>KEEP_LAST增长、冷gzip条数/内容不等、或未集成active loop每轮仍复发则不成
+- reverse_target: scripts/receipt_rollover.py, scripts/active_cognition_loop.py, archive/.execution-receipts.json, archive/cold/execution-receipts
+- reflow_to: references/82; active_cognition_loop.py execute
+
+**C-324（R363）** ①新增scripts/receipt_rollover.py（~standard lib gzip/json/os/tempfile）：rollover_file/rollover/--dry/--selftest/--json；KEEP_LAST=500；稳定JSONL sort_keys+gzip mtime0；独立冷档不复写；原子fsync+replace；hot记total_receipts/cold meta；selftest6/6全PASS（热只保最近5原文相同/total与rotated/gzip完整还原7条/冷<原JSON/未超阈值幂等/cold.files存在）。②active_cognition_loop.execute导入并调用rollover，异常显式stderr保留原热继续；active lines995<1000，selftest PASS。③实跑旧1,107.9KB→hot234,725B+cold53,164B≈287.9KB；1830/2330冷压回放一致；references/82。④完整active loop（rollover自动）后governor/budget记录archive实测，终验见收据。E2。
+- borrowed_from: N-344, M-262, D-245, check_active_cognition_loop, check_perf_dimension
+- falsifier: 若最终门禁非PASS、receipts热条数>500未滚动、冷档缺失/回放不符、或archive体积未降则不成
+- reverse_target: scripts/receipt_rollover.py, scripts/active_cognition_loop.py, archive/.execution-receipts.json, archive/cold/execution-receipts, references/82-R363执行收据冷热分层与archive净增产生层修复.md
+- reflow_to: references/82; receipt_rollover.py#rollover_file
+
+**R-334（R363·P3收据冷热分层）**：回流产生层——①receipt_rollover独立冷存gzip+热窗口K500+指针/原子写；②active loop execute每轮前滚动；③selftest6项；④archive首轮净减≈820KB；⑤其它大派生文件增量/分区仍未清偿如实挂账。
+
+
+
+## 补正 · R363 收据冷热轮转 total_receipts 递增
+
+**补正 R363（N-344/C-324）** 首轮轮转后hot500/total2330；完整loop追加37条 hot537但total仍2330（append未递增）→ 口径失真。修：active loop append后若cold指针在，total_receipts与cold.total_receipts同步+1（初值=hot-1）；每轮execute开头rollover再压回500并继续压缩迁出。active lines<1000。已补 references/82 §5；下轮loop后复核三者守恒。E4。
+
+
+
+## R364 WARN 第一性消融：WO角色登记、文档时点回源、白盒留痕、去实例路径、预算控制器职责拆分
+
+**N-345（R364·用户：针对挂账内容推进非实例/系统性修复；按第一性原理消融WARN）** R363终验24条逐条分诊，清偿6类：①WO未声明角色5源→registry.set_store登记 derived(dimension-reflow/main writer; journey-review/main writer) + manual disposition-matrix + config private-tokens/sanitize-rules（人写禁程序改），write_points audit undeclared[] no_writer_new[] stale[] managed95/100。②docnum三处历史性能/计数断言补@quote R356/R357/R358时点→docnum --scan未回源0。③gate main WP_JOBS静默pass改_swallow_trace白盒留痕。④history_timeline去两个作者机器绝对路径默认值，改相对引擎根兄弟布局+环境变量A/B，H2两条消。⑤budget_governor 1012行>1000：layout_hygiene/_git_tracked/_is_backup_shape抽到scripts/layout_hygiene.py90行，budget降933行，LH selftest10/10。⑥观察/人裁类WARN保留不动阈值；详见references/83。E2。
+- borrowed_from: check_write_points, check_docnum, check_layout_hygiene, check_hardcode, check_silence_and_fail_open
+- falsifier: 若终验仍有WO undeclared/docnum未回源/静默pass/实例泄漏H2/预算控制器规模红线，则不成
+- reverse_target: scripts/layout_hygiene.py, scripts/budget_governor.py, scripts/history_timeline.py, scripts/cognition_gate.py, archive/.stores.json, references/74,76,77,83
+- reflow_to: references/83-R364WARN第一性消融.md
+
+**M-263（R364·WARN消融按物理量分诊：修产生层、补证据时点、或诚实保留）** 元机制——WARN不是待清零数字，每条有自己的物理量：角色缺失→登记真相源角色与真实writer；历史测量被当现状→补@quote时点而非删数字；静默吞→白盒留痕；作者机器路径→相对布局+env注入；主文件超线→职责拆分非删注释。观察/人裁/需真实样本的项不得靠改阈值或造数据求绿。E2。
+- borrowed_from: N-345, D-246, check_write_points, check_docnum, check_hardcode
+- falsifier: 若任一处置只是放宽判据/删告警不修产生层，或为清零伪造成员/依据/时点，则不成
+- reverse_target: references/83, scripts/layout_hygiene.py, scripts/history_timeline.py
+- reflow_to: references/83
+
+**D-246（R364）** 缺陷载体＝六类产生层/文档债：①wo-declared5源（dimension-reflow/disposition-matrix/journey-review/private-tokens/sanitize-rules undeclared）；②docnum三断言未回源 references/74:12,76:39,77:9；③gate main L6929 except:pass；④history_timeline.py:89,91两个宿主绝对路径默认值；⑤budget_governor.py1012行超1000软线；⑥既有layout_hygiene已抽离。**证据**＝write_points.audit undeclared list5；docnum --scan未回源3；R363终验WARN清单对应6类；修复后 audit空/docnum0/LH10/10。**层**＝L1角色/时点量纲 + L2可移植/可观测/规模。**修复算子**＝registry角色登记、@quote回源、_swallow_trace、相对路径+env、职责拆分。 repairs: check_write_points, check_docnum, check_hardcode, check_silence_and_fail_open, check_scale_redline。
+- borrowed_from: M-263, N-345
+- falsifier: 若audit undeclared非空/docnum未回源>0/预算文件仍>1000/LH自检失败/H2仍在，则不成
+- reverse_target: scripts/layout_hygiene.py, scripts/budget_governor.py, scripts/history_timeline.py, scripts/cognition_gate.py, archive/.stores.json, references/74-调度与成本SOP.md, references/76-四层图与语义债第一性治理.md, references/77-认知插件设计缺陷补齐与R358收口.md, references/83-R364WARN第一性消融.md
+- reflow_to: references/83
+
+**C-325（R364）** ①registry.set_store五源角色+add_writer(dimension_reflow#main/journey_review#main)；write_points.audit复查 undeclared[] no_writer_new[] declared_stale[] managed95/100。②三文档行末加@quote R356/357/358；docnum --scan未回源0。③gate main WP_JOBS except _swallow_trace("main.WP_JOBS",6929,_exc)。④history_timeline默认候选改相对引擎根兄弟projects/floating_mirror/docs+env A/B注入，无绝对宿主路径。⑤新增scripts/layout_hygiene.py（90行，含_is_backup_shape/_git_tracked/layout_hygiene），budget_governor.py import复用降933行；budget --selftest LH10/10 PASS、--layout scanned1999 gitTrue tracked_bad0 scattered0。⑥新增references/83；完整loop+dist/r217同步+终验见收据。E2。
+- borrowed_from: N-345, M-263, D-246, check_write_points, check_docnum, check_hardcode, check_scale_redline
+- falsifier: 若最终终验仍含六类WARN、或LH/selftest失败、loop/门禁非PASS则不成
+- reverse_target: scripts/layout_hygiene.py, scripts/budget_governor.py, scripts/history_timeline.py, scripts/cognition_gate.py, archive/.stores.json, references/74-调度与成本SOP.md, references/76-四层图与语义债第一性治理.md, references/77-认知插件设计缺陷补齐与R358收口.md, references/83-R364WARN第一性消融.md
+- reflow_to: references/83
+
+**R-335（R364·WARN产生层消融）**：回流——①五源角色+writer登记；②文档@quote时点回源；③静默吞→swallow_trace；④实例路径→相对布局/env；⑤layout_hygiene抽离使budget<1000；⑥观察/人裁类诚实保留。
+
+
+
+## 补记 · R364 history_timeline 自证去宿主外部语料依赖
+
+**补记 R364（N-345/C-325 续）** 去实例路径后 PKA隔离副本终验 err1：全史时间线自证未通过（负例未被抓出）。根因：selftest 正例用 build() 依赖宿主外部 floating_mirror docs；隔离环境无该语料→事件不足10→正例失败误报。修：selftest 合成最小 good plan（n_events12/首末日期/五源齐）纯 validate 样本，不读外部语料；本地与隔离同过。report83 1012行断言补@quote R364，docnum未回源0。E2。
+
+
+
+## R365 认知插件设计审计：五层闭环栈、LOOP结构账、多层次关联与机制协调元认知 SOP
+
+**N-346（R365·用户：审计认知插件设计，推进认知闭环/多层次关联/闭环SOP/LOOP；推进机制间协调元认知和SOP深度）** 审计结论@quote R365：L0执行闭环强（budget/flywheel/infra/dist动作收据、热冷守恒）；L1实践闭环中（flywheel窗口20 complete18 turn_rate0.9 reuse_gain1.0 net_force0.822，但reuse0.382为最弱且reuse_gain仅可达性代理）；L2证据闭环强（gate PASS/source_hash/26 specimens）；L3元认知闭环弱（11条只4条被consumer消费，meta_hungry7:M4/M5/M6/M8/M9/M10/M11，63.6%，无consumer/失败后果）；L4制度演化初级（abstraction n_loop=1 n_sop110，但FEEDBACK11条全部RECEIPT→EXEC，没有gate失败→根因→修订SOP/rule→下一轮同量下降的语义反馈边）。control-loop-lens gaps=[]仅存在性承重非控制有效；归因32矛盾category guard4/4但8成员无GUARDED_BY，类目守卫≠成员守卫。协调键：criterion/family id/infra_by,H-id/台账编号；主副声明已精确覆盖。落地references/74新增C1-C5/K1-K4，新增references/84审计报告；下一优先补7条hungry逐条consumer或human-only、L4语义反馈成图、reuse弱、成员级守卫。E2。
+- borrowed_from: check_cognition_metabolism, check_control_loop_lens, check_journey_review, check_flywheel, check_abstraction_lattice
+- falsifier: 若继续拿门槛存在/结构代理当闭环疗效、或元认知hungry被称已闭环、或无typed语义反馈仍称L4完成，则不成
+- reverse_target: references/84-认知闭环与机制协调元认知审计.md, references/74-调度与成本SOP.md
+- reflow_to: references/74 C1-C5/K1-K4; references/84
+
+**M-264（R365·闭环是五要件+三层证据；协调靠单一键与显式主副/消费者，不靠条款堆叠）** 元机制——闭环不是「有机制」而是Trigger→Actuator→Observable→Decision→Termination五件齐；证据存在＜运转＜有效，不可把结构代理当疗效。元认知若不落到consumer判据和失败后果，就只是声明清单；机制协调不靠涌现，靠共享键（判据名/族id/infra_by/H-id/编号）、精确主副声明、冲突分层守卫（成员级优先，类目兜底）与变更路由（产生层→SOP→同量复测）。加条款必算消费者/失效观测/预算。E2。
+- borrowed_from: N-346, D-247, check_cognition_metabolism, check_control_loop_lens, check_flywheel
+- falsifier: 若新机制仍无可观测feedback/term、hungry不计未闭环、或靠增条款代替协调，则不成
+- reverse_target: references/74-调度与成本SOP.md, references/84-认知闭环与机制协调元认知审计.md
+- reflow_to: references/74 R365段; references/84
+
+**D-247（R365）** 缺陷载体＝设计闭环缺口四处：①L3元认知7/11无consumer却只在drive.hunger报数，无入协调队列/失败后果；②L4 LOOP图只有FEEDBACK RECEIPT→EXEC 11条，无语义反馈(失败签名→根因/SOP/规则，下一轮同量验证)；③L1 reuse0.382最低，turn_rate/reuse_gain是结构代理，无疗效读数；④归因类category guard4/4与8成员无GUARDED_BY并列，易拿类目覆盖冒充成员接线。**证据**＝archive/.cognition-metabolism.json drive.hunger.meta_hungry=[M10,M11,M4,M5,M6,M8,M9]；.abstraction-lattice.json FEEDBACK计数 Counter RECEIPT→EXEC:11；.journey-review.json depth reuse0.382；.control-loop-lens.json gaps=[]仅承重存在。**层**＝L2协调元认知/制度反馈设计。**修复算子**＝references/84五层栈审计+C1-C5/K1-K4 SOP入74+进台账/下一轮优先；未实现语义反馈边如实挂账。E2。
+- borrowed_from: M-264, N-346
+- falsifier: 若终验台账无R365/74无C/K/SOP或报告84缺实测读数，则不成
+- reverse_target: references/84-认知闭环与机制协调元认知审计.md, references/74-调度与成本SOP.md
+- reflow_to: references/74; references/84
+
+**C-326（R365）** ①新增references/84-认知闭环与机制协调元认知审计.md：五层闭环栈(L0-L4)实测判定、LOOP1模板vsFEEDBACK11全执行回执、三档证据(存在/运转/有效)、四大共享键与协调元认知表、C1-C5/K1-K4、下一轮优先7 hungry→consumer/human-only、L4语义反馈边、reuse弱、成员级守卫。②references/74追加R365闭环/协调元认知SOP(C1-C5,K1-K4)。③ledger R365记录；完整active loop/派生新鲜/终验见收据。无代码改动的建议不冒充已实现。E2。
+- borrowed_from: N-346, M-264, D-247, check_journey_review, check_control_loop_lens, check_flywheel
+- falsifier: 若报告/74未落盘R365或台账缺失、或终验非PASS则不成
+- reverse_target: references/84-认知闭环与机制协调元认知审计.md, references/74-调度与成本SOP.md
+- reflow_to: references/84, references/74
+
+**R-336（R365·闭环/协调元认知审计）**：回流——①五层闭环栈与三档证据写清；②LOOP只有执行回执无制度语义反馈的缺口入册；③元认知7 hungry未闭环如实报；④C/K SOP入74；⑤下一轮先补消费者/L4反馈图/reuse/成员守卫。
+
+
+
+## R366 L3元认知消费者闭环 + L4语义反馈图typed边
+
+**N-347（R366·用户：接受下一轮建议，全力推进）** ①L3：R365 meta_hungry7(M4/M5/M6/M8/M9/M10/M11,63.6%)→按实际守护行为在criteria-index.method补consumer声明（method_by注R366出处）：M4→check_active_cognition_loop；M5→check_family_members/check_mechanism_map；M6→check_silence_and_fail_open/check_verdict；M8→check_generated_block/check_skill_distribution/check_semantic_drift；M9→check_user_actions/check_decision_closure；M10→check_recurrence_sop；M11→check_landing_link/check_landing_forms/check_skill_distribution。重跑metabolism：n_meta=11,n_meta_consumed=11,meta_hungry=[]；未标human-only逃避。②L4：新增scripts/loop_feedback.py从growth-ledger显式borrowed_from编号（不猜散文）派生typed语义反馈边：C→D FIXES,C→M IMPLEMENTS_META,C→N GROUNDED_IN,D→M OPERATIONALIZES_META,D→N DERIVED_FROM_COGNITION,M→N GENERALIZES_FROM,R→* REFLOWS_TO；实测entries569/edges241/by_type(OPERATIONALIZES27,DERIVED27,BORROWED71,REFLOWS5,GENERALIZES33,FIXES25,IMPLEMENTS28,GROUNDED25)；selftest6/6；受管derived+writer+SELF_OUTPUTS+ext action loop_feedback_refresh。边界：显式借用/修复/落地投影，不直接证明同gate失败签名下轮消失（需与recurrence signatures对账，下一批）。L1 reuse0.382弱未改仍挂账。见references/85。E2。
+- borrowed_from: check_cognition_metabolism, check_recurrence_sop, check_active_cognition_loop, check_control_loop_lens
+- falsifier: 若metabolism复跑meta_hungry非空、loop_feedback无typed边/未知引用入边/selftest失败、或把投影冒充签名消失实证，则不成
+- reverse_target: archive/.criteria-index.json, scripts/loop_feedback.py, scripts/cognition_loop_ext.py, references/85-R366元认知消费者闭环与L4语义反馈图.md
+- reflow_to: references/85; loop_feedback.py#write_feedback
+
+**M-265（R366·元认知须有真实consumer；制度学习须有显式typed边且区分投影与疗效）** 元机制——元认知若只登记不落到 consumer判据，即声明非机制；consumer须按判据实际守护行为声明（method字段可复核/可争议）。L4学习闭环的边只从显式编号引用派生，可证借力/修复/落地结构，不等于「下一轮同失败签名消失」的疗效；投影与实证必须分列。把未知目标过滤、无引用不成边，不靠猜。E2。
+- borrowed_from: N-347, D-248, check_cognition_metabolism, check_recurrence_sop
+- falsifier: 若再用空消费者/human-only糊弄hungry，或无显式编号也成边，或拿241条边自证复发已消，则不成
+- reverse_target: scripts/loop_feedback.py, scripts/cognition_metabolism.py, references/85
+- reflow_to: references/85 1,2; references/74 C3/C5
+
+**D-248（R366）** 缺陷载体＝R365审计两项闭环缺口：①L3元认知7/11无consumer（meta_hungry=[M10,M11,M4,M5,M6,M8,M9],63.6%），只是清单无判据失败后果；②L4无制度语义反馈图：abstraction FEEDBACK11条全部RECEIPT→EXEC，growth-ledger借力/修复/落地只存在文字，不成typed边。**证据**＝R365 metabolism drive.hunger.meta_hungry7；R365 abstraction feedback counter RECEIPT→EXEC:11；修后metabolism n_meta_consumed11/meta_hungry[]；loop_feedback entries569 edges241 by_type8类含FIXES25/IMPLEMENTS_META28/OPERATIONALIZES_META27。**层**＝L3元认知消费层 + L4制度学习图。**修复算子**＝criteria.method consumer声明；loop_feedback显式borrowed_from→typed edges+受管派生/动作。E2。
+- borrowed_from: M-265, N-347
+- falsifier: 若meta_hungry复原、loop_feedback无FIXES/IMPLEMENTS/OPERATIONALIZES等边或selftest失败则不成
+- reverse_target: archive/.criteria-index.json, scripts/loop_feedback.py, scripts/cognition_loop_ext.py, scripts/verdict.py, archive/.stores.json, references/85-R366元认知消费者闭环与L4语义反馈图.md
+- reflow_to: references/85, references/84
+
+**C-327（R366）** ①criteria-index.method追加M4-M11 consumer标签到10条判据并改method_by；cognition_metabolism --write复跑输出判据152 hungry0，drive.hunger n_meta11/n_meta_consumed11/meta_hungry[]；M4(1),M5(2),M6(2),M8(3),M9(2),M10(1),M11(3)均有真实consumer。②新增scripts/loop_feedback.py（parse BLOCK_RE显式borrowed_from编号，ID存在才成边，关系打字）；selftest6/6 PASS；--write落archive/.loop-feedback.json entries569 edges241，by_type含8类。③registry.set_store derived fields n_entries,n_edges,by_type,edges,src_hash + add_writer loop_feedback.py#write_feedback；verdict.SELF_OUTPUTS加.loop-feedback.json；cognition_loop_ext加loop_feedback_refresh动作；active-loop selftest PASS。④references/85报告；完整loop/终验见收据。边界：reuse0.382弱未改；语义反馈投影≠同签名消失疗效。E2。
+- borrowed_from: N-347, M-265, D-248, check_cognition_metabolism, check_recurrence_sop, check_active_cognition_loop
+- falsifier: 若最终门禁非PASS、metabolism meta_hungry非空、loop-feedback缺失或selftest<6/6则不成
+- reverse_target: archive/.criteria-index.json, scripts/loop_feedback.py, scripts/cognition_loop_ext.py, scripts/verdict.py, archive/.stores.json, references/85-R366元认知消费者闭环与L4语义反馈图.md
+- reflow_to: references/85; loop_feedback.py#write_feedback
+
+**R-337（R366·L3/L4闭环推进）**：回流——①七条hungry元认知逐条consumer声明并metabolism复跑11/11；②loop_feedback typed反馈图从显式borrowed_from派生+注册+动作；③边界如实：投影不冒充疗效、reuse弱仍欠。
+
+
+
+## 补记 · R366 multiround-ablation 漏出 SELF_OUTPUTS 自指环（同flywheel类复发）
+
+**补记 R366（N-347/C-327 续）** 完整loop后 specimens impl_hash失配，diff唯 archive/.multiround-ablation.json（multiround_ablation_refresh每轮重算且晚于specimens）。根因同.flywheel：派生视图漏出verdict.SELF_OUTPUTS→进impl_hash→重派即作废回归。R360曾靠重跑specimens绕过未修根因，本轮复发。修：SELF_OUTPUTS增.multiround-ablation.json；再跑loop复核。原则：ACTION_SPECS outputs产生的archive派生视图必须全在SELF_OUTPUTS。E4。
+
+
+
+## R367 闭环复用实测：显式 borrowed_from 跨轮边47/248，最近10轮0 → 复用证据链缺口
+
+**N-348（R367·用户：审计认知插件设计，推进认知闭环/多层次关联/闭环SOP/LOOP；协调元认知与SOP深度；推进挂账）** R366后 L1复用仍仅代理。R367扩展loop_feedback：每条显式borrowed_from边记src_round/dst_round，cross_round=dst_round<src_round（同轮不算复用）。实测entries574/edges248，cross_round47/same_round201；有跨轮复用轮次322:3,323:5,324:3,326:7,332:4,333:2,334:3,335:2,336:3,339:3,340:3,341:3,342:3,346:3；**最近10轮R357–R366 reuse_rounds_last10=0**，ledger borrowed_from无一条指向更早编号（R367本条目 borrowed_from N-348 为修复后首个显式跨轮复用）。解读：或最近闭环靠新建未消费旧沉淀（真弱），或只引criteria名/散文不写编号（尺看不见）；两者都是证据链缺口，不能拿flywheel reuse_gain1.0当疗效。SOP下一批要求C/M/D条目列复用前轮编号（无则none/新造），criteria名引用第二观测面分列。L3 metabolism11/11、L4 typed边248仍有效但边界不变；终验19观测/人裁WARN未改阈值。见references/86。E2。
+- borrowed_from: N-347, M-265, D-248, check_cognition_metabolism, check_flywheel
+- falsifier: 若把cross_round49当疗效、或与reuse_gain合成一数、或继续用结构代理掩盖最近10轮显式复用0，则不成
+- reverse_target: scripts/loop_feedback.py, references/86-R367闭环复用实测与协调审计后续.md
+- reflow_to: references/86; loop_feedback.py#build
+
+**M-266（R367·复用要分清「有路径」与「被显式引用」；读数缺口也是缺陷）** 元机制——flywheel可达性/reuse_gain只是「有可能被再用」，不是下一轮实际把它当输入。可复核的复用至少要求显式引用更早轮沉淀编号（borrowed_from cross-round）；最近10轮0时不能宣称复用健康，也不能直接断言真实复用为0（措辞/尺子可能漏criteria名）。必须把观测缺口和疗效缺证分列，并用SOP要求补显式引用。E2。
+- borrowed_from: N-348, D-249, check_flywheel, check_cognition_metabolism
+- falsifier: 若再用reuse_gain1.0当复用疗效、或不区分「确无复用」与「ruler看不见引用」，则不成
+- reverse_target: scripts/loop_feedback.py, references/86, references/74
+- reflow_to: references/86 §1,3
+
+**D-249（R367）** 缺陷载体＝L1复用观测缺口：loop_feedback只有边关系/同轮round无dst_round，无cross-round读数；最近10轮显式跨轮引用0而flywheel reuse_gain1.0给出健康代理，存在以可达性冒充再用的风险；ledger近期borrowed_from只引criteria名/无前轮编号或不引旧沉淀，ruler只能按编号测。**证据**＝R367 --write输出cross_round47/same_round201/reuse_rounds_last10=0/window_last10[357..366]；最后有跨轮引用轮R346。**层**＝L1实践闭环观测/证据链。**修复算子**＝loop_feedback增dst_round+cross_round+reuse_by_round+window_last10并登记；SOP下一批要求显式复用编号+criteria名第二面。未把读数当疗效。E2。
+- borrowed_from: M-266, N-348
+- falsifier: 若loop_feedback无cross_round/reuse_rounds_last10字段、或final报告仍以reuse_gain自称健康、或本条记录后R367仍显示0（本N-348引用应计入）则不成
+- reverse_target: scripts/loop_feedback.py, archive/.loop-feedback.json, archive/.stores.json, references/86
+- reflow_to: references/86; references/74
+
+**C-328（R367）** ①loop_feedback.py parse每条边增dst_round/cross_round；build增n_cross_round/n_same_round/reuse_by_round/reuse_rounds_last10/window_last10；CLI打印cross_round/reuse；selftest保持6/6 PASS；--write实测上述读数。②registry.add_writer更新字段含新读数；受管derived仍唯一writer、SELF_OUTPUTS/action既有，完整loop自动刷新。③references/86记录实测/解读/挂账；ledger R367本条带borrowed_from N-347等，loop后再测预期cross_round≥49/reuse_rounds_last10=1（证明新读数能看见修复后的跨轮引用）。④终验门禁见收据。E2。
+- borrowed_from: N-348, M-266, D-249, check_flywheel, check_loop_feedback
+- falsifier: 若loop后cross_round未增/最近10仍0或selftest失败/门禁非PASS则不成
+- reverse_target: scripts/loop_feedback.py, archive/.loop-feedback.json, references/86-R367闭环复用实测与协调审计后续.md
+- reflow_to: references/86; loop_feedback.py#build
+
+**R-338（R367·L1复用实测）**：回流——①loop_feedback增跨轮复用读数（显式编号）；②实测最近10轮0暴露证据链缺口；③本条显式回引N-347作为修复验证；④挂账criteria名第二观测面/疗效/成员守卫/19WARN。
+
+
+
+**声明更正 · C-328（R367）** 上条 borrowed_from 含不存在的 `check_loop_feedback`（假引用）；改为已登记判据 check_flywheel, check_cognition_metabolism, check_journey_review, check_mcp_dispatch。其余内容保留。
+- borrowed_from: check_flywheel, check_cognition_metabolism, check_journey_review, check_mcp_dispatch
+
+
+
+## R368 复用SOP落地 + 新版本v0.1.13发布评估（未改版本未发布）
+
+**N-349（R368·用户：继续消解挂账，完善机制/元机制/SOP/LOOP；评估认知插件新版本发布）** ①挂账：R367测得最近10轮显式跨轮复用0——R368把可执行规程写入references/74：R1 C/M/D/R条目borrowed_from须列被消费前轮条目编号，无则none(本轮新造)，不得只写判据名冒充；R2 criteria名引用第二观测面分列；R3 cross_round>0只证显式引用非疗效。历史台账append-only不改写，从R368新条目执行；本N条borrowed_from显式回引N-348/M-266/D-249。②发布评估@quote R368：SKILL/dist包/@coco_water/dsh-plugin版本0.1.13；dist build --check PASS286文件与源包逐字节一致私存零泄漏；node scripts/selftest.mjs 9/9 PASS（C1-C9包/引擎/工具名/私存/root）；R367 gate PASS0err/19warn、specimens26/26、动作链rc0。阻断：版本仍0.1.13不可重发需升版（建议semver0.2.0因新增MCP投影/缓存/预算/检索能力）；git工作树脏370项/diff105文件+47063-10751、HEAD da7e5ad旧版无tag，构建不可溯源需提交打标；npm view查询60s超时已终止，在线latest/owner/2FA未取证。另有19条非阻断WARN需发布说明边界。结论：技术质量候选可发布，发布就绪NO-GO（流程证据缺），未执行升版/publish/commit/tag。见references/87。E2。
+- borrowed_from: N-348, M-266, D-249, check_cognition_metabolism, check_mcp_dispatch
+- falsifier: 若SOP未入74/报告87缺实测或把评估冒充已发布/已查在线registry，则不成
+- reverse_target: references/74-调度与成本SOP.md, references/87-R368复用SOP补强与v0.1.13新版本发布评估.md
+- reflow_to: references/74 R368复用规程; references/87
+
+**M-267（R368·发布就绪是独立量纲：功能门禁通过≠可发布；复用引用≠疗效）** 元机制——发布前须同时具备：版本可区分（不可重用旧号）、构建可追溯到commit/tag、包内容与源一致/私存零泄漏、包selftest与引擎specimens通过、在线registry/凭据证据、已知WARN边界声明。缺一即NO-GO流程阻断，不因功能PASS而跳过；亦不因流程未就绪否定技术质量。同律：显式跨轮复用编号只是证据，不等于产物有效。E2。
+- borrowed_from: N-349, D-250, check_mcp_dispatch, check_flywheel
+- falsifier: 若把dist--check/node selftest当可发布、或不升版重发同号、或把cross_round当疗效，则不成
+- reverse_target: references/87-R368复用SOP补强与v0.1.13新版本发布评估.md, references/74
+- reflow_to: references/87 §2; references/74 R368
+
+**D-250（R368）** 缺陷载体＝两项未结：①R367复用证据链缺口只在报告，SOP未明文，后续条目仍可能只写criteria名；②发布评估显示版本仍0.1.13与HEAD旧（da7e5ad）但工作树370项脏、diff105文件+47063/-10751，dist虽与源一致但无新commit/tag可追溯；npm在线查询60s超时未取证；若直接发布同号不可行或溯源断裂。**证据**＝git status--short计数370/diffstat末行105 files changed；SKILL/dist package version0.1.13；node scripts/selftest.mjs PASS9/9；npm view超时已kill。**层**＝L2 SOP缺口 + 发布治理流程。**修复算子**＝74增R1-R3规程；87发布NO-GO清单+建议0.2.0升版/commit/tag/pack check/在线复验；不替用户执行外部publish。E2。
+- borrowed_from: M-267, N-349
+- falsifier: 若报告宣称在线最新已确认/已发布/版本已升或git已提交，或74无R1-R3，则不成
+- reverse_target: references/74-调度与成本SOP.md, references/87-R368复用SOP补强与v0.1.13新版本发布评估.md
+- reflow_to: references/87; references/74
+
+**C-329（R368）** ①references/74追加R368复用规程R1显式复用编号/R2第二观测面分列/R3复用非疗效；历史append-only不改。②新增references/87-R368复用SOP补强与v0.1.13新版本发布评估.md：当前版本0.1.13、dist286--check PASS、node selftest9/9、gate0err19warn/specimens26/26、npm view超时、git370脏+105 files changed、发布阻断三项、结论质量候选可发布/流程NO-GO、建议升0.2.0并走build/pack/commit/tag/registry2FA/回装验证。③ledger R368带显式borrowed_from N-348等，loop后cross_round预期再增/reuse_rounds_last10含368；④未改版本号未publish未commit/tag（评估边界）。终验见收据。E2。
+- borrowed_from: N-349, M-267, D-250, check_mcp_dispatch, check_flywheel
+- falsifier: 若最终门禁非PASS、74缺R1-R3、87缺失、或声称已发布/已升版/在线已查则不成
+- reverse_target: references/74-调度与成本SOP.md, references/87-R368复用SOP补强与v0.1.13新版本发布评估.md
+- reflow_to: references/87; references/74
+
+**R-339（R368·复用SOP+发布评估）**：回流——①R1-R3复用规程入74；②87发布评估记录版本/包自证/阻断/结论NO-GO；③本轮回引N-348/M-266/D-249满足新规程；④未执行发布动作，待升版/提交/tag/在线取证后再评估GO。

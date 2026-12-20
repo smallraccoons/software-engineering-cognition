@@ -132,12 +132,17 @@ def compute():
                             "reading": {"born_from": _born, "total": len(crit)},
                             "status": "ok" if _born >= len(crit) * 0.9 else "warn",
                             "note": "born_from 覆盖 %d/%d" % (_born, len(crit))}
-    # 9 separation：家族上限（上帝族=过胖）
-    _ov = fs.get("overflow") or []
+    # 9 separation：族内语义混杂的结构信号（R356 起不用成员数上限代理内聚）
+    _rc = fs.get("review_candidates")
+    if _rc is None:  # 旧派生件无该字段：不编造零，报未知
+        _rc_s, _rc_status = None, "unknown"
+    else:
+        _rc_s, _rc_status = len(_rc), ("ok" if not _rc else "warn")
     dims["separation"] = {"world": WORLD_KNOWLEDGE["separation"],
-                          "reading": {"family_overflow": len(_ov)},
-                          "status": "ok" if not _ov else "warn",
-                          "note": "超限家族 %d（上帝族=过多成员共享一标签）" % len(_ov)}
+                          "reading": {"family_review_candidates": _rc_s},
+                          "status": _rc_status,
+                          "note": ("族语义复核候选 %s 族（混格/拆分信号；成员数无上限，"
+                                   "不按大小判上帝族）" % _rc_s)}
     # 10 reproducibility：确定性（specimens 已有 IDEMPOTENT）
     dims["reproducibility"] = {"world": WORLD_KNOWLEDGE["reproducibility"],
                                "reading": {"specimens_ok": bool(_sp.get("passed"))},
