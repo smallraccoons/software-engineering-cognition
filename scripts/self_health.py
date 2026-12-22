@@ -26,16 +26,20 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
 sys.path.insert(0, SCRIPT_DIR)
 import paths as _P  # noqa: E402
+# R409 非实例修复：源哈希基准与隔离副本剔除面同谓词（单一真相源=layout_hygiene）。
+from layout_hygiene import is_backup_shape  # noqa: E402
 
 OUT_REL = "archive/.self-health.json"
 
@@ -69,6 +73,89 @@ def _gate():
         if d and ("errors" in d or "ok" in d):
             return d
     return {}
+
+
+def _coupling_profile():
+    """R388：从 scripts/*.py import 图算 fan-in/fan-out，并**分开**两类环：
+    - cycles：顶层/import-time 环（真正会触发循环导入故障的形态）→ 有则 warn；
+    - lazy_cycles：至少一条边在函数/类体内延迟 import 的环（模块加载时不成环，常见为刻意断环）→ 仅观测。
+    R385 初版把两者混算成“循环依赖4组”→对账发现顶层环=0；R388 修正量具，防把延迟import误判缺陷。
+    """
+    root = Path(str(_P.eng("scripts")))
+    mods = {p.stem for p in root.glob("*.py")}
+    top, allimp = defaultdict(set), defaultdict(set)
+
+    def add_node(n, deps):
+        if isinstance(n, ast.Import):
+            for a in n.names:
+                nm = a.name.split(".")[0]
+                if nm in mods and nm != cur[0]:
+                    deps.add(nm)
+        elif isinstance(n, ast.ImportFrom) and n.level == 0 and n.module:
+            nm = n.module.split(".")[0]
+            if nm in mods and nm != cur[0]:
+                deps.add(nm)
+
+    cur = [""]
+    for p in sorted(root.glob("*.py")):
+        cur[0] = p.stem
+        try:
+            tree = ast.parse(p.read_text(encoding="utf-8"))
+        except (OSError, SyntaxError, UnicodeDecodeError):
+            continue
+        def top_walk(node):
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                add_node(node, top[p.stem]); return
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                return
+            for ch in ast.iter_child_nodes(node):
+                top_walk(ch)
+        for n in tree.body:
+            top_walk(n)
+        for n in ast.walk(tree):
+            add_node(n, allimp[p.stem])
+    lazy = {k: allimp[k] - top[k] for k in allimp}
+
+    def _cycles(graph):
+        index, low, stack, on, sccs = {}, {}, [], set(), []
+        counter = [0]
+        def dfs(v):
+            index[v] = low[v] = counter[0]; counter[0] += 1
+            stack.append(v); on.add(v)
+            for w in sorted(graph.get(v, ())):
+                if w not in index:
+                    dfs(w); low[v] = min(low[v], low[w])
+                elif w in on:
+                    low[v] = min(low[v], index[w])
+            if low[v] == index[v]:
+                c = []
+                while True:
+                    w = stack.pop(); on.remove(w); c.append(w)
+                    if w == v:
+                        break
+                sccs.append(c)
+        for v in sorted(mods):
+            if v not in index:
+                dfs(v)
+        return sorted([sorted(c) for c in sccs if len(c) > 1], key=lambda c: (-len(c), c))
+
+    top_cycles = _cycles(top)
+    all_cycles = _cycles(allimp)
+    inn = defaultdict(int)
+    for deps in allimp.values():
+        for d in deps:
+            inn[d] += 1
+    fi = max(inn.items(), key=lambda kv: (kv[1], kv[0])) if inn else ("", 0)
+    fo = max(allimp.items(), key=lambda kv: (len(kv[1]), kv[0])) if allimp else ("", set())
+    return {"modules": len(mods), "edges": sum(len(v) for v in allimp.values()),
+            "top_edges": sum(len(v) for v in top.values()),
+            "lazy_edges": sum(len(v) for v in lazy.values()),
+            "max_fan_in": {"module": fi[0], "count": fi[1]},
+            "max_fan_out": {"module": fo[0], "count": len(fo[1])},
+            "cycles": len(top_cycles),
+            "cycle_modules": [",".join(c) for c in top_cycles[:6]],
+            "lazy_cycles": len(all_cycles),
+            "lazy_cycle_modules": [",".join(c) for c in all_cycles[:6]]}
 
 
 def compute():
@@ -115,11 +202,17 @@ def compute():
                           "status": "ok" if _sp.get("passed") else "warn",
                           "note": "specimens %s/%s（at %s）"
                                   % (_sp.get("passed"), _sp.get("total"), _sp.get("at"))}
-    # 6 coupling：模块依赖（用 write_points 或 scan 依赖）
+    # 6 coupling：R385 建观测——本地 import 图 fan-in/fan-out/循环依赖
+    _cp = _coupling_profile()
     dims["coupling"] = {"world": WORLD_KNOWLEDGE["coupling"],
-                        "reading": {"note": "fan-in/fan-out 未单独建（可后续）"},
-                        "status": "unknown",
-                        "note": "耦合度未建观测（缺——诚实报数）"}
+                        "reading": _cp,
+                        "status": "warn" if _cp["cycles"] else "ok",
+                        "note": "模块依赖 %d 模块/%d 边（顶层 %d / 延迟 %d）；fan-in 最高 %s=%d；fan-out 最高 %s=%d；顶层运行时循环 %d 组（%s）；延迟import环 %d 组（仅观测，不断言缺陷）"
+                                % (_cp["modules"], _cp["edges"], _cp["top_edges"], _cp["lazy_edges"],
+                                   _cp["max_fan_in"]["module"], _cp["max_fan_in"]["count"],
+                                   _cp["max_fan_out"]["module"], _cp["max_fan_out"]["count"],
+                                   _cp["cycles"], " / ".join(_cp["cycle_modules"]) or "无",
+                                   _cp["lazy_cycles"])}
     # 7 metabolism：hungry
     _hungry = met.get("n_hungry")
     dims["metabolism"] = {"world": WORLD_KNOWLEDGE["metabolism"],
@@ -173,6 +266,18 @@ def _src_hash():
             h.update(Path(str(_P.eng(f))).read_bytes())
         except OSError:
             continue
+    # R385 coupling 读数来自 scripts/*.py 的 import 图：源码变即须重算（否则旧耦合读数冒充现行）。
+    try:
+        for p in sorted(Path(str(_P.eng("scripts"))).glob("*.py")):
+            # R409 非实例修复：备份形态文件不入哈希基准。glob("*.py") 点开头文件也命中，
+            # 主仓计入 scripts/.bak-cogtopo-1222-RC1.py 而隔离副本剔除面（port_audit 剔
+            # *.bak/.bak*）不含 → 副本永判「自身健康视图陈旧」（实测 e84c74ee vs c506d12d，
+            # 差值恰为这一个文件）。哈希基准必须=分发面；备份不是判据源。
+            if is_backup_shape(p.name):
+                continue
+            h.update(p.name.encode("utf-8")); h.update(p.read_bytes())
+    except OSError:
+        pass
     return h.hexdigest()[:16]
 
 
@@ -221,6 +326,12 @@ def selftest():
     d = compute()
     rep(all("world" in v for v in d["dims"].values()), "每维带业界对应物")
     rep("summary" in d and d["summary"]["total"] == len(d["dims"]), "汇总与维度数一致")
+    _c = d["dims"].get("coupling") or {}
+    _cr = _c.get("reading") or {}
+    rep(_c.get("status") in ("ok", "warn") and _cr.get("modules", 0) > 0
+        and "cycles" in _cr and "lazy_cycles" in _cr and "top_edges" in _cr,
+        "coupling 已建真实依赖读数（顶层/延迟边、fan-in/out、两类环），不再 unknown")
+    rep("coupling" not in (d.get("missing_world_dims") or []), "missing_world_dims 不再含 coupling")
     return ok, rows
 
 

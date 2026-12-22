@@ -69,6 +69,8 @@ Thumbs.db
 .tmp_r*
 .tmp_perf/
 .tmp_*/
+# R409 补漏：.tmp_* 的**文件**形态（原规则仅目录）；根级 .tmp_*.json/.txt/.log 等瞬态取证残留
+.tmp_*
 .*-backup-*/
 .*-backup-latest
 .dshrew-gate*
@@ -77,3 +79,18 @@ Thumbs.db
 .w22.json
 .saydo-fix-savepoint
 .perf-fix-backup-latest
+
+# R409 补漏①：私存迁移裁定表——含外部项目绝对路径与资产编号。pack.py STATE_PATHS
+# 早已判定不可分发（R175），但同族 ignore 规则（alias/sanitize/tokens 三条）漏了它，
+# 致 R196 ca675d3 漏网跟踪并已推远端。补规则停止跟踪；历史副本不改写历史（留痕处置）。
+archive/.game-migration-map.json
+**/.game-migration-map.json
+
+# R409 补漏②：根级运行收据——gate/observe/specimens 自动运行输出（.err 恒 0 字节，
+# .json 为当轮快照），历史从无提交先例；根锚定防误伤子目录同名件。
+/gate-*.json
+/gate-*.err
+/observe-*.json
+/observe-*.err
+/specimens-auto-*.json
+/specimens-auto-*.err

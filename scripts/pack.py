@@ -204,10 +204,17 @@ def manifest():
             # skipped_state 会把它报成"被排除"，与实际打包相反（M-05 双答案）。
             if f.is_file() and f.resolve() not in _eng_ids:
                 st.append(f)
-    # scripts/ 整目录属引擎（判据实现）；但排除压缩缓存
+    # scripts/ 整目录属引擎（判据实现）；但排除压缩缓存与过程产物。
+    # R409 加固（非实例修复）：rglob("*.py") 曾把 .bak-cogtopo-1222-RC1.py
+    # 当判据实现收进载荷并写进引擎清单（gitignore 管 git，管不到打包器——
+    # 同一物理量两处答案）。第一性：载荷是判据知识闭包，备份/临时件是过程
+    # 残影，换成空判据体系不受损 ⇒ 永不属 engine。点号开头与 bak/tmp 形态
+    # 一律排除，与 STATE_PATHS 的备份排除口径对齐；未来新备份形态无需再打补丁。
     for f in sorted((ENG / "scripts").rglob("*.py")):
-        if "__pycache__" not in f.parts:
-            eng.append(f)
+        if "__pycache__" in f.parts or f.name.startswith(".") \
+                or ".bak" in f.name:
+            continue
+        eng.append(f)
     return eng, st
 
 
