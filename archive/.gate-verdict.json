@@ -1,55 +1,30 @@
 {
-  "source_hash": "0ef442fcf112bcb2d9df180d55e802ece97b5afbd8fee4cce5cf2a647cee45ce",
+  "source_hash": "8e002ae6ce7a192dd1d400d1c12db05dbc9bdb4a7184a180663bc6df984aa472",
   "n_sources": 513,
   "status": "PASS",
-  "at": "2026-12-22 17:29:41",
+  "at": "2026-12-22 19:14:04",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 7,
+  "n_warn": 2,
   "n_matrix": 177,
-  "elapsed_ms": 129085,
+  "elapsed_ms": 87972,
   "errs": [],
   "warns": [
     {
-      "h": "a53a855e8ce1",
-      "k": "NPM profile r#-isolated 分发快照落后（非执行载体）：缺 # 份判据本体[references/#-R#-实践抽象控制论收束体系对照映射.md]——快照由 dist 重装更新，不判红",
-      "m": "NPM profile r217-isolated 分发快照落后（非执行载体）：缺 1 份判据本体[references/118-R411-实践抽象控制论收束体系对照映射.md]——快照由 dist 重装更新，不判红"
-    },
-    {
-      "h": "7f87da79131e",
-      "k": "量纲处置声明陈旧：src_hash 不等于现行权威源",
-      "m": "量纲处置声明陈旧：src_hash 不等于现行权威源"
-    },
-    {
-      "h": "675b438890b9",
-      "k": "来时路复盘指针源哈希与现行源不等（须 --write 重派生）",
-      "m": "来时路复盘指针源哈希与现行源不等（须 --write 重派生）"
-    },
-    {
-      "h": "0d65e702c124",
-      "k": "飞轮指针源哈希与现行源不等（须 flywheel.py --write）",
-      "m": "飞轮指针源哈希与现行源不等（须 flywheel.py --write）"
+      "h": "7b1d80018cb3",
+      "k": "执行深度浅：hygiene=# < #（门禁卫生）",
+      "m": "执行深度浅：hygiene=0.53 < 0.90（门禁卫生）"
     },
     {
       "h": "66a59037fb97",
       "k": "规模红线：# 白名单文件行数较登记只增不减（cognition_gate.py+#）——进度条未走",
       "m": "规模红线：1 白名单文件行数较登记只增不减（cognition_gate.py+3）——进度条未走"
-    },
-    {
-      "h": "3bb6f099c17c",
-      "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
-      "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
-    },
-    {
-      "h": "97cb485aded1",
-      "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
-      "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
     }
   ],
   "prev": {
-    "source_hash": "0ef442fcf112bcb2d9df180d55e802ece97b5afbd8fee4cce5cf2a647cee45ce",
+    "source_hash": "8e002ae6ce7a192dd1d400d1c12db05dbc9bdb4a7184a180663bc6df984aa472",
     "status": "FAIL",
-    "at": "2026-12-22 17:27:19",
+    "at": "2026-12-22 18:49:48",
     "n_warn": 7,
     "same": true
   }

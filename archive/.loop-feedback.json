@@ -3,19 +3,19 @@
  "role": "derived",
  "why": "L4 语义反馈图：从 growth-ledger 显式 borrowed_from 编号派生打字边；含跨轮真实复用读数",
  "boundary": "只证台账显式借鉴/修复/落地关系；不直接证明下一轮 gate 同签名消失；跨轮复用是可复核引用读数，非疗效",
- "n_entries": 682,
- "n_edges": 522,
+ "n_entries": 684,
+ "n_edges": 523,
  "by_type": {
   "OPERATIONALIZES_META": 34,
   "DERIVED_FROM_COGNITION": 34,
-  "BORROWED_FROM": 204,
+  "BORROWED_FROM": 205,
   "REFLOWS_TO": 94,
   "GENERALIZES_FROM": 41,
   "FIXES": 34,
   "IMPLEMENTS_META": 48,
   "GROUNDED_IN": 33
  },
- "n_cross_round": 222,
+ "n_cross_round": 223,
  "n_same_round": 300,
  "reuse_by_round": {
   "322": 3,
@@ -71,12 +71,11 @@
   "406": 5,
   "407": 7,
   "408": 2,
-  "410": 6
+  "410": 6,
+  "412": 1
  },
- "reuse_rounds_last10": 10,
+ "reuse_rounds_last10": 9,
  "window_last10": [
-  397,
-  398,
   399,
   400,
   401,
@@ -84,7 +83,9 @@
   406,
   407,
   408,
-  410
+  410,
+  411,
+  412
  ],
  "edges": [
   {
@@ -4262,7 +4263,15 @@
    "round": 410,
    "dst_round": 408,
    "cross_round": true
+  },
+  {
+   "src": "N-357",
+   "dst": "N-356",
+   "relation": "BORROWED_FROM",
+   "round": 412,
+   "dst_round": 411,
+   "cross_round": true
   }
  ],
- "src_hash": "fd0c14c60b813566"
+ "src_hash": "29cd687896807bb4"
 }

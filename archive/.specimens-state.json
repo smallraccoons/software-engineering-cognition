@@ -1,12 +1,10 @@
 {
- "at": "2026-12-22T14:59:58",
- "src_hash": "9a6252b5bbe486fa07ef8f125645bac0ee1093ce085b4ba228bb05de529888f9",
+ "at": "2026-12-22T19:06:40",
+ "src_hash": "ef65ef7b22244f94a7b15c3b48b58c2068431082a10611bd94899632970bb0d6",
  "total": 26,
  "passed": 26,
  "failed": [],
  "ids": [
-  "IDEMPOTENT",
-  "TIMEBASE",
   "SP-IN-NOFORM",
   "SP-SP-BROKEN",
   "SP-SP-CONTRADICT",
@@ -19,17 +17,19 @@
   "SP-TR-POLLUTE",
   "SP-JR-MARK2",
   "SP-TR-REGRESS",
-  "SP-LC-ORPHAN",
-  "SP-OP-NA",
   "SP-XD-NO-RCPT",
   "SP-LL-DANGLING",
   "SP-CGQ-FAKE-NAME",
   "SP-RA-DUP",
-  "SP-WO-NOWRITER",
-  "SP-WO-AIRDECL",
   "SP-CLG-NOPROBE",
   "SP-CLG-NOSPEC",
   "SP-CLG-BADTARGET",
+  "IDEMPOTENT",
+  "TIMEBASE",
+  "SP-LC-ORPHAN",
+  "SP-OP-NA",
+  "SP-WO-NOWRITER",
+  "SP-WO-AIRDECL",
   "SP-RF-NO-RECEIPT"
  ],
  "per_file": {
@@ -87,6 +87,7 @@
   "references/115-R395元SOP：好模式自动推广的模式语言、黄金路径与护栏即代码.md": "2707b0f02d7f0cb75c4acfd7955cde4e51726e913b6047d7195f2a2d0be703de",
   "references/116-R396模式治理评估：manifest内核、抽象度与潜在需求挖掘.md": "728e277aeba89628b77a18e21108415a4cc6c7386d2633021c195c500145c18e",
   "references/117-R397模式治理成熟度提升：mechanism迁移、breadth0.83与manifest内核关系.md": "0ac6d18d081117a0c8f60249f662a126f8aa0529abd8a83ac34c711e915c0c9d",
+  "references/118-R411-实践抽象控制论收束体系对照映射.md": "aeda4b5da6b8043f1dd2648650d30b48ce40c682662ee839df1810ace1488cd3",
   "references/25-append-only与认知计划机制.md": "5d4531e3e3144af682d44730ad6dd10cc977c7623785e78947be69ba49e71958",
   "references/26-联合审查与递归检视协议.md": "532f71d7ca4e9fba265b152d79d52f934ad3ed425e1244d549e4c344b66a1950",
   "references/27-矛盾消融四步与归因分类.md": "744e21e8f6f9bdb5c227a15d69fb7685a643b9867ca8880c98e2a2cb8d1ec32f",
@@ -195,7 +196,7 @@
   "scripts/closure_gate.py": "fb7f5f695152cc261fbabed15ca1f1fe3d36b0d0db250d787f0c8aedae752c0b",
   "scripts/cogledger.py": "3b9abeed549a49dd87a92ec603fe0ea9d56e49775e08438cc76f0d729bca6134",
   "scripts/cognition_ablation.py": "95e1d05be1012325f4674bcb3e13ce25f61bc961f0e213733a314316161d664b",
-  "scripts/cognition_gate.py": "68c824fdc8b78d14f0144892d76c040f48cc14b1d28af50d42bf22b6d5278986",
+  "scripts/cognition_gate.py": "cfddd5df935b3edd33975dd7077136353389e7e9ca771dd767fd815ecb83dfab",
   "scripts/cognition_graph.py": "c66ef72c56f812607f1b4d2b44f53f3f94b7c362582e9165c83fb7389a597ff2",
   "scripts/cognition_loop_ext.py": "2187fbc0be0f7dbba370d1b409ed3aef6c9843ebe1abfa4bca5df156748675e6",
   "scripts/cognition_metabolism.py": "4d68f29fddbb3179fac87f53434d0344e7dd89f7f01f8cb293308f6662573722",
@@ -338,5 +339,34 @@
   "scripts/write_points.py": "945342fea1b0bf6831c6915841a22bae75f9917d72d80ef11e80925c7c8bf702",
   "scripts/write_points_sources.py": "2d5dcbf8a6735b8745a03d925fd2242bd1ec648d6ee084383f2beb2641f13fa5",
   "scripts/xdomain.py": "685cbb6fa70c17e3fb28cb42211ae43bccc1d2a5e3a1fdaef11574b2f0ca754b"
+ },
+ "incremental": {
+  "used": true,
+  "full": false,
+  "affected": [
+   "SP-IN-NOFORM",
+   "SP-SP-BROKEN",
+   "SP-SP-CONTRADICT",
+   "SP-NV-FAILOPEN",
+   "SP-MU-UNREACH",
+   "SP-EXIT-CONS",
+   "SP-L3-FAILED",
+   "SP-FAILCLOSED",
+   "SP-HC-ABS",
+   "SP-TR-POLLUTE",
+   "SP-JR-MARK2",
+   "SP-TR-REGRESS",
+   "SP-XD-NO-RCPT",
+   "SP-LL-DANGLING",
+   "SP-CGQ-FAKE-NAME",
+   "SP-RA-DUP",
+   "SP-CLG-NOPROBE",
+   "SP-CLG-NOSPEC",
+   "SP-CLG-BADTARGET"
+  ],
+  "changed": [
+   "references/118-R411-实践抽象控制论收束体系对照映射.md",
+   "scripts/cognition_gate.py"
+  ]
  }
 }

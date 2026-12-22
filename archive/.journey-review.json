@@ -295,11 +295,13 @@
    406,
    407,
    408,
-   410
+   410,
+   411,
+   412
   ],
-  "total_rounds": 217,
+  "total_rounds": 219,
   "first": 1,
-  "last": 410,
+  "last": 412,
   "heading_rounds": [
    11,
    12,
@@ -1019,9 +1021,11 @@
    262,
    264,
    278,
-   410
+   410,
+   411,
+   412
   ],
-  "n_entry_without_heading": 53,
+  "n_entry_without_heading": 55,
   "by_round": {
    "1": {
     "kinds": {
@@ -3377,11 +3381,25 @@
     },
     "n": 3,
     "carriers": []
+   },
+   "411": {
+    "kinds": {
+     "N": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "412": {
+    "kinds": {
+     "N": 1
+    },
+    "n": 1,
+    "carriers": []
    }
   }
  },
  "round_attestation": {
-  "L1": 323,
+  "L1": 325,
   "L2": 61,
   "L0": 26,
   "L2_map": {
@@ -3644,7 +3662,7 @@
    404,
    409
   ],
-  "total": 410,
+  "total": 412,
   "attest_rate": 0.937
  },
  "depth": {
@@ -3704,10 +3722,10 @@
     "name": "门禁卫生",
     "question": "门禁自己是不是被守夜点压住（err 里有几个是存量守夜点 vs 本轮引入）？",
     "reading": "1 - (n_err - n_sleep_err)/max(1, n_err+1)；≈ 1 好",
-    "value": 1.0,
+    "value": 0.533,
     "min": 0.9,
-    "ok": true,
-    "short": false
+    "ok": false,
+    "short": true
    },
    {
     "key": "closure",
@@ -3726,7 +3744,7 @@
    "reflow": 0.755,
    "evidence": 1.0,
    "selftest": 0.876,
-   "hygiene": 1.0,
+   "hygiene": 0.533,
    "closure": 0.933
   },
   "n_crit": 153,
@@ -3734,16 +3752,18 @@
   "n_consumes": 59,
   "n_reflow": 213,
   "n_neg": 134,
-  "shallow": [],
-  "n_gate_err": 0,
-  "n_gate_sleep_err": 0,
-  "n_gate_new_err": 0,
+  "shallow": [
+   "hygiene"
+  ],
+  "n_gate_err": 14,
+  "n_gate_sleep_err": 7,
+  "n_gate_new_err": 7,
   "n_closure_den": 15,
   "n_closure_closed": 14,
   "closure_missing": [
    405
   ],
-  "depth_score": 1.0
+  "depth_score": 0.857
  },
  "stages": {
   "stage_predicates": [
@@ -3777,7 +3797,7 @@
    }
   ],
   "current": {
-   "big_ratio": 0.764,
+   "big_ratio": 0.763,
    "contr_in_big": 32,
    "contr_all": 32,
    "stage": "P4"
@@ -3839,16 +3859,16 @@
    },
    {
     "kind": "inherit",
-    "object": "hygiene",
-    "claim": "门禁卫生 读数 1.00 应保持 ≥0.90",
-    "falsifier": "下段该维读数 < 0.90（深度退化）",
-    "reflow_to": "scripts/journey_review.py#derive_depth"
-   },
-   {
-    "kind": "inherit",
     "object": "closure",
     "claim": "闭环完成率 读数 0.93 应保持 ≥0.60",
     "falsifier": "下段该维读数 < 0.60（深度退化）",
+    "reflow_to": "scripts/journey_review.py#derive_depth"
+   },
+   {
+    "kind": "revisit",
+    "object": "hygiene",
+    "claim": "门禁卫生 读数 0.53 低于阈值 0.90",
+    "falsifier": "下一轮读数仍 < 0.90（浅未修）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
@@ -3924,6 +3944,6 @@
   }
  ],
  "evidence_level": "E2",
- "src_hash": "dccd0e191ad58c9a",
- "at": "2026-12-22 15:10:13"
+ "src_hash": "ea5d06b1b07bdc66",
+ "at": "2026-12-22 19:12:09"
 }

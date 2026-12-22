@@ -2,9 +2,9 @@
  "schema": 1,
  "role": "derived",
  "why": "R390/R391 reference生命周期：准入登记/使用证据/复审到期/冷存归属/自动再晋升/自动退役(可恢复)；append-only ledger复算",
- "at": "2026-12-22 17:08:02",
+ "at": "2026-12-22 19:06:53",
  "round": "R408",
- "src_hash": "a12504311cb0b775",
+ "src_hash": "b59a60752926dcb4",
  "bad_lines": [],
  "summary": {
   "docs": 99,
@@ -18,7 +18,7 @@
    "round_report": 16,
    "theory": 49
   },
-  "warm_bytes": 407707,
+  "warm_bytes": 410026,
   "cold_files": 193,
   "cold_bytes": 270831,
   "orphan_cold": 0,
@@ -301,7 +301,7 @@
   },
   {
    "doc": "118-R411-实践抽象控制论收束体系对照映射.md",
-   "bytes": 4498,
+   "bytes": 6817,
    "kind": "theory",
    "pointer_mentions": 0,
    "registered": true,
