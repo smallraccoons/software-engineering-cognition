@@ -19,6 +19,16 @@ def _is_backup_shape(n):
     return (".bak" in n) or (".orig" in n) or ("_bak_" in n)
 
 
+# R409 非实例修复：公开别名——跨模块复用本谓词的唯一入口。
+# 为什么需要：派生清单的源哈希基准（negderived._srcs / self_health._src_hash 扫
+# scripts/*.py）必须与隔离副本剔除面（port_audit._copy_plugin 剔 *.bak/.bak* 等）
+# 同谓词。否则主仓哈希含备份形态文件（如 scripts/.bak-cogtopo-1222-RC1.py）而副本
+# 不含 → 同一份清单在主仓判「新」、在隔离副本永判「陈旧」——PORT 自指死锁的根因
+# （实测：红形态清单 2ef7b0c7≠2c0f87e0、自身健康视图 e84c74ee≠c506d12d，差的就是
+# 这一个 .bak 文件）。各模块不再各写各的备份谓词，单一真相源。
+is_backup_shape = _is_backup_shape
+
+
 def _git_tracked(root):
     """git index 成员资格（跟踪维度的权威源）。git 不可用/非仓库 → None。
 

@@ -34,6 +34,7 @@ from paths import ENGINE_ROOT as ENG  # noqa: E402,F401
 import argparse
 import json
 import re
+import tempfile
 from pathlib import Path
 
 LEDGER_REL = "scripts/.budget-ledger.jsonl"
@@ -73,26 +74,41 @@ def _blocks(p, min_bytes=DUP_MIN_BYTES):
     return out
 
 
+def _docnum(name):
+    m = re.match(r"^(\d+)", name or "")
+    return m.group(1) if m else ""
+
+
 def duplicates(root):
-    """主文件与冷存档的重复块。段首 100 字相同即视为同一块（中文段落足够判别）。"""
+    """主文件与冷存档的重复块。段首 100 字相同即视为同一块（中文段落足够判别）。
+
+    R381：区分“同源回留”与“跨文档重复”。RA 的 fake 判据只问“被压缩/迁出的那一份原文是否
+    仍留在其来源主文件”。冷存文件名带来源文档号（`74-…`/`78-…`）；若相同段落在**另一份**
+    暖层文档（如 77 引用 78 的 R360 勘误）也出现，那不是本轮迁移没搬走，而是既有跨文档重复，
+    单列 cross_* 供人工去重，不冒充“减法造假”。否则任何跨文档引用都会让合法轮转永久失败。
+    """
     root = Path(root)
     cold_dir = root / "archive" / "cold"
     if not cold_dir.is_dir():
-        return {"bytes": 0, "pairs": [], "note": "无冷存档目录"}
+        return {"bytes": 0, "pairs": [], "cross_bytes": 0, "cross_pairs": [], "note": "无冷存档目录"}
     cold = {}
     for p in cold_dir.glob("*.md"):
         for k, sizes in _blocks(p).items():
             cold.setdefault(k, (p.name, sizes))
-    pairs, total = [], 0
+    pairs, cross_pairs, total, cross_total = [], [], 0, 0
     for p in (root / "references").glob("*.md"):
         for k, sizes in _blocks(p).items():
             if k in cold:
-                n = min(len(sizes), len(cold[k][1]))
-                b = min(sizes[0], cold[k][1][0]) * n
-                total += b
-                pairs.append({"main": p.name, "cold": cold[k][0],
-                              "bytes": b, "head": k[:40]})
-    return {"bytes": total, "pairs": pairs[:12], "note": ""}
+                cname, csizes = cold[k]
+                n = min(len(sizes), len(csizes))
+                b = min(sizes[0], csizes[0]) * n
+                rec = {"main": p.name, "cold": cname, "bytes": b, "head": k[:40]}
+                if _docnum(p.name) and _docnum(p.name) == _docnum(cname):
+                    total += b; pairs.append(rec)
+                else:
+                    cross_total += b; cross_pairs.append(rec)
+    return {"bytes": total, "pairs": pairs[:12], "cross_bytes": cross_total,
+            "cross_pairs": cross_pairs[:12], "note": ""}
 
 
 def knowledge(root):
@@ -191,16 +207,51 @@ def audit(root):
             "declared_bytes": decl,
             "deviation_pct": None if dev is None else round(dev, 1),
             "dup_bytes": dup["bytes"], "dup_pairs": dup["pairs"],
+            "cross_dup_bytes": dup.get("cross_bytes", 0), "cross_dup_pairs": dup.get("cross_pairs", []),
             "knowledge": kn,
             "logged": logged,
             "ledger_delta_field": (b.get("verify") or {}).get("readable_delta")}
+
+
+def selftest():
+    """R382：防“为了通过轮转而把 RA 判据改软”——同源回留仍必须算 dup；只有跨文档重复单列。"""
+    rows = []
+    def rep(c, m): rows.append((m, bool(c)))
+    def mkroot():
+        root = Path(tempfile.mkdtemp(prefix="ra_selftest_"))
+        (root / "references").mkdir(); (root / "archive" / "cold").mkdir(parents=True)
+        return root
+    para = "同源回留必须仍抓：" + ("这一段是跨文档重复的相同段落内容。" * 18)
+    body = "## R100 试验节\n\n" + para + "\n"
+    # ① 同源：cold/74-… 与 references/74-… 同段 → dup_bytes>0、cross=0
+    r1 = mkroot(); (r1 / "archive/cold/74-R100-试验.md").write_text(body, encoding="utf-8")
+    (r1 / "references/74-试验.md").write_text(body, encoding="utf-8")
+    d1 = duplicates(r1)
+    rep(d1["bytes"] >= DUP_MIN_BYTES and d1.get("cross_bytes", 0) == 0, "RA自证：同源暖/冷重复仍计入dup（fake判据未被改软）")
+    # ② 跨文档：cold/74 与 references/77 同段 → dup_bytes=0、cross_bytes>0
+    r2 = mkroot(); (r2 / "archive/cold/74-R100-试验.md").write_text(body, encoding="utf-8")
+    (r2 / "references/77-引用.md").write_text(body, encoding="utf-8")
+    d2 = duplicates(r2)
+    rep(d2["bytes"] == 0 and d2.get("cross_bytes", 0) >= DUP_MIN_BYTES and d2.get("cross_pairs"), "RA自证：跨文档重复只记cross不冒充同源回留")
+    # ③ 不同内容：不误报
+    r3 = mkroot(); (r3 / "archive/cold/74-R100-试验.md").write_text(body, encoding="utf-8")
+    (r3 / "references/74-试验.md").write_text("## R100 试验节\n\n" + ("完全不同内容。" * 40) + "\n", encoding="utf-8")
+    d3 = duplicates(r3)
+    rep(d3["bytes"] == 0 and d3.get("cross_bytes", 0) == 0, "RA自证：不同内容不误报重复")
+    return all(v for _, v in rows), rows
 
 
 def _cli():
     ap = argparse.ArgumentParser(description="减法轮审计：跨轮差 + 重复块 + 知识守恒 + 申报一致")
     ap.add_argument("--root", default=".")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    if a.selftest:
+        ok, rows = selftest()
+        for m, v in rows:
+            print(("PASS" if v else "FAIL"), m)
+        raise SystemExit(0 if ok else 1)
     r = audit(a.root)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))

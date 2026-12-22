@@ -498,7 +498,7 @@ def apply_sink(root, pol, cands, limit):
 def apply_rotate(root, pol):
     keep = int(pol.get("rotate_keep", 5))
     r = _run([sys.executable, str(HERE / "rotate_archive.py"), "--root", ".",
-              "--keep", str(keep), "--apply"], root, timeout=300)
+              "--keep", str(keep), "--apply"], root, timeout=900)  # R384：轮转内execute-all+全量gate可>300s；超时kill会留下已迁移文件但无state/半刷新(report102实测)，与GATE_TIMEOUT对齐到900s
     r["keep"] = keep
     return r
 
@@ -628,14 +628,24 @@ def govern(root, dry=True, note=""):
     mid2 = measure(root, pol)
     gm2 = grade(mid2, pol, rt)
 
-    # 段2 出口：references 超 target 才轮转（迁移）
-    if auto.get("rotate", True) and gm2["references"]["level"] in (
-            "WARN", "CRIT", "EXCEEDED"):
+    # 段2 出口：references 超 target 才轮转（迁移）。
+    # R380 修正：RUL-005 observe_only 只免“判红/当缺陷”，不等于免写层处置——其 why 明说
+    # 「容量压力在写入层治理（ledger_append 单轮体量 + rotate_archive 轮转）」。此前 grade 把
+    # level 置 OBSERVE 后本分支永不进，自动轮转名存实亡→R379 贴硬线仅余49B 仍无动作。
+    # 现：references 若 observed_level 已越线，即使 level=OBSERVE 也在写层尝试轮转；
+    # 无可迁块时不产 blocked 噪声（避免每轮重复告警）；嵌套轮转用 env 防递归。
+    _refs = gm2["references"]
+    _refs_observe_high = (_refs.get("level") == "OBSERVE"
+                          and _refs.get("observed_level") in ("WARN", "CRIT", "EXCEEDED"))
+    _rotate_wanted = _refs.get("level") in ("WARN", "CRIT", "EXCEEDED") or _refs_observe_high
+    if auto.get("rotate", True) and _rotate_wanted and not os.environ.get("COGNITION_ROTATE_ACTIVE"):
         pr = plan_rotate(root, pol)
         if dry:
             actions.append({"kind": "migrate", "target": "references",
-                            "bytes": 0, "reason": "refs_headroom_low(dry:plan)",
+                            "bytes": 0, "reason": "refs_headroom_low(dry:plan)" + ("(observe_only_but_over_observed)" if _refs_observe_high else ""),
                             "plan_tail": pr["text"][-600:]})
+        elif pr["no_target"] and _refs_observe_high:
+            pass  # observe_only 下无迁移对象不制造 blocked 噪声；容量压力仍由 budget-ledger/REF 可见
         elif pr["no_target"]:
             # 出口耗尽是**需要跨域解法**的时刻：过去凭人记得去别的项目翻经验，
             # 记不得就每域从 0 重造。此处按 (CAPACITY×CONTAIN) 格直接查机制等价表。

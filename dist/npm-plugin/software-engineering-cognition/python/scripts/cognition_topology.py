@@ -528,6 +528,10 @@ def _build():
             _gid = "growth:" + _t
             if _gid in nodes and nodes[_gid].get("inferred") and not nodes[_gid].get("round"):
                 nodes[_gid] = _node(_gid, "growth", round=_hr, source_book="growth-ledger.md", from_heading=True)
+                # R409 断链修复：标题括注轮次可能不在 GROWTH_RE 的条目轮次里（如 N-118/D-74
+                # 条目属 R169、标题却在 R168/R172），8c 段未建这些 round 节点；补边前先建，
+                # 与 8c 段同口径（节点存在性与边解耦，权威源＝账本标题行），禁手改派生图。
+                add(_node("round:R" + _hr, "round"))
                 link(_gid, "round:R" + _hr, "GROWS_IN", "archive/governance/growth-ledger.md",
                      "轮次标题括注 token %s" % _t)
     # 8d) 判据↔轮次（BORN_IN）：criteria-index 的 born_from 字段＝判据生于哪轮缺陷。
@@ -596,6 +600,28 @@ def _build():
                     link("attr:" + _cls, "crit:" + _cn, "GUARDED_BY",
                          "archive/.criteria-index.json",
                          "归因类目 %s 的类目级守卫（判据 desc 声明）" % _cls)
+
+    # R370：类目守卫继承显式化。判据 desc 声明「归因类目「X」类目守卫」→ 逻辑上覆盖该
+    # 类目全部成员矛盾；此前只在 attr 节点画 GUARDED_BY，成员 contr 节点仍数「无守卫」，
+    # 造成类目已守/成员未接线的假缺口。把继承实例化为 contr→crit GUARDED_BY（独立边，
+    # evidence 保留 inherited_from=attr:<类>；不是伪造成员自己的局部修复，也不改原判据）。
+    _inh = 0
+    _members_by_attr = {}
+    for _se in edges:
+        if _se.get("type") == "SAME_ATTRIBUTION" and str(_se.get("src", "")).startswith("contr:") \
+                and str(_se.get("dst", "")).startswith("attr:"):
+            _members_by_attr.setdefault(_se["dst"], []).append(_se["src"])
+    for _e in list(edges):
+        if _e.get("type") != "GUARDED_BY" or not str(_e.get("src", "")).startswith("attr:"):
+            continue
+        _aid = _e["src"]
+        _cid = _e["dst"]
+        for _mem in _members_by_attr.get(_aid, []):
+            if any(x.get("src") == _mem and x.get("type") == "GUARDED_BY" and x.get("dst") == _cid for x in edges):
+                continue
+            link(_mem, _cid, "GUARDED_BY", "archive/.criteria-index.json",
+                 "inherited_from=%s｜成员继承归因类目守卫（类目判据 desc 声明覆盖全类）" % _aid)
+            _inh += 1
 
     src_hash, src_files = _sources_hash()
     return {

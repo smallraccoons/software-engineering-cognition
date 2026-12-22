@@ -3,24 +3,52 @@
  "why": "R291 规模红线 XFAIL 白名单（游戏域 R359：不阻断 CI，拆一项移一项自动转正；阈值 1000/2000 按世界依据）",
  "waivers": {
   "scripts/cognition_gate.py": {
-   "lines": 6597,
+   "lines": 8004,
    "owner": "assistant",
    "due": "2027-03-31",
    "split_plan": "按机制族分区→拆出 check_* 判据库（gate_sections 已有 16 分区地图作导航）；先拆 2-3 个低耦合族验证",
-   "why_waived": "超硬线 2000 但拆=共享 helper（_mod/_P）；入 XFAIL 不阻断，按 split_plan 拆一项移一项"
+   "why_waived": "超硬线 2000 但拆=共享 helper（_mod/_P）；入 XFAIL 不阻断，按 split_plan 拆一项移一项",
+   "history": [
+    {
+     "at": "R372",
+     "registered_before": 6597,
+     "from_lines": 8153,
+     "to_lines": 8004,
+     "removed": 149,
+     "evidence": "R372 真拆分：warn_disposition.apply(_apply_disposition 欠账期限裁决执行器)迁 warn_disposition.py，gate仅保留注入核验回调的接线；拆前实测8153→拆后8004（含新增check_growth_loop后仍少149行）；active_loop --execute-all 全rc0"
+    }
+   ]
   },
   "scripts/harvest.py": {
-   "lines": 1791,
+   "lines": 1740,
    "owner": "assistant",
    "due": "2027-03-31",
-   "split_plan": "待评估（软线）"
+   "split_plan": "待评估（软线）",
+   "history": [
+    {
+     "at": "R372",
+     "from_lines": 1791,
+     "to_lines": 1740,
+     "removed": 51,
+     "evidence": "R372 真拆分：collect_external/_evidence_resolvable/promote_external 133行迁 harvest_external.py；harvest 1873→1740，API dry-run 13候选/13可解析验证；执行 selftest 通过"
+    }
+   ]
   },
   "scripts/write_points.py": {
-   "lines": 1356,
+   "lines": 1272,
    "owner": "assistant",
    "due": "2027-06-30",
    "split_plan": "待评估（软线 1000–2000 之间；先观察，超硬线前拆）",
-   "why_waived": "超软线 1000（世界标准线）未达硬线 2000——入 XFAIL 白名单并跟踪"
+   "why_waived": "超软线 1000（世界标准线）未达硬线 2000——入 XFAIL 白名单并跟踪",
+   "history": [
+    {
+     "at": "R372",
+     "from_lines": 1356,
+     "to_lines": 1272,
+     "removed": 84,
+     "evidence": "R372 真拆分：角色集合+源元数据读取(_stores/_meta/_load/_schema/_role/_gate_modules/_has_func_ast)迁 write_points_sources.py；write_points 1362→1272；write_points --selftest 7条全过"
+    }
+   ]
   }
  }
 }

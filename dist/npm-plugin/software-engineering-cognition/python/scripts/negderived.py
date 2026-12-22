@@ -43,6 +43,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paths as _pp  # noqa: E402
+# R409 非实例修复：源哈希/形态扫描基准与隔离副本剔除面同谓词（单一真相源=layout_hygiene）。
+from layout_hygiene import is_backup_shape  # noqa: E402
 
 SCRIPTS = _pp.ENGINE_ROOT / "scripts"
 INDEX = _pp.eng("archive", ".criteria-index.json")
@@ -65,6 +67,14 @@ def _srcs():
     out = {}
     for n in sorted(os.listdir(SCRIPTS)):
         if n.endswith(".py"):
+            # R409 非实例修复：备份形态文件（.bak/.orig/_bak_）不入源基准。
+            # 根因：隔离副本剔除面（port_audit._copy_plugin 剔 *.bak/.bak*）不含备份，
+            # 而本函数（os.listdir + .py 后缀，点开头文件也命中）在主仓把它们计入——
+            # 同一份清单主仓算 H(含备份)、副本算 H(不含)，永不相等 → PORT 永判
+            # 「红形态清单陈旧」（实测差值恰为 scripts/.bak-cogtopo-1222-RC1.py 一个文件：
+            # 2ef7b0c7 vs 2c0f87e0）。哈希基准必须=分发面，备份不是判据源。
+            if is_backup_shape(n):
+                continue
             try:
                 out[n] = io.open(SCRIPTS / n, encoding="utf-8",
                                  errors="replace").read()

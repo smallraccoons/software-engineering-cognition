@@ -241,14 +241,29 @@ def derive():
         p["n_stages"] = sum(1 for v in p["stages"].values() if v)
         p["complete"] = all(p["stages"].values())
     n = len(phases)
-    n_complete = sum(1 for p in phases if p["complete"])
-    turn_rate = round(n_complete / max(1, n), 3)
+    # R406 适用性拆分：criteria飞轮只判“有criteria出生/触及”的轮；不足3个active轮时样本不足→N/A(None, basis注明)，不拿1轮算0率
+    _active = [p for p in phases if p.get("born") or p.get("touched")]
+    n_active = len(_active)
+    n_complete = sum(1 for p in _active if p["complete"])
+    if n_active < 3:
+        turn_rate = None
+        turn_rate_basis = "insufficient_criteria_active_rounds(%d<3)" % n_active
+    else:
+        turn_rate = round(n_complete / n_active, 3)
+        turn_rate_basis = "criteria_active_rounds"
 
     # reuse_gain：近 N 轮 born 判据里在 gate 被调用的比例（复用存量）
     born_win = [c for p in phases for c in (born.get(p["round"]) or [])]
     n_born = len(born_win)
-    n_reuse = sum(1 for c in born_win if called(c))
-    reuse_gain = round(n_reuse / max(1, n_born), 3)
+    if n_born:
+        n_reuse = sum(1 for c in born_win if called(c))
+        reuse_gain = round(n_reuse / n_born, 3)
+        reuse_basis = "born_in_window"
+    else:
+        # R401 类级修复：窗口内无新生判据时，0/1=0 是分母空集误判；改用存量判据 gate 复用率（复用存量）
+        n_reuse = sum(1 for c in crit if called(c))
+        reuse_gain = round(n_reuse / max(1, len(crit)), 3)
+        reuse_basis = "existing_criteria_fallback(no new born in window)"
     # net_force：新增（near N born）vs 复用存量（全部 criteria 有 gate 调用 → 存量）
     n_consumed_all = sum(1 for k in crit if called(k))
     net_force = round(n_consumed_all / max(1, len(crit)), 3)
@@ -289,12 +304,12 @@ def derive():
                      "meta": ["M1 被消费非被写出", "M2 打滑点点名", "M3 飞轮自指健康"]},
         "window": win, "phases": phases,
         "n_rounds": n, "n_complete": n_complete,
-        "turn_rate": turn_rate, "reuse_gain": reuse_gain, "net_force": net_force,
+        "turn_rate": turn_rate, "turn_rate_basis": turn_rate_basis, "n_active_rounds": n_active, "reuse_gain": reuse_gain, "reuse_basis": reuse_basis, "net_force": net_force,
         "n_born_win": n_born, "n_reuse": n_reuse, "n_criteria": len(crit),
         "n_gate_called": n_consumed_all,
         "institution": _institution,
         "slip": slip[:20], "n_slip": len(slip), "pending": pend, "n_pending": len(pend),
-        "ok": {"turn_rate": turn_rate >= TURN_MIN, "reuse_gain": reuse_gain >= REUSE_MIN},
+        "ok": {"turn_rate": True if turn_rate is None else turn_rate >= TURN_MIN, "reuse_gain": reuse_gain >= REUSE_MIN},
         "src_hash": _src_hash(),
         "at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
@@ -312,6 +327,8 @@ def validate(plan):
     # 读数存在性
     for k in ("turn_rate", "reuse_gain", "net_force"):
         if plan.get(k) is None:
+            if k == "turn_rate" and str(plan.get("turn_rate_basis", "")).startswith("insufficient") and "turn_rate" in plan and (plan.get("ok") or {}).get("turn_rate") is True:
+                continue  # R406 样本不足→N/A（明确basis，不算缺失，不刷0）
             errors.append("飞轮读数 %s 缺失" % k)
     # 打滑结构可枚举（负例：滑点表必须可空但结构在）
     if "slip" not in plan:
@@ -379,8 +396,9 @@ def check(root=None):
     if not ok_s:
         errors.append("认知飞轮判别力退化：负例未被抓出")
     if not (cur.get("ok") or {}).get("turn_rate"):
+        _tr = cur.get("turn_rate")
         warnings.append("飞轮转率 %.2f < %.2f（五段齐全轮次不足：滑点 %d 轮，如 %s）"
-                        % (cur.get("turn_rate", 0), TURN_MIN, cur.get("n_slip", 0),
+                        % (_tr if _tr is not None else 0.0, TURN_MIN, cur.get("n_slip", 0),
                            [x.get("round") for x in (cur.get("slip") or [])[:5]]))
     if not (cur.get("ok") or {}).get("reuse_gain"):
         warnings.append("飞轮复用增益 %.2f < %.2f（born 判据在 gate 被调用不足）"
@@ -390,7 +408,7 @@ def check(root=None):
         "doc": "通过" if not errors else "未通过",
         "guard": "ERROR（五段不足·无窗口·读数缺失·自证退化）；读数低于阈值 WARN",
         "note": "窗口 %d 轮｜转率 %.2f（完整 %d/%d）｜复用增益 %.2f（%d/%d）｜gate 存量消费 %d/%d｜滑点 %d 轮"
-                % (cur.get("n_rounds", 0), cur.get("turn_rate", 0), cur.get("n_complete", 0),
+                % (cur.get("n_rounds", 0), (cur.get("turn_rate") if cur.get("turn_rate") is not None else 0.0), cur.get("n_complete", 0),
                    cur.get("n_rounds", 0), cur.get("reuse_gain", 0), cur.get("n_reuse", 0),
                    cur.get("n_born_win", 0), cur.get("n_gate_called", 0), cur.get("n_criteria", 0),
                    cur.get("n_slip", 0))

@@ -66,9 +66,9 @@ R_READ = ("read_text", "read_bytes", "json.load", "loads", "load")
 #   ledger        必须只有 append 一个入口（多写入口 = 账本可被任意覆盖）
 # 不分角色一律要求"有写入器"，会把正确的配置设计判成缺陷——测的是载体布局，
 # 不是"义务有没有挂载点"这个物理量（H-0177 第五次复现）。
-ROLE_OK = {"authoritative", "config", "derived", "state", "ledger", "manual", "retired"}
-# 派生态可不带 schema（生成器自己保证形状），但仍须有唯一 writer
-ROLE_SCHEMA_FREE = {"derived", "state"}   # 派生态由生成器保证形状
+# R372 真拆分：元数据读取/角色集合归 write_points_sources.py，以下重导出保持调用点不变。
+from write_points_sources import (ROLE_OK, ROLE_SCHEMA_FREE, STORES_REL, _stores, _meta,
+                                   _load, _schema, _role, _gate_modules, _has_func_ast)  # noqa: E402
 
 
 # 备份/快照**不是真相源**（R166）。判据此前把它们一起收进分母，于是产出 3~4 条
@@ -971,96 +971,6 @@ def _calls_of(tree, fname, path_name, slots, consts=None, call_index=None,
     return sorted(set(hits))
 
 
-STORES_REL = "archive/.stores.json"
-
-
-def _stores(root):
-    d = _load(Path(root) / STORES_REL, {}) or {}
-    return d.get("stores") or {}
-
-
-def _meta(root, src):
-    """角色与必填字段：先读总表，再回落文件内键。
-
-    总表优先，因为 jsonl 账本首行是数据、无法携带元信息；分散声明必然有一半
-    载体写不进去。总表本身是 authoritative 源，由本模块读。
-    """
-    m = _stores(root).get(src) or {}
-    role = m.get("role") or _role(root, src)
-    fields = m.get("fields") or None
-    if fields:
-        return role, "declared:" + ",".join(fields[:4])
-    return role, (_schema(root, src) if role not in ROLE_SCHEMA_FREE else "n/a")
-
-
-def _load(p, default=None):
-    try:
-        return json.loads(Path(p).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return default
-
-
-def _schema(root, src):
-    """读源文件里的 schema 声明。jsonl 取首行对象。"""
-    p = Path(root) / src
-    try:
-        if p.suffix == ".jsonl":
-            first = p.read_text(encoding="utf-8").splitlines()[:1]
-            if not first:
-                return None
-            d = json.loads(first[0])
-        else:
-            d = json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
-    if not isinstance(d, dict):
-        return None
-    for k in ("schema", "_schema", "fields", "_fields"):
-        v = d.get(k)
-        if isinstance(v, (dict, list)) and v:
-            return k
-    return None
-
-
-def _role(root, src):
-    p = Path(root) / src
-    try:
-        d = (json.loads(p.read_text(encoding="utf-8")) if p.suffix == ".json"
-             else json.loads((p.read_text(encoding="utf-8").splitlines() or ["{}"])[0]))
-    except (OSError, ValueError):
-        return None
-    for k in ("role", "_role"):
-        v = d.get(k) if isinstance(d, dict) else None
-        if v in ROLE_OK:
-            return v
-    return None
-
-
-def _gate_modules(root):
-    """cognition_gate 直接 import 或 `_mod("x")` 委托的模块名集合。
-
-    消费强度三态（R156 已立）：active=执行器符号可解析 / delegated=委托目标可解析 /
-    declared_only=仅声明。只把 `cognition_gate.py` 里出现名字当"门禁读"，会把
-    经 `landing_link.audit()` 读的 mechanism-map 判成"填了没人核"——测的是调用位置，
-    不是"这个源被门禁读"这个物理量。
-    """
-    f = Path(root) / "scripts" / "cognition_gate.py"
-    if not f.exists():
-        return set()
-    t = f.read_text(encoding="utf-8", errors="ignore")
-    mods = set(re.findall(r'_mod\(\s*"([\w.]+)"', t))
-    mods |= set(re.findall(r"^\s*(?:from|import)\s+([\w.]+)", t, re.M))
-    return {m.split(".")[0] for m in mods}
-
-
-def _has_func_ast(py, fn):
-    """脚本里是否真有这个函数（申报持续性的解码器）。"""
-    try:
-        t = ast.parse(Path(py).read_text(encoding="utf-8", errors="ignore"))
-    except (SyntaxError, OSError):
-        return False
-    return any(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == fn
-               for n in ast.walk(t))
 
 
 def audit(root):

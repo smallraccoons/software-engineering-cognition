@@ -155,12 +155,24 @@ def main():
             files += sorted(cold_dir.glob("*.md"))
         hit = []
         for f in files:
-            hit += [b for b in cold_blocks(f)
-                    if b["id"] == ptr["id"]
-                    and abs(b["bytes"] - ptr["bytes"]) <= 3]
+            for b in cold_blocks(f):
+                if b["id"] == ptr["id"] and abs(b["bytes"] - ptr["bytes"]) <= 3:
+                    b = dict(b)
+                    b["_cold"] = str(f.relative_to(archive)).replace("\\", "/")
+                    hit.append(b)
         if len(hit) != 1:
             print("定位失败：候选数=%d（编号+字节须唯一）" % len(hit))
             return 2
+        # R389：冷存检索留痕（use 侧证据）——此前只有“能取回”，没有“是否被取用过”的读数。
+        try:
+            import datetime as _dt
+            import json as _json
+            rec = {"at": _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "op": "retrieve",
+                   "id": args.id, "bytes": args.bytes, "cold": hit[0].get("_cold", "")}
+            with open(archive / ".ref-access.jsonl", "a", encoding="utf-8") as fh:
+                fh.write(_json.dumps(rec, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
         sys.stdout.write(hit[0]["text"])
         return 0
 

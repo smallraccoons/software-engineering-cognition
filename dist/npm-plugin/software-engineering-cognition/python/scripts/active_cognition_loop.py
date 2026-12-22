@@ -176,8 +176,8 @@ ACTION_SPECS = {
         "args": ["--write"],
         "outputs": ["archive/.remaining-work.json"],
         "support": 2,
-        "trigger": "剩余工作台账陈旧：源变了须重算（消费 joint-reviews/task-queue）",
-        "after": ["acl_refresh"],
+        "trigger": "剩余工作台账陈旧：源变了须重算（消费 joint-reviews/task-queue/self-health）",
+        "after": ["acl_refresh", "self_health_refresh", "practice_refresh"],  # R384自检、R386实践视图→_src_hash先刷新
     },
     "neg_forms_refresh": {
         "script": "scripts/negderived.py",
@@ -709,9 +709,8 @@ def execute(actions, root=None, execute_all=False):
     unknown = [a for a in targets if a not in ACTION_SPECS]
     if unknown:
         return None, "未知动作 %s；只允许白名单：%s" % (unknown, sorted(ACTION_SPECS))
-    # R320：按 after 依赖做稳定拓扑排序（声明依赖必须真生效，不做摆设字段）。
-    # 例：lattice_refresh.after=[dimension_reset] ⇒ 先重建 dimension-reflow 再建 AL，
-    # 否则 execute-all 内后写依赖输入会让先落的收据即刻陈旧。
+    # R320：按 after 依赖做稳定拓扑排序（声明依赖必须真生效，不做摆设字段）。例：
+    # lattice_refresh.after=[dimension_reset] ⇒ 先重建 dimension-reflow 再建 AL，否则后写依赖会让先落收据即刻陈旧。
     ordered, target_set = [], set(targets)
     remaining = list(targets)
     while remaining:
@@ -723,7 +722,7 @@ def execute(actions, root=None, execute_all=False):
         for a in ready:
             ordered.append(a)
             remaining.remove(a)
-    targets = ordered
+    targets = ([a for a in ordered if a != "budget_refresh"] + ["budget_refresh"]) if execute_all and "budget_refresh" in ordered else ordered  # R382预算写层轮转最后执行，等全部派生刷新后再跑；否则中间态pre-gate必红，自动轮转形同虚设
     # R363 P3：执行前先把超窗的旧收据压缩迁入冷层（不删证据），热文件只留最近K条，
     # 防止每次动作全量重写无限增长的历史 JSON。失败不静默：降级为保持原热文件并留 stderr。
     try:
@@ -736,12 +735,12 @@ def execute(actions, root=None, execute_all=False):
     receipt_path = _eng(RECEIPT_REL)
     receipt_path.parent.mkdir(parents=True, exist_ok=True)
     for action in targets:
+        if action == "budget_refresh" and execute_all: __import__("cognition_loop_ext").pre_budget_refresh(root, execute_all)  # R382: rotate pre-gate need P5 derived + DS fresh
         spec = ACTION_SPECS[action]
         before = {rel: _sha(rel) for rel in spec["outputs"]}
         cmd = [sys.executable, str(_eng(spec["script"]))] + spec["args"]
         rc, stdout, stderr = 124, "", "TIMEOUT after %ss" % ACTION_TIMEOUT
-        # Windows 控制台默认 GBK：子脚本 print ↔/✓ 等字符会 UnicodeEncodeError，
-        # 让动作成功写盘后仍以 rc=1 退出（joint_audit/specimens 实测）。子进程统一
+        # Windows 控制台默认 GBK：子脚本 print ↔/✓ 会 UnicodeEncodeError，成功写盘仍 rc=1（实测）；子进程统一
         # UTF-8 编码/解码，成功与失败不再取决于终端代码页。
         child_env = dict(os.environ)
         child_env["PYTHONIOENCODING"] = "utf-8"
@@ -756,6 +755,7 @@ def execute(actions, root=None, execute_all=False):
             stdout = (ex.stdout or "") if isinstance(ex.stdout, str) else ""
             stderr = (ex.stderr or "") if isinstance(ex.stderr, str) else ""
             stderr = ("TIMEOUT after %ss\n" % ACTION_TIMEOUT) + stderr
+        if action == "budget_refresh" and execute_all: receipts = __import__("cognition_loop_ext").reload_receipts(receipt_path, receipts)
         after = {rel: _sha(rel) for rel in spec["outputs"]}
         rid = "EX-%s-%s" % (action, datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
         receipts["receipts"].append({
@@ -777,10 +777,13 @@ def execute(actions, root=None, execute_all=False):
                                 encoding="utf-8")
         done.append((action, rc, rid))
     d = scan(write=True, root=root)
-    # R320：不再收尾重算 AL。AL 的 src_hash 只取 ACL 的 DECISION 项（execute 前后
-    # 稳定），故 execute-all 不再让 AL 陈旧，收据与输出哈希天然一致。
-    return {"done": done, "validation": d["validation"]}, None
-
+    # R372：收尾 scan 自写 OUT_REL 后，只校准执行器自身 acl_refresh 的最终哈希（见 receipt_rollover）。
+    import receipt_rollover as _rr2; _rr2.reconcile_self_output(receipts, done, OUT_REL, _sha, receipt_path)
+    d = scan(write=False, root=root)
+    # R375：execute-all在收据终态对账之后自动刷新 growth_loop/attention_telemetry/executive_brief。
+    import cognition_loop_ext as _ce; post = _ce.post_execute(root, execute_all)
+    # R320：不再收尾重算AL；R372补执行器自身输出收据对账；R375 post自动刷新P5派生层。
+    return {"done": done, "validation": d["validation"], "post_execute": post}, None
 
 def _declared_output_deps():
     """从各动作脚本的 _src_hash 真实输入推导「该动作消费了谁的产物」。
@@ -969,9 +972,9 @@ def main():
         if err:
             print("execute 拒绝：%s" % err, file=sys.stderr)
             return 2
-        print("executed %s；validation %d err / %d warn"
+        print("executed %s；validation %d err / %d warn；P5 post=%s"
               % (out["done"], len(out["validation"]["errors"]),
-                 len(out["validation"]["warnings"])))
+                 len(out["validation"]["warnings"]), out.get("post_execute") or "未触发（单项execute）"))
         return 1 if out["validation"]["errors"] else 0
     if a.check:
         e, w, rows = check(a.root)

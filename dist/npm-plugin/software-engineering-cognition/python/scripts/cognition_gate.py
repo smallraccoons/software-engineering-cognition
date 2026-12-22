@@ -46,7 +46,6 @@ ENG = _P.ENGINE_ROOT
 # 不写盘：write_points 的 store 清单不收临时诊断态；可查性由 JSON 出口承担。
 _SWALLOW_TRACE = []
 
-
 def _swallow_trace(fn, lineno, exc):
     """记录一处被宽捕获的异常；返回原降级值不影响语义（fail-closed 方向不变）。"""
     try:
@@ -91,23 +90,18 @@ REFLUX_REQUIRED_TOKENS = ("产生层", "复验")
 JR_HEAD_RE = r"^##\s*(JR-\d+(?:-E)?)\b"
 X_HEAD_RE = r"^##\s*(X\d+(?:-E)?)\b"
 LOAD_WARN_BYTES = 20000  # 载荷体检位（22 §6 体检位 5）：超限只 WARN，不硬阻断
-# references 总量闸门（继承游戏 R359 + 22 §6-5 体检位语义）：软线 WARN 不阻断，硬线 fail-closed。
-# 用户 2026-11-25 裁定（3）建立；基线见 references/29-候选原则生命周期.md §二。
+# references 总量闸门（继承游戏 R359+22 §6-5）：软线 WARN 不阻断，硬线 fail-closed；用户 2026-11-25 裁定（3）建立，基线见 references/29。
 REF_WARN_BYTES = 200000
 REF_HARD_BYTES = 500000
-# R33 用户 R2 裁定（七要素·前置预算）：余量 H<20% 即总量>160K 触发轮转，不等 WARN；
-# 预留 20% 给治理项自身写入。R24 曾以"无实践源"拒绝 160K，本轮由用户裁定推翻该结论，
-# 属取向裁定（非脚本自创），rotate_archive 的旧注释同步更新。
+REF_HARD_BUFFER_BYTES = 25000  # R380硬线前安全垫(操作性缓冲，非软线缺陷；RUL-005只降软线观测，不豁免硬线前预警)
+# R33 用户 R2 裁定（七要素·前置预算）：余量 H<20% 即总量>160K 触发轮转，不等 WARN；预留 20% 给治理项自身写入。
+# R24 曾以"无实践源"拒绝 160K，本轮由用户裁定推翻该结论，属取向裁定（非脚本自创），rotate_archive 的旧注释同步更新。
 REF_PREBUDGET_BYTES = 160000
 PREBUDGET_HEADROOM_PCT = 20.0
-# R168 通膨的**分布**判据（非实例）：总量告警只能说"该轮转了"，判不出"谁在膨胀"。
-# 本轮实测 45-* 单文件 42.8 KB = REF 的 22.1%，被总量平均掉；而它的 R 号节占 79% ——
-# 文档一兼当"轮次日志"，追加就是唯一写法，收束永不发生。故立两条分布量：
+# R168 通膨分布判据：45-* 单文件 42.8KB=REF 22.1% 被总量平均；R号节占79%→文档兼轮次日志，收束永不发生。立两条分布量：
 DOC_SHARE_MAX_PCT = 15.0     # 单文件占 REF 上限：超了说明该分卷
-# R169：同一阈值只许有一个声明源。`hoard_share_pct` 既是门禁的告警线，
-# 也是轮转执行器决定"迁多深"的判据（>阈 ⇒ keep=0）。两处各写一个数字，
-# 改一处另一处就悄悄分叉——这正是"同一物理量两个实现"的老病。
-# 故声明只放在 `scripts/.rotate-policy.json`（人可读、可审），此处只读它。
+# R169：同一阈值只许一个声明源。hoard_share_pct 既是门禁告警线，也是轮转决定"迁多深"的判据（>阈⇒keep=0）。
+# 两处各写一个数字会悄悄分叉，故声明只放在 `scripts/.rotate-policy.json`（人可读可审），此处只读它。
 def _hoard_share():
     try:
         return float(json.loads((ENG / "scripts" / ".rotate-policy.json")
@@ -132,7 +126,6 @@ SKILL_HEADROOM_WARN_PCT = 20.0    # 与 REF 前置预算同口径
 # 重测方法：解析 SKILL.md 各 ### 节体字节取 min，替换本常量。
 SKILL_MCU_BYTES = 515
 SKILL_HEADROOM_ERROR_PCT = round(SKILL_MCU_BYTES * 100.0 / LOAD_WARN_BYTES, 2)  # ≈2.58%
-
 
 def capacity_metrics(root, ref_total, skill_total):
     """R33 七要素·四维判据：ΔT 净增长 / H 余量率 / A 执行器活性 / P 冷层可解析率。
@@ -214,14 +207,12 @@ def capacity_metrics(root, ref_total, skill_total):
         "prebudget_headroom_pct": PREBUDGET_HEADROOM_PCT,
     }
 
-
 def _setup_stdout():
     """Windows 控制台默认 GBK 时避免中文输出报错。"""
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except (AttributeError, ValueError):
         pass
-
 
 def read_utf8(path):
     """读取并严格校验 UTF-8，返回 (text, error)。"""
@@ -234,7 +225,6 @@ def read_utf8(path):
     except UnicodeDecodeError as exc:
         return None, "非合法 UTF-8：{} ({})".format(path, exc)
 
-
 def section_between(text, start_header_pattern, end_header_pattern=r"^##\s"):
     """截取从 start_header_pattern 到下一个二级标题之间的文本。"""
     m = re.search(start_header_pattern, text, re.M)
@@ -243,7 +233,6 @@ def section_between(text, start_header_pattern, end_header_pattern=r"^##\s"):
     rest = text[m.end():]
     e = re.search(end_header_pattern, rest, re.M)
     return rest[:e.start()] if e else rest
-
 
 def subsection(skill_text, heading_pattern, level=3):
     """截取一个三级（或指定层级）标题到下一个同级/更高级标题之间的文本。"""
@@ -577,10 +566,10 @@ def check_family_members(root):
             errors.append(msg)
         else:
             warns.append(msg + "〔成员 %d 条，族未落地，坐标判为不可证明〕" % (x.get("n") or 0))
-    for x in r.get("majority_diff") or []:
-        warns.append("ML 跨格族 %s：手填 %s 是成员格之一但非多数（多数 %s）——"
-                     "机制作用于更一般对象时属合法形态，报数不判红"
-                     % (x["family"], "×".join(x["declared"]), "×".join(x["derived"])))
+    # R370 第一性：majority_diff＝手填格是成员实际格之一但非多数；判据文本自认
+    # 「跨格族是合法形态」。合法形态不是告警（告警=待处置缺陷），移入 ML row 观测读数；
+    # 真正缺陷是手填格不在任何成员实际格（drift→ERROR）。不是改阈值，而是把非缺陷移出警告通道。
+    _maj = len(r.get("majority_diff") or [])
     if r.get("thin"):
         warns.append("ML 成员不足 %d/%d 族：%s（「有机制」只是表的自述）"
                      % (len(r["thin"]), r["families"],
@@ -597,9 +586,9 @@ def check_family_members(root):
                          list(r["uncovered_by_cell"].items())[:3]]))
     row = {"item": "ML", "level": "体检位", "doc": "通过" if not errors else "未通过",
            "guard": "悬空成员/手填与派生格漂移 → EXIT=1；成员不足/覆盖低 → WARN",
-           "note": "族 %d｜有成员率 %.1f%%｜判据覆盖 %d/%d（%.1f%%）｜格漂移 %d"
+           "note": "族 %d｜有成员率 %.1f%%｜判据覆盖 %d/%d（%.1f%%）｜格漂移 %d｜合法跨格(非多数) %d（仅观测）"
                    % (r["families"], r["member_rate"], r["covered"],
-                      r["n_criteria"], r["cover_rate"], len(r.get("drift") or []))}
+                      r["n_criteria"], r["cover_rate"], len(r.get("drift") or []), _maj)}
     return errors, [row], warns
 
 
@@ -1345,9 +1334,9 @@ def check_reduce_audit(root):
     但**不得把未申报当没事**。（R305 勘误：旧 docstring 误写「只 WARN 不判红」，
     与代码 fake→errors、行级 guard「fake 判红」矛盾——声明-能力错配同族。）
     """
-    ra = _mod("reduce_audit")
-    r = ra.audit(root)
-    warns, errors = [], []
+    ra = _mod("reduce_audit"); r = ra.audit(root); warns, errors = [], []
+    ok_ra, _rows_ra = ra.selftest()
+    if not ok_ra: errors.append("RA 自证退化：同源/跨文档重复归因判据失效")
     if not r.get("readable"):
         warns.append("RA 不可测：%s" % r.get("why"))
     elif r["verdict"] == "fake":
@@ -1357,6 +1346,8 @@ def check_reduce_audit(root):
         warns.append("RA 主文件与冷存档重复 %d B——压缩态与原文并存，净效果是复制一份"
                      "（%s）" % (r["dup_bytes"],
                                 "、".join(sorted({p["main"] for p in r["dup_pairs"]})[:3])))
+    if r.get("cross_dup_bytes", 0) > 0:
+        warns.append("RA 跨文档重复 %d B（非本轮压缩回留；建议合并/去重，不当作减法失败）：%s" % (r["cross_dup_bytes"], "、".join(sorted({p["main"] + '↔' + p["cold"] for p in r.get("cross_dup_pairs") or []})[:2])))
     row = {"item": "RA", "level": "体检位",
            "doc": "通过" if r.get("verdict") == "real" else "有提示",
            "guard": "fake 判红；flat/grow/重复块 WARN",
@@ -2687,7 +2678,9 @@ def check_layout_hygiene(root):
     """
     errors, warnings = [], []
     try:
-        _lh = _mod("budget_governor").layout_hygiene(root)
+        # R370：layout_hygiene 已抽到独立 layout_hygiene.py（预算控制器仅再导出）；直接委托
+        # 新模块，避免 R3b 把旧再导出点当「委托落空」。
+        _lh = _mod("layout_hygiene").layout_hygiene(root)
     except Exception as exc:
         warnings.append("格局体检体检位不可执行：%s" % str(exc)[:90])
         return errors, warnings, [{
@@ -2741,6 +2734,9 @@ def check_references_budget(ref_dir):
         )
     observe = _budget_observe_only()
     soft_exceeded = total > REF_WARN_BYTES
+    hard_headroom = REF_HARD_BYTES - total
+    if 0 <= hard_headroom < REF_HARD_BUFFER_BYTES:
+        warnings.append("references 硬线前预警：总量 %d / 硬线 %d，余量 %d B < 安全垫 %d B（R380；RUL-005只把软线降观测，不取消硬线前预警）——先跑 python scripts/budget_governor.py --root . --auto 或 rotate_archive.py --apply 做写层轮转/压缩（只告警不判红）" % (total, REF_HARD_BYTES, hard_headroom, REF_HARD_BUFFER_BYTES))
     if soft_exceeded and not observe:
         warnings.append(
             "references 总量 {} > 软线 {}：须在 growth-ledger 登记 REF-G<n> 治理项"
@@ -3680,11 +3676,11 @@ def check_mu_nu(root):
         warnings.append("μ/ν 体检位：" + e)
     rows.append({"item": "MU", "level": "体检位",
                  "doc": "通过" if not (r.get("warns") or r.get("errors")) else "有提示",
-                 "guard": "WARN（safety/liveness 缺口属声明不全，不判红）",
-                 "note": "μ可达%d状态(%d步)/ν不变集%d状态(%d步)/N幂等%d样本；缺口%d" % (
+                 "guard": "ERROR(regular 坏前缀违例)/WARN（safety/liveness 缺口属声明不全）",
+                 "note": "μ可达%d状态(%d步)/ν不变集%d状态(%d步)/N幂等%d样本/regular DFA乘积%d配置；缺口%d" % (
                      len(r["mu"]["reachable"]), r["mu"]["mu_iters"],
                      len(r["nu"]["invariant"]), r["nu"]["nu_iters"],
-                     r["idem"]["samples"],
+                     r["idem"]["samples"], r.get("regular", {}).get("configs_explored", 0),
                      len(r.get("warns", [])) + len(r.get("errors", [])))})
     return errors, warnings, rows
 
@@ -4304,7 +4300,21 @@ def check_flywheel(root):
         errors.append("认知飞轮自证未通过（判别力退化：负例未被抓出）")
     return errors, warnings, rows
 
-
+def check_growth_loop(root):
+    """R372 主动成长飞轮体检位（GL）：统一候选缺口队列→分格→调度→同量复核。"""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import growth_loop as _gl; import executive_brief as _eb
+        import attention_ledger as _al
+        import attention_telemetry as _at
+        e, w, r = _gl.check(str(root))
+        e2, w2, r2 = _eb.check(str(root)); e.extend(e2); w.extend(w2); r.extend(r2)
+        e.extend("注意力实账：" + x for x in _al.validate_ledger(str(root)))
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        e = ["成长飞轮体检位不可执行：%s" % str(_e)[:100]]
+        w, r = [], [{"item": "GL", "level": "体检位", "doc": "未通过", "guard": "ERROR（不可执行）", "note": str(_e)[:100]}]
+    return e, w, r
 def check_timeline(root):
     """R349 全史时间线体检位（TLN，L2 层）：三编辑器+游戏+本仓事件按日期合并的年表。
 
@@ -4703,28 +4713,25 @@ def check_dimension_map(root):
         if bad:
             errors.append("维度地图：%d 维中 %d 维闭环不全（缺 carrier/criterion/reading/closure 或 closure_ok=false）"
                           % (len(dims), len(bad)))
-        # R283 分化/归并候选（观测，不判红）：同一载体被两维共用→归并候选；一维读数多个→分化候选
-        import re as _re
-        _cf = {d.get("name"): set(_re.findall(r"[\w./-]+\.(?:py|json|md)", str(d.get("carrier") or "")))
-               for d in dims}
-        _names = list(_cf)
-        _merge = []
-        for i in range(len(_names)):
-            for j in range(i + 1, len(_names)):
-                _ov = _cf[_names[i]] & _cf[_names[j]]
-                if _ov:
-                    _merge.append("%s↔%s(%s)" % (_names[i], _names[j], ",".join(sorted(_ov))))
-        if _merge:
-            warnings.append("维度地图：载体共用 → 归并候选 %s" % "；".join(_merge[:4]))
-        _split = [d.get("name") for d in dims
-                  if len([t for t in _re.split(r"[；;，,、]", str(d.get("reading") or "")) if t.strip()]) >= 2]
-        if _split:
-            warnings.append("维度地图：读数多量 → 分化候选 %s" % "、".join(_split[:6]))
+        # R372：归并/分化是启发式设计候选，不是缺陷。只有尚未逐项复核的候选进 WARN；
+        # 已裁定者留档在 advisory，人工注册册见 archive/.dimension-map-dispositions.json。
+        _adv = dm.get("advisory")
+        if _adv is None:   # 旧产物兼容：无裁定册时仍把启发式候选当待核
+            _adv = ([{"kind": "merge", "subject": m.get("pair"), "status": "pending"}
+                     for m in dm.get("merge_candidates") or []] +
+                    [{"kind": "split", "subject": n, "status": "pending"}
+                     for n in dm.get("split_candidates") or []])
+        _pending = [x for x in _adv if x.get("status", "pending") == "pending"]
+        if _pending:
+            warnings.append("维度地图：%d 个设计候选待复核（归并/分化只是启发式信号，非缺陷）：%s"
+                            % (len(_pending), "；".join("%s:%s" % (x.get("kind"), x.get("subject"))
+                                                       for x in _pending[:5])))
+        _closed_adv = len(_adv) - len(_pending)
         rows.append({"item": "DM", "level": "体检位",
                      "doc": "通过" if not bad else "未通过",
-                     "guard": "ERROR（维度闭环不完整：载体/判据/读数/回证 缺一）",
-                     "note": "维度地图（观察角度，示例非固定清单）：%d 维，闭环 %d/%d；归并候选 %d；分化候选 %d"
-                             % (len(dims), len(dims) - len(bad), len(dims), len(_merge), len(_split))})
+                     "guard": "ERROR（维度闭环不完整：载体/判据/读数/回证 缺一）；设计候选未复核 WARN",
+                     "note": "维度地图（观察角度，示例非固定清单）：%d 维，闭环 %d/%d；设计候选 %d（已复核 %d / 待复核 %d）"
+                             % (len(dims), len(dims) - len(bad), len(dims), len(_adv), _closed_adv, len(_pending))})
         sys.path.remove(str(Path(__file__).resolve().parent))
     except Exception as _e:  # noqa: BLE001
         warnings.append("维度地图体检位不可执行：%s" % str(_e)[:100])
@@ -4816,6 +4823,12 @@ def check_self_health(root):
     errors.extend(e)
     warnings.extend(w)
     rows.extend(r)
+    try:  # R389：reference use证据必须被门禁读（WO：记账要核账）；仅报数，不判红
+        _ra = len((Path(str(root)) / "archive" / ".ref-access.jsonl").read_text(encoding="utf-8").splitlines())
+    except OSError:
+        _ra = 0
+    rows.append({"item": "REF-USE", "level": "观测", "doc": "在场",
+                 "guard": "只报数（冷存检索留痕；未测warm读取）", "note": "ref-access检索记录 %d 条" % _ra})
     if not ok_s:
         errors.append("自身健康视图自证未通过（判别力退化）")
     return errors, warnings, rows
@@ -5006,33 +5019,49 @@ def check_obs_disposition(root):
 
 
 def check_user_actions(root):
-    """R303 用户待办/待裁账本体检（WARN 体检位）：『留给你的』的收口机制。
+    """R303 用户待办体检→R372 分流口径：待用户/已路由不是「未处置」。
 
-    第一性：每轮收口我在回复里写「留给你的」——但**无载体**（没人跟踪、无期限、无状态）：
-    用户可能没看到/忘了/下次又不知道。建 `.user-actions.json` 账本承载：open 数 + 逾期判红。
+    缺省/显式 open = 尚未分流（WARN）；awaiting_user = 已给推荐+期限、在用户场；
+    routed/doing = 已进入机器/执行队列；done/dropped/rejected = 已结。
+    任何未结项 due 过期仍判红（人的期限也是期限）；未知状态/无 triage 的证据缺失报 WARN。
     """
     errors, warnings, rows = [], [], []
     try:
         import datetime as _dt
+        from collections import Counter as _Counter
         _p = Path(str(root)) / "archive" / ".user-actions.json"
         _ua = json.loads(_p.read_text(encoding="utf-8")) if _p.is_file() else {}
         _acts = _ua.get("actions") or []
-        _open = [a for a in _acts if a.get("status") == "open"]
+        _terminal = {"done", "dropped", "rejected", "retired"}
+        _waiting = {"awaiting_user", "routed", "doing", "in_progress"}
+        _known = _terminal | _waiting | {"open"}
         _today = _dt.date.today().isoformat()
-        _exp = [a for a in _open if (a.get("due") or "") and (a.get("due") or "") < _today]
+        _cnt = _Counter(a.get("status") or "open" for a in _acts)
+        _pending = [a for a in _acts if (a.get("status") or "open") not in _terminal]
+        _exp = [a for a in _pending if (a.get("due") or "") and (a.get("due") or "") < _today]
+        _untriaged = [a for a in _acts if (a.get("status") or "open") == "open"]
+        _unknown = [a for a in _acts if (a.get("status") or "open") not in _known]
+        _no_triage = [a for a in _acts if (a.get("status") or "open") in _waiting
+                      and not isinstance(a.get("triage"), dict)]
         if _exp:
             errors.append("用户待办逾期未处置：%s" % ", ".join(str(a.get("id")) for a in _exp[:8]))
-        if _open:
-            warnings.append("用户待办（留给你的）%d 条未处置：%s"
-                            % (len(_open), "; ".join(str(a.get("action"))[:50] for a in _open[:3])))
+        if _untriaged:
+            warnings.append("用户待办（留给你的）%d 条尚未分流：%s"
+                            % (len(_untriaged), "; ".join(str(a.get("action"))[:50] for a in _untriaged[:3])))
+        if _unknown:
+            warnings.append("用户待办状态未知：%s" % ", ".join(str(a.get("id")) for a in _unknown[:8]))
+        if _no_triage:
+            warnings.append("用户待办标记待用户/已路由但缺 triage 证据：%s" % ", ".join(str(a.get("id")) for a in _no_triage[:8]))
         rows.append({"item": "UA", "level": "体检位",
-                     "doc": "通过" if not _open else "WARN",
-                     "guard": "EXIT=1（逾期）/ WARN（open 未处置）",
-                     "note": "用户待办 %d｜open %d｜逾期 %d" % (len(_acts), len(_open), len(_exp))})
+                     "doc": "通过" if not (_untriaged or _unknown or _no_triage) else "WARN",
+                     "guard": "EXIT=1（任何未结项逾期）/ WARN（未分流/未知状态/缺triage）；awaiting_user 只报数",
+                     "note": "用户待办 %d｜done %d｜dropped/边界关闭 %d｜待用户 %d｜已路由/执行 %d｜未分流 %d｜逾期 %d"
+                             % (len(_acts), _cnt.get("done", 0), _cnt.get("dropped", 0) + _cnt.get("rejected", 0) + _cnt.get("retired", 0), _cnt.get("awaiting_user", 0),
+                                _cnt.get("routed", 0) + _cnt.get("doing", 0) + _cnt.get("in_progress", 0),
+                                len(_untriaged), len(_exp))})
     except Exception as _e:  # noqa: BLE001
         warnings.append("用户待办体检位不可执行：%s" % str(_e)[:100])
     return errors, warnings, rows
-
 
 def check_disposition_matrix(root):
     """R305 四套处置体系矛盾消融体检（WARN 体检位）：对象分层/同义统一/同名异指消歧。
@@ -5108,28 +5137,33 @@ def check_error_traverse(root):
 
 
 def check_threshold_basis(root):
-    """R301 阈值依据体检（WARN 体检位）：无依据阈值=拍数候选（FAMILY_CAP=12 的泛化）。
+    """R301 阈值依据体检→R372 逐项证据表/到期自动失效 waiver 读取入口。
 
-    第一性：R300 审视 FAMILY_CAP=12 发现它是 8×1.5 拍数；扫全仓发现 49 个阈值中 41 个
-    无「依据」（依据词/实测/世界/裁定/标准）。制度缺陷类＝「阈值没有『依据』这个物理量」。
+    未处置量 = 无有效逐项证据/非阈值定性、且 waiver 不在期（或登记无效/值已漂移）的候选。
+    有效 waiver 是带期限欠账，不冒充有依据、不计未处置；到期次日 scan 自动回 open。
     """
     errors, warnings, rows = [], [], []
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import threshold_basis as _tb
         _rows = _tb.scan(root)
-        _nob = [r for r in _rows if not r["basis"]]
-        _n_code = sum(1 for r in _rows if r.get("tier") == "code")
-        _n_doc = sum(1 for r in _rows if r.get("tier") == "doc")
-        if _nob:
-            warnings.append("阈值依据：%d/%d 阈值真拍数（无绑定依据文本）——如 %s"
-                            % (len(_nob), len(_rows),
-                               ", ".join("%s.%s" % (r["file"], r["name"]) for r in _nob[:4])))
+        _sm = _tb.summarize(_rows)
+        _cnt = _sm["counts"]
+        _open = [r for r in _rows if r.get("status") in _tb.open_statuses]
+        if _open:
+            warnings.append("阈值依据：%d/%d 无有效依据或未过期 waiver 未处置（unresolved %d / expired %d / invalid %d / drift %d）——如 %s"
+                            % (len(_open), len(_rows), _cnt.get("unresolved", 0),
+                               _cnt.get("expired_waiver", 0), _cnt.get("invalid_entry", 0),
+                               _cnt.get("value_drift", 0),
+                               ", ".join("%s.%s(%s)" % (r["file"], r["name"], r["status"]) for r in _open[:4])))
         rows.append({"item": "TB", "level": "体检位",
-                     "doc": "通过" if not _nob else "WARN",
-                     "guard": "WARN（阈值无依据=拍数候选）",
-                     "note": "阈值 %d｜code绑定 %d｜doc绑定 %d｜真拍数 %d（R305 三档）"
-                             % (len(_rows), _n_code, _n_doc, len(_nob))})
+                     "doc": "通过" if not _open else "WARN",
+                     "guard": "WARN（有效依据/在期 waiver 皆无=拍数候选；waiver 到期自动回告警）",
+                     "note": "数值常量 %d｜粗筛 code %d/doc %d/none %d｜逐项：有证据 %d/非阈值 %d/在期waiver %d/未处置 %d（失约%d 无效%d 漂移%d）"
+                             % (len(_rows), _sm["tiers"]["code"], _sm["tiers"]["doc"],
+                                _sm["raw_none"], _cnt.get("evidence", 0), _cnt.get("not_a_threshold", 0),
+                                _cnt.get("waived", 0), len(_open), _cnt.get("expired_waiver", 0),
+                                _cnt.get("invalid_entry", 0), _cnt.get("value_drift", 0))})
     except Exception as _e:  # noqa: BLE001
         warnings.append("阈值依据体检位不可执行：%s" % str(_e)[:100])
     return errors, warnings, rows
@@ -5164,77 +5198,31 @@ def check_meta_probe(root):
 
 
 def check_round_closure(root):
-    """R298 四步闭环体检：近 N 轮每轮是否「改产生层→补判据→重派生→同样本复验」四步齐。
+    """R298→R372 四步闭环口径：只把「该轮无任何补正回流 R 条」当缺步。
 
-    第一性：用户问「标准设计链路闭环情况」——四步闭环（R14-C §三-4）是标准设计链路：
-      ①改产生层（R 条/缺陷载体存在）②补同维度判据（该轮 born_from 的新判据）③重派生（negderived）
-      ④同样本复验（specimens）。现在每轮「收口链」只写在账本散文里，不可机检。
-    本判据：读 growth-ledger 最近 N 轮，统计「该轮无 born_from 新判据」的轮数 → WARN（不是 ERROR：
-    有些轮是「数据/口径修」确实不需要新判据；报数让人看见缺口）。
+    口径校正：无 born_from 新判据 ≠ 漏步。派生器/数据/口径/文档修复本来不需要
+    新判据；单列观测轮次，不占 WARN 通道，更不逼造新判据凑数。扫描实现归口
+    growth_loop.round_closure_scan，门禁与成长队列复用同一口径（不做双源）。
     """
     errors, warnings, rows = [], [], []
     try:
-        import re as _re2
-        _gl = Path(str(root)) / "archive" / "governance" / "growth-ledger.md"
-        if not _gl.is_file():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import growth_loop as _gl
+        r = _gl.round_closure_scan(root)
+        sys.path.remove(str(Path(__file__).resolve().parent))
+        if not r.get("available"):
             return errors, warnings, rows
-        _t = _gl.read_text(encoding="utf-8", errors="ignore")
-        # R343：补登块（标题含「补登」）不是新工作轮——不计入 _win（否则补登块自己被判「真缺步」）。
-        _rs = [int(m.group(1)) for m in _re2.finditer(r"^##\s*R(\d+)[^\n]*", _t, _re2.M)
-               if "补登" not in m.group(0)]
-        if not _rs:
-            return errors, warnings, rows
-        _lo = max(_rs) - 19
-        _win = [r for r in _rs if r >= _lo]
-        try:
-            _idx = json.loads((Path(str(root)) / "archive" / ".criteria-index.json").read_text(encoding="utf-8"))
-            _crit = _idx.get("criteria") or {}
-        except Exception as _e:
-            _crit = {}
-            _swallow_trace("check_round_closure", 4043, _e)
-        _born = set()
-        for _v in _crit.values():
-            _b = (_v or {}).get("born_from")
-            if _b:
-                _born.add(str(_b).upper())
-        # R299 第一性修正：旧判据量「该轮无 born_from 新判据 = 补判据步缺」**太窄**。
-        # 四步闭环的「补同维度判据」= 该缺陷维度有没有**可复算的处置**：
-        #   判据 born_from / 改派生器 / 数据回填 / 口径修 / 文档纠正 —— 都是「同维度处置」。
-        # 8 轮缺步（R281/286/287/291/294/295/296/297）逐轮核：全是「派生器/数据/口径/文档」类
-        #   处置（R281 astindex 6 消费者 / R286 SELF_OUTPUTS 名单 / R287 .rulings 名单 / R291 阈值口径 /
-        #   R294 依据回填 / R295 neg_example 回填 / R296 gate_guard 派生器 / R297 文档纠正）→ **不是漏**。
-        # 新判据量：缺步 = 该轮**连 R 条（补正回流产生层）都没有**（无任何处置）→ 现在 0 轮。
-        _noborn = [r for r in _win if ("R%d" % r) not in _born]
-        _noact = []
-        for r in _win:
-            _b = ""
-            _mm = _re2.search(r"^##\s*R%d\b(.*?)(?=^##\s*R\d+\b|\Z)" % r, _t, _re2.S | _re2.M)
-            if _mm:
-                _b = _mm.group(1)
-            # R343 射程修×2：
-            #  ①写入器允许 `**R-305（R333·描述）**` 带后缀形态（同 GROWTH_RE 第三形态同族复发）；
-            #  ②append-only 补登条（`**R-310（R339 补登·…）**`）落在补登节不在原轮段内——
-            #    判「该轮有无 R 条」应查**全文**中该轮名下的 R 条，不只看原轮段（补登不改原文）。
-            _has_r = bool(_re2.search(r"\*\*R-\d+（R%d[）·]" % r, _b)) \
-                or bool(_re2.search(r"\*\*R-\d+（R%d[^）]*补登" % r, _t))
-            if not _has_r:
-                _noact.append(r)
-        if _noborn:
-            warnings.append("四步闭环：近 %d 轮中 %d 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，"
-                            "不算缺步；仅报数）：%s"
-                            % (len(_win), len(_noborn),
-                               ", ".join("R%d" % r for r in _noborn[:8])))
+        win = r["window"]; noborn = r["observation_rounds"]; noact = r["no_action_rounds"]
         rows.append({"item": "RC", "level": "体检位",
-                     "doc": "通过" if not _noact else "WARN",
-                     "guard": "WARN（近 20 轮无任何处置=真缺步）",
-                     "note": "四步闭环：近 %d 轮｜有 born_from 新判据 %d 轮｜非判据类处置 %d 轮｜无处置 %d 轮"
-                             % (len(_win), len(_win) - len(_noborn), len(_noborn), len(_noact))})
-        for _r in _noact[:8]:
+                     "doc": "通过" if not noact else "未通过",
+                     "guard": "WARN（近 20 轮无任何补正回流 R 条=真缺步）；无新判据仅观测",
+                     "note": "四步闭环口径：近 %d 轮｜新增 born_from 判据 %d 轮｜非判据类处置（观测）%d 轮｜无任何回流处置 %d 轮"
+                             % (len(win), len(win) - len(noborn), len(noborn), len(noact))})
+        for _r in noact[:8]:
             warnings.append("四步闭环：R%d 无任何「补正回流产生层」R 条（真缺步）" % _r)
     except Exception as _e:  # noqa: BLE001
         warnings.append("四步闭环体检位不可执行：%s" % str(_e)[:100])
     return errors, warnings, rows
-
 
 def check_members_basis(root):
     """R293 机制族成员的依据（决策无依据核查）：members 是「决策」（谁进族），须有依据。
@@ -6743,148 +6731,11 @@ def _verify_closed(ev):
 
 
 def _apply_disposition(warns, root, fresh=False):
-    """R238 欠账期限律：观测分流 + 挂账期限化 + 逾期判红。R239 追加 closed 可核态。
-
-    R239 补：分发包与作者仓的**适用性**不同
-    ----------------------------------------
-    欠账册随包分发（它是规则），但册子里写着作者仓的处置证据与休眠欠账：
-    新装宿主没有 `.workbuddy/` 运行态、没有预算台账、没有历史链锚，
-    于是 PKA K1 在隔离包里把 9 条"证据不可核/挂账脱钩"判红——不是造假，
-    是把"本环境无从判"误判成"声明是假的"。
-
-    两件事分开：
-      · fresh 宿主（bootstrap.maturity=fresh）：宿主态证据 → SKIP；从未命中的
-        debt/waived → SKIP（休眠，不是脱钩）。跳过**必须报出来**，不静默关判据。
-      · mature 宿主（作者仓 / 已长出历史）：照旧逐条核验、脱钩判红。
-    `fresh` 由调用方显式传入，默认 False（fail-closed，自证负例仍按 mature 判）。
-
-    缺陷（用户质询「说不造假的就不处理了？一直挂着？」）
-    --------------------------------------------------
-    全仓只有寻址律有 `owner + due + 逾期判红` 的契约，其余 48 条裸 WARN 共用
-    一个没有任何期限的通道。后果：告警可以无限期存在而**不构成任何人的义务**——
-    "报数不判红"被写成了"永远不用处置"。这不是谨慎，是把欠账记成常态。
-
-    第一性：一条告警只有四种物理去向，没有第五种
-      obs     它不是告警量（文案自己写着"不判红/已分判/观测面"）→ 进观测通道，
-              照常打印、不占告警计数；**不是删**，是恢复"告警通道只装必须处置的量"
-      waived  真欠账且当前不可消除（跨宿主/历史不可复算）→ 必须带 owner+due+action，
-              显示为"已挂账（至 X）"，逾期由本函数判红
-      closed  真被处置完了（R239 追加）→ 必须带 `evidence` 可核指针，
-              由 _verify_closed 核验路径存在 + 锚点命中；核验不过判红
-      （default）未入册 → 保持 WARN。入册才予挂账：无册＝无限期＝未处置。
-
-    判据量是「告警背后有没有人承接、有没有到期日」，不是「数字小不小」。
-    """
-    import datetime as _dt
-    p = Path(ENG) / "archive" / ".warn-disposition.json"
-    try:
-        doc = json.loads(p.read_text(encoding="utf-8")) or {}
-    except (OSError, ValueError) as exc:
-        return {"warnings": list(warns), "observations": [], "waived": [],
-                "closed": [],
-                "errors": ["欠账期限律不可执行（%s）：%d 条告警未分流、无期限"
-                           % (str(exc)[:60], len(warns))]}
-    ents = doc.get("entries") or []
-    today = _dt.date.today().isoformat()
-    kept, obs, waived, errs, closed, skips = [], [], [], [], [], []
-    _stores = _store_roles()
-
-    # R239 独立核验：closed 是"已处置"，它的证据必须**每轮都核**，与告警是否
-    # 出现无关。若只在命中告警时核验，则那条告警一消失（往往正是因为已被处置），
-    # closed 就永远不再被检查——一句声明躺进册子，谁也发现不了它是假的。
-    _closed_bad = set()
-    for e in ents:
-        if e.get("class") != "closed":
-            continue
-        ok, why = _verify_closed(e.get("evidence"))
-        if not ok:
-            if fresh and _host_state_evidence(e.get("evidence"), _stores):
-                # 证据不可核 ≠ 告警不复存在：fresh 宿主真触发同类告警时保留它。
-                _closed_bad.add(e.get("id"))
-                skips.append("SKIP %s（closed 证据属宿主态，fresh 安装内不可核：%s）"
-                             % (e.get("id"), why))
-                continue
-            _closed_bad.add(e.get("id"))
-            errs.append("欠账处置律：%s 标记已处置但证据不可核（%s）——"
-                        "处置须留痕，声明不算处置" % (e.get("id"), why))
-            continue
-        closed.append("%s 已处置（%s｜%s）" % (e.get("id"), e.get("closed_at") or "-",
-                                            str(e.get("evidence"))[:56]))
-
-    hit_ids = set()
-    for w in warns:
-        hit = None
-        for e in ents:
-            m = e.get("match") or ""
-            if m and m in w:
-                hit = e
-                break
-        if hit is None:
-            kept.append(w)
-            continue
-        hit_ids.add(hit.get("id"))
-        if hit.get("class") == "closed":
-            if hit.get("id") in _closed_bad:
-                kept.append(w)  # 证据不可核＝实际未处置，告警不得就此消失
-            continue
-        if hit.get("class") == "obs":
-            obs.append("%s ｜ %s" % (hit.get("id"), w))
-            continue
-        due, owner = str(hit.get("due") or ""), hit.get("owner") or ""
-        if len(due) < 10 or not owner:
-            errs.append("欠账期限律：%s 无 owner/due——挂账不是处置" % hit.get("id"))
-            kept.append(w)
-            continue
-        if due < today:
-            errs.append("欠账期限律：%s 逾期未处置（due %s｜%s）——动作：%s"
-                        % (hit.get("id"), due, (hit.get("why") or "")[:28],
-                           (hit.get("action") or "")[:36]))
-            kept.append(w)
-            continue
-        waived.append("%s 至 %s ｜ %s" % (hit.get("id"), due, w))
-
-    # R239 脱钩检测：册子里的 debt/waived 若一条告警都命中不到，只有两种可能，
-    # 两种都必须由人收口，不许躺着：
-    #   a) 已被真处置，告警消失 —— 应转 closed 并给出可核证据
-    #   b) 告警文案漂移，match 失效 —— 应修正 match
-    # 躺着不动＝欠账册与现况脱钩＝"挂账"退化成"不处置"。
-    for e in ents:
-        c = e.get("class")
-        if c not in ("debt", "waived"):
-            continue
-        if e.get("id") in hit_ids:
-            continue
-        # R239：fresh 宿主的"没命中"不等于"挂着不处置"——它还没有长出会触发
-        # 该类告警的历史。休眠项报 SKIP，不判红；成熟宿主的未命中仍是脱钩。
-        if fresh:
-            skips.append("SKIP %s（%s 休眠：fresh 态尚无此类告警，不判脱钩）"
-                         % (e.get("id"), c))
-            continue
-        # R239：告警之所以可能"不出现"，还有第三种与处置无关的原因——**判据在本环境
-        # 不适用**。隔离副本（PORT）里没有 peer skill，寻址律、跨域召回这些判据
-        # 一律 NA，于是依赖 peer 的条目一条告警也命中不到。此时判"挂着不处置"是
-        # 判错了物理量：不是没人处置，是此处无从判。
-        # 故册子条目可声明 `requires`（如 peer:bid-tech-proposal）；依赖不在场时
-        # 单列 SKIP 并**报出来**（静默跳过＝把判据关掉），不计脱钩。
-        _req = str(e.get("requires") or "").strip()
-        if _req.startswith("peer:"):
-            _pn = _req.split(":", 1)[1]
-            try:
-                sys.path.insert(0, str(Path(__file__).resolve().parent))
-                import peers as _pe
-                _here = _pe.root(_pn)
-            except Exception as _exc:  # noqa: BLE001
-                _swallow_trace("_apply_disposition", 4703, _exc)
-                _here = None
-            if not _here:
-                skips.append("SKIP %s（%s 不在本机，判据不适用）" % (e.get("id"), _pn))
-                continue
-        errs.append("欠账脱钩：%s（%s）未命中任何告警——已处置须转 closed 并附可核"
-                    "证据；match 漂移须修正 match。躺着不动＝挂着不处置"
-                    % (e.get("id"), c))
-    return {"warnings": kept, "observations": obs, "waived": waived,
-            "closed": closed, "skips": skips, "errors": errs}
-
+    """R238/R239 欠账期限律接线（R372 实现拆至 warn_disposition.py；本处仅注入核验回调）。"""
+    import warn_disposition as _wd
+    return _wd.apply(warns, ENG, fresh=fresh, verify_closed=_verify_closed,
+                     store_roles=_store_roles, host_state_evidence=_host_state_evidence,
+                     trace=_swallow_trace)
 
 def _refresh_state_round(root):
     """R293 state.json 快照自动保鲜：round/generated 从 growth-ledger 最新 R 派生。
@@ -7706,6 +7557,8 @@ def main():
     errors.extend(_tln_err); warnings.extend(_tln_warn); rows.extend(_tln_rows)
     _fw_err, _fw_warn, _fw_rows = check_flywheel(root)
     errors.extend(_fw_err); warnings.extend(_fw_warn); rows.extend(_fw_rows)
+    _gl_err, _gl_warn, _gl_rows = check_growth_loop(root)
+    errors.extend(_gl_err); warnings.extend(_gl_warn); rows.extend(_gl_rows)
     _as_err, _as_warn, _as_rows = check_ast_op_sem(root)
     errors.extend(_as_err)
     warnings.extend(_as_warn)

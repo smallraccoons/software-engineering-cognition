@@ -59,6 +59,8 @@ SRC_SPECS = (
     (os.path.join("archive", ".claims"), (".jsonl",)),
 )
 ARCHIVE_ROOT_EXTS = (".json",)
+# R376 HIGH-3：认知账本（非派生产物）须入source_hash，否则缓存收据可能不重跑校验。
+COGNITIVE_ARCHIVE_FILES = (".attention-ledger.jsonl",)
 
 # 门禁自产（运行期状态 / 收据自身）：不入哈希。漏登记会被 write() 的反向自检抓出。
 SELF_OUTPUTS = frozenset((
@@ -76,6 +78,11 @@ SELF_OUTPUTS = frozenset((
     # R285：本轮新增的派生件（由各脚本 --write 每次重算）——须排除出 impl_hash，
     # 否则重扫它们会让 specimens 永久失配（同 R230 的 `.cognition-topology.json` 教训）。
     ".self-health.json",
+    # R403：生命周期/模式治理派生视图（每次 refresh 重写）——排除出 impl_hash，避免 specimens 与 execute-all 互相致 stale。
+    ".ref-lifecycle.json",
+    ".carrier-lifecycle.json",
+    ".pattern-governance.json",
+    ".ref-gc-plan.json",
     ".cognition-metabolism.json",
     ".cognition-metabolism-disposition.json",
     ".criterion-candidates.json",
@@ -85,6 +92,9 @@ SELF_OUTPUTS = frozenset((
     ".meta-domain.json",
     ".dimension-map.json",
     ".family-split.json",
+    ".growth-loop.json",
+    ".attention-telemetry.json",
+    ".executive-brief.json",
     ".ast-op-sem.json",
     ".threshold-basis.json",
     ".error-traverse.json",
@@ -244,7 +254,7 @@ def _iter_sources(at=None):
     abase = _abs("archive", at)
     if os.path.isdir(abase):
         for fn in os.listdir(abase):
-            if fn in SELF_OUTPUTS or not fn.endswith(ARCHIVE_ROOT_EXTS):
+            if fn in SELF_OUTPUTS or not (fn.endswith(ARCHIVE_ROOT_EXTS) or fn in COGNITIVE_ARCHIVE_FILES):
                 continue
             if os.path.isfile(os.path.join(abase, fn)):
                 out.append("archive/" + fn)

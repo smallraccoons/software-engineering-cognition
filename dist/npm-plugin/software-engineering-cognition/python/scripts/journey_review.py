@@ -610,15 +610,8 @@ def _src_hash():
     parts = []
     for rel in (GROWTH_REL, CRIT_REL, TOPO_REL, ESSENCE_REL, RULINGS_REL, HISTORY_REL):
         parts.append(rel + ":" + _sha(rel))
-    # R352：gate-verdict 只取**稳定字段**摘要（status/exit_code/n_err/n_warn/errs 集合），
-    # 不取整文件字节（at/elapsed_ms/n_sources 每跑必变）——否则每次门禁写新收据
-    # → journey 立刻 stale → 下一次门禁报 stale → 两次裁定不同（IDEMPOTENT 红）。
-    gv = _load("archive/.gate-verdict.json", {}) or {}
-    _stable = {"status": gv.get("status"), "exit_code": gv.get("exit_code"),
-               "n_err": gv.get("n_err"), "n_warn": gv.get("n_warn"),
-               "errs": sorted(str((e or {}).get("k", "")) for e in (gv.get("errs") or []))}
-    parts.append("gate-verdict-stable:" + hashlib.sha256(
-        json.dumps(_stable, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16])
+    # R403 类级修复：gate-verdict 由 gate 自身写；把它纳入 journey 指针源哈希=自指（第一跑改 verdict，第二跑 warning 变→IDEMPOTENT 红）。
+    # 去掉 verdict 自指；来源仍是 growth/criteria/topo/essence/rulings/history 五源，源变仍可失配（selftest S7 改为改 growth 源）。
     return hashlib.sha256("|".join(parts).encode()).hexdigest()[:16]
 
 
@@ -735,6 +728,25 @@ def selftest():
         it.pop("reflow_to", None)
     e5, _ = validate(bad5)
     rep(any("reflow_to" in x for x in e5), "负例：展望无回流点被抓（悬空）")
+
+    # S6/S7（R403 去除gate-verdict自指）：verdict的n_warn/n_err都不入哈希；来源五源之一变化仍改变哈希（判据可失败）。
+    _h0 = _src_hash()
+    _orig_sha = globals()["_sha"]
+    try:
+        globals()["_sha"] = lambda rel: ("changed" if rel == GROWTH_REL else _orig_sha(rel))
+        rep(_src_hash() != _h0, "S7 growth 源变化仍使哈希源改变（判据可失败）")
+    finally:
+        globals()["_sha"] = _orig_sha
+    _gv_path = "archive/.gate-verdict.json"
+    _orig_load = globals()["_load"]
+    _base_gv = dict(_orig_load(_gv_path, {}) or {})
+    try:
+        globals()["_load"] = lambda rel, default=None: (
+            dict(_base_gv, n_err=(_base_gv.get("n_err") or 0) + 1, n_warn=(_base_gv.get("n_warn") or 0) + 7)
+            if rel == _gv_path else _orig_load(rel, default))
+        rep(_src_hash() == _h0, "S6 gate-verdict n_warn/n_err 不污染哈希源（去除自指）")
+    finally:
+        globals()["_load"] = _orig_load
 
     ok = all(c for _, c in rows)
     return ok, rows
