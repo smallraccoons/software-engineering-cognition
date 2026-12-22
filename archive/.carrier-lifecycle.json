@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-22 19:10:48",
+ "at": "2026-12-22 19:47:59",
  "round": "R408",
- "src_hash": "111c6d2913aedb88",
+ "src_hash": "b4d18b0607a1c816",
  "who": "R393 lifecycle跨载体推广（criteria+docket第二/第三载体）；references由ref_lifecycle管",
  "bad_lines": [],
  "objects": [
@@ -623,6 +623,18 @@
    "object": "criteria:check_growth_loop",
    "carrier": "criteria",
    "id": "check_growth_loop",
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "verdict": "keep",
+   "last_reviewer": "auto:class-rule",
+   "review_due": false
+  },
+  {
+   "object": "criteria:check_growth_verification",
+   "carrier": "criteria",
+   "id": "check_growth_verification",
    "registered": true,
    "owner": "assistant",
    "review_at": "R407",
@@ -16830,19 +16842,31 @@
    "verdict": "keep",
    "last_reviewer": "auto:class-rule",
    "review_due": false
+  },
+  {
+   "object": "growth:N-358",
+   "carrier": "growth",
+   "id": "N-358",
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "verdict": "keep",
+   "last_reviewer": "auto:class-rule",
+   "review_due": false
   }
  ],
  "unregistered": [],
  "review_due": [],
  "summary": {
-  "total": 1402,
+  "total": 1404,
   "by_carrier": {
-   "criteria": 153,
+   "criteria": 154,
    "docket": 2,
    "mechanism": 20,
-   "growth": 1227
+   "growth": 1228
   },
-  "registered": 1402,
+  "registered": 1404,
   "unregistered": 0,
   "review_due": 0,
   "registered_carriers": [
@@ -16852,7 +16876,7 @@
    "mechanism"
   ],
   "substantive_reviews": 0,
-  "auto_reviews": 1402,
+  "auto_reviews": 1404,
   "not_migrated": []
  },
  "coverage": {

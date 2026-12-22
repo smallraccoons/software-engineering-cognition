@@ -2,16 +2,16 @@
  "schema": 1,
  "role": "derived",
  "why": "认知消融：逐维度开关量承重（可复算，非训练）",
- "n_criteria": 153,
+ "n_criteria": 154,
  "dimensions": {
   "criteria": {
    "kind": "count",
-   "n": 153,
+   "n": 154,
    "note": "判据总数（消融基底）"
   },
   "relation": {
    "drop": {
-    "JUDGE": 72,
+    "JUDGE": 73,
     "CONTAIN": 26,
     "ALIGN": 18,
     "REFER": 17,
@@ -19,17 +19,17 @@
     "CONSERVE": 6
    },
    "share": {
-    "CONTAIN": 0.17,
-    "ALIGN": 0.118,
-    "COVER": 0.092,
-    "REFER": 0.111,
-    "JUDGE": 0.471,
+    "CONTAIN": 0.169,
+    "ALIGN": 0.117,
+    "COVER": 0.091,
+    "REFER": 0.11,
+    "JUDGE": 0.474,
     "CONSERVE": 0.039
    }
   },
   "object": {
    "drop": {
-    "CRITERION": 117,
+    "CRITERION": 118,
     "LEDGER": 16,
     "OBJ": 6,
     "ARTIFACT": 6,
@@ -38,27 +38,27 @@
     "ALLOC": 1
    },
    "share": {
-    "CRITERION": 0.765,
-    "LEDGER": 0.105,
+    "CRITERION": 0.766,
+    "LEDGER": 0.104,
     "OBJ": 0.039,
-    "CAPACITY": 0.033,
-    "ALLOC": 0.007,
+    "CAPACITY": 0.032,
+    "ALLOC": 0.006,
     "FACT": 0.013,
     "ARTIFACT": 0.039
    }
   },
   "quantum": {
    "drop": {
-    "structure": 76,
+    "structure": 77,
     "coverage": 52,
     "consume": 16,
     "conserve": 9
    },
    "share": {
-    "structure": 0.497,
-    "coverage": 0.34,
-    "consume": 0.105,
-    "conserve": 0.059
+    "structure": 0.5,
+    "coverage": 0.338,
+    "consume": 0.104,
+    "conserve": 0.058
    }
   },
   "family": {
@@ -82,7 +82,7 @@
     "MM-17": 2,
     "MM-18": 2,
     "MM-19": 7,
-    "MM-20": 12
+    "MM-20": 13
    },
    "empty": [
     "MM-16"
@@ -105,7 +105,7 @@
     "check_general_layer",
     "check_growth_ledger"
    ],
-   "coverage": 0.81
+   "coverage": 0.812
   }
  },
  "idle": [
@@ -129,7 +129,7 @@
  "top_relation": [
   [
    "JUDGE",
-   72
+   73
   ],
   [
    "CONTAIN",
@@ -151,7 +151,7 @@
  "top_object": [
   [
    "CRITERION",
-   117
+   118
   ],
   [
    "LEDGER",
@@ -170,5 +170,5 @@
    5
   ]
  ],
- "src_hash": "b157ab41f5572161"
+ "src_hash": "7af976044a97c592"
 }

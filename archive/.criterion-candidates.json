@@ -2,7 +2,7 @@
  "schema": 1,
  "role": "derived",
  "why": "判据合成候选：矩阵 (对象×关系×量子) 的空位（由语料枚举，非手写）",
- "n_criteria": 153,
+ "n_criteria": 154,
  "grid": 280,
  "filled": 20,
  "candidates": [
@@ -13,8 +13,8 @@
     "JUDGE"
    ],
    "quantum": "existence",
-   "gain": 65,
-   "why": "CRITERION×JUDGE 有 66 条判据但无 existence 类判据（该格量子类缺席）",
+   "gain": 66,
+   "why": "CRITERION×JUDGE 有 67 条判据但无 existence 类判据（该格量子类缺席）",
    "evidence": [
     "check_generalized_mechanisms",
     "check_self_awareness",
@@ -1210,5 +1210,5 @@
   "cell_gap": 36,
   "quantum_gap": 47
  },
- "src_hash": "b157ab41f5572161"
+ "src_hash": "7af976044a97c592"
 }

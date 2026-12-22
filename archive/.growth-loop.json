@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "role": "derived",
- "at": "2026-12-22T11:12:18+00:00",
+ "at": "2026-12-22T11:49:46+00:00",
  "today": "2026-12-22",
  "why": "R373 主动成长飞轮 v2：方向契约→P5判断/校准探针→统一队列→五模一观/注意力桶分格→白名单调度→同量复核",
  "boundary": "缺口是待处置候选，不是已证缺陷；模式/桶是注意力路由不是价值正确性证明；waiver是期限欠账；机器不代裁取向与外部归属。",
@@ -51,6 +51,7 @@
    "dist_snapshot_refresh",
    "family_split_refresh",
    "flywheel_refresh",
+   "growth_verification_refresh",
    "history_timeline_refresh",
    "infra_index_refresh",
    "joint_audit_refresh",
@@ -79,7 +80,7 @@
   ],
   "review": "只认同口径重算：消失才 resolved；仍在=past ineffective；新增单列"
  },
- "src_hash": "749f8d817f17a1a7",
+ "src_hash": "ecfb86ec85dbc275",
  "queue": [
   {
    "id": "G-bfc7855967",
@@ -87,12 +88,12 @@
    "source": "scale_redline",
    "kind": "waived_file_growth",
    "subject": "scripts/cognition_gate.py",
-   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +3",
+   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +33",
    "evidence": {
     "file": "scripts/cognition_gate.py",
-    "lines": 8007,
+    "lines": 8037,
     "base": 8004,
-    "delta": 3
+    "delta": 33
    },
    "decidability": "machine",
    "owner": "assistant",
@@ -111,7 +112,7 @@
    "lane": "agent_patch",
    "mode": "炼",
    "bucket": "support",
-   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +3",
+   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +33",
    "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单",
    "owner": "assistant",
    "priority": "p1",
@@ -1648,8 +1649,8 @@
   },
   "G-bfc7855967": {
    "first_seen": "2026-12-20T02:42:57+00:00",
-   "observed_runs": 12,
-   "last_seen": "2026-12-22T11:12:18+00:00",
+   "observed_runs": 18,
+   "last_seen": "2026-12-22T11:49:46+00:00",
    "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py"
   },
   "G-d29517c52b": {

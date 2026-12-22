@@ -40,26 +40,26 @@
   "throughput": {
    "world": "吞吐/性能：延迟、耗时、回归（SRE latency）",
    "reading": {
-    "specimens_at": "2026-12-22T19:06:40",
+    "specimens_at": "2026-12-22T19:49:25",
     "gate_ok": null
    },
    "status": "ok",
-   "note": "specimens 26/26（at 2026-12-22T19:06:40）"
+   "note": "specimens 26/26（at 2026-12-22T19:49:25）"
   },
   "coupling": {
    "world": "耦合/依赖：fan-in/fan-out、循环依赖",
    "reading": {
-    "modules": 165,
-    "edges": 356,
+    "modules": 166,
+    "edges": 357,
     "top_edges": 129,
-    "lazy_edges": 227,
+    "lazy_edges": 228,
     "max_fan_in": {
      "module": "paths",
      "count": 103
     },
     "max_fan_out": {
      "module": "cognition_gate",
-     "count": 89
+     "count": 90
     },
     "cycles": 0,
     "cycle_modules": [],
@@ -72,7 +72,7 @@
     ]
    },
    "status": "ok",
-   "note": "模块依赖 165 模块/356 边（顶层 129 / 延迟 227）；fan-in 最高 paths=103；fan-out 最高 cognition_gate=89；顶层运行时循环 0 组（无）；延迟import环 4 组（仅观测，不断言缺陷）"
+   "note": "模块依赖 166 模块/357 边（顶层 129 / 延迟 228）；fan-in 最高 paths=103；fan-out 最高 cognition_gate=90；顶层运行时循环 0 组（无）；延迟import环 4 组（仅观测，不断言缺陷）"
   },
   "metabolism": {
    "world": "代谢/活性：无引用/死代码检测（本仓 hungry=无消费者）",
@@ -86,11 +86,11 @@
   "traceability": {
    "world": "可追溯：born_from/溯源（provenance）",
    "reading": {
-    "born_from": 124,
-    "total": 153
+    "born_from": 125,
+    "total": 154
    },
    "status": "warn",
-   "note": "born_from 覆盖 124/153"
+   "note": "born_from 覆盖 125/154"
   },
   "separation": {
    "world": "关注点分离：单一职责/上帝模块（god node）",
@@ -117,5 +117,5 @@
   "total": 10
  },
  "missing_world_dims": [],
- "src_hash": "eca3ae3e59c7ddc5"
+ "src_hash": "f32f7bdfcd51b5c9"
 }

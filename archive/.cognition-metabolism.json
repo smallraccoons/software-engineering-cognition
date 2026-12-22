@@ -2,7 +2,7 @@
  "schema": 1,
  "role": "derived",
  "why": "认知代谢：生产者/消费者；hungry=无消费者（饥饿）；矛盾=驱动生长",
- "n_criteria": 153,
+ "n_criteria": 154,
  "n_hungry": 0,
  "hungry": [],
  "criteria": [
@@ -2218,6 +2218,18 @@
     "cognition_gate.py"
    ],
    "hungry": false
+  },
+  {
+   "name": "check_growth_verification",
+   "producer": "R413",
+   "consumers": [
+    "cognition_gate.py"
+   ],
+   "declared_consumers": [],
+   "called_by": [
+    "cognition_gate.py"
+   ],
+   "hungry": false
   }
  ],
  "meta": [
@@ -2258,6 +2270,7 @@
     "check_generalized_mechanisms",
     "check_growth_escalation",
     "check_growth_loop",
+    "check_growth_verification",
     "check_history_scope",
     "check_human_bandwidth",
     "check_joint_audit",
@@ -2300,7 +2313,7 @@
     "check_write_points",
     "index_audit.py#check_satisfaction_relation"
    ],
-   "n_consumer": 73,
+   "n_consumer": 74,
    "hungry": false
   },
   {
@@ -2424,7 +2437,7 @@
  "contradictions": [],
  "drive": {
   "hunger": {
-   "n_criteria": 153,
+   "n_criteria": 154,
    "n_hungry": 0,
    "hungry_pct": 0.0,
    "n_meta": 11,
@@ -2453,5 +2466,5 @@
   "dispositions": {},
   "unhandled": []
  },
- "src_hash": "33f5adc8a109db04"
+ "src_hash": "8fc8b880683104aa"
 }

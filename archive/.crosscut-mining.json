@@ -762,6 +762,13 @@
       "check_trigger_receipt",
       "index_audit.py#check_operators"
      ]
+    },
+    {
+     "criterion": "check_growth_verification",
+     "covers": [
+      "check_absorption_audit",
+      "check_say_do_alignment"
+     ]
     }
    ],
    "status": "covered"
@@ -1109,6 +1116,13 @@
       "check_round_closure",
       "check_trigger_receipt",
       "index_audit.py#check_operators"
+     ]
+    },
+    {
+     "criterion": "check_growth_verification",
+     "covers": [
+      "check_absorption_audit",
+      "check_say_do_alignment"
      ]
     }
    ],
@@ -1785,6 +1799,13 @@
     },
     {
      "criterion": "check_control_loop_lens",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    },
+    {
+     "criterion": "check_growth_verification",
      "axes": [
       "presence_consume",
       "say_do"
@@ -2752,5 +2773,5 @@
   }
  ],
  "known_case_covered": true,
- "src_hash": "c80cf3b9cee8a14b"
+ "src_hash": "1570b6ef20d7bc6a"
 }

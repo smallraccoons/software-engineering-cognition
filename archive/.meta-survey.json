@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "at": "R53",
- "content_hash": "92a360f6770a3d9c",
+ "content_hash": "8fac8bb45cf9abcc",
  "note": "元机制普查地图（从实体派生，非手写）",
  "mm_families": [
   {
@@ -141,7 +141,7 @@
    "kind": "mm_family",
    "id": "MM-20",
    "family": "治理收束探针",
-   "members": 12,
+   "members": 13,
    "status": "has_executor"
   }
  ],
@@ -190,6 +190,7 @@
   "check_generalized_mechanisms",
   "check_generated_block",
   "check_growth_loop",
+  "check_growth_verification",
   "check_hardcode",
   "check_history_scope",
   "check_host_capability",
@@ -298,7 +299,7 @@
    "ARTIFACT"
   ],
   "relation_usage": {
-   "JUDGE": 72,
+   "JUDGE": 73,
    "CONTAIN": 26,
    "ALIGN": 18,
    "REFER": 17,
@@ -306,7 +307,7 @@
    "CONSERVE": 6
   },
   "object_usage": {
-   "CRITERION": 117,
+   "CRITERION": 118,
    "LEDGER": 16,
    "OBJ": 6,
    "ARTIFACT": 6,

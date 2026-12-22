@@ -14540,6 +14540,35 @@
    "reflow_to": "references/118§六（判别复核固化为可检索认知源；L3晋升仍留deep_absorption安全网，不在本轮回流机制层）",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "N-358",
+   "kind": "N",
+   "round": 413,
+   "claim": "**N-358（R413·生长验证契约）** 用户指令「元层吸收带着到实践吸收，物理学式做出假设、实验验证」落地：承重吸收接显式生长验证契约——scripts/growth_verification.py（G1–G6 SOP：登记可证伪生长假设＋实验验证法→实跑实验→按读数裁 verified/falsified 附 ",
+   "effective": true,
+   "borrowed_from": [
+    "N-357"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若生长验证 selftest 负例（裁而无证/孤儿/不可证伪假设）不再被抓，或生长验证视图漏出 SELF_OUTPUTS 致 specimens 每轮互踩失配，或 4 条 verified 复测实验转 FAIL（机制判别力退化），则本契约的承重判断被证伪。",
+   "reverse_target": [
+    "scripts/growth_verification.py",
+    "scripts/cognition_gate.py#check_growth_verification"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/growth_verification.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_gate.py#check_growth_verification",
+     "exists": true
+    }
+   ],
+   "reflow_to": "archive/.growth-verification.json（execute-all growth_verification_refresh 每轮刷新；falsified 条目回流 absorption_audit 复审承重主张深度）",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -15830,7 +15859,15 @@
    "domain_coverage": 0,
    "abstract_ratio": 0.0,
    "bad_ref": 0
+  },
+  {
+   "round": 413,
+   "items": 1,
+   "assembly_depth": 1,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
   }
  ],
- "src_hash": "c609e8043a264da1"
+ "src_hash": "052cf7fae78ee3e4"
 }

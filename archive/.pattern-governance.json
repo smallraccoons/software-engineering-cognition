@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-22 19:12:05",
+ "at": "2026-12-22 19:49:33",
  "version": "R410",
- "src_hash": "34c06cca4c6674d8",
+ "src_hash": "d7d855f19fb2f067",
  "patterns": [
   "lifecycle-v1",
   "night-watchman",
@@ -66,10 +66,10 @@
    "gate_row": "CL",
    "owner": "assistant",
    "night_watchman": true,
-   "objects": 153,
-   "registered": 153,
+   "objects": 154,
+   "registered": 154,
    "review_due": 0,
-   "cases": "reviewed=153",
+   "cases": "reviewed=154",
    "evidence": {
     "registered": true,
     "gate": true,
@@ -79,7 +79,7 @@
    },
    "adoption": 4,
    "substantive_reviews": 1,
-   "substantive_coverage": 0.007,
+   "substantive_coverage": 0.006,
    "substantive_case": false,
    "adoption_substantive": 3,
    "gap": "substantive review coverage/use/retire"
@@ -141,10 +141,10 @@
    "gate_row": "CL",
    "owner": "assistant",
    "night_watchman": false,
-   "objects": 1227,
-   "registered": 1227,
+   "objects": 1228,
+   "registered": 1228,
    "review_due": 0,
-   "cases": "reviewed=1227",
+   "cases": "reviewed=1228",
    "evidence": {
     "registered": true,
     "gate": true,

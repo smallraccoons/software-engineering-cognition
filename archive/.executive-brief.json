@@ -432,7 +432,7 @@
     "priority": "p1",
     "owner": "assistant",
     "due": "2027-03-31",
-    "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +3",
+    "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +33",
     "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单"
    }
   ],
@@ -519,7 +519,7 @@
  },
  "maintenance_signals": {
   "turn_rate": null,
-  "reuse_gain": 0.824,
+  "reuse_gain": 0.825,
   "n_born_win": 0,
   "n_slip": 19
  },
@@ -984,7 +984,7 @@
  "telemetry_hash": "03f2368ed3402abd",
  "schema": 1,
  "role": "derived",
- "generated_at": "2026-12-22T11:12:18+00:00",
- "src_hash": "783b6c5310830576",
+ "generated_at": "2026-12-22T11:49:46+00:00",
+ "src_hash": "25c495e0ac0e64bd",
  "note": "总情简报是方向/案卷/成长队列的只读投影，不是新真相源；不用于替代证据或确定性门禁。"
 }

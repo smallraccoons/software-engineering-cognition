@@ -171,6 +171,9 @@ SELF_OUTPUTS = frozenset((
     ".dep-observe.json",
     # R332：控制论透镜（6 横跨轴→控制回路 6 要素，由 control_loop_lens.py --write 重算）
     ".control-loop-lens.json",
+    # R413：生长验证契约派生视图（growth_verification.py --write 从承重清单×注册表重算）——
+    # 漏登记进 impl_hash 会让 execute-all 每轮刷新它即作废 specimens（R360/R366 同族教训）。
+    ".growth-verification.json",
 ))
 
 # R322：gate 每次运行期**自身重写**的收据子集（不是整个 SELF_OUTPUTS）。

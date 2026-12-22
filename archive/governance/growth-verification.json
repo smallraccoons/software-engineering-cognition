@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "note": "R413 生长验证契约注册表：承重吸收×可证伪生长假设×实验验证→verified/falsified（源，CLI 写）",
+ "entries": [
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "feedback_loop",
+   "hypothesis": "若反馈回路真承重，则执行结果须回流对账视图：知行对账须抓得住「说了没做/做了没说」负例，否则反馈段断链",
+   "experiment": "python scripts/say_do_alignment.py --selftest（负例须被抓＝回路在流）",
+   "state": "verified",
+   "evidence": "R413 实测：say_do_alignment --selftest 全 PASS（S5 负例判别力在内），RC=0",
+   "at": "2026-12-22T11:29:45Z"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "control_loop_closure",
+   "hypothesis": "若控制回路闭合真承重，则观测/比较/控制/反馈/射程/增益六段缺任一承载判据时透镜须报 gap，断链不得静默通过",
+   "experiment": "python scripts/control_loop_lens.py --selftest（缺要素负例判红）",
+   "state": "verified",
+   "evidence": "R413 实测：control_loop_lens --selftest 全 PASS（缺要素负例判红），RC=0",
+   "at": "2026-12-22T11:29:45Z"
+  },
+  {
+   "system": "retrieval_grounded_fca",
+   "sub": "counterexample_required",
+   "hypothesis": "若反例强制真承重，则无 falsifier 的认知必须在入库时被拒，bootstrap 入库门须抓得住「不可证伪」负例",
+   "experiment": "python scripts/cognitive_bootstrap.py --selftest（空更正块/不可证伪负例判红）",
+   "state": "verified",
+   "evidence": "R413 实测：cognitive_bootstrap --selftest 全 PASS（负例判红），RC=0",
+   "at": "2026-12-22T11:29:45Z"
+  },
+  {
+   "system": "software_architecture",
+   "sub": "single_source_of_truth",
+   "hypothesis": "若单一真值真承重，则平行第二真值源（派生件漏登记）必须被对账抓出，自指漂移不得进判据哈希",
+   "experiment": "python scripts/verdict.py --selftest（自产件漏登记须被抓）",
+   "state": "verified",
+   "evidence": "R413 实测：verdict --selftest 16 断言 0 失败，RC=0",
+   "at": "2026-12-22T11:29:45Z"
+  }
+ ]
+}

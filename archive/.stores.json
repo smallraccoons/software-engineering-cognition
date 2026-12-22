@@ -1778,6 +1778,39 @@
      "cold"
     ]
    }
+  },
+  "archive/.growth-verification.json": {
+   "role": "derived",
+   "fields": [
+    "schema",
+    "role",
+    "why",
+    "protocol",
+    "bearing_total",
+    "coverage",
+    "verified",
+    "pending",
+    "falsified",
+    "missing",
+    "orphan",
+    "broken",
+    "src_hash"
+   ],
+   "why": "R413 生长验证契约派生状态：承重吸收×可证伪生长假设×实验验证→verified/falsified",
+   "writers": {
+    "scripts/growth_verification.py#build": [
+     "bearing_total",
+     "coverage",
+     "verified",
+     "pending",
+     "falsified",
+     "missing",
+     "orphan",
+     "broken",
+     "src_hash"
+    ]
+   },
+   "writers_by": "R413:生长验证契约接入"
   }
  }
 }

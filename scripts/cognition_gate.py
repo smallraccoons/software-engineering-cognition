@@ -4250,6 +4250,33 @@ def check_say_do_alignment(root):
     return errors, warnings, rows
 
 
+def check_growth_verification(root):
+    """R413 生长验证契约体检位（GV）：承重吸收×可证伪生长假设×实验验证→verified/falsified。
+
+    用户方向：元层吸收带着到实践吸收，物理学式做出假设、实验验证。消费 absorption_audit
+    承重清单（单一源）×生长验证注册表：裁而无证/视图陈旧判 ERROR；缺登/待裁/证伪/孤儿报
+    WARN（生长性维度不冒充全覆盖）。实现单一源在 growth_verification，gate 侧只接入与自证。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import growth_verification as _gv
+        e, w, r = _gv.check(str(root))
+        ok_s, _rows_s = _gv.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("生长验证体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "GV", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("生长验证自证未通过（判别力退化：负例未被抓出）")
+    return errors, warnings, rows
+
+
 def check_control_loop_lens(root):
     """R333 控制论透镜体检位（CLL）：把 6 条横跨轴串成一条控制回路的 6 个要素。
 
@@ -7544,6 +7571,9 @@ def main():
     errors.extend(_cm_err); warnings.extend(_cm_warn); rows.extend(_cm_rows)
     _sda_err, _sda_warn, _sda_rows = check_say_do_alignment(root)
     errors.extend(_sda_err); warnings.extend(_sda_warn); rows.extend(_sda_rows)
+    # R413 生长验证契约：承重吸收×生长假设×实验验证对账（消费 absorption_audit，不另立真值）。
+    _gv_err, _gv_warn, _gv_rows = check_growth_verification(root)
+    errors.extend(_gv_err); warnings.extend(_gv_warn); rows.extend(_gv_rows)
     _cll_err, _cll_warn, _cll_rows = check_control_loop_lens(root)
     errors.extend(_cll_err); warnings.extend(_cll_warn); rows.extend(_cll_rows)
     _ctop_err, _ctop_warn, _ctop_rows = check_cognition_topology(root)

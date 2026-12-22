@@ -6777,6 +6777,44 @@
    "origin": "R371设计references/90；R372代码化基础飞轮；R373用户批准推荐执行P5，扩展为方向+判断案卷+总情简报+注意力编排",
    "neg_example": "红形态：空队列/缺证据/缺推荐/人裁无期限/调度漏项/任意命令/WIP超限/方向无效缺非目标/案卷备选<2或反方缺失/未写kill/概率越界/总情简报陈旧/selftest退化",
    "neg_example_by": "author:R373"
+  },
+  "check_growth_verification": {
+   "alias": "check_growth_verification",
+   "desc": "R413 生长验证契约：承重吸收×可证伪生长假设×实验验证→verified/falsified 追踪（G1–G6 SOP）；缺登/待裁/证伪/孤儿报 WARN，裁而无证/视图陈旧判 ERROR；承重清单单一源＝absorption_audit，不另立吸收真值",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "archive/.growth-verification.json × scripts/growth_verification.py × archive/.absorption-audit.json × archive/governance/growth-verification.json",
+   "value": "tuple3",
+   "derived_by": "R413 用户指令：元层吸收带着到实践吸收，物理学式做出假设、实验验证",
+   "universe": {
+    "kind": "delegated",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "delegated_by": "scope_check:R166 实测（AST 委托位）",
+    "kind_by": "measured:scope_check:R166"
+   },
+   "applies_to": [
+    "engine"
+   ],
+   "born_from": "R413",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "neg_example": "红形态: 裁而无证（终态但 experiment 空）须 ERROR·不可证伪假设（--add 空 hypothesis）须拒收·孤儿记录须 WARN",
+   "neg_example_by": "neg-forms:check_growth_verification",
+   "mech_role": "member",
+   "mech_role_by": "mechanism-map:members",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158"
   }
  },
  "policies": {

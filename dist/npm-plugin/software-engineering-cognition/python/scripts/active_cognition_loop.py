@@ -205,6 +205,15 @@ ACTION_SPECS = {
         # R330 拓扑完整性：_src_hash 含 absorption-audit（+ACL 的 DECISION 项）。
         "after": ["neg_forms_refresh", "absorption_audit_refresh", "acl_refresh"],
     },
+    "growth_verification_refresh": {
+        "script": "scripts/growth_verification.py",
+        "args": ["--write"],
+        "outputs": ["archive/.growth-verification.json"],
+        "support": 2,
+        "trigger": "生长验证视图陈旧：承重清单（absorption-audit）或生长验证注册表变了须重写",
+        # R413 拓扑完整性：_src_hash 含 absorption-audit ＋ growth-verification 注册表。
+        "after": ["absorption_audit_refresh"],
+    },
     "deep_absorption_refresh": {
         "script": "scripts/deep_absorption.py",
         "args": ["--write"],

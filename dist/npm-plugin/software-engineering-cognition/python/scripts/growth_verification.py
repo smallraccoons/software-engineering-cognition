@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""growth_verification · 承重吸收生长验证契约（R413）。
+
+## 第一性（用户 R413 方向）
+
+用户方向：元层吸收（absorption_audit 把世界知识子机理定级 L0–L5）应带着到实践吸收——
+世界观/方法论指导实践，形成闭环。生长验证要像物理学：做出假设，用实验方法验证。
+
+真缺口：absorption_audit 把承重机理定级到 L3+/L5 回流，但 L5 回流是"锚点式事后补证"，
+不是"可证伪生长假设 → 实验验证 → 追踪到 verified/falsified"的契约。specimens（实验床：
+人给输入、机器实跑）＋ falsifier 文化（cognitive_bootstrap B3：不可证伪不得入库）俱在，
+却没接到吸收生长上。
+
+## 契约（每条承重吸收 bearing=True 须携带）
+
+  hypothesis  可证伪生长假设——"若此吸收真承重，则实践中[可观测量]应成立"
+              （不可证伪＝不得入库，同 B3）
+  experiment  实验验证法——specimens 样本 id／实践测量／门禁判据名（裁定须非空）
+  state       pending | verified | falsified（追踪到终态）
+  evidence    验证证据（verified/falsified 必填，不预支）
+
+## 判据量（对齐缺陷量）
+
+  GROWTH_MISSING   承重吸收未登记生长验证              → WARN（生长性缺口，同 unclosed）
+  GROWTH_PENDING   生长假设已登记未裁终态              → WARN（到期未裁定）
+  GROWTH_FALSIFIED 生长假设被证伪→承重主张受威胁须复审 → WARN（surfaced＋索取复审，不静默）
+  GROWTH_ORPHAN    生长验证指向不存在的子机理          → WARN（孤儿记录）
+  GROWTH_BROKEN    裁了终态却未给实验验证法            → ERROR（裁而无证＝契约断）
+
+## SOP（G1–G6）
+
+  G1 declare   --add 为承重吸收登记生长假设＋实验验证法（不可证伪假设拒收）
+  G2 experiment 实跑实验（specimens --run／实践测量）取读数
+  G3 adjudicate --verify/--falsify 按读数裁定，附 evidence（终态须 evidence＋experiment 非空）
+  G4 reconcile 门禁对账：missing/pending/falsified/orphan/broken
+  G5 reflow    falsified→回流 absorption_audit 复审承重主张；verified→L5 闭环证据（实践吸收闭环）
+  G6 selfproof 负例须被抓（裁而无证／孤儿／不可证伪假设全判红）
+
+## 反通胀边界
+
+  本机制只对账"生长验证是否登记与裁定"，不替人裁定假设语义真伪（属 META/MANUAL）；
+  missing/pending/falsified 报 WARN 不报 ERROR（生长性维度，不冒充全覆盖）；
+  falsified 须 surfaced 索取复审，静默＝甩锅；裁而无证＝契约断（判红）。
+  消费 absorption_audit（承重清单单一源）＋本注册表，不另立吸收真值（无双轨）。
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+REG_REL = "archive/governance/growth-verification.json"   # 源：生长验证注册表（CLI 写）
+ABS_REL = "archive/.absorption-audit.json"                 # 消费：吸收审计（承重清单单一源）
+VIEW_REL = "archive/.growth-verification.json"             # 派生：对账视图
+STATES = ("pending", "verified", "falsified")
+SOP = (
+    ("G1", "declare", "为承重吸收登记可证伪生长假设＋实验验证法（--add）"),
+    ("G2", "experiment", "实跑实验（specimens --run／实践测量）取读数"),
+    ("G3", "adjudicate", "按读数裁 verified/falsified 附 evidence（--verify/--falsify）"),
+    ("G4", "reconcile", "门禁对账：missing/pending/falsified/orphan/broken"),
+    ("G5", "reflow", "falsified→回流吸收审计复审；verified→L5 闭环证据"),
+    ("G6", "selfproof", "负例须被抓（裁而无证／孤儿／不可证伪假设判红）"),
+)
+
+
+def _now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _eng(root, rel):
+    return Path(root) / rel
+
+
+def _load(root, rel):
+    p = _eng(root, rel)
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _src_hash(root):
+    h = hashlib.sha256()
+    for rel in (REG_REL, ABS_REL):
+        p = _eng(root, rel)
+        h.update(rel.encode("utf-8"))
+        h.update(p.read_bytes() if p.exists() else b"missing")
+    return h.hexdigest()[:16]
+
+
+def _bearing_claims(root):
+    """承重清单：吸收审计视图里全部 bearing=True 子机理（单一源，不另立）。"""
+    absd = _load(root, ABS_REL)
+    out = []
+    if absd:
+        for s in absd.get("systems") or []:
+            for c in s.get("claims") or []:
+                if c.get("bearing"):
+                    out.append((s.get("name", ""), c.get("sub", "")))
+    return out
+
+
+def build(root=None):
+    """对账：承重清单 × 生长验证注册表 → 覆盖/缺口/孤儿/断约。"""
+    root = Path(root or DEFAULT_ROOT)
+    reg = _load(root, REG_REL) or {"entries": []}
+    entries = reg.get("entries") or []
+    bearing = _bearing_claims(root)
+    bearing_set = set(bearing)
+    by_key = {(e.get("system", ""), e.get("sub", "")): e for e in entries}
+    verified, pending, falsified, missing, orphan, broken = [], [], [], [], [], []
+    for key in bearing:
+        e = by_key.get(key)
+        if not e:
+            missing.append({"system": key[0], "sub": key[1]})
+            continue
+        st = e.get("state", "pending")
+        rec = {"system": key[0], "sub": key[1], "state": st,
+               "hypothesis": e.get("hypothesis", ""), "experiment": e.get("experiment", ""),
+               "evidence": e.get("evidence", "")}
+        if st == "verified":
+            verified.append(rec)
+        elif st == "falsified":
+            falsified.append(rec)
+        else:
+            pending.append(rec)
+    for key, e in by_key.items():
+        if key not in bearing_set:
+            orphan.append({"system": key[0], "sub": key[1], "state": e.get("state", "pending")})
+    for e in entries:
+        st = e.get("state", "pending")
+        if st in ("verified", "falsified") and not (e.get("experiment") or "").strip():
+            broken.append({"system": e.get("system", ""), "sub": e.get("sub", ""),
+                           "state": st, "why": "裁了终态却未给实验验证法（裁而无证）"})
+    return {
+        "schema": 1, "role": "derived",
+        "why": "R413 生长验证契约：承重吸收×可证伪生长假设×实验验证→追踪 verified/falsified（物理学假设→实验）",
+        "protocol": {"sop": [{"step": s, "name": n, "meaning": m} for s, n, m in SOP],
+                     "states": list(STATES),
+                     "boundary": "只对账登记与裁定，不替人裁假设语义真伪；missing/pending/falsified 报 WARN 不报 ERROR"},
+        "bearing_total": len(bearing),
+        "coverage": {"verified": len(verified), "pending": len(pending),
+                     "falsified": len(falsified), "missing": len(missing), "orphan": len(orphan)},
+        "verified": verified, "pending": pending, "falsified": falsified,
+        "missing": missing, "orphan": orphan, "broken": broken,
+        "src_hash": _src_hash(root),
+    }
+
+
+def validate(plan):
+    """判据：broken→ERROR；missing/pending/falsified/orphan→WARN。"""
+    errors, warnings = [], []
+    for b in plan.get("broken") or []:
+        errors.append("生长验证断约：%s/%s 裁为 %s 却未给实验验证法（裁而无证）"
+                      % (b.get("system"), b.get("sub"), b.get("state")))
+    miss = plan.get("missing") or []
+    if miss:
+        warnings.append("承重吸收生长验证缺登 %d 条（如 %s）——须 --add 登记可证伪生长假设＋实验验证法"
+                        % (len(miss), "、".join("%s/%s" % (m["system"], m["sub"]) for m in miss[:4])))
+    pend = plan.get("pending") or []
+    if pend:
+        warnings.append("生长验证待裁 %d 条（如 %s）——须实跑实验裁 verified/falsified，不预支"
+                        % (len(pend), "、".join("%s/%s" % (m["system"], m["sub"]) for m in pend[:4])))
+    fals = plan.get("falsified") or []
+    if fals:
+        warnings.append("生长假设被证伪 %d 条（如 %s）——承重主张受威胁，须复审吸收深度而非静默"
+                        % (len(fals), "、".join("%s/%s" % (m["system"], m["sub"]) for m in fals[:4])))
+    orph = plan.get("orphan") or []
+    if orph:
+        warnings.append("生长验证孤儿 %d 条（登记了但承重清单无此子机理，须复核注册表）：%s"
+                        % (len(orph), "、".join("%s/%s" % (m["system"], m["sub"]) for m in orph[:4])))
+    return errors, warnings
+
+
+def check(root=None):
+    errors, warnings, rows = [], [], []
+    cur = _load(root, VIEW_REL)
+    if cur is None:
+        warnings.append("生长验证视图未生成：须 python scripts/growth_verification.py --write")
+        rows.append({"item": "GV", "level": "体检位", "doc": "未生成",
+                     "guard": "WARN", "note": "缺 " + VIEW_REL})
+        return errors, warnings, rows
+    e, w = validate(cur)
+    errors.extend(e)
+    warnings.extend(w)
+    if cur.get("src_hash") != _src_hash(root):
+        errors.append("生长验证视图陈旧：src_hash 不等于现行注册表/吸收审计（须 --write）")
+    cov = cur.get("coverage") or {}
+    rows.append({"item": "GV", "level": "体检位", "doc": "通过" if not errors else "未通过",
+                 "guard": "ERROR（裁而无证/视图陈旧）；缺登/待裁/证伪/孤儿报 WARN",
+                 "note": "生长验证：承重 %d / verified %d / 待裁 %d / 证伪 %d / 缺登 %d / 孤儿 %d"
+                         % (cur.get("bearing_total", 0), cov.get("verified", 0), cov.get("pending", 0),
+                            cov.get("falsified", 0), cov.get("missing", 0), cov.get("orphan", 0))})
+    return errors, warnings, rows
+
+
+def _reg_load(root):
+    reg = _load(root, REG_REL)
+    if reg is None:
+        reg = {"schema": 1,
+               "note": "R413 生长验证契约注册表：承重吸收×可证伪生长假设×实验验证→verified/falsified（源，CLI 写）",
+               "entries": []}
+    return reg
+
+
+def _reg_save(root, reg):
+    p = _eng(root, REG_REL)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def add(root, system, sub, hypothesis, experiment):
+    """G1 声明：登记生长验证。不可证伪假设（空）或无实验验证法拒收。"""
+    if not (hypothesis or "").strip():
+        return False, "生长假设不可为空（不可证伪不得入库，同 B3）"
+    if not (experiment or "").strip():
+        return False, "实验验证法不可为空（裁定须有实验，裁而无证判红）"
+    reg = _reg_load(root)
+    entries = reg.get("entries") or []
+    for e in entries:
+        if (e.get("system"), e.get("sub")) == (system, sub):
+            e.update({"hypothesis": hypothesis, "experiment": experiment,
+                      "state": "pending", "evidence": "", "at": _now()})
+            _reg_save(root, reg)
+            return True, "updated %s/%s → pending" % (system, sub)
+    entries.append({"system": system, "sub": sub, "hypothesis": hypothesis,
+                    "experiment": experiment, "state": "pending", "evidence": "", "at": _now()})
+    reg["entries"] = entries
+    _reg_save(root, reg)
+    return True, "added %s/%s → pending" % (system, sub)
+
+
+def adjudicate(root, system, sub, state, evidence):
+    """G3 裁定：verified/falsified 须 evidence＋experiment 非空（不预支、裁而有证）。"""
+    if state not in ("verified", "falsified"):
+        return False, "state 只认 verified/falsified"
+    if not (evidence or "").strip():
+        return False, "裁定须附 evidence（不预支）"
+    reg = _reg_load(root)
+    for e in reg.get("entries") or []:
+        if (e.get("system"), e.get("sub")) == (system, sub):
+            if not (e.get("experiment") or "").strip():
+                return False, "裁定须实验验证法非空（先补 experiment）"
+            e.update({"state": state, "evidence": evidence, "at": _now()})
+            _reg_save(root, reg)
+            return True, "%s/%s → %s" % (system, sub, state)
+    return False, "%s/%s 未登记（先 --add）" % (system, sub)
+
+
+def selftest():
+    ok, rows = True, []
+
+    def rep(cond, msg):
+        nonlocal ok
+        ok = ok and bool(cond)
+        rows.append((msg, bool(cond)))
+
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "archive" / "governance").mkdir(parents=True, exist_ok=True)
+        absd = {"systems": [{"name": "K", "claims": [
+            {"sub": "c1", "bearing": True}, {"sub": "c2", "bearing": True},
+            {"sub": "c3", "bearing": False}]}]}
+        (root / ABS_REL).write_text(json.dumps(absd), encoding="utf-8")
+        # 正例：登记＋裁定 c1 verified（带实验）
+        okk, _ = add(root, "K", "c1", "若承重则实践 X 应成立", "specimen:gv-c1")
+        rep(okk, "正例 --add 成功")
+        okk, _ = adjudicate(root, "K", "c1", "verified", "specimen gv-c1 实跑通过")
+        rep(okk, "正例 --verify 成功")
+        plan = build(root)
+        rep(plan["coverage"]["verified"] == 1, "正例 verified=1")
+        rep(plan["coverage"]["missing"] == 1, "正例 missing=1（c2）")
+        e, w = validate(plan)
+        rep(not e, "正例 0 error（c1 裁而有证）")
+        rep(any("生长验证缺" in x for x in w), "负例 缺登报 WARN")
+        # 负例：裁而无证（state=verified 但 experiment 空）→ ERROR
+        reg = _reg_load(root)
+        reg["entries"].append({"system": "K", "sub": "c2", "hypothesis": "H", "experiment": "",
+                               "state": "verified", "evidence": "e", "at": _now()})
+        _reg_save(root, reg)
+        e2, _ = validate(build(root))
+        rep(any("裁而无证" in x for x in e2), "负例 裁而无证判 ERROR")
+        # 负例：不可证伪假设（--add 空 hypothesis）拒收
+        okk, _ = add(root, "K", "c9", "", "exp")
+        rep(not okk, "负例 不可证伪假设拒收")
+        # 负例：孤儿（登记了但承重清单无）
+        reg = _reg_load(root)
+        reg["entries"].append({"system": "K", "sub": "ghost", "hypothesis": "H", "experiment": "e",
+                               "state": "pending", "evidence": "", "at": _now()})
+        _reg_save(root, reg)
+        _, w3 = validate(build(root))
+        rep(any("孤儿" in x for x in w3), "负例 孤儿记录被抓")
+    return ok, rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=str(DEFAULT_ROOT))
+    ap.add_argument("--add", nargs=2, metavar=("SYSTEM", "SUB"))
+    ap.add_argument("--hypothesis", default="")
+    ap.add_argument("--experiment", default="")
+    ap.add_argument("--verify", nargs=2, metavar=("SYSTEM", "SUB"))
+    ap.add_argument("--falsify", nargs=2, metavar=("SYSTEM", "SUB"))
+    ap.add_argument("--evidence", default="")
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        ok, rows = selftest()
+        for m, c in rows:
+            print(("PASS" if c else "FAIL"), m)
+        print("selftest %s" % ("PASS" if ok else "FAIL"))
+        return 0 if ok else 1
+    if a.add:
+        okk, msg = add(a.root, a.add[0], a.add[1], a.hypothesis, a.experiment)
+        print(msg)
+        return 0 if okk else 1
+    if a.verify:
+        okk, msg = adjudicate(a.root, a.verify[0], a.verify[1], "verified", a.evidence)
+        print(msg)
+        return 0 if okk else 1
+    if a.falsify:
+        okk, msg = adjudicate(a.root, a.falsify[0], a.falsify[1], "falsified", a.evidence)
+        print(msg)
+        return 0 if okk else 1
+    if a.check:
+        e, w, r = check(a.root)
+        print(json.dumps({"errors": e, "warnings": w, "rows": r}, ensure_ascii=False, indent=1))
+        return 1 if e else 0
+    d = build(a.root)
+    if a.write:
+        p = _eng(a.root, VIEW_REL)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if a.json:
+        print(json.dumps(d, ensure_ascii=False, indent=1))
+    else:
+        e, w = validate(d)
+        cov = d["coverage"]
+        print("生长验证：承重 %d / verified %d / 待裁 %d / 证伪 %d / 缺登 %d / 孤儿 %d；err=%d warn=%d"
+              % (d["bearing_total"], cov["verified"], cov["pending"], cov["falsified"],
+                 cov["missing"], cov["orphan"], len(e), len(w)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

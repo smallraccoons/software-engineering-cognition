@@ -2,8 +2,8 @@
  "schema": 1,
  "role": "derived",
  "why": "AST 算子语义签名对账：实现体是否承载声称关系（可复算，不猜分类）",
- "n": 153,
- "n_found": 153,
+ "n": 154,
+ "n_found": 154,
  "n_anomaly": 23,
  "anomaly": [
   {
@@ -5027,12 +5027,39 @@
    },
    "rel_sig": 1,
    "ok": true
+  },
+  {
+   "name": "check_growth_verification",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
   }
  ],
  "stats": {
-  "found": 153,
+  "found": 154,
   "anomaly": 23,
-  "total": 153
+  "total": 154
  },
- "src_hash": "b157ab41f5572161"
+ "src_hash": "7af976044a97c592"
 }

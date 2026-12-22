@@ -297,11 +297,12 @@
    408,
    410,
    411,
-   412
+   412,
+   413
   ],
-  "total_rounds": 219,
+  "total_rounds": 220,
   "first": 1,
-  "last": 412,
+  "last": 413,
   "heading_rounds": [
    11,
    12,
@@ -1023,9 +1024,10 @@
    278,
    410,
    411,
-   412
+   412,
+   413
   ],
-  "n_entry_without_heading": 55,
+  "n_entry_without_heading": 56,
   "by_round": {
    "1": {
     "kinds": {
@@ -3395,11 +3397,18 @@
     },
     "n": 1,
     "carriers": []
+   },
+   "413": {
+    "kinds": {
+     "N": 1
+    },
+    "n": 1,
+    "carriers": []
    }
   }
  },
  "round_attestation": {
-  "L1": 325,
+  "L1": 326,
   "L2": 61,
   "L0": 26,
   "L2_map": {
@@ -3662,7 +3671,7 @@
    404,
    409
   ],
-  "total": 412,
+  "total": 413,
   "attest_rate": 0.937
  },
  "depth": {
@@ -3672,7 +3681,7 @@
     "name": "覆盖",
     "question": "一轮改的判据/矛盾/轮次，是否在账本里**齐**（有 born_from / 归因 / 守卫）？",
     "reading": "criteria 覆盖率 / 矛盾守卫率",
-    "value": 0.81,
+    "value": 0.812,
     "min": 0.5,
     "ok": true,
     "short": false
@@ -3682,7 +3691,7 @@
     "name": "复用",
     "question": "上轮产物被**下轮消费**没有（不是只写没人看）？",
     "reading": "n_reuse_edges / n_consumers",
-    "value": 0.386,
+    "value": 0.383,
     "min": 0.3,
     "ok": true,
     "short": false
@@ -3712,7 +3721,7 @@
     "name": "自检",
     "question": "判据有没有**判别力自证**（负例被真抓）？",
     "reading": "n_criteria_with_neg_example / n_criteria",
-    "value": 0.876,
+    "value": 0.877,
     "min": 0.5,
     "ok": true,
     "short": false
@@ -3722,7 +3731,7 @@
     "name": "门禁卫生",
     "question": "门禁自己是不是被守夜点压住（err 里有几个是存量守夜点 vs 本轮引入）？",
     "reading": "1 - (n_err - n_sleep_err)/max(1, n_err+1)；≈ 1 好",
-    "value": 0.533,
+    "value": 0.667,
     "min": 0.9,
     "ok": false,
     "short": true
@@ -3739,25 +3748,25 @@
    }
   ],
   "readings": {
-   "coverage": 0.81,
-   "reuse": 0.386,
+   "coverage": 0.812,
+   "reuse": 0.383,
    "reflow": 0.755,
    "evidence": 1.0,
-   "selftest": 0.876,
-   "hygiene": 0.533,
+   "selftest": 0.877,
+   "hygiene": 0.667,
    "closure": 0.933
   },
-  "n_crit": 153,
-  "n_born": 124,
+  "n_crit": 154,
+  "n_born": 125,
   "n_consumes": 59,
   "n_reflow": 213,
-  "n_neg": 134,
+  "n_neg": 135,
   "shallow": [
    "hygiene"
   ],
-  "n_gate_err": 14,
-  "n_gate_sleep_err": 7,
-  "n_gate_new_err": 7,
+  "n_gate_err": 5,
+  "n_gate_sleep_err": 3,
+  "n_gate_new_err": 2,
   "n_closure_den": 15,
   "n_closure_closed": 14,
   "closure_missing": [
@@ -3832,7 +3841,7 @@
    {
     "kind": "inherit",
     "object": "reuse",
-    "claim": "复用 读数 0.39 应保持 ≥0.30",
+    "claim": "复用 读数 0.38 应保持 ≥0.30",
     "falsifier": "下段该维读数 < 0.30（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
@@ -3867,7 +3876,7 @@
    {
     "kind": "revisit",
     "object": "hygiene",
-    "claim": "门禁卫生 读数 0.53 低于阈值 0.90",
+    "claim": "门禁卫生 读数 0.67 低于阈值 0.90",
     "falsifier": "下一轮读数仍 < 0.90（浅未修）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
@@ -3944,6 +3953,6 @@
   }
  ],
  "evidence_level": "E2",
- "src_hash": "ea5d06b1b07bdc66",
- "at": "2026-12-22 19:12:09"
+ "src_hash": "ea4d8c0cf8119da5",
+ "at": "2026-12-22 19:49:38"
 }

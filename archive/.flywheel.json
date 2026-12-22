@@ -364,10 +364,12 @@
    },
    "born": 0,
    "touched": [
-    "check_cognitive_preflight"
+    "check_cognitive_preflight",
+    "check_growth_verification"
    ],
    "deposit_evidence": [
-    "check_cognitive_preflight"
+    "check_cognitive_preflight",
+    "check_growth_verification"
    ],
    "pending": "reenter",
    "n_stages": 4,
@@ -379,18 +381,18 @@
  "turn_rate": null,
  "turn_rate_basis": "insufficient_criteria_active_rounds(2<3)",
  "n_active_rounds": 2,
- "reuse_gain": 0.824,
+ "reuse_gain": 0.825,
  "reuse_basis": "existing_criteria_fallback(no new born in window)",
- "net_force": 0.824,
+ "net_force": 0.825,
  "n_born_win": 0,
- "n_reuse": 126,
- "n_criteria": 153,
- "n_gate_called": 126,
+ "n_reuse": 127,
+ "n_criteria": 154,
+ "n_gate_called": 127,
  "institution": {
   "n_mech_families": 20,
-  "n_mechanism_members": 120,
-  "n_criteria_covered": 120,
-  "mech_cover_rate": 0.784,
+  "n_mechanism_members": 121,
+  "n_criteria_covered": 121,
+  "mech_cover_rate": 0.786,
   "n_rulings": 24,
   "n_rulings_active": 24
  },
@@ -557,6 +559,6 @@
   "turn_rate": true,
   "reuse_gain": true
  },
- "src_hash": "f3aefba421be570b",
- "at": "2026-12-22 19:12:05"
+ "src_hash": "422abe1e80aec3da",
+ "at": "2026-12-22 19:49:34"
 }

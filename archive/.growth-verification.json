@@ -1,0 +1,162 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "R413 生长验证契约：承重吸收×可证伪生长假设×实验验证→追踪 verified/falsified（物理学假设→实验）",
+ "protocol": {
+  "sop": [
+   {
+    "step": "G1",
+    "name": "declare",
+    "meaning": "为承重吸收登记可证伪生长假设＋实验验证法（--add）"
+   },
+   {
+    "step": "G2",
+    "name": "experiment",
+    "meaning": "实跑实验（specimens --run／实践测量）取读数"
+   },
+   {
+    "step": "G3",
+    "name": "adjudicate",
+    "meaning": "按读数裁 verified/falsified 附 evidence（--verify/--falsify）"
+   },
+   {
+    "step": "G4",
+    "name": "reconcile",
+    "meaning": "门禁对账：missing/pending/falsified/orphan/broken"
+   },
+   {
+    "step": "G5",
+    "name": "reflow",
+    "meaning": "falsified→回流吸收审计复审；verified→L5 闭环证据"
+   },
+   {
+    "step": "G6",
+    "name": "selfproof",
+    "meaning": "负例须被抓（裁而无证／孤儿／不可证伪假设判红）"
+   }
+  ],
+  "states": [
+   "pending",
+   "verified",
+   "falsified"
+  ],
+  "boundary": "只对账登记与裁定，不替人裁假设语义真伪；missing/pending/falsified 报 WARN 不报 ERROR"
+ },
+ "bearing_total": 21,
+ "coverage": {
+  "verified": 4,
+  "pending": 0,
+  "falsified": 0,
+  "missing": 17,
+  "orphan": 0
+ },
+ "verified": [
+  {
+   "system": "retrieval_grounded_fca",
+   "sub": "counterexample_required",
+   "state": "verified",
+   "hypothesis": "若反例强制真承重，则无 falsifier 的认知必须在入库时被拒，bootstrap 入库门须抓得住「不可证伪」负例",
+   "experiment": "python scripts/cognitive_bootstrap.py --selftest（空更正块/不可证伪负例判红）",
+   "evidence": "R413 实测：cognitive_bootstrap --selftest 全 PASS（负例判红），RC=0"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "feedback_loop",
+   "state": "verified",
+   "hypothesis": "若反馈回路真承重，则执行结果须回流对账视图：知行对账须抓得住「说了没做/做了没说」负例，否则反馈段断链",
+   "experiment": "python scripts/say_do_alignment.py --selftest（负例须被抓＝回路在流）",
+   "evidence": "R413 实测：say_do_alignment --selftest 全 PASS（S5 负例判别力在内），RC=0"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "control_loop_closure",
+   "state": "verified",
+   "hypothesis": "若控制回路闭合真承重，则观测/比较/控制/反馈/射程/增益六段缺任一承载判据时透镜须报 gap，断链不得静默通过",
+   "experiment": "python scripts/control_loop_lens.py --selftest（缺要素负例判红）",
+   "evidence": "R413 实测：control_loop_lens --selftest 全 PASS（缺要素负例判红），RC=0"
+  },
+  {
+   "system": "software_architecture",
+   "sub": "single_source_of_truth",
+   "state": "verified",
+   "hypothesis": "若单一真值真承重，则平行第二真值源（派生件漏登记）必须被对账抓出，自指漂移不得进判据哈希",
+   "experiment": "python scripts/verdict.py --selftest（自产件漏登记须被抓）",
+   "evidence": "R413 实测：verdict --selftest 16 断言 0 失败，RC=0"
+  }
+ ],
+ "pending": [],
+ "falsified": [],
+ "missing": [
+  {
+   "system": "conceptual_bootstrapping",
+   "sub": "cache_and_reuse"
+  },
+  {
+   "system": "conceptual_bootstrapping",
+   "sub": "curriculum_order"
+  },
+  {
+   "system": "conceptual_bootstrapping",
+   "sub": "garden_pathing"
+  },
+  {
+   "system": "conceptual_bootstrapping",
+   "sub": "reprocessing"
+  },
+  {
+   "system": "assembly_theory",
+   "sub": "assembly_index"
+  },
+  {
+   "system": "chain_structured_knowledge",
+   "sub": "prerequisite_graph"
+  },
+  {
+   "system": "chain_structured_knowledge",
+   "sub": "concrete_to_abstract"
+  },
+  {
+   "system": "protocol_decoupling_lsp_mcp",
+   "sub": "protocol_decoupling"
+  },
+  {
+   "system": "protocol_decoupling_lsp_mcp",
+   "sub": "domain_overlap_arbitration"
+  },
+  {
+   "system": "adversarial_review",
+   "sub": "critique_evidence_binding"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "loop_stability"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "fault_tolerance"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "observability"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "controllability"
+  },
+  {
+   "system": "software_architecture",
+   "sub": "separation_of_concerns"
+  },
+  {
+   "system": "software_architecture",
+   "sub": "module_cohesion"
+  },
+  {
+   "system": "software_architecture",
+   "sub": "dependency_direction"
+  }
+ ],
+ "orphan": [],
+ "broken": [],
+ "src_hash": "456d5e138f365b05"
+}

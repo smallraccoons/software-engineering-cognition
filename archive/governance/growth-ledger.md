@@ -5990,3 +5990,9 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - falsifier: 若后续复核证明某增量「真承重＋可靠机检＋非冗余」（如残余开环标记出现新可机检载体），或既有覆盖判断（43/31/41/R359/57）被证系统性失实（所引载体不存在或语义漂移），则本「不落L3」结论被证伪。
 - reverse_target: references/118-R411-实践抽象控制论收束体系对照映射.md
 - reflow_to: references/118§六（判别复核固化为可检索认知源；L3晋升仍留deep_absorption安全网，不在本轮回流机制层）
+
+**N-358（R413·生长验证契约）** 用户指令「元层吸收带着到实践吸收，物理学式做出假设、实验验证」落地：承重吸收接显式生长验证契约——scripts/growth_verification.py（G1–G6 SOP：登记可证伪生长假设＋实验验证法→实跑实验→按读数裁 verified/falsified 附 evidence→门禁对账→falsified 回流复审）。承重清单单一源＝absorption_audit（21 条承重子机理，不另立吸收真值）；注册表＝archive/governance/growth-verification.json（CLI 写）；派生视图＝archive/.growth-verification.json（已登记 verdict.SELF_OUTPUTS＋stores role=derived，防 specimens impl_hash 互踩）。门禁体检位 GV（check_growth_verification）：裁而无证/视图陈旧判 ERROR；缺登/待裁/证伪/孤儿报 WARN（生长性维度，不冒充全覆盖）；selftest 9/9 负例判别（裁而无证/不可证伪假设/孤儿全被抓）。种子 4 条 verified 皆实跑实验取得读数（feedback_loop／control_loop_closure／counterexample_required／single_source_of_truth，证据＝各自 --selftest 实测全 PASS RC=0），余 17 条缺登＝诚实生长缺口。L5 回流从「锚点式事后补证」升级为「假设→实验→终态追踪」；execute-all 新增 growth_verification_refresh 动作（after absorption_audit_refresh）。证据级E2（机制落地＋自证通过＋4 实验实跑）。
+- borrowed_from: N-357
+- falsifier: 若生长验证 selftest 负例（裁而无证/孤儿/不可证伪假设）不再被抓，或生长验证视图漏出 SELF_OUTPUTS 致 specimens 每轮互踩失配，或 4 条 verified 复测实验转 FAIL（机制判别力退化），则本契约的承重判断被证伪。
+- reverse_target: scripts/growth_verification.py, scripts/cognition_gate.py#check_growth_verification
+- reflow_to: archive/.growth-verification.json（execute-all growth_verification_refresh 每轮刷新；falsified 条目回流 absorption_audit 复审承重主张深度）
