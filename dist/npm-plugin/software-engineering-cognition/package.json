@@ -1,6 +1,6 @@
 {
   "name": "@coco_water/dsh-plugin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "软件工程认知：工程产物闭环审计与多智能体协作纠偏，作为 DeepSeek Harness plugin 暴露 11 个 MCP 工具",
   "type": "module",
   "license": "MIT",
@@ -18,7 +18,7 @@
     "./bridge": "./src/bridge.js"
   },
   "bin": {
-    "sec-mcp": "./scripts/mcp-bridge-cli.mjs"
+    "sec-mcp": "scripts/mcp-bridge-cli.mjs"
   },
   "files": [
     "src",
