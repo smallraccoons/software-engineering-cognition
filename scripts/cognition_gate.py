@@ -2575,7 +2575,10 @@ def check_capacity_governance(root):
     #   动态（rounds_left <= 1 但 headroom 达标）＝趋势预警，只报 WARN，
     #   因为此刻正确处置是「本轮净减」，不是再找迁移出口。
     def _static_short(v):
-        return float(v.get("headroom_pct") or 0) < float(v.get("target") or 0)
+        # R410 收束裁决：键名对齐 target_pct——原误读 v["target"]（该键不存在，恒 None→0），
+        # 使「静态告急」判据退化为 headroom_pct<0（仅已越线为真），漏报 headroom∈[0,target_pct)
+        # 的 CRIT 段（被误放行为「趋势预警」）。同文件 2596/2612 行口径皆 target_pct，唯此处失配。
+        return float(v.get("headroom_pct") or 0) < float(v.get("target_pct") or 0)
 
     # B 报而不动
     for name, v in after.items():

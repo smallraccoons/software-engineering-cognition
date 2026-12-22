@@ -14492,6 +14492,30 @@
    "reflow_to": "",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "N-356",
+   "kind": "N",
+   "round": 411,
+   "claim": "**N-356（R411·实践抽象控制论收束体系辩证吸收对照映射）** 用户裁决「认知留痕收口（L1–2）」落地：外部理论文档《实践—抽象—控制论收束体系》与插件体系辩证对照——立场同构确认（残余开环↔31边界+声称≠实际、检验接口↔R410取证律+43证据级、数量谬误↔R359+57、层级塌缩↔41角色塌缩、L0–L",
+   "effective": true,
+   "borrowed_from": [
+    "C-160"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若后续对照审计发现本映射「同构」判断系统性失实（所引插件载体不存在或语义已漂移），或所登记增量被证明已被插件既有判据覆盖（冗余登记），则本吸收的价值判断不成立。",
+   "reverse_target": [
+    "references/68-吸收深度分级与审计.md"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "references/68-吸收深度分级与审计.md",
+     "exists": true
+    }
+   ],
+   "reflow_to": "references/118-R411-实践抽象控制论收束体系对照映射.md（对照映射固化为可检索认知源；增量判据化属L3+待用户裁决，不在本轮回流机制层）",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -15766,7 +15790,15 @@
    "domain_coverage": 0,
    "abstract_ratio": 0.333,
    "bad_ref": 0
+  },
+  {
+   "round": 411,
+   "items": 1,
+   "assembly_depth": 1,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
   }
  ],
- "src_hash": "ef06d8190950df22"
+ "src_hash": "430cb308797d8a72"
 }

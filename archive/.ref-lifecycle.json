@@ -2,13 +2,13 @@
  "schema": 1,
  "role": "derived",
  "why": "R390/R391 reference生命周期：准入登记/使用证据/复审到期/冷存归属/自动再晋升/自动退役(可恢复)；append-only ledger复算",
- "at": "2026-12-22 09:48:23",
+ "at": "2026-12-22 17:08:02",
  "round": "R408",
- "src_hash": "684a347c109985d6",
+ "src_hash": "a12504311cb0b775",
  "bad_lines": [],
  "summary": {
-  "docs": 98,
-  "registered": 98,
+  "docs": 99,
+  "registered": 99,
   "retired_cold": 5,
   "promoted_blocks": 2,
   "pending_promotions": 0,
@@ -16,9 +16,9 @@
   "kinds": {
    "pointer_doc": 34,
    "round_report": 16,
-   "theory": 48
+   "theory": 49
   },
-  "warm_bytes": 403209,
+  "warm_bytes": 407707,
   "cold_files": 193,
   "cold_bytes": 270831,
   "orphan_cold": 0,
@@ -298,6 +298,21 @@
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "118-R411-实践抽象控制论收束体系对照映射.md",
+   "bytes": 4498,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R412",
+   "last_reviewed": "",
+   "last_verdict": "",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-22"
   },
   {
    "doc": "25-append-only与认知计划机制.md",

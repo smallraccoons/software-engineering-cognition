@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-22 14:29:07",
+ "at": "2026-12-22 17:22:39",
  "version": "R410",
- "src_hash": "f47a6c38f3ad5824",
+ "src_hash": "57d48e823c5f9527",
  "patterns": [
   "lifecycle-v1",
   "night-watchman",
@@ -41,8 +41,8 @@
    "gate_row": "RL/REF-USE",
    "owner": "assistant",
    "night_watchman": true,
-   "objects": 98,
-   "registered": 98,
+   "objects": 99,
+   "registered": 99,
    "review_due": 0,
    "cases": "promote=2,retire=5,access=1",
    "evidence": {
@@ -141,10 +141,10 @@
    "gate_row": "CL",
    "owner": "assistant",
    "night_watchman": false,
-   "objects": 1225,
-   "registered": 1225,
+   "objects": 1226,
+   "registered": 1226,
    "review_due": 0,
-   "cases": "reviewed=1225",
+   "cases": "reviewed=1226",
    "evidence": {
     "registered": true,
     "gate": true,

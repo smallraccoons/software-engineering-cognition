@@ -396,9 +396,13 @@
   }
  ],
  "attention": {
-  "n_gaps": 0,
-  "by_mode": {},
-  "by_bucket": {},
+  "n_gaps": 1,
+  "by_mode": {
+   "炼": 1
+  },
+  "by_bucket": {
+   "support": 1
+  },
   "wip": {
    "limits": {
     "断": 2,
@@ -421,7 +425,17 @@
    "monitoring_past_due": [],
    "note": "R379：断=待决定案卷 + 已决/已复盘但复看到期仍未复盘者（防止已决僵尸漏算）；探=在制探索；support=在制支撑/维护项（若方向设了上限）；支持桶在制超限同样触发WIP超限。工作项计数不是工时"
   },
-  "queue": [],
+  "queue": [
+   {
+    "mode": "炼",
+    "bucket": "support",
+    "priority": "p1",
+    "owner": "assistant",
+    "due": "2027-03-31",
+    "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +3",
+    "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单"
+   }
+  ],
   "actual": {
    "unit": "work_item",
    "n_entries": 46,
@@ -970,7 +984,7 @@
  "telemetry_hash": "03f2368ed3402abd",
  "schema": 1,
  "role": "derived",
- "generated_at": "2026-12-22T07:10:29+00:00",
- "src_hash": "9afe472e9629d61b",
+ "generated_at": "2026-12-22T09:27:31+00:00",
+ "src_hash": "783b6c5310830576",
  "note": "总情简报是方向/案卷/成长队列的只读投影，不是新真相源；不用于替代证据或确定性门禁。"
 }
