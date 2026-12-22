@@ -44,6 +44,18 @@ ENG = _ENGINE_ROOT
 # 连 --selftest 都因读不到 ENG/archive/governance/spiral-authorization.json 而崩。
 # 判例：hook_adapter/harvest/gap_probe 早已走 paths.state_root，此处补齐 straggler。
 STATE, STATE_BASIS = _state_root(ENG)
+# R384：ENG/STATE 同源时，子进程必须从**状态根**执行。
+# 此前 _run_py 一律从 ENG 载入脚本与模块；安装点 C: 下 ENG 版 cognition_gate /
+# cognition_topology 用自身 ENG 找 STATE 资产，产出 7 条假 ERR 与 selftest 15/21
+# （同源执行实测降到 2 条真实 ERR、22/22）。这不是改写 ENGINE_ROOT——引擎根仍由
+# 脚本位置推断；这是选择与回执状态同源的引擎实例。源仓不可达时回落 ENG，可回退。
+def _exec_root():
+    if STATE_BASIS == "receipt" and (STATE / "scripts" / "cognition_gate.py").is_file():
+        return STATE
+    return ENG
+
+
+EXEC = _exec_root()
 AUTH = STATE / "archive" / "governance" / "spiral-authorization.json"
 VERDICT = STATE / "archive" / ".gate-verdict.json"
 REPORT = STATE / "archive" / "governance" / "spiral-last-run.json"
@@ -155,13 +167,13 @@ def warn_set_diff(cur, prev):
 
 def _run_py(script, *args, limit=3000):
     """limit 必须覆盖结构化输出：截断 JSON 会让摘要静默变 None（R230 实跑抓出）。"""
-    # 动态目标运行时守卫：禁止 subprocess 指向引擎 scripts/ 之外的任何东西
-    target = (ENG / script).resolve()
-    if ENG.resolve() not in target.parents or not target.is_file():
-        return {"script": script, "rc": 126, "out": "", "err": "非引擎脚本目标，拒绝执行"}
+    # 动态目标运行时守卫：禁止 subprocess 指向执行根 scripts/ 之外的任何东西
+    target = (EXEC / script).resolve()
+    if EXEC.resolve() not in target.parents or not target.is_file():
+        return {"script": script, "rc": 126, "out": "", "err": "非执行根脚本目标，拒绝执行"}
     try:
-        r = subprocess.run([sys.executable, str(ENG / script), *args],
-                           cwd=str(ENG), capture_output=True, text=True,
+        r = subprocess.run([sys.executable, str(EXEC / script), *args],
+                           cwd=str(EXEC), capture_output=True, text=True,
                            encoding="utf-8", errors="replace", timeout=600)
         return {"script": script, "rc": r.returncode,
                 "out": (r.stdout or "")[-limit:], "err": (r.stderr or "")[-1200:]}
@@ -547,6 +559,12 @@ def _selftest():
         rep(all(any(x["id"] == s["id"] for x in _allc) for s in _strong)
             if _strong else True,
             "S22 强语义边RV-T1接入候选", "strong=%d" % len(_strong))
+    # S23（R384 执行根判例）：有可达回执时所有子进程必须与状态同源；否则回落 ENG。
+    # 负例判别力由 STATE_BASIS != receipt 时 EXEC==ENG 保证（不恒等于 STATE）。
+    rep(bool(targets) and all((EXEC / x).exists() for x in targets)
+        and (STATE_BASIS != "receipt" or EXEC == STATE),
+        "S23 执行根与状态同源（安装点不读 ENG 版模块）",
+        "basis=%s exec=%s" % (STATE_BASIS, EXEC))
     print("selftest %d/%d" % (sum(checks), len(checks)))
     return 0 if all(checks) else 1
 

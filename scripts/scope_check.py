@@ -628,6 +628,13 @@ def check(root, emit=False):
             continue
         if role in ("required", "sample"):
             if basis == "param" and not src:
+                # R371（用户批准推荐A）：纯谓词由调用方提供全集，是可声明的 caller-scope 契约，
+                # 不是缺陷。必须在 criteria-index.universe 显式声明 scope_contract 才认；未声明仍 WARN。
+                _cv = (decl.get(name) or {})
+                _uv = _cv.get("universe") or {}
+                if _uv.get("scope_contract") == "caller_supplied_universe":
+                    put(name, role, basis, "OK")
+                    continue
                 put(name, role, basis, "WARN",
                     "作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）", "R4")
                 continue

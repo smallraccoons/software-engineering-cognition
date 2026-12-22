@@ -33,11 +33,10 @@ HARD = 2000
 # 最常引用的是 1000 行不方便）→ 不得离谱。分类保留，但类阈值 = 业界线 ×1.5（判据库）/ 同线（脚本）。
 #   script   1000 / 2000（界内通用）
 #   criteria 1500 / 3000（判据库：一条规则一函数的密集型，1.5×；硬线=软线×2）
-#   doc      2000 / 4000（文档非代码，无硬线；仅软线观测，有 references 预算判据管）
+#   doc      2000 / 无硬线（文档非代码，仅软线观测；有 references 预算判据管；R372 已删被否定的 HARD_DOC）
 SOFT_CRIT = 1500
 HARD_CRIT = 3000
 SOFT_DOC = 2000
-HARD_DOC = 4000
 
 
 def _j(p):
@@ -84,7 +83,7 @@ def _limits(kind):
     if kind == "criteria":
         return SOFT_CRIT, HARD_CRIT
     if kind == "doc":
-        return SOFT_DOC, HARD_DOC
+        return SOFT_DOC, None
     return SOFT, HARD
 
 
@@ -98,10 +97,11 @@ def scan(root=None):
         kind = _kind(root, f)
         soft, hard = _limits(kind)
         if n > soft:
+            is_hard = hard is not None and n > hard
             out.append({"file": rel, "lines": n, "kind": kind,
-                        "level": "hard" if n > hard else "soft",
+                        "level": "hard" if is_hard else "soft",
                         "waived": rel in w})
-            if n > hard and rel not in w:
+            if is_hard and rel not in w:
                 over.append(rel)
     # 白名单「有进有出」：行数回落到软线内 → 自动转正（从白名单移除）
     graduated = []
@@ -169,6 +169,42 @@ def write(root=None, waivers=None):
     return w
 
 
+def ratchet(root=None, rel=None, evidence=None, at="R372", before_lines=None):
+    """R372 实际拆分后的登记基线下降（只准降不准升）：写 history 留痕。
+
+    不能拿它把增长洗成 delta=0：拆分后行数须严格小于真实拆前行数，且 evidence 非空。
+    旧登记基线可能已陈旧（低于实际拆前值），此时调用方须给出实测 before_lines；
+    但不得低于原登记（那会先洗增长）；两者都留 history，新基线只落到实拆后实测。
+    """
+    root = Path(root or DEFAULT_ROOT)
+    d = _j(root / WAIVERS)
+    w = d.get("waivers") or {}
+    if rel not in w:
+        return False, "不在白名单：%s" % rel
+    p = root / rel
+    if not p.is_file():
+        return False, "文件不存在：%s" % rel
+    new, old = _lines(p), w[rel].get("lines")
+    if not isinstance(old, int) or not old:
+        return False, "旧基线缺失：%s" % rel
+    actual_before = old if before_lines is None else before_lines
+    if not isinstance(actual_before, int) or actual_before < old:
+        return False, "实测拆前行数 %r 不得低于已登记基线 %d（先洗增长无效）" % (actual_before, old)
+    if new >= actual_before:
+        return False, "仅实际拆减才能降基线（现行 %d 未低于拆前实测 %d）" % (new, actual_before)
+    if not str(evidence or "").strip():
+        return False, "下调基线须说明真实拆分证据"
+    e = dict(w[rel])
+    e.setdefault("history", []).append({"at": at, "registered_before": old,
+                                          "from_lines": actual_before, "to_lines": new,
+                                          "removed": actual_before - new, "evidence": evidence})
+    e["lines"] = new
+    w[rel] = e
+    d["waivers"] = w
+    (root / WAIVERS).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return True, "%s 基线 %d→%d（实测拆前 %d，净减 %d 行）" % (rel, old, new, actual_before, actual_before - new)
+
+
 def selftest():
     ok = True
     try:
@@ -183,6 +219,20 @@ def selftest():
         (tmp / "scripts" / "big.py").write_text("\n", encoding="utf-8")
         e2, w2, r2 = check(tmp)
         ok = ok and len(e2) == 0
+        # R372：只准实际拆减后降基线；增长不得洗白。
+        (tmp / "archive" / ".scale-waivers.json").write_text(json.dumps({"waivers": {"scripts/big.py": {"lines": 10, "owner": "a", "due": "2027-03-31", "split_plan": "x"}}}), encoding="utf-8")
+        (tmp / "scripts" / "big.py").write_text("\n" * 12, encoding="utf-8")
+        ok = ok and (ratchet(tmp, "scripts/big.py", "fake")[0] is False)
+        (tmp / "scripts" / "big.py").write_text("\n" * 5, encoding="utf-8")
+        ok = ok and (ratchet(tmp, "scripts/big.py", "")[0] is False)
+        ok = ok and (ratchet(tmp, "scripts/big.py", "extracted cohesive helper")[0] is True)
+        ent = json.loads((tmp / WAIVERS).read_text(encoding="utf-8"))["waivers"]["scripts/big.py"]
+        ok = ok and ent["lines"] == 5 and ent["history"][-1]["from_lines"] == 10
+        # doc 仅软线：超过2000无硬线判红（HARD_DOC 已撤）
+        d = tmp / "references"; d.mkdir()
+        (d / "big.md").write_text("\n" * 2500, encoding="utf-8")
+        e3, w3, r3 = check(tmp)
+        ok = ok and not any("big.md" in x for x in e3)
     except Exception:
         ok = False
     return ok, []

@@ -205,6 +205,68 @@ def judge_inv(state):
     return {"nu_iters": it, "invariant": sorted(inv), "errors": errs, "warns": warns}
 
 
+def _regular_step(q, symbol):
+    """正则安全性质 DFA：状态 0=未见评估门，1=已见评估门，2=坏前缀接受态。
+
+    字母表类别：evaluation（进入评估态）/ formal（进入 formal*）/ other。
+    接受态 2 = 已在经过评估之前看到 formal；进入 1 后其余输入保持已见。
+    """
+    if q == 2:
+        return 2
+    if q == 1:
+        return 1
+    if symbol == "evaluation":
+        return 1
+    if symbol == "formal":
+        return 2
+    return 0
+
+
+def _regular_symbol(state_name):
+    s = str(state_name or "")
+    if s.startswith("formal"):
+        return "formal"
+    if "evaluation" in s:
+        return "evaluation"
+    return "other"
+
+
+def judge_regular_path(state):
+    """J.Phi regular 的真实载体（R372）：FA 乘积图上检查「formal 之前必先 evaluation」。
+
+    这不是计数/safety 的换名：缺陷语言是受限的**有限前缀**（正则语言），由显式 DFA
+    接受坏前缀，再与迁移图做乘积可达性搜索；证据保存最短坏路径。检查对象是
+    state.json 的声明迁移图，不是散文。依赖 formal* 状态与 evaluation 评估态的现约。
+    """
+    trs = state.get("transitions") or []
+    succ, indeg = {}, set()
+    for t in trs:
+        a, b = t.get("from"), t.get("to")
+        succ.setdefault(a, []).append((b, t))
+        indeg.add(b)
+    starts = {t.get("from") for t in trs} - indeg or {"candidate"}
+    queue, seen, errors = [], set(), []
+    for s in sorted(starts):
+        q = _regular_step(0, _regular_symbol(s))
+        cfg = (s, q)
+        if cfg not in seen:
+            seen.add(cfg); queue.append((cfg, [s]))
+    while queue:
+        (u, q), path = queue.pop(0)
+        if q == 2:
+            errors.append("状态正则性质违例：路径 %s 在进入 evaluation 之前到达 formal（DFA 坏前缀接受）"
+                          % "→".join(path))
+            continue
+        for v, _t in succ.get(u, []):
+            q2 = _regular_step(q, _regular_symbol(v))
+            cfg = (v, q2)
+            if cfg not in seen:
+                seen.add(cfg); queue.append((cfg, path + [v]))
+    return {"regular_errors": errors, "configs_explored": len(seen),
+            "start": sorted(starts), "dfa_states": [0, 1, 2],
+            "accepting_bad_prefix": [2]}
+
+
 def judge_normalize_idem():
     """判据 M'（μ on N）：归一函子 N 的幂等 N∘N=N，按输入**类型**穷举而非抽样。
 
@@ -229,9 +291,10 @@ def run(root):
     r1 = judge_reach(state)
     r2 = judge_inv(state)
     r3 = judge_normalize_idem()
-    errs = r2["errors"] + r3["errors"]
+    r4 = judge_regular_path(state)
+    errs = r2["errors"] + r3["errors"] + r4["regular_errors"]
     warns = r1.get("warns", []) + r2.get("warns", [])
-    return {"mu": r1, "nu": r2, "idem": r3, "errors": errs, "warns": warns}
+    return {"mu": r1, "nu": r2, "idem": r3, "regular": r4, "errors": errs, "warns": warns}
 
 
 def selftest():
@@ -271,6 +334,20 @@ def selftest():
         {"from": "a", "to": "b", "judge": "MANUAL"},
     ], "objects": []}
     rep(len(judge_inv(both)["warns"]) == 1, "N2: 双边均 ACTIVE 须报一次")
+    # R372 regular 性质：DFA 坏前缀检查必须有判别力（正例不报，绕过评估报错）。
+    good_regular = {"transitions": [
+        {"from": "candidate", "to": "evaluation", "judge": "AUTO"},
+        {"from": "evaluation", "to": "formal_l1", "judge": "MANUAL"},
+    ]}
+    rep(not judge_regular_path(good_regular)["regular_errors"],
+        "REGULAR: 先 evaluation 后 formal 的正则不判违例")
+    bad_regular = {"transitions": [
+        {"from": "candidate", "to": "other", "judge": "AUTO"},
+        {"from": "other", "to": "formal_l1", "judge": "MANUAL"},
+    ]}
+    br = judge_regular_path(bad_regular)
+    rep(any("evaluation" in e and "formal" in e for e in br["regular_errors"]),
+        "REGULAR: 绕过 evaluation 到达 formal 的最短坏路径被抓")
     print("selftest %d/%d" % (sum(checks), len(checks)))
     return 0 if all(checks) else 1
 

@@ -102,6 +102,31 @@ def rollover(root=None, keep_last=KEEP_LAST, dry=False, now=None):
     return rollover_file(hot, cold_dir, keep_last=keep_last, now=now)
 
 
+def reconcile_self_output(receipts, done, out_rel, sha_fn, receipt_path):
+    """R372：执行器收尾自写输出后，仅校准 execute-all 自身 acl_refresh 的最终哈希。
+
+    `execute-all` 末尾 scan(write=True) 会把新回执计入自身输出，导致子进程回执里的
+    after 是写回执前的中间态。仅处理 rc=0 的 acl_refresh 其 OUT_REL 输出；其余动作
+    的哈希不匹配必须保留为陈旧证据，不能借此掩盖漏依赖。返回被修正的 receipt id。
+    """
+    fixed = []
+    for action, rc, rid in done:
+        if action != "acl_refresh" or rc != 0:
+            continue
+        for rec in reversed(receipts.get("receipts", [])):
+            if rec.get("id") == rid:
+                final_h = sha_fn(out_rel)
+                if (rec.get("after") or {}).get(out_rel) != final_h:
+                    rec.setdefault("after", {})[out_rel] = final_h
+                    rec["after_finalized_by"] = "execute-all post-scan (own output)"
+                    receipt_path = Path(receipt_path)
+                    receipt_path.write_text(json.dumps(receipts, ensure_ascii=False, indent=1) + "\n",
+                                            encoding="utf-8")
+                    fixed.append(rid)
+                break
+    return fixed
+
+
 def selftest():
     rows = []
 

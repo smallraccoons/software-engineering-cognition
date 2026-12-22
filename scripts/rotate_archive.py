@@ -31,6 +31,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -98,10 +99,46 @@ def split_doc(text):
     return text[:heads[0].start()], blocks
 
 
-def plan_doc(path, pol):
-    """知识卷的轮转计划；不满足触发条件返回 None（未越阈＝不是缺陷）。"""
+def _report_round(name):
+    """R381：轮次报告文件名自带 -R###（如 96-R376…）；正文节标题常为「1./2.」无 R 号。"""
+    m = re.search(r"-R(\d{3})(?!\d)", name)
+    return int(m.group(1)) if m else None
+
+
+def plan_doc(path, pol, current_round=None):
+    """知识卷的轮转计划；不满足触发条件返回 None（未越阈＝不是缺陷）。
+
+    R381：补齐“轮次报告”出口——文件名带 -R### 的旧报告整篇按轮次块迁出（保留当前轮与前一轮=keep_recent 窗口）。
+    旧实现只认标题带 R### 的节，导致 78–98 等轮次报告全被当理论锚点永久留在暖层（~130KB不得迁），
+    是 R379/R380 容量反复贴线的结构性原因。纯理论文档（文件名/标题均无轮次）仍永不迁出。
+    """
     text = path.read_text(encoding="utf-8")
     preamble, blocks = split_doc(text)
+    fn_round = _report_round(path.name)
+    keep_recent = int(pol.get("keep_recent", 2))
+    if fn_round is not None and current_round is not None:
+        cutoff = current_round - keep_recent + 1  # 保留当前轮与最近 keep_recent-1 轮
+        if fn_round >= cutoff:
+            return None  # 近窗口报告保持暖层可读
+        for b in blocks:
+            if b["round"] is None:
+                b["round"] = fn_round
+        rnd = [b for b in blocks if b["round"]]
+        if not rnd:
+            return None
+        total = len(text.encode("utf-8"))
+        rbytes = sum(len(b["text"].encode("utf-8")) for b in rnd)
+        share = rbytes * 100.0 / total if total else 0.0
+        keep_rounds = {b["round"] for b in rnd if b["round"] >= cutoff}
+        move = [b for b in rnd if b["round"] < cutoff]
+        if not move:
+            return None
+        return {"fname": path.name, "path": path, "text": text, "preamble": preamble,
+                "blocks": blocks, "keep_ids": keep_rounds,
+                "move": move, "anchor": [b for b in blocks if b not in move],
+                "kind": "doc", "round_share": round(share, 1), "keep": len(keep_rounds),
+                "rounds": sorted({b["round"] for b in rnd}), "mode": "round_report",
+                "report_round": fn_round, "cutoff": cutoff}
     rnd = [b for b in blocks if b["round"]]
     if not rnd:
         return None
@@ -220,10 +257,24 @@ def plan(root, keep):
                            "kind": "ledger"})
     # R169：知识卷。未越阈的卷不进计划（不是缺陷，是还没到该收束的时候）。
     pol = policy()
+    # R381：当前轮用于轮次报告窗口（当前轮+前一轮保留暖层；更旧报告才迁出）。
+    cur_round = None
+    try:
+        st = json.loads((root / "state.json").read_text(encoding="utf-8"))
+        mm = re.match(r"^R(\d+)$", str(st.get("round") or ""))
+        cur_round = int(mm.group(1)) if mm else None
+    except (OSError, ValueError):
+        cur_round = None
+    # R392：被pin/自动再晋升的文档免轮转（否则刚回热就被下一轮重新归档，再晋升形同虚设）。
+    try:
+        import ref_lifecycle as _rlc
+        pinned = _rlc.pinned_docs(root)
+    except Exception:
+        pinned = set()
     for p in sorted(refs.glob("*.md")):
-        if p.name in TARGETS:
+        if p.name in TARGETS or p.name in pinned:
             continue
-        pl = plan_doc(p, pol)
+        pl = plan_doc(p, pol, current_round=cur_round)
         if pl:
             result.append(pl)
     return result
@@ -459,22 +510,53 @@ def apply(plans, root, keep, skip_pre=False):
             cold.unlink()
         return 3
     print("R194 字节守恒通过：迁出 {} B == 冷存新增 {} B".format(moved_bytes, added))
+    # R380：轮转是源变更，派生消费者必须同步刷新再做迁移后门禁；否则成熟仓的
+    # DS/吸收审计/收束册/飞轮会因源前进必红→始终回滚，轮转执行器名存实亡（R379 实测两次回滚）。
+    # 走完整刷新链（active_cognition_loop --execute-all），而不是手挑几个脚本——
+    # 后者必然漏掉下游（R380 实测漏了 decision_closure/deep_absorption/say_do/growth）。
+    def _refresh_after_move(root_path):
+        script = HERE / "active_cognition_loop.py"
+        if not script.is_file():
+            return
+        try:
+            env = dict(os.environ, COGNITION_ROTATE_ACTIVE="1", PYTHONIOENCODING="utf-8")
+            rr = subprocess.run([sys.executable, str(script), "--root", str(root_path), "--execute-all"],
+                                cwd=str(root_path), capture_output=True, text=True, encoding="utf-8",
+                                errors="replace", timeout=900, env=env)
+            tail = ((rr.stdout or "") + (rr.stderr or "")).strip().splitlines()
+            print("迁移后派生刷新(execute-all) rc=%s %s" % (rr.returncode, (tail[-1] if tail else "")[:160]))
+            # DS 知识态分发不在 active_loop 动作表内；rotate 后必须重派生，否则原源哈希永久陈旧。
+            ad = HERE / "dsh_skill_adapter.py"
+            if ad.is_file():
+                ra = subprocess.run([sys.executable, str(ad)], cwd=str(root_path),
+                                    capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                    timeout=180, env=env)
+                atail = ((ra.stdout or "") + (ra.stderr or "")).strip().splitlines()
+                print("迁移后DS派生 rc=%s %s" % (ra.returncode, (atail[-1] if atail else "")[:140]))
+        except Exception as exc:  # noqa: BLE001
+            print("迁移后派生刷新不可执行：%s" % str(exc)[:120])
 
+    _refresh_after_move(root)
     code2, out2 = run_gate(root)
     if code2 is None:
         print("gate 复跑未能给出裁定（{}）——环境未给出证据，回滚并如实报边界。".format(out2))
         for fname, data in backups.items():
             (root / "references" / fname).write_bytes(data)
+        # R380：与 code2!=0 同一回滚契约——只删本次新建冷存，按快照恢复已有冷存/索引；原实现漏恢复 cold/index，失败会留下半迁移。
         for f in doc_created:
             try:
                 f.unlink()
             except OSError:
                 pass
-        for f in doc_created:
-            try:
-                f.unlink()
-            except OSError:
-                pass
+        if cold_backup is not None:
+            cold.write_bytes(cold_backup)
+        elif cold.exists():
+            cold.unlink()
+        if index_backup is not None:
+            index.write_bytes(index_backup)
+        elif index.exists():
+            index.unlink()
+        _refresh_after_move(root)  # 回滚后把派生消费者恢复到原源状态，避免半迁移残影
         return 5
     if code2 != 0:
         print("gate 复跑判红（EXIT={}），全量回滚。".format(code2))
@@ -500,6 +582,7 @@ def apply(plans, root, keep, skip_pre=False):
                 print("  -", e)
         except Exception:
             print(out2[:600])
+        _refresh_after_move(root)  # R380：回滚后重新对齐派生到恢复后的源，避免下一次门禁莫名陈旧
         return 4
     # R33 七要素·执行器活性 A 的可观测证据：守恒成功 + gate 复跑 0 + 实际迁出>0。
     # 写入 archive/.rotate-state.json，由 cognition_gate.capacity_metrics 消费。
@@ -548,14 +631,43 @@ def apply(plans, root, keep, skip_pre=False):
     return 0
 
 
+def selftest():
+    """R382：轮次报告出口回归自证（旧报告迁出 / 当前与前一轮保留 / 纯理论不动）。"""
+    rows = []
+    def rep(c, m): rows.append((m, bool(c)))
+    tmp = Path(tempfile.mkdtemp(prefix="rot_selftest_"))
+    refs = tmp / "references"; refs.mkdir()
+    old = refs / "96-R350旧报告.md"
+    old.write_text("# 96\n\n## 1. 背景\n\nold body\n\n## 2. 修复\n\nmore\n", encoding="utf-8")
+    pol = {"keep_recent": 2, "hoard_share_pct": 60.0}
+    p_old = plan_doc(old, pol, current_round=352)
+    rep(bool(p_old) and p_old.get("mode") == "round_report" and len(p_old["move"]) == 2
+        and all(b["round"] == 350 for b in p_old["move"]), "R382自证：旧轮次报告无R号节也整篇迁出（文件名-R###出口生效）")
+    rep(plan_doc(old, pol, current_round=351) is None and plan_doc(old, pol, current_round=350) is None,
+        "R382自证：当前轮/前一轮报告保留暖层（keep_recent=2窗口）")
+    theory = refs / "77-纯理论.md"
+    theory.write_text("## 概念\n\n不是轮次日志。\n", encoding="utf-8")
+    rep(plan_doc(theory, pol, current_round=352) is None, "R382自证：无轮次来源的理论文档永不迁出（硬锚点）")
+    (tmp / "state.json").write_text('{"round":"R352"}', encoding="utf-8")
+    plans = plan(tmp, 5)
+    rep(len(plans) == 1 and plans[0]["fname"] == old.name, "R382自证：plan()按state.round只-plan旧报告、不含理论文档")
+    return all(v for _, v in rows), rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(ROOT))
     ap.add_argument("--keep", type=int, default=5)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--skip-pre-gate", default="", metavar="WHY",
                     help="跳过迁移前全量门禁（须写明依据；迁移后仍全量复跑）")
     args = ap.parse_args()
+    if args.selftest:
+        ok, rows = selftest()
+        for m, v in rows:
+            print(("PASS" if v else "FAIL"), m)
+        return 0 if ok else 1
     root = Path(args.root)
     plans = plan(root, args.keep)
     if not plans:

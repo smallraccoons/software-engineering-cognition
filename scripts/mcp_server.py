@@ -76,9 +76,9 @@ SERVER_VERSION = _server_version()
 TOOL_NAME_POLICY = {
     "rule": "工具名＝裸名，逐字同源；server_name 不得作为前缀",
     "forbidden_prefixes": ("lingshu_", "mdcg_", "sec_", "sec_", SERVER_NAME + "_"),
-    "canonical": ("gate", "harvest_status", "harvest_promote",
+    "canonical": ("gate", "executive_brief", "route_task", "harvest_status", "harvest_promote",
                   "criteria_list", "disposition_list", "rulings_pending",
-                  "jr_latest", "selftest"),
+                  "jr_latest", "practice", "selftest"),
 }
 
 
@@ -124,6 +124,20 @@ def _tools():
                     "refresh": {"type": "boolean", "description": "true 强制重跑完整门禁；默认在认知源哈希未变且收据为 PASS/FAIL 时复用收据（~50ms，不返回 matrix；源一变自动重跑）"},
                 },
             },
+        },
+        {
+            "name": "executive_brief",
+            "description": "R373 P5 一屏总情简报（只读）：当前主攻/结果/主约束、在押判断与待校准预测、计划vs实际注意力/WIP、维护读数。先读它再决定当下该守/断/探/用/炼；fresh无方向时返回available=false而非崩溃。",
+            "inputSchema": {"type": "object", "properties": {
+                "root": {"type": "string", "description": "状态根（项目目录）；缺省当前工作目录"},
+                "full": {"type": "boolean", "description": "缺省false只回一屏投影；true回完整派生JSON"}}},
+        },
+        {
+            "name": "route_task",
+            "description": "判域建议模板v1（R379正名；显式信号驱动的可解释规则查表，不自动抽取信号/不是黑箱终裁）：调用者须给出处境signals，返回守/用/断/探/炼、注意力桶、理由与下一步；缺信号默认审慎断。高风险/价值取舍由有权者裁定。",
+            "inputSchema": {"type": "object", "properties": {
+                "root": {"type": "string"},
+                "signals": {"type": "object", "description": "信号：integrity_breach/irreversible_risk/spreading_incident/experiment_cheap/outcome_due/repeat_surprise/values_conflict(bool)；cause_clarity(clear/analyzable/complex/chaotic)；stakes(low/medium/high)；reversibility(easy/hard/irreversible)；novelty(familiar/novel)；uncertainty(low/medium/high)；deadline_pressure(low/medium/high)"}}},
         },
         {
             "name": "harvest_status",
@@ -180,6 +194,28 @@ def _tools():
             "inputSchema": {"type": "object", "properties": {
                 "n": {"type": "integer", "description": "取最近 n 条，缺省 1"},
                 "root": {"type": "string", "description": "状态根（项目目录）；缺省用宿主默认根"}}},
+        },
+        {
+            "name": "practice",
+            "description": "R386 真实实践入口与验收闭环（写入口）：action=intake登记真实任务+可验收标准；deliver提交可核证据；decide验收并强制认知回流（cognition_ref 或 no_new_cognition_reason）；list只读。只用于真实用户/外部任务，禁止自测样例入真实台账。",
+            "inputSchema": {"type": "object", "required": ["action"], "properties": {
+                "action": {"type": "string", "enum": ["intake", "deliver", "decide", "list"]},
+                "id": {"type": "string", "description": "practice id，如 PR-001"},
+                "title": {"type": "string"}, "context": {"type": "string"},
+                "acceptance": {"type": "array", "items": {"type": "string"}, "description": "可验收标准（至少1条）"},
+                "source": {"type": "string", "description": "真实来源：user/external_session/peer_project/mcp/cli"},
+                "project": {"type": "string", "description": "项目/工作区归属（真实任务；缺省 unassigned）"},
+                "requester": {"type": "string"}, "owner": {"type": "string"},
+                "due": {"type": "string", "description": "YYYY-MM-DD"},
+                "evidence": {"type": "array", "items": {"type": "string"}},
+                "summary": {"type": "string"},
+                "decision": {"type": "string", "enum": ["accepted", "rejected"]},
+                "outcome": {"type": "string"}, "observer": {"type": "string"},
+                "cognition_ref": {"type": "string", "description": "N/M/D/C/R-编号（须在growth-ledger已存在）"},
+                "no_new_cognition_reason": {"type": "string"},
+                "reuse_refs": {"type": "array", "items": {"type": "string"}, "description": "跨任务复用证据：既有N/M/D/C/R编号或已验收PR编号；不存在即拒"},
+                "lesson": {"type": "string"}, "round": {"type": "string"},
+                "root": {"type": "string"}}},
         },
         {
             "name": "selftest",
@@ -533,6 +569,80 @@ def t_jr_latest(args, default_root):
             "note": "螺旋三问/收敛判定是可证伪的认知轨迹；不含思考流水"}
 
 
+def t_executive_brief(args, default_root):
+    """P5 总情简报读态（只读）：直接复用 executive_brief.derive，不另写一套摘要。"""
+    root = _root(args, default_root)
+    import direction_contract as _dc
+    import executive_brief as _eb
+    if not _dc.load(root):
+        return {"available": False, "reason": "方向契约未建立（fresh/未启用P5）",
+                "next": "由用户批准 archive/.direction.json 后运行 executive_brief.py --write"}
+    d = _eb.derive(root)
+    if (args or {}).get("full"):
+        return d
+    js = d.get("judgments", {})
+    return {"available": True, "src_hash": d.get("src_hash"), "version": d.get("version"),
+            "primary_bet": d.get("primary_bet"), "horizon": d.get("horizon"),
+            "outcomes": [{"id": x.get("id"), "name": x.get("name")} for x in d.get("outcomes") or []],
+            "current_constraint": (d.get("assessment") or {}).get("current_constraint"),
+            "judgments": {"summary": js.get("summary"), "cases": js.get("cases")},
+            "attention": {"planned": {k: d.get("attention", {}).get(k) for k in ("n_gaps", "by_mode", "by_bucket", "wip")},
+                          "actual": d.get("attention", {}).get("actual")},
+            "calibration": d.get("calibration"), "maintenance_signals": d.get("maintenance_signals"),
+            "text": _eb.render_text(d)[:3500],
+            "note": "只读投影；判断/价值仍由有权者决定，brief不代替证据或门禁"}
+
+
+def t_route_task(args, default_root):
+    """判域建议模板读态：复用 mode_router.route，不在 MCP 重写规则；不自动抽取信号，只对显式 signals 给建议。"""
+    import mode_router as _mr
+    a = args or {}
+    signals = a.get("signals") if isinstance(a.get("signals"), dict) else {k: v for k, v in a.items() if k not in ("root",)}
+    r = _mr.route(signals)
+    return dict(r, tool="route_task", note="判域建议模板v1（R379正名）：仅对显式signals做可解释规则查表，不自动抽取任务信号也不自动终裁；补齐信号可重判；不由路由自动执行或终裁价值/高风险事项。")
+
+
+def t_practice(args, default_root):
+    """R386 真实实践入口：intake/deliver/decide/list；错误必须显式返回（fail-closed，不静默）。"""
+    root = _root(args, default_root)
+    try:
+        import practice_loop as _pl
+        act = str((args or {}).get("action") or "").strip()
+        rnd = (args or {}).get("round") or None
+        if act == "intake":
+            rec = _pl.intake(root, (args or {}).get("title"), (args or {}).get("context"),
+                             (args or {}).get("acceptance"),
+                             source=(args or {}).get("source") or "mcp",
+                             requester=(args or {}).get("requester") or "mcp-session",
+                             owner=(args or {}).get("owner") or "assistant",
+                             due=(args or {}).get("due"), round=rnd,
+                             project=(args or {}).get("project") or "unassigned")
+            return {"ok": True, "record": rec, "next": "deliver→decide；验收必须认知回流"}
+        if act == "deliver":
+            rec = _pl.deliver(root, (args or {}).get("id"), (args or {}).get("evidence"),
+                              (args or {}).get("summary") or "", round=rnd)
+            return {"ok": True, "record": rec, "next": "decide（accepted/rejected + outcome/observer/认知回流）"}
+        if act == "decide":
+            rec = _pl.decide(root, (args or {}).get("id"), (args or {}).get("decision"),
+                             (args or {}).get("evidence"), (args or {}).get("outcome"),
+                             (args or {}).get("observer"),
+                             (args or {}).get("cognition_ref") or "",
+                             (args or {}).get("no_new_cognition_reason") or "",
+                             (args or {}).get("lesson") or "", round=rnd,
+                             reuse_refs=(args or {}).get("reuse_refs"))
+            return {"ok": True, "record": rec}
+        if act == "list":
+            v = _pl.load(root)
+            return {"ok": True, "n": v.get("n"), "counts": v.get("counts"),
+                    "closed_with_learning": v.get("closed_with_learning"),
+                    "external_acceptance": v.get("external_acceptance"),
+                    "assistant_acceptance": v.get("assistant_acceptance"),
+                    "reused_decisions": v.get("reused_decisions"), "items": v.get("items")}
+        return {"error": "practice action 须为 intake/deliver/decide/list"}
+    except Exception as exc:  # noqa: BLE001
+        return {"error": str(exc)[:240]}
+
+
 def t_selftest(args, default_root):
     rc, out, err = _run("scope_check.py", ["--selftest"], _root(args, default_root), timeout=120)
     if rc == -1:
@@ -540,14 +650,24 @@ def t_selftest(args, default_root):
     return {"exit_code": rc, "lines": [l.strip() for l in out.splitlines() if l.strip()][-7:]}
 
 
-TOOLS = {"gate": t_gate, "harvest_status": t_harvest_status,
+TOOLS = {"gate": t_gate, "executive_brief": t_executive_brief,
+         "route_task": t_route_task, "harvest_status": t_harvest_status,
          "harvest_promote": t_harvest_promote, "criteria_list": t_criteria_list,
          "disposition_list": t_disposition_list, "rulings_pending": t_rulings_pending,
-         "jr_latest": t_jr_latest, "selftest": t_selftest}
+         "jr_latest": t_jr_latest, "practice": t_practice, "selftest": t_selftest}
+
+
+_SELFTEST_ACTIVE = False
 
 
 def _log_call(root, tool, args, result):
-    """调用留痕（state 作用域）。失败不影响结果——取证是能力，不是裁定的一部分。"""
+    """调用留痕（state 作用域）。失败不影响结果——取证是能力，不是裁定的一部分。
+
+    R378：自测期间不写调用日志。此前 selftest 每次向真实 `.workbuddy/mcp-calls.jsonl`
+    追加 6 条（criteria_list 等 read-only + route_task 2），把采用证据污染成“看似有调用”。
+    """
+    if _SELFTEST_ACTIVE:
+        return
     try:
         d = Path(root) / ".workbuddy"
         d.mkdir(parents=True, exist_ok=True)
@@ -635,6 +755,17 @@ def serve(root):
 
 
 def selftest():
+    """R378：自测包一层抑制标志，确保自测不污染真实使用调用日志。"""
+    global _SELFTEST_ACTIVE
+    prev = _SELFTEST_ACTIVE
+    _SELFTEST_ACTIVE = True
+    try:
+        return _selftest_body()
+    finally:
+        _SELFTEST_ACTIVE = prev
+
+
+def _selftest_body():
     """协议自证：五条必须成立——否则"能调"只是口号。
 
     S1 initialize 回协议版本与能力声明
@@ -652,6 +783,8 @@ def selftest():
     """
     ok = True
     root = Path.cwd()
+    _logf = root / ".workbuddy" / "mcp-calls.jsonl"
+    _log_before = _logf.stat().st_size if _logf.exists() else None
     r1 = handle({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, root)
     c1 = r1["result"]["protocolVersion"] == PROTOCOL
     decl = {t["name"] for t in _tools()}
@@ -790,6 +923,20 @@ def selftest():
            and all(x.get("mech_role") == "infra" and x.get("infra_by")
                    for x in infra_rows.get("criteria") or [])
            and infra_rows.get("matched") == len(infra_rows.get("criteria") or []))
+    # S19 R374：MCP读态出口可发现/可调用总情简报；fresh态结构化unavailable不崩；有方向时含关键面。
+    eb = t_executive_brief({"root": str(root)}, root)
+    c19 = bool(eb) and ((eb.get("available") is False and eb.get("next")) or
+                        (eb.get("available") is True and eb.get("primary_bet") and "calibration" in eb
+                         and isinstance(eb.get("judgments"), dict) and isinstance(eb.get("text"), str)))
+    # S20 R375/R379：判域建议模板经MCP可发现/可调用；输出须声明为显式signals建议模板（非自动抽取/非终裁）。
+    rt = call("route_task", {"signals": {"cause_clarity": "complex", "uncertainty": "high", "experiment_cheap": True, "stakes": "medium", "reversibility": "easy"}})
+    rt2 = call("route_task", {"signals": {}})
+    c20 = bool(rt and rt.get("mode") == "探" and rt.get("bucket") == "explore" and rt.get("why")
+               and rt2 and rt2.get("mode") == "断" and rt2.get("confidence") == "low"
+               and rt.get("tool_role") == "判域建议模板" and rt.get("auto_extracts_signals") is False)
+    # S21 R378：自测前后使用日志字节不变（selftest 不得污染真实采用证据）。
+    _log_after = _logf.stat().st_size if _logf.exists() else None
+    c21 = (_log_before == _log_after)
     for tag, v, why in (("S1", c1, "initialize 回协议版本"),
                         ("S2", c2, "tools/list 与实现同源"),
                         ("S3", c3, "未知工具 fail-closed"),
@@ -807,11 +954,14 @@ def selftest():
                         ("S15", c15, "disposition_list 默认分页但统计为全量"),
                         ("S16", c16, "gate 同源收据命中不启动子进程（增量复用）"),
                         ("S17", c17, "任意工具回包超预算自动截尾并保留统计"),
-                        ("S18", c18, "infra 第二检索面：mech_role=infra 可按治理产物检索")):
+                        ("S18", c18, "infra 第二检索面：mech_role=infra 可按治理产物检索"),
+                        ("S19", c19, "P5总情简报只读可调用且fresh态不崩"),
+                        ("S20", c20, "判域建议模板可调用、默认审慎/理由在场且不宣称自动抽取"),
+                        ("S21", c21, "自测不写 mcp-calls 使用日志（不污染采用证据）")):
         print("  %s %s %s" % ("PASS" if v else "FAIL", tag, why))
         ok = ok and bool(v)
     checks = (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
-              c11, c12, c13, c14, c15, c16, c17, c18)
+              c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21)
     passed = sum(1 for v in checks if v)
     n_checks = len(checks)
     print("自证：%s" % ("PASS（%d/%d）" % (passed, n_checks) if ok

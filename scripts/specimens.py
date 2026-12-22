@@ -466,6 +466,10 @@ def run_gate(tree, timeout=180):
     """
     env = dict(os.environ)
     env["PYTHONIOENCODING"] = "utf-8"
+    # R384：样本树不拷 __pycache__；若第一跑 gate 写 .pyc 落进副本，LH.scanned_files 会变，
+    # 两跑输出不同→IDEMPOTENT 假失败（实测直接跑 specimens 时 exit1、经 active loop 才过）。
+    # 判据自证不得依赖外部是否恰好设了该环境变量：在此显式禁写字节码。
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     # R163：PORT/PKA 各自的被审对象是**发布物本体**，且在样本里会重跑"复制+门禁"
     # （改一个 md 就改源哈希 → 缓存失效 → 每样本多 30–40 s）。它们有独立自证
     # （port_audit --selftest / pack_audit --selftest），不需要进每个样本。
@@ -604,7 +608,7 @@ def run(root, only=None, skip_idem=False):
         jobs = int(_jn)
     else:
         try:
-            jobs = min(8, max(1, (os.cpu_count() or 2) - 1))
+            jobs = min(16, max(1, (os.cpu_count() or 2) - 1))  # R408 perf：8→16（16核机）；样本各独立副本树+子进程 gate，线程并行仅等子进程
         except Exception:
             jobs = 1
     todo = []

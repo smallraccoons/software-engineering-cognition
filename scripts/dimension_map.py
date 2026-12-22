@@ -29,6 +29,7 @@ DEFAULT_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
 sys.path.insert(0, SCRIPT_DIR)
 
 OUT_REL = "archive/.dimension-map.json"
+REVIEW_REL = "archive/.dimension-map-dispositions.json"
 
 
 def _eng(rel):
@@ -84,6 +85,21 @@ EXAMPLES = [
 ]
 
 
+def _advisory_id(kind, subject):
+    import hashlib
+    return "%s-%s" % (kind, hashlib.sha256(subject.encode("utf-8")).hexdigest()[:8])
+
+
+def _reviews(root=None):
+    """R372 设计候选裁定册（人工只读输入）：候选只有复核过才离开告警通道。"""
+    try:
+        p = Path(root or DEFAULT_ROOT) / REVIEW_REL
+        d = json.loads(p.read_text(encoding="utf-8"))
+        return d.get("entries") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
 def build(root=None):
     dims = [dict(d) for d in EXAMPLES]
     for d in dims:
@@ -102,12 +118,35 @@ def build(root=None):
                 merge.append({"pair": [names[i], names[j]], "shared": sorted(ov)})
     split = [d["name"] for d in dims
              if len([t for t in re.split(r"[；;，,、]", d.get("reading") or "") if t.strip()]) >= 2]
-    return {"schema": 1, "role": "derived", "at": "R283",
+    # R372：归并/分化只是启发式**设计候选**，不是缺陷。必须逐项复核（留理由+证据）；
+    # 未复核才进待办/WARN，已裁定保留为 advisory 记录而不再永久占告警通道。
+    reviews = _reviews(root)
+    advisory = []
+    for m in merge:
+        subject = "↔".join(m["pair"])
+        aid = _advisory_id("merge", "|".join(m["pair"]))
+        rv = reviews.get(aid) or {}
+        advisory.append(dict({"id": aid, "kind": "merge", "subject": subject,
+                              "signal": m, "status": "pending"},
+                             **({"status": rv.get("status", "pending"),
+                                 "decision": rv.get("decision"), "why": rv.get("why"),
+                                 "evidence": rv.get("evidence"), "at": rv.get("at")} if rv else {})))
+    for nm in split:
+        aid = _advisory_id("split", nm)
+        rv = reviews.get(aid) or {}
+        advisory.append(dict({"id": aid, "kind": "split", "subject": nm,
+                              "signal": {"dimension": nm, "reading_multi": True},
+                              "status": "pending"},
+                             **({"status": rv.get("status", "pending"),
+                                 "decision": rv.get("decision"), "why": rv.get("why"),
+                                 "evidence": rv.get("evidence"), "at": rv.get("at")} if rv else {})))
+    return {"schema": 1, "role": "derived", "at": "R283+R372",
             "why": "维度地图=观察角度（并列无主次；本质是多个观察视角组成的观察地图闭环）；每维 4 件闭环（载体/判据/读数/回证）",
             "mechanism": {"what": "维度=观察角度（可分化/归并/重启）",
                           "closure_items": ["carrier", "criterion", "reading", "closure"]},
             "dimensions": dims,
-            "merge_candidates": merge, "split_candidates": split}
+            "merge_candidates": merge, "split_candidates": split,
+            "advisory": advisory}
 
 
 def main():
@@ -115,7 +154,7 @@ def main():
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    d = build()
+    d = build(DEFAULT_ROOT)
     if a.write:
         p = _eng(OUT_REL)
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -123,9 +162,10 @@ def main():
     if a.json:
         print(json.dumps(d, ensure_ascii=False, indent=1))
     else:
-        print("维度地图：%d 维；闭环 %d/%d；归并候选 %d；分化候选 %d"
+        pending = sum(1 for x in d["advisory"] if x.get("status") == "pending")
+        print("维度地图：%d 维；闭环 %d/%d；设计候选 %d（待复核 %d）"
               % (len(d["dimensions"]), sum(1 for x in d["dimensions"] if x["closure_ok"]),
-                 len(d["dimensions"]), len(d["merge_candidates"]), len(d["split_candidates"])))
+                 len(d["dimensions"]), len(d["advisory"]), pending))
     return 0
 
 

@@ -131,12 +131,34 @@ def enum_drift(index=None, today=None):
     return vacant, undeclared, sorted(used_o), sorted(used_r), dormant
 
 
-def admission(entry, form=None):
-    """单条判据的四问。返回 (ok, missing)。**纯函数**，不读盘。
+def _infra_carrier_exists(entry):
+    """RUL-023 执行器（R372）：infra 判据的 infra_by 必须指向引擎内真实存在的载体。
 
-    `neg_example` 一项按形态分流：体检位（只 WARN）不会红，要求它写「什么情况下
-    必须报红」只能编；其可证伪形态是 `observable`（什么观测下它会产出记录）。
-    这是**放宽**，已登记裁定 `criteria_admission.neg_example_scope`（assistant，可一行回退）。
+    这是 admission 唯一的读盘分支：豁免不是看 mech_role 自称，而是看 infra_by 所指
+    载体在场；路径越出引擎根/缺失/为空一律不豁免。member 即使写了 infra_by 也不豁免。
+    """
+    e = entry if isinstance(entry, dict) else {}
+    if str(e.get("mech_role") or "") != "infra":
+        return False
+    ref = str(e.get("infra_by") or "").strip().split("#", 1)[0].strip()
+    if not ref:
+        return False
+    try:
+        root = Path(_pp.ENGINE_ROOT).resolve()
+        p = (root / ref).resolve()
+        p.relative_to(root)
+        return p.is_file()
+    except (OSError, ValueError):
+        return False
+
+
+def admission(entry, form=None):
+    """单条判据的四问。返回 (ok, missing)。
+
+    R372 执行 active RUL-023：mech_role=infra 且 infra_by 指向真实存在的载体时，
+    豁免 member 的 method 族归属要求（载体核验 `_infra_carrier_exists`）。
+    member/None、自称 infra 但载体落空者仍须 method。其余判定保持纯函数语义。
+    `neg_example` 按形态分流：体检位只 WARN，用 observable 替代不可证的「必须报红」。
     """
     e = entry if isinstance(entry, dict) else {}
     form = form or form_of(e)
@@ -147,7 +169,7 @@ def admission(entry, form=None):
     if not (isinstance(cell, (list, tuple)) and len(cell) >= 2
             and all(str(x).strip() for x in list(cell)[:2])):
         missing.append("cell")
-    if not (e.get("method") or e.get("methods")):
+    if not (e.get("method") or e.get("methods")) and not _infra_carrier_exists(e):
         missing.append("method")
     # 量子要求只加在域类判据上（RUL-007）。机制判据的「量」是判据量/集合量，
     # 不是噪声/节拍/像素——要求它带域量子，量错了对象。
@@ -257,6 +279,17 @@ def selftest():
     red = {"cell": ["ARTIFACT", "ALIGN"], "method": ["M1"], "guard": "EXIT=1 硬门禁"}
     rep("neg_example" in admission(red)[1],
         "会判红的判据缺负例须被抓（它声称会红，必须能证明）")
+    # R372 执行 RUL-023：infra + infra_by 指向真实在场载体才豁免 method。
+    infra = {"cell": ["ARTIFACT", "ALIGN"], "mech_role": "infra", "infra_by": "scripts/spaces.py",
+             "guard": "WARN（只报）", "observable": "每轮打印条数"}
+    rep(admission(infra)[0] is True, "RUL-023：infra 的 infra_by 真载体豁免 method")
+    rep("method" in admission(dict(infra, infra_by="scripts/not-exist-xyz.py"))[1],
+        "RUL-023 负例：infra 自称但载体不存在，仍缺 method")
+    rep("method" in admission(dict(infra, infra_by="../outside.py"))[1],
+        "RUL-023 负例：infra_by 越出引擎根，不豁免")
+    rep("method" in admission(dict(infra, infra_by=""))[1], "RUL-023 负例：infra 无 infra_by 不豁免")
+    rep("method" in admission(dict(infra, mech_role="member"))[1],
+        "RUL-023 负例：member 写 infra_by 也不豁免")
     rep(admission(dict(red, observable="x"))[0] is False,
         "会判红型不得用 observable 顶替 neg_example")
     # guard 未声明 ⇒ 按从严处理，不得因「不知道形态」而免检

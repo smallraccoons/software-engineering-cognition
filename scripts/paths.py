@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 # 引擎根：本文件在 <engine>/scripts/paths.py，故父目录的父目录
@@ -73,6 +74,8 @@ ENGINE_ARCHIVE_ASSETS = (
     # 按本清单判据「被判据读取且不含项目数据，一律属引擎」归引擎；缺了它新宿主上
     # check_scale_redline 会报「超硬线无白名单」（隔离副本实测）。
     ".scale-waivers.json",
+    # R372：阈值逐项证据/到期限 waiver 册是规则输入，随包分发；与本册同判据「被判据读取且不含项目数据」。
+    ".threshold-basis-evidence.json",
     # R179：治理裁定表。缺了它，判据仍能跑，但「为什么这样定 / 什么时候该推翻」
     # 没有载体——换人接手时只能重裁。故属引擎（同 .gate-spec.json 的归属判据：
     # 换成空，裁定史即归零）。
@@ -150,6 +153,29 @@ ENGINE_ARCHIVE_ASSETS = (
     "cold/57-R179-缺的不是数据-是连接.md",
     "cold/57-R179-裁定没有载体-就会每轮重问.md",
 )
+
+# R380 元机制：冷存随包清单不得是手写第二真相。凡 references 暖层指针实际指向的 archive/cold/*.md
+# 都是 E1 渐进披露下半截，必须随包（R248 判据：被暖层指针消费且非私有）。此前手写枚举在轮转新生成
+# cold 块时断链（PKA K5 冷存知识断链）——改为从真实指针派生：扫描 references 全部 `archive/cold/<name>.md`
+# 引用并追加到 ENGINE_ARCHIVE_ASSETS。私有 game-cognition 等不被暖层引用，故不会被动随包。
+def _warm_cold_assets():
+    try:
+        refs = ENGINE_ROOT / "references"
+        names = set()
+        for p in refs.glob("*.md"):
+            try:
+                t = p.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            for m in re.finditer(r"archive/cold/([0-9A-Za-z\-_.\u4e00-\u9fff]+\.md)", t):
+                if (ENGINE_ROOT / "archive" / "cold" / m.group(1)).is_file():
+                    names.add(m.group(1))
+        return tuple("cold/" + n for n in sorted(names))
+    except Exception:  # noqa: BLE001 —— 派生失败不静默：保留手写清单（fail-closed 由 K5 兜底报红）
+        return ()
+
+_warm_cold = _warm_cold_assets()
+ENGINE_ARCHIVE_ASSETS = tuple(dict.fromkeys(tuple(ENGINE_ARCHIVE_ASSETS) + _warm_cold))
 ENGINE_ARCHIVE = frozenset("archive/" + n for n in ENGINE_ARCHIVE_ASSETS)
 
 # R240：**零散 engine 文件**的唯一名单（不在 archive/ 下、也不属于整目录规则）。
