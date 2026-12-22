@@ -2,12 +2,12 @@
   "source_hash": "2197c4d0a9df93884ce70fa36094c220ff9da8bece7d8906e2988543f62eea36",
   "n_sources": 513,
   "status": "PASS",
-  "at": "2026-12-22 13:54:13",
+  "at": "2026-12-22 13:59:59",
   "exit_code": 0,
   "n_err": 0,
   "n_warn": 8,
   "n_matrix": 177,
-  "elapsed_ms": 48670,
+  "elapsed_ms": 68638,
   "errs": [],
   "warns": [
     {
@@ -53,8 +53,8 @@
   ],
   "prev": {
     "source_hash": "2197c4d0a9df93884ce70fa36094c220ff9da8bece7d8906e2988543f62eea36",
-    "status": "PASS",
-    "at": "2026-12-22 13:52:18",
+    "status": "FAIL",
+    "at": "2026-12-22 13:58:34",
     "n_warn": 8,
     "same": true
   }
