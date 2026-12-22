@@ -1,35 +1,35 @@
 {
- "at": "2026-12-22T21:52:04",
- "src_hash": "8bc4da43edaa6b0ea5704d2ba4fb37868572b0e46d5a6be7b6defcc1d86365ed",
+ "at": "2026-12-22T22:18:13",
+ "src_hash": "bcd1451d3cafb918cfa4ba4472b070013094147a11d640837ed5a0a862419dde",
  "total": 26,
  "passed": 26,
  "failed": [],
  "ids": [
-  "SP-L3-FAILED",
-  "SP-HC-ABS",
-  "SP-XD-NO-RCPT",
-  "SP-CGQ-FAKE-NAME",
-  "SP-RA-DUP",
+  "IDEMPOTENT",
+  "TIMEBASE",
+  "SP-IN-NOFORM",
   "SP-SP-BROKEN",
   "SP-SP-CONTRADICT",
-  "SP-TR-POLLUTE",
-  "SP-TR-REGRESS",
-  "SP-LC-ORPHAN",
-  "SP-OP-NA",
-  "SP-LL-DANGLING",
-  "SP-IN-NOFORM",
   "SP-NV-FAILOPEN",
   "SP-MU-UNREACH",
   "SP-EXIT-CONS",
+  "SP-L3-FAILED",
   "SP-FAILCLOSED",
+  "SP-HC-ABS",
+  "SP-TR-POLLUTE",
   "SP-JR-MARK2",
+  "SP-TR-REGRESS",
+  "SP-LC-ORPHAN",
+  "SP-OP-NA",
+  "SP-XD-NO-RCPT",
+  "SP-LL-DANGLING",
+  "SP-CGQ-FAKE-NAME",
+  "SP-RA-DUP",
+  "SP-WO-NOWRITER",
+  "SP-WO-AIRDECL",
   "SP-CLG-NOPROBE",
   "SP-CLG-NOSPEC",
   "SP-CLG-BADTARGET",
-  "IDEMPOTENT",
-  "TIMEBASE",
-  "SP-WO-NOWRITER",
-  "SP-WO-AIRDECL",
   "SP-RF-NO-RECEIPT"
  ],
  "per_file": {
@@ -238,7 +238,7 @@
   "scripts/gate_sections.py": "c31c1b58810ca0fdf7f6ec83f818ee5327c80fd2c6642d41a9f2de11165be07f",
   "scripts/gate_spec.py": "4ef025df22b71ad298b066e38f2ff60bd45f7312ad45efcd392313ec0a064c32",
   "scripts/growth_loop.py": "52d33f0a17221a736b356d2291bbb98e95fe8aa8f7bd33ea282e0e5935611b1e",
-  "scripts/growth_verification.py": "9aa34855348455d55881637129cd4e54133399bc56da86e8b0cf9b47a39ab81c",
+  "scripts/growth_verification.py": "f351cb3f4f115e08f226dbff13e73511301f410acc5f9b5c419a0a29573ed84d",
   "scripts/harden_probe.py": "c84c1b2667aeb56f4135727b22af972f3c4aeb9f8d69559719ffde2b438fdd13",
   "scripts/harvest.py": "989a6a4ed252679136c91e989f5d9c5ee4795f0e4df7882d93b275b3419812bc",
   "scripts/harvest_external.py": "739f328123152550e1655339036c9abaaa1d83cc7cbbb373403f65b144ed5d32",
@@ -341,17 +341,5 @@
   "scripts/write_points.py": "945342fea1b0bf6831c6915841a22bae75f9917d72d80ef11e80925c7c8bf702",
   "scripts/write_points_sources.py": "2d5dcbf8a6735b8745a03d925fd2242bd1ec648d6ee084383f2beb2641f13fa5",
   "scripts/xdomain.py": "685cbb6fa70c17e3fb28cb42211ae43bccc1d2a5e3a1fdaef11574b2f0ca754b"
- },
- "incremental": {
-  "used": true,
-  "full": false,
-  "affected": [
-   "SP-L3-FAILED",
-   "SP-HC-ABS"
-  ],
-  "changed": [
-   "scripts/acl_actions.py",
-   "scripts/active_cognition_loop.py"
-  ]
  }
 }

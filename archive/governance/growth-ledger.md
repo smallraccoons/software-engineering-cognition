@@ -5999,7 +5999,14 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 
 **N-359（R414·生长验证全覆盖＋ACL 规模拆分）** 17 条缺登承重吸收经四线并行子智能体补齐（每线写范围不相交，仅写各自批次文件）：假设＝若-则-证伪式可证伪声明、实验＝只读实跑、双实验床（负例注入判红＋真实数据消费实跑 0 error），17/17 裁 verified，生长验证 21/21 全覆盖（缺登 0/待裁 0/证伪 0/孤儿 0；err=0 warn=0）。ACL 规模拆分：ACTION_SPECS 纯数据块（305 行，零内部引用）迁出至 acl_actions.py，import 再导出保外部契约（deep_absorption/growth_loop/rescan/loop_ext 均经 acl.ACTION_SPECS 可读，43 动作完好），ACL 1009→707 行消软线超限；gv-cyber 线证实拆分后 selftest 8/8 仍 PASS。门禁 PASS 0 ERR / 1 WARN（较 R413 末态 4 WARN 净减 3：缺登 17→0、ACL 软线消、hygiene 消）。旁证：gv-arch 线 separation_of_concerns 实验在本轮任务期间真实抓住一条活违规（临时 driver root 拼引擎资产，scope_split AST 审计 file:line 点名）——判别力非空转。证据级E2
 
-- borrowed_from: N-358（生长验证契约 R413 立约，本轮补缺登达成全覆盖）
+- borrowed_from: N-358
 - falsifier: 若 17 条登记任一条无实跑读数（evidence 无 RC/读数编造）或实验命令不可复跑，则「全覆盖 verified」被证伪；若 ACL 拆分破坏外部消费者 acl.ACTION_SPECS 读取或 execute-all 拓扑对账，则拆分判断被证伪。
-- reverse_target: N-358（契约立约轮：当时 4 verified/17 缺登，本轮补至 21/21）
+- reverse_target: scripts/growth_verification.py, archive/governance/growth-verification.json
 - reflow_to: growth_verification 契约——候选后续：①「双实验床」模式（负例注入＋真实数据消费）是否升为登记模板写入契约 docstring；②scope_split 活违规提示 AST 审计面可延伸至临时文件（_r4xx_*.py）；③acl_actions.py 与 cognition_loop_ext.EXTRA_ACTIONS 的两段白名单是否合并为单一数据源。
+
+**N-360（R415·推荐顺序三项第一性裁定）** 按推荐顺序推进三项机制级事项，第一性探测定实缺口，一落地二裁定不改：①双实验床升约（落地）：R414 17/17 实证之方法论（负例注入判红＋真实数据消费 0 error 双床）写入 growth_verification.py docstring「实验方法」节——后续登记有方法模板可依，防实验质量漂移；compile/selftest/--check RC=0 三验证过。②scope_split 临时文件审计面（裁定：无缺口不改）：探查证实扫描面＝scripts/*.py 平铺 glob，临时文件本在扫描面内（R414 活违规 _r414_aggregate.py:13 被实抓为证），上轮建议属不完全信息误判——不为改而改（反通胀）。③acl_actions 两段白名单（裁定：维持现状不改）：EXTRA_ACTIONS 9 条皆外围治理控制器，两段制系 R361 有意扩展点设计（「扩充点应按职责独立成模块，而非继续膨胀主调度器」），合并＝破坏扩展点＝违背原设计意图；分工契约已明文档于两模块 docstring。证据级E2
+
+- borrowed_from: N-359
+- falsifier: 若双实验床 docstring 节致 GV 契约机制回退（selftest/--check/门禁任一红），则①落地判断被证伪；若 scope_split 被证实存在真实审计盲区（某 .py 违规不被抓），则②「无缺口」判断被证伪；若两段白名单被证实造成实际消费漂移，则③「维持」判断被证伪。
+- reverse_target: scripts/growth_verification.py
+- reflow_to: 下一轮候选——①cognitive_bootstrap abstract_ratio 近三轮连续 0 的台账构成读数归因（gv-chain R414 诚实注记，属观察待验证）；②双实验床提示是否入 --add CLI 输出（低成本体验改进）。

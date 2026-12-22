@@ -14569,6 +14569,59 @@
    "reflow_to": "archive/.growth-verification.json（execute-all growth_verification_refresh 每轮刷新；falsified 条目回流 absorption_audit 复审承重主张深度）",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "N-359",
+   "kind": "N",
+   "round": 414,
+   "claim": "**N-359（R414·生长验证全覆盖＋ACL 规模拆分）** 17 条缺登承重吸收经四线并行子智能体补齐（每线写范围不相交，仅写各自批次文件）：假设＝若-则-证伪式可证伪声明、实验＝只读实跑、双实验床（负例注入判红＋真实数据消费实跑 0 error），17/17 裁 verified，生长验证 21/21 全覆盖（",
+   "effective": true,
+   "borrowed_from": [
+    "N-358"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若 17 条登记任一条无实跑读数（evidence 无 RC/读数编造）或实验命令不可复跑，则「全覆盖 verified」被证伪；若 ACL 拆分破坏外部消费者 acl.ACTION_SPECS 读取或 execute-all 拓扑对账，则拆分判断被证伪。",
+   "reverse_target": [
+    "scripts/growth_verification.py",
+    "archive/governance/growth-verification.json"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/growth_verification.py",
+     "exists": true
+    },
+    {
+     "raw": "archive/governance/growth-verification.json",
+     "exists": true
+    }
+   ],
+   "reflow_to": "growth_verification 契约——候选后续：①「双实验床」模式（负例注入＋真实数据消费）是否升为登记模板写入契约 docstring；②scope_split 活违规提示 AST 审计面可延伸至临时文件（_r4xx_*.py）；③acl_actions.py 与 cognition_loop_ext.EXTRA_ACTIONS 的两段白名单是否合并为单一数据源。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "N-360",
+   "kind": "N",
+   "round": 415,
+   "claim": "**N-360（R415·推荐顺序三项第一性裁定）** 按推荐顺序推进三项机制级事项，第一性探测定实缺口，一落地二裁定不改：①双实验床升约（落地）：R414 17/17 实证之方法论（负例注入判红＋真实数据消费 0 error 双床）写入 growth_verification.py docstring「实验方法」节—",
+   "effective": true,
+   "borrowed_from": [
+    "N-359"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若双实验床 docstring 节致 GV 契约机制回退（selftest/--check/门禁任一红），则①落地判断被证伪；若 scope_split 被证实存在真实审计盲区（某 .py 违规不被抓），则②「无缺口」判断被证伪；若两段白名单被证实造成实际消费漂移，则③「维持」判断被证伪。",
+   "reverse_target": [
+    "scripts/growth_verification.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/growth_verification.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "下一轮候选——①cognitive_bootstrap abstract_ratio 近三轮连续 0 的台账构成读数归因（gv-chain R414 诚实注记，属观察待验证）；②双实验床提示是否入 --add CLI 输出（低成本体验改进）。",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -15867,7 +15920,23 @@
    "domain_coverage": 0,
    "abstract_ratio": 0.0,
    "bad_ref": 0
+  },
+  {
+   "round": 414,
+   "items": 1,
+   "assembly_depth": 1,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 415,
+   "items": 1,
+   "assembly_depth": 1,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
   }
  ],
- "src_hash": "052cf7fae78ee3e4"
+ "src_hash": "6e614ae1c64fb3c6"
 }

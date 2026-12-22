@@ -1,15 +1,20 @@
 {
-  "source_hash": "1982d05f1c42b9b5131a893d175765cd25464d16becdfb7889df87ab70667d80",
+  "source_hash": "d63c839bef95599b512520eaa1c959cadc4a1c4ab62d2a92a2718e57a1e9aa10",
   "n_sources": 515,
   "status": "PASS",
-  "at": "2026-12-22 21:56:56",
+  "at": "2026-12-22 22:25:34",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 1,
+  "n_warn": 2,
   "n_matrix": 178,
-  "elapsed_ms": 98716,
+  "elapsed_ms": 139102,
   "errs": [],
   "warns": [
+    {
+      "h": "41712c4e01ff",
+      "k": "执行深度浅：hygiene=# < #（门禁卫生）",
+      "m": "执行深度浅：hygiene=0.47 < 0.90（门禁卫生）"
+    },
     {
       "h": "22ed4507e5da",
       "k": "规模红线：# 白名单文件行数较登记只增不减（cognition_gate.py+#）——进度条未走",
@@ -17,10 +22,10 @@
     }
   ],
   "prev": {
-    "source_hash": "1982d05f1c42b9b5131a893d175765cd25464d16becdfb7889df87ab70667d80",
-    "status": "PASS",
-    "at": "2026-12-22 21:55:12",
-    "n_warn": 1,
+    "source_hash": "d63c839bef95599b512520eaa1c959cadc4a1c4ab62d2a92a2718e57a1e9aa10",
+    "status": "FAIL",
+    "at": "2026-12-22 22:22:17",
+    "n_warn": 4,
     "same": true
   }
 }
