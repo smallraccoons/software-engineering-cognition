@@ -1,30 +1,15 @@
 {
-  "source_hash": "8239353e19192d0061fc83084325f063ca37c270e54f176c02d8fd2219738c25",
-  "n_sources": 514,
+  "source_hash": "1982d05f1c42b9b5131a893d175765cd25464d16becdfb7889df87ab70667d80",
+  "n_sources": 515,
   "status": "PASS",
-  "at": "2026-12-22 19:55:07",
+  "at": "2026-12-22 21:56:56",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 4,
+  "n_warn": 1,
   "n_matrix": 178,
-  "elapsed_ms": 37172,
+  "elapsed_ms": 98716,
   "errs": [],
   "warns": [
-    {
-      "h": "1a7e8257d20d",
-      "k": "承重吸收生长验证缺登 # 条（如 conceptual_bootstrapping/cache_and_reuse、conceptual_bootstrapping/curriculum_order、conceptual_bootstrap",
-      "m": "承重吸收生长验证缺登 17 条（如 conceptual_bootstrapping/cache_and_reuse、conceptual_bootstrapping/curriculum_order、conceptual_bootstrapping/garden_pathing、conceptual_bootstra"
-    },
-    {
-      "h": "29d51913324d",
-      "k": "执行深度浅：hygiene=# < #（门禁卫生）",
-      "m": "执行深度浅：hygiene=0.67 < 0.90（门禁卫生）"
-    },
-    {
-      "h": "16ad557405b2",
-      "k": "规模红线：# 文件超软线 # 无白名单（scripts/active_cognition_loop.py）",
-      "m": "规模红线：1 文件超软线 1000 无白名单（scripts/active_cognition_loop.py）"
-    },
     {
       "h": "22ed4507e5da",
       "k": "规模红线：# 白名单文件行数较登记只增不减（cognition_gate.py+#）——进度条未走",
@@ -32,10 +17,10 @@
     }
   ],
   "prev": {
-    "source_hash": "8239353e19192d0061fc83084325f063ca37c270e54f176c02d8fd2219738c25",
+    "source_hash": "1982d05f1c42b9b5131a893d175765cd25464d16becdfb7889df87ab70667d80",
     "status": "PASS",
-    "at": "2026-12-22 19:53:37",
-    "n_warn": 4,
+    "at": "2026-12-22 21:55:12",
+    "n_warn": 1,
     "same": true
   }
 }

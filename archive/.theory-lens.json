@@ -148,18 +148,15 @@
       {
        "element": "gain_limit",
        "view": "engineering_cybernetics",
-       "means": "增益约束防振荡",
+       "means": "增益/容量增长约束防振荡（不含族人数上限）",
        "axis": "constrain_free",
        "declared": [
-        "check_family_cap",
         "check_capacity_rate"
        ],
        "in_index": [
-        "check_family_cap",
         "check_capacity_rate"
        ],
        "carried": [
-        "check_family_cap",
         "check_capacity_rate"
        ],
        "has_carrier": true
@@ -367,18 +364,15 @@
     {
      "element": "gain_limit",
      "view": "engineering_cybernetics",
-     "means": "增益约束防振荡",
+     "means": "增益/容量增长约束防振荡（不含族人数上限）",
      "axis": "constrain_free",
      "declared": [
-      "check_family_cap",
       "check_capacity_rate"
      ],
      "in_index": [
-      "check_family_cap",
       "check_capacity_rate"
      ],
      "carried": [
-      "check_family_cap",
       "check_capacity_rate"
      ],
      "has_carrier": true
@@ -770,6 +764,6 @@
  "n_elements": 18,
  "n_carried": 18,
  "carrier_rate": 1.0,
- "src_hash": "f32e0b8721dbf635",
- "at": "2026-12-22 19:49:32"
+ "src_hash": "2add614cc794b1a1",
+ "at": "2026-12-22 21:52:12"
 }

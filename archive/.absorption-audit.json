@@ -73,7 +73,7 @@
        "scripts\\say_do_alignment.py#cache_and_reuse"
       ],
       "L2": [
-       "scripts\\active_cognition_loop.py#scripts/cognitive_bootstrap.py",
+       "scripts\\acl_actions.py#scripts/cognitive_bootstrap.py",
        "scripts\\cognition_gate.py#borrowed_from"
       ],
       "L3": [
@@ -730,7 +730,7 @@
        "scripts\\say_do_alignment.py#domain_overlap_arbitration"
       ],
       "L2": [
-       "scripts\\cognition_gate.py#单一真相源",
+       "scripts\\acl_actions.py#单一真相源",
        "scripts\\cognition_gate.py#pack.payload"
       ],
       "L3": [
@@ -782,7 +782,7 @@
       ],
       "L2": [
        "scripts\\cognition_gate.py#ANCHOR_WEAK",
-       "scripts\\active_cognition_loop.py#say_do_alignment.py"
+       "scripts\\acl_actions.py#say_do_alignment.py"
       ],
       "L3": [
        "criteria-index:check_say_do_alignment"
@@ -862,7 +862,7 @@
       ],
       "L2": [
        "scripts\\abstraction_lattice.py#active_cognition_loop.py",
-       "scripts\\active_cognition_loop.py#say_do_alignment.py"
+       "scripts\\acl_actions.py#say_do_alignment.py"
       ],
       "L3": [
        "criteria-index:check_say_do_alignment",
@@ -872,7 +872,7 @@
        "gate:check_say_do_alignment"
       ],
       "L5": [
-       "scripts\\active_cognition_loop.py#say_do_alignment",
+       "scripts\\acl_actions.py#say_do_alignment",
        "scripts\\say_do_alignment.py#对账单元"
       ]
      },
@@ -892,7 +892,7 @@
        "scripts\\say_do_alignment.py#loop_stability"
       ],
       "L2": [
-       "scripts\\active_cognition_loop.py#_topo_complete_errors",
+       "scripts\\acl_actions.py#_topo_complete_errors",
        "scripts\\abstraction_lattice.py#_src_hash"
       ],
       "L3": [
@@ -902,7 +902,7 @@
        "gate:check_active_cognition_loop"
       ],
       "L5": [
-       "scripts\\active_cognition_loop.py#_topo_complete_errors"
+       "scripts\\acl_actions.py#_topo_complete_errors"
       ]
      },
      "broke_at": null,
@@ -991,7 +991,7 @@
       ],
       "L2": [
        "scripts\\cognition_gate.py#presence_consume",
-       "scripts\\active_cognition_loop.py#control_loop_lens"
+       "scripts\\acl_actions.py#control_loop_lens"
       ],
       "L3": [
        "criteria-index:check_control_loop_lens"
@@ -1000,7 +1000,7 @@
        "gate:check_control_loop_lens"
       ],
       "L5": [
-       "scripts\\active_cognition_loop.py#control_loop_lens"
+       "scripts\\acl_actions.py#control_loop_lens"
       ]
      },
      "broke_at": null,
@@ -1048,7 +1048,7 @@
        "scripts\\say_do_alignment.py#control_loop_closure"
       ],
       "L2": [
-       "scripts\\active_cognition_loop.py#control_loop_lens.py",
+       "scripts\\acl_actions.py#control_loop_lens.py",
        "scripts\\control_loop_lens.py#CONTROL_ELEMENTS"
       ],
       "L3": [
@@ -1058,7 +1058,7 @@
        "gate:check_control_loop_lens"
       ],
       "L5": [
-       "scripts\\active_cognition_loop.py#control_loop_lens"
+       "scripts\\acl_actions.py#control_loop_lens"
       ]
      },
      "broke_at": null,
@@ -1157,7 +1157,7 @@
       ],
       "L2": [
        "scripts\\abstraction_lattice.py#mechanism-map",
-       "scripts\\active_cognition_loop.py#family_split"
+       "scripts\\acl_actions.py#family_split"
       ],
       "L3": [
        "criteria-index:check_family_split"
@@ -1166,7 +1166,7 @@
        "gate:check_family_split"
       ],
       "L5": [
-       "scripts\\active_cognition_loop.py#family_split"
+       "scripts\\acl_actions.py#family_split"
       ]
      },
      "broke_at": null,

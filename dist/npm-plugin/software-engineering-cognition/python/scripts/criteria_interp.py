@@ -90,11 +90,12 @@ def audit(root):
         if miss:
             dim_bad.append({"id": k, "missing": miss})
 
-    # 调度计划：按 (对象×关系) 单元分组，家族规模即膨胀量
-    fam = {}
+    # 调度计划：按 (对象×关系) 载体格分组。这是格，不是机制族；
+    # R356 已撤除族成员数上限，这里只报分布，不得再拿 12 当阈值。
+    cells = {}
     for k, v in crit.items():
         c = v.get("cell") or ["?", "?"]
-        fam.setdefault("%s×%s" % (c[0], c[1]), []).append(k.split("#")[-1])
+        cells.setdefault("%s×%s" % (c[0], c[1]), []).append(k.split("#")[-1])
 
     return {
         "index": str(p), "criteria": len(crit), "callsites": len(site),
@@ -102,8 +103,8 @@ def audit(root):
         "dim_incomplete": dim_bad,
         "universe_domain_declared": bool(role_enum or kind_enum),
         "universe_observed": observed,
-        "families": {k: sorted(v) for k, v in sorted(fam.items())},
-        "family_sizes": {k: len(v) for k, v in sorted(fam.items())},
+        "cell_groups": {k: sorted(v) for k, v in sorted(cells.items())},
+        "cell_sizes": {k: len(v) for k, v in sorted(cells.items())},
         "verdict": ("PASS" if not orphan and not unreg and not dim_bad
                     and (role_enum or kind_enum) else "GAP"),
     }
@@ -121,8 +122,8 @@ def main():
         print(json.dumps(r, ensure_ascii=False, indent=1))
         return 0 if r["verdict"] == "PASS" else 1
     if a.schedule:
-        for fam, names in r["families"].items():
-            print("%-22s %2d  %s" % (fam, len(names), " ".join(n[:26] for n in names)))
+        for cell, names in r["cell_groups"].items():
+            print("%-22s %2d  %s" % (cell, len(names), " ".join(n[:26] for n in names)))
         return 0
     print("[CI] 声明 %d / 调用点 %d / verdict=%s" % (
         r["criteria"], r["callsites"], r["verdict"]))
@@ -138,10 +139,10 @@ def main():
         print("  C 五量纲不全 %d 条：" % len(r["dim_incomplete"]))
         for x in r["dim_incomplete"][:8]:
             print("     - %-46s %s" % (x["id"][:46], ",".join(x["missing"])))
-    over = {k: v for k, v in r["family_sizes"].items() if v > 12}
-    print("  家族格 %d，超上限(>12) %d：%s" % (
-        len(r["family_sizes"]), len(over),
-        ", ".join("%s=%d" % (k, v) for k, v in over.items()) or "无"))
+    sizes = r["cell_sizes"]
+    largest = max(sizes.items(), key=lambda kv: kv[1]) if sizes else ("-", 0)
+    print("  载体格 %d，最大格 %s=%d（纯分布；无成员数上限）" % (
+        len(sizes), largest[0], largest[1]))
     return 0 if r["verdict"] == "PASS" else 1
 
 

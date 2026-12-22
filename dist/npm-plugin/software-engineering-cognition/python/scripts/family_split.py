@@ -26,9 +26,11 @@ R356 因此把数值上限从**两个产生层**同时撤掉：本文件与 cogn
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -43,6 +45,89 @@ IDX = "archive/.criteria-index.json"
 MM = "archive/.mechanism-map.json"
 # R356：FAMILY_CAP 已撤除。族规模不是缺陷量；不得以任何数值上界参与归属/告警。
 SCHEMA = 2  # R356：无 cap/overflow/over_cap 的输出契约
+
+
+_RETIRED_CAP_RE = re.compile(r"超上限|超限族|家族上限（观测|条成员\s*>\s*上限|上限\s*12")
+_CAP_NAME = re.compile(r"(family|fam).*(cap|limit|max)|(cap|limit|max).*(family|fam)", re.I)
+_FAMILY_WORDS = re.compile(r"family|fam|member|成员|族", re.I)
+
+
+def _cap_reentry_in_source(src):
+    """扫描活跃**代码**是否重新引入族成员数阈值（注释/文档字符串/自证不误报）。
+
+    R356 只删掉了两个已知产生层的阈值；R414 又发现影子解释器
+    `criteria_interp.py` 私藏 `v > 12` 并打印「超上限(>12)」。故去上限必须
+    还有反复活面：对全部活跃脚本做 AST 扫描，而非修完某一条再等下一条复发。
+    """
+    findings = []
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return findings
+    docstrings = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            body = getattr(node, "body", [])
+            if (body and isinstance(body[0], ast.Expr)
+                    and isinstance(body[0].value, ast.Constant)
+                    and isinstance(body[0].value.value, str)):
+                docstrings.add(id(body[0].value))
+    # 检测器自己的正则常量不是「对外输出」；不把防御规则误判为违规。
+    pattern_strings = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and any(
+                isinstance(t, ast.Name) and (t.id.endswith("_RE") or t.id.endswith("_PATTERN"))
+                for t in node.targets):
+            for sub in ast.walk(node.value):
+                if isinstance(sub, ast.Constant) and isinstance(sub.value, str):
+                    pattern_strings.add(id(sub))
+
+    def walk(node, funcs):
+        # 自证里的 ≥13 是负例断言，不是活跃政策；整段不参与反复活扫描。
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("selftest"):
+            return
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            funcs = funcs + [node]
+        if (isinstance(node, ast.Constant) and isinstance(node.value, str)
+                and id(node) not in docstrings and id(node) not in pattern_strings
+                and _RETIRED_CAP_RE.search(node.value)):
+            findings.append((node.lineno, "runtime string resurrects retired cap: %s"
+                             % node.value[:80]))
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                name = target.id if isinstance(target, ast.Name) else ""
+                if _CAP_NAME.search(name) and isinstance(node.value, ast.Constant) \
+                        and isinstance(node.value.value, (int, float)):
+                    findings.append((node.lineno, "numeric family cap assignment %s=%s"
+                                     % (name, node.value.value)))
+        if isinstance(node, ast.Compare):
+            nums = [c.value for c in ([node.left] + list(node.comparators))
+                    if isinstance(c, ast.Constant) and isinstance(c.value, (int, float))]
+            if any(n in (12, 13) for n in nums):
+                scope_src = ast.get_source_segment(src, funcs[-1] if funcs else tree) or src
+                if _FAMILY_WORDS.search(scope_src):
+                    findings.append((node.lineno, "numeric family-size comparison: %s"
+                                     % (ast.get_source_segment(src, node) or "")))
+        for child in ast.iter_child_nodes(node):
+            walk(child, funcs)
+
+    walk(tree, [])
+    return findings
+
+
+def scan_active_cap_reentry():
+    """全活跃引擎脚本反复活：任一脚本重引 >12 族阈值即返回 ERROR 文本。"""
+    out = []
+    base = Path(__file__).resolve().parent
+    for path in sorted(base.glob("*.py")):
+        try:
+            src = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for lineno, why in _cap_reentry_in_source(src):
+            out.append("R356 撤除的族人数上限在活跃代码中复活：scripts/%s:%d %s"
+                       % (path.name, lineno, why[:180]))
+    return out
 
 
 def _load(rel):
@@ -124,6 +209,10 @@ def scan(write=True):
 def check(root=None):
     errors, warnings, rows = [], [], []
     try:
+        errors.extend(scan_active_cap_reentry())
+    except Exception as exc:  # noqa: BLE001
+        errors.append("族人数上限反复活扫描不可执行：%s" % str(exc)[:100])
+    try:
         cur = json.loads(Path(str(_P.eng(OUT_REL))).read_text(encoding="utf-8"))
     except Exception:
         cur = None
@@ -140,8 +229,10 @@ def check(root=None):
     n_rc = sum(1 for f in fams if f.get("minority_candidates") or f.get("split_suggested"))
     rows.append({"item": "FS", "level": "体检位",
                  "doc": "通过" if not errors else "未通过",
-                 "guard": "ERROR（清单陈旧/自证失败）；语义复核候选只报数，无成员数上限",
-                 "note": "族语义复核：族 %d｜有候选族 %d｜少数 cell 候选 %d｜无上限（不按计数判红/告警）"
+                 "guard": "ERROR（清单陈旧/自证失败/族人数阈值反复活）；语义复核候选只报数，无成员数上限",
+                 "note": "族语义复核：族 %d｜有候选族 %d｜少数 cell 候选 %d｜无上限（不按计数判红/告警）｜反复活扫描 0 违例"
+                         % (len(fams), n_rc, n_mc) if not errors else
+                         "族语义复核：族 %d｜有候选族 %d｜少数 cell 候选 %d｜反复活扫描发现问题"
                          % (len(fams), n_rc, n_mc)})
     return errors, warnings, rows
 
@@ -171,6 +262,16 @@ def selftest():
     e, w, _rows = check()
     rep(not any("超限" in str(x) for x in (e + w)),
         "check() 不再产出超限类错误/告警")
+    bad_src = ("FAMILY_CAP = 12\n"
+               "def main(family_sizes):\n"
+               "    over = {k: v for k, v in family_sizes.items() if v > 12}\n"
+               "    print('超上限(>12)')\n")
+    good_src = ("def main(cell_sizes):\n"
+                "    return sorted(cell_sizes.items())\n")
+    rep(bool(_cap_reentry_in_source(bad_src)),
+        "R414 反复活负例：私有 12 阈值/超上限输出被 AST 扫描抓出")
+    rep(not _cap_reentry_in_source(good_src),
+        "R414 反复活正例：无阈值的分布读取不误报")
     return ok, rows
 
 

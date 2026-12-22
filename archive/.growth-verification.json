@@ -44,13 +44,45 @@
  },
  "bearing_total": 21,
  "coverage": {
-  "verified": 4,
+  "verified": 21,
   "pending": 0,
   "falsified": 0,
-  "missing": 17,
+  "missing": 0,
   "orphan": 0
  },
  "verified": [
+  {
+   "system": "conceptual_bootstrapping",
+   "sub": "cache_and_reuse",
+   "state": "verified",
+   "hypothesis": "若 cache-and-reuse 复用链真承重（borrowed_from 非装饰性声明而被 gate 真对账），则可观测到：①cognitive_bootstrap selftest 注入假引用（borrowed_from 指向不存在标识）须被抓「假复用」（对账逻辑有判别力，非恒真）；②真实账本中新轮（≥R321）M/N 认知条目的 borrowed_from 引用全部通过权威源存在性对账（强制射程内假引用=0），且复用链读数（assembly_depth/假引用计数）逐轮可复算。若①FAIL，或②强制射程内存在假引用却未判红，则证伪。",
+   "experiment": "python scripts/cognitive_bootstrap.py --selftest ; python scripts/cognitive_bootstrap.py --check",
+   "evidence": "R414 实测：selftest 12/12 断言 PASS（负例「假复用被抓」判红），RC=0；--check errors=0/warnings=0，RC=0，认知条目 699/末轮 R413 assembly_depth=1/假引用 3（全属豁免 C 类存量，合「存量不追溯」边界）；另实测新轮 M/N 95 条 borrowed_from 声明 95、强制射程内假引用 0。RC=0"
+  },
+  {
+   "system": "conceptual_bootstrapping",
+   "sub": "curriculum_order",
+   "state": "verified",
+   "hypothesis": "若课程顺序约束（先建构后解构：neg-form 不得先于正向判据出现）真被消费，则可观测到：①deep_absorption selftest 注入「属主无正向判据在先的 neg-form」须被抓「课程顺序倒挂」，且正例「先建构后解构」0 error（约束有判别力，非恒真）；②check_curriculum_order 实现体对现行注册表（.neg-forms.json × criteria-index）实跑，存量 neg-form 全部有正向判据在先（0「倒挂」error）——约束真在约束真实数据，而非只过合成注入。若①FAIL，或②存在倒挂却报 0 error，则证伪。",
+   "experiment": "python scripts/deep_absorption.py --selftest ; python -c \"import sys;sys.path.insert(0,'scripts');import deep_absorption as d;print('curriculum_order_errors=',len(d.curriculum_order_errors()))\"",
+   "evidence": "R414 实测：selftest 13/13 断言 PASS（负例「课程顺序倒挂被抓」+正例「先建构后解构 0 error」），RC=0；对现行注册表实跑 neg-forms=154/正向判据=154/倒挂 error=0，RC=0；另 deep_absorption --check errors=0「缺口配方 3；已落地(L3+L4) 3；savepoint 有效」。RC=0"
+  },
+  {
+   "system": "conceptual_bootstrapping",
+   "sub": "garden_pathing",
+   "state": "verified",
+   "hypothesis": "若花园路径回头重审约束（矛盾补正 Xn-E 须引用存在的原裁定并留重审痕迹，先入裁定不得卡住新证据）真被消费，则可观测到：①selftest 注入「补正引用不存在的原裁定」与「补正无重审痕迹」须分别被抓「断链」「卡住」，且有重审痕迹正例 0 error；②garden_path_errors 对现行 contradictions 台账实跑，全部 Xn-E 补正的原裁定可达且有重审痕迹（0 error）。若①FAIL，或②存在断链/卡住却报 0 error，则证伪。",
+   "experiment": "python scripts/deep_absorption.py --selftest ; python -c \"import sys;sys.path.insert(0,'scripts');import deep_absorption as d;print('garden_path_errors=',len(d.garden_path_errors()))\"",
+   "evidence": "R414 实测：selftest 13/13 断言 PASS（负例「花园路径补正断链被抓」「花园路径无重审痕迹被抓」+正例「花园路径有重审留痕 0 error」），RC=0；对 contradictions 台账实跑 X 原裁定=30/X-E 补正=3/断链或卡住 error=0，RC=0。RC=0"
+  },
+  {
+   "system": "conceptual_bootstrapping",
+   "sub": "reprocessing",
+   "state": "verified",
+   "hypothesis": "若 reprocessing 反向优化出口真承重（reverse_target 真对账：锚点路径须存在，断链反向优化判红），则可观测到：①cognitive_bootstrap selftest 注入「reverse_target 锚点全不存在」须被抓「断链反向优化」；②真实账本中新轮 M/N 条目的 reverse_target 真被声明且锚点可达（强制射程内无「断链的反向优化」ERROR）——「用新认知回头重看旧实践」有可达锚点，而非只增不改。若①FAIL，或②存在不可达锚点却未判红，则证伪。",
+   "experiment": "python scripts/cognitive_bootstrap.py --selftest ; python scripts/cognitive_bootstrap.py --check",
+   "evidence": "R414 实测：selftest 12/12 断言 PASS（负例「断链反向优化被抓」判红），RC=0；--check errors=0/warnings=0，RC=0（强制射程内无断链反向优化）；另实测新轮 M/N 95 条 reverse_target 声明 95/锚点可达 95（100%）。RC=0"
+  },
   {
    "system": "retrieval_grounded_fca",
    "sub": "counterexample_required",
@@ -58,6 +90,54 @@
    "hypothesis": "若反例强制真承重，则无 falsifier 的认知必须在入库时被拒，bootstrap 入库门须抓得住「不可证伪」负例",
    "experiment": "python scripts/cognitive_bootstrap.py --selftest（空更正块/不可证伪负例判红）",
    "evidence": "R413 实测：cognitive_bootstrap --selftest 全 PASS（负例判红），RC=0"
+  },
+  {
+   "system": "assembly_theory",
+   "sub": "assembly_index",
+   "state": "verified",
+   "hypothesis": "若组装指数（复用链组装深度：新认知声明 borrowed_from 站在前人肩上，逐轮读 max 复用链长度）真承重，则 cognitive_bootstrap.py --json 的 transitions[].assembly_depth 须为可由 items 的 borrowed_from 复用链逐轮复算的真实读数（等于该轮最大链长）且随轮变化（复利非恒零）；若读数与真实链长不符（硬编码/装饰），或恒为 0，则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts\\cognitive_bootstrap.py --selftest; python scripts\\cognitive_bootstrap.py --json",
+   "evidence": "R414 实测：--selftest 12/12 PASS（假复用/无反例/断链反向优化/无回流/SOP 缺步/复用件断锚/空更正块负例全被抓）；--json build n_items=699、n_transitions=162，逐轮 assembly_depth 与从 items 的 borrowed_from 最大链长复算交叉核对 mismatch=0（读数非硬编码）；末 6 轮 assembly_depth 在 1–3 间变化（R407=3/R408=2/R410=3/R411=1/R412=1/R413=1），bad_ref=0 RC=0"
+  },
+  {
+   "system": "chain_structured_knowledge",
+   "sub": "prerequisite_graph",
+   "state": "verified",
+   "hypothesis": "若先决条件图真承重（ACTION_SPECS.after 先决依赖真被消费成 DAG 校验），则 deep_absorption.prerequisite_errors 对真实 ACTION_SPECS 实跑须返回 0 错误（无断链/无环/无自依赖），且注入自依赖与互依赖成环负例须被同语义判为有环；若真实图报断链/成环、或注入环不被抓，则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts\\deep_absorption.py --selftest; python -c \"import sys; sys.path.insert(0,'scripts'); import deep_absorption as da, active_cognition_loop as acl; print('specs=%d after_edges=%d' % (len(acl.ACTION_SPECS), sum(len(s.get('after') or []) for s in acl.ACTION_SPECS.values()))); print('real_errors=%s' % da.prerequisite_errors()); print('self_cycle=%s mutual_cycle=%s' % (da._dag_has_cycle({'A':['A']}), da._dag_has_cycle({'A':['B'],'B':['A']})))\"",
+   "evidence": "R414 实测：deep_absorption --selftest 13/13 PASS（含自依赖成环被抓/互依赖成环被抓/DAG无环正例）；真实图 specs=43 after_edges=38，prerequisite_errors()=[]；注入自依赖环=True、互依赖环=True 均被抓 RC=0"
+  },
+  {
+   "system": "chain_structured_knowledge",
+   "sub": "concrete_to_abstract",
+   "state": "verified",
+   "hypothesis": "若具体→抽象跃迁真承重（真被消费为逐轮抽象率校验），则 cognitive_bootstrap 实跑 transitions 须从真实台账复算按轮 abstract_ratio（M 类/条目数），且 validate 对注入的跨轮抽象率下降（0.80→0.20）须报「点线面跃迁停滞」WARN；若 abstract_ratio 恒缺失/恒 0 或跨轮下降不报，则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts\\cognitive_bootstrap.py --selftest; python -c \"import sys; sys.path.insert(0,'scripts'); import cognitive_bootstrap as cb; d=cb.build(); tr=d['transitions']; nz=[t for t in tr if t['abstract_ratio']>0]; print('items=%d rounds=%d nonzero=%d' % (len(d['items']), len(tr), len(nz))); e,w=cb.validate({'protocol':{'sop':[{'step':s} for s,_,_ in cb.SOP_STEPS],'meta_sop':[{'step':m} for m,_ in cb.META_SOP],'effective_round':1,'borrowed_loops':[]},'items':[],'transitions':[{'round':1,'abstract_ratio':0.8},{'round':2,'abstract_ratio':0.2}]}); print('drop_warn=%s' % [x[:30] for x in w if '抽象率' in x])\"",
+   "evidence": "R414 实测：cognitive_bootstrap --selftest 12/12 PASS；真实 build items=699 rounds=162，非零抽象率 123 轮（max 0.429@R353）；注入 0.80→0.20 下降→WARN「抽象率跨轮下降 1→2：0.80→0.20（点线面跃迁停滞，报数不造认知）」触发（errors=0）RC=0"
+  },
+  {
+   "system": "protocol_decoupling_lsp_mcp",
+   "sub": "protocol_decoupling",
+   "state": "verified",
+   "hypothesis": "若协议解耦真承重（认知经 MCP stdio 单端口与具体宿主解耦，M×N→M+N），则 mcp_server.py --selftest 协议五项——S1 initialize 回协议版本/S2 tools/list 与实现同源/S3 未知工具 fail-closed/S4 未知方法 fail-closed/S6 工具名逐字同源无宿主前缀——须全 PASS；任一 FAIL 即证伪解耦声明。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts\\mcp_server.py --selftest",
+   "evidence": "R414 实测：mcp_server --selftest 自证 PASS（21/21），协议五项 S1 回协议版本/S2 tools-list 同源/S3 未知工具 fail-closed/S4 未知方法 fail-closed/S6 工具名逐字同源无宿主前缀全 PASS；S21 确认自测不写 mcp-calls 使用日志（只读自证）RC=0"
+  },
+  {
+   "system": "protocol_decoupling_lsp_mcp",
+   "sub": "domain_overlap_arbitration",
+   "state": "verified",
+   "hypothesis": "若重叠域仲裁真承重（多宿主工具名域重叠靠单一真相源仲裁，吸收灵枢 toolPrefix 事故），则 mcp_server TOOL_NAME_POLICY 的 canonical 口径须判正常态通过，且注入宿主前缀/声明实现不同源/canonical 外裸名漂移三条反事实须全判红；若判据恒真常绿或任一反事实漏检，则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts\\negatives\\mcp_tool_prefix.py; python scripts\\mcp_server.py --selftest",
+   "evidence": "R414 实测：negatives/mcp_tool_prefix.py 负例自证 PASS（4/4）——POS 正常态=True、N1 宿主前缀 lingshu_gate=False、N2 声明实现不同源=False、N3 canonical 外裸名 gate_v2 漂移=False；mcp_server --selftest S6 工具名逐字同源且无宿主前缀 PASS（21/21）RC=0"
+  },
+  {
+   "system": "adversarial_review",
+   "sub": "critique_evidence_binding",
+   "state": "verified",
+   "hypothesis": "若评审意见证据绑定真承重（L4 锚点须绑定真在 gate 且真守该 claim 的判据，防改串刷绿），则 say_do_alignment.source_anchor_weak 须对文案锚点与「判据不守该 claim」锚点判弱，对 critique_evidence_binding 的真 L4 锚点（check_say_do_alignment，真在 gate 接入且守该 claim）判合法放行；若假锚点放行，则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts\\say_do_alignment.py --selftest; python -c \"import sys; sys.path.insert(0,'scripts'); import say_do_alignment as sda; gc=sda._gate_called_checks(); idx=sda._index_criteria(); print('real_weak=%s' % sda.source_anchor_weak('critique_evidence_binding', {'L4':['check_say_do_alignment']}, gc, idx)); print('fake_weak=%s' % sda.source_anchor_weak('critique_evidence_binding', {'L4':['无反例被抓']}, gc, idx)); print('wrong_guard_weak=%s' % sda.source_anchor_weak('critique_evidence_binding', {'L4':['check_prerequisite']}, gc, idx))\"",
+   "evidence": "R414 实测：say_do_alignment --selftest 13/13 PASS（含文案锚点/断言文案/判据不守claim 三类锚点负例被抓）；真实绑定：check_say_do_alignment（guard 真在 gate 主流程接入）=False 放行，假文案「无反例被抓」=True、错挂 check_prerequisite=True 均判弱 RC=0"
   },
   {
    "system": "engineering_cybernetics_qian",
@@ -69,6 +149,38 @@
   },
   {
    "system": "engineering_cybernetics_qian",
+   "sub": "loop_stability",
+   "state": "verified",
+   "hypothesis": "若拓扑完整性对账（_topo_complete_errors：从各动作脚本 _src_hash 自动推导真实输入依赖，与手写 after 声明对账）真承重于回路稳定，则推导出的依赖集须非空（对账在真实数据上运行而非空转），且当前 after 声明须全覆盖（topo_errors=0，刷新链拓扑序无漏声明、派生物不致陈旧）；若 deps 为空（空转对账）或 errors>0（漏声明→回路失稳），则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python -c \"import sys; sys.path.insert(0,'scripts'); import active_cognition_loop as acl; deps=acl._declared_output_deps(); nd=sum(1 for v in deps.values() if v); edges=sum(len(v) for v in deps.values()); errs=acl._topo_complete_errors(); print('actions=%d deps_nonempty=%d dep_edges=%d topo_errors=%d'%(len(deps),nd,edges,len(errs))); [print('ERR',e) for e in errs]\"",
+   "evidence": "R414 实测：actions=43 deps_nonempty=16 dep_edges=31 topo_errors=0（真实依赖集非空且 after 声明全覆盖，无「ACTION 拓扑不完整」错误输出）RC=0"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "fault_tolerance",
+   "state": "verified",
+   "hypothesis": "若容错机制（fail-closed＋收据留痕，check_silence_and_fail_open 的 do 侧承载）真承重，则故障注入样本须被抓出而非静默通过：ACL 注入未执行收据须判「缺有效收据」、注入任意命令须被白名单拒绝；AL 注入伪 LOOP/无边证据/递归未解析/遍历对账不平须被验证器抓出；任一注入样本静默通过（FAIL）即证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts/active_cognition_loop.py --selftest; python scripts/abstraction_lattice.py --selftest",
+   "evidence": "R414 实测：ACL selftest 8/8 PASS（注入未执行被抓出＝收据强制／注入任意命令被拒绝＝白名单 fail-closed）RC_ACL=0；AL selftest 12/12 PASS（注入伪 LOOP/无边证据/未解析/对账不平全部被抓出）RC_AL=0"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "observability",
+   "state": "verified",
+   "hypothesis": "若可观测性判据（observe 段：在场↔消费＝状态被读取，presence_consume 轴承载）真承重，则控制论透镜的 observe 要素须在 criteria-index 有判据承载（has_carrier=true、carried_n>0）；若 observe 段无承载且透镜不显式记 observe gap（静默放行），则证伪——同时透镜 selftest 须证「缺要素/无承载」负例有判别力，否则 gap 报告机制本身空转。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python -c \"import sys,json; sys.path.insert(0,'scripts'); import control_loop_lens as cll; d=cll.build(); els={e['element']:e for e in d['elements']}; o=els.get('observe'); print('observe=',json.dumps(o,ensure_ascii=False)); print('gaps=',json.dumps(d['gaps'],ensure_ascii=False))\"; python scripts/control_loop_lens.py --selftest",
+   "evidence": "R414 实测：observe 段 members=15 carried_n=15 has_carrier=true（承载判据含 check_a4_self_audit/check_absorption_audit/check_cognition_topology 等，列表示 8 条），gaps=[]（全有承载故无缺口）；control_loop_lens selftest 3/3 PASS（负例缺要素判红／负例无承载记 gap）RC=0"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
+   "sub": "controllability",
+   "state": "verified",
+   "hypothesis": "若可控性判据（actuate 段：暴露→处置＝施加作用，trigger_dispose 轴承载）真承重，则 actuate 要素的承载判据不仅须在 criteria-index 登记，还须是 cognition_gate.py 中真定义的 check_* 判据（仅登记不真定义＝空话）；若 actuate 段无承载、或承载判据在 gate 中无真定义，则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python -c \"import sys,json,pathlib; sys.path.insert(0,'scripts'); import control_loop_lens as cll; d=cll.build(); els={e['element']:e for e in d['elements']}; a=els.get('actuate'); gate=pathlib.Path('scripts/cognition_gate.py').read_text(encoding='utf-8',errors='ignore'); defs={ln.split()[1].split('(')[0] for ln in gate.splitlines() if ln.startswith('def check_')}; carried=(a or {}).get('carried_by_index') or []; real=[c for c in carried if c in defs]; print('actuate=',json.dumps(a,ensure_ascii=False)); print('carried_checked=%d real_gate_defs=%d missing=%s'%(len(carried),len(real),[c for c in carried if c not in defs]))\"",
+   "evidence": "R414 实测：actuate 段（axis=trigger_dispose）members=6 carried_n=6 has_carrier=true；6 条承载判据（check_cognition_ledger/check_dimension_reflow/check_disposition_matrix/check_obs_disposition/check_operator_adopt/check_round_closure）在 cognition_gate.py 全部真定义（carried_checked=6 real_gate_defs=6 missing=[]）RC=0"
+  },
+  {
+   "system": "engineering_cybernetics_qian",
    "sub": "control_loop_closure",
    "state": "verified",
    "hypothesis": "若控制回路闭合真承重，则观测/比较/控制/反馈/射程/增益六段缺任一承载判据时透镜须报 gap，断链不得静默通过",
@@ -77,86 +189,41 @@
   },
   {
    "system": "software_architecture",
+   "sub": "separation_of_concerns",
+   "state": "verified",
+   "hypothesis": "若作用域分档（引擎资产不得从状态根解析、拼接作用域≠载体作用域即缺陷）真承重，则 scope_split.py 的 AST 审计遇到「root 拼引擎资产」须点名（file:line）报 ERROR，且不得把 state 档合法拼接误判为错配；若审计输出 engine_hits>0 而 errors 为空（漏报），或 state 档拼接被误报为 error（作用域混淆），则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts\\scope_split.py",
+   "evidence": "R414 实测：scope_split.py AST 审计 scanned=166、engine_hits=1 且 errors=1 点名 scripts/_r414_aggregate.py:13 用 root 拼引擎资产 'scripts'（作用域错配判 ERROR，发布后必崩的缺陷形态被机检抓住）；state_hits=130 只报数不判（未混淆作用域）；io_closure.ok=38 err=[]（paths.py 载体有真实消费边）RC=0"
+  },
+  {
+   "system": "software_architecture",
    "sub": "single_source_of_truth",
    "state": "verified",
    "hypothesis": "若单一真值真承重，则平行第二真值源（派生件漏登记）必须被对账抓出，自指漂移不得进判据哈希",
    "experiment": "python scripts/verdict.py --selftest（自产件漏登记须被抓）",
    "evidence": "R413 实测：verdict --selftest 16 断言 0 失败，RC=0"
+  },
+  {
+   "system": "software_architecture",
+   "sub": "module_cohesion",
+   "state": "verified",
+   "hypothesis": "若模块内聚（族归属按共享机理/cell 组成判定，不按成员数）真承重，则 family_split.py --selftest 的反复活负例须被 AST 扫描抓出（私有数值阈值/超上限输出→判红），且实测大族（≥13 成员）不得带超限标记、小族也能产生带 member+cell 证据的复核候选；若负例未被抓（判别力退化），或候选/超限标记按成员数触发，则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts\\family_split.py --selftest; python scripts\\family_split.py --json",
+   "evidence": "R414 实测：--selftest 6/6 PASS（含「R414 反复活负例：私有 12 阈值/超上限输出被 AST 扫描抓出」「≥13 成员族仍无超限标记（2 个实测大族）」「check() 不再产出超限类错误/告警」）；--json build schema=2、families=19、review_candidates=10、minority_candidates=26；MM-13(n=19)/MM-20(n=13) 大族无超限标记，MM-03(n=5) 小族产生带 member+cell 证据的拆分复核候选 RC=0"
+  },
+  {
+   "system": "software_architecture",
+   "sub": "dependency_direction",
+   "state": "verified",
+   "hypothesis": "若依赖方向（派生层禁手改：SKILL.md 的 GEN 区块由 gate-spec 单向生成器派生，漂移须被机检抓住不得静默放行）真承重，则：(a) 当前仓 skill_gen.py --dry 须读 drift.ok=true（渲染与 spec 一致）；(b) 对缺渲染源的 root 同命令须读 ok=false 并显式报因（fail-closed）；(c) gate 的 check_generated_block 把非 ok 映射为 ERROR 且判据真接入 gate 主流程。若 (a) 为假或 (b) 读 ok=true（渲染源缺失仍放行），则证伪。",
+   "experiment": "$env:PYTHONIOENCODING='utf-8'; python scripts\\skill_gen.py --dry; python scripts\\skill_gen.py --root .\\__r414_probe_missing__ --dry; python -c \"import sys; sys.path.insert(0,'scripts'); import cognition_gate as cg; errs, rows = cg.check_generated_block('.', None); print('errors=', errs); print('rows=', rows)\"",
+   "evidence": "R414 实测：当前仓 drift={\"ok\":true}（GEN 区块与 gate-spec 渲染一致，RC=0）；缺渲染源 root（--root .\\__r414_probe_missing__）drift={\"ok\":false, why=\"gate-spec 不可读，渲染源缺失（派生层无从校验）\"} 且未创建任何目录（fail-closed 不放行）；gate check_generated_block 直调 errors=[]、doc=通过、guard=\"EXIT=1 硬门禁（派生层禁手改）\"；say_do_alignment 对账 dependency_direction do=true guards=[check_generated_block] kinds=[]（其 selftest 13/13 含「判据不守该claim被抓」）RC=0"
   }
  ],
  "pending": [],
  "falsified": [],
- "missing": [
-  {
-   "system": "conceptual_bootstrapping",
-   "sub": "cache_and_reuse"
-  },
-  {
-   "system": "conceptual_bootstrapping",
-   "sub": "curriculum_order"
-  },
-  {
-   "system": "conceptual_bootstrapping",
-   "sub": "garden_pathing"
-  },
-  {
-   "system": "conceptual_bootstrapping",
-   "sub": "reprocessing"
-  },
-  {
-   "system": "assembly_theory",
-   "sub": "assembly_index"
-  },
-  {
-   "system": "chain_structured_knowledge",
-   "sub": "prerequisite_graph"
-  },
-  {
-   "system": "chain_structured_knowledge",
-   "sub": "concrete_to_abstract"
-  },
-  {
-   "system": "protocol_decoupling_lsp_mcp",
-   "sub": "protocol_decoupling"
-  },
-  {
-   "system": "protocol_decoupling_lsp_mcp",
-   "sub": "domain_overlap_arbitration"
-  },
-  {
-   "system": "adversarial_review",
-   "sub": "critique_evidence_binding"
-  },
-  {
-   "system": "engineering_cybernetics_qian",
-   "sub": "loop_stability"
-  },
-  {
-   "system": "engineering_cybernetics_qian",
-   "sub": "fault_tolerance"
-  },
-  {
-   "system": "engineering_cybernetics_qian",
-   "sub": "observability"
-  },
-  {
-   "system": "engineering_cybernetics_qian",
-   "sub": "controllability"
-  },
-  {
-   "system": "software_architecture",
-   "sub": "separation_of_concerns"
-  },
-  {
-   "system": "software_architecture",
-   "sub": "module_cohesion"
-  },
-  {
-   "system": "software_architecture",
-   "sub": "dependency_direction"
-  }
- ],
+ "missing": [],
  "orphan": [],
  "broken": [],
- "src_hash": "456d5e138f365b05"
+ "src_hash": "e003fcec6c4cfeee"
 }

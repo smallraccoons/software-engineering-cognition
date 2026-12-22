@@ -3731,10 +3731,10 @@
     "name": "门禁卫生",
     "question": "门禁自己是不是被守夜点压住（err 里有几个是存量守夜点 vs 本轮引入）？",
     "reading": "1 - (n_err - n_sleep_err)/max(1, n_err+1)；≈ 1 好",
-    "value": 0.667,
+    "value": 1.0,
     "min": 0.9,
-    "ok": false,
-    "short": true
+    "ok": true,
+    "short": false
    },
    {
     "key": "closure",
@@ -3753,7 +3753,7 @@
    "reflow": 0.755,
    "evidence": 1.0,
    "selftest": 0.877,
-   "hygiene": 0.667,
+   "hygiene": 1.0,
    "closure": 0.933
   },
   "n_crit": 154,
@@ -3761,18 +3761,16 @@
   "n_consumes": 59,
   "n_reflow": 213,
   "n_neg": 135,
-  "shallow": [
-   "hygiene"
-  ],
-  "n_gate_err": 5,
-  "n_gate_sleep_err": 3,
-  "n_gate_new_err": 2,
+  "shallow": [],
+  "n_gate_err": 0,
+  "n_gate_sleep_err": 0,
+  "n_gate_new_err": 0,
   "n_closure_den": 15,
   "n_closure_closed": 14,
   "closure_missing": [
    405
   ],
-  "depth_score": 0.857
+  "depth_score": 1.0
  },
  "stages": {
   "stage_predicates": [
@@ -3868,16 +3866,16 @@
    },
    {
     "kind": "inherit",
-    "object": "closure",
-    "claim": "闭环完成率 读数 0.93 应保持 ≥0.60",
-    "falsifier": "下段该维读数 < 0.60（深度退化）",
+    "object": "hygiene",
+    "claim": "门禁卫生 读数 1.00 应保持 ≥0.90",
+    "falsifier": "下段该维读数 < 0.90（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
-    "kind": "revisit",
-    "object": "hygiene",
-    "claim": "门禁卫生 读数 0.67 低于阈值 0.90",
-    "falsifier": "下一轮读数仍 < 0.90（浅未修）",
+    "kind": "inherit",
+    "object": "closure",
+    "claim": "闭环完成率 读数 0.93 应保持 ≥0.60",
+    "falsifier": "下段该维读数 < 0.60（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
@@ -3953,6 +3951,6 @@
   }
  ],
  "evidence_level": "E2",
- "src_hash": "ea4d8c0cf8119da5",
- "at": "2026-12-22 19:49:38"
+ "src_hash": "ae0f555a96d7d715",
+ "at": "2026-12-22 21:52:18"
 }

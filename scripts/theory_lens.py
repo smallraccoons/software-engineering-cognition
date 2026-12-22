@@ -82,8 +82,8 @@ FRAMEWORKS = {
                                       "criteria": ["check_generated_block", "check_source_coverage"]},
                     "coverage": {"means": "控制射程覆盖域", "axis": "scope_cover",
                                  "criteria": ["check_scope_split", "check_gate_sections"]},
-                    "gain_limit": {"means": "增益约束防振荡", "axis": "constrain_free",
-                                   "criteria": ["check_family_cap", "check_capacity_rate"]},
+                    "gain_limit": {"means": "增益/容量增长约束防振荡（不含族人数上限）", "axis": "constrain_free",
+                                   "criteria": ["check_capacity_rate"]},
                 },
             },
             "systems_science": {

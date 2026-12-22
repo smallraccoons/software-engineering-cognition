@@ -23748,14 +23748,14 @@
       "dst": "crit:check_abstraction_lattice",
       "type": "GUARDED_BY",
       "source": "archive/governance/contradictions.md",
-      "note": "矛盾 X27 落点守卫载具对账（modbase:abstraction_lattice.py,mod:abstraction_lattice.py）→ 判据 check_abstraction_lattice"
+      "note": "矛盾 X27 落点守卫载具对账（mod:abstraction_lattice.py,modbase:abstraction_lattice.py）→ 判据 check_abstraction_lattice"
     },
     {
       "src": "contr:X27",
       "dst": "crit:check_cognitive_bootstrap",
       "type": "GUARDED_BY",
       "source": "archive/governance/contradictions.md",
-      "note": "矛盾 X27 落点守卫载具对账（mod:cognitive_bootstrap.py,modbase:cognitive_bootstrap.py）→ 判据 check_cognitive_bootstrap"
+      "note": "矛盾 X27 落点守卫载具对账（modbase:cognitive_bootstrap.py,mod:cognitive_bootstrap.py）→ 判据 check_cognitive_bootstrap"
     },
     {
       "src": "contr:X27",

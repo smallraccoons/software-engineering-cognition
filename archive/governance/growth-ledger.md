@@ -5996,3 +5996,10 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - falsifier: 若生长验证 selftest 负例（裁而无证/孤儿/不可证伪假设）不再被抓，或生长验证视图漏出 SELF_OUTPUTS 致 specimens 每轮互踩失配，或 4 条 verified 复测实验转 FAIL（机制判别力退化），则本契约的承重判断被证伪。
 - reverse_target: scripts/growth_verification.py, scripts/cognition_gate.py#check_growth_verification
 - reflow_to: archive/.growth-verification.json（execute-all growth_verification_refresh 每轮刷新；falsified 条目回流 absorption_audit 复审承重主张深度）
+
+**N-359（R414·生长验证全覆盖＋ACL 规模拆分）** 17 条缺登承重吸收经四线并行子智能体补齐（每线写范围不相交，仅写各自批次文件）：假设＝若-则-证伪式可证伪声明、实验＝只读实跑、双实验床（负例注入判红＋真实数据消费实跑 0 error），17/17 裁 verified，生长验证 21/21 全覆盖（缺登 0/待裁 0/证伪 0/孤儿 0；err=0 warn=0）。ACL 规模拆分：ACTION_SPECS 纯数据块（305 行，零内部引用）迁出至 acl_actions.py，import 再导出保外部契约（deep_absorption/growth_loop/rescan/loop_ext 均经 acl.ACTION_SPECS 可读，43 动作完好），ACL 1009→707 行消软线超限；gv-cyber 线证实拆分后 selftest 8/8 仍 PASS。门禁 PASS 0 ERR / 1 WARN（较 R413 末态 4 WARN 净减 3：缺登 17→0、ACL 软线消、hygiene 消）。旁证：gv-arch 线 separation_of_concerns 实验在本轮任务期间真实抓住一条活违规（临时 driver root 拼引擎资产，scope_split AST 审计 file:line 点名）——判别力非空转。证据级E2
+
+- borrowed_from: N-358（生长验证契约 R413 立约，本轮补缺登达成全覆盖）
+- falsifier: 若 17 条登记任一条无实跑读数（evidence 无 RC/读数编造）或实验命令不可复跑，则「全覆盖 verified」被证伪；若 ACL 拆分破坏外部消费者 acl.ACTION_SPECS 读取或 execute-all 拓扑对账，则拆分判断被证伪。
+- reverse_target: N-358（契约立约轮：当时 4 verified/17 缺登，本轮补至 21/21）
+- reflow_to: growth_verification 契约——候选后续：①「双实验床」模式（负例注入＋真实数据消费）是否升为登记模板写入契约 docstring；②scope_split 活违规提示 AST 审计面可延伸至临时文件（_r4xx_*.py）；③acl_actions.py 与 cognition_loop_ext.EXTRA_ACTIONS 的两段白名单是否合并为单一数据源。
