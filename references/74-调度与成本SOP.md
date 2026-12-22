@@ -38,51 +38,27 @@
 - R353：注册后再次重复——纪律须**机制化**（本文件 + M 条目 + 账本 D 记录），由人查而非自报。
 
 
-## R356 编排优化实测（消费层；不改阈值掩盖）
-- 真实归因（上一会话 0192319e，`token_cost_audit.py`）：tool_result 1,895,702 B / 516 条，其中 pwsh 1,265,616 B、read 434,078 B；cognition MCP 读态回包合计不足 3KB。compaction shadowed_tokens 184,295，assistant reasoning 1,106,570 chars。**主浪费是 agent 编排（巨量 shell/整文件 read 回灌），不是工具 schema 本身**。
-- MCP 工具编排（R356 实改 mcp_server.py）：gate 先跑一次 --json，默认只投影计数+Top-N 告警，支持 match/limit=0，json=true 才回全矩阵；criteria_list 支持 query/cell/offset，默认 40 条（实测回包 19,821→5,353 B，−73%；query=family 580 B）；disposition_list 默认 30 条+统计（19,244→10,084 B，−47.6%）。tools/list 一次增 626 B（3,003→3,629 B）换每次调用显著收敛。
-- 纪律：先取 gate 摘要/match，别为一条告警拉全矩阵；读态先过滤/分页再取；禁止整段 dump 源码/JSON 再在模型里切片（用脚本只输出计数字段/Top-N）。薄 MCP 只减少回包，**真正的 token 大头在 agent 自己的调用方式**。
+## [已归档] R356 编排优化实测（消费层；不改阈值掩盖）
 
+> [已归档] R356 编排优化实测（消费层；不改阈值掩盖） · 1160 B → archive/cold/74-R356-R356-编排优化实测.md
 
-## R357 机制/元机制补充（性能与语义第一性）
+## [已归档] R357 机制/元机制补充（性能与语义第一性）
 
-- **S8 同源收据增量**：`gate` 默认先验 `verdict`：仅 `PASS/0 err + source_hash == 现行认知源哈希 + 告警不含 freshness（陈旧/失效/过期/滞后/未复跑/stale）` 才命中复用（~47ms，不启子进程）。原因：source_hash 排除自产派生件以防自指，源同源≠派生态同源；重派生可清除/新增 freshness 告警（R357 实测）。源不匹配/缺失/损坏/FAIL/含时效告警/请求 json/refresh → 回退完整门禁；键是内容哈希不是时间。
-- **S9 回包预算在边界**：所有 `tools/call` 结果统一过 `_bound_response`，物理上限 16000B；超限只截列表型载荷，保留 total/统计，必须带 `budget_truncated` 与 hint。新工具不能因忘记设 limit 而把上下文灌爆；调用方见截断须过滤/分页，不得当全量。
-- **T7 性能先量后改**：`GATE_TRACE=1` 看分段+判据 Top（`sum_check_ms` 对 total 的缺口也是观测债），`cProfile -o .tmp_perf/...` 看自时/累计。判据是「同一不可变输入的纯计算是否按调用者重复 N 次」；修法＝共享索引/按内容哈希缓存/去掉确定无效扫描，并用负例/原语义回归自证，不以本机绝对秒数或改阈值冒充优化。当前已做 `xdomain._frags` lru_cache+提前 break；下一批仍待做者如实列在 references/76。
+> [已归档] R357 机制/元机制补充（性能与语义第一性） · 1411 B → archive/cold/74-R357-R357-机制-元机制补充.md
 
-## R357 语义治理 SOP（归属三态，防把 infra 当债）
+## [已归档] R357 语义治理 SOP（归属三态，防把 infra 当债）
 
-- **G-SEM-1 先判角色再谈归属**：member＝共享可迁移失败机理；infra＝对象是治理产物自身（须 `infra_by` 可解析+`infra_name` 与路径前缀一致）；orphan＝两者皆无才是债。不得把 infra 塞进机制族凑覆盖，也不得把 orphan 改叫 gap/infra 藏债。
-- **G-SEM-2 scope 必须带可解析治理产物指针**：`scripts/xxx.py#fn` 或 `archive/...json` 等；`auto_adjudge` 只认显式路径。自然语言描述不能作为 infra 裁定依据。
-- **G-SEM-3 迁族有据可查**：只走 `members_link.rehome`；强制 why 非空、源族确含、目标族不含。源族 `member_moves` 留 {member,from,to,why,by}，两侧 `members_by` 留痕。数量不参与归属；共享失败机理才是判据。多归属走 adopt 保留并标主副，不冒充迁移。
-- **G-SEM-4 零成员≠可硬塞**：族是检索词表时可以零成员（保留别名作召回），但不得计入承重；不造假成员。
-- **G-SEM-5 层间图用共享实体 id 对账**：语义→拓扑判据152/152、族修后20/20（零成员族也须有节点，节点存在性不得依赖有边）；认知图778边里687条是相似性/同格邻接，不得当承重；直接实证仅覆盖10判据而抽象层DEPEND覆盖32，两投影不一致须收束，不拿总度数冒充证据。
+> [已归档] R357 语义治理 SOP（归属三态，防把 infra 当债） · 1390 B → archive/cold/74-R357-R357-语义治理-SOP.md
 
+## [已归档] R358 设计原则补丁（认知插件缺陷补齐，详见 references/77）
 
-## R358 设计原则补丁（认知插件缺陷补齐，详见 references/77）
+> [已归档] R358 设计原则补丁（认知插件缺陷补齐，详见 references/77） · 1436 B → archive/cold/74-R358-R358-设计原则补丁.md
 
-- **D1 命名空间即类型**：节点 id 前缀是类型声明；合成/执行/收据节点不得借用 CRIT: 被判据索引认领。执行收据改为 `RECEIPT:execution`。
-- **D2 角色决定检索入口**：member→机制族别名/格；infra→`mech_role=infra` + `infra_by/infra_name`（criteria_list 已支持，S18）；orphan→修复队列。三态各有出口，互不冒充。
-- **D3 共享不可变中间量**：`astindex.walk(tree)` 共享整树 tuple（只缓存整树，不缓存子树防 O(n²)）；消费者 scope_check/harden_probe/time_dependence/scope_split 不再各走一遍；只读、可 clear、有 stats/selftest。
-- **D4 缓存键=影响答案的全部输入**：源哈希是第一键； freshness 告警是第二键；PASS/0err/同源/无时效告警才命中，否则回退完整门禁。
-- **D5 警告有出口才保留**：备份在 TTL 内（7 天，保最新锚）不是缺陷，提前删或缩 TTL 求绿禁止；到期未回收再查 gc 实效。infra 是第二分类不是无族欠账；零成员族不造假填充。
-- R358 仍未决算：P1 子树重复 ast.walk/criteria_sv/write_points、P3 archive 净增、capacity ledger 未接按轮、r217 发布快照、CO_CARRIED(10判据) vs DEPEND(32判据) 投影不一致、6 条双归属主副声明、.infra-index 持久视图；不得声称已全部关闭。
+## [已归档] R365 闭环/LOOP/机制协调元认知 SOP（审计见 references/84）
 
+> [已归档] R365 闭环/LOOP/机制协调元认知 SOP（审计见 references/84） · 1407 B → archive/cold/74-R365-R365-闭环-LOOP-机制协调元.md
 
-## R365 闭环/LOOP/机制协调元认知 SOP（审计见 references/84）
+## [已归档] R368 复用规程（收束 R367 最近10轮显式跨轮复用0的证据链缺口）
 
-- **C1 闭环五要件**：Trigger/Actuator/Observable/Decision/Termination 缺一不叫LOOP；存在判据≠运转≠有效。
-- **C2 三层证据分列**：存在性（表/判据）＜运转性（收据/命中）＜有效性（同量前后改善）；结构代理（turn_rate/reuse_gain/net_force可达性）不得冒充疗效。
-- **C3 元认知必须有消费者**：11条元认知逐条列 consumer+失效观测；当前 meta_hungry=7（M4/M5/M6/M8/M9/M10/M11）未闭环，不得以已登记=已闭环。
-- **C4 成员级守卫优先**：归因类类目守卫是兜底，不等于每成员已接线；未接成员入协调队列。
-- **C5 反馈成图**：L0执行回执(RECEIPT→EXEC)与L4制度反馈分开；语义反馈边须带 from失败签名/to规则或判据/decision/evidence，可复算。
-- **K1 协调键单一**：criterion name / family id / infra_by infra_name / H-id / 台账编号；散文引用不成边。
-- **K2 主副明确**：多归属 primary∈owned 且 secondary 精确覆盖其余；缺或半填仍WARN。
-- **K3 变更路由**：实例层WARN不得只改文案/阈值；回产生层→改机制/SOP→重跑同量；修不了/人裁挂owner/due。
-- **K4 预算守恒**：新增条款/判据/元机制必须有消费者、可失效观测和成本；超软线先拆职责，不靠删注释。
+> [已归档] R368 复用规程（收束 R367 最近10轮显式跨轮复用0的证据链缺口） · 642 B → archive/cold/74-R368-R368-复用规程.md
 
-
-## R368 复用规程（收束 R367 最近10轮显式跨轮复用0的证据链缺口）
-- **R1 显式复用编号**：C/M/D/R 条目的 borrowed_from 除判据名外，若消费更早轮沉淀，必须列前轮条目号（N-/C-/M-/D-/R-）；无显式复用写 `none（本轮新造）`，不得只写判据名冒充跨轮复用。
-- **R2 第二观测面分列**：criteria 名引用另算，不跟编号 cross_round 合成一个 reuse 分数。
-- **R3 复用非疗效**：cross_round≥1 只证显式引用，不证产物有效或带来改善；疗效须同量前后改善。历史台账 append-only 不改写，从 R368 起新条目执行。
