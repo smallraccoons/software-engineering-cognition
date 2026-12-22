@@ -1,0 +1,342 @@
+{
+ "schema": 1,
+ "role": "state",
+ "version": "R373",
+ "why": "P5 判断案卷试点：仅重大/不确定/难逆/价值冲突判断立卷。用户 R373 授权按推荐执行；J-001 是用户已批准的方向决定（用于留存判断结构与可校准预测），J-002 是真实未决政策事项（owner=user，机器不代裁）。",
+ "boundary": "案卷记录判断，不代替证据/门禁；概率预测到期按Brier计分，样本少只报原始分；定性情景不计Brier。未回填结果保持pending。",
+ "cases": [
+  {
+   "id": "J-001",
+   "question": "下一阶段认知框架应把稀缺注意力主投在哪里：强化判断与注意力编排，还是先扩全局数据/模型，或先优化执行效率与产品化？",
+   "owner": "user",
+   "created_at": "R373",
+   "status": "closed",
+   "stakes": "high",
+   "reversibility": "hard",
+   "novelty": "high",
+   "uncertainty": "high",
+   "options": [
+    {
+     "id": "A",
+     "label": "判断与编排优先（P5）",
+     "description": "以重大判断案卷和五模一观编排为主攻；总情简报/结果校准为支撑；守成门禁保持可靠并限制边际扩产。",
+     "pros": [
+      "直接指向用户指出的判断力、全局观、重点不突出三个约束。",
+      "保留R372门禁与收据地基，不推倒重来。",
+      "可用少量真实判断小步验证，失败成本可控。"
+     ],
+     "cons": [
+      "判断质量难以短期量化，存在做成文书仪式的风险。",
+      "要求用户/助手改变按条数计进步的习惯，需要耐心。",
+      "全局态势/校准收益较间接，可能被紧急琐事抢占。"
+     ]
+    },
+    {
+     "id": "B",
+     "label": "先扩全局数据/知识模型",
+     "description": "先建更大的世界知识、图谱、态势仪表盘，再谈判断。",
+     "pros": [
+      "可先获得更宽的结构化视野。",
+      "偏信息供给，容易展示工作量。"
+     ],
+     "cons": [
+      "知识更多不等于判断更好，可能继续局部繁荣。",
+      "没有目标与取舍，全局会退化为大仪表盘。",
+      "回报周期长且难以验证是否改变行动。"
+     ]
+    },
+    {
+     "id": "C",
+     "label": "先优化执行效率与产品化",
+     "description": "继续强化门禁、自动派生、分发与打包，以更稳定/更快交付为首要目标。",
+     "pros": [
+      "执行底座已强，边际工程风险较低。",
+      "产品化能带来直接可用性收益。"
+     ],
+     "cons": [
+      "这是在已有强项上继续加码，未解决判断/方向瓶颈。",
+      "可能让规则与流程继续通胀。"
+     ],
+     "deferred_note": "不是永远不做；作为守成/后续独立议题，不与本阶段主攻争注意力。"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "当前系统的主要约束是判断转化与注意力配置，而不是认知产量或结构正确性不足。",
+     "status": "untested",
+     "confidence": 0.55,
+     "evidence": "R372读数：五类均衡、自评内部维度高、判据以结构与覆盖为主；属结构同构非因果证明。",
+     "review_note": "R375注意力偏support基础设施；R377 PD-005未获真实使用，因果仍未证明，保留弱支持但不声称证实。"
+    },
+    {
+     "id": "A2",
+     "text": "现有门禁/收据/派生链在降低新增规则投入后仍能保持可靠，不会因注意力转向而系统性劣化。",
+     "status": "supported",
+     "confidence": 0.8,
+     "evidence": "R372终验0err/0warn、白名单真实拆减、同量复核；仍须持续守成验证。",
+     "review_note": "新增遥测/规范/复盘后最终门禁PASS/0err/0warn且ACL 12/12；守成可靠性暂支持，不证明未来。"
+    },
+    {
+     "id": "A3",
+     "text": "选择性判断案卷+总情简报能在1–2轮内产生真实决策价值，而不只是额外文档负担。",
+     "status": "falsified",
+     "confidence": 0.55,
+     "evidence": "世界知识类比与设计推理；尚无本地前瞻试验。",
+     "review_note": "R377到期仅内部自测调用与自指预测；无真实用户/其他会话使用执行入口或引用案卷改变实际安排的证据，预注册条件未达。"
+    }
+   ],
+   "evidence": {
+    "for": [
+     "用户R373指出生长均衡无重点、全局观不够、判断力不足，并指令按推荐建议执行。",
+     "R372账本/飞轮/健康读数显示强项集中在内部生产与结构合规。",
+     "VSM、元推理/VOI、双环学习、校准研究等世界知识一致指向方向/判断/注意力缺口。"
+    ],
+    "against": [
+     "没有实验证明主投判断能更快改善用户最终结果；也可能真正瓶颈是外部任务不足或产品化。",
+     "更多规则/更严门禁在历史上确实减少特定错误，不能全盘否定守成的价值。"
+    ]
+   },
+   "missing_information": [
+    "用户对最终lagging结果（少返工/快决策/跨域迁移/创新）的权重未量化",
+    "判断与编排试点的真实时间成本尚无基线",
+    "哪些历史规则真正改变过决定/避免损失未逐条归因"
+   ],
+   "red_team": {
+    "strongest_counterargument": "这可能是又一次“生产新概念/新文档”的自我循环：把判断力不足转化为更多元认知流程，却没有外部结果证据；而用户真正需要的是在具体业务任务里变强，不是给框架再加一层。",
+    "failure_mode": "试点产出几份漂亮案卷和简报，但关键决定仍靠旧直觉或用户裁定；新增记录成本上升，五类均衡被新仪式替代。"
+   },
+   "decision": {
+    "chosen_option": "A",
+    "rationale": "用户明确批准按推荐执行。选择A是因为它直接指向自评暴露的约束且先用小试点验证；B/C的合理部分分别纳入全局态势支撑与守成边界，不另立并列主攻。",
+    "decided_by": "用户",
+    "authority": "用户 R373「按照推荐的建议执行」；推荐稿 references/92 §0/§5/§6阶段0",
+    "date": "2026-12-20",
+    "confidence": 0.72,
+    "closure_basis": "user_confirmation",
+    "user_authorization_ref": "用户 R373「按照推荐的建议执行」并基于 R372 推荐方案"
+   },
+   "triggers": {
+    "review_at": "R377",
+    "kill_criteria": [
+     "到R375仍没有任何案卷影响真实决定/安排，只新增文档与代码，则停止扩张并返工试点。",
+     "主门禁可靠性显著退化（持续FAIL或为过门禁降标准），优先恢复守成并重新判域。"
+    ],
+    "leading_indicators": [
+     "重大判断是否有明确owner/备选/反方/复看并真正被引用",
+     "是否出现原默认工作的明确降级/延后",
+     "预测到期是否如实回填或保留pending"
+    ]
+   },
+   "predictions": [
+    {
+     "id": "PD-001",
+     "kind": "probability",
+     "statement": "到R377，至少一个非用户裁量且非纯消警的事项（探索实验或主动判断议题）进入实际在制并留痕。",
+     "probability": 0.6,
+     "resolution_at": "R377",
+     "outcome": null,
+     "calibration_eligible": false,
+     "calibration_role": "process_check",
+     "noncalibration_why": "该预测由E-001/AT-R373-03自身进入在制即可满足，具自指性；不能作为判断校准证据。"
+    },
+    {
+     "id": "PD-002",
+     "kind": "probability",
+     "statement": "到R377，总情简报或案卷至少改变一次实际安排：某项原默认工作被明确延后、降级或改写，而不只是新增文档。",
+     "probability": 0.55,
+     "resolution_at": "R377",
+     "outcome": null,
+     "calibration_eligible": false,
+     "calibration_role": "process_check",
+     "noncalibration_why": "AT-R373-04 deferred由助手同轮自行记录，改变的是内部默认流程，缺独立外部观察；只作过程观察，不计校准。"
+    },
+    {
+     "id": "PD-003",
+     "kind": "probability",
+     "statement": "到R377，主门禁仍保持PASS/0 error，且没有为了让新框架变绿而降低关键门禁标准。",
+     "probability": 0.85,
+     "resolution_at": "R377",
+     "outcome": null,
+     "calibration_eligible": false,
+     "calibration_role": "guardrail",
+     "noncalibration_why": "近乎恒真的护栏/守门预测，p=.85不提供分辨力；只作安全约束观测，不计Brier。"
+    },
+    {
+     "id": "PD-005",
+     "kind": "probability",
+     "calibration_role": "calibration",
+     "calibration_eligible": true,
+     "statement": "到R377，存在至少一次非自测、非助手自指的真实用户/其他会话使用P5新入口（executive_brief/route_task）或引用案卷决定来改变其下一步行动。",
+     "probability": 0.2,
+     "resolution_at": "R377",
+     "resolution_spec": {
+      "window": "R376–R377",
+      "rule": "binary=1 iff 可核证据显示真实用户或其他会话（非selftest/非本轮助手内部自动调用）使用 executive_brief/route_task 或明确引用J-001/J-002决定影响其行动；仅助手自述/自测/内部工具调用不计。",
+      "evidence_required": ".workbuddy/mcp-calls.jsonl 中可归属真实调用的条目或用户消息/外部记录；须非mcp_server --selftest。",
+      "observer": "assistant记录+用户/独立审阅可复核；无证据则0，不补造。"
+     },
+     "outcome": {
+      "binary": 0,
+      "observed_at": "2026-12-20",
+      "resolved_round": "R377",
+      "evidence": "R377证据：.workbuddy/mcp-calls.jsonl route_task 24次仅2种相同自测参数夹具(12对)；executive_brief记录0次；无J-001/J-002引用或其它真实用户会话使用的可核记录；mcp日志末条 2026-12-20 13:19:34 早于/等同于自测回放，不改变行动；按PD-005预注册口径 binary=0。"
+     }
+    }
+   ],
+   "lesson": "A1核心假设未被反驳但未证；A3预注册收益条件被现实否证：无真实非自测使用/外部引用/实际安排改变。停止沿P5继续扩产，保留已建测量与规则能力；下一轮优先真实任务入口与真实场景，不再靠内部自测/自指指标证明价值。；R380预注册停止条件达成：J-001 closed，P5试点停止扩产；保留已建能力作守成资产，不宣称判断力提升；新主攻待用户给真实任务/方向。",
+   "calibration_note": "R376复核发现PD-001/002/003自指或护栏性质，冻结为非校准不准入Brier；仅PD-005为前瞻、可被真实用户行为证伪的校准预测。历史预测保留不改分。",
+   "review": {
+    "at_round": "R377",
+    "verdict": "partially_supported",
+    "evidence": [
+     "R377 MCP观测：route_task 24次全为两种自测夹具重复；executive_brief 0次；无案卷引用",
+     "J-001预测结算 PD-005=0，Brier=0.04；PD-001/002/003为非校准",
+     "R377 growth/docket 到期探针真实报direction_review_due、decision_review_due、prediction_due"
+    ],
+    "next_review_at": "R380"
+   },
+   "closure": {
+    "at_round": "R380",
+    "reason": "按R377预注册停止条件于R380关闭P5试点：R373–R380仍无任何真实非自测用户/其他会话使用executive_brief/route_task或引用案卷改变真实安排；此前R377已判partially_supported且A3 falsified、暂停扩产，R380复核条件未变。此为执行既定kill/停止条款，不冒充用户选择新方向。",
+    "evidence": [
+     "R380复核 .workbuddy/mcp-calls.jsonl：总3898行；executive_brief 0；route_task 30条仅2种自测参数签名（各15次），末条2026-12-20 13:49:27，均系R378自测隔离修复前的selftest回放；R378 S21后selftest不写日志，仍无真实非自测使用。",
+     "R377已结算PD-005=0(Brier0.04)；J-001 reviewed(A3 falsified, partially_supported)；R378/R379只做证据隔离与机制修复，无真实采用/安排改变；R379报告与方向契约预注册：R380前仍无真实使用则停止P5试点。",
+     "方向契约R377 horizon.review_trigger=R380；phase=pause expansion, pivot to real-task adoption evidence；用户R380继续推进触发到期复盘，机器按已授权停止条款关闭，不代选新价值方向。"
+    ],
+    "of_status": "reviewed",
+    "at": "R380"
+   }
+  },
+  {
+   "id": "J-002",
+   "question": "是否把「每轮再实践指引+固化点+复用计数」从 MANUAL JR 计划真伪 + 观测复用指标，升级为每轮硬门禁？",
+   "owner": "user",
+   "created_at": "R373",
+   "status": "decided",
+   "linked_user_action": "UA-08",
+   "stakes": "high",
+   "reversibility": "hard",
+   "novelty": "medium",
+   "uncertainty": "high",
+   "options": [
+    {
+     "id": "A",
+     "label": "维持人工JR + 观测（推荐默认）",
+     "description": "不把语义计划真伪强升每轮硬门禁；保留 append-only、MANUAL JR与R367/R368结构复用读数，持续观察。",
+     "pros": [
+      "避免用结构代理冒充语义正确导致误红/形式化。",
+      "保持现有治理成本，不打断真实执行轮。"
+     ],
+     "cons": [
+      "若人工复审松懈，每轮计划可能口号化。",
+      "缺少强制可能让复用停留在结构引用而非实效。"
+     ]
+    },
+    {
+     "id": "B",
+     "label": "升为每轮硬门禁",
+     "description": "每轮必须给出编号指引、固化点与复用计数，缺失或不可核即判红。",
+     "pros": [
+      "强制显式化，难以跳过。",
+      "短期结构指标会变整齐。"
+     ],
+     "cons": [
+      "机器仍难判断计划语义真伪与复用实效，容易奖励凑格式。",
+      "与不做无价值增长的安静轮冲突，可能制造新仪式。"
+     ]
+    },
+    {
+     "id": "C",
+     "label": "风险触发式检查",
+     "description": "平时保持人工+观测；仅当出现复用声明异常、重大方向调整或战略复盘轮时要求更严格证据。",
+     "pros": [
+      "把有限审查投到高风险处，可能兼顾成本与强度。",
+      "可避免每轮一律形式化。"
+     ],
+     "cons": [
+      "触发条件本身需校准与owner，增加编排复杂度。",
+      "可能漏掉未达到触发阈值的慢性口号化。"
+     ]
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "B1",
+     "text": "每轮计划/复用的语义真伪目前无法由确定性脚本可靠判断，结构引用不等于真实复用或疗效。",
+     "status": "untested",
+     "confidence": 0.8,
+     "evidence": "R367/R368：loop_feedback只证显式引用，不证有效；references/86·87有复用读数提升但未证明疗效。"
+    },
+    {
+     "id": "B2",
+     "text": "人工JR/MANUAL计划复核在真实使用中能起到足够作用；强升硬门禁的收益不抵误红与形式化成本。",
+     "status": "untested",
+     "confidence": 0.55,
+     "evidence": "当前只是推荐默认，未前瞻对照；UA-08为R341遗留。"
+    }
+   ],
+   "evidence": {
+    "for": [
+     "references/86/87显示结构复用指标从低到有，但作者本人标注非疗效；R372仍将该问题保留用户待决。",
+     "用户R373批准按推荐执行，默认选项A仍是当前建议，不代替最终价值裁定。"
+    ],
+    "against": [
+     "若没有硬约束，计划/固化点可能长期停留在散文口号，append-only和计划机制张力可能复发。",
+     "其他治理门禁硬化曾带来真实改善，不能先验排除B。"
+    ]
+   },
+   "missing_information": [
+    "人工JR复核实际投入与检出问题的历史样本",
+    "B方案形式化/误红成本的前瞻估计",
+    "C方案触发条件的可校准数据"
+   ],
+   "red_team": {
+    "strongest_counterargument": "维持人工看似谨慎，但可能把关键闭环寄托在“人会认真看”；没有强制时，每轮再实践指引容易变成摆设，从而让整个学习飞轮失去方向。",
+    "failure_mode": "选了A却未持续观测，口号化无人发现；或选B后大家只凑编号/计数，结构和真实计划的偏差更大。"
+   },
+   "recommendation": "推荐A（维持人工JR + 观测）为默认：继续如实观测结构复用与长期结果，不把不可机判的语义真伪强塞硬门禁；若人工复核连续失效或出现可验证的触发数据，再评估C。",
+   "recommendation_option": "A",
+   "triggers": {
+    "review_at": "2027-03-31",
+    "kill_criteria": [
+     "若选择A后出现连续多轮计划缺失/复用指标失真且人工未检出，重开并评估B/C。"
+    ],
+    "leading_indicators": [
+     "人工JR检出计划空洞的频次",
+     "复用结构读数的长期趋势",
+     "形式化凑数/误红成本"
+    ]
+   },
+   "predictions": [
+    {
+     "id": "PD-004",
+     "kind": "qualitative",
+     "statement": "若立刻强升每轮硬门禁，形式指标和显式编号会上升，但误红/凑格式风险也会上升；纯人工观测则相反，需防口号化。",
+     "scenarios": [
+      "A：人工复核持续有效→成本最低且不误红；若松懈→口号化风险累积。",
+      "B：强约束→形式齐全但质量可能未增，误红与治理摩擦上升。",
+      "C：风险触发→成本居中，但触发条件须另行证据校准。"
+     ],
+     "resolution_at": "2027-03-31"
+    }
+   ],
+   "decision": {
+    "chosen_option": "A",
+    "rationale": "无法确认每轮硬门禁收益大于结构凑格式/误红成本；按用户R376「对无法确认的工作收束」采用推荐默认A：维持人工JR+观测，保留B/C反方和重开触发，不把默认写成B被证伪。",
+    "decided_by": "推荐默认收束（用户R376授权无法确认工作收束）",
+    "authority": "用户R376指令；R373/R374推荐与J-002推荐A",
+    "date": "2026-12-20",
+    "confidence": 0.6,
+    "closure_basis": "default_under_uncertainty",
+    "user_authorization_ref": "用户 R376「对无法确认的工作要进行收束」授权按推荐默认 A 收束（非用户在A/B/C中实选）"
+   },
+   "convergence": {
+    "at": "R376",
+    "prior_status": "awaiting_decision",
+    "decision_kind": "default_under_uncertainty_not_factual_proof",
+    "evidence_note": "无前瞻对照数据，故收束为默认治理选择，不计算为已校准预测/不伪造收益。"
+   }
+  }
+ ]
+}

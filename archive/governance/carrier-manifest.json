@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "version": "R407",
+ "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。",
+ "patterns": [
+  {
+   "id": "lifecycle-v1",
+   "desc": "register→review→use→pin/promote→retire→conformance；未登记ERROR、到期WARN、自动默认+可恢复",
+   "version": "v1"
+  },
+  {
+   "id": "night-watchman",
+   "desc": "人不逐步审批；可查看/改判/恢复；不可逆阈值/删除仍veto",
+   "version": "v1"
+  },
+  {
+   "id": "guardrail-as-code",
+   "desc": "gate读取carrier状态并产出RL/CL/PG行；陈旧=ERROR",
+   "version": "v1"
+  },
+  {
+   "id": "fitness-functions",
+   "desc": "登记率/复审到期/use证据/案例/跨轮复用/吸收深度",
+   "version": "v1"
+  },
+  {
+   "id": "review-cadence-v1",
+   "desc": "到期错峰R407-R409 + auto-review窗口(当期+下一轮) + refresh action自动触发；auto:class-rule keep可守夜人改判",
+   "version": "v1"
+  },
+  {
+   "id": "remediation-registry-v1",
+   "desc": "warning→类规则→自动动作→复验→manual不静默丢；禁止删警告/调阈值/假keep",
+   "version": "v1"
+  }
+ ],
+ "carriers": [
+  {
+   "carrier": "references",
+   "object_source": "references/*.md",
+   "owner": "assistant",
+   "review_interval": 5,
+   "use_signals": [
+    "archive/.ref-access.jsonl"
+   ],
+   "retire_policy": "auto-recoverable: archive/.retired",
+   "backup_policy": "archive/.rollback",
+   "gate_row": "RL/REF-USE",
+   "night_watchman": true,
+   "status": "golden-path",
+   "adoption": 5
+  },
+  {
+   "carrier": "criteria",
+   "object_source": "archive/.criteria-index.json",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [
+    "gate calls / referenced_by"
+   ],
+   "retire_policy": "review verdict retire/supersede (event only)",
+   "backup_policy": "event log",
+   "gate_row": "CL",
+   "night_watchman": true,
+   "status": "registered",
+   "adoption": 2
+  },
+  {
+   "carrier": "docket",
+   "object_source": "archive/.judgment-docket.json",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [
+    "caseload / decision"
+   ],
+   "retire_policy": "closed/review verdict",
+   "backup_policy": "event log",
+   "gate_row": "CL",
+   "night_watchman": true,
+   "status": "registered",
+   "adoption": 2
+  },
+  {
+   "carrier": "mechanism",
+   "object_source": "archive/.mechanism-map.json",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [],
+   "retire_policy": "not migrated",
+   "backup_policy": "not migrated",
+   "gate_row": "CL",
+   "night_watchman": false,
+   "status": "registered",
+   "adoption": 3
+  },
+  {
+   "carrier": "growth",
+   "object_source": "archive/growth-ledger.md",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [
+    "borrowed_from"
+   ],
+   "retire_policy": "not migrated",
+   "backup_policy": "append-only ledger",
+   "gate_row": "CL",
+   "night_watchman": false,
+   "status": "registered",
+   "adoption": 3
+  },
+  {
+   "carrier": "pil",
+   "object_source": "archive/governance/practice-loop.jsonl",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [
+    "practice reuse_refs"
+   ],
+   "retire_policy": "task closed/accepted",
+   "backup_policy": "append-only ledger",
+   "gate_row": "PL",
+   "night_watchman": true,
+   "status": "task-loop",
+   "adoption": 2
+  }
+ ]
+}

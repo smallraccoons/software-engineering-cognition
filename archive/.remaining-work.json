@@ -1,11 +1,50 @@
 {
  "schema": 1,
- "n": 0,
- "items": [],
+ "n": 4,
+ "items": [
+  {
+   "source": "self_health",
+   "id": "SH-correctness",
+   "text": "自身健康[correctness]：消融空转维度 3（空转=声明无承载）",
+   "status": "open",
+   "priority": "p2",
+   "owner": "assistant",
+   "due": "2027-06-30"
+  },
+  {
+   "source": "self_health",
+   "id": "SH-coverage",
+   "text": "自身健康[coverage]：矩阵空位候选 83（格缺 36/量子缺 47）= 覆盖缺口",
+   "status": "open",
+   "priority": "p2",
+   "owner": "assistant",
+   "due": "2027-06-30"
+  },
+  {
+   "source": "self_health",
+   "id": "SH-traceability",
+   "text": "自身健康[traceability]：born_from 覆盖 124/153",
+   "status": "open",
+   "priority": "p2",
+   "owner": "assistant",
+   "due": "2027-06-30"
+  },
+  {
+   "source": "self_health",
+   "id": "SH-separation",
+   "text": "自身健康[separation]：族语义复核候选 10 族（混格/拆分信号；成员数无上限，不按大小判上帝族）",
+   "status": "open",
+   "priority": "p2",
+   "owner": "assistant",
+   "due": "2027-06-30"
+  }
+ ],
  "by_source": {
   "jr_unclosed": 0,
   "task_queue": 0,
-  "c_todo": 0
+  "c_todo": 0,
+  "self_health": 4,
+  "practice": 0
  },
- "src_hash": "b46ed90617c4835e"
+ "src_hash": "58315098a155a5ea"
 }

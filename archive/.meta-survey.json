@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "at": "R53",
- "content_hash": "a10cde7133af0fd2",
+ "content_hash": "92a360f6770a3d9c",
  "note": "元机制普查地图（从实体派生，非手写）",
  "mm_families": [
   {
@@ -189,6 +189,7 @@
   "check_general_layer",
   "check_generalized_mechanisms",
   "check_generated_block",
+  "check_growth_loop",
   "check_hardcode",
   "check_history_scope",
   "check_host_capability",
@@ -297,7 +298,7 @@
    "ARTIFACT"
   ],
   "relation_usage": {
-   "JUDGE": 71,
+   "JUDGE": 72,
    "CONTAIN": 26,
    "ALIGN": 18,
    "REFER": 17,
@@ -305,7 +306,7 @@
    "CONSERVE": 6
   },
   "object_usage": {
-   "CRITERION": 116,
+   "CRITERION": 117,
    "LEDGER": 16,
    "OBJ": 6,
    "ARTIFACT": 6,

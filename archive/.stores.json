@@ -1232,8 +1232,9 @@
    "why_no_fields": "R301 阈值依据体检产物",
    "added_at": "R301",
    "writers": {
-    "scripts/cognition_gate.py#check_threshold_basis": [
-     "x"
+    "scripts/threshold_basis.py#main": [
+     "rows",
+     "summary"
     ]
    }
   },
@@ -1611,6 +1612,172 @@
     ]
    },
    "writers_by": "R367: 增跨轮显式复用读数"
+  },
+  "archive/.threshold-basis-evidence.json": {
+   "role": "manual",
+   "fields": [
+    "entries"
+   ],
+   "why": "R372 阈值逐项证据/到期限waiver登记册（人工裁定，机器只读并按due/value重算；不是派生输出）",
+   "added_at": "R372",
+   "writers": {},
+   "manual_by": "R372逐项审计后登记；threshold_basis.py只读不写"
+  },
+  "archive/.dimension-map-dispositions.json": {
+   "role": "manual",
+   "fields": [
+    "entries"
+   ],
+   "why": "R372 维度地图归并/分化设计候选逐项复核册；未登记保持pending告警，机器只读",
+   "added_at": "R372",
+   "writers": {},
+   "manual_by": "R372逐项复核登记；dimension_map.py只读"
+  },
+  "archive/.growth-loop.json": {
+   "role": "derived",
+   "fields": [
+    "queue",
+    "schedule",
+    "summary",
+    "src_hash",
+    "reviews"
+   ],
+   "why": "R372 主动成长飞轮统一候选缺口队列/调度/复核派生状态",
+   "added_at": "R372",
+   "writers": {
+    "scripts/growth_loop.py#write": [
+     "queue",
+     "schedule",
+     "summary",
+     "src_hash"
+    ]
+   },
+   "writers_by": "R372增长回环落地"
+  },
+  "archive/.direction.json": {
+   "role": "manual",
+   "fields": [
+    "mission",
+    "primary_bet",
+    "outcomes",
+    "non_goals",
+    "orchestration"
+   ],
+   "why": "R373 P5 方向与结果契约：用户主掌的战略方向/边界/试点WIP，机器只读校验",
+   "added_at": "R373",
+   "manual_by": "用户 R373 指示按推荐执行；assistant据 references/92 §4.1/§6 整理",
+   "writers": {}
+  },
+  "archive/.judgment-docket.json": {
+   "role": "state",
+   "fields": [
+    "cases",
+    "predictions",
+    "outcome",
+    "lesson"
+   ],
+   "why": "R373 P5 判断案卷与预测/结果状态；结果回填走 judgment_docket.resolve_prediction，不删预测不改题面",
+   "added_at": "R373",
+   "writers": {
+    "scripts/judgment_docket.py#save": [
+     "cases",
+     "predictions",
+     "outcome",
+     "lesson"
+    ]
+   },
+   "writers_by": "R373判断案卷模块落地"
+  },
+  "archive/.attention-ledger.jsonl": {
+   "role": "ledger",
+   "fields": [
+    "id",
+    "round",
+    "mode",
+    "bucket",
+    "status",
+    "units"
+   ],
+   "why": "R373粗粒度注意力实账（append-only work_item，不是工时/token/ROI）；记录实际模式/桶投入与明确延后",
+   "added_at": "R373",
+   "writers": {
+    "scripts/attention_ledger.py#append": [
+     "id",
+     "round",
+     "mode",
+     "bucket",
+     "status",
+     "units"
+    ]
+   },
+   "writers_by": "R373注意力实账模块落地"
+  },
+  "archive/.executive-brief.json": {
+   "role": "derived",
+   "fields": [
+    "mission",
+    "primary_bet",
+    "outcomes",
+    "judgments",
+    "attention",
+    "calibration",
+    "src_hash"
+   ],
+   "why": "R373 P5 一屏总情简报：方向/案卷/成长队列/飞轮只读投影",
+   "added_at": "R373",
+   "writers": {
+    "scripts/executive_brief.py#write": [
+     "mission",
+     "primary_bet",
+     "outcomes",
+     "judgments",
+     "attention",
+     "calibration",
+     "src_hash"
+    ]
+   },
+   "writers_by": "R373总情简报模块落地"
+  },
+  "archive/.attention-telemetry.json": {
+   "role": "derived",
+   "fields": [
+    "turns",
+    "round_costs",
+    "roi_status",
+    "src_hash"
+   ],
+   "why": "R375 DSH会话逐轮真实usage/墙钟遥测（只读快照；不含正文；非货币/ROI）",
+   "added_at": "R375",
+   "writers": {
+    "scripts/attention_telemetry.py#write": [
+     "turns",
+     "round_costs",
+     "roi_status",
+     "src_hash"
+    ]
+   },
+   "writers_by": "R375遥测模块落地"
+  },
+  "archive/.ref-access.jsonl": {
+   "role": "ledger",
+   "fields": [
+    "at",
+    "op",
+    "id",
+    "bytes",
+    "cold"
+   ],
+   "why": "R389 reference生命周期use证据：archive_lookup成功取回冷存块的只读检索留痕（append-only）；仅记录检索事件，不改裁定",
+   "added_at": "R389",
+   "writers": {
+    "scripts/archive_lookup.py#main": [
+     "at",
+     "op",
+     "id",
+     "bytes",
+     "cold"
+    ]
+   }
   }
  }
 }

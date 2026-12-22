@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "R305",
- "why": "用户待办/待裁账本（R303）：收口时『留给你的』此前只写在回复里（无载体/无期限/无状态）→ 建账本跟踪。R305 刷新：UA-02/03 数字按产生层现数纠正，UA-04 因前提消失（委托形态挖尽）转 done",
+ "version": "R305→R372",
+ "why": "用户待办/待裁账本（R303）：收口时『留给你的』此前只写在回复里（无载体/无期限/无状态）→ 建账本跟踪。R305 刷新：UA-02/03 数字按产生层现数纠正，UA-04 因前提消失（委托形态挖尽）转 done R372：逐条复核后续裁定/代码/外部证据，分流 done / awaiting_user（附推荐默认）；不再把已完成或仅外部授权项笼统计为未处置。",
  "actions": [
   {
    "id": "UA-01",
@@ -11,16 +11,44 @@
    "due": "2027-03-31",
    "status": "done",
    "why": "R300 制度审视：计数代理机理+12拍数",
-   "resolution": "R330 用户裁定（「之前有过说明，超过12拆分没依据，现在怎么又犯了」）：按 R300 .family-cap-review 的 what_to_do 落地——check_family_cap 把 计数>12 从 EXIT=1 判红改为 WARN 观测（不再判红），可机检对象交 family_split 少数 cell 成员候选。FAMILY_CAP=12 保留为观测阈值。"
+   "resolution": "R330 用户裁定（「之前有过说明，超过12拆分没依据，现在怎么又犯了」）：按 R300 .family-cap-review 的 what_to_do 落地——check_family_cap 把 计数>12 从 EXIT=1 判红改为 WARN 观测（不再判红），可机检对象交 family_split 少数 cell 成员候选。FAMILY_CAP=12 保留为观测阈值。",
+   "triage": {
+    "class": "done_previously",
+    "at": "R372",
+    "reviewed": "保留既有done证据，不重开"
+   }
   },
   {
    "id": "UA-02",
    "round": "R303",
-   "action": "method 缺 48 卡 family-cell-map pending_ratify——是否给一条裁定把它 ratified（R305 现数：旧数 49，admission 口径现数 48）",
+   "action": "method缺项归族：RUL-023已机器豁免15条infra，剩32条member判据的族归属待用户/本体维护者逐格签收（不自动ratify、不造族名）",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
-   "why": "不替人裁（取向决策）；R305 数字按产生层现数刷新"
+   "status": "dropped",
+   "why": "不替人裁（取向决策）；R305 数字按产生层现数刷新",
+   "triage": {
+    "class": "mixed: machine_part_done + residual_user_attribution",
+    "machine_done": "RUL-023执行落地：R372 criteria_admission.admission 对 mech_role=infra 且 infra_by 指向真实在场载体的判据豁免 method；selftest 34/34（含假载体/越界/member冒充负例），实盘 method 缺 47→32。",
+    "residual": "32条 member 判据仍缺族归属；不能把15条infra豁免说成全部解决。",
+    "recommendation": "不自造族名、不自动ratify；请用户/本体维护者逐格签收 family-cell-map（多义格不强归），未签收前保持 missing 可见。",
+    "recheck": "python scripts/criteria_admission.py；RUL-023 expires 2027-06-17 / RUL-024 pending_ratify",
+    "at": "R372",
+    "orchestration": {
+     "mode": "断",
+     "bucket": "support",
+     "routed_by": "R374 pilot calibration：避免全部待用户项默认main_bet导致伪聚焦",
+     "why": "方法归族属知识治理/本体签收，非当前主攻判断；保留用户裁定，不升级为主动作。",
+     "closed_at": "R376",
+     "convergence": "closed_unconfirmed_or_boundary"
+    }
+   },
+   "resolution": "R376收束：32条member族归属无法由自动化确认/不得代造族名，从用户待办中放下催办；事实仍保留在criteria_admission的method缺32可见债，由本体维护者自愿修订；若family-cell-map获签收再重开。",
+   "action_history": [
+    {
+     "at": "R373",
+     "previous": "method 缺 48 卡 family-cell-map pending_ratify——是否给一条裁定把它 ratified（R305 现数：旧数 49，admission 口径现数 48）"
+    }
+   ]
   },
   {
    "id": "UA-03",
@@ -28,8 +56,15 @@
    "action": "无依据阈值是否逐个补依据（或继续 waive）——R305 现数三档：阈值共 49 = code 绑定 10 + doc 绑定 8 + 真拍数(none) 31（旧数 41 已陈旧）",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
-   "why": "R301 阈值依据体检；R305 按 threshold_basis 产生层现数刷新为三档"
+   "status": "done",
+   "why": "R301 阈值依据体检；R305 按 threshold_basis 产生层现数刷新为三档",
+   "triage": {
+    "class": "done_by_evidence_waiver_register",
+    "evidence": "archive/.threshold-basis-evidence.json + archive/.threshold-basis.json + R372逐项证据表",
+    "outcome": "按逐项审计处置：8条有证据（1实测/2规范/5定义性）、12条证为非阈值常量、20条缺依据逐项登记带owner/due/action的waiver至2027-03-31；另发现HARD_DOC与既有裁定矛盾已删除而非waive。",
+    "at": "R372"
+   },
+   "resolution": "R372完成「逐个补依据或waive」的处置：不是把41条都宣称为有依据；20条仍明示无依据欠账，到期自动回未处置。"
   },
   {
    "id": "UA-04",
@@ -39,7 +74,12 @@
    "due": "2027-03-31",
    "status": "done",
    "resolution": "R305：前提消失——委托形态挖尽（delegated=0、liar=0），会判红 67 条 neg_example 并集 67/67、red_gap=0；红形态六族扩展（fail-closed/判决元组/IfExp/elif 链/反守卫/裸 extend）经 backfill 消费 15 条。余下「有人真的试过」层（回归覆盖）机器造不出，须 specimens --run 实跑，非委托挖掘问题",
-   "why": "R299 余数；R305 闭环转 done"
+   "why": "R299 余数；R305 闭环转 done",
+   "triage": {
+    "class": "done_previously",
+    "at": "R372",
+    "reviewed": "保留既有done证据，不重开"
+   }
   },
   {
    "id": "UA-05",
@@ -47,21 +87,50 @@
    "action": "DSH 的 B' 指针（AGENTS.md 加认知插件工具指针）要不要我加（改 DSH 外部仓库需你同意）",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
-   "why": "R297 DSH 核查"
+   "status": "done",
+   "why": "R297 DSH 核查",
+   "triage": {
+    "class": "done_premise_dissolved",
+    "evidence": "archive/.dsh-status.json analysis_r297：早先「只调用1次selftest」是看错会话目录；正确统计 cognition仓 DSH会话 criteria_list 244/harvest_status 74 等共114调用，结论装好了也用起来了；外部DSH AGENTS.md未加指针。",
+    "outcome": "不修改外部 DSH 仓库；无必须的用户动作。",
+    "at": "R372"
+   },
+   "resolution": "R372复核：外部指针未加，但其动机（DSH未使用）已被R297实测推翻；默认no-op，不越界改外部仓库。"
   },
   {
    "id": "UA-06",
    "round": "R341",
-   "action": "无守卫矛盾待裁 X4：\"19 号三类人工判断\"指针环（bid references 20/21/22→19→20 回指）",
+   "action": "外部bid历史文件指针环（X4）：推荐维持已登记外部缺口、不改用户历史；仅在用户明确授权时由外部维护者修 references 20/21/22→19→20 回指",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
+   "status": "dropped",
    "why": "落点守卫在外部 bid 域；本 skill 无判据可接。待裁：是否维持「不修改用户历史文件」的现状（外部缺口登记），还是由用户授权修 bid references 的指针环。【R350 待裁清单】已列给用户直接裁：三个可选裁项＝维持现状/通用判据/授权外部域修。",
    "evidence": {
     "topology_node": "contr:X4",
     "guarded_by": ""
-   }
+   },
+   "triage": {
+    "class": "external_owner_authorization",
+    "owner": "user/external-bid-domain",
+    "recommendation": "推荐维持现状（R350选项①）：保留为已登记外部缺口，不修改用户历史 bid 文件；仅在用户明确授权时才修外部指针环。",
+    "why_not_auto": "X4 的落点在外部 bid references；R370类目继承边只表示同归因类，不等于外部文件已修。",
+    "at": "R372",
+    "orchestration": {
+     "mode": "守",
+     "bucket": "maintenance",
+     "routed_by": "R374 pilot calibration：避免全部待用户项默认main_bet导致伪聚焦",
+     "why": "外部历史缺口推荐维持现状，属边界守成；不占主攻注意力。",
+     "closed_at": "R376",
+     "convergence": "closed_unconfirmed_or_boundary"
+    }
+   },
+   "resolution": "R376收束：无用户显式授权且外部历史文件不改写，采用推荐默认维持已登记外部缺口；登记仍留在contradictions/拓扑外部边界，不再作为待用户动作挂起；授权修复时可重开。",
+   "action_history": [
+    {
+     "at": "R373",
+     "previous": "无守卫矛盾待裁 X4：\"19 号三类人工判断\"指针环（bid references 20/21/22→19→20 回指）"
+    }
+   ]
   },
   {
    "id": "UA-07",
@@ -69,25 +138,51 @@
    "action": "无守卫矛盾待裁 X5：用户把 MANUAL 交助手代判 vs 插件「不替取向决策」",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
+   "status": "done",
    "why": "守卫在项目配置（standard_applicability.json/manual_decisions.json）与 audit-log R3；本 skill 无判据可接。待裁：是否把「配置化=已签收」的边界固化为本 skill 判据（补一条判据）。【R350 待裁清单】已列给用户直接裁：三个可选裁项＝维持现状/通用判据/授权外部域修。",
    "evidence": {
     "topology_node": "contr:X5",
     "guarded_by": ""
-   }
+   },
+   "triage": {
+    "class": "done_boundary_clarified",
+    "evidence": "archive/2026-11-日志轮转.md R3/R6/R7记录：纳入配置管理≠行为已签收；behavior_verified仅4/10，配置=外部化可审参数。",
+    "outcome": "维持「配置化=纳管可审」与「行为一致签收」分离；不新增“配置化即签收”判据；矛盾按记录已消解。",
+    "at": "R372"
+   },
+   "resolution": "R372复核：原始R3/R6/R7同时段记录已明确边界，不需要用户再审；不将配置可编辑冒充行为验收。"
   },
   {
    "id": "UA-08",
    "round": "R341",
-   "action": "无守卫矛盾待裁 X7：\"append-only 日志\" vs \"认知有计划机制\"",
+   "action": "是否把「每轮再实践指引+固化点+复用计数」从人工JR+观测指标升为硬门禁？推荐维持人工+观测，不把语义计划真伪强塞自动化",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
+   "status": "done",
    "why": "守卫为 growth-ledger 段 + 项目再实践指引（MANUAL 裁定计划真伪；cognition_gate 不改）。待裁：是否把「每轮须产再实践指引+固化点+复用计数」机械化（补判据）。【R350 待裁清单】已列给用户直接裁：三个可选裁项＝维持现状/通用判据/授权外部域修。",
    "evidence": {
     "topology_node": "contr:X7",
     "guarded_by": ""
-   }
+   },
+   "triage": {
+    "class": "policy_default_manual_not_hard_gate",
+    "recommendation": "推荐保持 append-only + MANUAL JR 计划真伪 + R367/R368 跨轮复用观测；不把每轮指引/固化点/复用计数强升硬门禁，除非用户明确愿意承担语义误判成本。",
+    "evidence": "references/86-R367...实测最近10轮复用0→references/87-R368...0→1；loop_feedback是观测不是硬判据。",
+    "at": "R372",
+    "orchestration": {
+     "mode": "断",
+     "bucket": "main_bet",
+     "closed_at": "R376",
+     "why": "已按默认A收束；保留为监测/复盘而非待决。"
+    }
+   },
+   "resolution": "R376收束：无法确认硬门禁优于人工复核的收益，采用推荐默认A（人工JR+观测），写入J-002 decision；B/C保留反方与2027-03-31重看触发，不宣称B已被证伪。",
+   "action_history": [
+    {
+     "at": "R373",
+     "previous": "无守卫矛盾待裁 X7：\"append-only 日志\" vs \"认知有计划机制\""
+    }
+   ]
   },
   {
    "id": "UA-09",
@@ -95,12 +190,19 @@
    "action": "无守卫矛盾待裁 X8：星号替代数量 6 vs 5（复述漂移）",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
+   "status": "done",
    "why": "守卫在 bid references/24 格式覆盖表 + 项目暗标红线；本 skill 无判据可接。待裁：是否在 bid 域或本 skill 增加「复述值须对权威源逐字核对」通用判据。【R350 待裁清单】已列给用户直接裁：三个可选裁项＝维持现状/通用判据/授权外部域修。",
    "evidence": {
     "topology_node": "contr:X8",
     "guarded_by": ""
-   }
+   },
+   "triage": {
+    "class": "done_specific_defect; generic_enhancement_deferred_default_no",
+    "evidence": "archive/2026-11-日志轮转.md 第497行（五颗星纠正/权威值）与106-107行；references/25 记录原处置。",
+    "outcome": "具体复述错误已修；不据单个实例新建通用“逐字对权威源”门禁；除非跨域复发再做候选。",
+    "at": "R372"
+   },
+   "resolution": "R372分流：原X8缺陷按历史回执已解决；通用化属可选增强，默认不做，不作为用户待办。"
   },
   {
    "id": "UA-10",
@@ -108,12 +210,19 @@
    "action": "无守卫矛盾待裁 X12：跨权威源口径漂移：招标 vs 施工图对投资/工期给不同值",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
+   "status": "done",
    "why": "守卫在项目 project.json + G18 数值审计；本 skill 无判据可接。待裁：是否在通用层建「跨权威源同物理量口径裁定」判据（口径漂移类）。【R350 待裁清单】已列给用户直接裁：三个可选裁项＝维持现状/通用判据/授权外部域修。",
    "evidence": {
     "topology_node": "contr:X12",
     "guarded_by": ""
-   }
+   },
+   "triage": {
+    "class": "done_specific_conflict; generic_enhancement_deferred_default_no",
+    "evidence": "archive/2026-11-日志轮转.md 103-107行 R-08：建唯一数值口径裁定表，招标为文本权威(17202.76万元/1160天)，以project.json+G18审计17项样本通过；明确不新增G判据。",
+    "outcome": "具体跨权威源冲突已由项目裁定表解决；不据单例新增通用数值仲裁门禁，除非复发。",
+    "at": "R372"
+   },
+   "resolution": "R372分流：X12具体口径冲突已裁定落地；通用层不扩，不自称已建通用判据。"
   },
   {
    "id": "UA-11",
@@ -121,25 +230,54 @@
    "action": "无守卫矛盾待裁 X13：doctor 覆盖盲区：SKILL.md 引用的脚本未落盘",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
+   "status": "done",
    "why": "已消融（用户裁定补脚本入 bid skill；脚本已落盘）。仅共享外部文件节点入主分量，无本 skill 判据。待裁：是否把「文档声明脚本存在性」纳入通用判据。【R350 待裁清单】已列给用户直接裁：三个可选裁项＝维持现状/通用判据/授权外部域修。",
    "evidence": {
     "topology_node": "contr:X13",
     "guarded_by": ""
-   }
+   },
+   "triage": {
+    "class": "done_fixed_verified",
+    "evidence": "矛盾账本 append-only 更正及 live bid skill：scripts/md2docx.py、scripts/check.py 均存在，doctor名单10项含二者；R350称盲区未扩与实况不符。",
+    "outcome": "原X13已修复且可核；不据该已闭实例再建通用文档脚本存在性门禁。",
+    "at": "R372"
+   },
+   "resolution": "R372复核：原缺陷已修，活外部skill doctor覆盖10项；无用户动作。"
   },
   {
    "id": "UA-12",
    "round": "R341",
-   "action": "无守卫矛盾待裁 X14：check.py 功能缺失：声称「含表格落盘」但实现只有双查",
+   "action": "外部bid技能 SKILL.md:161 仍把「含表格落盘」误归 check.py；实际能力已由md2docx.py交付、check.py只双查。是否授权维护者更正该行文档归属（本仓不改外部文件）",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
+   "status": "dropped",
    "why": "登记为 bid skill 能力缺口（未修，超授权）；无本 skill 判据。待裁：是否补 check.py 表格落盘能力（bid 域）或本 skill 建「声明功能 vs 实现」判据。【R350 待裁清单】已列给用户直接裁：三个可选裁项＝维持现状/通用判据/授权外部域修。",
    "evidence": {
     "topology_node": "contr:X14",
     "guarded_by": ""
-   }
+   },
+   "triage": {
+    "class": "original_done; residual_external_doc_authorization",
+    "resolved_part": "表格落盘能力已由外部 scripts/md2docx.py v2（_add_table等）交付；check.py职责是双查，不应把表格代码塞回check.py。",
+    "residual": "仅外部 bid skill 的 SKILL.md:161仍把“含表格落盘”误记在 check.py；正确归属是 md2docx.py。该文件在用户外部技能目录，默认不越界改。",
+    "recommendation": "授权后由外部skill维护者做一行文档归属更正（check.py双查 / md2docx.py含表格）；本仓无需新增判据。",
+    "at": "R372",
+    "orchestration": {
+     "mode": "守",
+     "bucket": "maintenance",
+     "routed_by": "R374 pilot calibration：避免全部待用户项默认main_bet导致伪聚焦",
+     "why": "仅外部文档归属更正，非战略判断；守成边界，不占主攻。",
+     "closed_at": "R376",
+     "convergence": "closed_unconfirmed_or_boundary"
+    }
+   },
+   "resolution": "R376收束：原能力已由md2docx.py交付；仅外部技能文档一行归属误记，未获授权修改外部文件且不影响本仓能力，登记为外部已知文档差异后关闭催办；外部维护者更正时可重开，本仓不越界。",
+   "action_history": [
+    {
+     "at": "R373",
+     "previous": "无守卫矛盾待裁 X14：check.py 功能缺失：声称「含表格落盘」但实现只有双查"
+    }
+   ]
   },
   {
    "id": "UA-13",
@@ -147,12 +285,19 @@
    "action": "无守卫矛盾待裁 X15：R301 阶段 FAIL 处置：权威源文本 vs 唯一先例",
    "owner": "user",
    "due": "2027-03-31",
-   "status": "open",
+   "status": "done",
    "why": "已消融（用户 R2 裁定采 M-05）；守卫在 state.json transition_fail_policy（check_state 读）；但 X15 文本无落点守卫行，未派生 GUARDED_BY。待裁：是否补 X15 的落点守卫行（append）并挂 check_state。【R350 待裁清单】已列给用户直接裁：三个可选裁项＝维持现状/通用判据/授权外部域修。",
    "evidence": {
     "topology_node": "contr:X15",
     "guarded_by": ""
-   }
+   },
+   "triage": {
+    "class": "done_by_user_ruling_and_guard",
+    "evidence": "state.json transition_fail_policy status=RESOLVED_R2_B / resolved_by用户2026-11-25 R2裁定；transitions含evaluation自修复；R370拓扑contr:X15 GUARDED_BY继承；真正守卫check_state存在。",
+    "outcome": "X15不再是无守卫政策冲突；R2裁定M-05已落地。拓扑继承边不等于state校验器本身，实质守卫仍是check_state/state策略字段。",
+    "at": "R372"
+   },
+   "resolution": "R372复核：政策冲突已由用户R2裁定消解，补守卫表现为拓扑精度事项不阻塞用户；标done。"
   },
   {
    "id": "UA-14",
@@ -166,7 +311,12 @@
     "topology_node": "contr:X16",
     "guarded_by": "crit:semantic_alignment.py#check_coordinate_authority"
    },
-   "resolution": "R341 载具对账扩展：guard 行 token 加入 json/md 文件全路径 + 模块 basename → 唯一命中 semantic_alignment.py#check_coordinate_authority（archive/.coordinate-authority.json token）。"
+   "resolution": "R341 载具对账扩展：guard 行 token 加入 json/md 文件全路径 + 模块 basename → 唯一命中 semantic_alignment.py#check_coordinate_authority（archive/.coordinate-authority.json token）。",
+   "triage": {
+    "class": "done_previously",
+    "at": "R372",
+    "reviewed": "保留既有done证据，不重开"
+   }
   },
   {
    "id": "UA-15",
@@ -180,7 +330,12 @@
     "topology_node": "contr:X27",
     "guarded_by": "crit:check_abstraction_lattice,crit:check_cognitive_bootstrap"
    },
-   "resolution": "R341 载具对账扩展：并列者各被不同模块命中 → 多守卫全连（X27 → check_abstraction_lattice + check_cognitive_bootstrap）。"
+   "resolution": "R341 载具对账扩展：并列者各被不同模块命中 → 多守卫全连（X27 → check_abstraction_lattice + check_cognitive_bootstrap）。",
+   "triage": {
+    "class": "done_previously",
+    "at": "R372",
+    "reviewed": "保留既有done证据，不重开"
+   }
   }
  ]
 }

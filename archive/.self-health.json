@@ -40,19 +40,39 @@
   "throughput": {
    "world": "吞吐/性能：延迟、耗时、回归（SRE latency）",
    "reading": {
-    "specimens_at": "2026-12-20T09:58:18",
+    "specimens_at": "2026-12-22T09:24:32",
     "gate_ok": null
    },
    "status": "ok",
-   "note": "specimens 26/26（at 2026-12-20T09:58:18）"
+   "note": "specimens 26/26（at 2026-12-22T09:24:32）"
   },
   "coupling": {
    "world": "耦合/依赖：fan-in/fan-out、循环依赖",
    "reading": {
-    "note": "fan-in/fan-out 未单独建（可后续）"
+    "modules": 166,
+    "edges": 357,
+    "top_edges": 130,
+    "lazy_edges": 227,
+    "max_fan_in": {
+     "module": "paths",
+     "count": 104
+    },
+    "max_fan_out": {
+     "module": "cognition_gate",
+     "count": 89
+    },
+    "cycles": 0,
+    "cycle_modules": [],
+    "lazy_cycles": 4,
+    "lazy_cycle_modules": [
+     "active_cognition_loop,budget_action,cognition_gate,cognition_loop_ext,collision_scan,deep_absorption,growth_loop,ledger_append,spaces",
+     "harvest,harvest_external",
+     "install_receipt,pack",
+     "ledger_paths,paths"
+    ]
    },
-   "status": "unknown",
-   "note": "耦合度未建观测（缺——诚实报数）"
+   "status": "ok",
+   "note": "模块依赖 166 模块/357 边（顶层 130 / 延迟 227）；fan-in 最高 paths=104；fan-out 最高 cognition_gate=89；顶层运行时循环 0 组（无）；延迟import环 4 组（仅观测，不断言缺陷）"
   },
   "metabolism": {
    "world": "代谢/活性：无引用/死代码检测（本仓 hungry=无消费者）",
@@ -66,11 +86,11 @@
   "traceability": {
    "world": "可追溯：born_from/溯源（provenance）",
    "reading": {
-    "born_from": 123,
-    "total": 152
+    "born_from": 124,
+    "total": 153
    },
    "status": "warn",
-   "note": "born_from 覆盖 123/152"
+   "note": "born_from 覆盖 124/153"
   },
   "separation": {
    "world": "关注点分离：单一职责/上帝模块（god node）",
@@ -90,14 +110,12 @@
   }
  },
  "summary": {
-  "ok": 5,
+  "ok": 6,
   "warn": 4,
   "crit": 0,
-  "unknown": 1,
+  "unknown": 0,
   "total": 10
  },
- "missing_world_dims": [
-  "coupling"
- ],
- "src_hash": "345bf1c3cd4e8650"
+ "missing_world_dims": [],
+ "src_hash": "85abfe1f0c2e5437"
 }

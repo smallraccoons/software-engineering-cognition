@@ -1,0 +1,1728 @@
+{
+ "schema": 2,
+ "role": "derived",
+ "at": "2026-12-22T05:30:03+00:00",
+ "today": "2026-12-22",
+ "why": "R373 主动成长飞轮 v2：方向契约→P5判断/校准探针→统一队列→五模一观/注意力桶分格→白名单调度→同量复核",
+ "boundary": "缺口是待处置候选，不是已证缺陷；模式/桶是注意力路由不是价值正确性证明；waiver是期限欠账；机器不代裁取向与外部归属。",
+ "protocol": {
+  "decidability": [
+   "machine",
+   "measurement",
+   "human"
+  ],
+  "lanes": [
+   "auto_exec",
+   "agent_patch",
+   "measurement",
+   "user_decision"
+  ],
+  "modes": [
+   "观",
+   "守",
+   "用",
+   "断",
+   "探",
+   "炼"
+  ],
+  "buckets": [
+   "main_bet",
+   "support",
+   "maintenance",
+   "explore"
+  ],
+  "wip_rule": "方向契约 orchestration.wip_limits 为试点上限；超限 FAIL；探台账未接时只报占位不强证",
+  "attention_rule": "方向驱动：先硬护栏/主攻判断与探索，再支撑与守成；序数分层并留推荐理由，预算比例待实测校准",
+  "action_whitelist": [
+   "absorption_audit_refresh",
+   "acl_refresh",
+   "ast_op_sem_refresh",
+   "budget_refresh",
+   "carrier_lifecycle_refresh",
+   "cognition_ablation_refresh",
+   "cognition_graph_refresh",
+   "cognitive_bootstrap_refresh",
+   "control_loop_lens_refresh",
+   "criterion_synth_refresh",
+   "crosscut_refresh",
+   "decision_closure_refresh",
+   "deep_absorption_refresh",
+   "dimension_reset",
+   "dist_snapshot_refresh",
+   "family_split_refresh",
+   "flywheel_refresh",
+   "history_timeline_refresh",
+   "infra_index_refresh",
+   "joint_audit_refresh",
+   "journey_refresh",
+   "lattice_refresh",
+   "loop_feedback_refresh",
+   "mechanism_map_refresh",
+   "meta_distill_refresh",
+   "meta_domain_refresh",
+   "meta_survey_refresh",
+   "metabolism_refresh",
+   "multiround_ablation_refresh",
+   "neg_forms_refresh",
+   "operator_mine_refresh",
+   "pattern_governance_refresh",
+   "perf_dimension_refresh",
+   "practice_refresh",
+   "recurrence_sop_refresh",
+   "ref_lifecycle_refresh",
+   "remaining_work_refresh",
+   "say_do_refresh",
+   "self_health_refresh",
+   "specimens_refresh",
+   "theory_lens_refresh",
+   "topology_refresh"
+  ],
+  "review": "只认同口径重算：消失才 resolved；仍在=past ineffective；新增单列"
+ },
+ "src_hash": "637a712ad5b5d9ea",
+ "queue": [],
+ "schedule": [],
+ "summary": {
+  "n_gaps": 0,
+  "by_source": {},
+  "by_decidability": {},
+  "by_lane": {},
+  "by_mode": {},
+  "by_bucket": {},
+  "probes_ok": 12,
+  "probes_total": 12
+ },
+ "probe_status": [
+  {
+   "probe": "direction_contract",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "judgment_docket",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "threshold_basis",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "dimension_map",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "meta_domain",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "spaces",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "scale_redline",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "round_closure",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "user_actions",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "active_cognition_loop",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "attention_ledger",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "probe": "attention_balance",
+   "ok": true,
+   "n": 0
+  }
+ ],
+ "reviews": [
+  {
+   "id": "RV-20261220T030350Z",
+   "at": "2026-12-20T03:03:50+00:00",
+   "baseline_id": "BL-20261220T023623Z",
+   "verdict": "IMPROVED",
+   "before": {
+    "n_gaps": 51,
+    "by_source": {
+     "active_cognition_loop": 1,
+     "scale_redline": 3,
+     "threshold_basis": 41,
+     "dimension_map": 3,
+     "meta_domain": 2,
+     "spaces": 1
+    },
+    "by_decidability": {
+     "machine": 8,
+     "measurement": 43
+    },
+    "by_lane": {
+     "auto_exec": 1,
+     "agent_patch": 7,
+     "measurement": 43
+    },
+    "probes_ok": 7,
+    "probes_total": 7
+   },
+   "after": {
+    "n_gaps": 4,
+    "by_source": {
+     "user_actions": 4
+    },
+    "by_decidability": {
+     "human": 4
+    },
+    "by_lane": {
+     "user_decision": 4
+    },
+    "probes_ok": 8,
+    "probes_total": 8
+   },
+   "resolved": [
+    {
+     "id": "G-00c9bbaa53",
+     "key": "scale_redline:waived_file_growth:scripts/write_points.py",
+     "title": "白名单文件较登记基线增长：scripts/write_points.py +6"
+    },
+    {
+     "id": "G-02c7ce0f88",
+     "key": "threshold_basis:threshold_unresolved:redemption_integrity.py:ANCHOR_BULK_THRESHOLD",
+     "title": "阈值 redemption_integrity.py.ANCHOR_BULK_THRESHOLD=6 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-04eb3b2575",
+     "key": "threshold_basis:threshold_unresolved:scale_redline.py:SOFT_DOC",
+     "title": "阈值 scale_redline.py.SOFT_DOC=2000 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-05e9feacd9",
+     "key": "threshold_basis:threshold_unresolved:reduce_audit.py:DUP_MIN_BYTES",
+     "title": "阈值 reduce_audit.py.DUP_MIN_BYTES=300 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-0c0774e4e9",
+     "key": "threshold_basis:threshold_unresolved:cell_synth.py:TOP_TERMS",
+     "title": "阈值 cell_synth.py.TOP_TERMS=8 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-0d49438e57",
+     "key": "dimension_map:dimension_split_candidate:物理结构",
+     "title": "维度地图split候选待复核：物理结构"
+    },
+    {
+     "id": "G-18fe886dbb",
+     "key": "threshold_basis:threshold_unresolved:multiround_ablation.py:SELF_ASSESS_EVERY",
+     "title": "阈值 multiround_ablation.py.SELF_ASSESS_EVERY=5 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-1cc91e81ba",
+     "key": "spaces:four_tuple_partial:J.Phi",
+     "title": "J.Phi(性质类) 未完备：property_classes.classes: covered 3 / partial 0 / missing 1（有 missing ⇒ 该空间性质类不完备）"
+    },
+    {
+     "id": "G-23636e28b3",
+     "key": "active_cognition_loop:stale_action_output:acl_refresh",
+     "title": "白名单动作待执行或产物陈旧：acl_refresh"
+    },
+    {
+     "id": "G-27ff66fea2",
+     "key": "threshold_basis:threshold_unresolved:specimens.py:BUDGET_FLOOR",
+     "title": "阈值 specimens.py.BUDGET_FLOOR=180.0 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-28e797d793",
+     "key": "threshold_basis:threshold_unresolved:operator_mine.py:MIN_SUPPORT",
+     "title": "阈值 operator_mine.py.MIN_SUPPORT=3 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-3ead9d060a",
+     "key": "threshold_basis:threshold_unresolved:rulings.py:MAX_DAYS",
+     "title": "阈值 rulings.py.MAX_DAYS=731 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-4180e8ed68",
+     "key": "threshold_basis:threshold_unresolved:motif_mine.py:MIN_DUP",
+     "title": "阈值 motif_mine.py.MIN_DUP=2 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-43233b052c",
+     "key": "dimension_map:dimension_split_candidate:定义",
+     "title": "维度地图split候选待复核：定义"
+    },
+    {
+     "id": "G-45d9799b3e",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:PREBUDGET_HEADROOM_PCT",
+     "title": "阈值 cognition_gate.py.PREBUDGET_HEADROOM_PCT=20.0 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-46d6707c99",
+     "key": "threshold_basis:threshold_unresolved:specimens.py:BUDGET_RATIO",
+     "title": "阈值 specimens.py.BUDGET_RATIO=4.0 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-4a108dfe55",
+     "key": "threshold_basis:threshold_unresolved:members_link.py:MIN_MEMBERS",
+     "title": "阈值 members_link.py.MIN_MEMBERS=2 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-4aa7d8e0ac",
+     "key": "threshold_basis:threshold_unresolved:index_audit.py:META_RATIO_WARN",
+     "title": "阈值 index_audit.py.META_RATIO_WARN=0.70 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-6ffb67a080",
+     "key": "threshold_basis:threshold_unresolved:lattice.py:UNSAT",
+     "title": "阈值 lattice.py.UNSAT=0 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-81bc7461ac",
+     "key": "threshold_basis:threshold_unresolved:active_cognition_loop.py:MAX_ACTIVE",
+     "title": "阈值 active_cognition_loop.py.MAX_ACTIVE=12 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-843c21e752",
+     "key": "threshold_basis:threshold_unresolved:abstraction_lattice.py:MAX_TRAVERSE_DEPTH",
+     "title": "阈值 abstraction_lattice.py.MAX_TRAVERSE_DEPTH=5 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-8630409e94",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:CAP_RATE_CRIT_PCT",
+     "title": "阈值 cognition_gate.py.CAP_RATE_CRIT_PCT=5.0 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-88a048531e",
+     "key": "threshold_basis:threshold_unresolved:merge_advisor.py:ACCUM_BYTES",
+     "title": "阈值 merge_advisor.py.ACCUM_BYTES=800 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-8eef75cc04",
+     "key": "meta_domain:domain_blind_spot:bidding:1",
+     "title": "有语料域无元认知候选：bidding:1"
+    },
+    {
+     "id": "G-90bb1d62f5",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:CAP_RATE_WARN_PCT",
+     "title": "阈值 cognition_gate.py.CAP_RATE_WARN_PCT=3.0 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-994ab1dcc6",
+     "key": "threshold_basis:threshold_unresolved:flywheel.py:REUSE_MIN",
+     "title": "阈值 flywheel.py.REUSE_MIN=0.50 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-a0c19a08aa",
+     "key": "threshold_basis:threshold_unresolved:cognition_graph.py:LEX_MIN",
+     "title": "阈值 cognition_graph.py.LEX_MIN=3 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-a4dd297c09",
+     "key": "threshold_basis:threshold_unresolved:abstraction_lattice.py:MIN_SUPPORT",
+     "title": "阈值 abstraction_lattice.py.MIN_SUPPORT=3 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-a80f5737a3",
+     "key": "threshold_basis:threshold_unresolved:flywheel.py:TURN_MIN",
+     "title": "阈值 flywheel.py.TURN_MIN=0.30 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-ac1f3ed99b",
+     "key": "dimension_map:dimension_merge_candidate:物理结构↔语义",
+     "title": "维度地图merge候选待复核：物理结构↔语义"
+    },
+    {
+     "id": "G-add5f1c084",
+     "key": "threshold_basis:threshold_unresolved:rotate_archive.py:GATE_TIMEOUT",
+     "title": "阈值 rotate_archive.py.GATE_TIMEOUT=900 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-b1e404a7c3",
+     "key": "threshold_basis:threshold_unresolved:criterion_synth.py:MIN_GAIN",
+     "title": "阈值 criterion_synth.py.MIN_GAIN=1 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-b4b5fd1021",
+     "key": "scale_redline:waived_file_growth:scripts/harvest.py",
+     "title": "白名单文件较登记基线增长：scripts/harvest.py +82"
+    },
+    {
+     "id": "G-bfc7855967",
+     "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py",
+     "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +1556"
+    },
+    {
+     "id": "G-c3ba62186a",
+     "key": "threshold_basis:threshold_unresolved:active_cognition_loop.py:MIN_SUPPORT",
+     "title": "阈值 active_cognition_loop.py.MIN_SUPPORT=3 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-c4f2bb50fd",
+     "key": "threshold_basis:threshold_unresolved:deposit.py:BUDGET",
+     "title": "阈值 deposit.py.BUDGET=160000 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-c9e016729f",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:SKILL_MCU_BYTES",
+     "title": "阈值 cognition_gate.py.SKILL_MCU_BYTES=515 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-cd12c6ca7a",
+     "key": "threshold_basis:threshold_unresolved:cell_synth.py:MIN_N",
+     "title": "阈值 cell_synth.py.MIN_N=2 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-cdc1968e31",
+     "key": "threshold_basis:threshold_unresolved:abstraction_lattice.py:MIN_BORROWED",
+     "title": "阈值 abstraction_lattice.py.MIN_BORROWED=3 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-d0093d5597",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:TIMING_SHARE_WARN_PCT",
+     "title": "阈值 cognition_gate.py.TIMING_SHARE_WARN_PCT=40.0 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-d1cc8c33f7",
+     "key": "threshold_basis:threshold_unresolved:scale_redline.py:HARD_DOC",
+     "title": "阈值 scale_redline.py.HARD_DOC=4000 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-d3f7c9ce02",
+     "key": "threshold_basis:threshold_unresolved:family_split.py:SCHEMA",
+     "title": "阈值 family_split.py.SCHEMA=2 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-d9705ee6d0",
+     "key": "threshold_basis:threshold_unresolved:bootstrap.py:FRESH_MAX_DAYS",
+     "title": "阈值 bootstrap.py.FRESH_MAX_DAYS=14 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-e86b47a800",
+     "key": "threshold_basis:threshold_unresolved:naming_lint.py:MIN_N",
+     "title": "阈值 naming_lint.py.MIN_N=2 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-edfa004104",
+     "key": "threshold_basis:threshold_unresolved:merge_advisor.py:ACCUM_ROUNDS",
+     "title": "阈值 merge_advisor.py.ACCUM_ROUNDS=3 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-f38b411ede",
+     "key": "threshold_basis:threshold_unresolved:scale_redline.py:HARD_CRIT",
+     "title": "阈值 scale_redline.py.HARD_CRIT=3000 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-f8a3943eaa",
+     "key": "threshold_basis:threshold_unresolved:traj.py:MIN_POINTS",
+     "title": "阈值 traj.py.MIN_POINTS=3 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-fb745fe918",
+     "key": "meta_domain:domain_blind_spot:x-ecfbcfff:1",
+     "title": "有语料域无元认知候选：x-ecfbcfff:1"
+    },
+    {
+     "id": "G-fcedc9e767",
+     "key": "threshold_basis:threshold_unresolved:redemption_integrity.py:CULTIVATION_BULK_WARN",
+     "title": "阈值 redemption_integrity.py.CULTIVATION_BULK_WARN=8 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-fe767f3447",
+     "key": "threshold_basis:threshold_unresolved:flywheel.py:REC_N",
+     "title": "阈值 flywheel.py.REC_N=20 无依据/waiver 已失效"
+    },
+    {
+     "id": "G-fea0d29bb4",
+     "key": "threshold_basis:threshold_unresolved:install_receipt.py:SCHEMA",
+     "title": "阈值 install_receipt.py.SCHEMA=1 无依据/waiver 已失效"
+    }
+   ],
+   "persisted": [],
+   "new": [
+    {
+     "id": "G-51c94362fe",
+     "key": "user_actions:awaiting_user:UA-12",
+     "title": "UA-12 无守卫矛盾待裁 X14：check.py 功能缺失：声称「含表格落盘」但实现只有双查"
+    },
+    {
+     "id": "G-9fde59710a",
+     "key": "user_actions:awaiting_user:UA-06",
+     "title": "UA-06 无守卫矛盾待裁 X4：\"19 号三类人工判断\"指针环（bid references 20/21/22→19→20 回指）"
+    },
+    {
+     "id": "G-d29517c52b",
+     "key": "user_actions:awaiting_user:UA-02",
+     "title": "UA-02 method 缺 48 卡 family-cell-map pending_ratify——是否给一条裁定把它 ratified（R305 现数"
+    },
+    {
+     "id": "G-d3a1d080a3",
+     "key": "user_actions:awaiting_user:UA-08",
+     "title": "UA-08 无守卫矛盾待裁 X7：\"append-only 日志\" vs \"认知有计划机制\""
+    }
+   ],
+   "scope_added": [
+    {
+     "id": "G-51c94362fe",
+     "key": "user_actions:awaiting_user:UA-12",
+     "title": "UA-12 无守卫矛盾待裁 X14：check.py 功能缺失：声称「含表格落盘」但实现只有双查"
+    },
+    {
+     "id": "G-9fde59710a",
+     "key": "user_actions:awaiting_user:UA-06",
+     "title": "UA-06 无守卫矛盾待裁 X4：\"19 号三类人工判断\"指针环（bid references 20/21/22→19→20 回指）"
+    },
+    {
+     "id": "G-d29517c52b",
+     "key": "user_actions:awaiting_user:UA-02",
+     "title": "UA-02 method 缺 48 卡 family-cell-map pending_ratify——是否给一条裁定把它 ratified（R305 现数"
+    },
+    {
+     "id": "G-d3a1d080a3",
+     "key": "user_actions:awaiting_user:UA-08",
+     "title": "UA-08 无守卫矛盾待裁 X7：\"append-only 日志\" vs \"认知有计划机制\""
+    }
+   ],
+   "regressions": [],
+   "gate": {
+    "before": 9,
+    "after": {
+     "errors": 0,
+     "warnings": 0
+    }
+   }
+  }
+ ],
+ "baselines": [
+  {
+   "id": "BL-20261220T023623Z",
+   "label": "r372-before",
+   "at": "2026-12-20T02:36:23+00:00",
+   "src_hash": "92b7aba70a146399",
+   "metrics": {
+    "n_gaps": 51,
+    "by_source": {
+     "active_cognition_loop": 1,
+     "scale_redline": 3,
+     "threshold_basis": 41,
+     "dimension_map": 3,
+     "meta_domain": 2,
+     "spaces": 1
+    },
+    "by_decidability": {
+     "machine": 8,
+     "measurement": 43
+    },
+    "by_lane": {
+     "auto_exec": 1,
+     "agent_patch": 7,
+     "measurement": 43
+    },
+    "probes_ok": 7,
+    "probes_total": 7
+   },
+   "gaps": [
+    {
+     "id": "G-23636e28b3",
+     "key": "active_cognition_loop:stale_action_output:acl_refresh",
+     "source": "active_cognition_loop",
+     "kind": "stale_action_output",
+     "subject": "acl_refresh",
+     "title": "白名单动作待执行或产物陈旧：acl_refresh",
+     "evidence": {
+      "action": "acl_refresh",
+      "receipt_id": null,
+      "outputs": [
+       "archive/.active-cognition-loop.json"
+      ]
+     },
+     "decidability": "machine",
+     "owner": "assistant",
+     "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+     "action": "acl_refresh",
+     "priority": "p0",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-bfc7855967",
+     "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py",
+     "source": "scale_redline",
+     "kind": "waived_file_growth",
+     "subject": "scripts/cognition_gate.py",
+     "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +1556",
+     "evidence": {
+      "file": "scripts/cognition_gate.py",
+      "lines": 8153,
+      "base": 6597,
+      "delta": 1556
+     },
+     "decidability": "machine",
+     "owner": "assistant",
+     "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-b4b5fd1021",
+     "key": "scale_redline:waived_file_growth:scripts/harvest.py",
+     "source": "scale_redline",
+     "kind": "waived_file_growth",
+     "subject": "scripts/harvest.py",
+     "title": "白名单文件较登记基线增长：scripts/harvest.py +82",
+     "evidence": {
+      "file": "scripts/harvest.py",
+      "lines": 1873,
+      "base": 1791,
+      "delta": 82
+     },
+     "decidability": "machine",
+     "owner": "assistant",
+     "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-00c9bbaa53",
+     "key": "scale_redline:waived_file_growth:scripts/write_points.py",
+     "source": "scale_redline",
+     "kind": "waived_file_growth",
+     "subject": "scripts/write_points.py",
+     "title": "白名单文件较登记基线增长：scripts/write_points.py +6",
+     "evidence": {
+      "file": "scripts/write_points.py",
+      "lines": 1362,
+      "base": 1356,
+      "delta": 6
+     },
+     "decidability": "machine",
+     "owner": "assistant",
+     "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-843c21e752",
+     "key": "threshold_basis:threshold_unresolved:abstraction_lattice.py:MAX_TRAVERSE_DEPTH",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "abstraction_lattice.py:MAX_TRAVERSE_DEPTH",
+     "title": "阈值 abstraction_lattice.py.MAX_TRAVERSE_DEPTH=5 无依据/waiver 已失效",
+     "evidence": {
+      "file": "abstraction_lattice.py",
+      "name": "MAX_TRAVERSE_DEPTH",
+      "value": "5",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-cdc1968e31",
+     "key": "threshold_basis:threshold_unresolved:abstraction_lattice.py:MIN_BORROWED",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "abstraction_lattice.py:MIN_BORROWED",
+     "title": "阈值 abstraction_lattice.py.MIN_BORROWED=3 无依据/waiver 已失效",
+     "evidence": {
+      "file": "abstraction_lattice.py",
+      "name": "MIN_BORROWED",
+      "value": "3",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-a4dd297c09",
+     "key": "threshold_basis:threshold_unresolved:abstraction_lattice.py:MIN_SUPPORT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "abstraction_lattice.py:MIN_SUPPORT",
+     "title": "阈值 abstraction_lattice.py.MIN_SUPPORT=3 无依据/waiver 已失效",
+     "evidence": {
+      "file": "abstraction_lattice.py",
+      "name": "MIN_SUPPORT",
+      "value": "3",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-81bc7461ac",
+     "key": "threshold_basis:threshold_unresolved:active_cognition_loop.py:MAX_ACTIVE",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "active_cognition_loop.py:MAX_ACTIVE",
+     "title": "阈值 active_cognition_loop.py.MAX_ACTIVE=12 无依据/waiver 已失效",
+     "evidence": {
+      "file": "active_cognition_loop.py",
+      "name": "MAX_ACTIVE",
+      "value": "12",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-c3ba62186a",
+     "key": "threshold_basis:threshold_unresolved:active_cognition_loop.py:MIN_SUPPORT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "active_cognition_loop.py:MIN_SUPPORT",
+     "title": "阈值 active_cognition_loop.py.MIN_SUPPORT=3 无依据/waiver 已失效",
+     "evidence": {
+      "file": "active_cognition_loop.py",
+      "name": "MIN_SUPPORT",
+      "value": "3",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-d9705ee6d0",
+     "key": "threshold_basis:threshold_unresolved:bootstrap.py:FRESH_MAX_DAYS",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "bootstrap.py:FRESH_MAX_DAYS",
+     "title": "阈值 bootstrap.py.FRESH_MAX_DAYS=14 无依据/waiver 已失效",
+     "evidence": {
+      "file": "bootstrap.py",
+      "name": "FRESH_MAX_DAYS",
+      "value": "14",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-cd12c6ca7a",
+     "key": "threshold_basis:threshold_unresolved:cell_synth.py:MIN_N",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "cell_synth.py:MIN_N",
+     "title": "阈值 cell_synth.py.MIN_N=2 无依据/waiver 已失效",
+     "evidence": {
+      "file": "cell_synth.py",
+      "name": "MIN_N",
+      "value": "2",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-0c0774e4e9",
+     "key": "threshold_basis:threshold_unresolved:cell_synth.py:TOP_TERMS",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "cell_synth.py:TOP_TERMS",
+     "title": "阈值 cell_synth.py.TOP_TERMS=8 无依据/waiver 已失效",
+     "evidence": {
+      "file": "cell_synth.py",
+      "name": "TOP_TERMS",
+      "value": "8",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-8630409e94",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:CAP_RATE_CRIT_PCT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "cognition_gate.py:CAP_RATE_CRIT_PCT",
+     "title": "阈值 cognition_gate.py.CAP_RATE_CRIT_PCT=5.0 无依据/waiver 已失效",
+     "evidence": {
+      "file": "cognition_gate.py",
+      "name": "CAP_RATE_CRIT_PCT",
+      "value": "5.0",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-90bb1d62f5",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:CAP_RATE_WARN_PCT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "cognition_gate.py:CAP_RATE_WARN_PCT",
+     "title": "阈值 cognition_gate.py.CAP_RATE_WARN_PCT=3.0 无依据/waiver 已失效",
+     "evidence": {
+      "file": "cognition_gate.py",
+      "name": "CAP_RATE_WARN_PCT",
+      "value": "3.0",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-45d9799b3e",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:PREBUDGET_HEADROOM_PCT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "cognition_gate.py:PREBUDGET_HEADROOM_PCT",
+     "title": "阈值 cognition_gate.py.PREBUDGET_HEADROOM_PCT=20.0 无依据/waiver 已失效",
+     "evidence": {
+      "file": "cognition_gate.py",
+      "name": "PREBUDGET_HEADROOM_PCT",
+      "value": "20.0",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-c9e016729f",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:SKILL_MCU_BYTES",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "cognition_gate.py:SKILL_MCU_BYTES",
+     "title": "阈值 cognition_gate.py.SKILL_MCU_BYTES=515 无依据/waiver 已失效",
+     "evidence": {
+      "file": "cognition_gate.py",
+      "name": "SKILL_MCU_BYTES",
+      "value": "515",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-d0093d5597",
+     "key": "threshold_basis:threshold_unresolved:cognition_gate.py:TIMING_SHARE_WARN_PCT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "cognition_gate.py:TIMING_SHARE_WARN_PCT",
+     "title": "阈值 cognition_gate.py.TIMING_SHARE_WARN_PCT=40.0 无依据/waiver 已失效",
+     "evidence": {
+      "file": "cognition_gate.py",
+      "name": "TIMING_SHARE_WARN_PCT",
+      "value": "40.0",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-a0c19a08aa",
+     "key": "threshold_basis:threshold_unresolved:cognition_graph.py:LEX_MIN",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "cognition_graph.py:LEX_MIN",
+     "title": "阈值 cognition_graph.py.LEX_MIN=3 无依据/waiver 已失效",
+     "evidence": {
+      "file": "cognition_graph.py",
+      "name": "LEX_MIN",
+      "value": "3",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-b1e404a7c3",
+     "key": "threshold_basis:threshold_unresolved:criterion_synth.py:MIN_GAIN",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "criterion_synth.py:MIN_GAIN",
+     "title": "阈值 criterion_synth.py.MIN_GAIN=1 无依据/waiver 已失效",
+     "evidence": {
+      "file": "criterion_synth.py",
+      "name": "MIN_GAIN",
+      "value": "1",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-c4f2bb50fd",
+     "key": "threshold_basis:threshold_unresolved:deposit.py:BUDGET",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "deposit.py:BUDGET",
+     "title": "阈值 deposit.py.BUDGET=160000 无依据/waiver 已失效",
+     "evidence": {
+      "file": "deposit.py",
+      "name": "BUDGET",
+      "value": "160000",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-d3f7c9ce02",
+     "key": "threshold_basis:threshold_unresolved:family_split.py:SCHEMA",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "family_split.py:SCHEMA",
+     "title": "阈值 family_split.py.SCHEMA=2 无依据/waiver 已失效",
+     "evidence": {
+      "file": "family_split.py",
+      "name": "SCHEMA",
+      "value": "2",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-fe767f3447",
+     "key": "threshold_basis:threshold_unresolved:flywheel.py:REC_N",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "flywheel.py:REC_N",
+     "title": "阈值 flywheel.py.REC_N=20 无依据/waiver 已失效",
+     "evidence": {
+      "file": "flywheel.py",
+      "name": "REC_N",
+      "value": "20",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-994ab1dcc6",
+     "key": "threshold_basis:threshold_unresolved:flywheel.py:REUSE_MIN",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "flywheel.py:REUSE_MIN",
+     "title": "阈值 flywheel.py.REUSE_MIN=0.50 无依据/waiver 已失效",
+     "evidence": {
+      "file": "flywheel.py",
+      "name": "REUSE_MIN",
+      "value": "0.50",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-a80f5737a3",
+     "key": "threshold_basis:threshold_unresolved:flywheel.py:TURN_MIN",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "flywheel.py:TURN_MIN",
+     "title": "阈值 flywheel.py.TURN_MIN=0.30 无依据/waiver 已失效",
+     "evidence": {
+      "file": "flywheel.py",
+      "name": "TURN_MIN",
+      "value": "0.30",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-4aa7d8e0ac",
+     "key": "threshold_basis:threshold_unresolved:index_audit.py:META_RATIO_WARN",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "index_audit.py:META_RATIO_WARN",
+     "title": "阈值 index_audit.py.META_RATIO_WARN=0.70 无依据/waiver 已失效",
+     "evidence": {
+      "file": "index_audit.py",
+      "name": "META_RATIO_WARN",
+      "value": "0.70",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-fea0d29bb4",
+     "key": "threshold_basis:threshold_unresolved:install_receipt.py:SCHEMA",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "install_receipt.py:SCHEMA",
+     "title": "阈值 install_receipt.py.SCHEMA=1 无依据/waiver 已失效",
+     "evidence": {
+      "file": "install_receipt.py",
+      "name": "SCHEMA",
+      "value": "1",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-6ffb67a080",
+     "key": "threshold_basis:threshold_unresolved:lattice.py:UNSAT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "lattice.py:UNSAT",
+     "title": "阈值 lattice.py.UNSAT=0 无依据/waiver 已失效",
+     "evidence": {
+      "file": "lattice.py",
+      "name": "UNSAT",
+      "value": "0",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-4a108dfe55",
+     "key": "threshold_basis:threshold_unresolved:members_link.py:MIN_MEMBERS",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "members_link.py:MIN_MEMBERS",
+     "title": "阈值 members_link.py.MIN_MEMBERS=2 无依据/waiver 已失效",
+     "evidence": {
+      "file": "members_link.py",
+      "name": "MIN_MEMBERS",
+      "value": "2",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-88a048531e",
+     "key": "threshold_basis:threshold_unresolved:merge_advisor.py:ACCUM_BYTES",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "merge_advisor.py:ACCUM_BYTES",
+     "title": "阈值 merge_advisor.py.ACCUM_BYTES=800 无依据/waiver 已失效",
+     "evidence": {
+      "file": "merge_advisor.py",
+      "name": "ACCUM_BYTES",
+      "value": "800",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-edfa004104",
+     "key": "threshold_basis:threshold_unresolved:merge_advisor.py:ACCUM_ROUNDS",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "merge_advisor.py:ACCUM_ROUNDS",
+     "title": "阈值 merge_advisor.py.ACCUM_ROUNDS=3 无依据/waiver 已失效",
+     "evidence": {
+      "file": "merge_advisor.py",
+      "name": "ACCUM_ROUNDS",
+      "value": "3",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-4180e8ed68",
+     "key": "threshold_basis:threshold_unresolved:motif_mine.py:MIN_DUP",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "motif_mine.py:MIN_DUP",
+     "title": "阈值 motif_mine.py.MIN_DUP=2 无依据/waiver 已失效",
+     "evidence": {
+      "file": "motif_mine.py",
+      "name": "MIN_DUP",
+      "value": "2",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-18fe886dbb",
+     "key": "threshold_basis:threshold_unresolved:multiround_ablation.py:SELF_ASSESS_EVERY",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "multiround_ablation.py:SELF_ASSESS_EVERY",
+     "title": "阈值 multiround_ablation.py.SELF_ASSESS_EVERY=5 无依据/waiver 已失效",
+     "evidence": {
+      "file": "multiround_ablation.py",
+      "name": "SELF_ASSESS_EVERY",
+      "value": "5",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-e86b47a800",
+     "key": "threshold_basis:threshold_unresolved:naming_lint.py:MIN_N",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "naming_lint.py:MIN_N",
+     "title": "阈值 naming_lint.py.MIN_N=2 无依据/waiver 已失效",
+     "evidence": {
+      "file": "naming_lint.py",
+      "name": "MIN_N",
+      "value": "2",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-28e797d793",
+     "key": "threshold_basis:threshold_unresolved:operator_mine.py:MIN_SUPPORT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "operator_mine.py:MIN_SUPPORT",
+     "title": "阈值 operator_mine.py.MIN_SUPPORT=3 无依据/waiver 已失效",
+     "evidence": {
+      "file": "operator_mine.py",
+      "name": "MIN_SUPPORT",
+      "value": "3",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-02c7ce0f88",
+     "key": "threshold_basis:threshold_unresolved:redemption_integrity.py:ANCHOR_BULK_THRESHOLD",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "redemption_integrity.py:ANCHOR_BULK_THRESHOLD",
+     "title": "阈值 redemption_integrity.py.ANCHOR_BULK_THRESHOLD=6 无依据/waiver 已失效",
+     "evidence": {
+      "file": "redemption_integrity.py",
+      "name": "ANCHOR_BULK_THRESHOLD",
+      "value": "6",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-fcedc9e767",
+     "key": "threshold_basis:threshold_unresolved:redemption_integrity.py:CULTIVATION_BULK_WARN",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "redemption_integrity.py:CULTIVATION_BULK_WARN",
+     "title": "阈值 redemption_integrity.py.CULTIVATION_BULK_WARN=8 无依据/waiver 已失效",
+     "evidence": {
+      "file": "redemption_integrity.py",
+      "name": "CULTIVATION_BULK_WARN",
+      "value": "8",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-05e9feacd9",
+     "key": "threshold_basis:threshold_unresolved:reduce_audit.py:DUP_MIN_BYTES",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "reduce_audit.py:DUP_MIN_BYTES",
+     "title": "阈值 reduce_audit.py.DUP_MIN_BYTES=300 无依据/waiver 已失效",
+     "evidence": {
+      "file": "reduce_audit.py",
+      "name": "DUP_MIN_BYTES",
+      "value": "300",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-add5f1c084",
+     "key": "threshold_basis:threshold_unresolved:rotate_archive.py:GATE_TIMEOUT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "rotate_archive.py:GATE_TIMEOUT",
+     "title": "阈值 rotate_archive.py.GATE_TIMEOUT=900 无依据/waiver 已失效",
+     "evidence": {
+      "file": "rotate_archive.py",
+      "name": "GATE_TIMEOUT",
+      "value": "900",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-3ead9d060a",
+     "key": "threshold_basis:threshold_unresolved:rulings.py:MAX_DAYS",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "rulings.py:MAX_DAYS",
+     "title": "阈值 rulings.py.MAX_DAYS=731 无依据/waiver 已失效",
+     "evidence": {
+      "file": "rulings.py",
+      "name": "MAX_DAYS",
+      "value": "731",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-f38b411ede",
+     "key": "threshold_basis:threshold_unresolved:scale_redline.py:HARD_CRIT",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "scale_redline.py:HARD_CRIT",
+     "title": "阈值 scale_redline.py.HARD_CRIT=3000 无依据/waiver 已失效",
+     "evidence": {
+      "file": "scale_redline.py",
+      "name": "HARD_CRIT",
+      "value": "3000",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-d1cc8c33f7",
+     "key": "threshold_basis:threshold_unresolved:scale_redline.py:HARD_DOC",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "scale_redline.py:HARD_DOC",
+     "title": "阈值 scale_redline.py.HARD_DOC=4000 无依据/waiver 已失效",
+     "evidence": {
+      "file": "scale_redline.py",
+      "name": "HARD_DOC",
+      "value": "4000",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-04eb3b2575",
+     "key": "threshold_basis:threshold_unresolved:scale_redline.py:SOFT_DOC",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "scale_redline.py:SOFT_DOC",
+     "title": "阈值 scale_redline.py.SOFT_DOC=2000 无依据/waiver 已失效",
+     "evidence": {
+      "file": "scale_redline.py",
+      "name": "SOFT_DOC",
+      "value": "2000",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-27ff66fea2",
+     "key": "threshold_basis:threshold_unresolved:specimens.py:BUDGET_FLOOR",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "specimens.py:BUDGET_FLOOR",
+     "title": "阈值 specimens.py.BUDGET_FLOOR=180.0 无依据/waiver 已失效",
+     "evidence": {
+      "file": "specimens.py",
+      "name": "BUDGET_FLOOR",
+      "value": "180.0",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-46d6707c99",
+     "key": "threshold_basis:threshold_unresolved:specimens.py:BUDGET_RATIO",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "specimens.py:BUDGET_RATIO",
+     "title": "阈值 specimens.py.BUDGET_RATIO=4.0 无依据/waiver 已失效",
+     "evidence": {
+      "file": "specimens.py",
+      "name": "BUDGET_RATIO",
+      "value": "4.0",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-f8a3943eaa",
+     "key": "threshold_basis:threshold_unresolved:traj.py:MIN_POINTS",
+     "source": "threshold_basis",
+     "kind": "threshold_unresolved",
+     "subject": "traj.py:MIN_POINTS",
+     "title": "阈值 traj.py.MIN_POINTS=3 无依据/waiver 已失效",
+     "evidence": {
+      "file": "traj.py",
+      "name": "MIN_POINTS",
+      "value": "3",
+      "why": "无绑定依据文本"
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+     "action": null,
+     "priority": "p1",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-ac1f3ed99b",
+     "key": "dimension_map:dimension_merge_candidate:物理结构↔语义",
+     "source": "dimension_map",
+     "kind": "dimension_merge_candidate",
+     "subject": "物理结构↔语义",
+     "title": "维度地图merge候选待复核：物理结构↔语义",
+     "evidence": {
+      "id": "legacy-merge-物理结构+语义",
+      "kind": "merge",
+      "status": "pending",
+      "subject": "物理结构↔语义",
+      "evidence": {
+       "pair": [
+        "物理结构",
+        "语义"
+       ],
+       "shared": [
+        "scripts/ast_op_sem.py"
+       ]
+      }
+     },
+     "decidability": "machine",
+     "owner": "assistant",
+     "recommendation": "逐项给出设计裁定并留证据；仅保留未复核候选为告警",
+     "action": null,
+     "priority": "p2",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-43233b052c",
+     "key": "dimension_map:dimension_split_candidate:定义",
+     "source": "dimension_map",
+     "kind": "dimension_split_candidate",
+     "subject": "定义",
+     "title": "维度地图split候选待复核：定义",
+     "evidence": {
+      "id": "legacy-split-定义",
+      "kind": "split",
+      "status": "pending",
+      "subject": "定义",
+      "evidence": {
+       "dimension": "定义"
+      }
+     },
+     "decidability": "machine",
+     "owner": "assistant",
+     "recommendation": "逐项给出设计裁定并留证据；仅保留未复核候选为告警",
+     "action": null,
+     "priority": "p2",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-0d49438e57",
+     "key": "dimension_map:dimension_split_candidate:物理结构",
+     "source": "dimension_map",
+     "kind": "dimension_split_candidate",
+     "subject": "物理结构",
+     "title": "维度地图split候选待复核：物理结构",
+     "evidence": {
+      "id": "legacy-split-物理结构",
+      "kind": "split",
+      "status": "pending",
+      "subject": "物理结构",
+      "evidence": {
+       "dimension": "物理结构"
+      }
+     },
+     "decidability": "machine",
+     "owner": "assistant",
+     "recommendation": "逐项给出设计裁定并留证据；仅保留未复核候选为告警",
+     "action": null,
+     "priority": "p2",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-8eef75cc04",
+     "key": "meta_domain:domain_blind_spot:bidding:1",
+     "source": "meta_domain",
+     "kind": "domain_blind_spot",
+     "subject": "bidding:1",
+     "title": "有语料域无元认知候选：bidding:1",
+     "evidence": {
+      "domain": "bidding:1",
+      "n": 13,
+      "law_like": 0,
+      "lesson_like": 0
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "核对语料是否含显式可迁移信号；无信号只报盲区，不靠注水凑候选",
+     "action": null,
+     "priority": "p2",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-fb745fe918",
+     "key": "meta_domain:domain_blind_spot:x-ecfbcfff:1",
+     "source": "meta_domain",
+     "kind": "domain_blind_spot",
+     "subject": "x-ecfbcfff:1",
+     "title": "有语料域无元认知候选：x-ecfbcfff:1",
+     "evidence": {
+      "domain": "x-ecfbcfff:1",
+      "n": 1,
+      "law_like": 0,
+      "lesson_like": 0
+     },
+     "decidability": "measurement",
+     "owner": "assistant",
+     "recommendation": "核对语料是否含显式可迁移信号；无信号只报盲区，不靠注水凑候选",
+     "action": null,
+     "priority": "p2",
+     "due": "2027-03-31"
+    },
+    {
+     "id": "G-1cc91e81ba",
+     "key": "spaces:four_tuple_partial:J.Phi",
+     "source": "spaces",
+     "kind": "four_tuple_partial",
+     "subject": "J.Phi",
+     "title": "J.Phi(性质类) 未完备：property_classes.classes: covered 3 / partial 0 / missing 1（有 missing ⇒ 该空间性质类不完备）",
+     "evidence": {
+      "space": "J",
+      "elem": "Phi",
+      "status": "PARTIAL",
+      "why": "property_classes.classes: covered 3 / partial 0 / missing 1（有 missing ⇒ 该空间性质类不完备）"
+     },
+     "decidability": "machine",
+     "owner": "assistant",
+     "recommendation": "补真实可执行载体并由主门禁消费；无独立消费者的类显式 N/A 并写理由，不能把 missing 改写成 covered",
+     "action": null,
+     "priority": "p2",
+     "due": "2027-03-31"
+    }
+   ],
+   "gate": {
+    "errors": 0,
+    "warnings": 9,
+    "warning_texts": [
+     "来时路复盘指针源哈希与现行源不等（须 --write 重派生）",
+     "维度地图：载体共用 → 归并候选 物理结构↔语义(scripts/ast_op_sem.py)",
+     "维度地图：读数多量 → 分化候选 物理结构、定义",
+     "元认知产出不均匀：2 个有语料的域无候选（bidding:1、x-ecfbcfff:1）",
+     "规模红线：3 白名单文件行数较登记只增不减（cognition_gate.py+1556, harvest.py+82, write_points.py+6）——进度条未走",
+     "四步闭环：近 19 轮中 18 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，不算缺步；仅报数）：R353, R354, R355, R356, R357, R358, R360, R361",
+     "阈值依据：41/65 阈值真拍数（无绑定依据文本）——如 abstraction_lattice.py.MAX_TRAVERSE_DEPTH, abstraction_lattice.py.MIN_SUPPORT, abstraction_lattice.py.MIN_BORROWED, active_cognition_loop.py.MIN_SUPPORT",
+     "用户待办（留给你的）11 条未处置：method 缺 48 卡 family-cell-map pending_ratify——是否给一; 无依据阈值是否逐个补依据（或继续 waive）——R305 现数三档：阈值共 49 = code 绑; DSH 的 B' 指针（AGENTS.md 加认知插件工具指针）要不要我加（改 DSH 外部仓库需你",
+     "四元组 J.Phi 部分落地：property_classes.classes: covered 3 / partial 0 / missing 1（有 missing ⇒ 该空间性质类不完备）"
+    ]
+   }
+  }
+ ],
+ "active_baseline": "BL-20261220T023623Z",
+ "recurrence": {
+  "G-23636e28b3": {
+   "first_seen": "2026-12-20T02:42:57+00:00",
+   "observed_runs": 20,
+   "last_seen": "2026-12-22T05:08:36+00:00",
+   "key": "active_cognition_loop:stale_action_output:acl_refresh"
+  },
+  "G-bfc7855967": {
+   "first_seen": "2026-12-20T02:42:57+00:00",
+   "observed_runs": 4,
+   "last_seen": "2026-12-20T09:05:40+00:00",
+   "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py"
+  },
+  "G-d29517c52b": {
+   "first_seen": "2026-12-20T02:42:57+00:00",
+   "observed_runs": 20,
+   "last_seen": "2026-12-20T04:34:57+00:00",
+   "key": "user_actions:awaiting_user:UA-02"
+  },
+  "G-9fde59710a": {
+   "first_seen": "2026-12-20T02:42:57+00:00",
+   "observed_runs": 20,
+   "last_seen": "2026-12-20T04:34:57+00:00",
+   "key": "user_actions:awaiting_user:UA-06"
+  },
+  "G-d3a1d080a3": {
+   "first_seen": "2026-12-20T02:42:57+00:00",
+   "observed_runs": 20,
+   "last_seen": "2026-12-20T04:34:57+00:00",
+   "key": "user_actions:awaiting_user:UA-08"
+  },
+  "G-51c94362fe": {
+   "first_seen": "2026-12-20T02:42:57+00:00",
+   "observed_runs": 20,
+   "last_seen": "2026-12-20T04:34:57+00:00",
+   "key": "user_actions:awaiting_user:UA-12"
+  },
+  "G-30ce57040c": {
+   "first_seen": "2026-12-20T04:10:14+00:00",
+   "observed_runs": 1,
+   "last_seen": "2026-12-20T04:10:14+00:00",
+   "key": "round_closure:round_without_reflow:R373"
+  },
+  "G-1a6177f242": {
+   "first_seen": "2026-12-21T00:48:56+00:00",
+   "observed_runs": 2,
+   "last_seen": "2026-12-22T05:08:36+00:00",
+   "key": "active_cognition_loop:stale_action_output:cognition_graph_refresh"
+  },
+  "G-ea672c63a4": {
+   "first_seen": "2026-12-21T00:48:56+00:00",
+   "observed_runs": 1,
+   "last_seen": "2026-12-21T00:48:56+00:00",
+   "key": "active_cognition_loop:stale_action_output:dimension_reset"
+  },
+  "G-042f820447": {
+   "first_seen": "2026-12-21T00:48:56+00:00",
+   "observed_runs": 2,
+   "last_seen": "2026-12-22T05:08:36+00:00",
+   "key": "active_cognition_loop:stale_action_output:lattice_refresh"
+  },
+  "G-e5de48fad7": {
+   "first_seen": "2026-12-21T06:18:40+00:00",
+   "observed_runs": 8,
+   "last_seen": "2026-12-21T06:40:50+00:00",
+   "key": "direction_contract:direction_review_due:R389"
+  },
+  "G-158eff4a5b": {
+   "first_seen": "2026-12-21T11:53:20+00:00",
+   "observed_runs": 40,
+   "last_seen": "2026-12-21T15:56:09+00:00",
+   "key": "round_closure:round_without_reflow:R398"
+  },
+  "G-002027a39b": {
+   "first_seen": "2026-12-21T12:11:34+00:00",
+   "observed_runs": 7,
+   "last_seen": "2026-12-22T01:45:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:carrier_lifecycle_refresh"
+  },
+  "G-74661cc6da": {
+   "first_seen": "2026-12-21T14:32:51+00:00",
+   "observed_runs": 22,
+   "last_seen": "2026-12-21T15:56:09+00:00",
+   "key": "meta_domain:domain_blind_spot:x-4ee685b0:1"
+  },
+  "G-389fbe2962": {
+   "first_seen": "2026-12-21T14:47:19+00:00",
+   "observed_runs": 27,
+   "last_seen": "2026-12-21T16:06:10+00:00",
+   "key": "direction_contract:direction_review_due:R404"
+  },
+  "G-4cd2307ec6": {
+   "first_seen": "2026-12-21T15:58:52+00:00",
+   "observed_runs": 3,
+   "last_seen": "2026-12-21T16:00:14+00:00",
+   "key": "round_closure:round_without_reflow:R405"
+  },
+  "G-92b3c6b29d": {
+   "first_seen": "2026-12-22T01:42:19+00:00",
+   "observed_runs": 2,
+   "last_seen": "2026-12-22T01:45:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:cognitive_bootstrap_refresh"
+  },
+  "G-cb8ce6b2d1": {
+   "first_seen": "2026-12-22T01:45:57+00:00",
+   "observed_runs": 1,
+   "last_seen": "2026-12-22T01:45:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:metabolism_refresh"
+  }
+ },
+ "last_review": "RV-20261220T030350Z",
+ "wip": {
+  "limits": {
+   "断": 2,
+   "探": 1,
+   "support": 1
+  },
+  "active": {
+   "断": 0,
+   "探": 0,
+   "support": 0
+  },
+  "active_ids": {
+   "断": [],
+   "探": [],
+   "support": []
+  },
+  "monitoring_decided": [
+   "J-002"
+  ],
+  "monitoring_past_due": [],
+  "note": "R379：断=待决定案卷 + 已决/已复盘但复看到期仍未复盘者（防止已决僵尸漏算）；探=在制探索；support=在制支撑/维护项（若方向设了上限）；支持桶在制超限同样触发WIP超限。工作项计数不是工时"
+ }
+}

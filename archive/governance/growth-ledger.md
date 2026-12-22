@@ -5561,3 +5561,407 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - reflow_to: references/88
 
 **R-340（R369·v0.2.0发布）**：回流——①升版/build/tsc/pack；②卫生ignore+commit efa6a7e+tag v0.2.0；③官方npm publish成功并回读latest0.2.0/integrity；④发布回执88与台账；19条WARN保留边界。
+
+
+
+## R370 观测/归因WARN收束：MM19/20真值case、跨格合法非告警、layout委托同步、归因类目守卫继承显式成边
+
+**N-351（R370·用户：推进19条观测/人裁WARN，能裁定则收束拆解决策，不可知论禁止，裁不了直接问）** 四类可裁项落产生层：①`.mechanism-cases.json`增4条真实召回case：MM-19「级联/记错/后靠」「问题发现探针」；MM-20「治理收束探针」「承重浅吸收」（xdomain.lookup实测top1）；recall total42 pass41 rate97.6 unproven[] fail[]，known_gap保留。②ML majority_diff跨格3条：判据自认合法形态，不应占告警；check_family_members不再warn，改ML row note「合法跨格(非多数)N仅观测」；drift/悬空仍ERROR。③R364抽离layout_hygiene后criteria scope/infra_by仍指budget_governor致R3b委托落空；更新为scripts/layout_hygiene.py#layout_hygiene与infra_by新模块。④归因类成员级无GUARDED_BY3条：根因desc声明类目守卫只画attr→crit，未实例化到成员；cognition_topology 8f后从SAME_ATTRIBUTION反推成员，把attr→crit继承为contr→crit GUARDED_BY(note inherited_from=attr:X)。重建contr GUARDED_BY28→55(+27)，attr4不变，nodes1727/edges3224。剩余需真实依据/人裁项不改成绿，下一步向用户收束真实裁决点。见references/89。E2。
+- borrowed_from: N-349, M-267, D-250, check_cognition_topology, check_family_members
+- falsifier: 若recall unproven非空/ML仍告警合法跨格/layout R3b仍落空/归因成员仍无守卫则不成
+- reverse_target: archive/.mechanism-cases.json, archive/.criteria-index.json, scripts/cognition_gate.py, scripts/cognition_topology.py, references/89-R370观测与归因WARN收束.md
+- reflow_to: references/89
+
+**M-269（R370·先拆「法律形态/继承关系/真缺口」，不把可裁的推给人裁）** 元机制——WARN消解先三分：①判据自己承认为合法的形态（跨格非多数）不该在告警通道→移观测不改判据；②类目级守卫对成员是逻辑全称覆盖→继承实例化成typed边，不留下假成员缺口；③缺真值就补做真实查询case，缺指针就同步声明。只有涉及价值取向/资源投入/外部owner（阈值依据、用户待办、域语料）才上抛给人裁，且必须列选项与建议。E2。
+- borrowed_from: N-351, D-252, check_cognition_topology, check_family_members
+- falsifier: 若再拿合法形态/可推导继承当「只能人裁」，或反之以改阈值/伪造证据消警，则不成
+- reverse_target: scripts/cognition_gate.py, scripts/cognition_topology.py, references/89
+- reflow_to: references/89 §1-5
+
+**D-252（R370）** 缺陷载体＝四类可消WARN：①MM-19/MM-20无真值case；②ML majority_diff3条合法跨格占告警通道；③layout_hygiene抽离后criteria scope/infra_by指向旧budget_governor R3b委托落空；④归因类成员级无GUARDED_BY8条但类目守卫4/4，根因拓扑只实例化类目未实例化成员。**证据**＝R369终验warnings含上述；修复后recall unproven[]、majority_diff仅row观测、topology contr GUARDED_BY28→55/继承边27、scope指向layout_hygiene.py。**层**＝L1证据/图派生产生层。**修复算子**＝真值case、观测通道归位、scope同步、逻辑继承成边。E2。
+- borrowed_from: M-269, N-351
+- falsifier: 若终验仍报MM无case/ML跨格/layout委托落空/归因类无守卫，或改判据阈值造假，则不成
+- reverse_target: archive/.mechanism-cases.json, archive/.criteria-index.json, scripts/cognition_gate.py, scripts/cognition_topology.py, references/89
+- reflow_to: references/89
+
+**C-331（R370）** ①mechanism-cases38→42；xdomain.recall实测unproven[] fail[] gap仅原known_gap。②cognition_gate check_family_members majority_diff改写row note（R370标记），gate --selftest PASS。③criteria-index check_layout_hygiene scope/infra_by切到layout_hygiene.py。④cognition_topology继承实例化代码修正（从SAME_ATTRIBUTION反推，不一误用_cls），重建1727节点/3224边，contr GUARDED_BY55含inherited27。⑤references/89报告；完整loop+门禁终验见收据；对仍需人裁项列明问题不擅改。E2。
+- borrowed_from: N-351, M-269, D-252, check_cognition_topology, check_family_members
+- falsifier: 若gate终验仍有前述可裁WARN、recall unproven非空或拓扑重建失败，则不成
+- reverse_target: archive/.mechanism-cases.json, archive/.criteria-index.json, scripts/cognition_gate.py, scripts/cognition_topology.py, references/89-R370观测与归因WARN收束.md
+- reflow_to: references/89
+
+**R-341（R370·WARN三分）**：回流——①补真值case；②合法跨格移出告警进观测；③layout委托指针同步；④类目守卫继承显式成边；⑤剩真人裁项上抛。
+
+
+
+## R371 用户批准推荐A：纯谓词caller-scope契约落地 + 自动成长飞轮设计
+
+**N-352（R371·用户：为裁决内容按推荐决定以第一性推进处置；B类自动推进；审视插件完善元机制/机制/SOP/LOOP，实现主动成长挖掘缺陷自动成长飞轮）** 推荐A落地：scope_check对required/param纯入参判据，若criteria-index.universe显式声明scope_contract=caller_supplied_universe则OK，无声明仍WARN；三条check_curriculum_order/check_garden_path/check_prerequisite写契约+scope_contract_by R371用户批准；scope_check selftest5/5 PASS，三条R4 WARN消。阈值依据41/65逐项证据/waive A1本轮未完成不编造；B类维度地图2/元认知产出不均/四元组缺1/白名单增长/四步闭环观测未改。自动成长飞轮目标设计落references/90：探针层统一候选缺口队列→收束决策格(可机裁/需实测/人裁)→产生层修复→同量复核→N/M/D/C/R→loop_feedback再输入；现状L0/L2强、L3消费者声明、L4typed边未与recurrence签名对账，统一队列未实现不冒充。见references/90。E2。
+- borrowed_from: N-351, M-269, check_scope, check_control_loop_lens, check_flywheel
+- falsifier: 若未声明契约的param不再WARN或声明的三条仍WARN、或报告90把飞轮设计当已实现则不成
+- reverse_target: scripts/scope_check.py, archive/.criteria-index.json, references/90-R371策略A落地与自动成长飞轮设计.md
+- reflow_to: references/90
+
+**M-270（R371·合法caller-scope契约显式化；自动成长=探针→收束→修复→复核→沉淀闭环）** 元机制——纯谓词由调用方供全集不是缺陷，但必须显式契约(scope_contract)才可免R4告警，未声明仍报警；自动成长飞轮不能只有探针，还要统一候选队列、可判性分格、产生层修复、同量复核和台账沉淀，否则探针只产生报告不产生成长。E2。
+- borrowed_from: N-352, check_scope, check_flywheel
+- falsifier: 若无契约仍免警、或探针无收束/复核，则不成
+- reverse_target: scripts/scope_check.py, references/90
+- reflow_to: references/90
+
+**C-332（R371）** ①scope_check加scope_contract分支并selftest5/5；criteria-index三条universe加scope_contract caller_supplied_universe+by。②references/90记录A落地/未完成诚实边界/自动成长飞轮目标设计；③完整loop/终验见收据。E2。
+- borrowed_from: N-352, M-270, check_scope, check_flywheel
+- falsifier: 若scope_check selftest失败或门禁非PASS或90缺失则不成
+- reverse_target: scripts/scope_check.py, archive/.criteria-index.json, references/90-R371策略A落地与自动成长飞轮设计.md
+- reflow_to: references/90
+
+**R-342（R371·caller-scope契约）**：回流——①scope_check认显式scope_contract；②三纯谓词声明契约；③阈值/待办/B类部分及飞轮代码化如实挂账。
+
+## R372 推荐处置落地：阈值逐项证据/到期限waiver、用户待办分流、B类根因校准、成长飞轮代码化
+
+**N-353（R372·用户：推进41/65阈值逐项证据表+到期自动失效waiver读取入口、用户待办11条逐条分流、维度地图/元认知/四元组/白名单/四步闭环口径、主动成长飞轮统一候选队列调度复核代码化）** 四项落地：①阈值审计粗筛41候选：8有证据(1历史实测/2用户规范/5定义性)、12证为非阈值常量、20逐项waiver至2027-03-31、1条HARD_DOC与R292裁定矛盾直接删除；current 64常量未处置0，但20仍是无依据欠账、到期次日实测自动回20告警。②11条UA=7 done+4 awaiting_user(推荐/期限)；RUL-023 infra豁免接入admission，method缺47→32、自证34/34；剩32member归族与3项外部/优先级事项留人，不改外部仓库。③维度地图3设计候选逐项复核(closed/pending=0)；元认知显式可迁移线索+否定式排除，12/12域67候选；J.Phi regular由mu_nu.judge_regular_path真实DFA承载covered4/4；三文件真拆(harvest1873→1740/write_points1362→1272/gate8153→8004)且ratchet只准实拆后下调；四步闭环只把无任何回流R条当真缺步，18轮无新判据仅观测。④scripts/growth_loop.py 8探针统一队列→四车道调度→白名单执行→同量复核；基线51缺口→终态4条均human(user_decision)，check_growth_loop GL接入。见references/91。E2。
+- borrowed_from: N-352, M-270, D-252, check_growth_loop, check_threshold_basis, check_spaces, check_active_cognition_loop
+- falsifier: 若阈值有伪造依据/批量无差别waive或到期不回告警、用户待办被代裁或机器部分只写不做、J.Phi仍missing或regular无执行器、白名单只改登记不真拆、无新判据仍WARN或造born_from、成长队列无调度/复核或复核只用rc自证，则不成
+- reverse_target: scripts/threshold_basis.py, scripts/growth_loop.py, scripts/mu_nu.py, scripts/criteria_admission.py, scripts/scale_redline.py, references/91-R372推荐处置落地与阈值证据表.md
+- reflow_to: references/91
+
+**M-271（R372·把「处置」做成可复算状态而非删告警）** 元机制——①缺依据量要保留原值+逐项证据/欠账分类，waiver是有期限的欠账，过期由读取器自动复活为未处置，值变旧依据不继承；②待办分流区分未分流open/待用户awaiting_user/已结done，人裁默认不代签；③告警文案测的物理量错位就改口径(设计候选/非判据处置转观测)，但不能伪造证据/阈值压绿；④飞轮探针→队列→调度→同量复核，rc=0不算疗效，只有同签名消失才resolved。E2。
+- borrowed_from: N-353, M-270, check_growth_loop, check_threshold_basis, check_user_actions
+- falsifier: 若再用批量waive冒充有依据、以awaiting_user改名冒充已结、把设计候选缺失当缺陷、以收据rc冒充复核，则不成
+- reverse_target: scripts/threshold_basis.py, scripts/growth_loop.py, archive/.user-actions.json, references/91
+- reflow_to: references/91 §1-5
+
+**D-253（R372）** 缺陷载体＝四类推荐处置停在设计/告警：阈值41候选无逐项证据或到期读取、用户待办11条未分流且RUL-023执行器缺位、维度地图/元认知/四元组/白名单/四步闭环告警量纲错位、成长飞轮只有设计无统一队列调度复核。**证据**＝tests实测 threshold_basis selftest 8条+未来日2027-04-01复现20 expired；criteria_admission 34/34、method47→32；meta_domain 12/12候选67；mu_nu regular 8/8；growth_loop selftest 9条与基线51→4同量复核。**层**＝L1证据/L2产生层(读取器、admission、词典/DFA、拆分模块、growth_loop编排)/L3口径。**修复算子**＝逐项证据/期限waiver读取、RUL-023接入、显式线索与DFA真载体、真拆+ratchet、统一队列+调度+同口径前后复核。E2。
+- borrowed_from: N-353, M-271
+
+**C-333（R372）** ①新增threshold_basis逐项证据读取/到期失效+archive/.threshold-basis-evidence.json 41条裁定；删scale_redline.HARD_DOC并只留doc软观测。②user-actions 15条(本轮11)分流done11/待用户4，UA-02机器部分criteria_admission RUL-023落地。③dimension_map advisory+人工复核册；meta_domain线索；mu_nu regular DFA；growth_loop新模块/校验/统一队列；scale_redline.ratchet；harvest_external/write_points_sources/warn_disposition真拆；active_cognition_loop自身收据最终哈希对账。④references/91完整表、ref90指针、stores/paths/verdict注册；active_loop --execute-all刷新派生链并终验。E2。
+- borrowed_from: N-353, M-271, D-253, check_growth_loop
+
+**R-343（R372·推荐处置回流）**：回流——①阈值无依据不得编来源，逐项留证或期限waiver并由读入口到期失效；②用户待办按后证据分流，机器可执行的RUL-023真接执行器，本体归族仍留用户；③设计候选与无新判据转观测，真缺口补真实载体；④白名单增长只认真拆分，不能改数洗绿；⑤主动成长=统一可执行缺口队列+白名单调度+同口径复核，不清空亦不冒充。
+
+## R373 P5试点执行：方向契约、判断案卷/校准、一屏总情简报、注意力编排v2
+
+**C-334（R373·用户「按照推荐的建议执行」）** 按references/92推荐执行第一阶段试点，只记录实际变更不凑五类：①新增archive/.direction.json（用户批准主攻P5判断与编排、3结果/5非目标/边界/主约束/R377复看/试点WIP断2探1）与direction_contract.py校验；②新增judgment_docket.py + archive/.judgment-docket.json：J-001主攻选择已决（3备选/3假设/反方/3概率预测R377到期）、J-002 UA-08待用户决（3选项A人工+观测默认/B硬门禁/C风险触发，保留反方），Brier仅到期有证据才评分、未回填pending不冒充校准；③新增attention_ledger.py + archive/.attention-ledger.jsonl粗粒度work_item实账（主攻/支撑/探索各1项、deferred原五类模板凑数1项，E-001探索在制），不伪称工时/ROI；④executive_brief.py一屏总情简报（方向/主约束/案卷预测/计划vs实际注意力/WIP/维护读数）与growth_loop v2（10探针、五模一观/4桶路由、WIP/模式非法判红、不扩大白名单）并沿用check_growth_loop消费；⑤新模块自证direction6/judgment15/attention8/growth15全过；stores、SELF_OUTPUTS、criteria-index射程/93报告同步；真实评估仍待R377预测到期。见references/93。E2。
+- borrowed_from: N-353, M-271, C-333, check_growth_loop, check_threshold_basis
+- falsifier: 若方向/案卷/实账仅文档无执行消费者、未到期却称判断力已提升或伪造Brier、WIP不生效、五类模板又被凑齐冒充成长、门禁或分发回归则不成
+- reverse_target: scripts/direction_contract.py, scripts/judgment_docket.py, scripts/attention_ledger.py, scripts/executive_brief.py, scripts/growth_loop.py, archive/.direction.json, archive/.judgment-docket.json, references/93-R373-P5试点落地：方向、判断案卷、总情简报与注意力编排.md
+- reflow_to: references/93
+
+**R-344（R373·P5试点执行的真实回流）**：回流产生层——①集成门禁发现注意力实账WO无门禁读取：修gate.check_growth_loop直接调用attention_ledger.validate_ledger并把该模块作为独立import（_gate_modules识别），不是把来源改名为derived躲检查；②首轮仅C-334无R条被round_closure标真缺步→补真实失败回流即本条，不凑N/M/D五类；③保持cognition_gate行数≤8004真实拆减后基线（加消费线同时压缩等量空行/异常行），不涨白名单；④测试边界如Brier未到期保持null、证据缺失回填拒绝、WIP/模式非法判红；⑤最终阶段重新派生/分发与证伪声明见93。E2。
+- borrowed_from: C-334, N-353, M-271
+
+## R374 P5试点补强：总情简报MCP入口可达 + 待用户项计划分桶校准
+
+**C-335（R374·用户「继续推进剩余项」）** ①mcp_server新增只读工具executive_brief（第9工具，声明/实现/canonical三处同名；复用executive_brief.derive；fresh无方向available:false安全；≤16000B预算；--selftest 19/19含S19）。②user-actions中4条awaiting_user的triage.orchestration逐项给模式/桶及理由，growth_loop读取：UA-02断/support、UA-06守/maintenance、UA-08断/main_bet关联J-002、UA-12守/maintenance；实际计划由全断4/main_bet4校准为断2守2、main_bet1/support1/maintenance2，没有关闭任何用户待办。③attention-ledger追加R374实做AT-R374-01/02（炼/support校准分桶、用/support MCP入口）；累计6项=done4/in_progress1探索E-001/deferred1；仍work_item不是工时ROI。④references/94记录剩余项：R377预测/E-001等现实证据、4条owner user不代裁、自动路由与权重需先测。⑤最终派生/分发/门禁见当次收据。E2。
+- borrowed_from: C-334, R-344, check_growth_loop, M-271
+
+**R-345（R374·试点自身读数回流校准）**：R373首版把全部 awaiting_user 默认归 `断/main_bet`，导致总情简报把4条等人事项误报成4个主攻项（伪聚焦）——这不是用户价值判断，是路由量纲错误。回流：在triage里显式给每项真实模式/桶与理由，探针读取而非按车道一刀切；只有UA-08治理取向判断留main_bet，其他归support/maintenance。同时MCP暴露简报让入口可见。剩余预测未到期不提前回填；WIP满不再开新探索。E2。
+- borrowed_from: C-335, C-334
+
+## R375 P5全力补全：自动判域路由、真实注意力遥测、区间/定性校准、execute-all自动刷新
+
+**C-336（R375·用户「未做的内容以及缺失的内容全力推进修复和补全」）** ①新增mode_router.py可解释规则路由v1（守优先/到期炼/清晰低风险用/复杂可试探/高影响价值冲突断/信号不足审慎断）并接入MCP第10工具route_task（canonical同名，selftest 20/20含S20）；路由12/12，明确非黑箱终裁。②新增attention_telemetry.py从当前DSH会话只读抽取逐轮真实usage/墙钟快照→archive/.attention-telemetry.json（注册stores/SELF_OUTPUTS/EB与gate AT行）：R373 completed 1080.9s/55消息/输入36246/输出72183/cacheR31770112；R374 completed252.8s/23消息/输入17999/输出18625/cacheR14532224；R375 in_progress快照不当最终；保留分项不合成伪货币成本，ROI=pending_outcome_benefit。③judgment_docket扩展interval[lower,upper]实测覆盖与qualitative复盘入口，Brier/区间/定性分列不相加；selftest 20项。④cognition_loop_ext.post_execute接入active execute-all收尾：收据终态对账后自动growth_loop.write→attention_telemetry.write→executive_brief.write，validate失败raise；实测rc0后三派生同窗刷新，active仍1000行不涨白名单。⑤attention-ledger追加R375实做4项（路由/遥测/校准/自动刷新）累计10：done8、在制探索1、deferred1，桶main_bet1/support7/explore1如实报。⑥references/95记录能力/边界。E2。
+- borrowed_from: C-335, R-345, check_growth_loop, M-271
+
+**R-346（R375·补全过程测试回流）**：①区间自证初版把原概率预测整体替换，导致“Brier与区间分列”断言失败；修成同一案卷并存 pending概率+区间+定性，验证区间结算后mean_brier仍为null，不混分（是测试夹具错，不是把Brier改成有区间分）。②active post hook初版使主文件1001行超真实拆减基线→压同线注释合并回1000并实测execute-all rc0自动刷新，不抬高白名单。③MCP工具口径扩到10后同步canonical/_tools/TOOLS/selftest S20，未只写声明不接线。④遥测只取usage计数不读正文，轮内不伪分摊逐项token；ROI无结果证据保持pending。E2。
+- borrowed_from: C-336, C-335
+
+## R376 独立审计与严重缺陷修复：框架审视、校准/编排机制补正、无法确认项收束
+
+**C-337（R376·用户「继续优化补全，审视框架与认知插件设计模式，将严重缺陷补到及格线，将重点推向严重缺陷和方向偏差，推进修复全部检索问题，对无法确认的工作进行收束」）** ①两支独立只读审计（代码/框架设计模式）确认方向P5仍对但R374-R375实际投入多数为support基础设施、主攻判断没被真实练习，自指预测/自动WIP僵尸/空队列假绿/探针崩溃误评改善等真问题。②修HIGH-1 review探针失败→INCONCLUSIVE_PROBE_UNAVAILABLE（失败来源移出resolved/unverified列示）；HIGH-2 WIP+案卷+实账入src_hash且check validate(live)（超限即时陈旧FAIL）；HIGH-3 attention-ledger入verdict source_hash+终态append-only；HIGH-4 在制探必带stop_at_round/到期探针explore_stop_due+CLI收束。MED-1 closure_basis区分用户确认与default_under_uncertainty+授权ref、默认不计校准；MED-2遥测取turn/end与reason(cancelled/error→aborted,长尾计入)；MED-3映射完整/当前轮/cache_write_tokens/主会话pinned；MED-4 post_execute后验brief/telemetry fail-closed；LOW-1空队列验证按len(probes)、LOW-2 horizon按数值；AD-2标签分派改结构谓词；now()条件分支改显式observed_at（selftests含负例）。③收束：E-001按R375预注册停止点`stopped`（沉没成本仍计explore1）；J-002采用推荐默认A并标非用户实选、UA-08 done；UA-02/06/12 dropped边界关闭不催办（事实债/外部差异仍登记，不代裁不改外部）；PD-001/002/003冻结为非校准（自指过程/护栏），新增PD-005(p=.2,R377真实用户/其他会话非自测使用P5入口或引用案卷影响行动才计)；ROI标量/逐项token分摊/黑箱LLM路由写入direction.closed_questions，不长期挂pending。④方向phase=R376稳定收束至R377，暂停新P5功能/工具/仪表，只留安全正确性修复。⑤自证：direction7/7、judgment28/28、attention-ledger16/16、growth21/21、telemetry9/9、mode-router12/12、threshold9/9、meta-domain7/7、admission34/34、mcp20/20、verdict16/16；见references/96/97。E2。
+- borrowed_from: C-336, R-346, check_growth_loop, check_user_actions, check_threshold_basis
+
+**R-347（R376·独立审计回流）**：①HIGH-1先由独立代码审计在temp复现：探针raise导致缺口消失被评IMPROVED→修INCONCLUSIVE并负例；②遥测值R373/R374/R375原少计turn/end尾（1080.9→1082.5/252.8→254.1/563.4→564.9s），改用turn/end+reason；③自证夹具先后暴露非布尔/缺closure_basis/早期结算日期错误，均改夹具/实现（含禁止覆盖、未到期或无观测日拒、非校准不进Brier）；④实际R376 turn因平台QUOTA error中止，遥测诚实标aborted，不改成completed；⑤承认R376才补E-001停止检查晚一轮、承认support产出远盖主攻，不把补代码当判断力已提升。E2。
+- borrowed_from: C-337, C-336
+
+## R377 到期复盘：PD-005 结算、J-001 复盘、方向续签 R380 与真实使用约束
+
+**C-338（R377·用户「继续推进」）** ①到期触发：state=R377，growth 探针实报 direction_review_due(R377)、J-001 decision_review_due、PD-005 prediction_due。②MCP真实使用证据：`.workbuddy/mcp-calls.jsonl` 中 route_task 24次=2种自测参数各12次；executive_brief 历史记录0次；无J-001/J-002引用或非自测会话使用；按PD-005预注册规则 binary=0，`resolve_prediction`到期+证据结算，Brier=(0.2-0)^2=0.04；非校准PD-001/002/003不计分。③`judgment_docket.apply_review`新增受控入口（到期/lesson/证据/各假设状态说明/不改原决定与预测/不可重复），J-001 status=decided→reviewed，verdict=partially_supported：A1未证(untested)、A2门禁可靠性supported、A3真实决策价值falsified（R377无外部非自测使用/引用/真实安排改变）。lesson记入；下次复看R380并新增decision_rereview_due到期探针防沉底。④方向契约R377续签：version R377，horizon from R377→review R380；phase=R377 review concluded: P5 pilot not validated by real use; pause expansion, pivot to real-task adoption evidence；仅真实任务试点/安全正确性修复，未出现外部使用前不扩P5工具/仪表；primary_bet显式降格为“能力底座非已证主攻成绩”，authority记用户R373/R376/R377及价值取向归用户。⑤attention_telemetry支持一轮跨多个用户turn（R376=[6,7]，QUOTA中止后继续）合并分项/显式completed_after_abort；映射R372=1,R373=3,R374=4,R375=5,R376=[6,7],R377=8，当前R377 in_progress快照不当最终；ROI不估计沿用已收束。⑥references/98复盘记录，最终派生/分发/门禁见收据。E2。
+- borrowed_from: C-337, R-347, check_growth_loop, check_user_actions
+
+**R-348（R377·到期复盘回流）**：①PD-005预注册“真实用户/其他会话非自测使用brief/route_task或引用案卷改变行动”未获证据→binary=0/Brier=0.04，非“全命中好看”；承认内部自测/自指结构仍在但未发生外部使用。②J-001 A3从来1–2轮产生真实决策价值被现实证伪：前轮工程/仪表≠真实业务价值，R377不追加新P5功能/仪表；保留能力、删去继续靠内部指标证明价值的做法。③遥测发现R376 cost被拆成turn6(aborted287s)与turn7(续做)且旧映射只覆盖turn6→改为跨turn合并并显式状态completed_after_abort，修正早期aborted单turn会低估后续成本。④复盘入口防重复/提前/无证据/缺lesson/缺假设说明，未来已复盘案卷到next_review_at仍会到期告警不沉底。E2。
+- borrowed_from: C-338, C-337
+
+## R378 侧重点纠偏：MCP自测不污染真实使用证据 + 观测处置册去陈旧
+
+**C-339（R378·用户「继续推进剩余任务项，注意侧重点和任务编排」）** ①发现 R377 采用证据链存在自身缺陷：mcp_server.selftest 每次直接调 handle→tools/call→_log_call，把自测的6条 tools/call（含2条固定route_task夹具）写进真实 `.workbuddy/mcp-calls.jsonl`——这正是 R375–R376 审计指出的“调用日志全是selftest夹具/route_task 24次2参数”的来源；真实使用仍0但日志被自测污染，若不修会让后续用人把自测当采用证据。②修复：selftest 包 `_SELFTEST_ACTIVE` 标志，自测期间 `_log_call` return 不写；S21 自证前后 `.workbuddy/mcp-calls.jsonl` 字节不变。复测 `mcp_server --selftest` **21/21 PASS**，实测 log_bytes 354436→354436 diff=0；日志中已记录的历史自测条目不改写（append-only），证据解读注明哪些时间点是自测回放；读侧承认现有 route_task 记录含自测，真实采用结论仍=0。③obs.disposition 陈旧：R378刷新 `.obs-disposition.json`——dep_observe 实测95/117（不是74/90）、meta_domain盲区0（原bidding:1旧accept失效）、remaining_work open0（旧open33失效）、scale_waivers 3实际（旧4失效）、journey_l0历史不可判保留注记。`obs_disposition.check` 4观测全入册、0未入册、0逾期。④按 R377 方向：只做证据完整性/观测册维护，不新增P5功能/仪表/规则；state=R378、遥测映射R378=9、brief R378-P5-stabilize-maintenance。⑤成长账 C-339 + 真实回流 R-349；不凑五类。E2。
+- borrowed_from: C-338, R-348, check_growth_loop
+
+**R-349（R378·证据链回流）**：①MCP selftest不止证明工具可调，还暴露“测量污染”：自测与真实调用写同一日志且无区分，SSOT账本因此不能直接当外部使用证据。修复而非删日志/手洗历史：写入端不再记录自测、S21验字节不变；不可确认的历史条目保留并在R377/98里按证据解释（真实使用=0）。②obs册多处陈旧读者仍显示旧值（dep_observe旧74/90、meta_domain旧bidding:1、remaining_work旧33、scale_waivers旧4）——统一按现源刷新why/evidence/updated_at，避免观测面与真实真值源漂移。③任务编排：只做证伪/污染R377结论可信度的修复与册化，不开新P5功能；第四轮仍无真实外部使用证据则按方向R380复看/停止试点。E2。
+- borrowed_from: C-339, C-338
+
+## R379 六项审计第一性核查：机制/元机制/LOOP 修复（非实例补丁）
+
+**C-340（R379·用户要求按第一性原理核查6哥问题）** 逐项核查结论（详情99报告）：①主攻未被实践/support吃注意：R373–R375粗账 main_bet 1/support 7，R378仍多支撑；只口头纠偏无效→机制：growth新增 attention_balance 探针（最近一轮只support/maintenance→support_crowds_main_bet，human,p1）+ direction 给 support 设 WIP 上限1（超限同判WIP超限，堵“support无上限吞注意”的路）。②预测自指/回填可覆盖成假信号：R376已冻结PD-001/002/003非校准、禁覆盖/未到期拒；但发现R379前 `calibration_eligible` 缺省 True、仅“非校准”才被排除——沉默预测仍进Brier/区间覆盖/到期队列，且缺 resolution_spec 不报错，是残留机制漏洞。改为显式声明制：calibration_role=calibration + calibration_eligible=true + resolution_spec(rule/evidence_required/observer) 三者齐才可校准，缺任一/沉默→不进Brier、不进覆盖、不进到期队列并在validate报红；resolve_prediction/interval同验；新增正反例。③简报纸面/单位混/遥测未消费：EB新增 cases 的 kill_criteria/最强反方/失败方式/待决预测原文+口径、judgments.pending_calibration_predictions、assessment.latest_change 本轮增量、attention单位边界句、telemetry.rounds 与 telemetry_hash；check 对缺kill/反方、缺待决预测、缺增量、未消费遥测/遥测投影陈旧报 ERROR。真实遥测已进简报消费（仍只成本向量非ROI）。④WIP僵尸：R376已改“断只计awaiting_decision”；R379发现已决/已复盘而复看到期者仍留在 monitoring_decided 不占断=僵尸监测。改为 _wip_snapshot：decided/reviewed 复看到期→重新占断车道并列 monitoring_past_due；validate 若到期仍在 monitoring 判“僵尸监测”ERROR；support在制计入WIP；J-001 reviewed未到期、J-002 2027-03未到期现均正常监测，past_due空。⑤判域名大于实：route_task/mode_router 正名“判域建议模板v1”；输出 tool_role=判域建议模板、requires_explicit_signals=true、auto_extracts_signals=false；文档注明输入是显式signals字典，不从自然语言自动抽取、非黑箱LLM、不终裁；growth_check 加名实回潮ERROR（输出缺声明即报红）。⑥Goodhart/自证：R378已修selftest不写真实mcp-calls日志(S21)；R379继续停扩——未新增独立P5工具/仪表/模式，只在growth_loop内加1个注意力守衡探针；真实非自测使用仍=0（executive_brief日志0，route_task日志含历史自测），不把自测PASS当能力。自证：docket39、growth25、ledger17、router13、mcp21全PASS；不凑五类。E2。
+- borrowed_from: C-339, R-349, C-338, R-348
+
+**R-350（R379·审计回流元机制）**：①六项中1/3/4真实未修/半修（support上限缺失、已决僵尸漏算、简报缺字段、遥测未消费），2/5/6部分修但有机制缺口（校准准入默认True、判域名实仍写“自动判域”、自测日志曾污染）。②“实例补丁”教训：对每项改为改判据/准入/探针/check本身并配负例（沉默预测不进Brier、缺observer报红、僵尸监测ERROR、support超限ERROR、route_task无声明报红、selftest不写日志），使回潮可在门禁/自证暴露。③仍未证：真实使用=0、n=1 Brier不构成校准力、注意力探针只报警不自动调向；下一步到R380若无真实任务/外部采用证据即按方向停试点，不拿修复数量凑成绩。E2。
+- borrowed_from: C-340, C-339
+
+## R380 到期执行预注册停止 + 容量治理闭环修复
+
+**C-341（R380·用户「继续推进下一步工作，自动推进」）** ①到期探针实报 direction_review_due(R380) + J-001 decision_rereview_due(R380)（另发现 gate 新增行导致 scale_redline 基线+1→已压回8003）。②证据仍为0真实采用：`.workbuddy/mcp-calls.jsonl` 3898行、executive_brief 0、route_task 30条仅2种自测签名各15次（末条13:49:27为R378 S21前selftest），R378后selftest不写日志；R377 PD-005=0、A3证伪。③执行预注册停止（非新价值方向）：judgment_docket 新增受控终态 `close_case`（reviewed/decided→closed，须到next_review_at+原因+证据；closed不进到期队列/WIP、不可重开；负例含未到期/无证据/无原因/手改缺证据），J-001 reviewed→closed(exit=reviewed，原决定/预测保留)；direction R380：horizon R380→R383，primary_bet改“P5试点关闭、不设新主攻、默认守成/正确性维护待用户新方向”，phase=pre-registered stop executed，Q-P5PILOT stopped_at_R380…；r380_review记录。J-002 2027-03-31仍监测。④容量问题根因与修复：不是SOP不够——RUL-005(assistant) observe_only关掉软线WARN且使budget_governor OBSERVE跳过自动轮转（其why又说压力靠写层轮转，自相矛盾）；轮转器只认标题R###，96–99等报告小节无R被当理论块永不迁出（81–99约80KB失明）；轮转后门禁因冷存白名单手写/DS/吸收/收束/飞轮未刷新必红并回滚，gate=None回滚分支漏恢复cold/index且重复unlink。修：paths.ENGINE_ARCHIVE_ASSETS从暖层冷存指针派生；rotate_archive迁移后 execute-all+DS适配器刷新、回滚重对齐、修回滚分支、HERE路径；budget_governor observe_only只免判红不免写层轮转（observed越线仍轮转，无可迁块不blocked，env防递归）；gate新增 REF_HARD_BUFFER_BYTES=25000 硬线前(5%)安全垫只告警不判红，独立于RUL-005，登记TB-041；gate行数8003≤waiver8004。实跑 rotate --apply rc0：迁出66/74共7950B守恒，冷存21→28，refs 499951→493596；后置gate EXIT=0；因余量6404<安全垫，REF硬线预警保持亮（不假装清零）。⑤自证：docket46、growth25、ledger17、router13、mcp21 PASS；brief版本R380-P5-pilot-closed；不凑五类。E2。
+- borrowed_from: C-340, R-350, C-339
+
+**R-351（R380·到期回流与容量复发元机制）**：①预注册条件被真实触发时停止不是新价值取向——机器只执行 kill criterion，J-001 closed 保留原决定；不宣称判断力提升、不代选新主攻。②“有预警线/有轮转器”≠有处置：须问三处——裁决层是否把告警/动作一起关掉（RUL-005 observe_only 被 budget_governor 过度消费）；证据层是否看得见新对象（只认R###标题→报告成永久理论块）；执行层是否真能成功（冷存随包清单/派生刷新/回滚不完整→rotate必回滚）。③修复选在消费边而非加新仪表：轮转器自更新派生、安全垫只告警、observe_only仍轮转；并如实留下容量预警（余量仍不足安全垫）与下一步（轮次报告补R号归档/压缩）。④下轮重点：若不补报告可轮转性，容量仍会复发；已把该结论写入R380报告与TB-041，不自称容量问题已清零。E2。
+- borrowed_from: C-341, C-340
+
+## R381 容量治理闭环补齐：轮次报告可轮转 + 跨文档重复归因 + 安全垫闭环
+
+**C-342（R381·用户「继续执行下一步推荐，补齐缺失的机制，推进机制和元机制的SOP和闭环」）** ①承接R380：安全垫预警亮但 rotate 无对象——轮转器只认标题带R###的节，78–98等20份轮次报告（正文小节是“1./2.”）被当理论锚点永不迁出（约130KB）；另77↔78共享798B段落在轮转后被RA误判同源fake。②补齐轮次报告出口：`rotate_archive.plan_doc(path,pol,current_round)` 识别文件名 `-R###` 报告，早于「当前轮-keep_recent+1」的旧报告整篇按轮次迁出（当前轮+前一轮保留暖层；纯理论文档仍硬锚点）；`plan()` 读state.round；policy新增round_report规则。③RA归因修复：`reduce_audit.duplicates` 按冷存/主文件文档号区分同源回留（dup→fake证据）与跨文档重复（cross_dup→gate WARN建议去重，不冒充减法失败）；实测并去重77末尾重复78的R360勘误798B→冷存指针；去重后same/cross均0。④SOP/元机制补齐：`references/36-容量轮转SOP.md`追加R381节（报告命名+窗口、安全垫、observe_only不免写层轮转、冷存随包派生、回滚对齐）；`direction.active_main_bet=false`（P5试点R380关闭），`_probe_attention_balance`在无活跃主攻时不再把守成/容量维护误报“support吃主攻”（负例selftest）。⑤实跑：rotate --apply rc0，迁出20报告130151B==冷存130151B守恒，cold28→117，refs 498174→384389B（硬线余115611B>安全垫25000），后置gate EXIT=0；PKA冷存113/113、包407文件；RA -113785B real/dup0；REF硬线预警熄灭；`references/99`无##节1763B留暖层（注明SOP边界）。⑥不新增P5工具/仪表、不改R380停试点/守成方向；真实非自测使用仍0；C-342/R-352记录，不凑五类。E2。
+- borrowed_from: C-341, R-351, C-340
+
+**R-352（R381·容量治理回流）**：①“机制存在”≠“闭环生效”：RUL-005虽让REF不判红，但轮转器看不见报告/跨文档重复误判/轮转后派生未刷新共同使处置不可达；R380补安全垫与写层自动轮转后，R381再补报告出口与归因，闭环才实际落地（refs 498174→384389、硬线预警熄灭、PKA冷存113/113）。②SOP不能只写原则：轮次报告文件名/##节结构决定能否被迁移，已把格式/窗口/去重/安全垫写入SOP36+policy+TB-041并让执行器按state.round消费；无活跃主攻时不强迫main_bet“守衡”误报，防止旧探针在新阶段制造假缺口。③仍不宣称价值/判断力提升；P5试点保持关闭、无新主攻待用户；剩余边界：99无##节不能块轮转、轮次报告须保持-R###命名与##结构、若新报告违规需人工压缩或补结构。E2。
+- borrowed_from: C-342, C-341
+
+## R382 容量闭环收尾：自动轮转实跑、收据防覆盖、判据自证
+
+**C-343（R382·用户「继续推进剩余工作」）** ①补最后轮转边界：references/99 原无 `##` 节不可块轮转，补 `## R379 六项核查与机制层修复` 标题；报告99/100随R382自动轮转。②自证防判据改软：`reduce_audit.selftest` 3 PASS（同源暖/冷重复仍计dup、跨文档只记cross、不同内容不误报），并接入 `cognition_gate.check_reduce_audit`（退化即ERROR）；`rotate_archive.selftest` 4 PASS（旧报告无R标题整篇迁出、当前/前一轮保留、纯理论不动、plan按state.round）。各加 `--selftest` CLI。③自动轮转实跑暴露三断点并修：a) budget_refresh在动作链中段时P5 post+DS未刷新→rotate pre-gate必红；将budget_refresh置execute-all最后，执行前`pre_budget_refresh`跑post_execute+DS；b) rotate的嵌套execute-all写新收据后被外层旧内存receipts覆盖→EXEC 4 stale/validation3err；budget_refresh后`reload_receipts`重载再追加；c) 外层post改growth/brief后DS又陈旧→`post_execute`末尾（非COGNITION_ROTATE_ACTIVE）跑DS adapter。active_cognition_loop仍1000行（压注释零净增）。④实跑：execute-all内budget_refresh自动选中99/100并rotate成功（observe_only下，非手工）：迁出5957B守恒、cold117→122、refs389779→384699、rotate-state gate_after=0；budget-ledger actions migrate rc=0。修后再跑execute-all：acl=0/validation0/0；journey_refresh后gate PASS@a09afcf7(418源) 0err0warn；PKA冷存118/118、包413；RA +0B/重复0/可解析100%；REF余量>110KB安全垫预警熄灭。⑤不新增P5工具/主攻，方向仍R380停试点/守成active_main_bet=false，真实非自测使用0；C-343/R-353登记，不凑五类。E2。
+- borrowed_from: C-342, R-352, C-341
+
+**R-353（R382·闭环集成回流）**：①“动作在清单里”≠“闭环能跑”：budget_refresh放进execute-all后，先被中间态门禁挡（无P5 post/DS），后被外层旧收据覆盖嵌套新收据；只在端到端实跑才暴露。修法不是放宽pre-gate，而是把收口顺序补齐（post→DS→budget→嵌套刷新→重载收据→post→DS），保住门禁强度。②改了判据必须带反例自证：RA归因/rotate窗口各有selftest，且RA自证接门禁防“为绿改软”。③自动轮转实跑成功（99/100、5957B、budget-ledger migrate rc0），并补SOP36 R382节；下一到期R383方向复盘，保持无新主攻、不宣称价值提升。E2。
+- borrowed_from: C-343, C-342
+
+## R383 到期复盘：P5保持关闭 + 首次真实MCP只读使用 + 下一期维护任务
+
+**C-344（R383·用户「按照推荐内容，推进下一期任务事项，全力推进」）** ①复盘触发：state.round=R383后growth实报唯一到期缺口 direction_review_due(R383)(user,p0)；horizon R380→R383。②证据：MCP日志3898→3906(+8)，2026-12-21 09:13:32与09:15:22各一组只读调用 criteria_list(limit3)/disposition_list/rulings_pending/jr_latest 各2次——R378自测隔离后首次非自测MCP流量；但P5工具executive_brief=0、route_task=30条仍仅2种历史自测签名（各15，末2026-12-20 13:49:27），无案卷引用/真实安排改变，来源会话未可核。③裁定 r383_review：continue_maintenance_only_p5_stays_closed；P5保持R380预注册关闭、不重开扩产、active_main_bet=false；8次只读仅作采用观察信号、不冒充P5价值；horizon R383→R386（提前触发：用户新方向/真实任务/真实采用改变安排）；下一期M1自动轮转+收据复验、M2观察真实读使用是否延续/转任务（不新增P5工具）、M3守gate0/0+容量安全垫+R386复审。④M1本轮实跑：execute-all内budget_refresh自动选中报告101(R381,4块,3253B)，moved=3253==冷存新增，cold122→126，refs389117→386552，budget-ledger migrate rc=0，rotate-state gate_after=0；自动轮转后gate PASS 0err0warn；重跑execute-all acl=0/validation 0/0/gaps0；reload_receipts在真实第二次自动轮转中被使用、最终无stale（首次轮转进程post前中间态曾1 validation err，post后已清，不称首次全0）。⑤不新增P5工具/主攻；真实P5使用0；C-344/R-354登记，不凑五类。E2。
+- borrowed_from: C-343, R-353, C-342
+
+**R-354（R383·方向复盘与真实采用观察）**：①“有非自测调用”≠“P5被采用”：8次仅read-only（criteria/disposition/rulings/jr），无route_task/executive_brief/案卷引用/安排改变；只能记采用观察信号，不能拿来重开已按预注册关闭的P5或宣称价值。②下一期不虚构新主攻：用户授权按推荐推进，不等于替用户选新价值方向；M1–M3限定为自动轮转验证、真实采用观察、门禁/容量守成，到R386按证据再议。③自动轮转闭环二次实跑通过：报告101被execute-all自动迁出3253B，reload_receipts修复生效、gate0/0；仍需注意execute-all返回值是post前校验，最终以post后gate为准。E2。
+- borrowed_from: C-344, C-343
+
+**N-354（R384·安装点同源执行根 + 自指哈希隔离）** ①新增执行根判例：触发器在回执 source_root 可达且含完整引擎载荷时，子进程从状态根执行（EXEC=STATE）；源仓不可达回落 ENG，构成可回退路径。新增 S23 自证，保证 basis≠receipt 时 EXEC==ENG（判据可失败）。②新增 journey_review S6/S7 自证：n_warn 变化不进哈希源、n_err 变化仍进，隔离"自身 WARNING 污染自身输入"的自指回路。③两项均非新机制，是 R245 双作用域与 R352 稳定字段判例的载体补齐。实测：安装点 EXEC 由 C: 切到 D:，同源门禁 ERR 7→2；幂等输出 diff 归零。E2。
+- borrowed_from: C-345, D-254, R-355
+
+**M-272（R384·母规则归并：判据根/哈希源闭合）** 把三次复发归为同一母规则：R161 三根分离（ENG/STATE/TARGET）、R245 state_root 单点权威、R352 gate-verdict 稳定字段，三者共同缺陷形态是"运行体从自身位置解析对象根"或"哈希源含自身输出"。归并后的母规则：任何执行/哈希判据必须同时声明根的来源与是否受自身输出影响；作用域错配与自指污染是同一类闭合缺陷的两个面。不为凑格造族：仅归并同母题，无关项保持独立。E2。
+- borrowed_from: N-354, D-254, C-345
+
+**D-254（R384·安装点执行根错配 + 自指哈希污染）** 载体：判据测的是"子进程模块与状态是否同源"，实际测的是"子进程模块与引擎脚本位置同源"，缺陷量是根错配而非脚本陈旧。证据：C: 工作根 observe gate rc=1（7 ERR）、topology selftest 15/21；同源执行探针 ERR 7→2、22/22；幂等取证 diff 仅一条 WARNING（来时路复盘指针源哈希与现行源不等），两次 rc 均 1 但输出 63049→63120 字节。修复：spiral_run 增 _exec_root 单一入口选择回执状态根为执行根（源仓不可达回落 ENG），journey_review._src_hash 的 _stable 排除 n_warn 而保留 n_err 判别力，两处均加可失败自证。层：L2 执行层 + L3 收敛层。镜像同步 9 文件变化、0 删除，回滚点为 backup-20261221/r4-presource。E2。
+- borrowed_from: N-354, M-272
+
+**C-345（R384·修正 R352 稳定字段清单）** R352 把 gate-verdict 的 status/exit_code/n_err/n_warn/errs 定为稳定字段，但 n_warn 受 journey 自身新鲜度 WARNING 反馈，实测并不稳定：第一跑写收据后 n_warn 变，第二跑读到的哈希已不同，specimens IDEMPOTENT 判红。修正为 status/exit_code/n_err/errs，并补 S6（n_warn 变化不改哈希）与 S7（n_err 变化仍改哈希）双向自证。修正后判据强度不降：n_err/status/exit_code 任一变化照样判陈旧，不是为绿改软。E2。
+- borrowed_from: D-254, M-272
+
+**R-355（R384·复发回流：主要路径修完后的 straggler）** 同一母题第 2 次复现：R245 修了 spiral_run 的状态根解析却漏了 _run_py 执行根；R352 修了 gate-verdict 的易变字段却漏了 n_warn 自指。两次都在"改完主要路径后残留 straggler"，靠下一次门禁才暴露。回流为机制：执行根选择集中到 _exec_root 单一入口（S23 守），哈希源字段集中到 _stable 单一入口（S6/S7 守）。下次同类复发先查单一入口是否被绕过，不再逐实例打补丁。仍不宣称母题已清零：仅收敛已实测的两个形态。E2。
+- borrowed_from: C-345, D-254, N-354
+
+**声明补正·N-354（R384）**
+- falsifier: 若回执 source_root 可达且含完整引擎载荷时，子进程仍改用脚本位置/ENG 根执行，或 n_warn 变动仍改变 journey_review 的源哈希，则本条被证伪。
+- reverse_target: scripts/spiral_run.py, scripts/journey_review.py
+- reflow_to: 执行根单一入口 scripts/spiral_run.py::_exec_root；哈希稳定字段单一入口 scripts/journey_review.py::_stable；S23/S6/S7 自证
+
+**声明补正·M-272（R384）**
+- falsifier: 若存在执行/哈希判据不声明根的来源或是否含自身输出却无错配/污染的实例，或同类问题第三次复发不属于这两个入口，则母规则归并边界被证伪。
+- reverse_target: scripts/spiral_run.py, scripts/journey_review.py, scripts/cognitive_bootstrap.py
+- reflow_to: 母规则回流新判据登记：根来源与哈希源；执行根集中 spiral_run._exec_root，哈希源字段集中 journey_review._stable（S23/S6/S7 守）
+
+## R384 下一期任务执行 + 认知插件运转闭环审视
+
+**C-346（R384·用户「1、继续推进下一期任务 2、审视规划当前认知插件的运转闭环情况」）** ①M2采用观察：MCP仍3906；R383 8次只读后无新增；P5工具executive_brief=0/route_task30条仅2历史自测签名；只读未延续未转任务，P5保持关闭、active_main_bet=false。②M3实跑暴露两断点：a) 自动轮转报告102时budget_governor.apply_rotate 300s超时被kill→报告102已迁出(390196→387509B,cold126→130,pointer1066B)但rotate-state仍旧09:39:59、budget migrate rc=-1、派生半刷新(self-health stale/specimens IDEMPOTENT失败)；修timeout300→900与rotate.GATE_TIMEOUT对齐，本轮不称自动轮转全通待R385验证。b) 直接跑specimens IDEMPOTENT假失败：样本副本无pycache，首跑gate写5个.pyc→LH scanned2273→2275；经active loop因PYTHONDONTWRITEBYTECODE才过(判据依赖调用环境)；修specimens.run_gate显式禁写pyc→--run --if-stale 26/26 failed=[]。③闭环审视8回路：执行/收据基本闭合；容量闭合(安全垫+自动轮转/回滚/派生随包；report102超时属未竟)；成长/注意力维护态闭合(0缺口/12探针,WIP0,active_main_bet=false故平衡探针按声明不报)；真实采用价值端开放(P5=0,8只读无后续)；校准n=1(Brier0.04)不足；机制覆盖/链接最大开环(gate MM召回1缺/格缺8、LL机制判据28.2%、OI98%、MTF5组、LC43/224=19.2%；self_health 4warn+1unknown)，原remaining_work只3源→0、growth0；反馈/复用有边但弱(loop_feedback625条/358边,近10轮10,flywheel 11/20=0.55,reuse_gain1.0,n_born_win1/n_reuse1)。④补闭环：remaining_work新增self_health源(warn/crit/unknown→5项owner=assistant,due2027-06-30：correctness消融空转3/coverage候选83/coupling未建/traceability124-153/separation10族)；_src_hash纳入.self-health.json；remaining_work_refresh.after补self_health_refresh(拓扑gate抓到漏声明)；active loop仍1000行。⑤声明闭环：并发新增N-354/M-272缺falsifier/reflow_to/reverse_target被gate判红(4E/2W)；按append-only声明补正补齐不手改原条。⑥下一期N1验证900s自动轮转完整提交；N2从5项选1有界处置(优先correctness消融空转3或coupling未知，先复核不盲修)；N3继续观察MCP读采用、P5保持关闭、R386方向复审。不新开主攻/不造P5扩产/不凑校准n。E2。
+- borrowed_from: C-345, D-254, R-355, C-344, R-354
+
+**R-356（R384·闭环审视回流）** ①“动作全在表里”仍不等于闭环：自动轮转新增嵌套全量刷新+门禁后，调用方300s超时未同步升级→半提交；超时预算是跨组件契约，必须与GATE_TIMEOUT对齐并用端到端实跑验。②判据自证若依赖外部环境(是否设PYTHONDONTWRITEBYTECODE)就是不稳定判据；IDEMPOTENT差异定位到LH全树扫描被gate自己写的.pyc改变→显式隔离环境。③“看得见”≠“进计划”：gate/self-health告警多、remaining_work/growth全0；新增self_health→remaining_work 5项(带owner/due)并声明after依赖，把最大开环接入队列。④闭环不只是绿灯：report102超时后rotate-state未更新/ledger rc=-1如实记；n=1校准不足、P5真实使用0、只读未转任务均不夸大；R385先验证900s再谈自动轮转全通。E2。
+- borrowed_from: C-346, C-345, D-254, R-355
+
+## R385 下一期计划：900s自动轮转验证 + coupling观测入列 + 机制/元机制/SOP/LOOP辨析
+
+**C-347（R385·用户「1、继续推进下一期计划 2、针对当前插件的主要方向，辨析机制和元机制完备，以及SOP和LOOP的推进」）** ①N1验证R384超时修复：state R385→cutoff R384，旧报告103自动进入出口；execute-all内budget_refresh自行完成：moved=3359B==cold新增，cold130→135，refs393841→391407，报告103暖层指针1210B，104保留；rotate-state last_apply=11:19:56 moved3359 gate_after=0；budget-ledger migrate rc=0；gate 0err0warn、growth gaps0（该execute-all进程post前仍validation1err/gaps1，post后清；提交完整性已验证，返回值收口仍差一层）。②N2从remaining_work选coupling unknown：self_health新增_coupling_profile()—scripts/*.py AST本地import图算fan-in/fan-out/Tarjan SCC循环；_src_hash纳入scripts源码；selftest 4 PASS。实测160模块/345条本地边、fan-in paths=102、fan-out cognition_gate=89、循环4组（9模块大SCC: active_cognition_loop,budget_action,cognition_gate,cognition_loop_ext,collision_scan,deep_absorption,growth_loop,ledger_append,spaces；harvest↔harvest_external；install_receipt↔pack；ledger_paths↔paths）。self_health 10维 ok5/warn5/crit0/unknown0、missing_world_dims=[]；coupling warn并重新入队（unknown缺观测已补，循环4组保留待处置）；remaining_work仍5项open。③机制/元机制/SOP/LOOP辨析：机制=误差→动作的控制器；元机制=保证机制不静默失效（自证/新鲜度/拓扑/超时/回滚/收据/声明完整性/入队）；SOP=取向/人裁/多步顺序的成文边界；LOOP=连续轮次真跑+回流。判定：执行/容量机制+元机制强（R385自动轮转实证）；成长/注意力维护态中；机制覆盖已“可见→入队”通、处置未闭环（5项open/0done）；反馈复用中弱；声明强制强；**真实采用/价值最弱**：P5=0、8只读无后续、无真实任务结果/验收传感器与SOP；校准n=1不足。一句话：内部治理LOOP活跃，外部价值LOOP未闭合；缺的是真实任务/用户方向，不能靠新增仪表/自测制造。④下一期：R386方向复盘到期；队列选1项有界处置（coupling循环或correctness idle3）；候选元机制小修=execute-all返回值post后重取、journey _src_hash对n_err自指稳定性；不新开主攻/不重开P5/不凑校准。⑤M2 MCP仍3906（8只读无新增）、P5真实使用0；final gate 0/0。E2。
+- borrowed_from: C-346, R-356, C-345
+
+**R-357（R385·层级辨析回流）** ①“机制完备”不等于“治理完备”：执行/容量已有控制器，但若无自证/新鲜度/拓扑/超时/回滚，机制会空转仍绿；元机制是把“机制是否真在动”变成可检可回滚可入队。②“流程写了”不等于LOOP：SOP只在人裁/取向/多步顺序处补足；LOOP须有跨轮证据。当前内部治理LOOP有证据，外部价值LOOP只有8次只读、无任务结果，不能用只读/自测替代价值证明。③缺口从“看得见”到“处置完”仍差planning→execution→done：R384入队5项、R385补coupling观测（unknown→warn，暴露4循环），尚0 done；下一期必须选1项落地，否则队列会变成新装饰。④R385自动轮转在900s下完整提交验证超时修复有效；但execute-all post前返回值仍1err、journey n_err自指仍是候选元机制缺口，不因green宣称彻底解决。E2。
+- borrowed_from: C-347, C-346, R-356
+
+## R386 用户定向：真实实践入口与验收闭环（Practice Intake Loop）
+
+**C-348（R386·用户「1、针对下一期任务，全力推进你推荐的内容 2、…要能够理清楚侧重点，并且要能补齐，目的是打通实践-认知的螺旋闭环，实现源源不断的实践，引导认知飞轮的成长…一个认知插件要具备不断吸收外来实践的能力，并且具备相应的机制、元机制SOP」）** ①方向转向：用户明确授权把“只观察MCP只读”补成“真实实践入口+验收+认知回流”。P5仍关闭不重开；新主攻=PIL（Practice Intake Loop），active_main_bet=true，horizon R386→R389。②落机制：新增 `scripts/practice_loop.py`（append-only `archive/governance/practice-loop.jsonl`+派生 `.practice-loop.json`+gate PL check+selftest 8 PASS）；入口 `--intake/--deliver/--decide`；MCP新增 `practice` 写入口工具（intake/deliver/decide/list；mcp selftest 21/21、canonical同步）；`remaining_work.py` 新增 practice 源（open/delivered实践任务入计划）并在check中合并 PL 结构检查；`practice_refresh`进入EXTRA_ACTIONS，remaining_work_refresh.after补practice_refresh；gate 不改行数仍获 PL row。③元机制：视图src_hash新鲜度；未交付先验收拒；无证据/无认知回流拒；cognition_ref须存在于growth-ledger（禁假引用）；自测只写临时根（防R378式污染）；真实来源source/requester/owner/due/acceptance必填；observer字段区分assistant与外部。④SOP：`references/106-R386真实实践入口与验收闭环SOP.md`（触发/角色/步骤/验收/认知回流/逾期/边界/元机制）。⑤首条真实任务 PR-001 = 用户R386原任务（来源user，requester user R386，验收6条），走 intake→deliver→decide accepted；cognition_ref=C-348；observer=assistant（真实来源但非外部独立验收，不夸大为外部采用/价值证明）。⑥M2同步：MCP仍3906/8只读无新增、P5真实使用0；外部采用证据仍缺，PIL提供入口而非制造需求。E2。
+- borrowed_from: C-347, R-357, C-346, R-384
+
+**R-358（R386·实践入口回流）** ①“缺真实任务入口/验收口径”不是再建仪表：入口必须写进真实任务台账、验收必须带可核证据与认知回流、失败/无新认知必须显式理由；否则只会多一堆读数。②实践→认知闭环的最小充分链：intake（真实来源+可验收标准）→deliver（证据）→decide（accepted/rejected+observer+outcome）→cognition_ref或no_new_cognition_reason→growth/复盘。③元机制=不让入口被自测/假引用/先验收后交付/陈旧视图污染：append-only+src_hash+负例selftest+gate PL+remaining_work入队；自测只写临时根。④诚实边界：PR-001是真实用户任务但observer=assistant，不是外部独立验收；1条任务≠价值证明；R389按真实任务来源/验收/复用证据复审，P5不重开。E2。
+- borrowed_from: C-348, C-347, R-357
+
+## R387 表述对齐 + 下一期PIL元机制补齐 + remaining_work状态机
+
+**C-349（R387·用户「1、'首条真实任务 PR-001'…需要辨析和对齐表述；2、执行下一期任务；3、补齐机制/元机制/SOP；4、推进剩余工作机制补齐」）** ①表述对齐：承认R1–R386每轮用户指令/代码/门禁/审计/报告/growth账/外部peer inbox全是真实实践，插件本身就是这些实践的产物；PR-001不是首次实践/第一个真实任务，仅称“PIL台账首条登记的真实用户任务”（PIL是任务级intake→验收→认知回流台账，首个登记≠首个实践；历史实践已有载体不回填）。②下一期任务执行：登记PR-002（用户R387任务，source=user，requester=user R387；5条验收）走通intake→deliver→decide accepted；cognition_ref=C-349；**reuse_refs=[C-348,PR-001]**（跨任务复用首例；校验既有认知/已验收PR，防假复用）。③PIL元机制补齐：视图新增external_acceptance/assistant_acceptance/reused_decisions；PL row改为“PIL登记任务…外部observer验收0（assistant内部验收2）；含复用声明1”；明示外部独立验收0，不与内部验收混报。④剩余工作补齐：remaining_work新增by_id稳定ID覆盖（self_health文本随读数变导致文本键失配）；SH-coupling→doing（R385建观测/确认4循环待拆，有evidence，不冒充done）；done无evidence只WARN报数；RW仍5项open。⑤SOP106对齐措辞并补复用/外部observer指标；报告107记录判别与下一期。⑥自证：practice_loop selftest 11 PASS（新增假复用拒、外部/内部计数分离、复用通过）；mcp 21/21；gate PL通过；PR-002闭环。P5仍关闭、active_main_bet=true(PIL)、horizon R389；外部独立验收0、外部MCP practice调用0、真实价值未证。E2。
+- borrowed_from: C-348, R-358, C-347
+
+**R-385（R387·实践口径与元机制回流）** ①“开始登记”不是“开始实践”：本仓R1–R386都是实践；PIL补的是任务级验收/认知回流登记层，不能把历史实践降格成“无实践”，也不能把台账首条叫“首个真实任务”。②外部价值不能自证：assistant验收、内部自测、复用声明各自可计数但都不是外部独立验收；视图分开列 external=0/assistant=n/reused=n，防“内部闭环=外部采用”。③队列不落空：剩余工作从“文本键覆盖”升级为by_id稳定状态，避免self_health数值变动就把doing/done历史冲掉；done须evidence；SH-coupling推进到doing而非凑done。④PIL首条跨任务复用（PR-002复用PR-001/C-348）是复用起点，不是价值证明；R389复审，P5不重开。E2。
+- borrowed_from: C-349, C-348, R-358
+
+## R388 剩余机制补齐：耦合量具纠偏、剩余5→4、PIL project与跨轮复用
+
+**C-350（R388·用户「继续推进下一步工作，完善剩余工作机制，推进闭环确实项目的机制、元机制、SOP、LOOP闭环」）** ①耦合量具纠偏（元机制自纠）：R385把函数内延迟import也计入环→报“循环依赖4组”并仅作warn；R388分开顶层/import-time环 vs 延迟import环：顶层环 **0**、延迟环4（仅观测，不是导入时循环）；自证补字段。self_health coupling→ok，summary ok6/warn4/crit0/unknown0；remaining_work **5→4**（correctness/coverage/traceability/separation仍open）；SH-coupling不靠done覆盖关闭，而是从warn源消失（by_id旧覆盖已移除，防未来warn被静默done）。②PIL project字段：intake可带project（旧记录默认unassigned兼容），view加projects计数，PL row加projects数；PR-003设project=software-engineering-cognition；MCP/CLI同步。③PR-003（用户R388任务，source=user，requester=user R388，project=software-engineering-cognition）走通intake→deliver→decide accepted；cognition_ref=C-350；**reuse_refs=[C-349,PR-002]**（跨轮复用首例）；observer=assistant。④自证：self_health selftest 4 PASS；practice_loop 11 PASS；mcp 21/21；remaining_work by_id（移除SH-coupling旧覆盖）与done证据告警保留。⑤外部observer验收仍0、外部MCP practice调用0、P5关闭、active_main_bet=true(PIL)、horizon R389；真实价值未证不夸大。E2。
+- borrowed_from: C-349, R-385, C-348
+
+**R-386（R388·量具纠偏回流）** ①指标口径本身也需可证伪：把“函数内延迟import”算作循环依赖，会把刻意断环的设计误判缺陷；正确量=顶层/import-time环(0) + 延迟环(4)仅观测。②关闭剩余项不能靠改状态：SH-coupling并非“做完了”，而是缺陷量经定义校正后不再成立；by_id done覆盖会掩盖未来复发，已移除，改为让源（self_health warn）自然消失。③PIL project字段让真实任务可归属项目；PR-003复用C-349/PR-002形成跨轮复用链，但外部observer仍0、P5关闭；R389复盘按外部采用证据，不用自测/只读/内部验收替代。E2。
+- borrowed_from: C-350, C-349, R-385
+
+## R389 reference生命周期审视 + R389方向复盘与未竟推进
+
+**C-351（R389·用户「1、当前reference的增长机制是否有完整的生命周期？ 2、'未竟与下一期'全力推进」）** ①回答：**不完整（半生命周期）**。已有：增长/计量（REF软/硬/安全垫+doc_share+rate+ledger）、轮转（round-report出口+keep当前/前一轮+守恒+回滚+冷存随包）、冷存可检索（archive_lookup 146/146、PKA 146/146）、RA跨轮对账。缺：入口元数据（owner/last_review/类型/复审期，新doc无注册）、使用/消费证据（取回无留痕）、再晋升（cold→warm无通道）、退役/GC（150 cold内含5个无暖层指针的orphan：45-附录/R158-R161；冷存无TTL/归并执行）、质量复审（docnum仅数字断言；无通用过期/替代）。故“生长→计量→轮转→冷存→检索”通了，但“准入→分类→使用→再晋升/退役→复审”未闭。②本轮补use传感器起点：archive_lookup --id检索成功写 archive/.ref-access.jsonl；真实取回报告106块「侧重点」1188B cold/cold/106-R386-侧重点.md 1次；--check仍146/146。③R389方向复盘：PIL n3 accepted3均为assistant验收、external0、reuse2；MCP3906/8只读无新增；P5=0。horizon R389→R392；继续PIL并加supporting_focus=reference生命周期补齐；next：M1争取外部observer验收/外部MCP practice；M2 ref lifecycle（入口元数据/使用证据已有起点/再晋升/冷存GC）；M3 remaining4选1（correctness/coverage/traceability/separation），不冒充done。④自证：archive_lookup check146/146；practice selftest11；mcp21；remaining4；gate终验。E2。
+- borrowed_from: C-350, R-386, C-349
+
+**R-387（R389·生命周期审视回流）** ①“容量闭环”不等于“reference生命周期闭环”：容量只保≤硬线+可轮转；准入/使用/再晋升/退役/质量复审仍无机制；cold 150中5个无暖层指针证明“冷存只进不出/无GC”。②不能把“可检索”当“被使用”：access log补的是use证据起点；usage→reuse→re-promotion仍未闭；冷存退役须人裁删除边界，机器先报candidate不自动删。③“未竟”不靠改口径清零：remaining4（correctness/coverage/traceability/separation）仍open；external observer仍0、外部MCP practice0；PIL续至R392；R392按真实外部验收/复用证据复审，P5不重开。E2。
+- borrowed_from: C-351, C-350, R-386
+
+## R390 reference生命周期闭环：准入/使用/复审/冷存/退役候选/SOP与落实深度
+
+**C-352（R390·用户「全力推进reference生命周期闭环…形成生命周期适用的机制、元机制和SOP，以及LOOP…所有认知都有生命周期…未完成、下一期需要推进的工作」）** ①落地mechanism：新增`scripts/ref_lifecycle.py`（append-only `archive/governance/ref-lifecycle.jsonl`：register/review/promote_request；派生`.ref-lifecycle.json`+`.ref-gc-plan.json`；`--baseline`存量90篇全登记owner/kind/review_at=R395；`--register`新文档准入；`--review` verdict keep/revise/archive/supersede/retire/promote_request+note；`--gc-plan`只报候选不删；selftest 9 PASS）。②元机制：gate经remaining_work.check读RL row（未登记ERROR、视图陈旧ERROR、复审到期WARN、冷存orphan WARN、坏行ERROR）；`ref_lifecycle_refresh`进EXTRA_ACTIONS；视图幂等src_hash；baseline不回填历史复审；access log `.ref-access.jsonl`（archive_lookup冷存检索留痕+gate REF-USE读）与WO登记。③SOP/深度：`references/110-R390-reference生命周期闭环SOP与实施深度.md` 分九段（准入/分类/使用/复审/轮转/冷存/再晋升/退役GC/质量）给出机制-元机制-SOP-LOOP矩阵与深度分级：reference=部分~中等（准入/复审/冷存归属/GC候选有；再晋升执行仍人工、warm使用未埋点、退役删除须人裁）；一般认知（criteria/growth）有born_from/ablation/hungry/merge候选，但无统一生命周期登记与退役，不宣称已推广全认知。④当前读数：90 docs（round16/theory40/pointer34）全登记；review_due0；cold157（orphan5：45附录/R158-R161；未访问156）；access1；promote_requests0。⑤未竟/下一期：external0、外部MCP practice0、remaining4 open；R392 review；M2补warm使用埋点/再晋升执行/复审到期处理；M3 remaining4选1；P5关闭。⑥PR-005闭环(C-352,reuse C-351/PR-004)；gate终验。E2。
+- borrowed_from: C-351, R-387, C-350
+
+**R-388（R390·生命周期回流）** ①“容量闭环”只防爆仓，生命周期还需准入/使用/复审/再晋升/退役/质量；本轮把后半段做成可复算事件+gate row，但**不把gc-plan候选自动删除**（删除正文须人裁）、不把promote_request说成已回迁、不把cold access当warm使用。②所有认知都有生命周期：references是首批载体（90篇登记/16 round/40 theory/34 pointer；cold157/orphan5）；criteria有born_from/ablation/hungry但无统一登记/复审/退役，growth账条目永久；下一步把生命周期概念推广到criteria/机制/案卷等认知载体，先复用同一states与事件协议。③SOP深度=机制/元机制/SOP/LOOP四层；当前reference落地为“部分~中等”，未竟透明（warm use/再晋升执行/退役GC/质量自动复审）。E2。
+- borrowed_from: C-352, C-351, R-387
+
+## R391 自动化收束：再晋升自动回迁、orphan自动退役(可恢复)、守夜人边界与生命周期推广
+
+**C-353（R391·用户「再晋升仍人工…要求进一步收束自动化…人阻碍自动闭环…人的职责收束为守夜人，可以核查和变更决策…完善reference生命周期样本并全面推广…下一期自动推进」）** ①再晋升自动化：ref_lifecycle新增promote_request（--request-promote/--review promote_request）+auto_apply（--auto-apply；ref_lifecycle_refresh action带--auto-apply）；自动把cold块回迁暖层指针位置、冷文件备份到archive/.rollback/promote-*、事件promote；首例cold/106-R386-侧重点.md(1188B)回迁，106暖层2711→3390B。②退役自动化：orphan cold自动退役到archive/.retired（可恢复非硬删；事件retire+backup）；首跑5个orphan(45附录/R158-R161)全部退役；cold161→155、orphan5→0、retired5。③守夜人：人不逐步审批；可查view/events/gc-plan/REF-USE/backup，可review改判；promote/retire有备份可回滚；阈值/删正文不变。④自证：ref_lifecycle selftest 10 PASS（加auto-retire）；archive_lookup 156/156；RL row orphan0。⑤推广：reference全自动样本；docket有open/decided/reviewed/closed；criteria有born_from/ablation/hungry；growth静态；下一步通用生命周期协议推广，不称全认知已落地。⑥PR-006闭环(C-353,reuse C-352/PR-005)；external0、P5关闭、remaining4。E2。
+- borrowed_from: C-352, R-388, C-351
+
+**R-389（R391·自动化回流）** ①人做守夜人不是每步审批：再晋升/退役等可逆可审计动作默认自动，人保留可见/可改判/可恢复；不可逆(删正文/改阈值)仍veto。②自动化须可回滚：promote备份cold、retire移.retired不硬删、事件+备份指针；RL/REF-USE/gate让它有证据。③reference闭环样本成立但推广未完成：下一期抽通用生命周期协议推广，不能把reference实现当“所有认知已闭环”。E2。
+- borrowed_from: C-353, C-352, R-388
+
+## R392 母认知M-273：生命周期是认知第一性属性 + promote pin修复 + 推广闭环
+
+**M-273（R392·母认知：生命周期是认知第一性属性）** 任何认知载体（references/criteria/机制族/案卷/growth条目/PIL任务）都有生命周期：birth/owner/来源→use/access/reuse→review_at/verdict→archive/supersede/retire→守夜人可核查/可恢复/可改判。缺任一段，认知腐化/失用/失联而不自知；生命周期是跨载体第一性，不属references附属功能。元机制：未登记/视图陈旧gate ERROR、无证据review拒、orphan可见；自动化默认+守夜人；母认知入账受cognitive_bootstrap校验；推广每载体须事件+gate/selftest+可恢复+跨轮LOOP证据。<!-- @quote R392 -->
+- falsifier: 若某载体无登记/无复审/无退役仍长期无误却宣称生命周期闭环，或自动晋升/退役导致不可恢复丢知，则母认知不成立。
+- reverse_target: scripts/ref_lifecycle.py, scripts/rotate_archive.py
+- reflow_to: 通用生命周期事件协议：object/kind/owner/review_at/use/pin/retire/supersede/evidence/backup；先criteria第二载体，再机制族/growth
+- borrowed_from: C-353, R-389, C-350
+
+**C-354（R392·用户「全面推进生命周期推广，需要元机制/母认知审视；全力推进机制生命周期闭环」）** ①母认知M-273（见上，带falsifier/reverse_target/reflow_to）。②修复R391 promote vs rotation冲突：promote成功自动pin；rotate_archive.plan import pinned_docs 并跳过pinned；--pin/--unpin可守夜人改判；pending逻辑按“最后promote之后的request”消账。复测：cold/106侧重点自动回迁+pin，106 2711→3390B，rotate dry-run只列110不迁106（cold160、orphan0、retired5、promoted2、pinned1、pending0）。③推广广度/深度：reference全自动可逆样本；docket状态机部分；criteria born_from/ablation/hungry散点；机制族无生命周期；growth静态；PIL任务级；全认知推广=母认知定稿+协议待抽，不称落地。④下一期：抽通用lifecycle协议；criteria第二载体register/review/retire overlay+gate；机制族覆盖审；external0/P5关闭；remaining4选1；R395 review。⑤PR-007闭环(C-354,reuse C-353/PR-006)。E2。
+- borrowed_from: M-273, C-353, R-389
+
+**R-390（R392·机制生命周期回流）** ①自动再晋升必须和轮转策略成对：promote→pin→rotate跳过；否则自动化互相抵消（R391实证106回迁即被归档）。②母认知≠口号：带可证伪/反链/回流；通用协议必须一载体一落地，不把reference样本当全部认知已推广。③守夜人保留unpin/改判/恢复；不可逆删除/阈值仍veto。E2。
+- borrowed_from: C-354, M-273, C-353
+
+## R393 跨载体生命周期推广：criteria+docket 第二三载体 + 吸收深度
+
+**M-274（R393·母认知：吸收深度是 内化×推广×自动化×可恢复×跨轮证据）** 认知真正吸收不是单案例修好或某载体有字段，而是同一生命周期协议跨载体推广并各自有 register/review/use/retire/守夜人/跨轮LOOP；机制内化(进判据/门禁/调用)、推广广度(载体数)、自动化深度(自动默认 vs 仅登记)、可恢复深度、跨轮证据五维缺一不可；reference全自动样本是起点，criteria/docket登记是第二/三载体，mechanism/growth/PIL未迁不冒充全面落地。<!-- @quote R393 -->
+- falsifier: 若某载体只有登记/字段而无实际 review/use/retire/跨轮证据却称生命周期推广完成，或推广未带来认知复用/纠偏，则“吸收深度”命题不成立。
+- reverse_target: scripts/carrier_lifecycle.py, scripts/ref_lifecycle.py
+- reflow_to: 同一事件协议推广criteria/docket→mechanism/growth/PIL；每载体一案例(复审/退役)+gate row+selftest+可恢复
+- borrowed_from: M-273, C-354, R-390
+
+**C-355（R393·用户「推进所有载体全生命周期闭环…形成机制元机制SOP LOOP…辨析真正吸收深度…抽象深度贯彻」）** ①新增carrier_lifecycle.py：通用事件register/review/retire，baseline criteria153+docket2=155全登记(review_at R395)、view/gate CL row/action；未登记ERROR/到期WARN/无note拒；selftest PASS；mechanism/growth/PIL未迁如实列。②吸收深度五维(内化/推广广度/自动化/守夜人可恢复/跨轮证据)与载体覆盖表：reference全自动样本；criteria/docket登记+复审/退役事件但无实际案例；mechanism/growth/PIL未迁；不称全载体闭环。③PR-008闭环(C-355,reuse C-354/PR-007)。④下一期：criteria/docket实审1-2例；mechanism/growth迁移；warm使用埋点；flywheel warnings；remaining4；R395 review；external0/P5关闭。E2。
+- borrowed_from: M-274, C-354, C-353
+
+**R-391（R393·推广回流）** ①推广不是复制文件：同一事件协议+每载体gate/selftest+实际review/retire案例+跨轮证据才算吸收；只登记/字段=推广起步。②reference全自动样本不可直接当“所有载体已闭环”；criteria/docket登记完成、mechanism/growth未迁；下一期用实际review/retire案例验深度。E2。
+- borrowed_from: C-355, M-274, M-273
+
+## R394 生命周期推广SOP辨析 + criteria/docket实际复审案例 + 推广清单
+
+**C-356（R394·用户「按下一期内容全力推进；辨析生命周期推广情况/是否形成SOP推广机制；推进机制完整落地；思考还有哪些也需要推广」）** ①实际复审案例：carrier_lifecycle review criteria:check_growth_ledger→keep、docket:J-002→keep（note/review_at R395，view last_verdict/last_reviewed更新）；无确证失效者不虚构retire。②推广现状：references全自动可逆样本；criteria/docket登记+实际review2例（无retire）；mechanism/机制族/growth/PIL未迁；结论“有SOP雏形+通用协议，未形成完整SOP推广机制”，缺载体清单/owner-due/完成判据/迁移模板/节奏/效果度量。③提出SOP推广流水线6步与推广完成判据（至少1实际review+1退役或复核无+跨轮使用+owner+gate无新错），每期最多迁1载体；报告114列还有哪些需推广（载体：mechanism/growth/PIL/阈值依据册/waiver/disposition/evidence锚点/GC；元机制模板8项；其他SOP；好模式warning→auto-action→verify）。④下一期R395：先迁mechanism或growth之一+实际复审/退役；修flywheel两warning；remaining4选1；external0/P5关闭。⑤PR-009闭环(C-356,reuse C-355/PR-008)。E2。
+- borrowed_from: C-355, M-274, R-391
+
+**R-392（R394·推广回流）** ①“有通用协议+能登记”不等于“形成SOP推广机制”：推广需要可复用模板、完成判据、owner/due与迁移节奏；本轮补实际review2例但无retire/跨轮复用，推广深度仍“起步-中”。②需要推广的不只是生命周期：warning→auto-action→verify、可失败自证、证据锚点/waiver到期、冷存GC、observer独立、by_id状态等也应抽模板；先载体生命周期再元机制模板。③flywheel两warning未修、external0、remaining4继续如实。E2。
+- borrowed_from: C-356, C-355, C-354
+
+## R395 Meta-SOP：好模式自动推广的专业名词与抽象SOP机制
+
+**M-275（R395·母认知：好模式推广=模式语言/黄金路径/护栏即代码，而非逐项检查）** 专业名词：Meta-SOP、Pattern Language、Golden Path/Paved Road、Guardrails/Policy-as-Code、Fitness Functions、Template Method、Playbook/Runbook、ADR、Dogfooding、Adoption Matrix/Conformance。抽象SOP机制=Carrier Manifest(对象源/owner/review周期/use信号/退场/备份/守夜人)+Lifecycle Contract(register/review/use/pin/promote/retire/supersede)+Guardrail-as-Code(一通用gate读manifest)+Fitness Functions(吸收深度五维)+Conformance Receipt+Golden Path模板+模式版本化/pin；新载体=加一条声明继承内核，不是逐载体写脚本/逐项检查。当前RL/CL只是手写实例，manifest内核未代码化。<!-- @quote R395 -->
+- falsifier: 若新增载体仍需逐载体改脚本/人工逐项检查才能获得生命周期，或模式升级不能自动继承到已有载体，则“自动推广Meta-SOP”不成立。
+- reverse_target: scripts/carrier_lifecycle.py, scripts/ref_lifecycle.py, archive/governance/carrier-manifest.json(待建)
+- reflow_to: manifest内核→criteria/docket并入→mechanism/growth迁移→RL到期/ flywheel口径修复
+- borrowed_from: M-274, C-356, M-273
+
+**C-357（R395·用户「好模式推广专业名词？抽象SOP机制让好机制自然传递，不是一个个检查；继续推进所有剩余内容」）** ①报告115给出专业名词与Meta-SOP设计；M-275入账。②剩余未清：manifest内核未代码化；mechanism/growth/PIL未迁；flywheel2 warning、RL90到期、specimens重跑、remaining4、external0/P5关闭；不冒充完成。③下一期R396：manifest内核或criteria/docket接manifest；RL90实际复审/改期不批量假keep；flywheel口径；迁mechanism；external0；horizon R398。④PR-010闭环(C-357,reuse C-356/PR-009)。E2。
+- borrowed_from: M-275, C-356, R-392
+
+**R-393（R395·推广回流）** ①好模式推广要从“每载体写一遍+逐项检查”升级为“内核+声明+护栏+适应度+收据”；否则推广成本线性增长、必然漏检。②名词只是沟通，落地判据是：新载体只填manifest、模式升级自动继承、偏离显式ADR/waiver、gate有据。③当前仅设计+M-275，不称已实现。E2。
+- borrowed_from: C-357, M-275, C-356
+
+## R396 模式治理内核：manifest驱动评估、抽象度与潜在需求挖掘
+
+**C-358（R396·用户「深度推进模式治理；模式治理评估如何说；当前抽象层度/交流检索；潜在抽象需求挖掘能否深度推进」）** ①新增`archive/governance/carrier-manifest.json`（6载体+4模式：lifecycle-v1/night-watchman/guardrail-as-code/fitness-functions）与`scripts/pattern_governance.py`：读manifest+RL/CL/PL，算每载体adoption0-5、breadth/depth，产出`.pattern-governance.json`，gate PG row，refresh action；selftest PASS（未迁WARN/golden-path登记不全ERROR）。②当前breadth=0.67(4/6有gate/声明); depth=0.63; golden-path1(references)/registered2(criteria,docket)/task-loop1(PIL)/not_migrated2(mechanism,growth)。③评估术语：Adoption Breadth/Depth、Conformance收据、Fitness适应度、Drift/Override；成熟度=L0未迁→L5自动+可恢复+守夜人。④抽象度四层：母认知→模式→manifest→载体实例；manifest已可评估/护栏但未自动迁移（RL/CL仍两套手写）；交流检索缺统一pattern查询/MCP；潜在需求挖掘方法=重复请求→模式候选→实例/反例验证→manifest版本化；--demand未建（R397）。⑤PR-011闭环(C-358,reuse C-357/PR-010)。⑥剩余如实：RL90到期/CL到期、flywheel2 warning、specimens/journey stale、remaining4、external0、P5关闭；R398 review。E2。
+- borrowed_from: C-357, M-275, C-356
+
+**R-394（R396·模式治理回流）** ①模式治理评估不能只看“有没有规范/文件”，要看采用广度(breadth)、采用深度(adoption)、护栏收据(conformance)、适应度(fitness)、偏离受控(drift)；当前breadth0.67/depth0.63=中段，非全面。②manifest只是起点：不驱动对象扫描/事件/版本继承就还是“两套手写实例”；自动迁移器与统一查询是下一期。③潜在需求挖掘可做但须“模式发现≠模式验证”：用户热词不直接当模式，须实例+gate+反例。④remaining docs due/flywheel/specimens不假称全绿。E2。
+- borrowed_from: C-358, M-275, C-357
+
+## R397 模式治理成熟度：mechanism迁移(breadth0.83/depth0.73)与manifest内核关系
+
+**C-359（R397·用户「深度推进模式治理成熟度；manifest内核和成熟度关系？」）** ①carrier_lifecycle增mechanism载体(从mechanism-map读20条MM-xx)；baseline155→175全登记；mechanism:MM-02实审keep(R397,review_at R398)；manifest mechanism→registered/CL；PG支持mechanism；pattern_governance_refresh移到budget前修复陈旧。②读数：breadth0.67→0.83(5/6有gate/声明)、depth0.63→0.73、golden1/registered3(criteria,docket,mechanism)/task-loop1/not_migrated1(growth)。③关系：manifest≠成熟；manifest是成熟度乘数/地基(breadth分子分母/declaration起点/conformance输入/GoldenPath/版本继承)；成熟度=manifest覆盖×真实执行深度×护栏收据×跨轮证据；manifest必要不充分；RL/CL两套实现未统一。④剩余：growth未迁、RL95到期、CL到期、flywheel2warn、journey/specimens stale、remaining4、external0、P5关闭。⑤PR-012闭环(C-359,reuse C-358/PR-011)。E2。
+- borrowed_from: C-358, C-357, M-275
+
+**R-395（R397·成熟度回流）** ①manifest声明只是L1；mechanism真正接入对象源/登记/复审/gate才把breadth0.67→0.83、depth→0.73；没有实例的声明不算成熟。②manifest内核对成熟度的作用是降低边际推广成本+统一收据，不是自动等于高成熟；growth未迁=1/6缺口。③剩余到期债/飞轮/样本不因PG变绿消失。E2。
+- borrowed_from: C-359, C-358, M-275
+
+## R398 manifest内核与算子/操作系统同构辨析 + 剩余推进
+
+**C-360（R398·用户「manifest内核和算子关系？像写操作系统，业界同构/可借鉴领域/知识体系？继续未完成」）** ①关系：manifest=声明期望态/契约（K8s CRD/Systemd unit/DeviceTree）；算子=可复用度量/执行纯操作（check_* / evaluate / rotate / promote）；内核/控制面=调度、事件账本、收据、护栏、回滚（active_cognition_loop+gate）。②同构领域：Kubernetes Operator/controller reconciliation、Autonomic Computing MAPE-K、microkernel/plugin architecture、policy-as-code/guardrails、evolutionary architecture fitness functions、declarative config (NixOS/Terraform/Puppet)、ITIL/ISO15288/PDCA/CMMI、design patterns(Template Method/Strategy/Observer)局部惯用法、reflective/MOP架构。不是单一“设计模式”或“架构之美”散文，属于**软件架构+控制论/自治计算+治理合规**交叉；本仓更准确叫“认知控制平面(Cognitive Control Plane)”。③剩余：R398尝试growth迁移但token抽取未落定（baseline0、objects仍175），**已回退manifest growth→not_migrated**，不把breadth1.0假绿；真实breadth0.83/depth0.73。RL95到期、CL到期、flywheel2warn、specimens stale、remaining4、external0/P5关闭仍open；R401复盘。E2。
+- borrowed_from: C-359, C-358, M-275
+
+## R399 吸收同构设计模式：growth迁移落地、breadth1.00/depth0.833、全载体登记
+
+**C-361（R399·用户「联合世界知识吸收同构设计模式/理念，推进闭环与SOP、机制/元机制/SOP/元SOP成长；深度推进设计模式成熟度」）** ①从世界知识提炼同构：Kubernetes Operator/controller reconciliation（声明→调谐→condition/收据）、Autonomic Computing MAPE-K（Monitor-Analyze-Plan-Execute over Knowledge）、microkernel/plugin（机制策略分离）、policy-as-code/guardrails、fitness functions；本仓=认知控制平面，manifest=声明面、算子=度量/执行、内核=调度/护栏/事件/收据。②落地：修growth-ledger路径(archive/governance/growth-ledger.md)后growth真实迁移成功；baseline新增1205条growth对象，CL objects 175→1380全登记(criteria153+docket2+mechanism20+growth1205)；growth:C-359实审keep(R399,review_at R401)；manifest growth→registered/CL；PG breadth0.83→1.00、depth0.73→0.833、migrated6/6、not_migrated0。③成熟度含义：全载体声明+登记+gate，不等于实例深度满(L3~L4)；RL/CL到期、flywheel、specimens/ hygiene、remaining4、external0/P5关闭仍open；真实review/退役/跨轮复用仍需补。④PR-013闭环(C-361,reuse C-360/R-396)。E2。
+- borrowed_from: C-360, C-359, M-275
+
+**R-397（R399·同构吸收回流）** ①同构吸收要落到本仓物理量：manifest声明、算子可复用、内核调度/收据、guardrail/fitness；只写概念不算吸收。②growth迁移成功=breadth1.0但depth0.833，仍非“成熟完成”；到期债/回收/真实案例是下一坎。③吸收业界模式时保留本仓守夜人/可恢复/不假绿边界。E2。
+- borrowed_from: C-361, C-360, C-358
+
+## R400 非实例修复：review到期债的排程SOP重构（错峰reschedule，不假keep）
+
+**C-362（R400·用户「继续推进下一步；open债做SOP机制非实例修复；按第一性原理推进设计模式成熟度非实例修复」）** ①根因：基线把所有对象review_at同设为R395、无错峰/配额/分层策略→R399后CL到期1381/1382、RL到期95；逐条复审=实例修复且不可持续。②类级修复：carrier_lifecycle/ref_lifecycle新增`--stagger-overdue N`：仅对“到期且从未复审(last_reviewed空)”的对象按确定性错峰写`reschedule`事件(R401..R408,8轮)，**不是review/keep**，note明写“基线未审不冒充复审”；首次跑CL due1378→~172/RL98→~12；SOP升级为“基线错峰+每轮到期限额复审+到期分层”，从源头避免全量同刻到期。③设计模式成熟度非实例修复：把“review排程”从实例清单升级为模式策略(lifecycle-v1 cadence/stagger)，全载体继承；breadth1.0/depth0.833保持，但明确登记≠复审；真实review/retire/use/auto仍下一坎。④剩余：RL/CL错峰后仍有到期(需真实复审)、飞轮两warning、specimens/journey、remaining4、external0、P5关闭；不假绿。⑤PR-014闭环(C-362,reuse C-361/PR-013)。E2。
+- borrowed_from: C-361, C-360, R-397
+
+**R-398（R400·非实例修复回流）** ①“一次修一类”先找共享根因：到期风暴的根因不是1381条都坏了，而是排程SOP把所有对象同刻到期+无配额；修排程/分层比逐条复审有效。②错峰reschedule≠复审完成；保留到期提示与真实复审债，不用批量keep刷绿。③模式成熟度升级应是模式策略/契约升级（cadence/stagger/分层），让所有载体继承，而非逐实例补丁。E2。
+- borrowed_from: C-362, C-361, R-397
+
+## R401 第一性原理非实例修复：飞轮reuse_gain空集口径、R401复盘与模式成熟度续期
+
+**C-363（R401·用户「下一步按第一性原理推进非实例修复；仍open按第一性原理非实例修复；设计模式成熟度继续推进」）** ①飞轮reuse_gain类级修复：n_born=0时0/1=0是分母空集误判；改为存量criteria gate复用率(126/153=0.824)，reuse_basis=existing_criteria_fallback；不再把“窗口无新生”当复用为0。②R401方向复盘：breadth1.0/depth0.833/adoption4.17/migrated6/6；RL到期13/CL到期178（R400错峰后队列）；external0/P5关闭/remaining4；horizon R401→R404。③仍open：turn_rate0（飞轮reentry仍以criteria名为单位，未识别生命周期/模式载体复用，需类级扩单位）、真实RL/CL复审、四步闭环R398缺R、specimens/journey、remaining4。④PR-015闭环(C-363,reuse C-362/PR-014)。E2。
+- borrowed_from: C-362, C-361, R-398
+
+**R-399（R401·非实例修复回流）** ①指标告警先问“定义在边界是否仍成立”：n_born=0时复用率不应0/1=0；空集应N/A或回退存量复用（有依据、可审计）。②错峰后RL13/CL178=预期队列，不等于已复审；不批量keep。③turn_rate0根因=飞轮以criteria为唯一认知单位，跨载体/模式认知未被reentry识别；下一步扩reentry单位（M/C/生命周期/模式）而非调阈值。E2。
+- borrowed_from: C-363, C-362, R-398
+
+## R402 批量修复闭环：IDEMPOTENT自指消除、specimens循环stale消除、state/账本/PR补齐
+
+**C-364（R402·用户「继续执行下一步任务，先摸牌后批量修复；继续推进open内容；推进state/账本/PR」）** ①摸牌：gate PASS 0err6warn；CL due354(growth307/criteria39/mechanism6/docket2)，RL due26，RW4。②IDEMPOTENT根因：journey `_src_hash`含gate-verdict(n_err/errs)自指→两跑diff只多一条stale warning；去自指，保留五源可失败；selftest S6/S7更新PASS。③specimens↔execute-all循环stale根因：`verdict.impl_hash`含派生视图`.ref-lifecycle/.pattern-governance`等；`SELF_OUTPUTS`增`.ref-lifecycle/.carrier-lifecycle/.pattern-governance/.ref-gc-plan`。④验证：specimens 26/26；execute-all acl0；gate PASS@74dcb220 510源 0err4warn（turn_rate0、RL到期、CL到期、R398无R）。⑤补齐state R402/账本C-364/R-400/PR-016；未修warning不假称全绿。E2。
+- borrowed_from: C-363, C-362, R-399
+
+**R-400（R402·批量修复回流）** ①gate自指是IDEMPOTENT的类根因：凡gate写自己又读自己的字段入哈希=两跑必漂；同族两处(journey verdict n_err/errs、specimens impl_hash派生视图)本轮一起修。②派生视图不入impl_hash(同R230/R285)；源变可失败由S6/S7保证。③剩余4 warning：turn_rate0(跨载体reentry单位)、RL/CL到期、R398无R；state/PR补齐但警告仍open。E2。
+- borrowed_from: C-364, C-363, R-399
+
+## R405 R398补正回流（append-only；不改旧节）
+
+**R-402（R398补正·R405）** ①R398 growth迁移失败：token抽取未命中/baseline0→manifest回退not_migrated；②R399修为archive/governance/growth-ledger.md后迁移成功；③补正教训：失败轮也须当轮留R条；本补正append-only追加，不编辑历史节（不破链锚），由round_closure_scan的补正规则识别。borrowed_from: C-360, M-275。E2。
+
+## R406 自动推进收尾：0 warning 闭环与账本/PR补齐
+
+**C-365（R406·用户「按第一性原理顺序推进非实例修复/多轮自动修复/下一步全部自动推进」）** ①turn_rate适用性：criteria飞轮只判有criteria出生/触及的轮；n_active<3→None+basis insufficient，validate/selftest同步允许N/A；缺key仍ERROR；selftest PASS；reuse_gain=0.824。②RL/CL到期：--auto-review-due窗口=当期+下一轮，R407-R409错峰，接入refresh actions自动；到期清零。③元认知不均：meta_domain with_n仅计有law/lesson线索域(x-4ee n=2但0线索→不误报)。④R398：append-only补正节R-402（R398补正·R405）+round_closure补正规则(双计R398/R405)+AD-1修复；链锚未破。⑤journey refresh清hygiene；gate PASS@b52e76b1 510源 0err0warn。⑥state R406/horizon R409；PR-017闭环(C-365,reuse C-364/PR-016)。E2。
+- borrowed_from: C-364, C-363, R-400
+
+**R-401（R406·自动修复回流）** ①多轮自动修复=每条warning须有“检测→类规则→自动动作→复验→失败回流”，本轮把到期/飞轮/元认知/R398/hygiene批量清零并验证0/0。②不能用None/阈值/假keep/插入旧节刷绿；须schema+selftest+链锚一致。③remaining4/external0/P5关闭仍开放，不因0/0宣称外部价值。E2。
+- borrowed_from: C-365, R-400, C-364
+
+## R407 自动体检：双根差集取证与拓扑断链产生层修复
+
+**N-355（R407·自动体检）** 标题括注轮次节点补建：账本 `## Rnnn（…token…）` 标题括注声明的轮次，在补 GROWS_IN 边前由同一权威源建 round 节点，与 8c 段 GROWTH_RE 建节点口径统一；杜绝“边存在但目标节点不存在”的派生图内部断链。实证＝build 后 stale 2→0、节点 1850→1852、selftest 22/22。E2。
+- borrowed_from: C-366, N-354
+
+**M-276（R407·自动体检）** 归并到 R357“节点存在性与边解耦”母规则：任何从权威源派生边的路径（8c GROWTH_RE／8c-bis 标题括注／8d born_from／8e 矛盾轮次）都须目标节点先存在——有权威源标题则先建节点，无源则跳过；禁止先连边后补节点或手改派生图。判据量＝边端点存在性，缺陷量＝权威源声明轮次在拓扑层无节点，二者对齐。E2。
+- borrowed_from: M-275, C-366
+
+**D-255（R407·自动体检）** 缺陷载体＝scripts/cognition_topology.py 的 8c-bis 标题括注补边段：判据测的是“派生图边端点存在性”，实际测出 stale=2（growth:N-118→round:R168、growth:D-74→round:R172，条目属 R169、标题在 R168/R172 而 8c 段未建这两节点）。证据＝源仓 observe stale=2 + metrics 复算列明两条断链 + 修复后 build stale=0/dup=0/selftest 22/22 + 镜像 RV-M5 在源仓消失的差集对照。修复算子＝补边前 add 权威源轮次节点（与 8c 同口径），备份 .bak-cogtopo-1222-RC1.py 可回退；层＝L1 派生图引用完整性 + L2 拓扑构造产生层。
+- falsifier: 若 build 后 stale>0 或 8c-bis 仍存在无节点先连边路径，则本修复不成立。
+- borrowed_from: D-254, C-366
+
+**C-366（R407·自动体检）** ①双根取证：镜像 observe PASS/0err/2warn（含 RV-M5 假阳性），源仓 observe PASS/0err/1warn，RV-M5 源仓侧消失→证为镜像模块绑定假阳性，不改核心判据（改动面大，保留候选）。②RV-M3 断链根因＝8c-bis 补边未先建节点，产生层修复见 D-255；派生链正规入口重跑：negderived 153 判据/371 红形态(src 3e44473e)、topology 1852 节点/3445 边/stale0/dup0/selftest 22/22。③镜像三脚本（cognition_gate/specimens/cognition_topology）按安装回执字节回流源仓新版，各留 .bak-spiral-20261222-0920 可回退。④不造假边界：fam:MM-16 孤儿按 R357 判例保留不造边；RV-T1 两条 CORRECTS（C-154→C-153、C-195→C-194）经账本原文证真，不改关键词射程。E2。
+- borrowed_from: C-365, C-318, R-401
+
+**R-404（R407·自动体检失败回流）** ①RV-M3 断链根因回流产生层 8c-bis（非派生产物）：补建 round 节点 + R407 归因注释，复验 stale 2→0、节点 1850→1852、selftest 22/22。②RV-M5 镜像假阳性：镜像侧报、源仓侧消失，判据量（_sources_hash 装载点绑定）与缺陷量（图哈希失配）错位，消融为模块缓存假阳性，不伪造 WARN 下降、不擅改核心作用域判据（待用户裁定）。③RV-T1 两条 CORRECTS 边由账本原文证真，不改关键词射程以防漏报。④镜像落后源仓两个版本的 cognition_gate/specimens 已按回执回流，判据强度不降。E2。
+- borrowed_from: R-402, C-366, D-255
+
+## R408 认知字段补正（append-only；不改 R407 原节）
+
+**R-405（R408·字段补正回流）** ①R407 落账的 N-355/M-276 未声明 falsifier/reflow_to，写入器入口不强制而 gate 事后判红（认知命题不可证伪不得入库）。②按 BM2「声明补正·ID」append-only 补空字段，不编辑历史条目；R 条如实回流失败教训：新认知落账须先过 cognitive_bootstrap 声明四要素，不能只过 ledger_append 五类形态。③回退路径：补正块独立追加，删除该节即回到补正前状态；不改原条目。E2。
+- borrowed_from: R-404, C-366
+
+**声明补正·N-355（R407）**
+- falsifier: 若标题括注轮次补建节点后 build 的 stale 回弹 >0，或 8c-bis 再出现无节点先连边，则本新增机制不成立。
+- reverse_target: scripts/cognition_topology.py, references/76-四层图与语义债第一性治理.md
+- reflow_to: scripts/cognition_topology.py#8c-bis 权威源轮次节点前置建点
+
+**声明补正·M-276（R407）**
+- falsifier: 若任一权威源派生边路径再次出现目标节点缺失（stale>0），或有人手改派生图补链，则本归并规则被证伪。
+- reverse_target: scripts/cognition_topology.py, archive/governance/growth-ledger.md
+- reflow_to: scripts/cognition_topology.py#build 节点存在性前置口径

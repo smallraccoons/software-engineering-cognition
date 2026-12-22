@@ -1,0 +1,686 @@
+{
+ "schema": 1,
+ "role": "manual",
+ "version": "R386",
+ "status": "active",
+ "authority": "用户 R373 批准试点；用户 R376 授权无法确认事项收束；用户 R377「继续推进」触发到期复盘；方向价值取舍仍由用户主掌，本处仅记录复盘结论。 ｜ R380到期：用户R380「继续推进下一步工作，自动推进」触发复盘；机器按R377预注册停止条款关闭P5试点（J-001 closed），不代用户选择新价值方向。 ｜ R386：用户「针对下一期任务，全力推进你推荐的内容…要能够理清楚侧重点，并且要能补齐，目的是打通实践-认知的螺旋闭环，实现源源不断的实践，引导认知飞轮的成长…一个认知插件要具备不断吸收外来实践的能力，并且具备相应的机制、元机制SOP」——授权建立真实实践入口与验收闭环；P5仍关闭。",
+ "mission": "让认知框架在真实、复杂、不确定的任务中产生更好的判断、取舍与行动，并从结果中校准。",
+ "primary_bet": "R386用户定向：外部真实实践入口与验收闭环（Practice Intake Loop）——让来自用户/外部会话/项目的真实任务经MCP/CLI登记（带来源+可验收标准+owner/due），走完交付→验收→认知/教训回流；P5判断试点保持关闭、不重开；不新增P5工具/仪表。",
+ "horizon": {
+  "from_round": "R406",
+  "review_at_round": "R409",
+  "review_trigger": "用户新方向/外部采用证据提前重签；否则R409复核remediation registry/remaining4/外部验收；不自动续P5",
+  "reviewed_from": "R406"
+ },
+ "outcomes": [
+  {
+   "id": "O1",
+   "name": "真实实践可进入",
+   "statement": "来自用户/外部会话/外部项目的真实任务可经MCP practice工具或CLI practice_loop登记；必须带来源、requester、上下文、可验收标准、owner、due；自测样例不得进入真实台账。",
+   "leading": "真实任务数（非自测）、来源分布、是否具备可验收标准；不是调用/条目数本身。",
+   "evidence_ref": "scripts/practice_loop.py --json / scripts/mcp_server.py practice"
+  },
+  {
+   "id": "O2",
+   "name": "实践验收可闭合",
+   "statement": "交付须有可核证据；验收须accepted/rejected+evidence+outcome+observer，并强制认知回流（cognition_ref须在growth-ledger存在，或给出no_new_cognition_reason）；未交付先验收/无证据/无认知回流/视图陈旧被gate判红。",
+   "leading": "closed_with_learning/n、未验收open/delivered数、超期数、PL行是否通过。",
+   "evidence_ref": "scripts/practice_loop.py --check / cognition_gate PL row"
+  },
+  {
+   "id": "O3",
+   "name": "认知飞轮吸收实践",
+   "statement": "每条验收任务至少沉淀一条认知/教训（N/M/D/C/R或显式无新认知理由），并可被后续任务/轮次复用；实践来源可追溯进growth账/报告。",
+   "leading": "引用实践来源的认知条目/复盘证据；禁止只读计数/自测冒充价值。",
+   "evidence_ref": "archive/governance/practice-loop.jsonl / archive/.practice-loop.json / growth-ledger"
+  }
+ ],
+ "non_goals": [
+  "不以新增判据、元机制、图谱边或 N/M/D/C/R 数量均衡作为主要进展。",
+  "不强制每轮五类齐全；允许只有执行/验证收据的安静轮，不用模板凑产出。",
+  "不为普通低风险、可逆、熟悉的执行强制写长案卷或红队材料。",
+  "不替用户作价值取舍或外部owner授权；需人裁项必须保留选项、推荐、反方与期限。",
+  "不新增无证据的硬阈值、权重比例或自动总分；试点权重/上限先声明为假设，到期校准。",
+  "不把自测样例、只读调用计数或内部仪表当作真实实践/价值证据；不自动重开P5扩产；不替用户选择价值方向。"
+ ],
+ "boundaries": [
+  "证据、真值源、收据、可复算与不造假底线不变。",
+  "确定性门禁负责事实/结构校验；LLM或判断案卷只能扩展解释、情景与提案，不把自信当事实。",
+  "外部仓库/外部历史文件不自动修改；需授权事项保持人裁边界。",
+  "实践台账append-only；真实任务须真实来源与可验收标准；自测只写临时根，禁止污染真实ledger；observer=assistant的验收不等于外部独立验收。"
+ ],
+ "current_assessment": {
+  "as_of": "R406",
+  "source": "references/92 §1；用户 R373 指出生长均衡无重点、认知需求增长、全局观不足、判断力不足。",
+  "current_constraint": "外部价值LOOP未闭合：MCP真实P5使用0、8次只读后无新增；缺真实任务入口与验收口径。R386用户定向授权建真实实践入口与验收闭环（PIL）；P5保持关闭，不靠仪表/自测制造价值。",
+  "evidence": [
+   "五类累计近乎相等且近期多轮模板化各一；不等同于战略重点。",
+   "自评飞轮/深度多测内部生产、引用与结构合规；未测预测校准与决策结果。",
+   "判据以结构/覆盖为主，校准、备选方案、期望价值、决策质量等尚无对应记录。"
+  ],
+  "hypothesis_status": "R386新主攻假设：外部真实任务经 intake→deliver→decide→认知回流 的闭环，可让插件持续吸收真实实践并推动认知飞轮；待R389用真实任务来源/验收/认知回流证据检验。P5仍关闭，不宣称P5价值。",
+  "observed_changes": [
+   "R373 用户指出生长均衡无重点/判断力不足并批准按推荐执行，建立方向/案卷/简报试点。",
+   "R374 总情简报接MCP；校准待用户项分桶，避免将全部等人事项冒充main_bet。",
+   "R375 补自动规则判域、DSH逐轮真实成本遥测、区间/定性校准、execute-all自动刷新。",
+   "R376 独立审计确认：R374-R375实际投入偏support基础设施；E-001到R375停止点无可确认真实决策收益→停止；J-002按推荐默认A收束；三个自指/护栏预测标非校准并新增一个真正前瞻的PD-005；进入稳定收束期，不再扩新功能直到R377复盘/真实使用证据。",
+   "R377到期复盘：R376稳定收束后，R377只做复盘/遥测映射/交付，不扩新功能；PD-005=0(Brier 0.04)、J-001 reviewed(partially_supported/假设A3 falsified)，方向续签到R380并转真实任务采用证据优先。",
+   "R378发现并修复MCP selftest把自测调用写入真实使用日志（此前每次selftest追加6条，日志中的route_task 30次多含自测；修复后selftest不写日志，S21自证字节不变）。真实非自测使用仍为0，P5扩产仍暂停；同步刷新obs-disposition陈旧读数(4项观测0未入册)。",
+   "R379按六项审计核查做机制层修复：①校准准入从“沉默默认进Brier”改为显式calibration+eligible+resolution_spec(rule/证据要求/observer)缺一不计分，到期复看同样准入门槛；②一屏简报补齐待决预测原文/kill条件/反方/失败方式/轮次增量/真实遥测消费（telemetry_hash一致性校验）；③已决/已复盘案卷复看到期重新占断WIP，还在监测则判僵尸监测；support设WIP上限1，超限判红；④WIP全绿掩盖主攻缺失→新增注意力守衡探针：最近一轮无main_bet/explore时机器报support_crowds_main_bet；⑤route_task正名为“判域建议模板v1”（显式signals查表、不自动抽取/不终裁）；⑥未新增独立P5工具/仪表/模式，只修既有机制并在growth_loop内加1个注意力守衡探针（补WIP全绿掩盖主攻缺失的盲区）；真实非自测使用=0未变。",
+   "R380到期复盘：R377预设停止条件触发——截至R380仍无真实非自测使用/案卷引用改变真实安排（MCP日志executive_brief 0；route_task 30条全为R378前自测回放；R378 S21后selftest不写日志）。按预注册规则执行：J-001 reviewed→closed（exit=reviewed）、P5试点停止扩产、方向转守成/真实任务待用户新方向；不新增P5工具/仪表。另修复容量轮转链（derive冷存资产、轮转后派生刷新+DS重派生、回滚重对齐、RUL-005观测面下仍做写层自动轮转）并加硬线前安全垫预警。",
+   "R381容量治理闭环补齐：轮次报告以文件名-R###识别并保留当前/前一轮（当前轮R381、前轮R380；旧报告整篇迁出），dry-run 20份旧报告130151B；RA区分同源回留/跨文档重复（77↔78 798B已去重为冷存指针）；rotate --apply rc0，守恒130151B，refs 498174→384389B，cold117，PKA冷存113/113可解析，REF硬线前预警熄灭；SOP36与rotate-policy新增R381闭环规则；不新增P5工具，方向维持R380关闭试点/守成。",
+   "R382收尾容量闭环：报告99补##标题→可轮转；RA同源/跨文档归因与rotate报告窗口自证入gate/CLI；由execute-all的budget_refresh自动轮转旧报告99/100（不再手工），验证observe_only下写层自动轮转真运行；不新开主攻。",
+   "R383方向复盘（horizon到期）：growth实报direction_review_due(R383)；MCP日志3906（+8非自测只读调用：criteria_list/disposition_list/rulings_pending/jr_latest各2，09:13:32、09:15:22），但executive_brief 0、route_task 30条仍仅2种自测签名、无案卷引用/安排改变证据。按预注册：P5保持关闭、不重开扩产、不把只读调用当P5价值；active_main_bet=false，horizon续至R386。下一期维护任务M1：本轮execute-all已自动迁出报告101（3253B，cold122→126，migrate rc0；gate0/0；重跑execute-all 0/0）；M2观察真实MCP读使用是否延续/转为真实任务（不新增P5工具）；M3保持gate 0/0、容量安全垫与R386到期复盘。",
+   "R384下一期任务+闭环审视：M2 MCP仍3906/8只读无新增、P5工具0，只读探询未延续未转任务；M3自动轮转报告102时budget_governor 300s超时被kill→报告102已迁(390196→387509,cold126→130)但rotate-state未更新/ledger rc=-1/派生半刷新；修 timeout300→900、specimens禁写pyc(独立跑IDEMPOTENT假失败)、remaining_work新增self_health源5项并补after依赖；审视8条回路：执行/容量/成长/机制覆盖/反馈/校准/采用/声明，最大开环=gate缺口可见但不入计划→已入remaining_work；N-354/M-272缺字段按append-only声明补正。下一期N1验证900s自动轮转完整提交，N2从5项选1有界处置，N3观察采用；P5保持关闭。",
+   "R385下一期计划：N1验证900s超时的自动轮转——execute-all自动迁出旧报告103（3359B; refs393841→391407; cold130→135; report103指针1210B），rotate-state last=11:19:56 moved3359 gate_after0、budget-ledger migrate rc=0，随后gate 0/0（N1通；首进程post前validation仍1err/gaps1，post后清，已如实记）。N2从remaining_work选coupling unknown：self_health新增本地import图fan-in/fan-out/循环依赖观测与源码哈希，10维unknown 1→0、missing_world_dims=[]；实测160模块/345边、fan-in paths=102、fan-out cognition_gate=89、循环4组→coupling warn并重新入队（unknown缺失已补，循环问题保留待处置）。M2 MCP仍3906无新增、P5=0。下一期：R386方向复盘到期；从remaining_work4项继续选1项（含coupling循环），不新开主攻。",
+   "R386用户定向：从“只观察MCP”转为“建真实实践入口/验收闭环（PIL）”。首条真实用户任务PR-001登记（source=user,R386指令，可验收标准6条），完成交付→验收→引用C-348认知回流（observer=assistant，非外部独立验收）；新增practice_loop(CLI/MCP practice)、append-only ledger+derived view、gate PL检查(经remaining_work)、practice_refresh动作、remaining_work practice源；selftest 8 PASS含负例。P5仍关闭；MCP3906/8只读无新增。",
+   "R387表述对齐+下一期：承认R1–R386全部是真实实践，插件本身是实践产物；PR-001改称“PIL台账首条登记的真实用户任务”（非首次实践/第一个真实任务）。PR-002为用户R387任务并闭环（C-349，reuse_refs=[C-348,PR-001]）；PIL视图新增external_acceptance/assistant_acceptance/reused_decisions，PL行明示外部observer验收0（不混报）；practice decide新增reuse_refs校验防假复用；remaining_work支持by_id稳定状态覆盖，SH-coupling→doing（有证据，未done）；remaining_work check done无evidence告警；SOP106措辞/aligned。外部独立验收仍0，P5仍关闭。",
+   "R388剩余机制补齐：self_health耦合量具修正——分开顶层import-time环(0)与函数内延迟import环(4,仅观测)，耦合ok、self_health ok6/warn4/unknown0、remaining_work 5→4（correctness/coverage/traceability/separation继续open）；PIL新增project字段/视图projects/PL row projects计数；PR-003（用户R388任务,project=software-engineering-cognition）走通intake→deliver→decide accepted，cognition_ref=C-350，reuse_refs=[C-349,PR-002]（跨轮复用首例）；外部observer仍0、P5仍关闭。",
+   "R389：answers reference生命周期是否完整——结论“不完整”：有增长→计量→轮转→冷存→可检索，缺入口元数据/使用证据/再晋升/冷存退役GC/质量复审；新增archive_lookup检索留痕(.ref-access.jsonl)并真取回报告106块1次（use传感器起点）。R389方向复盘：PIL n3 accepted3全部assistant验收、external0、reuse2、MCP3906无新增/P5=0；决定PIL续至R392，外部observer验收/外部MCP practice调用仍为硬缺口；ref lifecycle作为supporting focus，下期补入口元数据/再晋升/GC；remaining4项open不冒充done。",
+   "R390 reference生命周期闭环落地：新增scripts/ref_lifecycle.py（准入register/baseline90篇、review复审verdict/note、gc-plan只报不删、派生view+gate RL row+ref_lifecycle_refresh动作）；baseline 90篇全登记，冷存157 orphan5（GC候选不删）、未访问156、access1；纯存量登记不回填历史复审；selftest9 PASS；R390续PIL/horizon R392，external0、remaining4、P5关闭。",
+   "R391自动化收束：再晋升不再人工搬——promote_request+auto_apply自动把cold/106-R386-侧重点.md回迁暖层(106 2711→3390B; backup .rollback/promote-*)；orphan cold5自动退役到archive/.retired(可恢复非硬删)；cold161→155、orphan5→0、retired5、promoted1、pending0；archive_lookup 156/156。用户的守夜人边界：人不逐步审批；可查看lifecycle/gc/events，可review supersede/retire/restore，promote有backup可回滚。selftest10 PASS；RL row orphan0；gate终验。",
+   "R392用户定向：全面推进生命周期推广（需元机制/母认知/审视）+机制生命周期闭环。修复R391发现“再晋升被轮转立刻覆盖”冲突：promote成功后auto pin、rotate_archive跳过pinned docs；复测自动再晋升报告106块并pin后rotate dry-run不再迁它。提出母认知：生命周期是跨载体第一性（出生/使用/复审/晋升或退役/守夜人可恢复），R392 reference全自动样本+机制闭环；criteria/docket/growth为推广第二载体。R392方向复盘：horizon R392→R395；PIL n6 ext0/reuse5；remaining4；P5关闭。",
+   "R393母认知推广：新增carrier_lifecycle.py通用事件(register/review/retire)推广到criteria+docket：baseline155对象(153判据+2案卷)全登记、review_at R395、view/gate CL row/action；unregistered ERROR/review due WARN；selftest PASS；references保持全自动样本；mechanism/growth/PIL未迁移如实列。吸收深度分层：机制内化vs跨载体推广vs自动化vs守夜人；不是单案例。下一步criteria review/retire实操、mechanism/growth迁移。",
+   "R394按下一期推进：carrier_lifecycle对criteria/docket做实际review案例(keep，带note/review_at)；新增references/114生命周期推广SOP与推广机制分析（推广流水线/准入清单/还有哪些需推广：机制族/growth/PIL/元机制模板/夜巡/回滚/证据锚等）；flywheel两warning仍未修（honest）；external0/P5关闭/remaining4。",
+   "R395 Meta-SOP：专业名词(模式语言/黄金路径/护栏即代码/适应度函数/模板方法)+抽象SOP机制设计(carrier manifest+lifecycle contract+guardrail-as-code+fitness+conformance receipt+golden path+模式版本化)；M-275入账；报告115；manifest内核未代码化、mechanism/growth未迁、flywheel/RL到期/remaining4仍open；horizon续R398。",
+   "R396模式治理内核落地：carrier-manifest.json(6载体+4模式)+pattern_governance.py(adoption0-5/breadth/depth/PG row/action/selftest)；当前breadth0.67 depth0.63 golden1 registered2 taskloop1 not_migrated2(mechanism/growth)；报告116评估术语/抽象度/交流检索/潜在需求挖掘方法；manifest不自动迁移，仍手写两套实例。",
+   "R397模式治理成熟度：carrier_lifecycle迁mechanism20条(baseline155→175/全登记)、MM-02实审keep、manifest mechanism registered+CL、PG breadth0.67→0.83 depth0.63→0.73；pattern_governance_refresh移到budget前避免陈旧；growth未迁；RL/CL到期、flywheel、specimens仍open。",
+   "R398：回答manifest内核/算子/操作系统同构——认知控制平面(Cognitive Control Plane)：manifest=声明期望态(类似K8s CRD/Systemd unit/DeviceTree)，算子=度量/执行纯操作(check_*/rotate/promote)，内核=控制面调度/事件/收据/护栏；业界同构：Kubernetes Operator/controller reconciliation、MAPE-K autonomic computing、microkernel/plugin architecture、policy-as-code/guardrails、fitness functions、NixOS declarative config、ITIL/PDCA/CMMI lifecycle。继续剩余：尝试迁growth（若通过breadth→1.0）；RL/CL到期/飞轮/specimens仍open；R398 review→R401。",
+   "R399吸收同构设计：growth载体真实迁移成功(growth-ledger路径archive/governance/growth-ledger.md；baseline+1205条→objects1380全登记；growth:C-359实审keep；manifest growth registered/CL；PG breadth0.83→1.00 depth0.73→0.833 migrated6/6 not_migrated0)；为同构模式(K8s operator/MAPE-K/microkernel/policy-as-code)落本仓；剩余CL/RL到期、flywheel等仍open。",
+   "R400非实例修复：review到期债根因=基线全部同刻到期+无错峰策略；carrier_lifecycle/ref_lifecycle加--stagger-overdue(8轮错峰reschedule，仅事件非review/keep)：CL due1378→约172/RL98→约12；manifest模式加review-cadence-v1?（待列）；非实例修复=改排程SOP而非逐条假复审；RL/CL真实复审、飞轮、specimens仍open。",
+   "R401：R401方向复盘(horizon→R404)；飞轮reuse_gain分母空集非实例修复(n_born=0→存量criteria复用率126/153=0.824，不再0/1=0)；review错峰生效(RL13/CL178到期)；spindle/journey/specimens待清；remaining4/external0/P5关闭。",
+   "R402批量修复闭环：①IDEMPOTENT根因=journey src_hash含gate-verdict自指(n_err/errs)；去除自指，现源五源(growth/criteria/topo/essence/rulings/history)仍可失败，selftest PASS；②specimens/execute-all循环stale根因=verdict.impl_hash含生命周期/模式派生视图；SELF_OUTPUTS加.ref-lifecycle/.carrier-lifecycle/.pattern-governance/.ref-gc-plan；③specimens 26/26，execute-all acl0，gate PASS@74dcb220 510源 0err4warn；state/账本/PR补齐。",
+   "R403四项顺序推进：①RL/CL到期按类规则自动复审(auto:class-rule,keep,R405)528+38条→清到期；②turn_rate/R398/hygiene/元认知不均仍open；③state R403。",
+   "R404：auto-review窗口扩到当期+下一轮(stagger R403/R404批次)，review_at推R407；CL344/RL24复审；turn_rate/R398/元认知不均仍open。",
+   "R405：criteria飞轮适用性拆分——turn_rate仅对有criteria出生/触及的轮计算，纯治理/模式轮N/A(no_criteria_active_rounds)；selftest PASS；turn_rate warning清零；元认知不均/R398仍open。",
+   "R406收尾：turn_rate适用性(None-aware schema/selftest)、RL/CL自动复审窗口+错峰+action、元认知无信号域排除、R398 append-only补正R-402+补正规则、hygiene journeys；gate 0err0warn PASS@b52e76b1；state R406/horizon R409/账本/PR-017补齐。"
+  ]
+ },
+ "orchestration": {
+  "policy": "五模一观：观常驻；守防护；用熟练执行；断重大判断；探安全实验；炼双环学习。",
+  "mode_order": [
+   "观",
+   "守",
+   "断",
+   "探",
+   "用",
+   "炼"
+  ],
+  "wip_limits": {
+   "断": 2,
+   "探": 1,
+   "support": 1
+  },
+  "wip_note": "R379按审计整改：support桶也有上限（1个在制，超限与断/探同判WIP超限），防无上限桶吞注意力；断2/探1保留；工作项数非工时。",
+  "buckets": [
+   {
+    "id": "main_bet",
+    "name": "主攻·判断与编排",
+    "rank": 1,
+    "rule": "最高边际注意力；重大判断/实验优先于例行扩产。"
+   },
+   {
+    "id": "support",
+    "name": "支撑·全局态势与校准",
+    "rank": 2,
+    "rule": "只做服务判断与行动的最小投影，不做独立仪表盘工程。"
+   },
+   {
+    "id": "maintenance",
+    "name": "守成·证据/门禁/维护",
+    "rank": 3,
+    "rule": "保持可靠与诚信底线；达服务级即止，不追求数量增长。"
+   },
+   {
+    "id": "explore",
+    "name": "探索·外域真实任务期权",
+    "rank": 2,
+    "rule": "小额、可停止、有kill criteria；无证据不外推。"
+   }
+  ],
+  "attention_rule": "先序数分层并写选择理由；量出时间/token/人类注意力后再校准权重。rc=0、条目关闭、门禁全绿不等于战略结果改善。",
+  "preemption_rule": "只有不可逆风险、硬约束突破或关键假设到期可抢占主攻；日常低影响告警聚合进守成维护，不用紧急琐事持续驱逐重要事项。",
+  "stop_rule": "进入在制前先写完成证据、复看日或停止条件；未写清不启动重大判断/实验。"
+ },
+ "telemetry_round_turns": {
+  "R372": 1,
+  "R373": 3,
+  "R374": 4,
+  "R375": 5,
+  "R376": [
+   6,
+   7
+  ],
+  "R377": 8,
+  "R378": 9,
+  "R379": 10,
+  "R380": [
+   11,
+   12
+  ],
+  "R381": 13,
+  "R382": 14,
+  "R383": 15,
+  "R384": 16,
+  "R385": 17,
+  "R386": 18,
+  "R387": 19,
+  "R388": 20,
+  "R389": 21,
+  "R390": 22,
+  "R391": 23,
+  "R392": 24,
+  "R393": 25,
+  "R394": 26,
+  "R395": 27,
+  "R396": 28,
+  "R397": 29,
+  "R398": 30,
+  "R399": 31,
+  "R400": 32,
+  "R401": 33,
+  "R402": 34,
+  "R403": 35,
+  "R404": 36,
+  "R405": 37,
+  "R406": 38,
+  "R407": 49,
+  "R408": 51
+ },
+ "telemetry_note": "DSH会话自然轮次→R号映射。R372=1；R373=3（turn2为设计咨询非计轮）；R374=4；R375=5；R376=[6,7]（turn6配额中止后用户说继续，turn7续做）；R377=8；R378=9。多turn合并分项求和并显式标记状态。轮内多项不精确分摊；ROI不估计已收束。R407=49、R408=51（R409登记：钉住会话session-453fc21a的turn/start seq 10957@00:27:42 / 11034@08:23:47，磁盘工作事件seq 10963-10964 / 11152-11155实证；turn50『核查模式成熟度』为泛化指令不并入任何轮；turn51混装的R407尾部成本归入R408，属轻微高归近似，如实留痕）。",
+ "closed_questions": [
+  {
+   "id": "Q-ROI",
+   "question": "本horizon自动标量ROI/权重比例预算",
+   "status": "closed_not_estimable",
+   "decision": "不采用单标量ROI/拍权重；保留DSH逐轮真实成本向量+work_item粗账。",
+   "reason": "无结果收益数据、无可靠逐工作项成本归因；合成会假精确。",
+   "reopen_if": "有实际结果收益证据且逐项遥测可靠"
+  },
+  {
+   "id": "Q-PERITEM",
+   "question": "逐工作项token分摊",
+   "status": "closed_at_natural_granularity",
+   "decision": "遥测按用户轮次自然粒度，不把同轮多项强行分摊。",
+   "reason": "会话日志无可靠item标记，分摊必为假设。",
+   "reopen_if": "宿主提供item级计时/usage标记"
+  },
+  {
+   "id": "Q-LLMROUTE",
+   "question": "黑箱LLM自动判域路由器",
+   "status": "closed_rule_v1_sufficient_for_now",
+   "decision": "采用可解释确定性规则路由v1（route_task MCP）；不让LLM作最终判域。",
+   "reason": "可解释/自证/可回退已足够；无证据黑箱更优，风险更大。",
+   "reopen_if": "规则路由在真实样本出现可量化误判且LLM建议可独立验证"
+  },
+  {
+   "id": "Q-E001",
+   "question": "判断案卷+总情简报试点是否继续扩张",
+   "status": "stopped_at_R375_checkpoint",
+   "decision": "按预注册停止条件停止E-001扩张，工程能力保留；不宣称判断力已提升。",
+   "reason": "只有代码/文档与自指流程改变，未确认真实决定收益。",
+   "reopen_if": "新案卷/真实使用证据与明确收益假设"
+  },
+  {
+   "id": "Q-P5PILOT",
+   "question": "P5判断与编排试点是否继续投入",
+   "status": "stopped_at_R380_pre_registered_no_real_use",
+   "decision": "按R380预注册停止条件关闭P5试点（J-001 closed）；保留已建能力为守成资产，不宣称判断力提升；不代选新主攻。",
+   "reason": "R373–R380真实非自测使用=0；A3已证伪；R380复核未变。",
+   "reopen_if": "用户明确给新方向/真实任务，或出现非自测真实使用/案卷引用改变安排的可核证据。"
+  }
+ ],
+ "roi_policy": "成本分项实测；ROI标量closed_not_estimable，不用token量冒充价值。",
+ "telemetry_session_id": "session-453fc21a-3077-4125-ab65-a0f657bf4bbb",
+ "phase": "R386 user-directed pivot: build real-practice intake & acceptance loop (external value LOOP); P5 stays closed; main bet = Practice Intake Loop (PIL)",
+ "pause_new_features_until": "用户给出新方向/真实任务前（P5试点已关闭；不新增P5工具/模式/仪表，仅守成维护与正确性修复）",
+ "r377_review": {
+  "at": "R377",
+  "J-001_verdict": "partially_supported",
+  "PD-005": {
+   "binary": 0,
+   "brier": 0.04,
+   "evidence": ".workbuddy/mcp-calls.jsonl"
+  },
+  "observed": "route_task 24次/2参自测; executive_brief 0; 无外部非自测使用",
+  "decision": "不扩产P5；到R380只做真实任务试点/正确性安全修复；新功能须有真实需求与采用证据。",
+  "next_review_at": "R380"
+ },
+ "r380_review": {
+  "at": "R380",
+  "trigger": "horizon.review_at_round=R380; J-001 next_review_at=R380",
+  "decision": "pre_registered_stop_executed",
+  "case": "J-001 closed",
+  "evidence": "MCP log: 3898 total; executive_brief 0; route_task 30=2 selftest fixtures x15; last mcp 2026-12-20 13:49:27; real non-selftest use=0; R378 S21 selftest isolation",
+  "previous_horizon": {
+   "from_round": "R377",
+   "review_at_round": "R380",
+   "review_trigger": "R380到期或出现真实非自测使用且改变真实安排/关键预测被证伪/用户改方向时提前回看",
+   "reviewed_from": "R373"
+  },
+  "next_review_at": "R383",
+  "note": "停止是执行R377预注册条款；新价值方向仍归用户，机器不代选。"
+ },
+ "active_main_bet": true,
+ "main_bet_status": "user_directed_R386_external_practice_intake_loop",
+ "r381_capacity_closure": {
+  "at": "R381",
+  "rotated_reports": 20,
+  "moved_bytes": 130151,
+  "refs_before": 498174,
+  "refs_after": 384389,
+  "cold_files": 117,
+  "cold_resolvable": "113/113 via PKA",
+  "cross_dup_after": 0,
+  "sop": "references/36-容量轮转SOP.md#R381; rotate-policy round_report",
+  "note": "容量安全垫预警熄灭；不新开主攻，方向仍R380关闭P5/守成"
+ },
+ "r383_review": {
+  "at": "R383",
+  "trigger": "horizon.review_at_round=R383; growth gap direction_review_due(R383)",
+  "decision": "continue_maintenance_only_p5_stays_closed",
+  "evidence": {
+   "mcp_total": 3906,
+   "new_since_R382": 8,
+   "new_first_real_read_calls": {
+    "at": [
+     "2026-12-21 09:13:32",
+     "2026-12-21 09:15:22"
+    ],
+    "tools": {
+     "criteria_list": 2,
+     "disposition_list": 2,
+     "rulings_pending": 2,
+     "jr_latest": 2
+    }
+   },
+   "p5_tools": {
+    "executive_brief": 0,
+    "route_task": 30,
+    "route_task_unique_sigs": 2
+   },
+   "case_refs_or_arrangement_change": "none observed",
+   "mcp_last": "2026-12-21 09:15:22"
+  },
+  "reading": "首次真实非自测MCP只读调用是采用信号，不是P5价值/扩产依据；来源会话与是否改变安排未可核，不外推。",
+  "previous_horizon": {
+   "from_round": "R380",
+   "review_at_round": "R383",
+   "review_trigger": "用户给出新方向/出现真实非自测采用证据时提前重签；否则R383复核“P5试点保持关闭、仅守成维护”是否仍成立（不自动续P5）",
+   "reviewed_from": "R377"
+  },
+  "next_review_at": "R386",
+  "next_period_tasks": [
+   "M1 R383验证execute-all自动轮转+嵌套收据reload：自动迁出旧报告101（R381，3253B）且execute-all validation 0/0、无EXEC stale",
+   "M2 观察真实MCP读调用是否延续或转为真实任务/案卷引用；不新增P5工具/仪表、不重开P5",
+   "M3 保持cognition_gate 0err0warn、REF安全垫余量、growth 0缺口；R386按证据复审"
+  ]
+ },
+ "r384_loop_review": {
+  "at": "R384",
+  "loops": [
+   "execution/receipts: closed after receipt reload; timeout contract fixed 300→900 pending R385 verify",
+   "capacity: closed with safety buffer/auto rotate; report102 moved but auto run killed at 300s => partial, rotate-state stale",
+   "growth/attention: maintenance-only, 0 gaps/12 probes, WIP0; active_main_bet=false",
+   "real adoption: P5 tools 0; 8 read-only calls, no new since R383; value loop open",
+   "judgment/calibration: J-001 closed, J-002 decided; n_calibratable=1 (not skill evidence)",
+   "mechanism coverage/links: gate open MM/LL/OI/MTF/LC + self-health 4 warn/1 unknown; previously not queued",
+   "feedback/reuse: loop_feedback 625 entries/358 edges; flywheel complete 11/20, reuse_gain1.0; weak born→reuse",
+   "review→declaration: N-354/M-272 gate flagged missing falsifier/reflow_to/reverse_target; append-only corrections added"
+  ],
+  "fixed": [
+   "budget_governor apply_rotate timeout 300→900 (rotate GATE_TIMEOUT alignment)",
+   "specimens.run_gate PYTHONDONTWRITEBYTECODE=1 (IDEMPOTENT independent of env)",
+   "remaining_work self_health source => 5 queued items with owner/due; after self_health_refresh declared"
+  ],
+  "open": "auto rotation of report102 was partial due 300s kill; rotate-state still points 09:39:59; do not claim full auto success until R385 900s verification",
+  "next_actions": [
+   "N1 R385 verify 900s auto-rotation commits report103 cleanly (rotate-state/ledger/derived/gate)",
+   "N2 pick 1 of 5 remaining_work self-health items for bounded handling (likely correctness ablation_idle3 or coupling unknown)",
+   "N3 continue real MCP read observation; P5 stays closed; R386 direction review"
+  ]
+ },
+ "r385_plan_review": {
+  "at": "R385",
+  "layers": {
+   "mechanism": "执行/容量/成长/判断/反馈等控制器存在并有读数；缺口：真实价值端无采用/任务结果传感器，只有MCP调用计数",
+   "meta_mechanism": "selftests/负例、src_hash新鲜度、gate拓扑/声明/收据、rollback、timeout、env隔离、校准准入、remaining_work入队等二级保障；R385补coupling观测与source哈希；弱项：自动轮转返回值的post前校验仍可能1err、journey自指hash在n_err变化时仍会抖（靠收口顺序规避，未根治）",
+   "sop": "容量SOP36、方向契约、RUL-005、M2观察规则；缺口：真实采用/任务采用的SOP只有“观察”，无外部任务入口/验收口径",
+   "loop": "execute-all每轮+gate+post已跑；R385自动轮转在900s下完整提交；growth/attention维护态；校准n=1；真实采用回路开放（P5=0，8只读未延续）"
+  },
+  "mechanism_vs_meta": "机制=把误差变成动作（容量超线→rotate；gate红→修正）；元机制=保证机制自己不静默失效（自证、新鲜度、拓扑、超时、回滚、入队）。当前执行/容量侧机制+元机制基本完备；价值侧机制弱、元机制缺（无真实任务结果回路）；SOP在守成/容量完整、在价值采用只有观察；LOOP在内部治理活跃，在外部价值未闭合。",
+  "next": [
+   "R386方向复盘到期（horizon R386）",
+   "remaining_work 4项保留（correctness/coverage/traceability/separation）+coupling循环新项；下轮选1项有界处置",
+   "真实MCP只读8次后无新增；P5保持关闭；等用户真实任务/方向"
+  ]
+ },
+ "r386_review": {
+  "at": "R386",
+  "trigger": "horizon R386到期 + 用户R386明确要求补齐真实实践入口/验收SOP",
+  "decision": "user_directed_new_bet_real_practice_intake_loop",
+  "evidence": {
+   "mcp_total": 3906,
+   "read_only_calls": 8,
+   "p5_executive_brief": 0,
+   "p5_route_task": 30,
+   "p5_real_use": 0,
+   "user_directive": "R386: 打通实践-认知螺旋闭环/源源不断实践/吸收外来实践能力+机制元机制SOP"
+  },
+  "previous_horizon": {
+   "from_round": "R383",
+   "review_at_round": "R386",
+   "review_trigger": "用户给出新方向/真实任务，或出现真实采用证据改变安排时提前重签；否则R386复核“P5保持关闭+守成维护”是否仍成立（不自动续P5）",
+   "reviewed_from": "R383"
+  },
+  "previous_outcomes": [
+   {
+    "id": "O1",
+    "name": "重大判断可校准",
+    "statement": "重大、不确定、难逆或价值冲突的判断使用判断案卷：先列备选/假设/反方/触发，再作决定，到期以结果对照预测并更新模型。",
+    "leading": "案卷数量不是成绩；看有多少决定真正引用案卷、是否写出可证伪预测、到期是否回看。",
+    "evidence_ref": "scripts/judgment_docket.py --summary"
+   },
+   {
+    "id": "O2",
+    "name": "注意力有主攻",
+    "statement": "每轮能说清当前主攻结果、延后/不做项与机会成本；执行计划受方向约束而不是让所有指标平均占用注意力。",
+    "leading": "主攻投入与守成/探索实际分布、被明确降级或延后的事项、重大判断WIP。",
+    "evidence_ref": "scripts/growth_loop.py --json / scripts/executive_brief.py --json"
+   },
+   {
+    "id": "O3",
+    "name": "全局态势可用",
+    "statement": "一屏总情简报能让读者回答：现在追什么结果、主要约束和未知是什么、在押哪些判断/预测、什么变化会改计划。",
+    "leading": "简报实际被工作流引用；到期复盘能指出哪条判断/假设错、如何改。",
+    "evidence_ref": "scripts/executive_brief.py --json"
+   }
+  ],
+  "next_review_at": "R389",
+  "scope": "PIL: intake→deliver→decide→认知/教训；不改P5定位，不新增P5工具；真实任务优先于只读观察",
+  "first_task": "PR-001 用户R386任务（机制+SOP+MCP入口+验收闭环）",
+  "honesty": "PR-001 observer=assistant，首条真实来源但非外部独立验收；外部采用仍需真实任务/外部observer证据"
+ },
+ "r386_plan": {
+  "main_bet": "PIL 真实实践入口与验收闭环",
+  "deliverables": [
+   "scripts/practice_loop.py",
+   "scripts/mcp_server.py practice工具",
+   "scripts/remaining_work.py practice源+PL检查接线",
+   "scripts/cognition_loop_ext.py practice_refresh",
+   "references/106-R386真实实践入口与验收闭环SOP.md"
+  ],
+  "acceptance": "PR-001；CLI/MCP入口；selftest负例；gate PL；remaining_work；SOP；首条真实任务闭环",
+  "next": [
+   "R386–R389用真实任务检验PIL；至少1条外部observer验收或真实复用；R389复审；P5保持关闭"
+  ]
+ },
+ "r387_alignment": {
+  "at": "R387",
+  "correction": "PR-001不是首次实践或第一个真实任务：R1–R386每轮用户指令/代码/测试/审计/报告/growth账/外部peer inbox本就是实践，插件是这些实践的产物；PIL只是首个把“用户真实任务”登记进任务级验收闭环的台账。PR-001应称“PIL台账首条登记的真实用户任务”。",
+  "practice_taxonomy": {
+   "prior_practice": "R1–R386轮次、growth-ledger C/N/D/R、报告、外部peer inbox等（真实实践，已有载体；不回填PIL避免造假）",
+   "registered_practice": "PIL台账PR-n：带来源/requester/验收标准/交付/observer/认知回流；当前2条（PR-001 R386、PR-002 R387）",
+   "external_acceptance": "observer非assistant/self/internal；当前0；assistant验收不计外部独立验收",
+   "value_proof": "真实任务验收+外部采用/复用证据；当前未证；P5不回開"
+  },
+  "new_metrics": [
+   "external_acceptance",
+   "assistant_acceptance",
+   "reused_decisions"
+  ],
+  "meta_added": [
+   "reuse_refs校验（既有C/N/D/R或已验收PR）",
+   "remaining_work by_id稳定覆盖",
+   "done无evidence告警"
+  ],
+  "next": "R389按真实任务、外部observer验收、复用证据复审；P5关闭；remaining_work 5项推进中"
+ },
+ "r388_review": {
+  "at": "R388",
+  "changes": [
+   "coupling sensor口径修正：顶层环0 vs 延迟环4；不再把延迟import当运行时循环；SH-coupling项经证据关闭，remaining_work 5→4",
+   "PIL新增project字段/projects视图/PL projects计数；旧PR默认unassigned兼容",
+   "PR-003 project=software-engineering-cognition，reuse_refs=[C-349,PR-002] 跨轮复用首例；C-350"
+  ],
+  "open": [
+   "external observer acceptance 0",
+   "external MCP practice call 0",
+   "only 3 PIL tasks, all assistant observer",
+   "4 self-health items open: correctness3/coverage83/traceability124-153/separation10",
+   "P5 closed; value unproven"
+  ],
+  "next": "R389 direction review due: evaluate real task sources/external acceptance/reuse; P5 stays closed; remaining4 pick next bounded item if no user direction"
+ },
+ "r389_review": {
+  "at": "R389",
+  "trigger": "horizon R389到期 + 用户R389问reference生命周期并要全力推进未竟",
+  "decision": "continue_PIL_to_R392_with_reference_lifecycle_support",
+  "evidence": {
+   "pil_n": 3,
+   "pil_accepted": 3,
+   "pil_assistant_acceptance": 3,
+   "pil_external_acceptance": 0,
+   "pil_reused": 2,
+   "mcp_total": 3906,
+   "new_mcp": 0,
+   "p5_real_use": 0,
+   "remaining_open": 4,
+   "refs_docs": 89,
+   "cold_files": 150,
+   "pointer_docs": 33,
+   "ref_access_log": true
+  },
+  "previous_horizon": {
+   "from_round": "R386",
+   "review_at_round": "R389",
+   "review_trigger": "用户/真实任务改变方向，或连续2轮真实任务0/验收无认知回流时提前重签；否则R389复核真实任务来源、验收闭环、认知回流与采用证据",
+   "reviewed_from": "R386"
+  },
+  "next_review_at": "R392",
+  "next_tasks": [
+   "M1 争取外部observer验收或外部MCP practice调用；无外部证据不宣称价值",
+   "M2 references生命周期补齐：入口元数据/使用证据(已加retrieval log)/再晋升/冷存退役GC；先审计后小步",
+   "M3 remaining4项选1有界处置（correctness/coverage/traceability/separation）；不冒充done"
+  ],
+  "ref_lifecycle_verdict": "not_full: growth→measure→rotate→cold→retrieve exists; entry metadata/use evidence/re-promotion/retirement GC/quality review missing",
+  "supporting_focus": "references生命周期补齐"
+ },
+ "r390_lifecycle": {
+  "at": "R390",
+  "built": "ref_lifecycle.py + archive/governance/ref-lifecycle.jsonl(90 baseline register) + .ref-lifecycle.json view + .ref-gc-plan.json + gate RL via remaining_work + ref_lifecycle_refresh action",
+  "stages": {
+   "entry": "register(owner/kind/review_at) baseline; new unregistered=ERROR",
+   "use": "cold retrieval log .ref-access.jsonl; warm use not yet",
+   "review": "review verdict/note/review_at; due WARN; baseline review_at R395",
+   "archive": "rotate_archive existing; lifecycle registration records intent",
+   "cold_retire": "gc-plan orphan5/unaccessed156; report only, human veto; no auto delete",
+   "re_promotion": "promote_request event supported; execution manual pending",
+   "quality": "review verdict keep/revise/archive/supersede/retire/promote_request + docnum/anchors"
+  },
+  "depth": "mechanism+meta+SOP+LOOP for reference: partial~medium; cold retire/re-promote not automated; warm use not instrumented",
+  "next": [
+   "R392 review; external0 remains",
+   "M2 ref lifecycle: promote_request execution human, warm use instrumentation, quality review automation",
+   "M3 remaining4 pick1"
+  ]
+ },
+ "r391_auto": {
+  "at": "R391",
+  "user_direction": "人不是逐步审批者而是守夜人：可核查/可变更决策，但不阻碍自动闭环",
+  "automation": [
+   "promote_request自动执行（--auto-apply/refresh action）：cold→warm替换指针、备份.archive/.rollback/promote-*、事件promote",
+   "orphan cold自动退役到archive/.retired（可恢复、非硬删、事件retire）"
+  ],
+  "night_watchman": [
+   "lifecycle view/events/gc-plan可审计",
+   "review verdict keep/revise/archive/supersede/retire/promote_request可变更决策",
+   "promote/retire保留备份/可恢复路径"
+  ],
+  "selftest": "10 PASS (added auto-retire)",
+  "first_run": {
+   "promoted": "cold/106-R386-侧重点.md",
+   "retired": 5,
+   "cold_before_after": "161→155",
+   "orphan_before_after": "5→0",
+   "106_bytes": "2711→3390",
+   "pointer_check": "156/156"
+  },
+  "generalization": "reference full sample; docket has open/decided/reviewed/closed; criteria has born_from/ablation/hungry; growth static no review/retire; next build generic lifecycle interface/registry & adopt criteria/mechanisms in R392+",
+  "next": [
+   "R392 direction review; M2 generalize lifecycle to criteria/mechanisms (generic register/review/use/retire protocol)",
+   "M3 remaining4 pick1",
+   "external0; P5 closed"
+  ]
+ },
+ "r392_review": {
+  "at": "R392",
+  "trigger": "horizon R392到期 + 用户R392要求全面推进生命周期推广/母认知审视/机制生命周期闭环",
+  "decision": "continue_PIL_and_lifecycle_generalization_to_R395",
+  "evidence": {
+   "pil_n": 6,
+   "pil_assistant_acceptance": 6,
+   "pil_external_acceptance": 0,
+   "reused": 5,
+   "remaining_open": 4,
+   "mcp_total": 3906,
+   "p5_real_use": 0,
+   "ref_lifecycle": "92 docs registered; orphan0; cold161; retired5; promoted1; access1"
+  },
+  "mother_cognition": "生命周期是认知的第一性属性：任一生载体必须有 birth/owner/review/use/retire-or-supersede/evidence；reference已做全自动可逆样本，下一步抽象统一协议推广criteria/机制族/growth，不把字段/文档当已推广",
+  "fix": "R391 promotion vs rotation conflict → auto pin on promote + rotate skip pinned docs",
+  "next_review_at": "R395",
+  "next_tasks": [
+   "M1 修复pin后复测(auto-promote→pin→rotate不再归档)，warm读取埋点",
+   "M2 生命周期推广：抽象通用协议；criteria第二载体(register/review/retire overlay + gate row)",
+   "M3 remaining4选1；external observer/外部MCP practice",
+   "P5保持关闭；R395复审"
+  ]
+ },
+ "r393_generalize": {
+  "at": "R393",
+  "built": "carrier_lifecycle.py: generic register/review/retire events for criteria(153)+docket(2); baseline155; view .carrier-lifecycle.json; gate CL via remaining_work; carrier_lifecycle_refresh action; selftest PASS",
+  "breadth": {
+   "references": "full-auto (ref_lifecycle)",
+   "criteria": "registered baseline R393+review/retire events",
+   "docket": "registered baseline R393",
+   "mechanism": "not migrated",
+   "growth": "not migrated",
+   "PIL": "task loop not lifecycle registry"
+  },
+  "depth_layers": [
+   "机制内化：判据/门禁/调用",
+   "跨载体推广：同一事件协议覆盖第二/第三载体",
+   "自动化与守夜人：自动默认+可恢复可改判",
+   "跨轮LOOP证据：review到期/退休/复用"
+  ],
+  "next": [
+   "R395 review due; external0; P5 closed",
+   "criteria review/retire实操(选1-2条)；mechanism/growth迁移；promote pin/warm use/test",
+   "remaining4; flywheel warnings"
+  ]
+ },
+ "r394_rollout": {
+  "at": "R394",
+  "sop_promotion_mechanism": "有雏形无完整成文推广机制：carrier_lifecycle=通用事件协议+baseline+gate CL+selftest+refresh；缺推广模板/载体准入清单/owner-due/推广完成判据/跨轮实审-退役案例/其他载体的迁移queue",
+  "actual_cases": [
+   "carrier_lifecycle review criteria:check_growth_ledger keep @R394",
+   "carrier_lifecycle review docket:J-002 keep @R394"
+  ],
+  "coverage": "references全自动样本; criteria/docket登记+review事件(实际keep2例,无retire); mechanism/growth/PIL未迁",
+  "need_rollout": [
+   "载体生命周期：mechanism/机制族、growth C/N/D/R、PIL任务、registry/账本",
+   "元机制模板：准入门禁/复审到期/use证据/再晋升/退役可恢复/守夜人/可失败自证/跨轮LOOP证据",
+   "其他SOP：阈值依据waiver到期、warn disposition到期、evidence锚点维护、冷存GC、实践任务验收、方向契约复审"
+  ],
+  "next": "R395 review; external0/P5 closed/remaining4; flywheel warnings repair"
+ },
+ "r395_meta_sop": {
+  "at": "R395",
+  "terms": [
+   "Meta-SOP",
+   "Pattern Language",
+   "Golden Path/Paved Road",
+   "Guardrails/Policy-as-Code",
+   "Fitness Functions",
+   "Template Method",
+   "Playbook/Runbook",
+   "ADR",
+   "Dogfooding",
+   "Adoption Matrix/Conformance"
+  ],
+  "abstract": "Carrier Manifest + Lifecycle Contract + Guardrail-as-Code + Fitness Functions + Conformance Receipt + Golden Path + pattern versioning/pin; 新载体=加声明继承内核，不是逐载体改脚本",
+  "status": "design doc/report115 + M-275; manifest kernel not yet coded; RL/CL are hand-written instances",
+  "next": "R396: manifest内核或criteria/docket接manifest; 处理RL90到期(真实复审/改期不假keep); flywheel口径; 迁mechanism; remaining4; external0/P5关闭"
+ },
+ "r396_pattern": {
+  "at": "R396",
+  "built": "carrier-manifest.json + pattern_governance.py: evaluate adoption0-5, breadth/depth, PG row, refresh action, selftest PASS",
+  "metrics": {
+   "breadth": 0.67,
+   "depth": 0.63,
+   "carriers": 6,
+   "golden_path": 1,
+   "registered": 2,
+   "task_loop": 1,
+   "not_migrated": 2,
+   "patterns": 4
+  },
+  "eval": "breadth×depth×conformance×fitness×drift; L0-L5",
+  "abstraction": "mother cognitions→patterns→manifest→instances; manifest not auto-driver yet",
+  "retrieval": "archive_lookup/practice/gate views; no unified pattern query/MCP yet",
+  "latent_needs": "repeated user terms→pattern candidates→instance/negative evidence→manifest version; --demand not built yet"
+ },
+ "r397_maturity": {
+  "at": "R397",
+  "breadth": 0.833,
+  "depth": 0.73,
+  "adoption_avg": 3.5,
+  "carriers": 6,
+  "golden_path": 1,
+  "registered": 3,
+  "task_loop": 1,
+  "not_migrated": 1,
+  "migrated": "mechanism20+MM-02 review keep",
+  "relation": "manifest=成熟度乘数/地基（breadth分母+声明起点+conformance输入+GoldenPath+版本继承）；成熟度=manifest覆盖×真实执行深度×护栏/收据×跨轮证据；manifest必要不充分"
+ },
+ "r398_os_analogy": {
+  "manifest": "declarative desired state/contract (K8s CRD/YAML, systemd unit, device tree)",
+  "operator": "measurement/action pure operator (check_*, evaluate, rotate, promote)",
+  "kernel": "control plane: scheduler/reconciliation, event ledger, receipts, guardrails, rollback (active_cognition_loop+gate)",
+  "is_os": "yes—cognitive control plane/microkernel; not classic OS kernel; better name Cognitive Control Plane / Reflective Governance Kernel",
+  "fields": [
+   "cloud-native control plane & Kubernetes Operator pattern",
+   "autonomic computing MAPE-K/self-adaptive systems",
+   "microkernel/plugin architecture (Software Architecture in Practice)",
+   "policy-as-code/guardrails/compliance-as-code",
+   "evolutionary architecture fitness functions",
+   "declarative config (NixOS/Terraform/Puppet)",
+   "ITIL/ISO 15288/PDCA/CMMI for lifecycle maturity",
+   "design patterns (Template Method/Strategy/Observer/Interpreter) as local idioms",
+   "reflective/meta-circular architectures/MOP"
+  ],
+  "gap": "manifest not yet binds operators; controllers hand-written per carrier; operator catalog+descriptor-driven scheduling is next"
+ },
+ "r401_review": {
+  "at": "R401",
+  "trigger": "horizon R401到期 + 用户R401要求继续第一性原理非实例修复/模式成熟度",
+  "decision": "continue pattern governance to R404",
+  "evidence": {
+   "breadth": 1.0,
+   "depth": 0.833,
+   "adoption_avg": 4.17,
+   "carriers": 6,
+   "migrated": 6,
+   "rl_due": 13,
+   "cl_due": 178,
+   "external": 0,
+   "reuse": 0
+  },
+  "fixes": [
+   "review错峰R400",
+   "flywheel reuse_gain空集口径R401"
+  ],
+  "next": "真实复审/改期、飞轮turn_rate(跨载体 reenter 识别)、specimens/journey、remaining4、external0/P5关闭"
+ }
+}

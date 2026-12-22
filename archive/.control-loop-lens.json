@@ -65,7 +65,7 @@
    "element": "compare",
    "axis": "say_do",
    "meaning": "比较/误差检测：期望↔实际之差（声明↔执行=误差信号）",
-   "members": 14,
+   "members": 16,
    "carried_by_index": [
     "check_absorption_audit",
     "check_active_cognition_loop",
@@ -76,7 +76,7 @@
     "check_docnum",
     "check_family_exclusive"
    ],
-   "carried_n": 14,
+   "carried_n": 16,
    "has_carrier": true
   },
   {
@@ -90,7 +90,7 @@
     "check_disposition_matrix",
     "check_obs_disposition",
     "check_operator_adopt",
-    "check_user_actions"
+    "check_round_closure"
    ],
    "carried_n": 6,
    "has_carrier": true
@@ -137,5 +137,5 @@
   }
  ],
  "gaps": [],
- "src_hash": "72c5d9f21b45ba22"
+ "src_hash": "15c571b2a12bc971"
 }

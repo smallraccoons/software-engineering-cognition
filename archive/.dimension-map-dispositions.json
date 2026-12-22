@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "role": "manual",
+ "why": "R372 维度地图设计候选逐项复核册：归并/分化是启发式信号不是缺陷；逐项给出保留理由与证据后才离开告警通道，未登记候选仍 pending。",
+ "entries": {
+  "merge-3353c8cf": {
+   "status": "closed",
+   "decision": "keep_distinct",
+   "at": "R372",
+   "owner": "assistant",
+   "why": "共用 scripts/ast_op_sem.py 是同一代码对象的双投影，不是同义维度：物理结构看 AST/承载形态，语义看行为签名/算子的可观测含义。两者判据与读数不同（结构计数 vs 行为签名对账），归并会把语法形态与运行语义压成一个量，故保留并列视角。",
+   "evidence": [
+    "scripts/astindex.py#解析 AST 与结构索引",
+    "scripts/ast_op_sem.py#行为签名对账（与结构性解析区分）"
+   ],
+   "revisit_if": "若两维的载体、判据、读数、回证四件全部合并为同一实现且无独立消费者，再重开归并。"
+  },
+  "split-5774b8cf": {
+   "status": "closed",
+   "decision": "no_split",
+   "at": "R372",
+   "owner": "assistant",
+   "why": "读数含多个量（parse、行为签名、承载异常）不等于该观察角度应拆分。它们共用同一载体集合且共同回答物理结构是否可解析/忠实；没有独立四件闭环可拆，强行拆分只会造同义维度。保留一维多读数，作为丰富观测而非缺陷。",
+   "evidence": [
+    "scripts/dimension_map.py#EXAMPLES physical_structure 的 carrier/criterion/reading/closure",
+    "scripts/astindex.py",
+    "scripts/ast_op_sem.py"
+   ],
+   "revisit_if": "出现只服务其中某一读数的新判据/读数值消费者，且能独立给出载体-判据-读数-回证四件时，再评估拆出子维。"
+  },
+  "split-b4d7d450": {
+   "status": "closed",
+   "decision": "no_split",
+   "at": "R372",
+   "owner": "assistant",
+   "why": "定义维同时读判据数量、关系/对象/量纲覆盖，是同一个「定义完备性」角度的多个面；共享唯一权威 criteria-index 与同一组 check_*，分开不会增加独立闭环。多读数是观测丰富度，按启发式标点切分不足以判拆。",
+   "evidence": [
+    "scripts/dimension_map.py#EXAMPLES definition 的 carrier/criterion/reading/closure",
+    "archive/.criteria-index.json#criteria",
+    "scripts/cognition_gate.py#check_operators"
+   ],
+   "revisit_if": "若定义的数量、关系、量纲各自出现独立载体与独立消费者，并能分别形成四件闭环，再评估拆维。"
+  }
+ },
+ "boundary": "本册裁定的是维度地图的观察角度组织，不修改判据真假/阈值；closed 只表示候选已复核，不等于删除了 heuristic 读数。"
+}

@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "at": "2026-12-21 15:08:36",
+ "round": "R389",
+ "policy": "只报候选，不自动删除；删除 references/冷存正文须人裁定（budget-policy human_veto）",
+ "orphans": 5,
+ "unaccessed_cold": 156,
+ "candidates": [
+  {
+   "cold": "cold/45-附录-实例机制_决策参照物_减法档.md",
+   "bytes": 29951,
+   "reason": "orphan_no_warm_pointer",
+   "access_count": 0,
+   "action": "candidate_only_human_veto"
+  },
+  {
+   "cold": "cold/R158-触发边五张脸一张母题.md",
+   "bytes": 6180,
+   "reason": "orphan_no_warm_pointer",
+   "access_count": 0,
+   "action": "candidate_only_human_veto"
+  },
+  {
+   "cold": "cold/R159-裁定写进了没有入口的表.md",
+   "bytes": 9578,
+   "reason": "orphan_no_warm_pointer",
+   "access_count": 0,
+   "action": "candidate_only_human_veto"
+  },
+  {
+   "cold": "cold/R160-判据归属三态与分发对账.md",
+   "bytes": 7100,
+   "reason": "orphan_no_warm_pointer",
+   "access_count": 0,
+   "action": "candidate_only_human_veto"
+  },
+  {
+   "cold": "cold/R161-引擎与状态分离·三作用域·来源适配.md",
+   "bytes": 6403,
+   "reason": "orphan_no_warm_pointer",
+   "access_count": 0,
+   "action": "candidate_only_human_veto"
+  }
+ ],
+ "src_hash": "8f3e95f4af8f73d4"
+}

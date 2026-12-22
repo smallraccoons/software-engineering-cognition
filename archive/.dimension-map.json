@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "R283",
+ "at": "R283+R372",
  "why": "维度地图=观察角度（并列无主次；本质是多个观察视角组成的观察地图闭环）；每维 4 件闭环（载体/判据/读数/回证）",
  "mechanism": {
   "what": "维度=观察角度（可分化/归并/重启）",
@@ -116,5 +116,65 @@
  "split_candidates": [
   "物理结构",
   "定义"
+ ],
+ "advisory": [
+  {
+   "id": "merge-3353c8cf",
+   "kind": "merge",
+   "subject": "物理结构↔语义",
+   "signal": {
+    "pair": [
+     "物理结构",
+     "语义"
+    ],
+    "shared": [
+     "scripts/ast_op_sem.py"
+    ]
+   },
+   "status": "closed",
+   "decision": "keep_distinct",
+   "why": "共用 scripts/ast_op_sem.py 是同一代码对象的双投影，不是同义维度：物理结构看 AST/承载形态，语义看行为签名/算子的可观测含义。两者判据与读数不同（结构计数 vs 行为签名对账），归并会把语法形态与运行语义压成一个量，故保留并列视角。",
+   "evidence": [
+    "scripts/astindex.py#解析 AST 与结构索引",
+    "scripts/ast_op_sem.py#行为签名对账（与结构性解析区分）"
+   ],
+   "at": "R372"
+  },
+  {
+   "id": "split-5774b8cf",
+   "kind": "split",
+   "subject": "物理结构",
+   "signal": {
+    "dimension": "物理结构",
+    "reading_multi": true
+   },
+   "status": "closed",
+   "decision": "no_split",
+   "why": "读数含多个量（parse、行为签名、承载异常）不等于该观察角度应拆分。它们共用同一载体集合且共同回答物理结构是否可解析/忠实；没有独立四件闭环可拆，强行拆分只会造同义维度。保留一维多读数，作为丰富观测而非缺陷。",
+   "evidence": [
+    "scripts/dimension_map.py#EXAMPLES physical_structure 的 carrier/criterion/reading/closure",
+    "scripts/astindex.py",
+    "scripts/ast_op_sem.py"
+   ],
+   "at": "R372"
+  },
+  {
+   "id": "split-b4d7d450",
+   "kind": "split",
+   "subject": "定义",
+   "signal": {
+    "dimension": "定义",
+    "reading_multi": true
+   },
+   "status": "closed",
+   "decision": "no_split",
+   "why": "定义维同时读判据数量、关系/对象/量纲覆盖，是同一个「定义完备性」角度的多个面；共享唯一权威 criteria-index 与同一组 check_*，分开不会增加独立闭环。多读数是观测丰富度，按启发式标点切分不足以判拆。",
+   "evidence": [
+    "scripts/dimension_map.py#EXAMPLES definition 的 carrier/criterion/reading/closure",
+    "archive/.criteria-index.json#criteria",
+    "scripts/cognition_gate.py#check_operators"
+   ],
+   "at": "R372"
+  }
  ]
 }

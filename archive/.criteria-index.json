@@ -5242,7 +5242,7 @@
    "neg_example_by": "neg-forms:check_members_basis"
   },
   "check_round_closure": {
-   "desc": "R298 四步闭环体检：近20轮每轮是否「改产生层→补判据→重派生→同样本复验」四步齐（缺步=无 born_from 新判据）",
+   "desc": "R298→R372 四步闭环口径：近20轮每轮有无补正回流 R 条；真缺步=无任何回流处置。无 born_from 新判据只是非判据类处置的观测事实，不占告警通道、不逼造判据。",
    "cell": [
     "CRITERION",
     "JUDGE"
@@ -5252,21 +5252,23 @@
    "value": "tuple3",
    "derived_by": "author:R298",
    "universe": {
-    "kind": "derived",
+    "kind": "delegated",
     "role": "universe",
-    "derived_by": "scope_check.py:auto"
+    "delegated_by": "scope_check.py:auto",
+    "kind_by": "measured:scope_check:R372 after delegation to growth_loop.round_closure_scan",
+    "why": "全集由调用 growth_loop.round_closure_scan 读取的账本/索引委托声明；非人手枚举"
    },
    "quantum": "coverage",
    "quantum_by": "author:R298",
-   "guard": "WARN（近20轮缺步：无新判据）",
+   "guard": "WARN（近20轮某轮无任何补正回流 R 条=真缺步）",
    "guard_by": "gate:active:cognition_gate→check_round_closure",
    "born_from": "R298",
    "born_from_by": "author:R298",
    "mech_role": "member",
-   "method": "A7",
-   "method_by": "author:R299",
-   "observable": "scope 存在时审近 N 轮 growth-ledger 的 R 条 → 产出 rows（体检位读数为观测面）",
-   "observable_by": "derived:R299 (scope)",
+   "method": "M1",
+   "method_by": "author:R372 + R298",
+   "observable": "growth_loop.round_closure_scan 从 growth-ledger + criteria-index.born_from 重算窗口/新判据轮/观测轮/无处置轮",
+   "observable_by": "derived:R372",
    "consumes": [
     "growth-ledger.md",
     ".criteria-index.json"
@@ -5363,7 +5365,7 @@
    "consumes_by": "landing_link.render:R158"
   },
   "check_user_actions": {
-   "desc": "R303 用户待办账本体检：『留给你的』收口机制（open 未处置 WARN / 逾期 EXIT=1）",
+   "desc": "R303→R372 用户待办账本体检：open=尚未分流 WARN；awaiting_user须有triage推荐+期限只报数；routed/doing入执行队列；done=已结；任何未结项逾期仍判红。",
    "cell": [
     "CRITERION",
     "JUDGE"
@@ -5381,7 +5383,7 @@
    },
    "quantum": "coverage",
    "quantum_by": "author:R303",
-   "guard": "WARN（open 未处置）/ EXIT=1（逾期）",
+   "guard": "EXIT=1（任何未结项逾期）/ WARN（open未分流/未知状态/待用户无triage）",
    "guard_by": "gate:active:cognition_gate→check_user_actions",
    "born_from": "R303",
    "born_from_by": "author:R303",
@@ -5530,7 +5532,7 @@
    ],
    "quantum": "structure",
    "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
-   "scope": "scripts/budget_governor.py#layout_hygiene → 全树 os.walk（剪 .git/node_modules，.rollback 托管位跳过）＋ git ls-files index 维度；单一真相源 budget_governor.layout_hygiene，本判据只消费不复制口径",
+   "scope": "scripts/layout_hygiene.py#layout_hygiene → 全树 os.walk（剪 .git/node_modules，.rollback 托管位跳过）＋ git ls-files index 维度；单一真相源 budget_governor.layout_hygiene，本判据只消费不复制口径",
    "value": "tuple3",
    "derived_by": "R45-layout-hygiene",
    "universe": {
@@ -5548,9 +5550,9 @@
    "neg_example_by": "neg-forms:check_layout_hygiene",
    "consumes": [],
    "consumes_by": "landing_link.render:R158",
-   "scope_by": "R357：语义债修复——orphan 的唯一治理产物指针显式化（路径可解析，供 auto_adjudge 机裁）",
+   "scope_by": "R357：语义债修复——orphan 的唯一治理产物指针显式化（路径可解析，供 auto_adjudge 机裁） R370: layout_hygiene抽离后委托指针同步到新模块",
    "mech_role": "infra",
-   "infra_by": "scripts/budget_governor.py",
+   "infra_by": "scripts/layout_hygiene.py",
    "infra_name": "INV_SCRIPT"
   },
   "check_npm_install_freshness": {
@@ -6111,7 +6113,9 @@
     "kind": "param",
     "role": "required",
     "why": "全集由 scope 声明；未声明只报缺口，不自定",
-    "kind_by": "measured:scope_check:R166"
+    "kind_by": "measured:scope_check:R166",
+    "scope_contract": "caller_supplied_universe",
+    "scope_contract_by": "R371 用户批准推荐A：纯入参谓词，输入全集由调用方提供；内部不另造伪枚举，边界写入契约"
    },
    "applies_to": [
     "engine"
@@ -6165,7 +6169,9 @@
     "kind": "param",
     "role": "required",
     "why": "全集由 scope 声明；未声明只报缺口，不自定",
-    "kind_by": "measured:scope_check:R166"
+    "kind_by": "measured:scope_check:R166",
+    "scope_contract": "caller_supplied_universe",
+    "scope_contract_by": "R371 用户批准推荐A：纯入参谓词，输入全集由调用方提供；内部不另造伪枚举，边界写入契约"
    },
    "applies_to": [
     "engine"
@@ -6219,7 +6225,9 @@
     "kind": "param",
     "role": "required",
     "why": "全集由 scope 声明；未声明只报缺口，不自定",
-    "kind_by": "measured:scope_check:R166"
+    "kind_by": "measured:scope_check:R166",
+    "scope_contract": "caller_supplied_universe",
+    "scope_contract_by": "R371 用户批准推荐A：纯入参谓词，输入全集由调用方提供；内部不另造伪枚举，边界写入契约"
    },
    "applies_to": [
     "engine"
@@ -6724,6 +6732,51 @@
    "infra_name": "INV_REF",
    "consumes": [],
    "consumes_by": "landing_link.render:R158"
+  },
+  "check_growth_loop": {
+   "alias": "check_growth_loop",
+   "desc": "R372/R373 主动成长飞轮+总情简报：方向驱动的统一候选缺口队列→可判性/五模一观/注意力桶/WIP调度→白名单执行→同量复核；同时校验方向契约、判断案卷/预测校准、粗粒度注意力实账与总情简报新鲜度。",
+   "cell": [
+    "CRITERION",
+    "JUDGE"
+   ],
+   "quantum": "structure",
+   "quantum_by": "author:R372",
+   "scope": "archive/.growth-loop.json × archive/.executive-brief.json × archive/.direction.json × archive/.judgment-docket.json × archive/.attention-ledger.jsonl × scripts/growth_loop.py × active_cognition_loop.ACTION_SPECS × 现有探针派生件",
+   "value": "tuple3",
+   "derived_by": "author:R372",
+   "universe": {
+    "kind": "delegated",
+    "role": "required",
+    "why": "全集由 scope 声明；调度动作白名单运行时取 active_cognition_loop.ACTION_SPECS",
+    "delegated_by": "scope_check:R166 实测（AST 委托位）",
+    "kind_by": "measured:scope_check:R166"
+   },
+   "applies_to": [
+    "engine"
+   ],
+   "born_from": "R372",
+   "born_from_by": "author:R372",
+   "guard": "ERROR（空规则/队列与调度不对应/缺证据缺推荐/人裁缺期限/auto_exec非白名单/模式或桶非法/WIP超限/载体缺失陈旧/方向或案卷结构无效/总情简报陈旧/自证退化）",
+   "guard_by": "gate:active:cognition_gate→check_growth_loop",
+   "mech_role": "infra",
+   "mech_role_by": "R372 主动成长编排基础设施",
+   "infra_by": "scripts/growth_loop.py",
+   "infra_name": "INV_SCRIPT",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "author:R372",
+   "observable": "growth_loop.build 从10个live probes生成队列；check重算src_hash并验证WIP；executive_brief.check验证方向/案卷/注意力实账并重算简报投影；各selftest含负例",
+   "observable_by": "derived:R373",
+   "consumes": [
+    "archive/.growth-loop.json"
+   ],
+   "consumes_by": "body:常量",
+   "origin": "R371设计references/90；R372代码化基础飞轮；R373用户批准推荐执行P5，扩展为方向+判断案卷+总情简报+注意力编排",
+   "neg_example": "红形态：空队列/缺证据/缺推荐/人裁无期限/调度漏项/任意命令/WIP超限/方向无效缺非目标/案卷备选<2或反方缺失/未写kill/概率越界/总情简报陈旧/selftest退化",
+   "neg_example_by": "author:R373"
   }
  },
  "policies": {
@@ -6877,7 +6930,7 @@
     "kind": "table",
     "ref": "archive/.criteria-index.json",
     "ptr": "property_classes.classes",
-    "note": "R276：性质类登记表（safety/liveness/counting covered，regular missing）——由 NA 转为 PARTIAL（如实暴露 regular 缺口）"
+    "note": "R276 建性质类登记表；R372 regular 由 mu_nu.judge_regular_path（DFA 乘积检查）承载并接入 check_mu_nu——covered 4/4，不再以 missing 冒充完备。"
    },
    "models": {
     "kind": "code",
@@ -7039,7 +7092,7 @@
  },
  "property_classes": {
   "schema": 1,
-  "why": "R276 认知空间补充：J 空间的性质类 Φ（45 §10.3：正则/计数/safety/liveness）此前标 NA（'无判据问性质类归属'）；但性质类并非装饰——它是判据覆盖性质的分类轴。给 J.Phi 建真实登记表（按判据实际承载的性质类），如实标 covered/missing（regular 无载体→missing）。",
+  "why": "R276 认知空间补充：J 空间的性质类 Φ（45 §10.3：正则/计数/safety/liveness）此前标 NA（'无判据问性质类归属'）；但性质类并非装饰——它是判据覆盖性质的分类轴。给 J.Phi 建真实登记表（按判据实际承载的性质类），如实标 covered/missing（regular 无载体→missing）。 R372 regular 由真实 DFA 正则检查器承载并接入门禁。",
   "classes": {
    "safety": {
     "status": "covered",
@@ -7061,15 +7114,18 @@
     "status": "covered",
     "carrier": [
      "check_capacity_rate",
-     "check_family_cap",
      "check_capacity_governance"
     ],
-    "note": "计数/阈值类——容量净增率、家族上限、容量治理"
+    "note": "计数/阈值类——容量净增率、容量治理（R356 已撤 FAMILY_CAP，此处不再把它当计数性质载体）。"
    },
    "regular": {
-    "status": "missing",
-    "carrier": [],
-    "note": "正则性质（μ-演算完备域）——本仓无判据显式判正则性质，如实 missing"
+    "status": "covered",
+    "carrier": [
+     "judge_regular_path"
+    ],
+    "note": "R372：新增 mu_nu.judge_regular_path——显式 DFA 在迁移图上做乘积可达，缺陷语言为「formal 前未经过 evaluation」的有限坏前缀；mu_nu.run→check_mu_nu 实消费，selftest 正反例 2 条。原 missing 因缺真实载体，现补载体不是改标记。",
+    "carrier_ref": "scripts/mu_nu.py#judge_regular_path",
+    "since": "R372"
    }
   }
  },

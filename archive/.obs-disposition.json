@@ -6,36 +6,41 @@
    "class": "active",
    "owner": "assistant",
    "due": "2027-03-31",
-   "why": "观测率 74/90；空 16=纯文本签名不读文件（已判明，非观测失败）；余 0 待消",
-   "evidence": "archive/.dep-observe.json"
+   "why": "R378复核刷新：观测率 95/117；22 判据无实读（纯文本签名/未观测）",
+   "evidence": "archive/.dep-observe.json",
+   "updated_at": "R378"
   },
   "meta_domain": {
-   "class": "accept",
+   "class": "active",
    "owner": "assistant",
    "due": "2027-03-31",
-   "why": "多域盲区 bidding:1（13 条无标记）——已知且接受（外域语料形态无标记），持续观测",
-   "evidence": "archive/.meta-domain.json"
+   "why": "R378复核：多域盲区 %s（12/12有候选）；原“bidding:1无标记”已由R372明确线索词表+正反例修复，陈旧accept失效。",
+   "evidence": "archive/.meta-domain.json",
+   "updated_at": "R378"
   },
   "remaining_work": {
    "class": "active",
    "owner": "assistant",
    "due": "2027-03-31",
-   "why": "剩余工作 open 33（done 5）——状态机+owner/due 已配，持续跟踪",
-   "evidence": "archive/.remaining-work.json"
+   "why": "R378复核：当前 remaining-work.json open=%s，三源(JR未收敛/task-queue/C未做) 0；之前open33为旧读数，状态机/状态账已清。",
+   "evidence": "archive/.remaining-work.json",
+   "updated_at": "R378"
   },
   "scale_waivers": {
    "class": "active",
    "owner": "assistant",
    "due": "2027-03-31",
-   "why": "规模红线白名单 4 文件（XFAIL+进度条）——持续跟踪至拆完自动转正",
-   "evidence": "archive/.scale-waivers.json"
+   "why": "R378复核：白名单实际3文件 [('scripts/cognition_gate.py', 8004, 'hard'), ('scripts/harvest.py', 1740, 'soft'), ('scripts/write_points.py', 1272, 'soft')]（原写4已陈旧；SRL报超限3/已转正0/schema计数器约为[]问题）。行数/登记见scale_redline --json。",
+   "evidence": "archive/.scale-waivers.json",
+   "updated_at": "R378"
   },
   "journey_l0": {
    "class": "accept",
    "owner": "assistant",
    "due": "2027-03-31",
-   "why": "R349 收束：L0 23 轮无迹证（66,67,72,81,82,83,105,128,187,188,207,215,236,255,257,259,265,279,280,327,331,338,345）为编号空号/未落账——历史量不可判（R217），不造假回填；已核：这些号在 growth-ledger 正文仅 105/215/331 有旁提非条目，其余零；作为观测面 keep 观测，历史量真实缺口记录在旅程 outlook revisit",
-   "evidence": "archive/.journey-review.json#round_attestation.L0_list"
+   "why": "R349收束/R378复核保留（历史不可判不补造）：L0 23 轮无迹证（66,67,72,81,82,83,105,128,187,188,207,215,236,255,257,259,265,279,280,327,331,338,345）为编号空号/未落账——历史量不可判（R217），不造假回填；已核：这些号在 growth-ledger 正文仅 105/215/331 有旁提非条目，其余零；作为观测面 keep 观测，历史量真实缺口记录在旅程 outlook revisit",
+   "evidence": "archive/.journey-review.json#round_attestation.L0_list",
+   "updated_at": "R378"
   }
  }
 }

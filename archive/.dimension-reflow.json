@@ -59,15 +59,15 @@
  "sources": {
   "ORDER": {
    "source": "archive/governance/growth-ledger.md",
-   "round_heads": 230,
-   "round_nodes": 111,
-   "anchored_items": 475,
-   "edges": 364
+   "round_heads": 267,
+   "round_nodes": 114,
+   "anchored_items": 480,
+   "edges": 366
   },
   "DEPEND": {
    "source": "archive/.criteria-index.json",
    "field": "consumes",
-   "edges": 98
+   "edges": 99
   },
   "RECONCILE": {
    "source": "archive/.mechanism-map.json",
@@ -5351,6 +5351,78 @@
    "source": "growth-ledger"
   },
   {
+   "id": "ROUND:R370",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R370",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:D-252",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R370",
+   "basis": "轮次锚 R370",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "LEDGER:C-331",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R370",
+   "basis": "轮次锚 R370",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R371",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R371",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:C-332",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R371",
+   "basis": "轮次锚 R371",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R372",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R372",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:D-253",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R372",
+   "basis": "轮次锚 R372",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "LEDGER:C-333",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R372",
+   "basis": "轮次锚 R372",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
    "id": "CRIT:check_general_layer",
    "level": "MECHANISM",
    "granularity": "判据",
@@ -6481,6 +6553,24 @@
    "granularity": "被消费载体",
    "dimension": "DEPEND",
    "basis": "contradictions.md",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_growth_loop",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:archive/.growth-loop.json",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "archive/.growth-loop.json",
    "view": "执行",
    "source": "criteria-index#consumes"
   },
@@ -16952,6 +17042,89 @@
    "source": "growth-ledger"
   },
   {
+   "src": "ROUND:R370",
+   "dst": "LEDGER:D-252",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "370",
+    "item": "D-252"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R370",
+   "dst": "LEDGER:C-331",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "370",
+    "item": "C-331"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "LEDGER:D-252",
+   "dst": "LEDGER:C-331",
+   "relation": "ORDER",
+   "evidence": {
+    "round": "370",
+    "pair": [
+     "D-252",
+     "C-331"
+    ]
+   },
+   "granularity_bridge": "同粒度：台账条目→台账条目",
+   "source": "growth-ledger"
+  },
+  {
+   "src": "ROUND:R371",
+   "dst": "LEDGER:C-332",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "371",
+    "item": "C-332"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R372",
+   "dst": "LEDGER:D-253",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "372",
+    "item": "D-253"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R372",
+   "dst": "LEDGER:C-333",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "372",
+    "item": "C-333"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "LEDGER:D-253",
+   "dst": "LEDGER:C-333",
+   "relation": "ORDER",
+   "evidence": {
+    "round": "372",
+    "pair": [
+     "D-253",
+     "C-333"
+    ]
+   },
+   "granularity_bridge": "同粒度：台账条目→台账条目",
+   "source": "growth-ledger"
+  },
+  {
    "src": "REF:references/28",
    "dst": "CRIT:check_general_layer",
    "relation": "DEPEND",
@@ -18030,6 +18203,17 @@
    "source": "criteria-index"
   },
   {
+   "src": "FILE:archive/.growth-loop.json",
+   "dst": "CRIT:check_growth_loop",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "archive/.growth-loop.json",
+    "criterion": "check_growth_loop"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
    "src": "FAMILY:MM-13",
    "dst": "CRIT:check_generated_block",
    "relation": "RECONCILE",
@@ -18266,5 +18450,5 @@
    "anchor_ok": true
   }
  ],
- "src_hash": "6c7092a664665b69"
+ "src_hash": "70f4422e53053585"
 }

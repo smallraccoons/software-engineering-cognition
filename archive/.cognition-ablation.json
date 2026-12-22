@@ -2,16 +2,16 @@
  "schema": 1,
  "role": "derived",
  "why": "认知消融：逐维度开关量承重（可复算，非训练）",
- "n_criteria": 152,
+ "n_criteria": 153,
  "dimensions": {
   "criteria": {
    "kind": "count",
-   "n": 152,
+   "n": 153,
    "note": "判据总数（消融基底）"
   },
   "relation": {
    "drop": {
-    "JUDGE": 71,
+    "JUDGE": 72,
     "CONTAIN": 26,
     "ALIGN": 18,
     "REFER": 17,
@@ -19,17 +19,17 @@
     "CONSERVE": 6
    },
    "share": {
-    "CONTAIN": 0.171,
+    "CONTAIN": 0.17,
     "ALIGN": 0.118,
     "COVER": 0.092,
-    "REFER": 0.112,
-    "JUDGE": 0.467,
+    "REFER": 0.111,
+    "JUDGE": 0.471,
     "CONSERVE": 0.039
    }
   },
   "object": {
    "drop": {
-    "CRITERION": 116,
+    "CRITERION": 117,
     "LEDGER": 16,
     "OBJ": 6,
     "ARTIFACT": 6,
@@ -38,7 +38,7 @@
     "ALLOC": 1
    },
    "share": {
-    "CRITERION": 0.763,
+    "CRITERION": 0.765,
     "LEDGER": 0.105,
     "OBJ": 0.039,
     "CAPACITY": 0.033,
@@ -49,14 +49,14 @@
   },
   "quantum": {
    "drop": {
-    "structure": 75,
+    "structure": 76,
     "coverage": 52,
     "consume": 16,
     "conserve": 9
    },
    "share": {
-    "structure": 0.493,
-    "coverage": 0.342,
+    "structure": 0.497,
+    "coverage": 0.34,
     "consume": 0.105,
     "conserve": 0.059
    }
@@ -105,7 +105,7 @@
     "check_general_layer",
     "check_growth_ledger"
    ],
-   "coverage": 0.809
+   "coverage": 0.81
   }
  },
  "idle": [
@@ -129,7 +129,7 @@
  "top_relation": [
   [
    "JUDGE",
-   71
+   72
   ],
   [
    "CONTAIN",
@@ -151,7 +151,7 @@
  "top_object": [
   [
    "CRITERION",
-   116
+   117
   ],
   [
    "LEDGER",
@@ -170,5 +170,5 @@
    5
   ]
  ],
- "src_hash": "8ddaf260385e259c"
+ "src_hash": "b157ab41f5572161"
 }

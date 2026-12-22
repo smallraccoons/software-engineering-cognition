@@ -2,8 +2,8 @@
  "schema": 1,
  "role": "derived",
  "why": "AST 算子语义签名对账：实现体是否承载声称关系（可复算，不猜分类）",
- "n": 152,
- "n_found": 152,
+ "n": 153,
+ "n_found": 153,
  "n_anomaly": 23,
  "anomaly": [
   {
@@ -92,13 +92,13 @@
    "raw": {
     "call:_budget_observe_only": 1,
     "call:sorted": 1,
-    "call:append": 3,
+    "call:append": 4,
     "call:format": 4,
     "call:glob": 1,
     "call:len": 1,
     "call:read_bytes": 1,
     "for": 1,
-    "ord_cmp": 2,
+    "ord_cmp": 4,
     "len": 1
    },
    "rel_sig": 0,
@@ -240,26 +240,26 @@
    "found": true,
    "file": "cognition_gate.py",
    "sig": {
-    "CONTAIN": 4,
+    "CONTAIN": 5,
     "ALIGN": 0,
     "CONSERVE": 0,
-    "COVER": 4,
+    "COVER": 3,
     "REFER": 0,
     "JUDGE": 1
    },
    "raw": {
     "call:_mod": 1,
     "call:derive": 1,
+    "call:len": 4,
     "call:get": 11,
-    "call:append": 6,
-    "call:join": 5,
-    "call:len": 3,
+    "call:append": 5,
+    "call:join": 3,
     "call:max": 1,
     "call:list": 1,
     "call:items": 1,
-    "for": 3,
+    "for": 2,
     "ord_cmp": 1,
-    "len": 3
+    "len": 4
    },
    "rel_sig": 0,
    "ok": false
@@ -739,13 +739,13 @@
    "raw": {
     "call:_budget_observe_only": 1,
     "call:sorted": 1,
-    "call:append": 3,
+    "call:append": 4,
     "call:format": 4,
     "call:glob": 1,
     "call:len": 1,
     "call:read_bytes": 1,
     "for": 1,
-    "ord_cmp": 2,
+    "ord_cmp": 4,
     "len": 1
    },
    "rel_sig": 0,
@@ -1445,7 +1445,7 @@
     "JUDGE": 1
    },
    "raw": {
-    "call:get": 6,
+    "call:get": 8,
     "call:append": 5,
     "call:insert": 1,
     "call:run": 1,
@@ -2304,13 +2304,14 @@
    "raw": {
     "call:_mod": 1,
     "call:audit": 1,
-    "call:get": 13,
-    "call:append": 3,
+    "call:selftest": 1,
+    "call:append": 5,
+    "call:get": 15,
+    "call:join": 3,
     "call:abs": 1,
-    "call:join": 2,
-    "call:sorted": 1,
-    "eq": 2,
-    "ord_cmp": 1
+    "call:sorted": 2,
+    "ord_cmp": 2,
+    "eq": 2
    },
    "rel_sig": 2,
    "ok": true
@@ -2390,26 +2391,26 @@
    "found": true,
    "file": "cognition_gate.py",
    "sig": {
-    "CONTAIN": 4,
+    "CONTAIN": 5,
     "ALIGN": 0,
     "CONSERVE": 0,
-    "COVER": 4,
+    "COVER": 3,
     "REFER": 0,
     "JUDGE": 1
    },
    "raw": {
     "call:_mod": 1,
     "call:derive": 1,
+    "call:len": 4,
     "call:get": 11,
-    "call:append": 6,
-    "call:join": 5,
-    "call:len": 3,
+    "call:append": 5,
+    "call:join": 3,
     "call:max": 1,
     "call:list": 1,
     "call:items": 1,
-    "for": 3,
+    "for": 2,
     "ord_cmp": 1,
-    "len": 3
+    "len": 4
    },
    "rel_sig": 0,
    "ok": false
@@ -3679,35 +3680,29 @@
    "found": true,
    "file": "cognition_gate.py",
    "sig": {
-    "CONTAIN": 12,
-    "ALIGN": 0,
-    "CONSERVE": 0,
-    "COVER": 3,
+    "CONTAIN": 13,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 0,
     "REFER": 1,
     "JUDGE": 1
    },
    "raw": {
     "call:insert": 1,
     "call:loads": 1,
-    "call:list": 1,
-    "call:range": 2,
-    "call:append": 7,
+    "call:get": 10,
+    "call:append": 5,
     "call:remove": 1,
-    "call:str": 8,
+    "call:str": 6,
     "call:read_text": 1,
-    "call:get": 7,
-    "call:set": 1,
     "call:len": 11,
-    "call:findall": 1,
     "call:resolve": 2,
-    "call:join": 3,
     "call:all": 1,
+    "call:join": 1,
     "call:Path": 3,
-    "call:strip": 2,
-    "call:split": 1,
-    "call:sorted": 1,
-    "for": 2,
-    "ord_cmp": 1,
+    "call:strip": 1,
+    "eq": 1,
+    "none": 1,
     "len": 11
    },
    "rel_sig": 1,
@@ -3800,7 +3795,7 @@
    "found": true,
    "file": "cognition_gate.py",
    "sig": {
-    "CONTAIN": 0,
+    "CONTAIN": 1,
     "ALIGN": 0,
     "CONSERVE": 0,
     "COVER": 0,
@@ -3809,14 +3804,18 @@
    },
    "raw": {
     "call:extend": 3,
+    "call:append": 4,
     "call:insert": 1,
     "call:check": 1,
     "call:selftest": 1,
     "call:remove": 1,
-    "call:append": 3,
-    "call:str": 5,
+    "call:len": 1,
+    "call:str": 6,
+    "call:splitlines": 1,
     "call:resolve": 2,
-    "call:Path": 2
+    "call:read_text": 1,
+    "call:Path": 3,
+    "len": 1
    },
    "rel_sig": 1,
    "ok": true
@@ -4081,37 +4080,25 @@
    "found": true,
    "file": "cognition_gate.py",
    "sig": {
-    "CONTAIN": 8,
+    "CONTAIN": 6,
     "ALIGN": 0,
     "CONSERVE": 0,
-    "COVER": 5,
+    "COVER": 1,
     "REFER": 1,
     "JUDGE": 1
    },
    "raw": {
-    "call:read_text": 2,
-    "call:set": 1,
-    "call:values": 1,
-    "call:append": 5,
-    "call:is_file": 1,
-    "call:int": 1,
-    "call:max": 1,
-    "call:loads": 1,
-    "call:get": 2,
-    "call:search": 3,
-    "call:group": 3,
-    "call:finditer": 1,
-    "call:_swallow_trace": 1,
-    "call:add": 1,
-    "call:bool": 2,
+    "call:insert": 1,
+    "call:round_closure_scan": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 3,
+    "call:get": 1,
+    "call:resolve": 2,
+    "call:len": 5,
     "call:Path": 2,
-    "call:upper": 1,
-    "call:str": 4,
-    "call:len": 7,
-    "call:join": 1,
-    "for": 3,
-    "ord_cmp": 1,
-    "len": 7
+    "for": 1,
+    "len": 5
    },
    "rel_sig": 1,
    "ok": true
@@ -4151,9 +4138,9 @@
    "found": true,
    "file": "cognition_gate.py",
    "sig": {
-    "CONTAIN": 7,
-    "ALIGN": 5,
-    "CONSERVE": 3,
+    "CONTAIN": 5,
+    "ALIGN": 0,
+    "CONSERVE": 0,
     "COVER": 0,
     "REFER": 1,
     "JUDGE": 1
@@ -4161,15 +4148,14 @@
    "raw": {
     "call:insert": 1,
     "call:scan": 1,
-    "call:sum": 2,
+    "call:summarize": 1,
     "call:append": 3,
     "call:str": 2,
     "call:resolve": 1,
-    "call:get": 2,
+    "call:get": 11,
     "call:len": 4,
     "call:join": 1,
     "call:Path": 1,
-    "eq": 2,
     "len": 4
    },
    "rel_sig": 1,
@@ -4228,16 +4214,19 @@
    },
    "raw": {
     "call:isoformat": 1,
-    "call:append": 4,
+    "call:_Counter": 1,
+    "call:append": 6,
     "call:is_file": 1,
     "call:loads": 1,
-    "call:get": 6,
+    "call:get": 21,
     "call:Path": 1,
     "call:read_text": 1,
     "call:today": 1,
-    "call:str": 4,
-    "call:join": 2,
+    "call:str": 6,
+    "call:join": 4,
+    "call:isinstance": 1,
     "call:len": 4,
+    "set_lit": 3,
     "eq": 1,
     "ord_cmp": 1,
     "len": 4
@@ -5012,12 +5001,38 @@
    },
    "rel_sig": 1,
    "ok": true
+  },
+  {
+   "name": "check_growth_loop",
+   "rel": "JUDGE",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:insert": 1,
+    "call:check": 2,
+    "call:extend": 4,
+    "call:remove": 1,
+    "call:str": 7,
+    "call:resolve": 2,
+    "call:validate_ledger": 1,
+    "call:Path": 2
+   },
+   "rel_sig": 1,
+   "ok": true
   }
  ],
  "stats": {
-  "found": 152,
+  "found": 153,
   "anomaly": 23,
-  "total": 152
+  "total": 153
  },
- "src_hash": "8ddaf260385e259c"
+ "src_hash": "b157ab41f5572161"
 }

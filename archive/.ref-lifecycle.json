@@ -1,0 +1,2860 @@
+{
+ "schema": 1,
+ "role": "derived",
+ "why": "R390/R391 reference生命周期：准入登记/使用证据/复审到期/冷存归属/自动再晋升/自动退役(可恢复)；append-only ledger复算",
+ "at": "2026-12-22 09:48:23",
+ "round": "R408",
+ "src_hash": "684a347c109985d6",
+ "bad_lines": [],
+ "summary": {
+  "docs": 98,
+  "registered": 98,
+  "retired_cold": 5,
+  "promoted_blocks": 2,
+  "pending_promotions": 0,
+  "unregistered": 0,
+  "kinds": {
+   "pointer_doc": 34,
+   "round_report": 16,
+   "theory": 48
+  },
+  "warm_bytes": 403209,
+  "cold_files": 193,
+  "cold_bytes": 270831,
+  "orphan_cold": 0,
+  "unaccessed_cold": 193,
+  "access_records": 1,
+  "review_due": 0,
+  "pinned": 1,
+  "promote_requests": 1
+ },
+ "docs": [
+  {
+   "doc": "100-R380预注册停止：P5试点关闭与容量治理闭环修复.md",
+   "bytes": 1009,
+   "kind": "pointer_doc",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "101-R381容量治理闭环：轮次报告可轮转、跨文档重复归因与安全垫落地.md",
+   "bytes": 1020,
+   "kind": "pointer_doc",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "102-R382容量闭环收尾与自证：自动轮转实跑、收据防覆盖与判据防软化.md",
+   "bytes": 1066,
+   "kind": "pointer_doc",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "103-R383到期复盘：P5保持关闭、首次真实MCP只读使用与下一期维护任务.md",
+   "bytes": 1210,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "104-R384运转闭环审视：下一期任务执行、自动轮转超时与缺口入队.md",
+   "bytes": 1161,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "105-R385下一期计划：900s自动轮转验证、耦合观测入列与机制元机制SOP-LOOP辨析.md",
+   "bytes": 1371,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "106-R386真实实践入口与验收闭环SOP.md",
+   "bytes": 3390,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": true,
+   "pinned": true,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "107-R387实践口径对齐、PIL元机制与剩余工作状态机补齐.md",
+   "bytes": 1387,
+   "kind": "pointer_doc",
+   "pointer_mentions": 12,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "108-R388剩余机制补齐：耦合量具纠偏、剩余工作5→4与PIL跨轮复用.md",
+   "bytes": 1209,
+   "kind": "round_report",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "109-R389-reference增长生命周期审视与R389方向复盘.md",
+   "bytes": 1029,
+   "kind": "theory",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "110-R390-reference生命周期闭环SOP与实施深度.md",
+   "bytes": 1366,
+   "kind": "theory",
+   "pointer_mentions": 12,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "111-R391自动化收束：再晋升自动回迁、orphan自动退役与生命周期推广.md",
+   "bytes": 1222,
+   "kind": "theory",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "112-R392母认知：生命周期是认知第一性属性与推广闭环.md",
+   "bytes": 1244,
+   "kind": "theory",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "113-R393跨载体生命周期推广：criteria+docket第二三载体与吸收深度分层.md",
+   "bytes": 923,
+   "kind": "theory",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "114-R394生命周期推广SOP与推广机制辨析：实际复审案例与推广清单.md",
+   "bytes": 909,
+   "kind": "theory",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "115-R395元SOP：好模式自动推广的模式语言、黄金路径与护栏即代码.md",
+   "bytes": 1150,
+   "kind": "theory",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "116-R396模式治理评估：manifest内核、抽象度与潜在需求挖掘.md",
+   "bytes": 1090,
+   "kind": "theory",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "117-R397模式治理成熟度提升：mechanism迁移、breadth0.83与manifest内核关系.md",
+   "bytes": 683,
+   "kind": "theory",
+   "pointer_mentions": 6,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "25-append-only与认知计划机制.md",
+   "bytes": 6267,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "26-联合审查与递归检视协议.md",
+   "bytes": 2492,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-24"
+  },
+  {
+   "doc": "27-矛盾消融四步与归因分类.md",
+   "bytes": 1239,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-24"
+  },
+  {
+   "doc": "28-通用认知律.md",
+   "bytes": 21699,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-13"
+  },
+  {
+   "doc": "29-候选原则生命周期.md",
+   "bytes": 10438,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "30-三条非法反向边软件域.md",
+   "bytes": 1171,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "31-不适用边界与域诊断.md",
+   "bytes": 1708,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "32-实践认知自动提取.md",
+   "bytes": 5147,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-01"
+  },
+  {
+   "doc": "32-已知缺口.md",
+   "bytes": 3728,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-07"
+  },
+  {
+   "doc": "33-定期联合审查协议.md",
+   "bytes": 800,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "34-矛盾消融协议.md",
+   "bytes": 481,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "35-何时使用.md",
+   "bytes": 4938,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-09"
+  },
+  {
+   "doc": "36-容量轮转SOP.md",
+   "bytes": 5488,
+   "kind": "pointer_doc",
+   "pointer_mentions": 2,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "37-同号复合索引与取号消费律.md",
+   "bytes": 4272,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "38-rho5跨项目回归预案.md",
+   "bytes": 5129,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "39-skill深审矩阵与边界.md",
+   "bytes": 3973,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "40-分层隔离与判据分类学.md",
+   "bytes": 5686,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "41-自我守护律与角色塌缩检测.md",
+   "bytes": 9474,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-28"
+  },
+  {
+   "doc": "42-认知台账三轨合一.md",
+   "bytes": 9647,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-01"
+  },
+  {
+   "doc": "43-证据级分层与引用级约定.md",
+   "bytes": 7797,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "44-SKILL载荷下沉存档.md",
+   "bytes": 32194,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-16"
+  },
+  {
+   "doc": "45-最小问题基J与六套定义投影表.md",
+   "bytes": 11505,
+   "kind": "pointer_doc",
+   "pointer_mentions": 20,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "46-判据归属三态与分发对账.md",
+   "bytes": 7422,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-07"
+  },
+  {
+   "doc": "47-引擎与状态分离·三作用域·来源适配.md",
+   "bytes": 617,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "48-target审计与判据作用域.md",
+   "bytes": 560,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "49-交付形态·可移植性与分发包.md",
+   "bytes": 584,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "50-方法论注册表.md",
+   "bytes": 5947,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "52-方法论loop与写作逻辑链.md",
+   "bytes": 5684,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "53-协作层设计.md",
+   "bytes": 9699,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "54-三缺口机制修复.md",
+   "bytes": 8326,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "55-旧资产迁移与归档.md",
+   "bytes": 6194,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "56-缺陷反查.md",
+   "bytes": 8803,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-08"
+  },
+  {
+   "doc": "57-集合量与基数·读数守卫.md",
+   "bytes": 17891,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-09"
+  },
+  {
+   "doc": "58-算子归纳与业界同构吸收.md",
+   "bytes": 15677,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-19"
+  },
+  {
+   "doc": "59-认知生长纲领与路线.md",
+   "bytes": 5468,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-16"
+  },
+  {
+   "doc": "60-多轮认知消融与联合审计制度化.md",
+   "bytes": 4453,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "61-认知前置审计：全射程检索与指令辩证执行制度化.md",
+   "bytes": 5766,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "62-主动认知闭环：执行回流与元机制主动挖掘.md",
+   "bytes": 4116,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "63-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md",
+   "bytes": 5695,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-19"
+  },
+  {
+   "doc": "64-量纲缺口处置SOP与元SOP.md",
+   "bytes": 4448,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "65-复发错误分析SOP与保障元机制.md",
+   "bytes": 3859,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "66-新认知传递闭环与站在巨人肩膀.md",
+   "bytes": 8387,
+   "kind": "pointer_doc",
+   "pointer_mentions": 2,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "67-性能量纲与母规则复发守卫.md",
+   "bytes": 4214,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "68-吸收深度分级与审计.md",
+   "bytes": 3550,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "69-决策收束人只核查不决策.md",
+   "bytes": 3065,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "70-深度吸收推进机制与可回滚试错.md",
+   "bytes": 4616,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "71-知行合一对账：声明与执行的双向校验.md",
+   "bytes": 6181,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "72-横跨母题挖掘：跃迁节点寻找.md",
+   "bytes": 3993,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-18"
+  },
+  {
+   "doc": "73-名词总表-交流基础.md",
+   "bytes": 12298,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-19"
+  },
+  {
+   "doc": "74-调度与成本SOP.md",
+   "bytes": 5919,
+   "kind": "pointer_doc",
+   "pointer_mentions": 12,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "75-认知网络骨干与语义梳理.md",
+   "bytes": 7123,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-19"
+  },
+  {
+   "doc": "76-四层图与语义债第一性治理.md",
+   "bytes": 9026,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "77-认知插件设计缺陷补齐与R358收口.md",
+   "bytes": 6710,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "78-R359深度清偿记录.md",
+   "bytes": 838,
+   "kind": "pointer_doc",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "79-R360机制闭环与量纲纠偏.md",
+   "bytes": 1371,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "80-R361实测收据与闭环补强.md",
+   "bytes": 740,
+   "kind": "pointer_doc",
+   "pointer_mentions": 6,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "81-R362剩余欠账清偿与多智能体审计.md",
+   "bytes": 891,
+   "kind": "pointer_doc",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "82-R363执行收据冷热分层与archive净增产生层修复.md",
+   "bytes": 961,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "83-R364WARN第一性消融.md",
+   "bytes": 1558,
+   "kind": "pointer_doc",
+   "pointer_mentions": 12,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "84-认知闭环与机制协调元认知审计.md",
+   "bytes": 6473,
+   "kind": "round_report",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "85-R366元认知消费者闭环与L4语义反馈图.md",
+   "bytes": 1056,
+   "kind": "pointer_doc",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "86-R367闭环复用实测与协调审计后续.md",
+   "bytes": 623,
+   "kind": "pointer_doc",
+   "pointer_mentions": 6,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "87-R368复用SOP补强与v0.1.13新版本发布评估.md",
+   "bytes": 530,
+   "kind": "pointer_doc",
+   "pointer_mentions": 4,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "88-R369-v0.2.0发布回执.md",
+   "bytes": 616,
+   "kind": "pointer_doc",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "89-R370观测与归因WARN收束.md",
+   "bytes": 1297,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "90-R371策略A落地与自动成长飞轮设计.md",
+   "bytes": 857,
+   "kind": "pointer_doc",
+   "pointer_mentions": 6,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "91-R372推荐处置落地与阈值证据表.md",
+   "bytes": 1423,
+   "kind": "pointer_doc",
+   "pointer_mentions": 12,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "92-R373认知框架发展方向与编排机制设计建议.md",
+   "bytes": 2061,
+   "kind": "pointer_doc",
+   "pointer_mentions": 18,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "93-R373-P5试点落地：方向、判断案卷、总情简报与注意力编排.md",
+   "bytes": 1252,
+   "kind": "pointer_doc",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "94-R374-P5试点补强：入口可达与注意力分桶校准.md",
+   "bytes": 1215,
+   "kind": "pointer_doc",
+   "pointer_mentions": 6,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "95-R375-P5全力补全：自动判域、实测遥测、校准扩展与自动刷新.md",
+   "bytes": 1421,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "96-R376框架审视与插件设计模式.md",
+   "bytes": 1201,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "97-R376严重缺陷修复与收束台账.md",
+   "bytes": 815,
+   "kind": "pointer_doc",
+   "pointer_mentions": 8,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "98-R377到期复盘：PD-005未获真实使用、J-001复盘与转真实任务优先.md",
+   "bytes": 623,
+   "kind": "pointer_doc",
+   "pointer_mentions": 10,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-20"
+  },
+  {
+   "doc": "99-R379六项审计第一性核查：机制层修复台账.md",
+   "bytes": 306,
+   "kind": "pointer_doc",
+   "pointer_mentions": 2,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-21"
+  },
+  {
+   "doc": "audit-log.md",
+   "bytes": 214,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  },
+  {
+   "doc": "cases.md",
+   "bytes": 209,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-07"
+  },
+  {
+   "doc": "contradictions.md",
+   "bytes": 219,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-07"
+  },
+  {
+   "doc": "growth-ledger.md",
+   "bytes": 218,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-07"
+  },
+  {
+   "doc": "joint-reviews.md",
+   "bytes": 218,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R407",
+   "last_reviewed": "R408",
+   "last_verdict": "keep",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-11-25"
+  }
+ ],
+ "cold": [
+  {
+   "cold": "cold/100-R380-R380到期复盘-真实使用仍为0-停.md",
+   "bytes": 1275,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/100-R380-R380机制修复.md",
+   "bytes": 1202,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/100-R380-为什么容量问题反复复发.md",
+   "bytes": 1323,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/100-R380-自证与状态.md",
+   "bytes": 483,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/101-R381-R381-实跑结果.md",
+   "bytes": 987,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/101-R381-元机制闭环现状.md",
+   "bytes": 822,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/101-R381-根因补齐-轮次报告出口.md",
+   "bytes": 811,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/101-R381-跨文档重复归因.md",
+   "bytes": 633,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/102-R382-R382-实跑证据.md",
+   "bytes": 1327,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/102-R382-新机制必须带自证-防-为通过而改软判.md",
+   "bytes": 613,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/102-R382-自动轮转实跑暴露并修掉的三个闭环断点.md",
+   "bytes": 1287,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/102-R382-补最后一个轮转边界-报告99.md",
+   "bytes": 269,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/103-R383-R383实跑-自动轮转报告101-闭.md",
+   "bytes": 852,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/103-R383-下一期任务事项-M1-M3.md",
+   "bytes": 692,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/103-R383-复盘触发与证据.md",
+   "bytes": 688,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/103-R383-状态与边界.md",
+   "bytes": 353,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/103-R383-裁定-P5保持关闭-不重开扩产-继续.md",
+   "bytes": 774,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/104-R384-下一期任务-M2-M3-实况.md",
+   "bytes": 593,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/104-R384-下一期建议任务.md",
+   "bytes": 648,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/104-R384-本轮实跑暴露并修掉的两个真断点.md",
+   "bytes": 1532,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/104-R384-自证与边界.md",
+   "bytes": 529,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/104-R384-运转闭环审视-8条回路状态与缺口.md",
+   "bytes": 2750,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/105-R385-N1-900s超时下自动轮转完整提交.md",
+   "bytes": 1056,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/105-R385-N2-从remaining_work.md",
+   "bytes": 1288,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/105-R385-下一期推进建议.md",
+   "bytes": 921,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/105-R385-机制-vs-元机制-定义与完备性判定.md",
+   "bytes": 3733,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/105-R385-终态摘要.md",
+   "bytes": 493,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/106-R386-PIL台账登记任务.md",
+   "bytes": 1076,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/106-R386-完备度与未竟.md",
+   "bytes": 1149,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/106-R386-操作-SOP.md",
+   "bytes": 1897,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/106-R386-机制落地.md",
+   "bytes": 1786,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/106-R387-终态与验证.md",
+   "bytes": 515,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/107-R387-R387其他实跑与终态.md",
+   "bytes": 1085,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/107-R387-下一期任务执行.md",
+   "bytes": 728,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/107-R387-剩余工作机制补齐.md",
+   "bytes": 991,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/107-R387-口径对齐-开始登记-不是-开始实践.md",
+   "bytes": 1222,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/107-R387-机制-元机制-SOP-LOOP-更新.md",
+   "bytes": 956,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/107-R387-机制-元机制-SOP-补齐.md",
+   "bytes": 859,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/108-R388-PIL-project-字段与跨轮复.md",
+   "bytes": 921,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/108-R388-R388实跑与终态.md",
+   "bytes": 942,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/108-R388-元机制自纠-耦合-4组循环-是量具误.md",
+   "bytes": 1253,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/108-R388-本轮机制-元机制-SOP-LOOP更.md",
+   "bytes": 835,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/108-R389-未竟与下一期.md",
+   "bytes": 562,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/109-R389-R389执行与终态.md",
+   "bytes": 867,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/109-R389-R389方向复盘.md",
+   "bytes": 1238,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/109-R389-本轮实际补的一小段-use-证据传感.md",
+   "bytes": 641,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/109-R389-结论-不完整-是-半生命周期-容量闭.md",
+   "bytes": 2848,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/110-R390-R390-落地的机制.md",
+   "bytes": 1685,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/110-R390-SOP.md",
+   "bytes": 1425,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/110-R390-元机制-gate-接线.md",
+   "bytes": 689,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/110-R390-状态.md",
+   "bytes": 592,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/110-R390-生命周期模型.md",
+   "bytes": 492,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/110-R390-落实深度.md",
+   "bytes": 1341,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/111-R391-生命周期推广-reference-全.md",
+   "bytes": 1871,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/111-R391-自动化收束-再晋升不再人工搬.md",
+   "bytes": 1031,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/111-R391-退役-GC自动化-orphan-自动.md",
+   "bytes": 773,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/111-R392-下一期与终态.md",
+   "bytes": 897,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/112-R391-机制生命周期闭环-修复-再晋升-vs.md",
+   "bytes": 903,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/112-R392-R392执行与终态.md",
+   "bytes": 939,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/112-R392-全面推进生命周期推广-广度-深度现状.md",
+   "bytes": 1522,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/112-R392-母认知-生命周期不是-referen.md",
+   "bytes": 1257,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/113-R393-下一期.md",
+   "bytes": 351,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/113-R393-吸收深度辨析.md",
+   "bytes": 1083,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/113-R393-本轮落地-通用事件协议推广到-cri.md",
+   "bytes": 1235,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/113-R393-状态.md",
+   "bytes": 463,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/114-R394-SOP-推广机制.md",
+   "bytes": 1045,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/114-R394-下一期-终态.md",
+   "bytes": 636,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/114-R394-生命周期推广现状.md",
+   "bytes": 1688,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/114-R394-还有哪些需要推广.md",
+   "bytes": 1229,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/115-R395-R395-剩余项推进与诚实状态.md",
+   "bytes": 791,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/115-R395-专业名词.md",
+   "bytes": 1493,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/115-R395-抽象-SOP-机制-模式治理内核.md",
+   "bytes": 1997,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/115-R395-还有哪些需要推广.md",
+   "bytes": 859,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/116-R396-剩余项与状态.md",
+   "bytes": 553,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/116-R396-当前认知插件抽象度与-交流检索.md",
+   "bytes": 2008,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/116-R396-模式治理内核落地.md",
+   "bytes": 1244,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/116-R396-模式治理评估怎么说.md",
+   "bytes": 920,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/117-R397-manifest-内核与模式治理成熟.md",
+   "bytes": 1497,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/117-R397-R397-成熟度推进.md",
+   "bytes": 1142,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/117-R397-状态.md",
+   "bytes": 519,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/36-R156-容量自动处置-三量纲常驻控制器.md",
+   "bytes": 4059,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R151-R151-实测回填-完备性四问与-μ.md",
+   "bytes": 6377,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R151-三空间-四元组-完备性的完整形态.md",
+   "bytes": 3800,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R151-缺陷同型-闭环完备性-完备性的合法声.md",
+   "bytes": 4840,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R152-载体律与-该不该建-的判定.md",
+   "bytes": 4080,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R153-射程自检-ν-形式化与收敛层.md",
+   "bytes": 6292,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R154-实例与机制的边界-轨迹与宿主耦合.md",
+   "bytes": 1398,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R155-决策参照物-向内坍缩-算子载体.md",
+   "bytes": 1155,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R156-CAP-SUB-减法档与跨域检索.md",
+   "bytes": 2731,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R158-触发边-五张脸一张母题.md",
+   "bytes": 1215,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/45-R159-裁定写进了没有入口的表.md",
+   "bytes": 1739,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/57-R178-七之二-读数不得进入判据的键.md",
+   "bytes": 959,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/57-R178-三态分离-None-不是-没有出口.md",
+   "bytes": 1644,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/57-R178-恒真判据-存量不得进退出码.md",
+   "bytes": 798,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/57-R179-缺的不是数据-是连接.md",
+   "bytes": 1708,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/57-R179-裁定没有载体-就会每轮重问.md",
+   "bytes": 1786,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/66-R321-缺口-本仓-R321-前的传递是碎片.md",
+   "bytes": 504,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/74-R356-R356-编排优化实测.md",
+   "bytes": 1160,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/74-R357-R357-机制-元机制补充.md",
+   "bytes": 1411,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/74-R357-R357-语义治理-SOP.md",
+   "bytes": 1390,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/74-R358-R358-设计原则补丁.md",
+   "bytes": 1436,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/74-R365-R365-闭环-LOOP-机制协调元.md",
+   "bytes": 1407,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/74-R368-R368-复用规程.md",
+   "bytes": 642,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/78-R359-R359-原则补记.md",
+   "bytes": 475,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/78-R359-仍未清偿.md",
+   "bytes": 882,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/78-R359-已真清偿.md",
+   "bytes": 3135,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/78-R360-R360-勘误与闭环状态.md",
+   "bytes": 799,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/79-R360-R360-仍未清偿.md",
+   "bytes": 592,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/79-R360-已闭环.md",
+   "bytes": 2332,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/79-R360-收口再发现-飞轮指针刷新器不在动作链.md",
+   "bytes": 765,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/79-R360-收口时新发现并修复-派生视图互踩环.md",
+   "bytes": 1079,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/79-R360-量纲纠偏-CO_CARRIED-与.md",
+   "bytes": 1321,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/80-R359-R359-R360-闭环回顾与仍欠.md",
+   "bytes": 973,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/80-R361-cProfile-实测-receip.md",
+   "bytes": 1974,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/80-R361-收口补强-外围动作扩展模块.md",
+   "bytes": 499,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/81-R362-10-条散乱备份-移入受管回滚库.md",
+   "bytes": 1311,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/81-R362-r217-dist-回退快照同步-做.md",
+   "bytes": 599,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/81-R362-仍未清偿与多智能体.md",
+   "bytes": 387,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/81-R362-持久-infra-第二检索面-scr.md",
+   "bytes": 1230,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/82-R363-修复.md",
+   "bytes": 1424,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/82-R363-实测补正-total_receipt.md",
+   "bytes": 754,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/82-R363-第一性根因.md",
+   "bytes": 687,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/82-R363-边界与仍未清偿.md",
+   "bytes": 579,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/82-R363-首轮实跑读数.md",
+   "bytes": 1002,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/83-R364-WO-未声明角色-5-源-登记角色与.md",
+   "bytes": 980,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/83-R364-仍未消融.md",
+   "bytes": 458,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/83-R364-实例泄漏-H2-两处-去掉作者机器绝.md",
+   "bytes": 548,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/83-R364-文档断言式读数未回源-3-处-补历史.md",
+   "bytes": 424,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/83-R364-规模红线-budget_govern.md",
+   "bytes": 397,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/83-R364-静默吞异常-main-L6929-白.md",
+   "bytes": 278,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/85-R366-L3-7条-hungry-元认知逐条.md",
+   "bytes": 1628,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/85-R366-L4-语义反馈图从-文字引用-变-t.md",
+   "bytes": 1303,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/85-R366-其它建议项状态.md",
+   "bytes": 330,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/85-R366-收口再抓一个同类自指环-multir.md",
+   "bytes": 704,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/86-R367-L1-复用-从结构代理到显式引用读数.md",
+   "bytes": 1509,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/86-R367-仍挂账.md",
+   "bytes": 318,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/86-R367-闭环栈当前状态.md",
+   "bytes": 607,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/87-R367-挂账推进-把-R367-复用缺口写进.md",
+   "bytes": 973,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/87-R368-新版本发布评估.md",
+   "bytes": 3208,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/88-R369-npm-发布与在线回读.md",
+   "bytes": 1252,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/88-R369-发布卫生与溯源.md",
+   "bytes": 675,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/88-R369-版本与构建.md",
+   "bytes": 738,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/88-R369-边界.md",
+   "bytes": 308,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/89-R370-ML-跨格族多数不同-3-条-从告警.md",
+   "bytes": 529,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/89-R370-MM-无真值-case-的-MM-1.md",
+   "bytes": 488,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/89-R370-归因类成员级无守卫-3条-类目守卫继.md",
+   "bytes": 742,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/89-R370-待用户-需实证的项.md",
+   "bytes": 358,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/89-R370-我自己的抽离回归-check_lay.md",
+   "bytes": 356,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/90-R371-用户批准推荐A-R4-三条纯谓词改.md",
+   "bytes": 636,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/90-R371-自动成长飞轮目标设计.md",
+   "bytes": 1525,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/90-R371-阈值依据-用户待办未在本轮全批处理.md",
+   "bytes": 291,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/91-R372-B-类根因校准与残余.md",
+   "bytes": 1351,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/91-R372-主动成长飞轮代码化.md",
+   "bytes": 1575,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/91-R372-用户待办-11-条逐条分流.md",
+   "bytes": 2313,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/91-R372-终验记录.md",
+   "bytes": 2005,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/91-R372-结论先行.md",
+   "bytes": 3960,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/91-R372-阈值-41-条逐项证据表.md",
+   "bytes": 11653,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/92-R373-一句话总结.md",
+   "bytes": 386,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/92-R373-世界知识提供的镜片.md",
+   "bytes": 6927,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/92-R373-侧重点-一个主攻-两个支撑-一个守成.md",
+   "bytes": 1911,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/92-R373-发展方向-P5-判断与编排段.md",
+   "bytes": 1397,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/92-R373-实施路线-先验证判断层-再把它代码化.md",
+   "bytes": 2455,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/92-R373-成长记录说明了什么.md",
+   "bytes": 2997,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/92-R373-核心判断.md",
+   "bytes": 1457,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/92-R373-设计补全.md",
+   "bytes": 13517,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/92-R373-边界与反模式.md",
+   "bytes": 1089,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/93-R373-已落地的五件事.md",
+   "bytes": 2165,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/93-R373-注意力编排实际用了什么.md",
+   "bytes": 1608,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/93-R373-真实试点档案.md",
+   "bytes": 1268,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/93-R373-验证与边界.md",
+   "bytes": 1151,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/94-R374-剩余项-哪些现在能推进-哪些必须等现.md",
+   "bytes": 1787,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/94-R374-校验.md",
+   "bytes": 532,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/94-R374-根据试点实际暴露问题做的校准.md",
+   "bytes": 2479,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/95-R375-DSH-逐轮真实注意力遥测.md",
+   "bytes": 809,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/95-R375-execute-all-自动刷新链.md",
+   "bytes": 418,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/95-R375-校准扩展-概率-区间-定性分列.md",
+   "bytes": 517,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/95-R375-粗账与边界.md",
+   "bytes": 525,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/95-R375-自动判域-模式路由-v1.md",
+   "bytes": 649,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/96-R376-世界知识镜片.md",
+   "bytes": 990,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/96-R376-到及格线的优先级.md",
+   "bytes": 876,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/96-R376-总体裁定.md",
+   "bytes": 1875,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/96-R376-方向纠偏与收束.md",
+   "bytes": 1227,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/96-R376-设计模式对照.md",
+   "bytes": 1441,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/97-R376-代码审计发现-修复.md",
+   "bytes": 3576,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/97-R376-无法确认-挂起项-收束.md",
+   "bytes": 2268,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/97-R376-简报与方向口径修复.md",
+   "bytes": 916,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/97-R376-自证与终验.md",
+   "bytes": 1314,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/98-R377-J-001复盘.md",
+   "bytes": 637,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/98-R377-到期与PD-005.md",
+   "bytes": 659,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/98-R377-方向续签.md",
+   "bytes": 422,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/98-R377-边界.md",
+   "bytes": 305,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/98-R377-遥测.md",
+   "bytes": 382,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/99-R379-R379-六项核查与机制层修复.md",
+   "bytes": 1674,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  }
+ ],
+ "orphans": [],
+ "pending_promote": [],
+ "review_due": [],
+ "unregistered": []
+}

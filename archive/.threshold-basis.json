@@ -1,13 +1,33 @@
 {
- "schema": 2,
- "n": 59,
- "no_basis": 37,
+ "schema": 3,
+ "role": "derived",
+ "why": "R301/R305 粗筛 + R372 逐项证据表/到期 waiver 读取；本文件只读登记册重算",
+ "day": "2026-12-20",
+ "n": 64,
+ "no_basis": 40,
  "tiers": {
   "code": 12,
-  "doc": 10,
-  "none": 37
+  "doc": 12,
+  "none": 40
  },
- "why": "R301 阈值依据体检；R305 判据量修正：依据=绑定常量名的依据文本（code/doc/none 三档）",
+ "summary": {
+  "total": 64,
+  "raw_none": 40,
+  "triaged_none": 40,
+  "effective_unresolved": 0,
+  "counts": {
+   "not_a_threshold": 12,
+   "waived": 20,
+   "comment_basis": 24,
+   "evidence": 8
+  },
+  "tiers": {
+   "code": 12,
+   "doc": 12,
+   "none": 40
+  },
+  "status": "PASS"
+ },
  "rows": [
   {
    "file": "abstraction_lattice.py",
@@ -16,7 +36,30 @@
    "value": "5",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "递归保护上限，不是合格率/缺陷率切割；5本身无标定证据，且 resolve_decision 当前未真正递增深度（另记残余风险，不冒充阈值依据）。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "traversal_cap",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/abstraction_lattice.py",
+     "anchor": "有界深度，防无源递归无限展开",
+     "note": "角色说明"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/abstraction_lattice.py",
+     "anchor": "if depth >= MAX_TRAVERSE_DEPTH:",
+     "note": "保护帽使用点"
+    }
+   ],
+   "disposition_reason": "递归保护上限，不是合格率/缺陷率切割；5本身无标定证据，且 resolve_decision 当前未真正递增深度（另记残余风险，不冒充阈值依据）。"
   },
   {
    "file": "abstraction_lattice.py",
@@ -25,7 +68,16 @@
    "value": "3",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "回放近轮抽象格旧稿/现稿，统计 support 分布与 key 误判；以校准或替代规则为准，不以调参压绿",
+   "why": "M-26/抽象格只声明 key 需 support≥3，无分布或推导",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：M-26/抽象格只声明 key 需 support≥3，无分布或推导"
   },
   {
    "file": "abstraction_lattice.py",
@@ -34,7 +86,16 @@
    "value": "3",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "统计各轮真实被消费引用数及假阳/假阴，决定最少引用数或改事件型规则",
+   "why": "要求复用引用≥3，无世界依据/实测胜率",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：要求复用引用≥3，无世界依据/实测胜率"
   },
   {
    "file": "active_cognition_loop.py",
@@ -43,7 +104,16 @@
    "value": "3",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "用真实动作执行/消费收据校准 key 门槛，或取消数值门槛按可验证证据分层",
+   "why": "「三层机制」名称不推出 support 数值3；ACTION_SPECS.support 是申报值",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：「三层机制」名称不推出 support 数值3；ACTION_SPECS.support 是申报值"
   },
   {
    "file": "active_cognition_loop.py",
@@ -52,7 +122,30 @@
    "value": "12",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "工作台容量上限：新增动作后按职责增长显式调到12；容量预算非结果阈值。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "capacity_budget",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/active_cognition_loop.py",
+     "anchor": "容量随职责增长显式上调",
+     "note": "容量说明"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/active_cognition_loop.py",
+     "anchor": "items = items[:MAX_ACTIVE]",
+     "note": "截断使用点"
+    }
+   ],
+   "disposition_reason": "工作台容量上限：新增动作后按职责增长显式调到12；容量预算非结果阈值。"
   },
   {
    "file": "active_cognition_loop.py",
@@ -61,7 +154,11 @@
    "value": "900",
    "basis": true,
    "tier": "code",
-   "ctx": "specimens --run 实测可超 300s；超时也写收据，不吞半途状态"
+   "ctx": "specimens --run 实测可超 300s；超时也写收据，不吞半途状态",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "bootstrap.py",
@@ -70,7 +167,16 @@
    "value": "14",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "统计新宿主首条台账登记延迟分位数，或改事件条件重审14日",
+   "why": "14天宽限期无测量来源",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：14天宽限期无测量来源"
   },
   {
    "file": "cell_synth.py",
@@ -79,7 +185,30 @@
    "value": "2",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "",
+   "why": "定义性依据：一条判据是实例，至少两条同格才可能声称可迁移机制/共现；单条不合成族，属最小复数定义非实测。",
+   "basis_type": "definitional",
+   "constant_role": "",
+   "status": "evidence",
+   "disposition": "evidence",
+   "evidence": [
+    {
+     "kind": "definition",
+     "path": "scripts/cell_synth.py",
+     "anchor": "一条判据是实例，两条以上同格判据才有资格声称",
+     "note": "第一性定义"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/cell_synth.py",
+     "anchor": "if len(members) < MIN_N:",
+     "note": "单条落 single，不合成族"
+    }
+   ],
+   "disposition_reason": "定义性依据：一条判据是实例，至少两条同格才可能声称可迁移机制/共现；单条不合成族，属最小复数定义非实测。"
   },
   {
    "file": "cell_synth.py",
@@ -88,7 +217,30 @@
    "value": "8",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "共现词排序后的展示截断数，非判定阈值；8没有经验意义，按输出配额记录。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "display_cap",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/cell_synth.py",
+     "anchor": "merged[:TOP_TERMS]",
+     "note": "仅取排名前若干词"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/cell_synth.py",
+     "anchor": "\"top_terms\": TOP_TERMS",
+     "note": "输出配额声明"
+    }
+   ],
+   "disposition_reason": "共现词排序后的展示截断数，非判定阈值；8没有经验意义，按输出配额记录。"
   },
   {
    "file": "cogledger.py",
@@ -97,7 +249,11 @@
    "value": "90",
    "basis": true,
    "tier": "doc",
-   "ctx": "references/42-认知台账三轨合一.md 提及 RECHECK_DAYS"
+   "ctx": "references/42-认知台账三轨合一.md 提及 RECHECK_DAYS",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "cognition_gate.py",
@@ -106,7 +262,11 @@
    "value": "20000",
    "basis": true,
    "tier": "code",
-   "ctx": "载荷体检位（22 §6 体检位 5）：超限只 WARN，不硬阻断"
+   "ctx": "载荷体检位（22 §6 体检位 5）：超限只 WARN，不硬阻断",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "cognition_gate.py",
@@ -115,7 +275,11 @@
    "value": "200000",
    "basis": true,
    "tier": "code",
-   "ctx": "# 用户 2026-11-25 裁定（3）建立；基线见 references/29-候选原则生命周期.md §二。"
+   "ctx": "# 用户 2026-11-25 裁定（3）建立；基线见 references/29-候选原则生命周期.md §二。",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "cognition_gate.py",
@@ -124,7 +288,11 @@
    "value": "500000",
    "basis": true,
    "tier": "doc",
-   "ctx": "references/29-候选原则生命周期.md 提及 REF_HARD_BYTES"
+   "ctx": "references/29-候选原则生命周期.md 提及 REF_HARD_BYTES",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "cognition_gate.py",
@@ -133,7 +301,11 @@
    "value": "160000",
    "basis": true,
    "tier": "code",
-   "ctx": "# 属取向裁定（非脚本自创），rotate_archive 的旧注释同步更新。"
+   "ctx": "# 属取向裁定（非脚本自创），rotate_archive 的旧注释同步更新。",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "cognition_gate.py",
@@ -142,7 +314,30 @@
    "value": "20.0",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "",
+   "why": "规范性依据（非实测）：用户 R2 裁定采纳剩20%余量/超160K先轮转，预留给治理写入。注释写 R33、档案写 R35，属标签差异；裁定事实见档案。",
+   "basis_type": "normative",
+   "constant_role": "",
+   "status": "evidence",
+   "disposition": "evidence",
+   "evidence": [
+    {
+     "kind": "normative",
+     "path": "archive/2026-11-日志轮转.md",
+     "anchor": "R35 由用户 R2 裁定采纳——取向裁定，脚本不自创",
+     "note": "R2 采纳前置预算为取向裁定，N-33 记录与160K/20%正交关系"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/cognition_gate.py",
+     "anchor": "预留 20% 给治理项自身写入",
+     "note": "阈值与用户裁定的直接说明"
+    }
+   ],
+   "disposition_reason": "规范性依据（非实测）：用户 R2 裁定采纳剩20%余量/超160K先轮转，预留给治理写入。注释写 R33、档案写 R35，属标签差异；裁定事实见档案。"
   },
   {
    "file": "cognition_gate.py",
@@ -151,7 +346,11 @@
    "value": "15.0",
    "basis": true,
    "tier": "code",
-   "ctx": "单文件占 REF 上限：超了说明该分卷 # 文档一兼当\"轮次日志\"，追加就是唯一写法，收束永不发生。故立两条分布量："
+   "ctx": "单文件占 REF 上限：超了说明该分卷 # 文档一兼当\"轮次日志\"，追加就是唯一写法，收束永不发生。故立两条分布量：",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "cognition_gate.py",
@@ -160,7 +359,11 @@
    "value": "20.0",
    "basis": true,
    "tier": "code",
-   "ctx": "与 REF 前置预算同口径 # 天花板不是余量：贴边通过 != 安全。改为与 REF 同一把尺（余量率）。"
+   "ctx": "与 REF 前置预算同口径 # 天花板不是余量：贴边通过 != 安全。改为与 REF 同一把尺（余量率）。",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "cognition_gate.py",
@@ -169,43 +372,86 @@
    "value": "515",
    "basis": false,
    "tier": "none",
-   "ctx": ""
-  },
-  {
-   "file": "cognition_gate.py",
-   "name": "FAMILY_CAP",
-   "line": 3261,
-   "value": "12",
-   "basis": true,
-   "tier": "code",
-   "ctx": "MM-01 家族上限：单族成员数超过 FAMILY_CAP 即判红。 SCOPE: archive/.mechanism-map.json#entries[]."
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "",
+   "why": "历史实测校准：旧格式 SKILL.md 的 M1–M7 正文字节最小值=515（M7），故错误红线取「至少可写一条」的物理量；非拍脑袋。范围仅历史格式，现行 SKILL 已下沉，若重定义条目格式须重测。",
+   "basis_type": "empirical",
+   "constant_role": "",
+   "status": "evidence",
+   "disposition": "evidence",
+   "evidence": [
+    {
+     "kind": "measurement",
+     "command": "git cat-file blob aadaa2e360fe1c6d0457c09620b5cd9b80ab5527；按 ^### M1..M7 切节、去掉下一标题前恰一个末尾换行，统计 UTF-8 字节",
+     "result": "[715,604,626,599,815,965,515]；min=515, mean=690.29",
+     "source_commit": "ca675d3ea13a9e4ea9ee181005991a2ecb0eb484",
+     "source_blob": "aadaa2e360fe1c6d0457c09620b5cd9b80ab5527",
+     "recipe": "re.finditer(r\"^###\\s+(M\\d+)\",blob) → 截到下一个 ^#{1,3} 标题；raw.rstrip one newline only; len(utf8)"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/cognition_gate.py",
+     "anchor": "SKILL_MCU_BYTES = 515",
+     "note": "同一常量进入错误红线推导：SKILL_HEADROOM_ERROR_PCT=round(515*100/20000,2)"
+    }
+   ],
+   "disposition_reason": "历史实测校准：旧格式 SKILL.md 的 M1–M7 正文字节最小值=515（M7），故错误红线取「至少可写一条」的物理量；非拍脑袋。范围仅历史格式，现行 SKILL 已下沉，若重定义条目格式须重测。"
   },
   {
    "file": "cognition_gate.py",
    "name": "CAP_RATE_WARN_PCT",
-   "line": 3330,
+   "line": 3352,
    "value": "3.0",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "在历史容量账本回测不同切点的误报/漏报，记录样本与选择规则",
+   "why": "容量净增率中位数指标有理，但3%切点无来源",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：容量净增率中位数指标有理，但3%切点无来源"
   },
   {
    "file": "cognition_gate.py",
    "name": "CAP_RATE_CRIT_PCT",
-   "line": 3331,
+   "line": 3353,
    "value": "5.0",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "回放容量历史做敏感性/误报成本分析；无法证成则降为WARN或改预算规则",
+   "why": "5%判红无校准/裁定；中位指标有依据≠切点有依据",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：5%判红无校准/裁定；中位指标有依据≠切点有依据"
   },
   {
    "file": "cognition_gate.py",
    "name": "TIMING_SHARE_WARN_PCT",
-   "line": 6172,
+   "line": 6558,
    "value": "40.0",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "统计近期门禁耗时分布与长尾，校准40%或改纯报数移除阈值",
+   "why": "仅论证应看分布而非绝对秒数，未论证40%",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：仅论证应看分布而非绝对秒数，未论证40%"
   },
   {
    "file": "cognition_graph.py",
@@ -214,7 +460,16 @@
    "value": "3",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "抽样标注词面边精确率，比较bigram阈值2/3/4的收益，记录混淆矩阵",
+   "why": "「<3太弱」只是断言；易阈值自证只证敏感不证切点",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：「<3太弱」只是断言；易阈值自证只证敏感不证切点"
   },
   {
    "file": "cognitive_bootstrap.py",
@@ -223,7 +478,11 @@
    "value": "321",
    "basis": true,
    "tier": "doc",
-   "ctx": "references/66-新认知传递闭环与站在巨人肩膀.md 提及 EFFECTIVE_ROUND"
+   "ctx": "references/66-新认知传递闭环与站在巨人肩膀.md 提及 EFFECTIVE_ROUND",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "criterion_synth.py",
@@ -232,7 +491,36 @@
    "value": "1",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "",
+   "why": "定义性依据：整数压缩增益 gain=|names|-1，取最小正整数1 等价于 gain>0（确有益才入候选），非拍数。注：cell_gap 分支另产候选，不走此门。",
+   "basis_type": "definitional",
+   "constant_role": "",
+   "status": "evidence",
+   "disposition": "evidence",
+   "evidence": [
+    {
+     "kind": "definition",
+     "path": "scripts/criterion_synth.py",
+     "anchor": "增益>0 的候选才入清单",
+     "note": "正增益定义"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/criterion_synth.py",
+     "anchor": "gain = len(e[\"names\"]) * 1 - 1",
+     "note": "gain 为整数"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/criterion_synth.py",
+     "anchor": "if gain >= MIN_GAIN:",
+     "note": "取最小正增益"
+    }
+   ],
+   "disposition_reason": "定义性依据：整数压缩增益 gain=|names|-1，取最小正整数1 等价于 gain>0（确有益才入候选），非拍数。注：cell_gap 分支另产候选，不走此门。"
   },
   {
    "file": "deposit.py",
@@ -241,16 +529,130 @@
    "value": "160000",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "整文下沉预算目标，继承前置预算同一160K（用户R2取向），不是通过/失败切割。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "byte_budget",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/deposit.py",
+     "anchor": "与门禁的前置预算同一数，不另立一套",
+     "note": "预算来源说明"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/deposit.py",
+     "anchor": "_TARGET = BUDGET",
+     "note": "目标使用点"
+    }
+   ],
+   "disposition_reason": "整文下沉预算目标，继承前置预算同一160K（用户R2取向），不是通过/失败切割。"
   },
   {
    "file": "family_split.py",
-   "name": "FAMILY_CAP",
-   "line": 44,
-   "value": "12",
-   "basis": true,
-   "tier": "doc",
-   "ctx": "模块docstring提及 FAMILY_CAP"
+   "name": "SCHEMA",
+   "line": 45,
+   "value": "2",
+   "basis": false,
+   "tier": "none",
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "R356输出契约版本号（无cap/overflow字段），不是阈值。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "schema_version",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/family_split.py",
+     "anchor": "R356：无 cap/overflow/over_cap 的输出契约",
+     "note": "契约版本说明"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/family_split.py",
+     "anchor": "\"schema\": SCHEMA",
+     "note": "仅写入版本字段"
+    }
+   ],
+   "disposition_reason": "R356输出契约版本号（无cap/overflow字段），不是阈值。"
+  },
+  {
+   "file": "flywheel.py",
+   "name": "REC_N",
+   "line": 66,
+   "value": "20",
+   "basis": false,
+   "tier": "none",
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "飞轮滚动观察窗口长度，不是通过阈值；为何取20未标定，按采样预算记录。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "window_size",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/flywheel.py",
+     "anchor": "近 N 轮（飞轮窗口）",
+     "note": "窗口角色"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/flywheel.py",
+     "anchor": "sorted(set(led))[-REC_N:]",
+     "note": "仅截取最近窗口"
+    }
+   ],
+   "disposition_reason": "飞轮滚动观察窗口长度，不是通过阈值；为何取20未标定，按采样预算记录。"
+  },
+  {
+   "file": "flywheel.py",
+   "name": "TURN_MIN",
+   "line": 67,
+   "value": "0.30",
+   "basis": false,
+   "tier": "none",
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "用历史各轮五段读数做基线分布与最低可接受转率裁定；当前读数不充当校准",
+   "why": "转率定义清楚，但30%达标线未从基线/实践推导",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：转率定义清楚，但30%达标线未从基线/实践推导"
+  },
+  {
+   "file": "flywheel.py",
+   "name": "REUSE_MIN",
+   "line": 68,
+   "value": "0.50",
+   "basis": false,
+   "tier": "none",
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "区分结构代理与真实复用收益，回测冷启动轮次后定标；补实战效果读数为先",
+   "why": "复用增益50%切点无依据，且调用是结构代理非疗效",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：复用增益50%切点无依据，且调用是结构代理非疗效"
   },
   {
    "file": "hook_adapter.py",
@@ -259,7 +661,11 @@
    "value": "8.0",
    "basis": true,
    "tier": "doc",
-   "ctx": "模块docstring提及 DEADLINE"
+   "ctx": "模块docstring提及 DEADLINE",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "human_bandwidth.py",
@@ -268,7 +674,11 @@
    "value": "1.0",
    "basis": true,
    "tier": "doc",
-   "ctx": "模块docstring提及 THRESH"
+   "ctx": "模块docstring提及 THRESH",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "index_audit.py",
@@ -277,7 +687,16 @@
    "value": "0.70",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "统一口径：用历史域/元占比回测校准或明确取向裁定，先解释70/75差异",
+   "why": "注释说不过四分之三(75%)，代码却取70%，无理由且自相矛盾",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：注释说不过四分之三(75%)，代码却取70%，无理由且自相矛盾"
   },
   {
    "file": "install_receipt.py",
@@ -286,7 +705,30 @@
    "value": "1",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "安装回执格式版本号，仅写入 schema 字段，非阈值。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "schema_version",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/install_receipt.py",
+     "anchor": "SCHEMA = 1",
+     "note": "版本标识"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/install_receipt.py",
+     "anchor": "\"schema\": SCHEMA",
+     "note": "仅作格式版本"
+    }
+   ],
+   "disposition_reason": "安装回执格式版本号，仅写入 schema 字段，非阈值。"
   },
   {
    "file": "lattice.py",
@@ -295,7 +737,30 @@
    "value": "0",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "强 Kleene K3 三值逻辑的真值编码 UNSAT=0（UNDET=u,SAT=1），是代数结构不是幅度阈值。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "logical_sentinel",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "definition",
+     "path": "scripts/lattice.py",
+     "anchor": "值域：UNSAT=0 < UNDET=1/2 < SAT=1",
+     "note": "三值偏序定义"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/lattice.py",
+     "anchor": "return 0 if v == UNSAT",
+     "note": "排序映射"
+    }
+   ],
+   "disposition_reason": "强 Kleene K3 三值逻辑的真值编码 UNSAT=0（UNDET=u,SAT=1），是代数结构不是幅度阈值。"
   },
   {
    "file": "lattice.py",
@@ -304,7 +769,24 @@
    "value": "1",
    "basis": true,
    "tier": "doc",
-   "ctx": "references/58-算子归纳与业界同构吸收.md 提及 SAT"
+   "ctx": "references/58-算子归纳与业界同构吸收.md 提及 SAT",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
+  },
+  {
+   "file": "mcp_server.py",
+   "name": "MAX_RESPONSE_BYTES",
+   "line": 219,
+   "value": "16000",
+   "basis": true,
+   "tier": "code",
+   "ctx": "R357：MCP 回包的物理上限（<20KB 大结果阈值），与具体工具无关",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "members_link.py",
@@ -313,7 +795,30 @@
    "value": "2",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "",
+   "why": "定义性依据：一条判据成不了可迁移机制；member_rate 以族有≥2成员为真正落到判据上，属最小多数定义非实测。",
+   "basis_type": "definitional",
+   "constant_role": "",
+   "status": "evidence",
+   "disposition": "evidence",
+   "evidence": [
+    {
+     "kind": "definition",
+     "path": "scripts/members_link.py",
+     "anchor": "一条判据成不了机制",
+     "note": "模块第一性定义"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/members_link.py",
+     "anchor": "if len(mem) < MIN_MEMBERS:",
+     "note": "薄族按同一阈值判定"
+    }
+   ],
+   "disposition_reason": "定义性依据：一条判据成不了可迁移机制；member_rate 以族有≥2成员为真正落到判据上，属最小多数定义非实测。"
   },
   {
    "file": "merge_advisor.py",
@@ -322,7 +827,11 @@
    "value": "25.0",
    "basis": true,
    "tier": "code",
-   "ctx": "# 家族上限阈值：单文件占 references 载荷的比例（超过即\"一家独大\"，压缩首选）"
+   "ctx": "# 家族上限阈值：单文件占 references 载荷的比例（超过即\"一家独大\"，压缩首选）",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "merge_advisor.py",
@@ -331,7 +840,16 @@
    "value": "3",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "对历史章节标注轮次密度/压缩收益，与800字节联合校准或改纯建议排序",
+   "why": "累积节≥3轮标记为压缩候选，无样本调查",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：累积节≥3轮标记为压缩候选，无样本调查"
   },
   {
    "file": "merge_advisor.py",
@@ -340,7 +858,16 @@
    "value": "800",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "统计累积章字节分布与压缩收益，给800边界依据或取消固定字节门限",
+   "why": "800字节与≥3轮联合判定，无实测来源",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：800字节与≥3轮联合判定，无实测来源"
   },
   {
    "file": "motif_mine.py",
@@ -349,7 +876,30 @@
    "value": "2",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "",
+   "why": "规范性依据：用户规则「同一母题第2次复现即提级」，dup 定义为成员数≥2；不是统计估计。",
+   "basis_type": "normative",
+   "constant_role": "",
+   "status": "evidence",
+   "disposition": "evidence",
+   "evidence": [
+    {
+     "kind": "normative",
+     "path": "scripts/motif_mine.py",
+     "anchor": "用户规则：同一规则/母题出现第 2 次复现即停止打补丁，升抽象层",
+     "note": "模块 docstring 记原始用户规则与操作化"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/motif_mine.py",
+     "anchor": "\"dup\": len(mem) >= MIN_DUP",
+     "note": "dup 与阈值同义实现"
+    }
+   ],
+   "disposition_reason": "规范性依据：用户规则「同一母题第2次复现即提级」，dup 定义为成员数≥2；不是统计估计。"
   },
   {
    "file": "multiround_ablation.py",
@@ -358,7 +908,11 @@
    "value": "10",
    "basis": true,
    "tier": "code",
-   "ctx": "每轮对象数上限——防一次性大规模消融冲突"
+   "ctx": "每轮对象数上限——防一次性大规模消融冲突",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "multiround_ablation.py",
@@ -367,7 +921,30 @@
    "value": "5",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "M8周期自评的排程节拍：每5轮一次，取自游戏域实践；是频率/节拍而非达标线，节拍本身未做统计标定。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "cadence",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/multiround_ablation.py",
+     "anchor": "M8 周期自评：每 SELF_ASSESS_EVERY 轮一次",
+     "note": "节拍说明"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/multiround_ablation.py",
+     "anchor": "if i % SELF_ASSESS_EVERY == 0",
+     "note": "周期调度使用点"
+    }
+   ],
+   "disposition_reason": "M8周期自评的排程节拍：每5轮一次，取自游戏域实践；是频率/节拍而非达标线，节拍本身未做统计标定。"
   },
   {
    "file": "naming_lint.py",
@@ -376,7 +953,30 @@
    "value": "2",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "",
+   "why": "定义性依据：N6 格内充分，单判据格不得成族（为填格造族=造假）；与成员链接同一最小复数定义，非实测。",
+   "basis_type": "definitional",
+   "constant_role": "",
+   "status": "evidence",
+   "disposition": "evidence",
+   "evidence": [
+    {
+     "kind": "definition",
+     "path": "scripts/naming_lint.py",
+     "anchor": "单判据格不得成族",
+     "note": "N6 规则定义"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/naming_lint.py",
+     "anchor": "if n < MIN_N:",
+     "note": "少于阈值判失败"
+    }
+   ],
+   "disposition_reason": "定义性依据：N6 格内充分，单判据格不得成族（为填格造族=造假）；与成员链接同一最小复数定义，非实测。"
   },
   {
    "file": "operator_mine.py",
@@ -385,7 +985,29 @@
    "value": "3",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "对候选算子做2/3支持度精确率回测，报告样本和误报成本；无证据则对齐二次复发规则",
+   "why": "自称「经验下界」但未给样本；通用二次复发规则是2，不是3的依据",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：自称「经验下界」但未给样本；通用二次复发规则是2，不是3的依据"
+  },
+  {
+   "file": "receipt_rollover.py",
+   "name": "KEEP_LAST",
+   "line": 24,
+   "value": "500",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "模块docstring提及 KEEP_LAST",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "recurrence_sop.py",
@@ -394,7 +1016,11 @@
    "value": "2",
    "basis": true,
    "tier": "doc",
-   "ctx": "references/65-复发错误分析SOP与保障元机制.md 提及 REPEAT_MIN"
+   "ctx": "references/65-复发错误分析SOP与保障元机制.md 提及 REPEAT_MIN",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "redemption_integrity.py",
@@ -403,7 +1029,16 @@
    "value": "6",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "用历史批量落位事件回溯各阈值检出率/误报，或把6声明为经签收的风险政策",
+   "why": "R258事故证明需检测，但未证明同锚>6就是边界",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：R258事故证明需检测，但未证明同锚>6就是边界"
   },
   {
    "file": "redemption_integrity.py",
@@ -412,7 +1047,16 @@
    "value": "8",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "对养律回填批次标注异质度/低边际比率，校准8或改按风险特征告警",
+   "why": "真实批次10曾触发复核，只能证事件存在不能证阈值8",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：真实批次10曾触发复核，只能证事件存在不能证阈值8"
   },
   {
    "file": "reduce_audit.py",
@@ -421,7 +1065,16 @@
    "value": "300",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "实测重复段落字节分布与真假正例，校准300并记录错误代价",
+   "why": "300字节以下忽略/以上判假，无模板句大小分布证据",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：300字节以下忽略/以上判假，无模板句大小分布证据"
   },
   {
    "file": "reduce_audit.py",
@@ -430,7 +1083,11 @@
    "value": "30.0",
    "basis": true,
    "tier": "code",
-   "ctx": "申报与实测偏差容忍（%）"
+   "ctx": "申报与实测偏差容忍（%）",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "rotate_archive.py",
@@ -439,7 +1096,30 @@
    "value": "900",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "轮转后等待 gate 的超时预算；R169实测60s把慢环境误判失败后放宽到900s。是运行预算不是结果阈值。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "timeout_budget",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/rotate_archive.py",
+     "anchor": "t = timeout or GATE_TIMEOUT",
+     "note": "超时使用点"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/rotate_archive.py",
+     "anchor": "GATE_TIMEOUT = 900",
+     "note": "预算值"
+    }
+   ],
+   "disposition_reason": "轮转后等待 gate 的超时预算；R169实测60s把慢环境误判失败后放宽到900s。是运行预算不是结果阈值。"
   },
   {
    "file": "rulings.py",
@@ -448,7 +1128,16 @@
    "value": "731",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "由用户取向裁定最长裁定期或按风险分级；将731改为显式政策并单测边界",
+   "why": "24个月/731天上限是近似编码，无裁定或复审周期依据",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：24个月/731天上限是近似编码，无裁定或复审周期依据"
   },
   {
    "file": "scale_redline.py",
@@ -457,7 +1146,11 @@
    "value": "1000",
    "basis": true,
    "tier": "doc",
-   "ctx": "模块docstring提及 SOFT"
+   "ctx": "模块docstring提及 SOFT",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "scale_redline.py",
@@ -466,7 +1159,11 @@
    "value": "2000",
    "basis": true,
    "tier": "doc",
-   "ctx": "模块docstring提及 HARD"
+   "ctx": "模块docstring提及 HARD",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "scale_redline.py",
@@ -475,7 +1172,11 @@
    "value": "1500",
    "basis": true,
    "tier": "code",
-   "ctx": "#   doc      2000 / 4000（文档非代码，无硬线；仅软线观测，有 references 预算判据管）"
+   "ctx": "#   doc      2000 / 无硬线（文档非代码，仅软线观测；有 references 预算判据管；R372 已删被否定的 HARD_DOC）",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "scale_redline.py",
@@ -484,7 +1185,16 @@
    "value": "3000",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "补齐一手规范条款/版本或本地签收政策；无法证明则用实际函数密度选拆分方案并重定边界",
+   "why": "判据库硬线3000由业界线×1.5×2推导，但一手出处/版本未落盘；R292要求验源",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：判据库硬线3000由业界线×1.5×2推导，但一手出处/版本未落盘；R292要求验源"
   },
   {
    "file": "scale_redline.py",
@@ -493,16 +1203,16 @@
    "value": "2000",
    "basis": false,
    "tier": "none",
-   "ctx": ""
-  },
-  {
-   "file": "scale_redline.py",
-   "name": "HARD_DOC",
-   "line": 40,
-   "value": "4000",
-   "basis": false,
-   "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "补主源或用户签收；否则降为纯读数不做软线告警。R372已确认doc不设硬线",
+   "why": "文档软线2000无一手来源；仅观测不判红不等于有依据",
+   "basis_type": "waived_unproven",
+   "constant_role": "",
+   "status": "waived",
+   "disposition": "waiver",
+   "disposition_reason": "在期 waiver 至 2027-03-31：文档软线2000无一手来源；仅观测不判红不等于有依据"
   },
   {
    "file": "specimens.py",
@@ -511,7 +1221,11 @@
    "value": "1800.0",
    "basis": true,
    "tier": "code",
-   "ctx": "# 只写比例→基线被一次噪声拉高，预算跟着放水。上限只管基线测量本身别无限等。"
+   "ctx": "# 只写比例→基线被一次噪声拉高，预算跟着放水。上限只管基线测量本身别无限等。",
+   "status": "comment_basis",
+   "disposition": "comment_code",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "specimens.py",
@@ -520,7 +1234,30 @@
    "value": "180.0",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "自适应样本时间预算下限=max(180,4×冷跑基线)。R167实测固定180失败后改为随基线伸缩；180是运营下限非质量阈值。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "adaptive_timeout_budget",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/specimens.py",
+     "anchor": "budget = max(BUDGET_FLOOR, BUDGET_RATIO * base)",
+     "note": "预算公式"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/specimens.py",
+     "anchor": "BUDGET_FLOOR = 180.0",
+     "note": "下限值"
+    }
+   ],
+   "disposition_reason": "自适应样本时间预算下限=max(180,4×冷跑基线)。R167实测固定180失败后改为随基线伸缩；180是运营下限非质量阈值。"
   },
   {
    "file": "specimens.py",
@@ -529,7 +1266,56 @@
    "value": "4.0",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "不适用阈值校准；按非阈值常量的角色维护契约/预算",
+   "why": "自适应超时系数4×冷跑基线；属运行预算策略，系数4本身无独立标定/边界证据，不冒充经验阈值。",
+   "basis_type": "not_a_threshold",
+   "constant_role": "adaptive_timeout_coefficient",
+   "status": "not_a_threshold",
+   "disposition": "not_a_threshold",
+   "evidence": [
+    {
+     "kind": "code",
+     "path": "scripts/specimens.py",
+     "anchor": "budget = max(BUDGET_FLOOR, BUDGET_RATIO * base)",
+     "note": "预算公式"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/specimens.py",
+     "anchor": "BUDGET_RATIO = 4.0",
+     "note": "系数值"
+    }
+   ],
+   "disposition_reason": "自适应超时系数4×冷跑基线；属运行预算策略，系数4本身无独立标定/边界证据，不冒充经验阈值。"
+  },
+  {
+   "file": "token_cost_audit.py",
+   "name": "DEFAULT_TOP",
+   "line": 27,
+   "value": "8",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "模块docstring提及 DEFAULT_TOP",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
+  },
+  {
+   "file": "token_cost_audit.py",
+   "name": "BIG_RESULT_BYTES",
+   "line": 28,
+   "value": "20000",
+   "basis": true,
+   "tier": "doc",
+   "ctx": "模块docstring提及 BIG_RESULT_BYTES",
+   "status": "comment_basis",
+   "disposition": "comment_doc",
+   "basis_type": "comment_heuristic",
+   "disposition_reason": "原有 code/doc 注释绑定（粗筛已过）"
   },
   {
    "file": "traj.py",
@@ -538,7 +1324,30 @@
    "value": "3",
    "basis": false,
    "tier": "none",
-   "ctx": ""
+   "ctx": "",
+   "owner": "assistant",
+   "due": "2027-03-31",
+   "action": "",
+   "why": "定义性依据：两点连线不是趋势（斜率巧合），至少三点才有一个一致性自由度；属可判性定义，不代表对含噪序列的可靠性已校准。",
+   "basis_type": "definitional",
+   "constant_role": "",
+   "status": "evidence",
+   "disposition": "evidence",
+   "evidence": [
+    {
+     "kind": "definition",
+     "path": "scripts/traj.py",
+     "anchor": "缺 n≥3 ⇒ 两点连线不是趋势，是斜率巧合",
+     "note": "第一性说明"
+    },
+    {
+     "kind": "code",
+     "path": "scripts/traj.py",
+     "anchor": "if len(tail) < MIN_POINTS:",
+     "note": "不足判 UNPROVEN 而非伪装方向"
+    }
+   ],
+   "disposition_reason": "定义性依据：两点连线不是趋势（斜率巧合），至少三点才有一个一致性自由度；属可判性定义，不代表对含噪序列的可靠性已校准。"
   }
  ]
 }

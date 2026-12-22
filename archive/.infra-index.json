@@ -65,11 +65,14 @@
    "check_cognition_ledger",
    "cogledger.py#check_exit"
   ],
-  "scripts/budget_governor.py": [
-   "check_layout_hygiene"
+  "scripts/growth_loop.py": [
+   "check_growth_loop"
   ],
   "scripts/index_audit.py:R249": [
    "index_audit.py#check_satisfaction_relation"
+  ],
+  "scripts/layout_hygiene.py": [
+   "check_layout_hygiene"
   ],
   "scripts/rotate_archive.py": [
    "check_bak_recursion"
@@ -111,6 +114,7 @@
   ],
   "INV_SCRIPT": [
    "check_bak_recursion",
+   "check_growth_loop",
    "check_layout_hygiene",
    "check_spaces",
    "check_trajectory",
@@ -139,6 +143,7 @@
    "check_essence_contract",
    "check_general_layer",
    "check_generalized_mechanisms",
+   "check_growth_loop",
    "check_host_capability",
    "check_host_sync",
    "check_layout_hygiene",
@@ -165,6 +170,6 @@
  },
  "orphans": [],
  "invalid": [],
- "count": 32,
- "src_hash": "8ddaf260385e259c"
+ "count": 33,
+ "src_hash": "b157ab41f5572161"
 }

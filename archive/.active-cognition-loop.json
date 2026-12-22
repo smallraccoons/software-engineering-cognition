@@ -78,7 +78,7 @@
    }
   ]
  },
- "src_hash": "2e7cf3addc8f6451",
+ "src_hash": "0e56a89db1cb1b1f",
  "items": [
   {
    "id": "EXEC-dimension_reset",
@@ -98,8 +98,8 @@
     "archive/.dimension-reflow.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-dimension_reset-20261220T015827Z",
-   "executed_at": "2026-12-20T01:58:27.576465+00:00",
+   "receipt_id": "EX-dimension_reset-20261222T015105Z",
+   "executed_at": "2026-12-22T01:51:05.905084+00:00",
    "executed": true
   },
   {
@@ -120,8 +120,8 @@
     "archive/.abstraction-lattice.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-lattice_refresh-20261220T015828Z",
-   "executed_at": "2026-12-20T01:58:28.844944+00:00",
+   "receipt_id": "EX-lattice_refresh-20261222T052816Z",
+   "executed_at": "2026-12-22T05:28:16.551124+00:00",
    "executed": true
   },
   {
@@ -142,8 +142,8 @@
     "archive/.cognition-metabolism.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-metabolism_refresh-20261220T015826Z",
-   "executed_at": "2026-12-20T01:58:26.434025+00:00",
+   "receipt_id": "EX-metabolism_refresh-20261222T015101Z",
+   "executed_at": "2026-12-22T01:51:01.822000+00:00",
    "executed": true
   },
   {
@@ -164,8 +164,8 @@
     "archive/.absorption-audit.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-absorption_audit_refresh-20261220T015820Z",
-   "executed_at": "2026-12-20T01:58:20.795568+00:00",
+   "receipt_id": "EX-absorption_audit_refresh-20261222T015049Z",
+   "executed_at": "2026-12-22T01:50:49.544057+00:00",
    "executed": true
   },
   {
@@ -186,8 +186,8 @@
     "archive/.active-cognition-loop.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-acl_refresh-20261220T015828Z",
-   "executed_at": "2026-12-20T01:58:28.192568+00:00",
+   "receipt_id": "EX-acl_refresh-20261222T052815Z",
+   "executed_at": "2026-12-22T05:28:15.797265+00:00",
    "executed": true
   },
   {
@@ -208,8 +208,8 @@
     "archive/.ast-op-sem.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-ast_op_sem_refresh-20261220T015822Z",
-   "executed_at": "2026-12-20T01:58:22.425433+00:00",
+   "receipt_id": "EX-ast_op_sem_refresh-20261222T015052Z",
+   "executed_at": "2026-12-22T01:50:52.558648+00:00",
    "executed": true
   },
   {
@@ -230,8 +230,30 @@
     "scripts/.budget-ledger.jsonl"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-budget_refresh-20261220T015824Z",
-   "executed_at": "2026-12-20T01:58:24.764271+00:00",
+   "receipt_id": "EX-budget_refresh-20261222T010723Z",
+   "executed_at": "2026-12-22T01:07:23.183628+00:00",
+   "executed": true
+  },
+  {
+   "id": "EXEC-carrier_lifecycle_refresh",
+   "source": "gate_gap",
+   "trigger": "R393跨载体生命周期视图陈旧：criteria/docket生命周期ledger或index变；gate经remaining_work读CL",
+   "object": "carrier_lifecycle_refresh",
+   "mode": "EXECUTE",
+   "decision_required": false,
+   "blocking": true,
+   "decision_ref": "",
+   "level": "MECHANISM",
+   "role": "leaf",
+   "basis": "",
+   "support": 2,
+   "action": "carrier_lifecycle_refresh",
+   "outputs": [
+    "archive/.carrier-lifecycle.json"
+   ],
+   "note": "白名单机械动作；不裁定业务取舍",
+   "receipt_id": "EX-carrier_lifecycle_refresh-20261222T015057Z",
+   "executed_at": "2026-12-22T01:50:57.706513+00:00",
    "executed": true
   },
   {
@@ -252,8 +274,8 @@
     "archive/.cognition-ablation.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-cognition_ablation_refresh-20261220T015821Z",
-   "executed_at": "2026-12-20T01:58:21.309066+00:00",
+   "receipt_id": "EX-cognition_ablation_refresh-20261222T015050Z",
+   "executed_at": "2026-12-22T01:50:50.888516+00:00",
    "executed": true
   },
   {
@@ -274,8 +296,8 @@
     "archive/.cognition-graph.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-cognition_graph_refresh-20261220T015819Z",
-   "executed_at": "2026-12-20T01:58:19.116314+00:00",
+   "receipt_id": "EX-cognition_graph_refresh-20261222T052815Z",
+   "executed_at": "2026-12-22T05:28:15.968480+00:00",
    "executed": true
   },
   {
@@ -296,8 +318,8 @@
     "archive/.cognitive-bootstrap.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-cognitive_bootstrap_refresh-20261220T015827Z",
-   "executed_at": "2026-12-20T01:58:27.975668+00:00",
+   "receipt_id": "EX-cognitive_bootstrap_refresh-20261222T015106Z",
+   "executed_at": "2026-12-22T01:51:06.885938+00:00",
    "executed": true
   },
   {
@@ -318,30 +340,8 @@
     "archive/.control-loop-lens.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-control_loop_lens_refresh-20261220T015828Z",
-   "executed_at": "2026-12-20T01:58:28.381762+00:00",
-   "executed": true
-  },
-  {
-   "id": "EXEC-criterion_synth_refresh",
-   "source": "gate_gap",
-   "trigger": "判据合成清单陈旧：src_hash 因 criteria-index 变而陈旧",
-   "object": "criterion_synth_refresh",
-   "mode": "EXECUTE",
-   "decision_required": false,
-   "blocking": true,
-   "decision_ref": "",
-   "level": "MECHANISM",
-   "role": "leaf",
-   "basis": "",
-   "support": 2,
-   "action": "criterion_synth_refresh",
-   "outputs": [
-    "archive/.criterion-candidates.json"
-   ],
-   "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-criterion_synth_refresh-20261220T015821Z",
-   "executed_at": "2026-12-20T01:58:21.215186+00:00",
+   "receipt_id": "EX-control_loop_lens_refresh-20261222T015109Z",
+   "executed_at": "2026-12-22T01:51:09.222344+00:00",
    "executed": true
   }
  ],

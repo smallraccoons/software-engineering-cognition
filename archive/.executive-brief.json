@@ -1,0 +1,976 @@
+{
+ "version": "R380-P5-pilot-closed",
+ "mission": "让认知框架在真实、复杂、不确定的任务中产生更好的判断、取舍与行动，并从结果中校准。",
+ "authority": "用户 R373 批准试点；用户 R376 授权无法确认事项收束；用户 R377「继续推进」触发到期复盘；方向价值取舍仍由用户主掌，本处仅记录复盘结论。 ｜ R380到期：用户R380「继续推进下一步工作，自动推进」触发复盘；机器按R377预注册停止条款关闭P5试点（J-001 closed），不代用户选择新价值方向。 ｜ R386：用户「针对下一期任务，全力推进你推荐的内容…要能够理清楚侧重点，并且要能补齐，目的是打通实践-认知的螺旋闭环，实现源源不断的实践，引导认知飞轮的成长…一个认知插件要具备不断吸收外来实践的能力，并且具备相应的机制、元机制SOP」——授权建立真实实践入口与验收闭环；P5仍关闭。",
+ "direction_status": "active",
+ "horizon": {
+  "from_round": "R406",
+  "review_at_round": "R409",
+  "review_trigger": "用户新方向/外部采用证据提前重签；否则R409复核remediation registry/remaining4/外部验收；不自动续P5",
+  "reviewed_from": "R406"
+ },
+ "primary_bet": "R386用户定向：外部真实实践入口与验收闭环（Practice Intake Loop）——让来自用户/外部会话/项目的真实任务经MCP/CLI登记（带来源+可验收标准+owner/due），走完交付→验收→认知/教训回流；P5判断试点保持关闭、不重开；不新增P5工具/仪表。",
+ "outcomes": [
+  {
+   "id": "O1",
+   "name": "真实实践可进入",
+   "statement": "来自用户/外部会话/外部项目的真实任务可经MCP practice工具或CLI practice_loop登记；必须带来源、requester、上下文、可验收标准、owner、due；自测样例不得进入真实台账。",
+   "leading": "真实任务数（非自测）、来源分布、是否具备可验收标准；不是调用/条目数本身。",
+   "evidence_ref": "scripts/practice_loop.py --json / scripts/mcp_server.py practice"
+  },
+  {
+   "id": "O2",
+   "name": "实践验收可闭合",
+   "statement": "交付须有可核证据；验收须accepted/rejected+evidence+outcome+observer，并强制认知回流（cognition_ref须在growth-ledger存在，或给出no_new_cognition_reason）；未交付先验收/无证据/无认知回流/视图陈旧被gate判红。",
+   "leading": "closed_with_learning/n、未验收open/delivered数、超期数、PL行是否通过。",
+   "evidence_ref": "scripts/practice_loop.py --check / cognition_gate PL row"
+  },
+  {
+   "id": "O3",
+   "name": "认知飞轮吸收实践",
+   "statement": "每条验收任务至少沉淀一条认知/教训（N/M/D/C/R或显式无新认知理由），并可被后续任务/轮次复用；实践来源可追溯进growth账/报告。",
+   "leading": "引用实践来源的认知条目/复盘证据；禁止只读计数/自测冒充价值。",
+   "evidence_ref": "archive/governance/practice-loop.jsonl / archive/.practice-loop.json / growth-ledger"
+  }
+ ],
+ "non_goals": [
+  "不以新增判据、元机制、图谱边或 N/M/D/C/R 数量均衡作为主要进展。",
+  "不强制每轮五类齐全；允许只有执行/验证收据的安静轮，不用模板凑产出。",
+  "不为普通低风险、可逆、熟悉的执行强制写长案卷或红队材料。",
+  "不替用户作价值取舍或外部owner授权；需人裁项必须保留选项、推荐、反方与期限。",
+  "不新增无证据的硬阈值、权重比例或自动总分；试点权重/上限先声明为假设，到期校准。",
+  "不把自测样例、只读调用计数或内部仪表当作真实实践/价值证据；不自动重开P5扩产；不替用户选择价值方向。"
+ ],
+ "boundaries": [
+  "证据、真值源、收据、可复算与不造假底线不变。",
+  "确定性门禁负责事实/结构校验；LLM或判断案卷只能扩展解释、情景与提案，不把自信当事实。",
+  "外部仓库/外部历史文件不自动修改；需授权事项保持人裁边界。",
+  "实践台账append-only；真实任务须真实来源与可验收标准；自测只写临时根，禁止污染真实ledger；observer=assistant的验收不等于外部独立验收。"
+ ],
+ "assessment": {
+  "as_of": "R406",
+  "current_constraint": "外部价值LOOP未闭合：MCP真实P5使用0、8次只读后无新增；缺真实任务入口与验收口径。R386用户定向授权建真实实践入口与验收闭环（PIL）；P5保持关闭，不靠仪表/自测制造价值。",
+  "observed_changes": [
+   "R373 用户指出生长均衡无重点/判断力不足并批准按推荐执行，建立方向/案卷/简报试点。",
+   "R374 总情简报接MCP；校准待用户项分桶，避免将全部等人事项冒充main_bet。",
+   "R375 补自动规则判域、DSH逐轮真实成本遥测、区间/定性校准、execute-all自动刷新。",
+   "R376 独立审计确认：R374-R375实际投入偏support基础设施；E-001到R375停止点无可确认真实决策收益→停止；J-002按推荐默认A收束；三个自指/护栏预测标非校准并新增一个真正前瞻的PD-005；进入稳定收束期，不再扩新功能直到R377复盘/真实使用证据。",
+   "R377到期复盘：R376稳定收束后，R377只做复盘/遥测映射/交付，不扩新功能；PD-005=0(Brier 0.04)、J-001 reviewed(partially_supported/假设A3 falsified)，方向续签到R380并转真实任务采用证据优先。",
+   "R378发现并修复MCP selftest把自测调用写入真实使用日志（此前每次selftest追加6条，日志中的route_task 30次多含自测；修复后selftest不写日志，S21自证字节不变）。真实非自测使用仍为0，P5扩产仍暂停；同步刷新obs-disposition陈旧读数(4项观测0未入册)。",
+   "R379按六项审计核查做机制层修复：①校准准入从“沉默默认进Brier”改为显式calibration+eligible+resolution_spec(rule/证据要求/observer)缺一不计分，到期复看同样准入门槛；②一屏简报补齐待决预测原文/kill条件/反方/失败方式/轮次增量/真实遥测消费（telemetry_hash一致性校验）；③已决/已复盘案卷复看到期重新占断WIP，还在监测则判僵尸监测；support设WIP上限1，超限判红；④WIP全绿掩盖主攻缺失→新增注意力守衡探针：最近一轮无main_bet/explore时机器报support_crowds_main_bet；⑤route_task正名为“判域建议模板v1”（显式signals查表、不自动抽取/不终裁）；⑥未新增独立P5工具/仪表/模式，只修既有机制并在growth_loop内加1个注意力守衡探针（补WIP全绿掩盖主攻缺失的盲区）；真实非自测使用=0未变。",
+   "R380到期复盘：R377预设停止条件触发——截至R380仍无真实非自测使用/案卷引用改变真实安排（MCP日志executive_brief 0；route_task 30条全为R378前自测回放；R378 S21后selftest不写日志）。按预注册规则执行：J-001 reviewed→closed（exit=reviewed）、P5试点停止扩产、方向转守成/真实任务待用户新方向；不新增P5工具/仪表。另修复容量轮转链（derive冷存资产、轮转后派生刷新+DS重派生、回滚重对齐、RUL-005观测面下仍做写层自动轮转）并加硬线前安全垫预警。",
+   "R381容量治理闭环补齐：轮次报告以文件名-R###识别并保留当前/前一轮（当前轮R381、前轮R380；旧报告整篇迁出），dry-run 20份旧报告130151B；RA区分同源回留/跨文档重复（77↔78 798B已去重为冷存指针）；rotate --apply rc0，守恒130151B，refs 498174→384389B，cold117，PKA冷存113/113可解析，REF硬线前预警熄灭；SOP36与rotate-policy新增R381闭环规则；不新增P5工具，方向维持R380关闭试点/守成。",
+   "R382收尾容量闭环：报告99补##标题→可轮转；RA同源/跨文档归因与rotate报告窗口自证入gate/CLI；由execute-all的budget_refresh自动轮转旧报告99/100（不再手工），验证observe_only下写层自动轮转真运行；不新开主攻。",
+   "R383方向复盘（horizon到期）：growth实报direction_review_due(R383)；MCP日志3906（+8非自测只读调用：criteria_list/disposition_list/rulings_pending/jr_latest各2，09:13:32、09:15:22），但executive_brief 0、route_task 30条仍仅2种自测签名、无案卷引用/安排改变证据。按预注册：P5保持关闭、不重开扩产、不把只读调用当P5价值；active_main_bet=false，horizon续至R386。下一期维护任务M1：本轮execute-all已自动迁出报告101（3253B，cold122→126，migrate rc0；gate0/0；重跑execute-all 0/0）；M2观察真实MCP读使用是否延续/转为真实任务（不新增P5工具）；M3保持gate 0/0、容量安全垫与R386到期复盘。",
+   "R384下一期任务+闭环审视：M2 MCP仍3906/8只读无新增、P5工具0，只读探询未延续未转任务；M3自动轮转报告102时budget_governor 300s超时被kill→报告102已迁(390196→387509,cold126→130)但rotate-state未更新/ledger rc=-1/派生半刷新；修 timeout300→900、specimens禁写pyc(独立跑IDEMPOTENT假失败)、remaining_work新增self_health源5项并补after依赖；审视8条回路：执行/容量/成长/机制覆盖/反馈/校准/采用/声明，最大开环=gate缺口可见但不入计划→已入remaining_work；N-354/M-272缺字段按append-only声明补正。下一期N1验证900s自动轮转完整提交，N2从5项选1有界处置，N3观察采用；P5保持关闭。",
+   "R385下一期计划：N1验证900s超时的自动轮转——execute-all自动迁出旧报告103（3359B; refs393841→391407; cold130→135; report103指针1210B），rotate-state last=11:19:56 moved3359 gate_after0、budget-ledger migrate rc=0，随后gate 0/0（N1通；首进程post前validation仍1err/gaps1，post后清，已如实记）。N2从remaining_work选coupling unknown：self_health新增本地import图fan-in/fan-out/循环依赖观测与源码哈希，10维unknown 1→0、missing_world_dims=[]；实测160模块/345边、fan-in paths=102、fan-out cognition_gate=89、循环4组→coupling warn并重新入队（unknown缺失已补，循环问题保留待处置）。M2 MCP仍3906无新增、P5=0。下一期：R386方向复盘到期；从remaining_work4项继续选1项（含coupling循环），不新开主攻。",
+   "R386用户定向：从“只观察MCP”转为“建真实实践入口/验收闭环（PIL）”。首条真实用户任务PR-001登记（source=user,R386指令，可验收标准6条），完成交付→验收→引用C-348认知回流（observer=assistant，非外部独立验收）；新增practice_loop(CLI/MCP practice)、append-only ledger+derived view、gate PL检查(经remaining_work)、practice_refresh动作、remaining_work practice源；selftest 8 PASS含负例。P5仍关闭；MCP3906/8只读无新增。",
+   "R387表述对齐+下一期：承认R1–R386全部是真实实践，插件本身是实践产物；PR-001改称“PIL台账首条登记的真实用户任务”（非首次实践/第一个真实任务）。PR-002为用户R387任务并闭环（C-349，reuse_refs=[C-348,PR-001]）；PIL视图新增external_acceptance/assistant_acceptance/reused_decisions，PL行明示外部observer验收0（不混报）；practice decide新增reuse_refs校验防假复用；remaining_work支持by_id稳定状态覆盖，SH-coupling→doing（有证据，未done）；remaining_work check done无evidence告警；SOP106措辞/aligned。外部独立验收仍0，P5仍关闭。",
+   "R388剩余机制补齐：self_health耦合量具修正——分开顶层import-time环(0)与函数内延迟import环(4,仅观测)，耦合ok、self_health ok6/warn4/unknown0、remaining_work 5→4（correctness/coverage/traceability/separation继续open）；PIL新增project字段/视图projects/PL row projects计数；PR-003（用户R388任务,project=software-engineering-cognition）走通intake→deliver→decide accepted，cognition_ref=C-350，reuse_refs=[C-349,PR-002]（跨轮复用首例）；外部observer仍0、P5仍关闭。",
+   "R389：answers reference生命周期是否完整——结论“不完整”：有增长→计量→轮转→冷存→可检索，缺入口元数据/使用证据/再晋升/冷存退役GC/质量复审；新增archive_lookup检索留痕(.ref-access.jsonl)并真取回报告106块1次（use传感器起点）。R389方向复盘：PIL n3 accepted3全部assistant验收、external0、reuse2、MCP3906无新增/P5=0；决定PIL续至R392，外部observer验收/外部MCP practice调用仍为硬缺口；ref lifecycle作为supporting focus，下期补入口元数据/再晋升/GC；remaining4项open不冒充done。",
+   "R390 reference生命周期闭环落地：新增scripts/ref_lifecycle.py（准入register/baseline90篇、review复审verdict/note、gc-plan只报不删、派生view+gate RL row+ref_lifecycle_refresh动作）；baseline 90篇全登记，冷存157 orphan5（GC候选不删）、未访问156、access1；纯存量登记不回填历史复审；selftest9 PASS；R390续PIL/horizon R392，external0、remaining4、P5关闭。",
+   "R391自动化收束：再晋升不再人工搬——promote_request+auto_apply自动把cold/106-R386-侧重点.md回迁暖层(106 2711→3390B; backup .rollback/promote-*)；orphan cold5自动退役到archive/.retired(可恢复非硬删)；cold161→155、orphan5→0、retired5、promoted1、pending0；archive_lookup 156/156。用户的守夜人边界：人不逐步审批；可查看lifecycle/gc/events，可review supersede/retire/restore，promote有backup可回滚。selftest10 PASS；RL row orphan0；gate终验。",
+   "R392用户定向：全面推进生命周期推广（需元机制/母认知/审视）+机制生命周期闭环。修复R391发现“再晋升被轮转立刻覆盖”冲突：promote成功后auto pin、rotate_archive跳过pinned docs；复测自动再晋升报告106块并pin后rotate dry-run不再迁它。提出母认知：生命周期是跨载体第一性（出生/使用/复审/晋升或退役/守夜人可恢复），R392 reference全自动样本+机制闭环；criteria/docket/growth为推广第二载体。R392方向复盘：horizon R392→R395；PIL n6 ext0/reuse5；remaining4；P5关闭。",
+   "R393母认知推广：新增carrier_lifecycle.py通用事件(register/review/retire)推广到criteria+docket：baseline155对象(153判据+2案卷)全登记、review_at R395、view/gate CL row/action；unregistered ERROR/review due WARN；selftest PASS；references保持全自动样本；mechanism/growth/PIL未迁移如实列。吸收深度分层：机制内化vs跨载体推广vs自动化vs守夜人；不是单案例。下一步criteria review/retire实操、mechanism/growth迁移。",
+   "R394按下一期推进：carrier_lifecycle对criteria/docket做实际review案例(keep，带note/review_at)；新增references/114生命周期推广SOP与推广机制分析（推广流水线/准入清单/还有哪些需推广：机制族/growth/PIL/元机制模板/夜巡/回滚/证据锚等）；flywheel两warning仍未修（honest）；external0/P5关闭/remaining4。",
+   "R395 Meta-SOP：专业名词(模式语言/黄金路径/护栏即代码/适应度函数/模板方法)+抽象SOP机制设计(carrier manifest+lifecycle contract+guardrail-as-code+fitness+conformance receipt+golden path+模式版本化)；M-275入账；报告115；manifest内核未代码化、mechanism/growth未迁、flywheel/RL到期/remaining4仍open；horizon续R398。",
+   "R396模式治理内核落地：carrier-manifest.json(6载体+4模式)+pattern_governance.py(adoption0-5/breadth/depth/PG row/action/selftest)；当前breadth0.67 depth0.63 golden1 registered2 taskloop1 not_migrated2(mechanism/growth)；报告116评估术语/抽象度/交流检索/潜在需求挖掘方法；manifest不自动迁移，仍手写两套实例。",
+   "R397模式治理成熟度：carrier_lifecycle迁mechanism20条(baseline155→175/全登记)、MM-02实审keep、manifest mechanism registered+CL、PG breadth0.67→0.83 depth0.63→0.73；pattern_governance_refresh移到budget前避免陈旧；growth未迁；RL/CL到期、flywheel、specimens仍open。",
+   "R398：回答manifest内核/算子/操作系统同构——认知控制平面(Cognitive Control Plane)：manifest=声明期望态(类似K8s CRD/Systemd unit/DeviceTree)，算子=度量/执行纯操作(check_*/rotate/promote)，内核=控制面调度/事件/收据/护栏；业界同构：Kubernetes Operator/controller reconciliation、MAPE-K autonomic computing、microkernel/plugin architecture、policy-as-code/guardrails、fitness functions、NixOS declarative config、ITIL/PDCA/CMMI lifecycle。继续剩余：尝试迁growth（若通过breadth→1.0）；RL/CL到期/飞轮/specimens仍open；R398 review→R401。",
+   "R399吸收同构设计：growth载体真实迁移成功(growth-ledger路径archive/governance/growth-ledger.md；baseline+1205条→objects1380全登记；growth:C-359实审keep；manifest growth registered/CL；PG breadth0.83→1.00 depth0.73→0.833 migrated6/6 not_migrated0)；为同构模式(K8s operator/MAPE-K/microkernel/policy-as-code)落本仓；剩余CL/RL到期、flywheel等仍open。",
+   "R400非实例修复：review到期债根因=基线全部同刻到期+无错峰策略；carrier_lifecycle/ref_lifecycle加--stagger-overdue(8轮错峰reschedule，仅事件非review/keep)：CL due1378→约172/RL98→约12；manifest模式加review-cadence-v1?（待列）；非实例修复=改排程SOP而非逐条假复审；RL/CL真实复审、飞轮、specimens仍open。",
+   "R401：R401方向复盘(horizon→R404)；飞轮reuse_gain分母空集非实例修复(n_born=0→存量criteria复用率126/153=0.824，不再0/1=0)；review错峰生效(RL13/CL178到期)；spindle/journey/specimens待清；remaining4/external0/P5关闭。",
+   "R402批量修复闭环：①IDEMPOTENT根因=journey src_hash含gate-verdict自指(n_err/errs)；去除自指，现源五源(growth/criteria/topo/essence/rulings/history)仍可失败，selftest PASS；②specimens/execute-all循环stale根因=verdict.impl_hash含生命周期/模式派生视图；SELF_OUTPUTS加.ref-lifecycle/.carrier-lifecycle/.pattern-governance/.ref-gc-plan；③specimens 26/26，execute-all acl0，gate PASS@74dcb220 510源 0err4warn；state/账本/PR补齐。",
+   "R403四项顺序推进：①RL/CL到期按类规则自动复审(auto:class-rule,keep,R405)528+38条→清到期；②turn_rate/R398/hygiene/元认知不均仍open；③state R403。",
+   "R404：auto-review窗口扩到当期+下一轮(stagger R403/R404批次)，review_at推R407；CL344/RL24复审；turn_rate/R398/元认知不均仍open。",
+   "R405：criteria飞轮适用性拆分——turn_rate仅对有criteria出生/触及的轮计算，纯治理/模式轮N/A(no_criteria_active_rounds)；selftest PASS；turn_rate warning清零；元认知不均/R398仍open。",
+   "R406收尾：turn_rate适用性(None-aware schema/selftest)、RL/CL自动复审窗口+错峰+action、元认知无信号域排除、R398 append-only补正R-402+补正规则、hygiene journeys；gate 0err0warn PASS@b52e76b1；state R406/horizon R409/账本/PR-017补齐。"
+  ],
+  "latest_change": "R406收尾：turn_rate适用性(None-aware schema/selftest)、RL/CL自动复审窗口+错峰+action、元认知无信号域排除、R398 append-only补正R-402+补正规则、hygiene journeys；gate 0err0warn PASS@b52e76b1；state R406/horizon R409/账本/PR-017补齐。",
+  "hypothesis_status": "R386新主攻假设：外部真实任务经 intake→deliver→decide→认知回流 的闭环，可让插件持续吸收真实实践并推动认知飞轮；待R389用真实任务来源/验收/认知回流证据检验。P5仍关闭，不宣称P5价值。"
+ },
+ "judgments": {
+  "summary": {
+   "n_cases": 2,
+   "by_status": {
+    "closed": 1,
+    "decided": 1
+   },
+   "n_major_decided": 1,
+   "n_reviewed": 0,
+   "n_closed": 1,
+   "closed_cases": [
+    {
+     "case_id": "J-001",
+     "at_round": "R380",
+     "reason": "按R377预注册停止条件于R380关闭P5试点：R373–R380仍无任何真实非自测用户/其他会话使用executive_brief/route_task或引用案卷改变真实安排；此前R377已判partially_supported且A3 falsified、暂停扩产，R380复核条件未变。此为执行既定kill/停止条款，不冒充用户选择新方向。",
+     "evidence": [
+      "R380复核 .workbuddy/mcp-calls.jsonl：总3898行；executive_brief 0；route_task 30条仅2种自测参数签名（各15次），末条2026-12-20 13:49:27，均系R378自测隔离修复前的selftest回放；R378 S21后selftest不写日志，仍无真实非自测使用。",
+      "R377已结算PD-005=0(Brier0.04)；J-001 reviewed(A3 falsified, partially_supported)；R378/R379只做证据隔离与机制修复，无真实采用/安排改变；R379报告与方向契约预注册：R380前仍无真实使用则停止P5试点。",
+      "方向契约R377 horizon.review_trigger=R380；phase=pause expansion, pivot to real-task adoption evidence；用户R380继续推进触发到期复盘，机器按已授权停止条款关闭，不代选新价值方向。"
+     ],
+     "of_status": "reviewed",
+     "at": "R380",
+     "lesson": "A1核心假设未被反驳但未证；A3预注册收益条件被现实否证：无真实非自测使用/外部引用/实际安排改变。停止沿P5继续扩产，保留已建测量与规则能力；下一轮优先真实任务入口与真实场景，不再靠内部自测/自指指标证明价值。；R380预注册停止条件达成：J-001 closed，P5试点停止扩产；保留已建能力作守成资产，不宣称判断力提升；新主攻待用户给真实任务/方向。"
+    }
+   ],
+   "reviews": [
+    {
+     "case_id": "J-001",
+     "at_round": "R377",
+     "verdict": "partially_supported",
+     "evidence": [
+      "R377 MCP观测：route_task 24次全为两种自测夹具重复；executive_brief 0次；无案卷引用",
+      "J-001预测结算 PD-005=0，Brier=0.04；PD-001/002/003为非校准",
+      "R377 growth/docket 到期探针真实报direction_review_due、decision_review_due、prediction_due"
+     ],
+     "next_review_at": "R380"
+    }
+   ],
+   "n_awaiting_decision": 0,
+   "n_default_closures": 1,
+   "closures": [
+    {
+     "case_id": "J-002",
+     "owner": "user",
+     "basis": "default_under_uncertainty",
+     "decided_by": "推荐默认收束（用户R376授权无法确认工作收束）",
+     "user_authorization_ref": "用户 R376「对无法确认的工作要进行收束」授权按推荐默认 A 收束（非用户在A/B/C中实选）"
+    }
+   ],
+   "n_predictions": 4,
+   "n_calibratable": 1,
+   "n_noncalibration_prob": 3,
+   "n_resolved": 1,
+   "n_unresolved": 0,
+   "resolved": [
+    {
+     "id": "PD-005",
+     "case_id": "J-001",
+     "statement": "到R377，存在至少一次非自测、非助手自指的真实用户/其他会话使用P5新入口（executive_brief/route_task）或引用案卷决定来改变其下一步行动。",
+     "probability": 0.2,
+     "binary": 0,
+     "brier": 0.04,
+     "observed_at": "2026-12-20",
+     "resolved_round": "R377",
+     "evidence": "R377证据：.workbuddy/mcp-calls.jsonl route_task 24次仅2种相同自测参数夹具(12对)；executive_brief记录0次；无J-001/J-002引用或其它真实用户会话使用的可核记录；mcp日志末条 2026-12-20 13:19:34 早于/等同于自测回放，不改变行动；按PD-005预注册口径 binary=0。",
+     "resolution_spec_rule": "binary=1 iff 可核证据显示真实用户或其他会话（非selftest/非本轮助手内部自动调用）使用 executive_brief/route_task 或明确引用J-001/J-002决定影响其行动；仅助手自述/自测/内部工具调用不计。"
+    }
+   ],
+   "noncalibration": [
+    {
+     "id": "PD-001",
+     "role": "process_check",
+     "why": "该预测由E-001/AT-R373-03自身进入在制即可满足，具自指性；不能作为判断校准证据。"
+    },
+    {
+     "id": "PD-002",
+     "role": "process_check",
+     "why": "AT-R373-04 deferred由助手同轮自行记录，改变的是内部默认流程，缺独立外部观察；只作过程观察，不计校准。"
+    },
+    {
+     "id": "PD-003",
+     "role": "guardrail",
+     "why": "近乎恒真的护栏/守门预测，p=.85不提供分辨力；只作安全约束观测，不计Brier。"
+    }
+   ],
+   "mean_brier": 0.04,
+   "brier_note": "Brier=(p-y)^2，0完美/1最坏；n<5只报原始分与样本数，不排等级、不当能力结论",
+   "n_intervals": 0,
+   "n_intervals_resolved": 0,
+   "interval_hits": 0,
+   "interval_coverage": null,
+   "interval_note": "区间覆盖率=到期实测值落[lower,upper]的比例；样本少只报命中/总数，不冒充可靠性校准",
+   "n_qualitative": 1,
+   "n_qualitative_reviewed": 0,
+   "unresolved": []
+  },
+  "cases": [
+   {
+    "id": "J-001",
+    "question": "下一阶段认知框架应把稀缺注意力主投在哪里：强化判断与注意力编排，还是先扩全局数据/模型，或先优化执行效率与产品化？",
+    "status": "closed",
+    "owner": "user",
+    "review_at": "R377",
+    "recommendation": null,
+    "chosen_option": "A",
+    "decided_by": "用户",
+    "confidence": 0.72,
+    "review_verdict": "partially_supported",
+    "review_at_round": "R377",
+    "next_review_at": "R380",
+    "lesson": "A1核心假设未被反驳但未证；A3预注册收益条件被现实否证：无真实非自测使用/外部引用/实际安排改变。停止沿P5继续扩产，保留已建测量与规则能力；下一轮优先真实任务入口与真实场景，不再靠内部自测/自指指标证明价值。；R380预注册停止条件达成：J-001 closed，P5试点停止扩产；保留已建能力作守成资产，不宣称判断力提升；新主攻待用户给真实任务/方向。",
+    "closure_reason": "按R377预注册停止条件于R380关闭P5试点：R373–R380仍无任何真实非自测用户/其他会话使用executive_brief/route_task或引用案卷改变真实安排；此前R377已判partially_supported且A3 falsified、暂停扩产，R380复核条件未变。此为执行既定kill/停止条款，不冒充用户选择新方向。",
+    "closure_at_round": "R380",
+    "closure_of_status": "reviewed",
+    "kill_criteria": [
+     "到R375仍没有任何案卷影响真实决定/安排，只新增文档与代码，则停止扩张并返工试点。",
+     "主门禁可靠性显著退化（持续FAIL或为过门禁降标准），优先恢复守成并重新判域。"
+    ],
+    "strongest_counterargument": "这可能是又一次“生产新概念/新文档”的自我循环：把判断力不足转化为更多元认知流程，却没有外部结果证据；而用户真正需要的是在具体业务任务里变强，不是给框架再加一层。",
+    "failure_mode": "试点产出几份漂亮案卷和简报，但关键决定仍靠旧直觉或用户裁定；新增记录成本上升，五类均衡被新仪式替代。",
+    "assumptions": [
+     {
+      "id": "A1",
+      "status": "untested",
+      "text": "当前系统的主要约束是判断转化与注意力配置，而不是认知产量或结构正确性不足。",
+      "confidence": 0.55
+     },
+     {
+      "id": "A2",
+      "status": "supported",
+      "text": "现有门禁/收据/派生链在降低新增规则投入后仍能保持可靠，不会因注意力转向而系统性劣化。",
+      "confidence": 0.8
+     },
+     {
+      "id": "A3",
+      "status": "falsified",
+      "text": "选择性判断案卷+总情简报能在1–2轮内产生真实决策价值，而不只是额外文档负担。",
+      "confidence": 0.55
+     }
+    ],
+    "pending_predictions": [
+     {
+      "id": "PD-001",
+      "kind": "probability",
+      "statement": "到R377，至少一个非用户裁量且非纯消警的事项（探索实验或主动判断议题）进入实际在制并留痕。",
+      "probability": 0.6,
+      "resolution_at": "R377",
+      "outcome": null,
+      "calibration_eligible": false,
+      "calibration_role": "process_check",
+      "noncalibration_why": "该预测由E-001/AT-R373-03自身进入在制即可满足，具自指性；不能作为判断校准证据。"
+     },
+     {
+      "id": "PD-002",
+      "kind": "probability",
+      "statement": "到R377，总情简报或案卷至少改变一次实际安排：某项原默认工作被明确延后、降级或改写，而不只是新增文档。",
+      "probability": 0.55,
+      "resolution_at": "R377",
+      "outcome": null,
+      "calibration_eligible": false,
+      "calibration_role": "process_check",
+      "noncalibration_why": "AT-R373-04 deferred由助手同轮自行记录，改变的是内部默认流程，缺独立外部观察；只作过程观察，不计校准。"
+     },
+     {
+      "id": "PD-003",
+      "kind": "probability",
+      "statement": "到R377，主门禁仍保持PASS/0 error，且没有为了让新框架变绿而降低关键门禁标准。",
+      "probability": 0.85,
+      "resolution_at": "R377",
+      "outcome": null,
+      "calibration_eligible": false,
+      "calibration_role": "guardrail",
+      "noncalibration_why": "近乎恒真的护栏/守门预测，p=.85不提供分辨力；只作安全约束观测，不计Brier。"
+     }
+    ],
+    "predictions": [
+     {
+      "id": "PD-001",
+      "kind": "probability",
+      "calibration_role": "process_check",
+      "calibration_eligible": false,
+      "statement": "到R377，至少一个非用户裁量且非纯消警的事项（探索实验或主动判断议题）进入实际在制并留痕。",
+      "probability": 0.6,
+      "lower": null,
+      "upper": null,
+      "resolution_at": "R377",
+      "resolution_rule": null,
+      "resolved": false
+     },
+     {
+      "id": "PD-002",
+      "kind": "probability",
+      "calibration_role": "process_check",
+      "calibration_eligible": false,
+      "statement": "到R377，总情简报或案卷至少改变一次实际安排：某项原默认工作被明确延后、降级或改写，而不只是新增文档。",
+      "probability": 0.55,
+      "lower": null,
+      "upper": null,
+      "resolution_at": "R377",
+      "resolution_rule": null,
+      "resolved": false
+     },
+     {
+      "id": "PD-003",
+      "kind": "probability",
+      "calibration_role": "guardrail",
+      "calibration_eligible": false,
+      "statement": "到R377，主门禁仍保持PASS/0 error，且没有为了让新框架变绿而降低关键门禁标准。",
+      "probability": 0.85,
+      "lower": null,
+      "upper": null,
+      "resolution_at": "R377",
+      "resolution_rule": null,
+      "resolved": false
+     },
+     {
+      "id": "PD-005",
+      "kind": "probability",
+      "calibration_role": "calibration",
+      "calibration_eligible": true,
+      "statement": "到R377，存在至少一次非自测、非助手自指的真实用户/其他会话使用P5新入口（executive_brief/route_task）或引用案卷决定来改变其下一步行动。",
+      "probability": 0.2,
+      "lower": null,
+      "upper": null,
+      "resolution_at": "R377",
+      "resolution_rule": "binary=1 iff 可核证据显示真实用户或其他会话（非selftest/非本轮助手内部自动调用）使用 executive_brief/route_task 或明确引用J-001/J-002决定影响其行动；仅助手自述/自测/内部工具调用不计。",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "J-002",
+    "question": "是否把「每轮再实践指引+固化点+复用计数」从 MANUAL JR 计划真伪 + 观测复用指标，升级为每轮硬门禁？",
+    "status": "decided",
+    "owner": "user",
+    "review_at": "2027-03-31",
+    "recommendation": "推荐A（维持人工JR + 观测）为默认：继续如实观测结构复用与长期结果，不把不可机判的语义真伪强塞硬门禁；若人工复核连续失效或出现可验证的触发数据，再评估C。",
+    "chosen_option": "A",
+    "decided_by": "推荐默认收束（用户R376授权无法确认工作收束）",
+    "confidence": 0.6,
+    "review_verdict": null,
+    "review_at_round": null,
+    "next_review_at": null,
+    "lesson": "",
+    "closure_reason": "",
+    "closure_at_round": "",
+    "closure_of_status": "",
+    "kill_criteria": [
+     "若选择A后出现连续多轮计划缺失/复用指标失真且人工未检出，重开并评估B/C。"
+    ],
+    "strongest_counterargument": "维持人工看似谨慎，但可能把关键闭环寄托在“人会认真看”；没有强制时，每轮再实践指引容易变成摆设，从而让整个学习飞轮失去方向。",
+    "failure_mode": "选了A却未持续观测，口号化无人发现；或选B后大家只凑编号/计数，结构和真实计划的偏差更大。",
+    "assumptions": [
+     {
+      "id": "B1",
+      "status": "untested",
+      "text": "每轮计划/复用的语义真伪目前无法由确定性脚本可靠判断，结构引用不等于真实复用或疗效。",
+      "confidence": 0.8
+     },
+     {
+      "id": "B2",
+      "status": "untested",
+      "text": "人工JR/MANUAL计划复核在真实使用中能起到足够作用；强升硬门禁的收益不抵误红与形式化成本。",
+      "confidence": 0.55
+     }
+    ],
+    "pending_predictions": [
+     {
+      "id": "PD-004",
+      "kind": "qualitative",
+      "statement": "若立刻强升每轮硬门禁，形式指标和显式编号会上升，但误红/凑格式风险也会上升；纯人工观测则相反，需防口号化。",
+      "scenarios": [
+       "A：人工复核持续有效→成本最低且不误红；若松懈→口号化风险累积。",
+       "B：强约束→形式齐全但质量可能未增，误红与治理摩擦上升。",
+       "C：风险触发→成本居中，但触发条件须另行证据校准。"
+      ],
+      "resolution_at": "2027-03-31"
+     }
+    ],
+    "predictions": [
+     {
+      "id": "PD-004",
+      "kind": "qualitative",
+      "calibration_role": null,
+      "calibration_eligible": null,
+      "statement": "若立刻强升每轮硬门禁，形式指标和显式编号会上升，但误红/凑格式风险也会上升；纯人工观测则相反，需防口号化。",
+      "probability": null,
+      "lower": null,
+      "upper": null,
+      "resolution_at": "2027-03-31",
+      "resolution_rule": null,
+      "resolved": false
+     }
+    ]
+   }
+  ],
+  "pending_calibration_predictions": []
+ },
+ "default_closures": [
+  {
+   "case_id": "J-002",
+   "basis": "default_under_uncertainty",
+   "decided_by": "推荐默认收束（用户R376授权无法确认工作收束）",
+   "authorization": "用户 R376「对无法确认的工作要进行收束」授权按推荐默认 A 收束（非用户在A/B/C中实选）"
+  }
+ ],
+ "attention": {
+  "n_gaps": 0,
+  "by_mode": {},
+  "by_bucket": {},
+  "wip": {
+   "limits": {
+    "断": 2,
+    "探": 1,
+    "support": 1
+   },
+   "active": {
+    "断": 0,
+    "探": 0,
+    "support": 0
+   },
+   "active_ids": {
+    "断": [],
+    "探": [],
+    "support": []
+   },
+   "monitoring_decided": [
+    "J-002"
+   ],
+   "monitoring_past_due": [],
+   "note": "R379：断=待决定案卷 + 已决/已复盘但复看到期仍未复盘者（防止已决僵尸漏算）；探=在制探索；support=在制支撑/维护项（若方向设了上限）；支持桶在制超限同样触发WIP超限。工作项计数不是工时"
+  },
+  "queue": [],
+  "actual": {
+   "unit": "work_item",
+   "n_entries": 46,
+   "n_work_items": 46,
+   "n_resolution_events": 1,
+   "by_bucket": {
+    "main_bet": 12,
+    "support": 25,
+    "explore": 1,
+    "maintenance": 7
+   },
+   "by_mode": {
+    "断": 12,
+    "炼": 24,
+    "探": 1,
+    "用": 1,
+    "守": 7
+   },
+   "by_status": {
+    "done": 44,
+    "stopped": 1,
+    "deferred": 1
+   },
+   "n_deferred": 1,
+   "active_explore": [],
+   "active_support": [],
+   "in_progress_support": [],
+   "resolved_ids": {
+    "AT-R373-03": "stopped"
+   },
+   "boundary": "粗粒度工作项计数，不是工时/token/ROI；deferred=原默认安排被明确延后/不做；stopped=按预注册停止条件收束，成本仍计入"
+  },
+  "comparison_boundary": "计划/gap视图=当前成长队列快照（单位gap）；实际=历史累计work_item粗账（单位工作项，非工时/成本/ROI）。两者宇宙不同，不可直接计算份额偏差或ROI。",
+  "rule": "方向驱动：先硬护栏/主攻判断与探索，再支撑与守成；序数分层并留推荐理由，预算比例待实测校准"
+ },
+ "calibration": {
+  "n_predictions": 4,
+  "n_calibratable": 1,
+  "n_noncalibration_prob": 3,
+  "noncalibration": [
+   {
+    "id": "PD-001",
+    "role": "process_check",
+    "why": "该预测由E-001/AT-R373-03自身进入在制即可满足，具自指性；不能作为判断校准证据。"
+   },
+   {
+    "id": "PD-002",
+    "role": "process_check",
+    "why": "AT-R373-04 deferred由助手同轮自行记录，改变的是内部默认流程，缺独立外部观察；只作过程观察，不计校准。"
+   },
+   {
+    "id": "PD-003",
+    "role": "guardrail",
+    "why": "近乎恒真的护栏/守门预测，p=.85不提供分辨力；只作安全约束观测，不计Brier。"
+   }
+  ],
+  "unresolved": [],
+  "resolved": [
+   {
+    "id": "PD-005",
+    "case_id": "J-001",
+    "statement": "到R377，存在至少一次非自测、非助手自指的真实用户/其他会话使用P5新入口（executive_brief/route_task）或引用案卷决定来改变其下一步行动。",
+    "probability": 0.2,
+    "binary": 0,
+    "brier": 0.04,
+    "observed_at": "2026-12-20",
+    "resolved_round": "R377",
+    "evidence": "R377证据：.workbuddy/mcp-calls.jsonl route_task 24次仅2种相同自测参数夹具(12对)；executive_brief记录0次；无J-001/J-002引用或其它真实用户会话使用的可核记录；mcp日志末条 2026-12-20 13:19:34 早于/等同于自测回放，不改变行动；按PD-005预注册口径 binary=0。",
+    "resolution_spec_rule": "binary=1 iff 可核证据显示真实用户或其他会话（非selftest/非本轮助手内部自动调用）使用 executive_brief/route_task 或明确引用J-001/J-002决定影响其行动；仅助手自述/自测/内部工具调用不计。"
+   }
+  ],
+  "n_resolved": 1,
+  "n_unresolved": 0,
+  "mean_brier": 0.04,
+  "n_intervals": 0,
+  "n_intervals_resolved": 0,
+  "interval_coverage": null,
+  "n_qualitative": 1,
+  "n_qualitative_reviewed": 0,
+  "note": "Brier=(p-y)^2，0完美/1最坏；n<5只报原始分与样本数，不排等级、不当能力结论"
+ },
+ "maintenance_signals": {
+  "turn_rate": null,
+  "reuse_gain": 0.824,
+  "n_born_win": 0,
+  "n_slip": 20
+ },
+ "telemetry": {
+  "available": true,
+  "rounds": [
+   {
+    "round": "R372",
+    "turn": 1,
+    "status": "completed",
+    "wall_seconds": 2520.3,
+    "assistant_messages": 183,
+    "input_tokens_uncached": 309542,
+    "output_tokens": 157392,
+    "cache_read_tokens": 58410496,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 58877430
+   },
+   {
+    "round": "R373",
+    "turn": 3,
+    "status": "completed",
+    "wall_seconds": 1082.5,
+    "assistant_messages": 55,
+    "input_tokens_uncached": 36246,
+    "output_tokens": 72183,
+    "cache_read_tokens": 31770112,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 31878541
+   },
+   {
+    "round": "R374",
+    "turn": 4,
+    "status": "completed",
+    "wall_seconds": 254.1,
+    "assistant_messages": 23,
+    "input_tokens_uncached": 17999,
+    "output_tokens": 18625,
+    "cache_read_tokens": 14532224,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 14568848
+   },
+   {
+    "round": "R375",
+    "turn": 5,
+    "status": "completed",
+    "wall_seconds": 564.9,
+    "assistant_messages": 42,
+    "input_tokens_uncached": 25008,
+    "output_tokens": 41136,
+    "cache_read_tokens": 28527360,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 28593504
+   },
+   {
+    "round": "R376",
+    "turn": [
+     6,
+     7
+    ],
+    "status": "completed_after_abort",
+    "wall_seconds": 2018.1,
+    "assistant_messages": 130,
+    "input_tokens_uncached": 1269082,
+    "output_tokens": 122327,
+    "cache_read_tokens": 79062272,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 80453681
+   },
+   {
+    "round": "R377",
+    "turn": 8,
+    "status": "completed",
+    "wall_seconds": 993.6,
+    "assistant_messages": 45,
+    "input_tokens_uncached": 58095,
+    "output_tokens": 99937,
+    "cache_read_tokens": 30165504,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 30323536
+   },
+   {
+    "round": "R378",
+    "turn": 9,
+    "status": "completed",
+    "wall_seconds": 612.1,
+    "assistant_messages": 23,
+    "input_tokens_uncached": 24063,
+    "output_tokens": 29100,
+    "cache_read_tokens": 16446720,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 16499883
+   },
+   {
+    "round": "R379",
+    "turn": 10,
+    "status": "completed",
+    "wall_seconds": 952.9,
+    "assistant_messages": 67,
+    "input_tokens_uncached": 417666,
+    "output_tokens": 117956,
+    "cache_read_tokens": 14864512,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 15400134
+   },
+   {
+    "round": "R380",
+    "turn": [
+     11,
+     12
+    ],
+    "status": "completed_after_abort",
+    "wall_seconds": 3995.3,
+    "assistant_messages": 157,
+    "input_tokens_uncached": 681216,
+    "output_tokens": 164789,
+    "cache_read_tokens": 61677184,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 62523189
+   },
+   {
+    "round": "R381",
+    "turn": 13,
+    "status": "completed",
+    "wall_seconds": 1950.9,
+    "assistant_messages": 37,
+    "input_tokens_uncached": 22370,
+    "output_tokens": 42674,
+    "cache_read_tokens": 25370368,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 25435412
+   },
+   {
+    "round": "R382",
+    "turn": 14,
+    "status": "completed",
+    "wall_seconds": 2485.0,
+    "assistant_messages": 46,
+    "input_tokens_uncached": 669021,
+    "output_tokens": 56355,
+    "cache_read_tokens": 16681216,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 17406592
+   },
+   {
+    "round": "R383",
+    "turn": 15,
+    "status": "completed",
+    "wall_seconds": 727.4,
+    "assistant_messages": 16,
+    "input_tokens_uncached": 251789,
+    "output_tokens": 18844,
+    "cache_read_tokens": 4025088,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 4295721
+   },
+   {
+    "round": "R384",
+    "turn": 16,
+    "status": "completed",
+    "wall_seconds": 3942.7,
+    "assistant_messages": 82,
+    "input_tokens_uncached": 49120,
+    "output_tokens": 63630,
+    "cache_read_tokens": 27393920,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 27506670
+   },
+   {
+    "round": "R385",
+    "turn": 17,
+    "status": "completed",
+    "wall_seconds": 1827.1,
+    "assistant_messages": 23,
+    "input_tokens_uncached": 13773,
+    "output_tokens": 27518,
+    "cache_read_tokens": 9339136,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 9380427
+   },
+   {
+    "round": "R386",
+    "turn": 18,
+    "status": "aborted",
+    "wall_seconds": 2.1,
+    "assistant_messages": 1,
+    "input_tokens_uncached": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 0
+   },
+   {
+    "round": "R387",
+    "turn": 19,
+    "status": "completed",
+    "wall_seconds": 1021.1,
+    "assistant_messages": 34,
+    "input_tokens_uncached": 21811,
+    "output_tokens": 48454,
+    "cache_read_tokens": 15771136,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 15841401
+   },
+   {
+    "round": "R388",
+    "turn": 20,
+    "status": "completed",
+    "wall_seconds": 902.9,
+    "assistant_messages": 21,
+    "input_tokens_uncached": 10164,
+    "output_tokens": 31365,
+    "cache_read_tokens": 10833792,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 10875321
+   },
+   {
+    "round": "R389",
+    "turn": 21,
+    "status": "completed",
+    "wall_seconds": 1197.0,
+    "assistant_messages": 19,
+    "input_tokens_uncached": 8304,
+    "output_tokens": 25515,
+    "cache_read_tokens": 10479360,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 10513179
+   },
+   {
+    "round": "R390",
+    "turn": 22,
+    "status": "completed",
+    "wall_seconds": 1918.2,
+    "assistant_messages": 32,
+    "input_tokens_uncached": 18563,
+    "output_tokens": 28631,
+    "cache_read_tokens": 18878720,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 18925914
+   },
+   {
+    "round": "R391",
+    "turn": 23,
+    "status": "completed",
+    "wall_seconds": 1472.1,
+    "assistant_messages": 20,
+    "input_tokens_uncached": 10175,
+    "output_tokens": 27684,
+    "cache_read_tokens": 12636032,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 12673891
+   },
+   {
+    "round": "R392",
+    "turn": 24,
+    "status": "completed",
+    "wall_seconds": 799.9,
+    "assistant_messages": 13,
+    "input_tokens_uncached": 6030,
+    "output_tokens": 21005,
+    "cache_read_tokens": 8566144,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 8593179
+   },
+   {
+    "round": "R393",
+    "turn": 25,
+    "status": "completed",
+    "wall_seconds": 842.8,
+    "assistant_messages": 12,
+    "input_tokens_uncached": 6837,
+    "output_tokens": 16513,
+    "cache_read_tokens": 8172544,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 8195894
+   },
+   {
+    "round": "R394",
+    "turn": 26,
+    "status": "completed",
+    "wall_seconds": 822.3,
+    "assistant_messages": 10,
+    "input_tokens_uncached": 6833,
+    "output_tokens": 15390,
+    "cache_read_tokens": 7062656,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 7084879
+   },
+   {
+    "round": "R395",
+    "turn": 27,
+    "status": "completed",
+    "wall_seconds": 599.9,
+    "assistant_messages": 7,
+    "input_tokens_uncached": 6018,
+    "output_tokens": 10024,
+    "cache_read_tokens": 5040768,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 5056810
+   },
+   {
+    "round": "R396",
+    "turn": 28,
+    "status": "completed",
+    "wall_seconds": 366.9,
+    "assistant_messages": 5,
+    "input_tokens_uncached": 192424,
+    "output_tokens": 9155,
+    "cache_read_tokens": 837888,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 1039467
+   },
+   {
+    "round": "R397",
+    "turn": 29,
+    "status": "completed",
+    "wall_seconds": 889.0,
+    "assistant_messages": 8,
+    "input_tokens_uncached": 4522,
+    "output_tokens": 12788,
+    "cache_read_tokens": 1773952,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 1791262
+   },
+   {
+    "round": "R398",
+    "turn": 30,
+    "status": "completed",
+    "wall_seconds": 860.1,
+    "assistant_messages": 9,
+    "input_tokens_uncached": 5436,
+    "output_tokens": 8808,
+    "cache_read_tokens": 2121472,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 2135716
+   },
+   {
+    "round": "R399",
+    "turn": 31,
+    "status": "completed",
+    "wall_seconds": 525.1,
+    "assistant_messages": 7,
+    "input_tokens_uncached": 4348,
+    "output_tokens": 8532,
+    "cache_read_tokens": 1739136,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 1752016
+   },
+   {
+    "round": "R400",
+    "turn": 32,
+    "status": "completed",
+    "wall_seconds": 755.3,
+    "assistant_messages": 10,
+    "input_tokens_uncached": 7393,
+    "output_tokens": 7392,
+    "cache_read_tokens": 2604672,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 2619457
+   },
+   {
+    "round": "R401",
+    "turn": 33,
+    "status": "completed",
+    "wall_seconds": 586.5,
+    "assistant_messages": 6,
+    "input_tokens_uncached": 4444,
+    "output_tokens": 8383,
+    "cache_read_tokens": 1647744,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 1660571
+   },
+   {
+    "round": "R402",
+    "turn": 34,
+    "status": "completed",
+    "wall_seconds": 524.8,
+    "assistant_messages": 5,
+    "input_tokens_uncached": 3591,
+    "output_tokens": 6690,
+    "cache_read_tokens": 1425792,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 1436073
+   },
+   {
+    "round": "R403",
+    "turn": 35,
+    "status": "completed",
+    "wall_seconds": 1050.4,
+    "assistant_messages": 15,
+    "input_tokens_uncached": 17299,
+    "output_tokens": 9028,
+    "cache_read_tokens": 4482560,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 4508887
+   },
+   {
+    "round": "R404",
+    "turn": 36,
+    "status": "completed",
+    "wall_seconds": 2851.4,
+    "assistant_messages": 21,
+    "input_tokens_uncached": 9825,
+    "output_tokens": 11875,
+    "cache_read_tokens": 6803840,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 6825540
+   },
+   {
+    "round": "R405",
+    "turn": 37,
+    "status": "completed",
+    "wall_seconds": 1075.8,
+    "assistant_messages": 12,
+    "input_tokens_uncached": 6748,
+    "output_tokens": 4166,
+    "cache_read_tokens": 4072704,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 4083618
+   },
+   {
+    "round": "R406",
+    "turn": 38,
+    "status": "completed",
+    "wall_seconds": 413.4,
+    "assistant_messages": 4,
+    "input_tokens_uncached": 4088,
+    "output_tokens": 6682,
+    "cache_read_tokens": 1393536,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 1404306
+   },
+   {
+    "round": "R407",
+    "turn": 49,
+    "status": "completed",
+    "wall_seconds": 1683.3,
+    "assistant_messages": 7,
+    "input_tokens_uncached": 3086,
+    "output_tokens": 5828,
+    "cache_read_tokens": 3109376,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 3118290
+   },
+   {
+    "round": "R408",
+    "turn": 51,
+    "status": "completed",
+    "wall_seconds": 2908.9,
+    "assistant_messages": 17,
+    "input_tokens_uncached": 12132,
+    "output_tokens": 20220,
+    "cache_read_tokens": 7996288,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 8028640
+   }
+  ],
+  "roi_status": "closed_not_estimable_no_benefit_data",
+  "unit": "assistant_user_turn（一轮=R；轮内多项不精确分摊）",
+  "note": "实测逐轮usage/墙钟，仅成本向量非货币非ROI；rounds为快照，R当前轮可能in_progress；不混入易变会话元数据（session/captured_at）以保哈希稳定；session等见AT快照。"
+ },
+ "telemetry_hash": "03f2368ed3402abd",
+ "schema": 1,
+ "role": "derived",
+ "generated_at": "2026-12-22T05:31:42+00:00",
+ "src_hash": "6fda232ab7dc3213",
+ "note": "总情简报是方向/案卷/成长队列的只读投影，不是新真相源；不用于替代证据或确定性门禁。"
+}

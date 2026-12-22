@@ -2,7 +2,7 @@
  "schema": 1,
  "role": "derived",
  "why": "多轮认知消融：分层逐轮、容量受限、跨轮单调、判别力回测、复判触发（吸收游戏实践多轮融合）",
- "n_criteria": 152,
+ "n_criteria": 153,
  "cap_per_round": 10,
  "self_assess_every": 5,
  "layers": {
@@ -43,12 +43,12 @@
      "revisit_if": "该族新增 member（重新承重）"
     }
    ],
-   "remaining_after": 152,
+   "remaining_after": 153,
    "replay": {
     "prev_round": 0,
     "prev_objects": [],
     "prev_remaining": null,
-    "remaining_after": 152,
+    "remaining_after": 153,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -84,14 +84,14 @@
      "revisit_if": "该算子新增判据承载"
     }
    ],
-   "remaining_after": 152,
+   "remaining_after": 153,
    "replay": {
     "prev_round": 1,
     "prev_objects": [
      "MM-16"
     ],
-    "prev_remaining": 152,
-    "remaining_after": 152,
+    "prev_remaining": 153,
+    "remaining_after": 153,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -127,14 +127,14 @@
      "revisit_if": "该量子类新增判据"
     }
    ],
-   "remaining_after": 152,
+   "remaining_after": 153,
    "replay": {
     "prev_round": 2,
     "prev_objects": [
      "ORDER"
     ],
-    "prev_remaining": 152,
-    "remaining_after": 152,
+    "prev_remaining": 153,
+    "remaining_after": 153,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -224,14 +224,14 @@
      "revisit_if": "补 born_from 后从积压移除"
     }
    ],
-   "remaining_after": 152,
+   "remaining_after": 153,
    "replay": {
     "prev_round": 3,
     "prev_objects": [
      "existence"
     ],
-    "prev_remaining": 152,
-    "remaining_after": 152,
+    "prev_remaining": 153,
+    "remaining_after": 153,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -339,7 +339,7 @@
      "revisit_if": "补 born_from 后从积压移除"
     }
    ],
-   "remaining_after": 152,
+   "remaining_after": 153,
    "replay": {
     "prev_round": 4,
     "prev_objects": [
@@ -354,8 +354,8 @@
      "cogledger.py#check_exit",
      "cogledger.py#check_layers"
     ],
-    "prev_remaining": 152,
-    "remaining_after": 152,
+    "prev_remaining": 153,
+    "remaining_after": 153,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -457,7 +457,7 @@
      "revisit_if": "补 born_from 后从积压移除"
     }
    ],
-   "remaining_after": 152,
+   "remaining_after": 153,
    "replay": {
     "prev_round": 5,
     "prev_objects": [
@@ -472,8 +472,8 @@
      "check_landing_forms",
      "check_origin"
     ],
-    "prev_remaining": 152,
-    "remaining_after": 152,
+    "prev_remaining": 153,
+    "remaining_after": 153,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -524,5 +524,5 @@
   "errors": [],
   "warnings": []
  },
- "src_hash": "a19b3bc9ded49c6c"
+ "src_hash": "ff91288749611167"
 }

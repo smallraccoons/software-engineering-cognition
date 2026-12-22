@@ -1,212 +1,61 @@
 {
-  "source_hash": "21ac6e90b8a41a0d2574d0fbe1bc604674a945a10f104238fe860cef98481956",
-  "n_sources": 289,
+  "source_hash": "2197c4d0a9df93884ce70fa36094c220ff9da8bece7d8906e2988543f62eea36",
+  "n_sources": 513,
   "status": "PASS",
-  "at": "2026-12-20 10:00:06",
+  "at": "2026-12-22 13:54:13",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 19,
-  "n_matrix": 169,
-  "elapsed_ms": 90880,
+  "n_warn": 8,
+  "n_matrix": 177,
+  "elapsed_ms": 48670,
   "errs": [],
   "warns": [
     {
-      "h": "0c53160d09c6",
-      "k": "MM：# 条机制条目无任何真值 case 验证（MM-# MM-#）——自称可召回，未经实测",
-      "m": "MM：2 条机制条目无任何真值 case 验证（MM-19, MM-20）——自称可召回，未经实测"
+      "h": "0913ad4f68ee",
+      "k": "NPM profile r#-isolated 分发快照滞后（非执行载体）：#处[scripts/layout_hygiene.py, scripts/negderived.py, scripts/pack.py, scripts/resc",
+      "m": "NPM profile r217-isolated 分发快照滞后（非执行载体）：5处[scripts/layout_hygiene.py, scripts/negderived.py, scripts/pack.py, scripts/rescan.py]——快照态由 dist 重装更新，不判红；执行载体新鲜度看入口直"
     },
     {
-      "h": "1d0fec928703",
-      "k": "ML 跨格族 生成器派生：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
-      "m": "ML 跨格族 生成器派生：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
+      "h": "f2722de39d5d",
+      "k": "容量趋势预警：archive 余 #% 已达 target，但按历史速率 # 轮后贴线；本轮处置＝净减（已认可 compress），非另寻迁移出口",
+      "m": "容量趋势预警：archive 余 0.99% 已达 target，但按历史速率 0 轮后贴线；本轮处置＝净减（已认可 compress），非另寻迁移出口"
     },
     {
-      "h": "982492382cc5",
-      "k": "ML 跨格族 全集对账：手填 LEDGER×COVER 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
-      "m": "ML 跨格族 全集对账：手填 LEDGER×COVER 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
+      "h": "cd88362650f0",
+      "k": "容量治理台账落后当前轮 # 轮（台账 R# / 当前 R#）——控制器未按轮运行",
+      "m": "容量治理台账落后当前轮 2 轮（台账 R406 / 当前 R408）——控制器未按轮运行"
     },
     {
-      "h": "c93b76820d41",
-      "k": "ML 跨格族 双表征互证：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
-      "m": "ML 跨格族 双表征互证：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
+      "h": "00b94b34ca3f",
+      "k": "格局体检：散乱备份 scripts\\.bak-cogtopo-#-RC#py——应 gitignore（防跟踪）或由 gc 超期回收",
+      "m": "格局体检：散乱备份 scripts\\.bak-cogtopo-1222-RC1.py——应 gitignore（防跟踪）或由 gc 超期回收"
     },
     {
-      "h": "10a44520ca9b",
-      "k": "归因类 attr:口径漂移 成员级 #/# 无 GUARDED_BY，但有类目级守卫（contr:X#contr:X#contr:X#）",
-      "m": "归因类 attr:口径漂移 成员级 3/12 无 GUARDED_BY，但有类目级守卫（contr:X12,contr:X15,contr:X8）"
+      "h": "7f87da79131e",
+      "k": "量纲处置声明陈旧：src_hash 不等于现行权威源",
+      "m": "量纲处置声明陈旧：src_hash 不等于现行权威源"
     },
     {
-      "h": "a7abf94e3e8c",
-      "k": "归因类 attr:域混用 成员级 #/# 无 GUARDED_BY，但有类目级守卫（contr:X#contr:X#）",
-      "m": "归因类 attr:域混用 成员级 2/7 无 GUARDED_BY，但有类目级守卫（contr:X5,contr:X7）"
+      "h": "6407b0337fca",
+      "k": "执行深度浅：hygiene=# < #（门禁卫生）",
+      "m": "执行深度浅：hygiene=0.75 < 0.90（门禁卫生）"
     },
     {
-      "h": "b352a63dcac6",
-      "k": "归因类 attr:指针断链 成员级 #/# 无 GUARDED_BY，但有类目级守卫（contr:X#contr:X#contr:X#）",
-      "m": "归因类 attr:指针断链 成员级 3/3 无 GUARDED_BY，但有类目级守卫（contr:X13,contr:X14,contr:X4）"
+      "h": "3bb6f099c17c",
+      "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
+      "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
     },
     {
-      "h": "2fbab75f46a2",
-      "k": "维度地图：载体共用 → 归并候选 物理结构↔语义(scripts/ast_op_sem.py)",
-      "m": "维度地图：载体共用 → 归并候选 物理结构↔语义(scripts/ast_op_sem.py)"
-    },
-    {
-      "h": "31ccf28efa9a",
-      "k": "维度地图：读数多量 → 分化候选 物理结构、定义",
-      "m": "维度地图：读数多量 → 分化候选 物理结构、定义"
-    },
-    {
-      "h": "efbe5d3a9cc0",
-      "k": "元认知产出不均匀：# 个有语料的域无候选（bidding:#、x-#:#）",
-      "m": "元认知产出不均匀：2 个有语料的域无候选（bidding:1、x-ecfbcfff:1）"
-    },
-    {
-      "h": "60ac6d0a349f",
-      "k": "规模红线：# 白名单文件行数较登记只增不减（cognition_gate.py+# harvest.py+# write_points.py+#）——进度条未走",
-      "m": "规模红线：3 白名单文件行数较登记只增不减（cognition_gate.py+1554, harvest.py+82, write_points.py+6）——进度条未走"
-    },
-    {
-      "h": "4d30cf521f73",
-      "k": "四步闭环：近 # 轮中 # 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，不算缺步；仅报数）：R# R# R# R# R# R# R# R#",
-      "m": "四步闭环：近 18 轮中 17 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，不算缺步；仅报数）：R350, R353, R354, R355, R356, R357, R358, R360"
-    },
-    {
-      "h": "c9fb3298b31d",
-      "k": "阈值依据：#/# 阈值真拍数（无绑定依据文本）——如 abstraction_lattice.py.MAX_TRAVERSE_DEPTH, abstraction_lattice.py.MIN_SUPPORT, abstraction_la",
-      "m": "阈值依据：41/65 阈值真拍数（无绑定依据文本）——如 abstraction_lattice.py.MAX_TRAVERSE_DEPTH, abstraction_lattice.py.MIN_SUPPORT, abstraction_lattice.py.MIN_BORROWED, active_cognitio"
-    },
-    {
-      "h": "05686d57451d",
-      "k": "用户待办（留给你的）# 条未处置：method 缺 # 卡 family-cell-map pending_ratify——是否给一; 无依据阈值是否逐个补依据（或继续 waive）——R# 现数三档：阈值共 # = code 绑; DSH",
-      "m": "用户待办（留给你的）11 条未处置：method 缺 48 卡 family-cell-map pending_ratify——是否给一; 无依据阈值是否逐个补依据（或继续 waive）——R305 现数三档：阈值共 49 = code 绑; DSH 的 B' 指针（AGENTS.md 加认知插件工具指针）要不要我加（"
-    },
-    {
-      "h": "9da86480af1d",
-      "k": "四元组 J.Phi 部分落地：property_classes.classes: covered # / partial # / missing #（有 missing ⇒ 该空间性质类不完备）",
-      "m": "四元组 J.Phi 部分落地：property_classes.classes: covered 3 / partial 0 / missing 1（有 missing ⇒ 该空间性质类不完备）"
-    },
-    {
-      "h": "d75b819e388d",
-      "k": "射程自检[R#] check_curriculum_order（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）",
-      "m": "射程自检[R4] check_curriculum_order（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）"
-    },
-    {
-      "h": "5878c052bd8b",
-      "k": "射程自检[R#] check_garden_path（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）",
-      "m": "射程自检[R4] check_garden_path（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）"
-    },
-    {
-      "h": "45907d7e40f1",
-      "k": "射程自检[R#b] check_layout_hygiene（依据=delegated）：委托落空：budget_governor#layout_hygiene 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明",
-      "m": "射程自检[R3b] check_layout_hygiene（依据=delegated）：委托落空：budget_governor#layout_hygiene 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明"
-    },
-    {
-      "h": "412962199104",
-      "k": "射程自检[R#] check_prerequisite（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）",
-      "m": "射程自检[R4] check_prerequisite（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）"
+      "h": "97cb485aded1",
+      "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
+      "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
     }
   ],
   "prev": {
-    "source_hash": "33a1d8736dea7c82b78accb551fafa282523d86216e0ae20de9bf23006c7fe44",
+    "source_hash": "2197c4d0a9df93884ce70fa36094c220ff9da8bece7d8906e2988543f62eea36",
     "status": "PASS",
-    "at": "2026-12-20 09:50:21",
-    "n_warn": 19,
-    "warns": [
-      {
-        "h": "0c53160d09c6",
-        "k": "MM：# 条机制条目无任何真值 case 验证（MM-# MM-#）——自称可召回，未经实测",
-        "m": "MM：2 条机制条目无任何真值 case 验证（MM-19, MM-20）——自称可召回，未经实测"
-      },
-      {
-        "h": "1d0fec928703",
-        "k": "ML 跨格族 生成器派生：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
-        "m": "ML 跨格族 生成器派生：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
-      },
-      {
-        "h": "982492382cc5",
-        "k": "ML 跨格族 全集对账：手填 LEDGER×COVER 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
-        "m": "ML 跨格族 全集对账：手填 LEDGER×COVER 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
-      },
-      {
-        "h": "c93b76820d41",
-        "k": "ML 跨格族 双表征互证：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红",
-        "m": "ML 跨格族 双表征互证：手填 CRITERION×ALIGN 是成员格之一但非多数（多数 CRITERION×JUDGE）——机制作用于更一般对象时属合法形态，报数不判红"
-      },
-      {
-        "h": "10a44520ca9b",
-        "k": "归因类 attr:口径漂移 成员级 #/# 无 GUARDED_BY，但有类目级守卫（contr:X#contr:X#contr:X#）",
-        "m": "归因类 attr:口径漂移 成员级 3/12 无 GUARDED_BY，但有类目级守卫（contr:X12,contr:X15,contr:X8）"
-      },
-      {
-        "h": "a7abf94e3e8c",
-        "k": "归因类 attr:域混用 成员级 #/# 无 GUARDED_BY，但有类目级守卫（contr:X#contr:X#）",
-        "m": "归因类 attr:域混用 成员级 2/7 无 GUARDED_BY，但有类目级守卫（contr:X5,contr:X7）"
-      },
-      {
-        "h": "b352a63dcac6",
-        "k": "归因类 attr:指针断链 成员级 #/# 无 GUARDED_BY，但有类目级守卫（contr:X#contr:X#contr:X#）",
-        "m": "归因类 attr:指针断链 成员级 3/3 无 GUARDED_BY，但有类目级守卫（contr:X13,contr:X14,contr:X4）"
-      },
-      {
-        "h": "2fbab75f46a2",
-        "k": "维度地图：载体共用 → 归并候选 物理结构↔语义(scripts/ast_op_sem.py)",
-        "m": "维度地图：载体共用 → 归并候选 物理结构↔语义(scripts/ast_op_sem.py)"
-      },
-      {
-        "h": "31ccf28efa9a",
-        "k": "维度地图：读数多量 → 分化候选 物理结构、定义",
-        "m": "维度地图：读数多量 → 分化候选 物理结构、定义"
-      },
-      {
-        "h": "efbe5d3a9cc0",
-        "k": "元认知产出不均匀：# 个有语料的域无候选（bidding:#、x-#:#）",
-        "m": "元认知产出不均匀：2 个有语料的域无候选（bidding:1、x-ecfbcfff:1）"
-      },
-      {
-        "h": "60ac6d0a349f",
-        "k": "规模红线：# 白名单文件行数较登记只增不减（cognition_gate.py+# harvest.py+# write_points.py+#）——进度条未走",
-        "m": "规模红线：3 白名单文件行数较登记只增不减（cognition_gate.py+1554, harvest.py+82, write_points.py+6）——进度条未走"
-      },
-      {
-        "h": "bf3cbfd0d5b4",
-        "k": "四步闭环：近 # 轮中 # 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，不算缺步；仅报数）：R# R# R# R# R# R# R# R#",
-        "m": "四步闭环：近 18 轮中 16 轮无「born_from 新判据」（该轮为非判据类处置：派生器/数据/口径/文档，不算缺步；仅报数）：R350, R353, R354, R355, R356, R357, R358, R360"
-      },
-      {
-        "h": "c9fb3298b31d",
-        "k": "阈值依据：#/# 阈值真拍数（无绑定依据文本）——如 abstraction_lattice.py.MAX_TRAVERSE_DEPTH, abstraction_lattice.py.MIN_SUPPORT, abstraction_la",
-        "m": "阈值依据：41/65 阈值真拍数（无绑定依据文本）——如 abstraction_lattice.py.MAX_TRAVERSE_DEPTH, abstraction_lattice.py.MIN_SUPPORT, abstraction_lattice.py.MIN_BORROWED, active_cognitio"
-      },
-      {
-        "h": "05686d57451d",
-        "k": "用户待办（留给你的）# 条未处置：method 缺 # 卡 family-cell-map pending_ratify——是否给一; 无依据阈值是否逐个补依据（或继续 waive）——R# 现数三档：阈值共 # = code 绑; DSH",
-        "m": "用户待办（留给你的）11 条未处置：method 缺 48 卡 family-cell-map pending_ratify——是否给一; 无依据阈值是否逐个补依据（或继续 waive）——R305 现数三档：阈值共 49 = code 绑; DSH 的 B' 指针（AGENTS.md 加认知插件工具指针）要不要我加（"
-      },
-      {
-        "h": "9da86480af1d",
-        "k": "四元组 J.Phi 部分落地：property_classes.classes: covered # / partial # / missing #（有 missing ⇒ 该空间性质类不完备）",
-        "m": "四元组 J.Phi 部分落地：property_classes.classes: covered 3 / partial 0 / missing 1（有 missing ⇒ 该空间性质类不完备）"
-      },
-      {
-        "h": "d75b819e388d",
-        "k": "射程自检[R#] check_curriculum_order（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）",
-        "m": "射程自检[R4] check_curriculum_order（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）"
-      },
-      {
-        "h": "5878c052bd8b",
-        "k": "射程自检[R#] check_garden_path（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）",
-        "m": "射程自检[R4] check_garden_path（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）"
-      },
-      {
-        "h": "45907d7e40f1",
-        "k": "射程自检[R#b] check_layout_hygiene（依据=delegated）：委托落空：budget_governor#layout_hygiene 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明",
-        "m": "射程自检[R3b] check_layout_hygiene（依据=delegated）：委托落空：budget_governor#layout_hygiene 无派生枚举（模块在、集合不产生）——覆盖依据只剩声明"
-      },
-      {
-        "h": "412962199104",
-        "k": "射程自检[R#] check_prerequisite（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）",
-        "m": "射程自检[R4] check_prerequisite（依据=param）：作用域纯入参且内部无机检枚举 → 射程由调用方保证（在场依赖）"
-      }
-    ]
+    "at": "2026-12-22 13:52:18",
+    "n_warn": 8,
+    "same": true
   }
 }

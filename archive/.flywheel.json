@@ -42,681 +42,135 @@
   ]
  },
  "window": [
-  348,
-  349,
-  350,
-  353,
-  354,
-  355,
-  356,
-  357,
-  358,
-  359,
-  360,
-  361,
-  362,
-  363,
-  364,
-  365,
-  366,
-  367,
-  368,
-  369
+  387,
+  388,
+  389,
+  390,
+  391,
+  392,
+  393,
+  394,
+  395,
+  396,
+  397,
+  398,
+  399,
+  400,
+  401,
+  402,
+  405,
+  406,
+  407,
+  408
  ],
  "phases": [
   {
-   "round": 348,
+   "round": 387,
    "stages": {
     "produce": true,
-    "deposit": true,
-    "consume": true,
+    "deposit": false,
+    "consume": false,
     "reflow": true,
-    "reenter": true
-   },
-   "born": 1,
-   "touched": [
-    "check_cognition_topology",
-    "check_control_loop_lens",
-    "check_flywheel",
-    "check_mechanism_map"
-   ],
-   "deposit_evidence": [
-    "check_theory_lens",
-    "check_cognition_topology",
-    "check_control_loop_lens",
-    "check_flywheel",
-    "check_mechanism_map"
-   ],
-   "reenter_in": [
-    349,
-    350,
-    353,
-    354,
-    357
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 349,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 1,
-   "touched": [
-    "check_addr_law",
-    "check_cognition_topology",
-    "check_flywheel",
-    "check_history_scope",
-    "check_theory_lens"
-   ],
-   "deposit_evidence": [
-    "check_timeline",
-    "check_addr_law",
-    "check_cognition_topology",
-    "check_flywheel",
-    "check_history_scope",
-    "check_theory_lens"
-   ],
-   "reenter_in": [
-    350,
-    353,
-    354,
-    357,
-    358
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 350,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
+    "reenter": false
    },
    "born": 0,
-   "touched": [
-    "check_addr_law",
-    "check_cognition_metabolism",
-    "check_cognition_topology",
-    "check_flywheel",
-    "check_history_scope",
-    "check_scope_split",
-    "check_status_axis",
-    "semantic_alignment.py#check_coordinate_authority"
-   ],
-   "deposit_evidence": [
-    "check_addr_law",
-    "check_cognition_metabolism",
-    "check_cognition_topology",
-    "check_flywheel",
-    "check_history_scope",
-    "check_scope_split",
-    "check_status_axis",
-    "semantic_alignment.py#check_coordinate_authority"
-   ],
-   "reenter_in": [
-    353,
-    354,
-    355,
-    357,
-    358
-   ],
-   "n_stages": 5,
-   "complete": true
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
   },
   {
-   "round": 353,
+   "round": 388,
    "stages": {
     "produce": true,
-    "deposit": true,
-    "consume": true,
+    "deposit": false,
+    "consume": false,
     "reflow": true,
-    "reenter": true
+    "reenter": false
    },
    "born": 0,
-   "touched": [
-    "check_cognition_topology",
-    "check_flywheel",
-    "check_history_scope",
-    "check_journey_review"
-   ],
-   "deposit_evidence": [
-    "check_cognition_topology",
-    "check_flywheel",
-    "check_history_scope",
-    "check_journey_review"
-   ],
-   "reenter_in": [
-    354,
-    357,
-    358,
-    359,
-    360
-   ],
-   "n_stages": 5,
-   "complete": true
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
   },
   {
-   "round": 354,
+   "round": 389,
    "stages": {
     "produce": true,
-    "deposit": true,
-    "consume": true,
+    "deposit": false,
+    "consume": false,
     "reflow": true,
-    "reenter": true
+    "reenter": false
    },
    "born": 0,
-   "touched": [
-    "check_cognition_metabolism",
-    "check_cognition_topology",
-    "check_flywheel"
-   ],
-   "deposit_evidence": [
-    "check_cognition_metabolism",
-    "check_cognition_topology",
-    "check_flywheel"
-   ],
-   "reenter_in": [
-    355,
-    357,
-    358,
-    359,
-    360
-   ],
-   "n_stages": 5,
-   "complete": true
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
   },
   {
-   "round": 355,
+   "round": 390,
    "stages": {
     "produce": true,
-    "deposit": true,
-    "consume": true,
+    "deposit": false,
+    "consume": false,
     "reflow": true,
-    "reenter": true
+    "reenter": false
    },
    "born": 0,
-   "touched": [
-    "check_abstraction_lattice",
-    "check_cognition_metabolism",
-    "check_say_do_alignment"
-   ],
-   "deposit_evidence": [
-    "check_abstraction_lattice",
-    "check_cognition_metabolism",
-    "check_say_do_alignment"
-   ],
-   "reenter_in": [
-    358,
-    365,
-    366,
-    367,
-    368
-   ],
-   "n_stages": 5,
-   "complete": true
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
   },
   {
-   "round": 356,
+   "round": 391,
    "stages": {
     "produce": true,
-    "deposit": true,
-    "consume": true,
+    "deposit": false,
+    "consume": false,
     "reflow": true,
-    "reenter": true
+    "reenter": false
    },
    "born": 0,
-   "touched": [
-    "check_active_cognition_loop",
-    "check_family_cap",
-    "check_family_split",
-    "check_mcp_dispatch",
-    "check_self_health"
-   ],
-   "deposit_evidence": [
-    "check_active_cognition_loop",
-    "check_family_cap",
-    "check_family_split",
-    "check_mcp_dispatch",
-    "check_self_health"
-   ],
-   "reenter_in": [
-    357,
-    358,
-    359,
-    360,
-    361
-   ],
-   "n_stages": 5,
-   "complete": true
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
   },
   {
-   "round": 357,
+   "round": 392,
    "stages": {
     "produce": true,
-    "deposit": true,
-    "consume": true,
+    "deposit": false,
+    "consume": false,
     "reflow": true,
-    "reenter": true
+    "reenter": false
    },
    "born": 0,
-   "touched": [
-    "check_cognition_topology",
-    "check_family_split",
-    "check_layout_hygiene",
-    "check_mcp_dispatch",
-    "check_mech_attribution",
-    "check_scope",
-    "check_write_points",
-    "cogledger.py#check_scope"
-   ],
-   "deposit_evidence": [
-    "check_cognition_topology",
-    "check_family_split",
-    "check_layout_hygiene",
-    "check_mcp_dispatch",
-    "check_mech_attribution",
-    "check_scope",
-    "check_write_points",
-    "cogledger.py#check_scope"
-   ],
-   "reenter_in": [
-    358,
-    359,
-    360,
-    361,
-    362
-   ],
-   "n_stages": 5,
-   "complete": true
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
   },
   {
-   "round": 358,
+   "round": 393,
    "stages": {
     "produce": true,
-    "deposit": true,
-    "consume": true,
+    "deposit": false,
+    "consume": false,
     "reflow": true,
-    "reenter": true
+    "reenter": false
    },
    "born": 0,
-   "touched": [
-    "check_abstraction_lattice",
-    "check_ast_op_sem",
-    "check_cognition_topology",
-    "check_layout_hygiene",
-    "check_mcp_dispatch",
-    "check_scope",
-    "cogledger.py#check_scope"
-   ],
-   "deposit_evidence": [
-    "check_abstraction_lattice",
-    "check_ast_op_sem",
-    "check_cognition_topology",
-    "check_layout_hygiene",
-    "check_mcp_dispatch",
-    "check_scope",
-    "cogledger.py#check_scope"
-   ],
-   "reenter_in": [
-    359,
-    360,
-    361,
-    362,
-    364
-   ],
-   "n_stages": 5,
-   "complete": true
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
   },
   {
-   "round": 359,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 1,
-   "touched": [
-    "check_ast_op_sem",
-    "check_cognition_topology",
-    "check_mcp_dispatch",
-    "check_scope",
-    "cogledger.py#check_scope"
-   ],
-   "deposit_evidence": [
-    "check_references_budget",
-    "check_ast_op_sem",
-    "check_cognition_topology",
-    "check_mcp_dispatch",
-    "check_scope",
-    "cogledger.py#check_scope"
-   ],
-   "reenter_in": [
-    360,
-    361,
-    362,
-    367,
-    368
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 360,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_active_cognition_loop",
-    "check_capacity_governance",
-    "check_cognition_topology",
-    "check_generated_block",
-    "check_joint_reviews",
-    "check_landing_link",
-    "check_mcp_dispatch",
-    "check_mech_attribution",
-    "check_reduce_audit",
-    "cogledger.py#check_layers"
-   ],
-   "deposit_evidence": [
-    "check_active_cognition_loop",
-    "check_capacity_governance",
-    "check_cognition_topology",
-    "check_generated_block",
-    "check_joint_reviews",
-    "check_landing_link",
-    "check_mcp_dispatch",
-    "check_mech_attribution",
-    "check_reduce_audit",
-    "cogledger.py#check_layers"
-   ],
-   "reenter_in": [
-    361,
-    362,
-    363,
-    366,
-    367
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 361,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_ast_op_sem",
-    "check_cognition_topology",
-    "check_mcp_dispatch",
-    "check_perf_dimension"
-   ],
-   "deposit_evidence": [
-    "check_ast_op_sem",
-    "check_cognition_topology",
-    "check_mcp_dispatch",
-    "check_perf_dimension"
-   ],
-   "reenter_in": [
-    362,
-    363,
-    367,
-    368,
-    369
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 362,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_active_cognition_loop",
-    "check_layout_hygiene",
-    "check_mcp_dispatch",
-    "check_perf_dimension"
-   ],
-   "deposit_evidence": [
-    "check_active_cognition_loop",
-    "check_layout_hygiene",
-    "check_mcp_dispatch",
-    "check_perf_dimension"
-   ],
-   "reenter_in": [
-    363,
-    364,
-    366,
-    367,
-    368
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 363,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_active_cognition_loop",
-    "check_perf_dimension",
-    "check_self_outputs"
-   ],
-   "deposit_evidence": [
-    "check_active_cognition_loop",
-    "check_perf_dimension",
-    "check_self_outputs"
-   ],
-   "reenter_in": [
-    366
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 364,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_docnum",
-    "check_hardcode",
-    "check_layout_hygiene",
-    "check_scale_redline",
-    "check_silence_and_fail_open",
-    "check_write_points"
-   ],
-   "deposit_evidence": [
-    "check_docnum",
-    "check_hardcode",
-    "check_layout_hygiene",
-    "check_scale_redline",
-    "check_silence_and_fail_open",
-    "check_write_points"
-   ],
-   "reenter_in": [
-    366
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 365,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_abstraction_lattice",
-    "check_cognition_metabolism",
-    "check_control_loop_lens",
-    "check_flywheel",
-    "check_journey_review"
-   ],
-   "deposit_evidence": [
-    "check_abstraction_lattice",
-    "check_cognition_metabolism",
-    "check_control_loop_lens",
-    "check_flywheel",
-    "check_journey_review"
-   ],
-   "reenter_in": [
-    366,
-    367,
-    368
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 366,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_active_cognition_loop",
-    "check_cognition_metabolism",
-    "check_control_loop_lens",
-    "check_decision_closure",
-    "check_family_members",
-    "check_generated_block",
-    "check_landing_forms",
-    "check_landing_link",
-    "check_mechanism_map",
-    "check_recurrence_sop",
-    "check_semantic_drift",
-    "check_silence_and_fail_open",
-    "check_skill_distribution",
-    "check_user_actions",
-    "check_verdict"
-   ],
-   "deposit_evidence": [
-    "check_active_cognition_loop",
-    "check_cognition_metabolism",
-    "check_control_loop_lens",
-    "check_decision_closure",
-    "check_family_members",
-    "check_generated_block",
-    "check_landing_forms",
-    "check_landing_link",
-    "check_mechanism_map",
-    "check_recurrence_sop",
-    "check_semantic_drift",
-    "check_silence_and_fail_open",
-    "check_skill_distribution",
-    "check_user_actions",
-    "check_verdict"
-   ],
-   "reenter_in": [
-    367,
-    368
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 367,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_cognition_metabolism",
-    "check_flywheel",
-    "check_journey_review",
-    "check_mcp_dispatch"
-   ],
-   "deposit_evidence": [
-    "check_cognition_metabolism",
-    "check_flywheel",
-    "check_journey_review",
-    "check_mcp_dispatch"
-   ],
-   "reenter_in": [
-    368,
-    369
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 368,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_cognition_metabolism",
-    "check_flywheel",
-    "check_mcp_dispatch"
-   ],
-   "deposit_evidence": [
-    "check_cognition_metabolism",
-    "check_flywheel",
-    "check_mcp_dispatch"
-   ],
-   "reenter_in": [
-    369
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 369,
+   "round": 394,
    "stages": {
     "produce": true,
     "deposit": true,
@@ -726,45 +180,384 @@
    },
    "born": 0,
    "touched": [
-    "check_mcp_dispatch",
-    "check_npm_install_freshness"
+    "check_growth_ledger"
    ],
    "deposit_evidence": [
-    "check_mcp_dispatch",
-    "check_npm_install_freshness"
+    "check_growth_ledger"
    ],
-   "pending": "reenter",
    "n_stages": 4,
+   "complete": false
+  },
+  {
+   "round": 395,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 396,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 397,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 398,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 399,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 400,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 401,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 402,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 405,
+   "stages": {
+    "produce": false,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 0,
+   "complete": false
+  },
+  {
+   "round": 406,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 407,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 408,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": true,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 2,
    "complete": false
   }
  ],
  "n_rounds": 20,
- "n_complete": 19,
- "turn_rate": 0.95,
- "reuse_gain": 1.0,
- "net_force": 0.822,
- "n_born_win": 3,
- "n_reuse": 3,
- "n_criteria": 152,
- "n_gate_called": 125,
+ "n_complete": 0,
+ "turn_rate": null,
+ "turn_rate_basis": "insufficient_criteria_active_rounds(1<3)",
+ "n_active_rounds": 1,
+ "reuse_gain": 0.824,
+ "reuse_basis": "existing_criteria_fallback(no new born in window)",
+ "net_force": 0.824,
+ "n_born_win": 0,
+ "n_reuse": 126,
+ "n_criteria": 153,
+ "n_gate_called": 126,
  "institution": {
   "n_mech_families": 20,
   "n_mechanism_members": 120,
   "n_criteria_covered": 120,
-  "mech_cover_rate": 0.789,
+  "mech_cover_rate": 0.784,
   "n_rulings": 24,
   "n_rulings_active": 24
  },
- "slip": [],
- "n_slip": 0,
- "pending": [
-  369
+ "slip": [
+  {
+   "round": 387,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 388,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 389,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 390,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 391,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 392,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 393,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 394,
+   "missing": [
+    "reenter"
+   ]
+  },
+  {
+   "round": 395,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 396,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 397,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 398,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 399,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 400,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 401,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 402,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 405,
+   "missing": [
+    "produce",
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 406,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 407,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  },
+  {
+   "round": 408,
+   "missing": [
+    "deposit",
+    "consume",
+    "reenter"
+   ]
+  }
  ],
- "n_pending": 1,
+ "n_slip": 20,
+ "pending": [],
+ "n_pending": 0,
  "ok": {
   "turn_rate": true,
   "reuse_gain": true
  },
- "src_hash": "e586aa61330009d2",
- "at": "2026-12-20 09:58:25"
+ "src_hash": "d3d00271e668c1e7",
+ "at": "2026-12-22 09:50:59"
 }
