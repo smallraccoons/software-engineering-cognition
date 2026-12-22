@@ -110,6 +110,15 @@ _KNOWN = [
     {"match": "隔离副本另有", "class": "B", "producer": "scripts/rescan.py",
      "anchor": "--auto", "criterion": "check_self_outputs",
      "why": "PORT 隔离副本汇总缺口＝其下 PORT 子项的报数聚合，根因同源于派生链未刷新；保障出口＝刷新派生后重跑隔离副本门禁"},
+    {"match": "单探针失败不得支撑全称否定", "class": "A", "producer": "scripts/cognitive_preflight.py",
+     "anchor": "--record", "criterion": "check_cognitive_preflight",
+     "why": "否定性断言取证不足（R410 立律）：由单一探针失败推出全称否定＝证据量与断言量错配；"
+            "复发史：npm whoami 镜像 ENEEDAUTH 判『无凭证』于 R200(D-95)/R249/R250/R268(C-235) 反复，"
+            "R369 被 scope 路由+显式 --registry 实证推翻，R410 用户指令立律并编码为 CPF probe 面"},
+    {"match": "无真目标阳性探针", "class": "A", "producer": "scripts/cognitive_preflight.py",
+     "anchor": "--record", "criterion": "check_cognitive_preflight",
+     "why": "否定性断言取证不足同族签名：探针路径未证明可达即断言对象不存在，『不可达』与『不存在』不可分；"
+            "与『单探针』签名同根（证据面<2 或无阳性探针），保障出口＝CPF probe 面校验（R410）"},
 ]
 _CLASS_STATE = {"A": "判据量错配", "B": "数据-派生不同步", "C": "口径不一致",
                 "D": "发现被动", "E": "硬编码/拍数"}

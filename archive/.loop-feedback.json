@@ -3,20 +3,20 @@
  "role": "derived",
  "why": "L4 语义反馈图：从 growth-ledger 显式 borrowed_from 编号派生打字边；含跨轮真实复用读数",
  "boundary": "只证台账显式借鉴/修复/落地关系；不直接证明下一轮 gate 同签名消失；跨轮复用是可复核引用读数，非疗效",
- "n_entries": 679,
- "n_edges": 514,
+ "n_entries": 682,
+ "n_edges": 522,
  "by_type": {
   "OPERATIONALIZES_META": 34,
   "DERIVED_FROM_COGNITION": 34,
-  "BORROWED_FROM": 198,
+  "BORROWED_FROM": 204,
   "REFLOWS_TO": 94,
   "GENERALIZES_FROM": 41,
-  "FIXES": 33,
-  "IMPLEMENTS_META": 47,
+  "FIXES": 34,
+  "IMPLEMENTS_META": 48,
   "GROUNDED_IN": 33
  },
- "n_cross_round": 216,
- "n_same_round": 298,
+ "n_cross_round": 222,
+ "n_same_round": 300,
  "reuse_by_round": {
   "322": 3,
   "323": 5,
@@ -70,11 +70,11 @@
   "402": 5,
   "406": 5,
   "407": 7,
-  "408": 2
+  "408": 2,
+  "410": 6
  },
  "reuse_rounds_last10": 10,
  "window_last10": [
-  396,
   397,
   398,
   399,
@@ -83,7 +83,8 @@
   402,
   406,
   407,
-  408
+  408,
+  410
  ],
  "edges": [
   {
@@ -4197,7 +4198,71 @@
    "round": 408,
    "dst_round": 407,
    "cross_round": true
+  },
+  {
+   "src": "M-277",
+   "dst": "C-366",
+   "relation": "BORROWED_FROM",
+   "round": 410,
+   "dst_round": 407,
+   "cross_round": true
+  },
+  {
+   "src": "M-277",
+   "dst": "D-255",
+   "relation": "BORROWED_FROM",
+   "round": 410,
+   "dst_round": 407,
+   "cross_round": true
+  },
+  {
+   "src": "M-277",
+   "dst": "R-405",
+   "relation": "BORROWED_FROM",
+   "round": 410,
+   "dst_round": 408,
+   "cross_round": true
+  },
+  {
+   "src": "D-256",
+   "dst": "C-235",
+   "relation": "BORROWED_FROM",
+   "round": 410,
+   "dst_round": 268,
+   "cross_round": true
+  },
+  {
+   "src": "D-256",
+   "dst": "D-255",
+   "relation": "BORROWED_FROM",
+   "round": 410,
+   "dst_round": 407,
+   "cross_round": true
+  },
+  {
+   "src": "C-367",
+   "dst": "D-256",
+   "relation": "FIXES",
+   "round": 410,
+   "dst_round": 410,
+   "cross_round": false
+  },
+  {
+   "src": "C-367",
+   "dst": "M-277",
+   "relation": "IMPLEMENTS_META",
+   "round": 410,
+   "dst_round": 410,
+   "cross_round": false
+  },
+  {
+   "src": "C-367",
+   "dst": "R-405",
+   "relation": "BORROWED_FROM",
+   "round": 410,
+   "dst_round": 408,
+   "cross_round": true
   }
  ],
- "src_hash": "f7980b2524577e79"
+ "src_hash": "fd0c14c60b813566"
 }

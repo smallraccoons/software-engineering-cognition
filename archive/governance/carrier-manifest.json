@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "R407",
+ "version": "R410",
  "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。",
  "patterns": [
   {
@@ -31,6 +31,11 @@
   {
    "id": "remediation-registry-v1",
    "desc": "warning→类规则→自动动作→复验→manual不静默丢；禁止删警告/调阈值/假keep",
+   "version": "v1"
+  },
+  {
+   "id": "negative-evidence-law-v1",
+   "desc": "否定性断言须证据面枚举：单探针失败≠全称否定；≥2独立探针面+逐面evidence+真目标阳性探针+凭证掩码；承载=CPF probe面（R410，复发史R200/R249/R250/R268→R369→R410）",
    "version": "v1"
   }
  ],

@@ -4,7 +4,8 @@
  "why": "认知前置审计：把『全射程检索』与『指令辩证摄入』从提醒变成协议落盘＋真对账＋元门禁（在场性剥离三问）",
  "faces": {
   "RECALL": "检索动作射程声明：三源覆盖×全射程证据×七天陷阱显式化",
-  "INTAKE": "指令摄入声明：闭环五要素×矛盾四步登记×delta显式化×差距分级"
+  "INTAKE": "指令摄入声明：闭环五要素×矛盾四步登记×delta显式化×差距分级",
+  "PROBE": "探针/环境类否定断言：证据面枚举（≥2 独立面）×逐面 evidence×真目标阳性探针×凭证掩码（R410：单探针失败≠全称否定）"
  },
  "protocol": {
   "recall": {
@@ -55,6 +56,23 @@
    },
    "watchman": "人做守夜人不是效率阻碍者：默认自主推进；确认只在『明显差距』触发，不得泛化为事事请示。",
    "delta_rule": "每条 gap 必有 before→after 的 delta，且 before != after（空 delta 不算显式化）。"
+  },
+  "probe": {
+   "evidence_surfaces": [
+    "true_target_routing",
+    "config_store",
+    "alternate_path",
+    "historical_contrast"
+   ],
+   "surface_defs": {
+    "true_target_routing": "真目标路由：显式 --registry / scope 路由 / 真端点直连（证明探针路径本身可达，而非目标不可达）",
+    "config_store": "配置库直读：~/.npmrc / 环境变量 / 项目本地配置（只记存在性与标识，凭证值掩码）",
+    "alternate_path": "替代路径：替代命令 / API / 工具自带诊断子命令（如对真 registry 的 whoami）",
+    "historical_contrast": "历史对照：同目标的历史收据 / 台账（如成功发布回执、growth-ledger 条目）"
+   },
+   "single_probe_rule": "单一探针失败只支持『该探针窗口内无命中』，不得全称否定。探针报错须先区分『目标不可达 / 认证不被接受 / 误导信号』与『对象不存在』——误导信号（如对镜像 registry 的 ENEEDAUTH）不算缺席证据。",
+   "surface_rule": "断言『X 不存在 / 不可用 / 无凭证』前须枚举 ≥2 个独立探针面并逐面留 evidence；至少一面须为真目标阳性探针（positive_probe=true），否则无法区分『探针不可达』与『对象不存在』。",
+   "mask_rule": "凭证类证据只记存在性与标识（用户名 / registry / 路径），不得回显 token 值；掩码输出（_authToken=*** 或 npm_***）才算有效证据。"
   }
  },
  "declarations": [
@@ -371,15 +389,36 @@
      "registered_as": "X32"
     }
    ]
+  },
+  {
+   "kind": "probe",
+   "claim": "本机具备 @coco_water 在 registry.npmjs.org 的发布凭证（R410 纠正声明：早先单探针镜像 ENEEDAUTH 判「无凭证」属探针目标错位）",
+   "claim_is_negative": false,
+   "surfaces": {
+    "true_target_routing": {
+     "checked": true,
+     "positive_probe": true,
+     "hits": 1,
+     "evidence": "whoami --registry=https://registry.npmjs.org/ -> coco_water rc=0（2026-12-22 14:05）"
+    },
+    "config_store": {
+     "checked": true,
+     "hits": 1,
+     "evidence": "~/.npmrc 含 //registry.npmjs.org/:_authToken=***MASKED*** 与 @coco_water:registry 路由（仅记存在性与标识）"
+    },
+    "historical_contrast": {
+     "checked": true,
+     "hits": 1,
+     "evidence": "R369 发布回执 archive/cold/88-R369-npm-发布与在线回读.md（同型误判曾被 scope 路由实证推翻）"
+    }
+   },
+   "recorded_by": "R410 否定性断言取证律修复（用户指令：推进这类错误的非实例修复）"
   }
  ],
  "verbatim": "不执行检索、不裁定指令对错；审『动作是否被声明且合规』。conversation_search 锁七天为世界知识硬约束，全射程靠本地 transcript。",
- "src_hash": "e759de1b67d09b4b",
+ "src_hash": "950d7b59d35a78a7",
  "validation": {
-  "errors": [
-   "INTAKE#8 gap[针对以往吸收历史核查捕捉吸收不充分/深度不足并补齐] impact=high 却 grade=autonomous（影响面大须请人确认）",
-   "INTAKE#8 gap[审视说和做一致性：知行合一不足需深度辨析] impact=high 却 grade=autonomous（影响面大须请人确认）"
-  ],
+  "errors": [],
   "warnings": []
  }
 }

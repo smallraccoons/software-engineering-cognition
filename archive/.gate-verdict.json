@@ -1,61 +1,20 @@
 {
-  "source_hash": "2197c4d0a9df93884ce70fa36094c220ff9da8bece7d8906e2988543f62eea36",
-  "n_sources": 513,
+  "source_hash": "3ae90fe963c7d22361b2efc07ba9e2f8ed467cd858c081018850c9ee0f6ab733",
+  "n_sources": 512,
   "status": "PASS",
-  "at": "2026-12-22 13:59:59",
+  "at": "2026-12-22 15:12:49",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 8,
+  "n_warn": 0,
   "n_matrix": 177,
-  "elapsed_ms": 68638,
+  "elapsed_ms": 131902,
   "errs": [],
-  "warns": [
-    {
-      "h": "0913ad4f68ee",
-      "k": "NPM profile r#-isolated 分发快照滞后（非执行载体）：#处[scripts/layout_hygiene.py, scripts/negderived.py, scripts/pack.py, scripts/resc",
-      "m": "NPM profile r217-isolated 分发快照滞后（非执行载体）：5处[scripts/layout_hygiene.py, scripts/negderived.py, scripts/pack.py, scripts/rescan.py]——快照态由 dist 重装更新，不判红；执行载体新鲜度看入口直"
-    },
-    {
-      "h": "f2722de39d5d",
-      "k": "容量趋势预警：archive 余 #% 已达 target，但按历史速率 # 轮后贴线；本轮处置＝净减（已认可 compress），非另寻迁移出口",
-      "m": "容量趋势预警：archive 余 0.99% 已达 target，但按历史速率 0 轮后贴线；本轮处置＝净减（已认可 compress），非另寻迁移出口"
-    },
-    {
-      "h": "cd88362650f0",
-      "k": "容量治理台账落后当前轮 # 轮（台账 R# / 当前 R#）——控制器未按轮运行",
-      "m": "容量治理台账落后当前轮 2 轮（台账 R406 / 当前 R408）——控制器未按轮运行"
-    },
-    {
-      "h": "00b94b34ca3f",
-      "k": "格局体检：散乱备份 scripts\\.bak-cogtopo-#-RC#py——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 scripts\\.bak-cogtopo-1222-RC1.py——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "7f87da79131e",
-      "k": "量纲处置声明陈旧：src_hash 不等于现行权威源",
-      "m": "量纲处置声明陈旧：src_hash 不等于现行权威源"
-    },
-    {
-      "h": "6407b0337fca",
-      "k": "执行深度浅：hygiene=# < #（门禁卫生）",
-      "m": "执行深度浅：hygiene=0.75 < 0.90（门禁卫生）"
-    },
-    {
-      "h": "3bb6f099c17c",
-      "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
-      "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
-    },
-    {
-      "h": "97cb485aded1",
-      "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
-      "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
-    }
-  ],
+  "warns": [],
   "prev": {
-    "source_hash": "2197c4d0a9df93884ce70fa36094c220ff9da8bece7d8906e2988543f62eea36",
-    "status": "FAIL",
-    "at": "2026-12-22 13:58:34",
-    "n_warn": 8,
+    "source_hash": "3ae90fe963c7d22361b2efc07ba9e2f8ed467cd858c081018850c9ee0f6ab733",
+    "status": "PASS",
+    "at": "2026-12-22 15:09:09",
+    "n_warn": 1,
     "same": true
   }
 }

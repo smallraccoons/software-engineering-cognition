@@ -16,6 +16,12 @@
       否定断言（"历史无此认知"）。判据量＝三源覆盖×全射程证据×七天陷阱显式化。
   面 B INTAKE：审计「指令摄入的辩证声明」。缺陷量＝字面执行有缺陷/互矛盾的
       指令。判据量＝闭环五要素×矛盾四步登记×delta显式化×差距分级。
+  面 C PROBE（R410）：审计「探针/环境类否定断言的证据面」。缺陷量＝由单一探针
+      失败推出全称否定（实例：对镜像 registry 跑 whoami 得 ENEEDAUTH 即判
+      『本机无凭证』——探针目标错位＋误导信号当缺席证据；同型误判在 R200/
+      R249/R250/R268 复发，R369 才被 scope 路由实证推翻）。判据量＝证据面
+      枚举（≥2 独立面）×逐面 evidence×真目标阳性探针×凭证掩码。单探针失败
+      只支持『该探针窗口内无命中』。
 
 两面具同一骨架：**声明(derived) → 真对账(非自填) → 判别力回测(selftest)**。
 登记在 criteria-index 的 cell=["CRITERION","JUDGE"]；元门禁 cognition_gate
@@ -105,6 +111,46 @@ PROTOCOL = {
         ),
         "delta_rule": "每条 gap 必有 before→after 的 delta，且 before != after（空 delta 不算显式化）。",
     },
+    "probe": {
+        "evidence_surfaces": [
+            "true_target_routing",
+            "config_store",
+            "alternate_path",
+            "historical_contrast",
+        ],
+        "surface_defs": {
+            "true_target_routing": (
+                "真目标路由：显式 --registry / scope 路由 / 真端点直连"
+                "（证明探针路径本身可达，而非目标不可达）"
+            ),
+            "config_store": (
+                "配置库直读：~/.npmrc / 环境变量 / 项目本地配置"
+                "（只记存在性与标识，凭证值掩码）"
+            ),
+            "alternate_path": (
+                "替代路径：替代命令 / API / 工具自带诊断子命令"
+                "（如对真 registry 的 whoami）"
+            ),
+            "historical_contrast": (
+                "历史对照：同目标的历史收据 / 台账"
+                "（如成功发布回执、growth-ledger 条目）"
+            ),
+        },
+        "single_probe_rule": (
+            "单一探针失败只支持『该探针窗口内无命中』，不得全称否定。"
+            "探针报错须先区分『目标不可达 / 认证不被接受 / 误导信号』与『对象不存在』——"
+            "误导信号（如对镜像 registry 的 ENEEDAUTH）不算缺席证据。"
+        ),
+        "surface_rule": (
+            "断言『X 不存在 / 不可用 / 无凭证』前须枚举 ≥2 个独立探针面并逐面留 evidence；"
+            "至少一面须为真目标阳性探针（positive_probe=true），"
+            "否则无法区分『探针不可达』与『对象不存在』。"
+        ),
+        "mask_rule": (
+            "凭证类证据只记存在性与标识（用户名 / registry / 路径），不得回显 token 值；"
+            "掩码输出（_authToken=*** 或 npm_***）才算有效证据。"
+        ),
+    },
 }
 
 
@@ -150,7 +196,7 @@ def validate(plan, registered_ids=None):
     registered = registered_ids if registered_ids is not None else set()
 
     proto = plan.get("protocol") or {}
-    for face in ("recall", "intake"):
+    for face in ("recall", "intake", "probe"):
         if not proto.get(face):
             errors.append("协议骨架缺 %s 面（空规则不算已启用）" % face)
 
@@ -165,8 +211,10 @@ def validate(plan, registered_ids=None):
             errors.extend(_validate_recall(i, d))
         elif kind == "intake":
             errors.extend(_validate_intake(i, d, registered))
+        elif kind == "probe":
+            errors.extend(_validate_probe(i, d))
         else:
-            errors.append("声明#%d kind=%r 非 recall/intake（射程外不报通过）" % (i, kind))
+            errors.append("声明#%d kind=%r 非 recall/intake/probe（射程外不报通过）" % (i, kind))
     return errors, warnings
 
 
@@ -207,6 +255,52 @@ def _validate_recall(i, d):
     hits = sum((v or {}).get("hits", 0) or 0 for v in sources.values())
     if full_range and hits == 0:
         out.append("RECALL#%d 三源 hits 全 0 却声明 full_range（空规则不算已启用）" % i)
+    return out
+
+
+def _validate_probe(i, d):
+    """PROBE 面：探针/环境类否定断言的证据面守卫（R410）。
+
+    缺陷量＝由单一探针失败推出全称否定断言（实例：对镜像 registry 跑 whoami 得
+    ENEEDAUTH 即判『本机无凭证』——探针目标错位＋误导信号当缺席证据）。
+    判据量＝证据面枚举（≥2 独立面）×逐面 evidence×真目标阳性探针×凭证掩码。
+    与 recall 面同骨架：单探针失败只支持『该探针窗口内无命中』。
+    """
+    out = []
+    claim = d.get("claim") or ""
+    if not claim:
+        out.append("PROBE#%d 缺 claim（断言了什么没声明）" % i)
+    is_negative = bool(d.get("claim_is_negative"))
+    surfaces = d.get("surfaces") or {}
+    proto_surfaces = PROTOCOL["probe"]["evidence_surfaces"]
+    checked = {s: v for s, v in surfaces.items() if (v or {}).get("checked")}
+
+    # 射程外表面名：不报通过（与 recall 三源对账同纪律）
+    unknown = [s for s in surfaces if s not in proto_surfaces]
+    if unknown:
+        out.append("PROBE#%d 证据面 %s 不在协议内（可用面：%s）"
+                   % (i, unknown, proto_surfaces))
+
+    if is_negative:
+        # ≥2 个独立证据面：单探针失败不得全称否定
+        if len(checked) < 2:
+            out.append("PROBE#%d 单探针失败不得支撑全称否定（已查面 %d < 2：%s）"
+                       % (i, len(checked), sorted(checked)))
+        # 逐面 evidence：声称 checked 却无 evidence = 自填
+        no_ev = [s for s, v in checked.items() if not (v or {}).get("evidence")]
+        if no_ev:
+            out.append("PROBE#%d 面 %s 声称已查但无 evidence（自填不算核验）" % (i, no_ev))
+        # 真目标阳性探针：探针路径本身须可达，否则『不可达』与『不存在』不可分
+        if not any((v or {}).get("positive_probe") for v in checked.values()):
+            out.append("PROBE#%d 否定断言无真目标阳性探针（探针失败≠对象不存在；"
+                       "须先证明探针路径可达）" % i)
+
+    # 凭证掩码：证据不得带 token 值（发布纪律：token 只从环境读，不写文件/对话/日志）
+    for s, v in checked.items():
+        ev = str((v or {}).get("evidence") or "")
+        if re.search(r"npm_[A-Za-z0-9]{16,}", ev) or re.search(r"_authToken=(?!\*)\S+", ev):
+            out.append("PROBE#%d 面 %s 证据携带未掩码凭证（须掩码为 *** 或仅记路径/存在性）"
+                       % (i, s))
     return out
 
 
@@ -278,6 +372,8 @@ def mine():
         "faces": {
             "RECALL": "检索动作射程声明：三源覆盖×全射程证据×七天陷阱显式化",
             "INTAKE": "指令摄入声明：闭环五要素×矛盾四步登记×delta显式化×差距分级",
+            "PROBE": ("探针/环境类否定断言：证据面枚举（≥2 独立面）×逐面 evidence×"
+                      "真目标阳性探针×凭证掩码（R410：单探针失败≠全称否定）"),
         },
         "protocol": copy.deepcopy(PROTOCOL),
         "declarations": [],
@@ -341,12 +437,13 @@ def check(root=None):
     rows.append({
         "item": "CPF", "level": "体检位",
         "doc": "通过" if not errors else "未通过",
-        "guard": "ERROR（协议陈旧/否定断言无全射程/矛盾未登记/delta空/缺口未显式化/impact错配）",
-        "note": "认知前置审计：%d 条声明（recall %d / intake %d），矛盾登记真对账 %d 号，"
+        "guard": "ERROR（协议陈旧/否定断言无全射程/探针单探针否定断言/矛盾未登记/delta空/缺口未显式化/impact错配）",
+        "note": "认知前置审计：%d 条声明（recall %d / intake %d / probe %d），矛盾登记真对账 %d 号，"
                 "实跑校验 %d err / %d warn"
                 % (len(cur.get("declarations") or []),
                    sum(1 for x in cur.get("declarations") or [] if x.get("kind") == "recall"),
                    sum(1 for x in cur.get("declarations") or [] if x.get("kind") == "intake"),
+                   sum(1 for x in cur.get("declarations") or [] if x.get("kind") == "probe"),
                    len(reg), len(e), len(w)),
     })
     return errors, warnings, rows
@@ -387,10 +484,30 @@ def selftest():
             "registered_as": "X9-E",
         }],
     }
+    good_probe = {
+        "kind": "probe",
+        "claim": "本机具备 @coco_water 在 registry.npmjs.org 的发布凭证",
+        "claim_is_negative": False,
+        "surfaces": {
+            "true_target_routing": {
+                "checked": True, "positive_probe": True, "hits": 1,
+                "evidence": "whoami --registry=https://registry.npmjs.org/ → coco_water rc=0",
+            },
+            "config_store": {
+                "checked": True, "hits": 1,
+                "evidence": "~/.npmrc 含 //registry.npmjs.org/:_authToken=***MASKED***"
+                            " 与 @coco_water:registry 路由（仅记存在性）",
+            },
+            "historical_contrast": {
+                "checked": True, "hits": 1,
+                "evidence": "R369 发布回执 archive/cold/88-R369-npm-发布与在线回读.md",
+            },
+        },
+    }
     reg = {"X9-E"}
 
     # 正例：本体无误报
-    e0, _ = validate({**base, "declarations": [good_recall, good_intake]}, reg)
+    e0, _ = validate({**base, "declarations": [good_recall, good_intake, good_probe]}, reg)
     rep(not e0, "正例无误报（%d err）" % len(e0))
 
     # 负例1：否定断言只有 conversation_search 近七天、无 transcript → 抓
@@ -463,6 +580,48 @@ def selftest():
     e11, _ = validate({**base, "declarations": [b11]}, reg)
     rep(any("事事请示违守夜人" in x for x in e11), "注入过度请示被抓出")
 
+    # 负例12（R410 探针面）：单探针失败推全称否定（npm ENEEDAUTH 镜像案）→ 抓
+    b12 = {
+        "kind": "probe", "claim": "本机无 npm 凭证", "claim_is_negative": True,
+        "surfaces": {
+            "true_target_routing": {
+                "checked": True, "hits": 0,
+                "evidence": "npm whoami（默认镜像 registry）→ ENEEDAUTH",
+            },
+        },
+    }
+    e12, _ = validate({**base, "declarations": [b12]}, reg)
+    rep(any("单探针失败不得支撑全称否定" in x for x in e12),
+        "注入单探针否定断言被抓出（R410 原型案）")
+
+    # 负例13：≥2 面但一面自填无 evidence → 抓
+    b13 = copy.deepcopy(good_probe)
+    b13["claim_is_negative"] = True
+    b13["surfaces"]["config_store"].pop("evidence")
+    e13, _ = validate({**base, "declarations": [b13]}, reg)
+    rep(any("声称已查但无 evidence" in x for x in e13), "注入探针面自填被抓出")
+
+    # 负例14：否定断言无真目标阳性探针（不可达≠不存在）→ 抓
+    b14 = {
+        "kind": "probe", "claim": "本机无 npm 凭证", "claim_is_negative": True,
+        "surfaces": {
+            "config_store": {"checked": True, "hits": 0,
+                             "evidence": "~/.npmrc 无 npmjs.org 条目（仅查了镜像配置）"},
+            "alternate_path": {"checked": True, "hits": 0,
+                               "evidence": "未对真 registry 跑任何探针"},
+        },
+    }
+    e14, _ = validate({**base, "declarations": [b14]}, reg)
+    rep(any("无真目标阳性探针" in x for x in e14),
+        "注入无阳性探针否定断言被抓出")
+
+    # 负例15：证据携带未掩码凭证 → 抓
+    b15 = copy.deepcopy(good_probe)
+    b15["surfaces"]["config_store"]["evidence"] = (
+        "~/.npmrc 含 _authToken=npm_abc123def456ghi789jkl012mno")
+    e15, _ = validate({**base, "declarations": [b15]}, reg)
+    rep(any("未掩码凭证" in x for x in e15), "注入凭证未掩码被抓出")
+
     # 幂等
     rep(json.dumps(mine(), ensure_ascii=False, sort_keys=True) ==
         json.dumps(mine(), ensure_ascii=False, sort_keys=True), "mine 幂等")
@@ -477,7 +636,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--record", action="store_true")
-    ap.add_argument("--kind", choices=("recall", "intake"))
+    ap.add_argument("--kind", choices=("recall", "intake", "probe"))
     ap.add_argument("--spec-json", default=None)
     a = ap.parse_args()
 

@@ -5965,3 +5965,16 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - falsifier: 若任一权威源派生边路径再次出现目标节点缺失（stale>0），或有人手改派生图补链，则本归并规则被证伪。
 - reverse_target: scripts/cognition_topology.py, archive/governance/growth-ledger.md
 - reflow_to: scripts/cognition_topology.py#build 节点存在性前置口径
+
+**M-277（R410·否定性断言取证律）** ①立律：断言「X 不存在/不可用/无凭证」前须枚举 ≥2 个独立探针面并逐面留 evidence；单一探针失败只支持「该探针窗口内无命中」，不得全称否定；至少一面须为真目标阳性探针（否则「不可达」与「不存在」不可分）；凭证类证据只记存在性与标识，不回显 token 值。②承载：cognitive_preflight probe 面（PROTOCOL.probe + _validate_probe，selftest 17/17 含 R410 原型案判别）；与 recall 面同骨架=guardrail-as-code，gate 经 check_cognitive_preflight 消费。③复发史：R200(D-95)/R249/R250/R268(C-235) 镜像 ENEEDAUTH 判「无凭证」→ R369 scope 路由+显式 --registry 实证推翻 → R410 用户指令立律。E2。
+- falsifier: 若未来轮次中已通过 ≥2 面+阳性探针协议的否定断言仍产生误判（面枚举系统性漏掉真目标），或 probe 面校验放书单探针全称否定通过（selftest 负例 12-15 任一失判别），则本律被证伪。
+- reverse_target: scripts/cognitive_preflight.py#_validate_probe, scripts/recurrence_sop.py#_KNOWN
+- reflow_to: scripts/cognitive_preflight.py#PROTOCOL.probe（律文改动先改协议面再 --write 刷 src_hash）
+- borrowed_from: D-255, C-366, R-405
+
+**D-256（R410·否定性断言复发史固化）** 否定性断言取证不足同型复发跨 ≥4 轮：npm whoami 对镜像 registry 得 ENEEDAUTH 即判「本机无凭证」，R200(D-95)/R249/R250/R268(C-235) 反复，R369 被 scope 路由+显式 --registry 实证推翻（whoami=coco_water rc=0），R410 本会话再犯（用户纠正：探针目标错位——镜像 registry 不接受 npmjs.org 凭证，ENEEDAUTH 是误导信号非缺席证据）。缺陷载体=scripts/cognitive_preflight.py 探针面缺失（只有检索类 recall 面，无探针/环境类守卫，历次皆实例级处置未制度化）。证据=selftest 17/17（R410 原型案「单探针镜像 ENEEDAUTH 判无凭证」被抓）+ check RC=0 + carrier-manifest 模式登记 negative-evidence-law-v1 + recurrence _KNOWN 两签名在册。修复算子=PROTOCOL.probe 三则（single_probe_rule/surface_rule/mask_rule）+ _validate_probe（≥2 面×逐面 evidence×真目标阳性探针×凭证掩码）；回退=移除 probe 面声明并 --write 刷 src_hash 回旧骨架。层=L1 账本立律 + 机制层守卫 + 模式层登记三层同源。E2。
+- falsifier: 若 probe 面校验漏掉单探针全称否定注入（selftest 负例 12-15 任一失判别），或未来同型复发无法被 _KNOWN 跨轮跟踪，则本固化不成立。
+- borrowed_from: D-95, C-235, D-255
+
+**C-367（R410·取证律边界）** ①律只约束全称否定断言（「不存在/不可用/无凭证」）；阳性能力断言不强制面枚举（防过度reach，与 recall 面阳性不强制同构）。②信号区分边界：真目标探针给出明确「对象不存在」应答（如 registry 404 且发布已 ACK）时判「传播中」非「不存在」——0.2.1 发布回执即此例（ACK 与 view 404 按信号区分处置，不判违规）。③凭证掩码为硬边界：token 值不入账本/收据/对话（发布纪律「token 只从环境读」同源）。④用户明示的否定陈述是前提而非探针结论，不受本律约束（本律约束 agent 的探针推断）。E2。
+- borrowed_from: D-256, M-277, R-405

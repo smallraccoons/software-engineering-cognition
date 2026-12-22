@@ -7080,7 +7080,7 @@
    "reverse_ok": [
     {
      "raw": "scripts/active_cognition_loop.py#_topo_complete_errors",
-     "exists": false
+     "exists": true
     },
     {
      "raw": "scripts/cognition_gate.py",
@@ -14423,6 +14423,75 @@
    "reflow_to": "scripts/cognition_topology.py#8c-bis 权威源轮次节点前置建点",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "M-277",
+   "kind": "M",
+   "round": 410,
+   "claim": "**M-277（R410·否定性断言取证律）** ①立律：断言「X 不存在/不可用/无凭证」前须枚举 ≥2 个独立探针面并逐面留 evidence；单一探针失败只支持「该探针窗口内无命中」，不得全称否定；至少一面须为真目标阳性探针（否则「不可达」与「不存在」不可分）；凭证类证据只记存在性与标识，不回显 token 值。",
+   "effective": true,
+   "borrowed_from": [
+    "D-255",
+    "C-366",
+    "R-405"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若未来轮次中已通过 ≥2 面+阳性探针协议的否定断言仍产生误判（面枚举系统性漏掉真目标），或 probe 面校验放书单探针全称否定通过（selftest 负例 12-15 任一失判别），则本律被证伪。",
+   "reverse_target": [
+    "scripts/cognitive_preflight.py#_validate_probe",
+    "scripts/recurrence_sop.py#_KNOWN"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/cognitive_preflight.py#_validate_probe",
+     "exists": true
+    },
+    {
+     "raw": "scripts/recurrence_sop.py#_KNOWN",
+     "exists": true
+    }
+   ],
+   "reflow_to": "scripts/cognitive_preflight.py#PROTOCOL.probe（律文改动先改协议面再 --write 刷 src_hash）",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "D-256",
+   "kind": "D",
+   "round": 410,
+   "claim": "**D-256（R410·否定性断言复发史固化）** 否定性断言取证不足同型复发跨 ≥4 轮：npm whoami 对镜像 registry 得 ENEEDAUTH 即判「本机无凭证」，R200(D-95)/R249/R250/R268(C-235) 反复，R369 被 scope 路由+显式 --registry 实",
+   "effective": true,
+   "borrowed_from": [
+    "D-95",
+    "C-235",
+    "D-255"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若 probe 面校验漏掉单探针全称否定注入（selftest 负例 12-15 任一失判别），或未来同型复发无法被 _KNOWN 跨轮跟踪，则本固化不成立。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-367",
+   "kind": "C",
+   "round": 410,
+   "claim": "**C-367（R410·取证律边界）** ①律只约束全称否定断言（「不存在/不可用/无凭证」）；阳性能力断言不强制面枚举（防过度reach，与 recall 面阳性不强制同构）。②信号区分边界：真目标探针给出明确「对象不存在」应答（如 registry 404 且发布已 ACK）时判「传播中」非「不存在」——0.2.",
+   "effective": true,
+   "borrowed_from": [
+    "D-256",
+    "M-277",
+    "R-405"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -15689,7 +15758,15 @@
    "domain_coverage": 0,
    "abstract_ratio": 0.0,
    "bad_ref": 0
+  },
+  {
+   "round": 410,
+   "items": 3,
+   "assembly_depth": 3,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.333,
+   "bad_ref": 0
   }
  ],
- "src_hash": "c1fd399bc63f9a47"
+ "src_hash": "ef06d8190950df22"
 }

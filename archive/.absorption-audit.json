@@ -84,7 +84,7 @@
       ],
       "L5": [
        "scripts\\cognitive_bootstrap.py#声明补正",
-       "scripts\\.bak-cogtopo-1222-RC1.py#归位"
+       "scripts\\abstraction_lattice.py#归位"
       ]
      },
      "broke_at": null,
@@ -212,7 +212,7 @@
       ],
       "L2": [
        "scripts\\cognition_gate.py#falsifier",
-       "scripts\\.bak-cogtopo-1222-RC1.py#反例"
+       "scripts\\abstraction_lattice.py#反例"
       ],
       "L3": [
        "criteria-index:check_cognitive_bootstrap"
@@ -278,7 +278,7 @@
        "scripts\\say_do_alignment.py#audit_trail_contradiction_log"
       ],
       "L2": [
-       "scripts\\.bak-cogtopo-1222-RC1.py#contradictions.md"
+       "scripts\\abstraction_lattice.py#contradictions.md"
       ],
       "L3": [
        "criteria-index:check_contradictions"
@@ -287,7 +287,7 @@
        "gate:check_contradictions"
       ],
       "L5": [
-       "scripts\\.bak-cogtopo-1222-RC1.py#contradictions"
+       "scripts\\abstraction_lattice.py#contradictions"
       ]
      },
      "broke_at": null,
@@ -307,7 +307,7 @@
       ],
       "L2": [
        "scripts\\cognition_gate.py#correction",
-       "scripts\\.bak-cogtopo-1222-RC1.py#补正"
+       "scripts\\bootstrap.py#补正"
       ]
      },
      "broke_at": "L3",
@@ -673,7 +673,7 @@
       ],
       "L2": [
        "scripts\\host_capability.py#host-capability.json",
-       "scripts\\.bak-cogtopo-1222-RC1.py#claim"
+       "scripts\\alloc_round.py#claim"
       ],
       "L3": [
        "criteria-index:check_host_capability"
@@ -792,7 +792,7 @@
       ],
       "L5": [
        "scripts\\cognition_gate.py#ANCHOR_WEAK",
-       "scripts\\.bak-cogtopo-1222-RC1.py#归位"
+       "scripts\\abstraction_lattice.py#归位"
       ]
      },
      "broke_at": null,
@@ -922,7 +922,7 @@
       ],
       "L2": [
        "scripts\\active_cognition_loop.py#fail-closed",
-       "scripts\\.bak-cogtopo-1222-RC1.py#selftest"
+       "scripts\\abstraction_lattice.py#selftest"
       ],
       "L3": [
        "criteria-index:check_silence_and_fail_open"
@@ -951,7 +951,7 @@
       ],
       "L2": [
        "scripts\\abstraction_lattice.py#_src_hash",
-       "scripts\\.bak-cogtopo-1222-RC1.py#src_hash"
+       "scripts\\abstraction_lattice.py#src_hash"
       ]
      },
      "broke_at": "L3",
@@ -1156,7 +1156,7 @@
        "scripts\\say_do_alignment.py#module_cohesion"
       ],
       "L2": [
-       "scripts\\.bak-cogtopo-1222-RC1.py#mechanism-map",
+       "scripts\\abstraction_lattice.py#mechanism-map",
        "scripts\\active_cognition_loop.py#family_split"
       ],
       "L3": [

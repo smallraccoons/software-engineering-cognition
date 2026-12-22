@@ -1,16 +1,17 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-22 09:48:23",
- "version": "R407",
- "src_hash": "79785b40280b8489",
+ "at": "2026-12-22 14:29:07",
+ "version": "R410",
+ "src_hash": "f47a6c38f3ad5824",
  "patterns": [
   "lifecycle-v1",
   "night-watchman",
   "guardrail-as-code",
   "fitness-functions",
   "review-cadence-v1",
-  "remediation-registry-v1"
+  "remediation-registry-v1",
+  "negative-evidence-law-v1"
  ],
  "summary": {
   "carriers": 6,
@@ -18,13 +19,13 @@
   "migrated": 6,
   "not_migrated": 0,
   "breadth": 1.0,
-  "depth": 0.833,
-  "depth_substantive": 0.733,
-  "adoption_avg": 4.17,
-  "adoption_avg_substantive": 3.67,
-  "substantive_reviews_total": 24,
+  "depth": 0.867,
+  "depth_substantive": 0.767,
+  "adoption_avg": 4.33,
+  "adoption_avg_substantive": 3.83,
+  "substantive_reviews_total": 25,
   "auto_reviews_total": null,
-  "patterns": 6
+  "patterns": 7
  },
  "evaluation": {
   "breadth": "有 gate row/声明覆盖的载体占比",
@@ -140,10 +141,10 @@
    "gate_row": "CL",
    "owner": "assistant",
    "night_watchman": false,
-   "objects": 1222,
-   "registered": 1222,
+   "objects": 1225,
+   "registered": 1225,
    "review_due": 0,
-   "cases": "reviewed=1222",
+   "cases": "reviewed=1225",
    "evidence": {
     "registered": true,
     "gate": true,
@@ -165,23 +166,23 @@
    "gate_row": "PL",
    "owner": "assistant",
    "night_watchman": true,
-   "objects": 17,
-   "registered": 17,
+   "objects": 18,
+   "registered": 18,
    "review_due": 0,
-   "cases": "accepted=17,external=0",
+   "cases": "accepted=18,external=1",
    "evidence": {
     "registered": true,
     "gate": true,
     "case": true,
-    "use": false,
+    "use": true,
     "auto": false
    },
-   "adoption": 4,
-   "substantive_reviews": 17,
+   "adoption": 5,
+   "substantive_reviews": 18,
    "substantive_coverage": 1.0,
    "substantive_case": true,
-   "adoption_substantive": 4,
-   "gap": "substantive review coverage/use/retire"
+   "adoption_substantive": 5,
+   "gap": "none"
   }
  ]
 }

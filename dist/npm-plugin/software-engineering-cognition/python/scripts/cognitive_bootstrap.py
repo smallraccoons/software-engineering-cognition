@@ -263,7 +263,11 @@ def build(root=None):
         # 反向优化锚点真对账：路径须存在
         rev_ok = []
         for p in decl["reverse_target"]:
-            cand = p.strip("`\"' ")
+            # R410：锚点记法 path#symbol——参与存在性判定的只有路径部分（与本行
+            # 上方自述「路径须存在」自洽）。symbol 部分是注解，不含入路径串，否则
+            # 纯 # 锚点必被字面 exists() 判假断链（M-277 首例；符号存在性非本检查器
+            # 射程，路径存在即锚点可达）。
+            cand = p.strip("`\"' ").split("#")[0].strip()
             rev_ok.append({"raw": p, "exists": _eng(cand).exists()})
         items.append({
             "id": "%s-%s" % (kind, num), "kind": kind, "round": round_n,
