@@ -22,7 +22,7 @@
 
 ### 它做什么（工具面）
 
-把「软件工程认知」判据体系从"人记得跑脚本"变成"协议保证可调用"。8 个工具（R247/R249 补读态三工具）：
+把「软件工程认知」判据体系从"人记得跑脚本"变成"协议保证可调用"。11 个工具（R247/R249 时代 8 个 + R373–R386 新增 executive_brief/route_task/practice）：
 
 | 工具 | 作用 | 副作用 |
 |---|---|---|
@@ -33,6 +33,9 @@
 | `disposition_list` | 列出挂账四态与证据锚点（obs/waived/debt/closed） | 只读 |
 | `rulings_pending` | 列出在期裁定与 `observe_only` 状态 | 只读 |
 | `jr_latest` | 读最新联合评审三问与收敛判定（无台账时返回 unavailable） | 只读 |
+| `executive_brief` | P5 一屏总情简报：主攻/结果/主约束、在押判断与待校准预测、维护读数 | 只读 |
+| `route_task` | 判域建议模板 v1：仅对显式 signals 做可解释规则查表，不自动抽取、不自动终裁 | 只读 |
+| `practice` | 真实实践闭环 intake/deliver/decide/list（R386）：登记须带来源/请求人/验收标准/owner/due | 写（显式） |
 | `selftest` | 跑 scope_check 反向自证（5 项）；工具名同源由 mcp_server --selftest 的 S6 守 | 只读 |
 
 工具名遵循**唯一口径**：所有宿主逐字同名，server 名不作前缀（吸收灵枢 toolPrefix 事故的教训）。包内 `scripts/selftest.mjs` 的 C5 位守这条。
@@ -43,7 +46,7 @@
 DSH (cordis)  →  src/index.js   ← ts/index.ts  插件入口（tsc 编译，注入 tools 服务）
                   src/bridge.js  ← ts/bridge.ts MCP stdio 桥（零依赖，2024-11-05 协议子集）
                   python/        引擎子目录（pack.py 产出的脱敏引擎包 + mcp_server.py）
-                       └─ scripts/mcp_server.py   8 工具 + S6 工具名口径自证
+                       └─ scripts/mcp_server.py   11 工具 + S6 工具名口径自证
 ```
 
 - **TS 是官方范式**：DSH 自身 packages 全是 `src/*.ts → lib/*.js`，本插件用 `tsconfig.json`（NodeNext + strict）+ `tsc` 编译，与灵枢一致。类型约束来自 `@types/node`；peerDependencies（cordis / dsh-tools / schemastery）由宿主提供——其中 `@deepseek-ai/schemastery` 是必需 peer：cordis 4.1.0 的 `resolveConfig` 读 `Config["~standard"].validate`，`Config` 必须是 schemastery schema（0.1.8 修复点）。
