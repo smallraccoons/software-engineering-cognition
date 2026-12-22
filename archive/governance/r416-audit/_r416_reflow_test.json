@@ -1,0 +1,39 @@
+{
+  "test_id": "R416_G5_falsified_reflow_isolated_test",
+  "run_at": "2026-12-22T14:33:02Z",
+  "environment": "隔离临时 root（%TEMP%\\gv_reflow_test_20261222T143302Z，最小承重清单 1 条 bearing=True）；正式注册表/视图/门禁全程只读，测试后哈希核验不变（reg=0775b78ec41c2e9f / view=f1c85c0cf0f2716a，前后一致）",
+  "test_steps": [
+    {"step": "1_读实现", "detail": "growth_verification.py 全文（add/adjudicate/build/validate/check/selftest/CLI）＋ cognition_gate.py check_growth_verification（L4253-4277：接入 _gv.check＋selftest，falsified 处理单一源在 growth_verification.validate L185-188）＋ gate 主流程 L8005-8006 逐条回显 WARN（surfaced 前提成立）"},
+    {"step": "2_构造临时root", "detail": "系统 tmp 下建 archive/governance 结构＋最小吸收审计（TESTSYS/sub-f bearing=True，sub-x bearing=False）＋空注册表"},
+    {"step": "3_G1_add", "detail": "gv.add(tmp,'TESTSYS','sub-f',可证伪假设,'specimen:gv-reflow-test') → ok=True，注册表落盘 state=pending"},
+    {"step": "4_G3_falsify", "detail": "gv.adjudicate(tmp,...,'falsified',evidence) → ok=True；磁盘注册表 state=falsified、evidence 原文落盘（registry_entry_after_falsify 实测）"},
+    {"step": "5_CLI对账", "detail": "CLI --write --root 临时 → rc=0；CLI --check --root 临时 → rc=0，errors=0，warnings=1：『生长假设被证伪 1 条（如 TESTSYS/sub-f）——承重主张受威胁，须复审吸收深度而非静默』；row note『承重 1 / verified 0 / 待裁 0 / 证伪 1 / 缺登 0 / 孤儿 0』——falsified 被 surfaced，非静默"},
+    {"step": "6_门禁直调", "detail": "cognition_gate.check_growth_verification(临时root) 直调（未跑全量门禁）：errors=0，warnings 同上证伪+复审索取文本，selftest 无失败；门禁面对 falsified 的真实反应＝WARN surfaced 索取复审"},
+    {"step": "7_负例A_裁而无证拒收", "detail": "adjudicate(state='verified', evidence='   ') → 拒收『裁定须附 evidence（不预支）』，原 state=falsified 未被篡改（growth_verification.py L258-259）"},
+    {"step": "8_负例B_裁而无证判红", "detail": "手工注入 state=falsified 但 experiment 空的条目 → build.broken=1，validate ERROR『生长验证断约：TESTSYS/sub-broken 裁为 falsified 却未给实验验证法（裁而无证）』（L151-155, L174-176）"},
+    {"step": "9_负例C_孤儿falsified", "detail": "add+adjudicate falsified 指向不存在子机理 ghost-sub → build.orphan 命中，WARN『生长验证孤儿…须复核注册表』；终态 CLI --check rc=1 且 broken ERROR 在场（负例判红链路贯通）"},
+    {"step": "10_清理", "detail": "shutil.rmtree 临时 root（tmp_removed=true）；正式注册表/视图 SHA256 前=后，未触碰"}
+  ],
+  "readings": {
+    "falsified_state_correct": true,
+    "surfaced_not_silent": true,
+    "review_requested": true,
+    "adjudicate_without_evidence_rejected": true,
+    "orphan_detected": true,
+    "gate_direct_surfaced": true,
+    "broken_detected_build": true,
+    "final_check_broken_error_rc1": true,
+    "formal_assets_untouched": true
+  },
+  "mechanism_verdict": "G5 回流路径机制健康",
+  "bugs_found": [],
+  "key_evidence": {
+    "falsified_warn_text": "生长假设被证伪 1 条（如 TESTSYS/sub-f）——承重主张受威胁，须复审吸收深度而非静默",
+    "registry_entry_after_falsify": {"system": "TESTSYS", "sub": "sub-f", "state": "falsified", "evidence": "实验实跑读数：specimen gv-reflow-test 实测未复现承重效应（反例注入床判红，RC=0）", "at": "2026-12-22T14:33:02Z"},
+    "negA_msg": "裁定须附 evidence（不预支）",
+    "negB_error": "生长验证断约：TESTSYS/sub-broken 裁为 falsified 却未给实验验证法（裁而无证）",
+    "negC_orphan_warning": "生长验证孤儿 2 条（登记了但承重清单无此子机理，须复核注册表）：TESTSYS/sub-broken、TESTSYS/ghost-sub",
+    "formal_hashes_before_after_identical": true
+  },
+  "honest_boundaries": "①G5 回流是『surfaced WARN 索取复审』语义，不是自动回写 absorption_audit——契约明言『不替人裁定假设语义真伪（属 META/MANUAL）』（growth_verification.py L52-54），复审动作本身须人/上层执行，机制只保证不静默且点名要复审；本次测试验证的正是该承诺为真。②falsified 报 WARN 不报 ERROR（L53 反通胀边界），故 CLI --check 在纯 falsified 场景 rc=0——这是设计而非漏报；只有裁而无证/视图陈旧才判红（实测 rc=1）。③WARN 文本只点名前 4 条（validate L188 fals[:4]），超出部分仅计数——设计内行为。④门禁直调时 check_growth_verification 会附带跑 _gv.selftest()（在独立 tempfile 内，不触碰被测 root 与正式资产），实测 selftest 全过。⑤本测试未触发『真实 falsified 复审闭环』（即人收到 WARN 后实际复审吸收审计）——那属 META/MANUAL 域，隔离环境无法也不应代做。"
+}

@@ -1,0 +1,50 @@
+{
+ "audits": [
+  {
+   "point": 1,
+   "name": "承重清单→GV 缺登检测同步可靠性",
+   "evidence": "承重清单单一源＝archive/.absorption-audit.json（bearing=True claims），GV 直接消费：growth_verification.py:116-125（_bearing_claims 读 ABS_REL）；缺登判定 growth_verification.py:137-141（bearing key 不在注册表→missing）；视图 src_hash 覆盖 REG_REL+ABS_REL 双源：growth_verification.py:107-113；陈旧必 ERROR：growth_verification.py:211-212；缺登报 WARN：growth_verification.py:181-184。拓扑：acl_actions.py:160-168（growth_verification_refresh.after=[absorption_audit_refresh]）、acl_actions.py:203-211（absorption_audit_refresh 无 after）；active_cognition_loop.py:419-431（execute() 按 after 稳定拓扑排序，成环 fail-closed）、:415（execute-all 全量重跑白名单）、:495-539（_declared_output_deps 从 _src_hash 静态推导真实依赖）、:542-564（_topo_complete_errors 推导依赖与 after 声明对账，漏声明判红）。承重定级源：absorption_audit.py:72-349（WORLD_KNOWLEDGE 静态 bearing 声明）；absorption_audit.py:505-511（absorption 自身 _src_hash=吸收表/criteria-index/cognition_gate/references66-67，不含自身脚本源码）。只读实测（临时树探针＋活体直调）：活体 bearing=21/verified=21/missing=0、check errors=[]/warnings=[]；GV 推导依赖={absorption_audit_refresh}＝声明 after，_topo_complete_errors()=0；合成树中新承重 claim（K/c2）进吸收视图而 GV 视图未重派生→check 即 ERROR「视图陈旧」，重派生后→WARN「缺登 1 条（K/c2）」；注册表变更未重派生视图→同样 ERROR。",
+   "gap": "无缺口",
+   "verdict": "检测链闭环且机保：被消费承重清单（视图文件）的任何变化必致 GV src_hash 失配→gate ERROR 硬阻断，重派生后必显 GROWTH_MISSING WARN；after 声明非摆设——被 _declared_output_deps 从 _src_hash 输入自动推导并对账（漏声明判红），execute() 真按拓扑序执行且 execute-all 全量重跑，同轮内自愈。两点诚实边界（非缺口）：① missing 是 WARN 非 ERROR，gate exit_code 只计 errors（cognition_gate.py:7906），缺登可与绿门禁并存——此为显式反通胀边界（growth_verification.py:56-57），与 absorption_audit 的 unclosed WARN 同构，合理；② 上游窄盲区：WORLD_KNOWLEDGE 位于 absorption_audit.py 源码内，而其 _src_hash（absorption_audit.py:505-511）不含自身脚本——纯源码改承重表＋只跑 gate（不跑 execute-all）时全绿，新承重对 GV 不可见，直至 absorption_audit_refresh 重跑才显形（execute-all 自愈；verdict.py:301-304 impl_hash 含 scripts/*.py→specimens 按需复跑同步触发，但无机制强制 ABS 视图重派生）。",
+   "fix_suggestion": "无需 P0/P1 修复。P2 可选增强（收窄上游盲区）：把 absorption_audit.py 自身源码纳入其 _src_hash（本仓已有判据哈希他脚本源码的先例：perf_dimension 的 src_hash 含 ast_op_sem/port_audit/verdict 源码，acl_actions.py:288），使「承重表源码变而未重派生」可被门禁检出；代价是注释级改动也会触发视图陈旧重派生。若接受 execute-all 全量自愈即现状充分，不加亦可（反通胀）。",
+   "priority": "P2"
+  },
+  {
+   "point": 2,
+   "name": "视图 vs 注册表一致性保证",
+   "evidence": "视图校验逻辑：growth_verification.py:200-219（check()：视图缺失→WARN 203-207；validate(存储内容) 208；src_hash≠现行→ERROR 211-212）；_src_hash 覆盖注册表＋吸收视图双源：growth_verification.py:107-113；_load 解析失败返回 None：growth_verification.py:97-104。gate 消费：cognition_gate.py:7574-7576（主流程显式调用 check_growth_verification）、:4253-4277（体检位＝_gv.check＋_gv.selftest 判别力自证，退化判红 4275-4276）；exit_code 只计 errors：cognition_gate.py:7906。只读实测：注册表变而视图未重派生→ERROR（探针 A3）；吸收视图变→ERROR（A1）；视图缺失→WARN（B2）；视图损坏（malformed JSON）→按「未生成」降级 WARN、gate 仍绿（B1）。关键代码事实：check() 全程不调 build() 重算内容，仅对账视图内 src_hash 字段。对照 fail-closed 先例：cognition_gate.py:7922-7928（裁定收据写失败→判红）。",
+   "gap": "有缺口",
+   "verdict": "核心保证成立且实证：注册表/承重清单变而视图未重派生必报 ERROR（src_hash 覆盖双源），gate 接入真实。但两个完整性边缘为轻度 fail-open：① 损坏视图（写中断/手改坏）与「未生成」不可区分，降级 WARN、gate 保持绿——与本仓对收据类文件 fail-closed 的先例（收据写失败判红）不一致；② check() 只对账 src_hash 字段不对账内容——手改视图内容并同步 src_hash（如抹掉 missing/falsified 记录）可逃过检测，在「派生层禁手改」不变量与 R325 防改串刷红文化下构成造假面。两者触发概率低但修复成本近零，故判有缺口（P2）而非无缺口。",
+   "fix_suggestion": "growth_verification.py:check() 两处小改：① 文件存在但不可解析→ERROR「视图损坏」（与「未生成」WARN 区分开）；② 陈旧对账后用 build(root)（纯函数、零写入）重算并与视图规范化内容比对，不一致→ERROR「视图内容与重算不符（疑手改派生层）」——一次关闭造假面并顺带覆盖损坏态。不新增判据位、不改门禁结构。",
+   "priority": "P2"
+  },
+  {
+   "point": 3,
+   "name": "双实验床模板消费面",
+   "evidence": "模板唯一载体＝growth_verification.py:44-52 docstring「实验方法（双实验床，R414 17/17 实证）」（「每条假设须至少两类独立可观测量支撑，方可裁定」）；全仓 grep「实验床/双实验」仅命中该 docstring（:11、:44），无任何机制消费。say_do_alignment.py 对 growth_verification/GV 零引用（grep 无匹配）；其 DO_GUARDS（say_do_alignment.py:85-120）只对账吸收 claim↔gate 判据，不触 GV docstring。登记/裁定入口只查非空：growth_verification.py:239-242（add 拒空假设/空实验）、:260-271（adjudicate 要求 evidence+experiment 非空）；validate（:175-197）无模板检查。只读实测注册表 21 条：显式①②双床标记 4/21；experiment 含≥2 命令 15/21；条目 1-4（R413 批）单命令；R414 批双床多为散文表述，无机检。",
+   "gap": "增强项",
+   "verdict": "模板现为纯指导＋实证记录（「R414 17/17 实证」是实践记录而非约束声明），零机制消费——这本身在指导/约束边界内可接受：可观测量独立性的语义判断属 META/MANUAL（与契约自身边界 growth_verification.py:56-57 一致），且形式化标记检查（数①②）会诱导改串刷绿，R325 红线在前。真实（小）缺口不在「无检查」而在文案与强制面失配：「须……方可裁定」是规范措辞，但未来单床条目可被裁定而无任何机制提示，模板有静默 decay 面。",
+   "fix_suggestion": "二选一（反通胀，不新增 ERROR 判据）：① 文案降格——「须……方可裁定」改为方法指导（「R414 实证方法，新条目建议遵循；单床裁定须显式记豁免理由」）；或 ② validate() 增 WARN 级结构绊线：verified 条目 experiment 独立观测物不足两类（启发式：命令数<2 且无①②标记）→WARN「疑单实验床，请人工复核」，明示为表层代理不裁语义。推荐①（零机制成本，消除 say-do 失配）。",
+   "priority": "P2"
+  },
+  {
+   "point": 4,
+   "name": "specimens 接入面",
+   "evidence": "契约定义：growth_verification.py:19（experiment＝「specimens 样本 id／实践测量／门禁判据名」三形态之一）、:38（G2「实跑实验（specimens --run／实践测量）」）、:11（specimens＝实验床背景）。specimens 侧组织：specimens.py:48（REG=archive/.specimens.json）、:84-124（register() 唯一写入入口：id 唯一/inject 非空且 kind 在值域/expect 结构化断言/retired 须 retired_why）；archive/.specimens.json 实测 26 个 SP-xxx 样本，无一与 GV 相关（只读探针）。连接面：specimens.py grep growth/GV 零命中；growth_verification.py 无 SP-id 解析/存在性对账/状态消费；实测注册表 0/21 条引用 specimens，全为命令行。既有间接覆盖：verdict.py:301-304（IMPL_SPECS 含 scripts/*.py→判据源变→specimens --if-stale 复跑）。",
+   "gap": "增强项",
+   "verdict": "「specimens 样本 id 接入」是未接的设计面：契约字段定义与 G2 SOP 均指向 specimens，但零条目使用、零机制消费。判为可选增强而非真实缺口：现行命令行 selftest 实验已被 gate 体检位调各机制 selftest 实际回归覆盖（如 check_say_do_alignment 跑 say_do_alignment 自证，cognition_gate.py:4248-4249 模式；check_growth_verification 跑 _gv.selftest()，:4265），且 specimens 按需复跑（verdict impl_hash 含脚本源码）已覆盖「判据源变→回归复跑」；全量接入（specimens 状态→GV 反馈环）无真实消费方，属为设计而设计。",
+   "fix_suggestion": "保持现状或仅最小接入：--add 登记时若 experiment 文本含 SP-xxx token，对 archive/.specimens.json 做存在性对账，不存在即拒收（登记入口 fail-fast，与 register() 四校验同构）——把「specimens 样本 id」设计面从装饰变为真实约束，不新增门禁判据、不建状态反馈环。若不接入，建议在契约字段定义注明「specimens id 为可选形态，现网全用命令行」以消除 say-do 失配。",
+   "priority": "P2"
+  },
+  {
+   "point": 5,
+   "name": "verified 陈旧复审",
+   "evidence": "verified 为终态、其后无再复审路径：growth_verification.py:146-147（build 按 state 分桶，verified 无出口）；G5 reflow 单向：growth_verification.py:41/84（falsified→回流吸收审计复审；verified→L5 闭环证据）；边界：:56-57（不替人裁假设语义真伪）。消费面 grep：growth-verification 注册表/视图仅被 growth_verification 自身、acl_actions.py:163（outputs 声明）、verdict.py:174-176（SELF_OUTPUTS 登记，防 specimens 误失效）消费——absorption_audit 不消费 GV 定 L5（L5 由语料锚点判级，absorption_audit.py:79-96），与「不另立吸收真值（无双轨）」边界一致（growth_verification.py:59）。衰减面既有覆盖：cognition_gate.py:4265/4275-4276（GV 自证判别力退化判红）、各体检位 selftest 模式（:4248-4249）、specimens 注入回归（specimens.py:3-28）、ANCHOR_WEAK 防改串刷绿（say_do_alignment.py:39-45）。只读实测：GV/gate 无任何「引用源变→verified 转待复审」检测。",
+   "gap": "增强项",
+   "verdict": "不应建「verified 陈旧→待复审」状态机（反通胀结论）：verified 条目当前无下游消费方把当作现行真值（G5 的 verified→L5 只是记录性声明，absorption_audit 不消费），机制级真实衰减面（判别力退化/判据放宽/锚点造假）已被 selftest＋specimens 注入回归＋ANCHOR_WEAK 分别覆盖，GV 级陈旧状态机将是无消费面的机制＝为设计而设计。真实（窄）缺口仅在死引用面：experiment 为自由文本引用脚本（注册表条目 11 protocol_decoupling：\"python scripts/mcp_server.py --selftest\"），脚本被删/改名（本仓有重构先例：R414 将 ACTION_SPECS 迁至 acl_actions.py）后死引用不可检出——无任何机制解析 experiment 引用。",
+   "fix_suggestion": "不建陈旧状态机。可选 P2 绊线：build() 时对 experiment 字段正则提取 scripts[/\\\\]*[\\w.]+\\.py 引用并对仓内存在性对账，不存在→WARN「experiment 引用不存在脚本（死引用）」——与 ANCHOR_WEAK「引用须可解析」同一第一性，成本近零；明确不扩展为 verified 全量陈旧复审机制（无消费面）。",
+   "priority": "P2"
+  }
+ ],
+ "summary": "GV「假设→实验→裁定」机制的消费链总体真实、非自说自话：承重清单→缺登检测闭环有机保——src_hash 覆盖注册表＋吸收视图双源（陈旧必 ERROR，实证 A1/A3）、after 声明被 _declared_output_deps 从 _src_hash 输入自动推导并对账（漏声明判红，_topo_complete_errors 实测=0）、execute() 真按拓扑排序且 fail-closed、execute-all 全量重跑同轮自愈；gate 体检位与 selftest 判别力自证真实接入（cognition_gate.py:7575/4253-4277）。五点 gap 分布：有缺口 1（点2 视图完整性边缘：损坏视图降级 WARN＋手改视图同步 src_hash 可逃过对账，均 P2 且修复近零）；无缺口 1（点1 缺登检测同步——含上游 WORLD_KNOWLEDGE 源码盲区注记，execute-all 自愈）；增强项 3（点3 双实验床模板纯指导零消费，「须…方可」文案超出强制面；点4 specimens id 为未接设计面，0/21 条目使用；点5 verified 陈旧复审不应建状态机——无消费面，仅余 experiment 死引用绊线）。无 P0/P1 缺陷：现网 21/21 verified、视图新鲜（src_hash 相符）、missing/orphan/broken 全 0。全部残余面为 P2 绊线级：推荐修复优先级＝点2（build 重算比对＋损坏判红，关造假面）＞点3（文案降格或 WARN 绊线）＞点5（死引用 WARN）＞点1/点4（可选，现状已充分）。 注：growth_verification.py 行号引自审计时磁盘现状（已含并行 R416 新增的 modify() 生命周期接口，该改动与五点结论正交、不影响判定）；其余被引文件未变。"
+}

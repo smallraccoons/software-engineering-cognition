@@ -6010,3 +6010,10 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - falsifier: 若双实验床 docstring 节致 GV 契约机制回退（selftest/--check/门禁任一红），则①落地判断被证伪；若 scope_split 被证实存在真实审计盲区（某 .py 违规不被抓），则②「无缺口」判断被证伪；若两段白名单被证实造成实际消费漂移，则③「维持」判断被证伪。
 - reverse_target: scripts/growth_verification.py
 - reflow_to: 下一轮候选——①cognitive_bootstrap abstract_ratio 近三轮连续 0 的台账构成读数归因（gv-chain R414 诚实注记，属观察待验证）；②双实验床提示是否入 --add CLI 输出（低成本体验改进）。
+
+**N-361（R416·吸收假设验证机制审视与三点加固）** 用户指令「全力推进非实例修复，审视吸收的假设验证机制情况」。三线并行审视（内容抽查／G5 回流实测／消费链静态审计）＋root 主线修复。审视结论：机制消费链真实非自说自话，无 P0/P1 缺陷，三项 P2 修复落地。①GV CLI --modify 生命周期补全：误登记有合法修正路径（不逼旁路直改源），state 不可改写（终态变更只走 adjudicate，裁定历史不可重写），modified_at 留痕；selftest 12→15 例。②视图一致性加固关造假面：损坏视图（存在但解析不了）判红不降级 WARN（前 fail-open：_load 对「未生成」与「损坏」同返 None）；check() 增 build() 重算比对（hash 相符而内容不符＝疑手改派生层，判红）。③死引用 WARN 绊线：experiment 自由文本引用 scripts/*.py，脚本删/改名可检出（轻量绊线非 ERROR）。附带：④21 条 experiment 字段格式统一（13 条去 PowerShell 前缀，全平台中性纯 python 命令；复跑抽查读数与 R414 证据完全一致：specs=43/after_edges=38/real_errors=[]/环注入被抓）；⑤docstring 措辞降格（「须…方可裁定」→「宜…（方法论指引非硬约束）」，消 say-do 失配）。审视证据：G5 falsified 回流路径隔离实测健康 0 缺陷（surfaced 不静默／裁而无证被拒／孤儿被抓／正式资产 SHA256 前后一致）；消费链五点审计（承重同步无缺口／视图一致性有缺口已修／模板消费面文案降格／specimens 接入面增强项不修／verified 陈旧复审反通胀不建状态机）。审计报告存档 archive/governance/r416-audit/（两份实证）。证据级E2
+
+- borrowed_from: N-359, N-360
+- falsifier: 若 --modify/视图加固/死引用绊线任一致 GV 机制回退（selftest 15/15、--check、门禁任一红），则「加固有效」判断被证伪；若 G5 回流实测被复证有缺陷（surfaced 静默），则「机制健康」判断被证伪；若死引用绊线对合法引用误报（正则误抽取），则绊线设计被证伪。
+- reverse_target: scripts/growth_verification.py, archive/governance/r416-audit/
+- reflow_to: 下一轮候选——①hygiene=0.47 读数波动归因（R415 观察点，specimens 重跑重建状态/台账构成相关，待验证）；②specimens SP-id 接入面（若要接仅 --add 时 SP-id 存在性对账即可，勿建状态反馈环——C 线审计建议）；③cognitive_bootstrap abstract_ratio 连续三轮 0 的台账构成读数归因（N-360 reflow 承继）。

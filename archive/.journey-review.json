@@ -300,11 +300,12 @@
    412,
    413,
    414,
-   415
+   415,
+   416
   ],
-  "total_rounds": 222,
+  "total_rounds": 223,
   "first": 1,
-  "last": 415,
+  "last": 416,
   "heading_rounds": [
    11,
    12,
@@ -1029,9 +1030,10 @@
    412,
    413,
    414,
-   415
+   415,
+   416
   ],
-  "n_entry_without_heading": 58,
+  "n_entry_without_heading": 59,
   "by_round": {
    "1": {
     "kinds": {
@@ -3422,11 +3424,18 @@
     },
     "n": 1,
     "carriers": []
+   },
+   "416": {
+    "kinds": {
+     "N": 1
+    },
+    "n": 1,
+    "carriers": []
    }
   }
  },
  "round_attestation": {
-  "L1": 328,
+  "L1": 329,
   "L2": 61,
   "L0": 26,
   "L2_map": {
@@ -3689,8 +3698,8 @@
    404,
    409
   ],
-  "total": 415,
-  "attest_rate": 0.937
+  "total": 416,
+  "attest_rate": 0.938
  },
  "depth": {
   "dims": [
@@ -3749,7 +3758,7 @@
     "name": "门禁卫生",
     "question": "门禁自己是不是被守夜点压住（err 里有几个是存量守夜点 vs 本轮引入）？",
     "reading": "1 - (n_err - n_sleep_err)/max(1, n_err+1)；≈ 1 好",
-    "value": 0.471,
+    "value": 0.6,
     "min": 0.9,
     "ok": false,
     "short": true
@@ -3771,7 +3780,7 @@
    "reflow": 0.755,
    "evidence": 1.0,
    "selftest": 0.877,
-   "hygiene": 0.471,
+   "hygiene": 0.6,
    "closure": 0.933
   },
   "n_crit": 154,
@@ -3782,9 +3791,9 @@
   "shallow": [
    "hygiene"
   ],
-  "n_gate_err": 16,
-  "n_gate_sleep_err": 7,
-  "n_gate_new_err": 9,
+  "n_gate_err": 4,
+  "n_gate_sleep_err": 2,
+  "n_gate_new_err": 2,
   "n_closure_den": 15,
   "n_closure_closed": 14,
   "closure_missing": [
@@ -3824,7 +3833,7 @@
    }
   ],
   "current": {
-   "big_ratio": 0.762,
+   "big_ratio": 0.761,
    "contr_in_big": 32,
    "contr_all": 32,
    "stage": "P4"
@@ -3894,7 +3903,7 @@
    {
     "kind": "revisit",
     "object": "hygiene",
-    "claim": "门禁卫生 读数 0.47 低于阈值 0.90",
+    "claim": "门禁卫生 读数 0.60 低于阈值 0.90",
     "falsifier": "下一轮读数仍 < 0.90（浅未修）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
@@ -3908,7 +3917,7 @@
    {
     "kind": "revisit",
     "object": "round_attestation_L0",
-    "claim": "轮次无迹证 L0 26 个（66,67,72,81,82,83,105,128,187,188）；迹证率 0.937——待裁（历史量不可判，不造假回填）",
+    "claim": "轮次无迹证 L0 26 个（66,67,72,81,82,83,105,128,187,188）；迹证率 0.938——待裁（历史量不可判，不造假回填）",
     "falsifier": "L0 清单仍非空且无处置（编号空号未登记=来源永久不可追溯）",
     "reflow_to": "scripts/journey_review.py#derive_round_attestation"
    },
@@ -3971,6 +3980,6 @@
   }
  ],
  "evidence_level": "E2",
- "src_hash": "42efc5ede3af728f",
- "at": "2026-12-22 22:22:57"
+ "src_hash": "11678556bbd174e7",
+ "at": "2026-12-22 22:49:16"
 }

@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "role": "派生产物：由权威源重算，禁手改；手改下次 --build 即冲掉",
-  "source_hash": "117b3326e0aba4dff078c0d9bd0c696b2d6f44aea84dc06d00dc4dc71407d194",
+  "source_hash": "8dfda3480d42bb7c20c4a855484450832b6480876ad25678b6c314a775b0d9bc",
   "sources": {
     "archive/.criteria-index.json": "7af976044a97c592e2ecb02a41dd7126e5de4fb0c4acb6ff18d323bd66753a4b",
     "archive/.method-index.json": "6c39238d35c3b878967bfce63e8300987a4cd45fa2de7f7585a79275175a29ad",
     "archive/.landing-map.json": "f7efe157abf004bea620dc45cea265a63903faebeb5f944769063dc557a7ee10",
     "archive/.rulings.json": "6ee8e13109b192f906c7b5f60f34b0d20f5ab72233f2ef10f68d556ce95ce640",
-    "archive/governance/growth-ledger.md": "fe71c97dfe93008137b88f394d190b9ec81b72c0f795fed971228e6c4eca2317",
+    "archive/governance/growth-ledger.md": "c074b04fef634252a1bf0b2ab46d8bc833c74b83957634d46e50f50bc2d36802",
     "archive/governance/contradictions.md": "020018cf9824dd0a447d8d01d7ed9057c1c59ba36616e6e0f610f70b1364097b",
     "archive/governance/task-queue.json": "d2faf384f7593972125b84d03bd88f8dc6e5c1c5987c6aa72400c78cf839aad6",
     "archive/governance/pr-22388-evidence.json": "b43271b813921de52b970ba509ebe2d0dafa70cbc1e70a752ed1f0d1f2578257"
@@ -8127,6 +8127,12 @@
       "source_book": "growth-ledger.md"
     },
     {
+      "id": "growth:N-361",
+      "kind": "growth",
+      "round": "416",
+      "source_book": "growth-ledger.md"
+    },
+    {
       "id": "growth:R-01",
       "kind": "growth",
       "round": "5",
@@ -10626,6 +10632,10 @@
     },
     {
       "id": "round:R415",
+      "kind": "round"
+    },
+    {
+      "id": "round:R416",
       "kind": "round"
     },
     {
@@ -22728,6 +22738,13 @@
       "note": ""
     },
     {
+      "src": "growth:N-361",
+      "dst": "round:R416",
+      "type": "GROWS_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": ""
+    },
+    {
       "src": "growth:N-218",
       "dst": "round:R232",
       "type": "GROWS_IN",
@@ -23628,7 +23645,7 @@
       "dst": "crit:check_cognitive_preflight",
       "type": "GUARDED_BY",
       "source": "archive/governance/contradictions.md",
-      "note": "矛盾 X18 落点守卫载具对账（mod:scripts/cognitive_preflight.py,modbase:cognitive_preflight.py）→ 判据 check_cognitive_preflight"
+      "note": "矛盾 X18 落点守卫载具对账（modbase:cognitive_preflight.py,mod:scripts/cognitive_preflight.py）→ 判据 check_cognitive_preflight"
     },
     {
       "src": "contr:X18",
@@ -23782,7 +23799,7 @@
       "dst": "crit:check_abstraction_lattice",
       "type": "GUARDED_BY",
       "source": "archive/governance/contradictions.md",
-      "note": "矛盾 X27 落点守卫载具对账（modbase:abstraction_lattice.py,mod:abstraction_lattice.py）→ 判据 check_abstraction_lattice"
+      "note": "矛盾 X27 落点守卫载具对账（mod:abstraction_lattice.py,modbase:abstraction_lattice.py）→ 判据 check_abstraction_lattice"
     },
     {
       "src": "contr:X27",
@@ -32183,6 +32200,13 @@
       "type": "BORNE_IN",
       "source": "archive/governance/growth-ledger.md",
       "note": "轮次 R415 产出条目 N-360（从轮次小节归属）"
+    },
+    {
+      "src": "round:R416",
+      "dst": "growth:N-361",
+      "type": "BORNE_IN",
+      "source": "archive/governance/growth-ledger.md",
+      "note": "轮次 R416 产出条目 N-361（从轮次小节归属）"
     },
     {
       "src": "growth:N-118",

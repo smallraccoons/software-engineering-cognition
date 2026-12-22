@@ -20,6 +20,10 @@
   state       pending | verified | falsified（追踪到终态）
   evidence    验证证据（verified/falsified 必填，不预支）
 
+  修正接口 --modify：修正 hypothesis/experiment/evidence 文本（R416 生命周期补全——
+              误登记有合法修正路径，不逼旁路直改源）。state 不可改写：终态变更
+              只走 adjudicate（裁定历史不可重写）；modified_at 留痕与裁定时刻区分。
+
 ## 判据量（对齐缺陷量）
 
   GROWTH_MISSING   承重吸收未登记生长验证              → WARN（生长性缺口，同 unclosed）
@@ -39,7 +43,8 @@
 
 ## 实验方法（双实验床，R414 17/17 实证）
 
-每条假设须至少两类独立可观测量支撑，方可裁定：
+每条假设宜至少两类独立可观测量支撑（R414 实证模式；注：adjudicate 只查
+              evidence/experiment 非空，双实验床属方法论指引非硬约束——诚实声明 say-do）：
   ① 负例注入床——合成反例样本注入机制，须被抓判红。机制不消费或
      判别力退化时此床暴露（验「判据是活的」）；
   ② 真实数据消费床——判据实现体对现行注册表/台账/账本实跑，须 0 error。
@@ -59,6 +64,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -153,6 +159,15 @@ def build(root=None):
         if st in ("verified", "falsified") and not (e.get("experiment") or "").strip():
             broken.append({"system": e.get("system", ""), "sub": e.get("sub", ""),
                            "state": st, "why": "裁了终态却未给实验验证法（裁而无证）"})
+    # R416 死引用绊线：experiment 自由文本引用 scripts/*.py，脚本删/改名后不可检出——
+    # 抽取＋存在性检查，死引用报 WARN（轻量绊线非 ERROR；修后实验仍可复跑）。
+    dead_refs = []
+    _SCRIPT_REF = re.compile(r"scripts[/\\][\w][\w./\\-]*\.py")
+    for e in entries:
+        for m in _SCRIPT_REF.findall(e.get("experiment") or ""):
+            rel = m.replace("\\", "/")
+            if not (root / rel).exists():
+                dead_refs.append({"system": e.get("system", ""), "sub": e.get("sub", ""), "ref": rel})
     return {
         "schema": 1, "role": "derived",
         "why": "R413 生长验证契约：承重吸收×可证伪生长假设×实验验证→追踪 verified/falsified（物理学假设→实验）",
@@ -164,6 +179,7 @@ def build(root=None):
                      "falsified": len(falsified), "missing": len(missing), "orphan": len(orphan)},
         "verified": verified, "pending": pending, "falsified": falsified,
         "missing": missing, "orphan": orphan, "broken": broken,
+        "dead_refs": dead_refs,
         "src_hash": _src_hash(root),
     }
 
@@ -190,6 +206,10 @@ def validate(plan):
     if orph:
         warnings.append("生长验证孤儿 %d 条（登记了但承重清单无此子机理，须复核注册表）：%s"
                         % (len(orph), "、".join("%s/%s" % (m["system"], m["sub"]) for m in orph[:4])))
+    dead = plan.get("dead_refs") or []
+    if dead:
+        warnings.append("生长验证实验死引用 %d 条（脚本删/改名致实验不可复跑，--modify 修正 experiment）：%s"
+                        % (len(dead), "、".join("%s/%s→%s" % (d["system"], d["sub"], d["ref"]) for d in dead[:4])))
     return errors, warnings
 
 
@@ -197,6 +217,12 @@ def check(root=None):
     errors, warnings, rows = [], [], []
     cur = _load(root, VIEW_REL)
     if cur is None:
+        if _eng(root, VIEW_REL).exists():
+            # R416 造假面修复：文件在但解析不了＝视图损坏（非「未生成」）——判红，不降级 WARN
+            errors.append("生长验证视图损坏：%s 存在但无法解析（非「未生成」，须 --write 重派生或删重建）" % VIEW_REL)
+            rows.append({"item": "GV", "level": "体检位", "doc": "损坏",
+                         "guard": "ERROR", "note": "视图存在但无法解析"})
+            return errors, warnings, rows
         warnings.append("生长验证视图未生成：须 python scripts/growth_verification.py --write")
         rows.append({"item": "GV", "level": "体检位", "doc": "未生成",
                      "guard": "WARN", "note": "缺 " + VIEW_REL})
@@ -206,6 +232,9 @@ def check(root=None):
     warnings.extend(w)
     if cur.get("src_hash") != _src_hash(root):
         errors.append("生长验证视图陈旧：src_hash 不等于现行注册表/吸收审计（须 --write）")
+    elif cur != build(root):
+        # R416 造假面修复：hash 相符而内容不符＝疑手改派生层（build 确定性，无时间戳字段）
+        errors.append("生长验证视图内容不与重算一致（hash 相符而内容不符，疑手改派生层，须 --write 重派生）")
     cov = cur.get("coverage") or {}
     rows.append({"item": "GV", "level": "体检位", "doc": "通过" if not errors else "未通过",
                  "guard": "ERROR（裁而无证/视图陈旧）；缺登/待裁/证伪/孤儿报 WARN",
@@ -268,6 +297,36 @@ def adjudicate(root, system, sub, state, evidence):
     return False, "%s/%s 未登记（先 --add）" % (system, sub)
 
 
+def modify(root, system, sub, hypothesis=None, experiment=None, evidence=None):
+    """R416 生命周期补全：修正条目的 hypothesis/experiment/evidence 文本。
+
+    边界（防留痕破坏）：
+    - state 不可改（终态变更只走 adjudicate——裁定历史不可改写）；
+    - hypothesis/experiment 改了须非空（同 add 契约：不可证伪不得入库）；
+    - 终态条目的 evidence 不得改成空（G3：裁而无证＝契约断）；
+    - modified_at 留痕（与 at＝裁定时刻区分）。
+    """
+    reg = _reg_load(root)
+    for e in reg.get("entries") or []:
+        if (e.get("system"), e.get("sub")) == (system, sub):
+            if hypothesis is not None:
+                if not hypothesis.strip():
+                    return False, "hypothesis 不可为空（不可证伪不得入库，同 B3）"
+                e["hypothesis"] = hypothesis
+            if experiment is not None:
+                if not experiment.strip():
+                    return False, "实验验证法不可为空（裁定须有实验）"
+                e["experiment"] = experiment
+            if evidence is not None:
+                if e.get("state") in ("verified", "falsified") and not evidence.strip():
+                    return False, "裁而无证＝契约断：终态条目 evidence 不得为空"
+                e["evidence"] = evidence
+            e["modified_at"] = _now()
+            _reg_save(root, reg)
+            return True, "modified %s/%s" % (system, sub)
+    return False, "%s/%s 未登记（不可修改）" % (system, sub)
+
+
 def selftest():
     ok, rows = True, []
 
@@ -312,6 +371,31 @@ def selftest():
         _reg_save(root, reg)
         _, w3 = validate(build(root))
         rep(any("孤儿" in x for x in w3), "负例 孤儿记录被抓")
+        # R416 生命周期补全：modify（state 不可改写；文本修正须校验＋留痕）
+        okk, _ = modify(root, "K", "nope", hypothesis="H")
+        rep(not okk, "负例 modify 不存在条目被拒")
+        okk, _ = modify(root, "K", "c1", experiment="specimen:gv-c1-v2")
+        rep(okk, "正例 --modify 修正 experiment 成功")
+        reg2 = _reg_load(root)
+        c1e = [e for e in reg2["entries"] if e.get("sub") == "c1"][0]
+        rep(c1e.get("experiment") == "specimen:gv-c1-v2" and c1e.get("state") == "verified",
+            "正例 modify 落盘且 state 不可改写")
+        # R416 视图一致性加固＋死引用绊线
+        vp = root / "archive" / ".growth-verification.json"
+        vp.write_text("{corrupted json", encoding="utf-8")
+        e3, _w3, _r3 = check(root)
+        rep(any("损坏" in x for x in e3), "负例 损坏视图判红（不降级 WARN）")
+        fresh0 = build(root)
+        tampered = dict(fresh0)
+        tampered["bearing_total"] = 999
+        vp.write_text(json.dumps(tampered, ensure_ascii=False), encoding="utf-8")
+        e4, _w4, _r4 = check(root)
+        rep(any("不与重算一致" in x for x in e4), "负例 内容篡改判红（关造假面）")
+        add(root, "K", "deadref", "若引用真实则实验可复跑",
+            "python scripts/nonexistent_xyz_r416.py --selftest")
+        d3 = build(root)
+        rep(any(d["ref"].endswith("nonexistent_xyz_r416.py") for d in d3.get("dead_refs") or []),
+            "负例 死引用被抓")
     return ok, rows
 
 
@@ -323,6 +407,7 @@ def main():
     ap.add_argument("--experiment", default="")
     ap.add_argument("--verify", nargs=2, metavar=("SYSTEM", "SUB"))
     ap.add_argument("--falsify", nargs=2, metavar=("SYSTEM", "SUB"))
+    ap.add_argument("--modify", nargs=2, metavar=("SYSTEM", "SUB"))
     ap.add_argument("--evidence", default="")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--json", action="store_true")
@@ -345,6 +430,12 @@ def main():
         return 0 if okk else 1
     if a.falsify:
         okk, msg = adjudicate(a.root, a.falsify[0], a.falsify[1], "falsified", a.evidence)
+        print(msg)
+        return 0 if okk else 1
+    if a.modify:
+        okk, msg = modify(a.root, a.modify[0], a.modify[1],
+                          a.hypothesis or None, a.experiment or None,
+                          a.evidence or None)
         print(msg)
         return 0 if okk else 1
     if a.check:
