@@ -107,6 +107,8 @@ window.__ModuleLoader__.load({
         channelBad: '通道未就绪',
         machineSurface: '原始回执（机器面，未改写）',
         heroSub: '让工程认知，有迹可循。',
+        // R430 富导航：分区导航 aria-label（zh/en 对称，键序与 en 一致）。
+        navLabel: '分区导航',
         // —— R429 IA（L0 动作聚合带）：3 键（zh/en 对称，键序与 en 一致）
         actionBand: '{n} 项待处理',
         allClear: '一切正常 · 无待处理',
@@ -260,6 +262,8 @@ window.__ModuleLoader__.load({
         channelBad: 'channel not ready',
         machineSurface: 'Raw receipt (machine surface, unmodified)',
         heroSub: 'Making engineering cognition traceable.',
+        // R430 rich nav: section nav aria-label (zh/en symmetric, key order matches zh)
+        navLabel: 'Sections',
         // —— R429 IA (L0 action band): 3 keys, zh/en symmetric
         actionBand: '{n} to handle now',
         allClear: 'All clear · nothing needs you now',
@@ -521,6 +525,19 @@ window.__ModuleLoader__.load({
       },
       // L1 组容器（组内卡纵向排布，间距与面板外距 gap 12 一致——格式塔邻近）：
       groupBlock: { display: 'flex', flexDirection: 'column', gap: 12 },
+      // R430 富导航：分区导航 rail 按钮（左栏）＋激活态。透明底→激活填充（借 .quick-action 骨）。
+      navBtn: {
+        display: 'flex', alignItems: 'center', width: '100%',
+        padding: '7px 10px', borderRadius: 8, border: 'none', cursor: 'pointer',
+        background: 'transparent', textAlign: 'left',
+        color: 'var(--dsw-alias-label-secondary, inherit)',
+        fontSize: 12.5, lineHeight: 1.4,
+      },
+      navBtnActive: {
+        background: 'var(--dsw-alias-fill-secondary, rgba(128,128,128,0.14))',
+        color: 'var(--dsw-alias-label-primary, inherit)',
+        fontWeight: 600,
+      },
       // guide 卡工具行：借 .row-item/.quick-action 骨（发丝分隔＋基线对齐）。
       guideToolRow: {
         display: 'flex', alignItems: 'baseline', gap: 8,
@@ -1276,6 +1293,16 @@ window.__ModuleLoader__.load({
           if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 60);
       }, []);
+      // R430 富导航：分区导航激活态＋滚动定位（scrollIntoView 于内容滚动容器内）。
+      const [activeGroup, setActiveGroup] = React.useState(null);
+      const scrollToGroup = React.useCallback(function (gk) {
+        setActiveGroup(gk);
+        setTimeout(function () {
+          if (typeof document === 'undefined') return;
+          const el = document.getElementById('sec-cog-group-' + gk);
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 30);
+      }, []);
 
       // L1 指标条（5 磁贴）：错误/警告/已豁免/待裁决/欠账逾期；升为按钮（定位展开）。
       const metrics = [
@@ -1415,6 +1442,15 @@ window.__ModuleLoader__.load({
         // 未知名回落「其他（未分组）」chips；d.tools 缺席 → null（卡只剩标题＋guideSay）。
         renderToolGuide(t, d.tools));
 
+      // R430 富导航：L0 动作带提取为 sticky 顶层节点（恒显动作层）；body 不再含带。
+      const bandNode = (state.phase === 'ready')
+        ? renderActionBand(t, {
+            err: gateReadable ? gateDataRaw.n_err : null,
+            pending: pendingCount,
+            overdue: debtsOverdue,
+          }, focusCard)
+        : null;
+
       let body;
       if (state.phase === 'loading') {
         body = h('div', { style: Object.assign({}, TOKEN.pre, { color: 'var(--dsw-alias-label-secondary, inherit)' }) }, t.loading);
@@ -1427,11 +1463,6 @@ window.__ModuleLoader__.load({
             h('button', { type: 'button', style: TOKEN.button, onClick: function () { load(); } }, t.retry)));
       } else {
         body = h(React.Fragment, null,
-          renderActionBand(t, {
-            err: gateReadable ? gateDataRaw.n_err : null,
-            pending: pendingCount,
-            overdue: debtsOverdue,
-          }, focusCard),
           metricsRow,
           nowRow,
           PANEL_GROUP_ORDER.map(function (gk) {
@@ -1441,7 +1472,7 @@ window.__ModuleLoader__.load({
             if (!cards.length) return null;                       // 空组隐藏（§4.4）
             const g = TOOL_GROUPS.filter(function (x) { return x.key === gk; })[0];
             const label = g ? (t[g.labelKey] || gk) : gk;          // eyebrow 复用既有键
-            return h('div', { key: gk, style: TOKEN.groupBlock },
+            return h('div', { key: gk, id: 'sec-cog-group-' + gk, style: Object.assign({}, TOKEN.groupBlock, { scrollMarginTop: 4 }) },
               h('div', { style: TOKEN.eyebrow }, label),
               cards.map(function (c) {
                 const sec = sections[c.key];
@@ -1468,13 +1499,54 @@ window.__ModuleLoader__.load({
           }));
       }
 
-      return h('div', {
+      // R430 富导航三区骨架（借 marigold 两级导航：sticky 头部／可滚动导航区／可滚动内容区）：
+      //   stickyTop＝标题＋L0 带动作层（恒显）；左＝分区导航 rail（点击滚动定位）；右＝独立滚动内容区。
+      //   height:100%＋minHeight:0：宿主容器有界高时内滚生效；无界时退化常规流（内容仍可达）。
+      const navRail = (state.phase === 'ready')
+        ? h('nav', {
+            'aria-label': t.navLabel,
+            style: {
+              width: 148, flexShrink: 0, minHeight: 0, overflowY: 'auto',
+              display: 'flex', flexDirection: 'column', gap: 4,
+              borderRight: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.18))',
+              paddingRight: 10,
+            },
+          }, PANEL_GROUP_ORDER.map(function (gk) {
+            const g = TOOL_GROUPS.filter(function (x) { return x.key === gk; })[0];
+            const label = g ? (t[g.labelKey] || gk) : gk;
+            const active = activeGroup === gk;
+            return h('button', {
+              key: gk,
+              type: 'button',
+              'aria-current': active ? 'true' : undefined,
+              onClick: function () { scrollToGroup(gk); },
+              style: Object.assign({}, TOKEN.navBtn, active ? TOKEN.navBtnActive : {}),
+            }, label);
+          }))
+        : null;
+
+      const contentArea = h('div', {
         style: {
-          padding: 16, maxWidth: 880, margin: '0 auto',
-          display: 'flex', flexDirection: 'column', gap: 12,
-          color: 'var(--dsw-alias-label-primary, inherit)',
+          flex: 1, minWidth: 0, minHeight: 0, overflowY: 'auto',
+          display: 'flex', flexDirection: 'column', gap: 12, paddingRight: 4,
         },
-      }, header, heroLine, body, guide);
+      }, heroLine, body, guide);
+
+      const rootStyle = {
+        height: '100%', boxSizing: 'border-box',
+        padding: 16, maxWidth: 1040, margin: '0 auto',
+        display: 'flex', flexDirection: 'column', gap: 12,
+        color: 'var(--dsw-alias-label-primary, inherit)',
+      };
+
+      if (state.phase === 'ready') {
+        return h('div', { style: rootStyle },
+          h('div', { style: { flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 10 } }, header, bandNode),
+          h('div', { style: { flex: 1, minHeight: 0, display: 'flex', gap: 14 } }, navRail, contentArea));
+      }
+      return h('div', { style: rootStyle },
+        h('div', { style: { flexShrink: 0 } }, header),
+        contentArea);
     }
 
     return {
