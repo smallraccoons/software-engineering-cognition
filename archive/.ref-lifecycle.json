@@ -2,9 +2,9 @@
  "schema": 1,
  "role": "derived",
  "why": "R390/R391 reference生命周期：准入登记/使用证据/复审到期/冷存归属/自动再晋升/自动退役(可恢复)；append-only ledger复算",
- "at": "2026-12-23 07:06:43",
- "round": "R416",
- "src_hash": "5689b7c8428ef7be",
+ "at": "2026-12-23 09:12:47",
+ "round": "R419",
+ "src_hash": "a297d6d178ba51b1",
  "bad_lines": [],
  "summary": {
   "docs": 99,
@@ -18,11 +18,11 @@
    "round_report": 16,
    "theory": 49
   },
-  "warm_bytes": 410026,
-  "cold_files": 193,
-  "cold_bytes": 270831,
+  "warm_bytes": 405063,
+  "cold_files": 199,
+  "cold_bytes": 276984,
   "orphan_cold": 0,
-  "unaccessed_cold": 193,
+  "unaccessed_cold": 199,
   "access_records": 1,
   "review_due": 0,
   "pinned": 1,
@@ -301,9 +301,9 @@
   },
   {
    "doc": "118-R411-实践抽象控制论收束体系对照映射.md",
-   "bytes": 6817,
+   "bytes": 1854,
    "kind": "theory",
-   "pointer_mentions": 0,
+   "pointer_mentions": 12,
    "registered": true,
    "owner": "assistant",
    "review_at": "R407",
@@ -312,7 +312,7 @@
    "review_due": false,
    "promote_request": false,
    "pinned": false,
-   "last_modified": "2026-12-22"
+   "last_modified": "2026-12-23"
   },
   {
    "doc": "25-append-only与认知计划机制.md",
@@ -2072,6 +2072,48 @@
   {
    "cold": "cold/117-R397-状态.md",
    "bytes": 519,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/118-R411-吸收深度分级.md",
+   "bytes": 647,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/118-R411-总立场同构.md",
+   "bytes": 455,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/118-R411-映射表.md",
+   "bytes": 1084,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/118-R411-真实增量.md",
+   "bytes": 750,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/118-R411-辩证警示与诚实边界.md",
+   "bytes": 955,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/118-R412-R412-判别式机制化复核.md",
+   "bytes": 2262,
    "referenced": true,
    "access_count": 0,
    "last_access": ""

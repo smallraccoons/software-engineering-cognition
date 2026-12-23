@@ -6026,3 +6026,13 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - falsifier: 若修复后 state.json round 仍 <R416，或下一次台账登记未自动补 ## 标题（ensure_round_heading added 空），则本修复被证伪；若全信号派生使 round 被交叉引用虚增（超账本真实最新轮），则派生口径被证伪。
 - reverse_target: scripts/ledger_append.py, scripts/cognition_gate.py, scripts/gap_probe.py
 - reflow_to: 观察下一轮登记是否自动补 ## 标题（ITEM_ROUND 修复生效验证）；根级 14 个备份目录历史存量清理待用户裁定（不可逆操作勿擅自删除）；规模红线若持续恶化评估白名单净减增速控制（专项轮）。
+
+## R419 认知登记（写入器自动补标题）
+
+**N-363（R419·吸收外界抽象认知的实践印证审视与证据分等修复）** 用户指令：①审视吸收外界抽象认知是否经实践印证（「属于理论，需要在实践中印证，才是真正的吸收」）；②审视范式清单与成熟度。两线审视归档 archive/governance/r419-audit/。①印证链骨架完整（absorption_audit L0–L5 承重分级×deep_absorption D1–D5×growth_verification G1–G6×知行对账零失配），表面读数完美（承重 21/21 全 L5 闭环、浅吸收 0、GV 21/21 verified）但逐条核查证据成色得三结构缺口——F1 证据质量未分等（21 条 verified 证据全为 selftest/内部实跑读数，G2「实践测量」分支 0 次被用，L5 锚点全为代码复用引用非实践成果）；F2 证伪压力零兑现（≥10 轮 falsified=0，假设全构造在必然成立的机制行为上，「可证伪」停留句法层）；F3 实践信号不回流（唯一外部实践读数 PIL external_acceptance=1 未被 GV/L5 消费）——「verified」实为机制验证，作为实践验证过度声称。②范式三层成熟度：治理模式层 breadth=1.0/程序性 0.867/实质 0.767（瓶颈＝实质复审覆盖：criteria 0.6%、growth 0.2%，模式推广靠 auto:class-rule 批量 keep 实质案例供给薄）；设计模式层 2 修正 4 残留（R376 基线复核）＋3 新漂移受管；运行红线层最成熟（全机检化 SC 154/154、NV 三零）。与①同构总结论：自证闭环强、实践/外部供给薄。用户裁决 A（最小诚实分等）落地：growth_verification 增 evidence_grade 维度（mechanism|practice|external），未分等默认 mechanism 级（诚实默认：无证据不声称更高等级），视图报 grade_distribution（现状 mechanism=21/practice=0/external=0），裁定 CLI 增 --grade，selftest 增 4 判别用例（19/19 PASS）；存量 21 条诚实归等机制级——不删除、不判红、gate 只报数（循先例：收益/成本未确认不升硬门禁）。dist 经 dist_snapshot_sync 重建同步。证据级E2
+
+**声明补正·N-363（R419）**
+- borrowed_from: check_cognitive_bootstrap, R413, R418
+- falsifier: 若证据分等修复后视图 grade_distribution 仍恒为 0、或「未分等默认 mechanism 级」不成立、或 --grade 裁定不落注册表、或存量 21 条被误归 practice 级冒充实践验证，则本认知不成立
+- reverse_target: scripts/growth_verification.py#build, archive/governance/r419-audit/_r419_absorption_practice.json
+- reflow_to: growth_verification 的 evidence_grade 维度＋grade_distribution 视图字段＋gate GV 体检位 note＋criteria-index(check_growth_verification)

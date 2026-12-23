@@ -14687,6 +14687,37 @@
    "reflow_to": "观察下一轮登记是否自动补 ## 标题（ITEM_ROUND 修复生效验证）；根级 14 个备份目录历史存量清理待用户裁定（不可逆操作勿擅自删除）；规模红线若持续恶化评估白名单净减增速控制（专项轮）。",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "N-363",
+   "kind": "N",
+   "round": 419,
+   "claim": "**N-363（R419·吸收外界抽象认知的实践印证审视与证据分等修复）** 用户指令：①审视吸收外界抽象认知是否经实践印证（「属于理论，需要在实践中印证，才是真正的吸收」）；②审视范式清单与成熟度。两线审视归档 archive/governance/r419-audit/。①印证链骨架完整（absorption_au",
+   "effective": true,
+   "borrowed_from": [
+    "check_cognitive_bootstrap",
+    "R413",
+    "R418"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若证据分等修复后视图 grade_distribution 仍恒为 0、或「未分等默认 mechanism 级」不成立、或 --grade 裁定不落注册表、或存量 21 条被误归 practice 级冒充实践验证，则本认知不成立",
+   "reverse_target": [
+    "scripts/growth_verification.py#build",
+    "archive/governance/r419-audit/_r419_absorption_practice.json"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/growth_verification.py#build",
+     "exists": true
+    },
+    {
+     "raw": "archive/governance/r419-audit/_r419_absorption_practice.json",
+     "exists": true
+    }
+   ],
+   "reflow_to": "growth_verification 的 evidence_grade 维度＋grade_distribution 视图字段＋gate GV 体检位 note＋criteria-index(check_growth_verification)",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -16017,7 +16048,15 @@
    "domain_coverage": 0,
    "abstract_ratio": 0.0,
    "bad_ref": 0
+  },
+  {
+   "round": 419,
+   "items": 1,
+   "assembly_depth": 3,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
   }
  ],
- "src_hash": "a35f65638878dfc5"
+ "src_hash": "ca766a3684bb27e2"
 }

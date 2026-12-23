@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "role": "derived",
- "captured_at": "2026-12-23T00:24:54+00:00",
+ "captured_at": "2026-12-23T01:17:06+00:00",
  "session": {
   "id": "session-c94f87b4-1700-40c6-ade6-b058724bf351",
   "file": "session.v4.jsonl.zstd",
-  "events_scanned": 4938,
-  "last_seq": 4936
+  "events_scanned": 5675,
+  "last_seq": 5673
  },
  "unit": "assistant_user_turn（一轮=R；轮内多项不精确分摊）",
  "turns": [
@@ -462,29 +462,45 @@
    "turn": 29,
    "start_seq": 4805,
    "started_at": "2026-12-23T08:20:49+08:00",
-   "last_event_seq": 4936,
-   "status": "in_progress",
-   "end_reason": "",
-   "wall_ms": 243315,
-   "wall_seconds": 243.3,
-   "assistant_messages": 18,
-   "input_tokens_uncached": 1855629,
-   "output_tokens": 56059,
+   "last_event_seq": 5065,
+   "status": "completed",
+   "end_reason": "completed",
+   "wall_ms": 735307,
+   "wall_seconds": 735.3,
+   "assistant_messages": 36,
+   "input_tokens_uncached": 4540901,
+   "output_tokens": 95043,
    "cache_read_tokens": 0,
    "cache_write_tokens": 0,
-   "total_observed_tokens": 1911688
+   "total_observed_tokens": 4635944
+  },
+  {
+   "turn": 30,
+   "start_seq": 5066,
+   "started_at": "2026-12-23T08:36:46+08:00",
+   "last_event_seq": 5673,
+   "status": "in_progress",
+   "end_reason": "",
+   "wall_ms": 2372089,
+   "wall_seconds": 2372.1,
+   "assistant_messages": 91,
+   "input_tokens_uncached": 11075416,
+   "output_tokens": 156889,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 11232305
   }
  ],
  "round_costs": {
   "R418": {
-   "wall_ms": 2573081,
-   "wall_seconds": 2573.0,
-   "assistant_messages": 81,
-   "input_tokens_uncached": 9182342,
-   "output_tokens": 348450,
+   "wall_ms": 3065073,
+   "wall_seconds": 3065.0,
+   "assistant_messages": 99,
+   "input_tokens_uncached": 11867614,
+   "output_tokens": 387434,
    "cache_read_tokens": 0,
    "cache_write_tokens": 0,
-   "total_observed_tokens": 9530792,
+   "total_observed_tokens": 12255048,
    "turn": [
     26,
     27,
@@ -498,15 +514,15 @@
     29
    ],
    "start_seq": 4307,
-   "last_event_seq": 4936,
+   "last_event_seq": 5065,
    "started_at": "2026-12-23T06:42:44+08:00",
-   "status": "in_progress",
-   "end_reason": "completed+completed+max-tokens+in_progress",
+   "status": "completed",
+   "end_reason": "completed+completed+max-tokens+completed",
    "constituent_statuses": [
     "completed",
     "completed",
     "ended_other",
-    "in_progress"
+    "completed"
    ],
    "constituent_turns": [
     {
@@ -561,19 +577,35 @@
      "turn": 29,
      "start_seq": 4805,
      "started_at": "2026-12-23T08:20:49+08:00",
-     "last_event_seq": 4936,
-     "status": "in_progress",
-     "end_reason": "",
-     "wall_ms": 243315,
-     "wall_seconds": 243.3,
-     "assistant_messages": 18,
-     "input_tokens_uncached": 1855629,
-     "output_tokens": 56059,
+     "last_event_seq": 5065,
+     "status": "completed",
+     "end_reason": "completed",
+     "wall_ms": 735307,
+     "wall_seconds": 735.3,
+     "assistant_messages": 36,
+     "input_tokens_uncached": 4540901,
+     "output_tokens": 95043,
      "cache_read_tokens": 0,
      "cache_write_tokens": 0,
-     "total_observed_tokens": 1911688
+     "total_observed_tokens": 4635944
     }
    ]
+  },
+  "R419": {
+   "turn": 30,
+   "start_seq": 5066,
+   "started_at": "2026-12-23T08:36:46+08:00",
+   "last_event_seq": 5673,
+   "status": "in_progress",
+   "end_reason": "",
+   "wall_ms": 2372089,
+   "wall_seconds": 2372.1,
+   "assistant_messages": 91,
+   "input_tokens_uncached": 11075416,
+   "output_tokens": 156889,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 11232305
   }
  },
  "cost_dimensions": [
@@ -587,5 +619,5 @@
  "roi_status": "closed_not_estimable_no_benefit_data",
  "roi_decision": "R376收束：不把单标量ROI/权重比例作为本horizon持续欠项；保留真实成本分项，待有结果收益证据且可归因时重开（direction.closed_questions Q-ROI/Q-PERITEM）。",
  "boundary": "真实usage/墙钟只读快照，不是货币成本；cache_read是重复上下文读取，不能直接等同有效思考；禁止用token量冒充价值。",
- "src_hash": "8fbc13e8d8ea2971"
+ "src_hash": "908f45fd65fff6c3"
 }

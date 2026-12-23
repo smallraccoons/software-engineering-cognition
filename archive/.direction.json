@@ -148,6 +148,9 @@
    27,
    28,
    29
+  ],
+  "R419": [
+   30
   ]
  },
  "telemetry_round_turns_archive_453fc21a": {
@@ -195,7 +198,7 @@
   "R407": 49,
   "R408": 51
  },
- "telemetry_note": "DSH会话自然轮次→R号映射。R418=[26,27,28,29]（当前主会话 session-c94f87b4；R418 治理指令 epoch 1797979365=2026-12-23T06:42:45+08 与 turn26 起点 06:42:44 吻合，turn29 为当前 in_progress 轮；轮内多项不精确分摊，turn 边界属近似归因，如实留痕）。会话更替留痕：主会话已由 session-453fc21a（turn1-51，承载 R372-R408）更替为 session-c94f87b4（turn 编号重置 1-29）；telemetry_session_id 随之改钉当前主会话。R372-R408 的轮次→turn 归属整体存档于 telemetry_round_turns_archive_453fc21a（其 turn 数据仍在 453fc21a 会话文件、git 历史可溯），不再参与当前快照解析，以免跨会话错配成本。R409-R417 未登记（归属未知，不为过门禁而臆造并入 R418）。ROI 不估计已收束；token 量不冒充价值。",
+ "telemetry_note": "DSH会话自然轮次→R号映射。R418=[26,27,28,29]（当前主会话 session-c94f87b4；R418 治理指令 epoch 1797979365=2026-12-23T06:42:45+08 与 turn26 起点 06:42:44 吻合，turn29 为当前 in_progress 轮；轮内多项不精确分摊，turn 边界属近似归因，如实留痕）。会话更替留痕：主会话已由 session-453fc21a（turn1-51，承载 R372-R408）更替为 session-c94f87b4（turn 编号重置 1-29）；telemetry_session_id 随之改钉当前主会话。R372-R408 的轮次→turn 归属整体存档于 telemetry_round_turns_archive_453fc21a（其 turn 数据仍在 453fc21a 会话文件、git 历史可溯），不再参与当前快照解析，以免跨会话错配成本。R409-R417 未登记（归属未知，不为过门禁而臆造并入 R418）。ROI 不估计已收束；token 量不冒充价值。 R419=[30]（当前轮；R419 双问指令 seq5074@2026-12-23T08:37:05+08 在 turn30 起点 08:36:46 之后、turn30 为当前 in_progress 末轮，归属经会话事件取证非臆造；轮内多项不精确分摊如实留痕）。",
  "closed_questions": [
   {
    "id": "Q-ROI",

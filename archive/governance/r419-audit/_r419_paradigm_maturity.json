@@ -1,0 +1,43 @@
+{
+  "audit": "R419 审视②：认知插件范式清单与成熟度（用户指令：「范式有哪些，有哪些成熟度？」）",
+  "auditor": "lead",
+  "round": "R419",
+  "layers": [
+    {
+      "layer": "一、治理模式层（carrier-manifest 治理，7 模式 × 6 载体）",
+      "patterns": ["lifecycle-v1", "night-watchman", "guardrail-as-code", "fitness-functions", "review-cadence-v1", "remediation-registry-v1", "negative-evidence-law-v1"],
+      "maturity_scale": "L0 未迁 / L1 声明 / L2 登记+gate / L3 实审案例 / L4 use+跨轮 / L5 自动+可恢复+守夜人",
+      "per_carrier": {
+        "references": "golden-path；adoption 5/5；实质 5/5；守夜人=是；gap=none → L5（自动+use+实质全覆盖）",
+        "pil": "task-loop；adoption 5/5；实质 5/5（18/18 实质复审）；use=是、auto=否；gap=none → use 级满分，自动化未达",
+        "docket": "adoption 4/5；实质 4/5（覆盖 0.5）；use/auto=否 → L3-L4 之间",
+        "criteria": "adoption 4/5；实质 3/5（154 对象仅 1 条实质复审，覆盖 0.006）；use/auto=否 → 实质侧短板",
+        "mechanism": "adoption 4/5；实质 3/5（20 对象覆盖 0.05）；use/auto=否 → 实质侧短板",
+        "growth": "adoption 4/5；实质 3/5（1232 对象仅 3 条实质复审，覆盖 0.002）；use/auto=否 → 实质侧最薄"
+      },
+      "aggregate": "breadth=1.0（6/6 载体全有 gate/声明覆盖）；depth_proc=0.867；depth_substantive=0.767；adoption_avg=4.33/5、实质 3.83/5；实质复审总数 25",
+      "bottleneck": "成熟度瓶颈不在登记/声明面（breadth 满分、全员 L2+），而在实质复审覆盖与 use/auto：criteria 154 对象实质覆盖 0.6%、growth 1232 对象 0.2%；模式推广依赖 auto:class-rule 批量 keep，实质案例供给薄（R407 已把程序性/实质拆分计入读数，诚实不掩盖）"
+    },
+    {
+      "layer": "二、设计模式层（R376 基线六模式，R418 复核状态）",
+      "patterns_status": {
+        "1_真值源+派生读取": "残留——archive 派生件 69→112（+62%）继续增长；对冲在场（PASS 射程声明/JQ 元判据/stores 单写入者/GV/TRJ）但健康叙事仍派生主导",
+        "2_门禁+收据+期限": "残留——PASS 仍只证结构/语义自洽（gate:8024 自承）；全仓无判断收益判据；GV 对冲已出现但未咬合（零证伪，见审视①F2）",
+        "3_账本驱动元认知": "残留——近 50 轮台账产出仍由修门禁/自证/机制建设主导；外部验收仅 1（PIL）",
+        "4_编排/分层/成本": "已修正——该不该做/先做什么/何时停三问均有机制+selftest 判别力；WIP 超限（含 support）判红；P5 按预注册条款关闭",
+        "5_指标自检": "残留——self_health/flywheel/journey 仍全内部量纲、小分母（外部证据 n=1、校准 n=1）；但外部指标 0→1 且口径诚实（N/A 不假报）",
+        "6_架构哲学": "已修正——non_goals 禁止数量均衡当进展；J-001/J-002 真实取舍留痕；「遇判断质量概念先加机制」被制度约束（非倾向根除）"
+      },
+      "new_drifts_managed": ["治理主体自我豁免（gate 8037 行=硬线 4 倍，XFAIL 白名单有 owner/due/split_plan 且真拆分过）", "台账日志化脱离总量预算（1.13MB 在 references 预算域外）", "备份快照永久化（14 个根级备份目录无退役路径，待用户裁定）"],
+      "score": "已修正 2/6；残留 4/6；新漂移 3 项均受管（有登记有缓解，未根除）"
+    },
+    {
+      "layer": "三、运行红线范式层（制度化为门禁判据）",
+      "examples": ["fail-closed（异常时门禁更严非降级）", "LLM 只做提案器不做判定", "反吸收通胀（A2 承重分级/三重门槛/不为过门禁臆造）", "单一真值源（派生件禁手改）", "否定性断言取证律（R410 M-277：≥2 探针面+真目标阳性）", "WIP 上限（断:2/探:1/support:1）", "诚实外部读数（N/A 不假 0）"],
+      "maturity_expression": "最高成熟层：全部机检化且 selftest 有判别力——SC 体检位 154/154 OK（ERROR/WARN/RISK 全 0）；NV 体检位 N1 静默=0 / N2 fail-open=0 / N3 吞通过=0；VD 自证 10 断言 PASS",
+      "score": "制度化≈完成；残留风险为「倾向复发」（红线靠门禁守，不靠动机）"
+    }
+  ],
+  "summary_judgment": "范式治理已从「无」走到「全且有量化读数」：红线层最成熟（机检+判别力+回归），治理模式层结构性成熟（breadth 1.0）但实质性未熟（0.767/5，实质复审/use/自动化是短板），设计模式层 2/6 修正 4/6 残留。与审视①同构的结论：成熟度重心偏向结构面（声明/登记/门禁/selftest），实质面（实践使用/外部印证/实质复审）是共同短板——插件的自证闭环强，外部与实践侧供给薄。",
+  "boundary": "成熟度读数为视图口径（pattern_governance R410 版、self_health、R418 复核），本审视不重算读数、只盘点与定性；模式层 per-carrier 的 L 级映射按 adoption 证据位如实标注（pil 的 auto=否已显式注明，不冒充 L5 全自动）。"
+}

@@ -3,7 +3,7 @@
  "role": "derived",
  "why": "L4 语义反馈图：从 growth-ledger 显式 borrowed_from 编号派生打字边；含跨轮真实复用读数",
  "boundary": "只证台账显式借鉴/修复/落地关系；不直接证明下一轮 gate 同签名消失；跨轮复用是可复核引用读数，非疗效",
- "n_entries": 689,
+ "n_entries": 690,
  "n_edges": 530,
  "by_type": {
   "OPERATIONALIZES_META": 34,
@@ -79,9 +79,8 @@
   "416": 2,
   "418": 2
  },
- "reuse_rounds_last10": 9,
+ "reuse_rounds_last10": 8,
  "window_last10": [
-  407,
   408,
   410,
   411,
@@ -90,7 +89,8 @@
   414,
   415,
   416,
-  418
+  418,
+  419
  ],
  "edges": [
   {
@@ -4334,5 +4334,5 @@
    "cross_round": true
   }
  ],
- "src_hash": "0cb5f5b76a2836f2"
+ "src_hash": "fe671242955f8de7"
 }

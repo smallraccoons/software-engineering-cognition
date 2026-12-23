@@ -19,6 +19,10 @@
   experiment  实验验证法——specimens 样本 id／实践测量／门禁判据名（裁定须非空）
   state       pending | verified | falsified（追踪到终态）
   evidence    验证证据（verified/falsified 必填，不预支）
+  evidence_grade  证据分等（R419 裁决A 诚实分等）：mechanism 机制验证（selftest/
+              内部实跑读数）| practice 实践验证（实践测量/specimens --run/真实任务
+              成果）| external 外部验证（外部验收）。未分等默认 mechanism（诚实默认：
+              无证据不声称更高等级）；视图只报分布数，不新增判红。
 
   修正接口 --modify：修正 hypothesis/experiment/evidence 文本（R416 生命周期补全——
               误登记有合法修正路径，不逼旁路直改源）。state 不可改写：终态变更
@@ -78,10 +82,11 @@ REG_REL = "archive/governance/growth-verification.json"   # 源：生长验证�
 ABS_REL = "archive/.absorption-audit.json"                 # 消费：吸收审计（承重清单单一源）
 VIEW_REL = "archive/.growth-verification.json"             # 派生：对账视图
 STATES = ("pending", "verified", "falsified")
+GRADES = ("mechanism", "practice", "external")  # R419 证据分等（裁决A：诚实分等只报数不判红）
 SOP = (
     ("G1", "declare", "为承重吸收登记可证伪生长假设＋实验验证法（--add）"),
     ("G2", "experiment", "实跑实验（specimens --run／实践测量）取读数"),
-    ("G3", "adjudicate", "按读数裁 verified/falsified 附 evidence（--verify/--falsify）"),
+    ("G3", "adjudicate", "按读数裁 verified/falsified 附 evidence＋evidence_grade（--verify/--falsify --grade）"),
     ("G4", "reconcile", "门禁对账：missing/pending/falsified/orphan/broken"),
     ("G5", "reflow", "falsified→回流吸收审计复审；verified→L5 闭环证据"),
     ("G6", "selfproof", "负例须被抓（裁而无证／孤儿／不可证伪假设判红）"),
@@ -127,6 +132,15 @@ def _bearing_claims(root):
     return out
 
 
+def _grade_dist(verified):
+    """R419：verified 条目的证据分等分布（未分等默认 mechanism——诚实默认）。"""
+    gd = {g: 0 for g in GRADES}
+    for r in verified:
+        g = r.get("evidence_grade") or "mechanism"
+        gd[g] = gd.get(g, 0) + 1
+    return gd
+
+
 def build(root=None):
     """对账：承重清单 × 生长验证注册表 → 覆盖/缺口/孤儿/断约。"""
     root = Path(root or DEFAULT_ROOT)
@@ -144,7 +158,8 @@ def build(root=None):
         st = e.get("state", "pending")
         rec = {"system": key[0], "sub": key[1], "state": st,
                "hypothesis": e.get("hypothesis", ""), "experiment": e.get("experiment", ""),
-               "evidence": e.get("evidence", "")}
+               "evidence": e.get("evidence", ""),
+               "evidence_grade": e.get("evidence_grade") or "mechanism"}
         if st == "verified":
             verified.append(rec)
         elif st == "falsified":
@@ -173,10 +188,12 @@ def build(root=None):
         "why": "R413 生长验证契约：承重吸收×可证伪生长假设×实验验证→追踪 verified/falsified（物理学假设→实验）",
         "protocol": {"sop": [{"step": s, "name": n, "meaning": m} for s, n, m in SOP],
                      "states": list(STATES),
-                     "boundary": "只对账登记与裁定，不替人裁假设语义真伪；missing/pending/falsified 报 WARN 不报 ERROR"},
+                     "grades": list(GRADES),
+                     "boundary": "只对账登记与裁定，不替人裁假设语义真伪；missing/pending/falsified 报 WARN 不报 ERROR；evidence_grade 诚实分等（R419）：未分等默认 mechanism 级，分布只报数不判红"},
         "bearing_total": len(bearing),
         "coverage": {"verified": len(verified), "pending": len(pending),
                      "falsified": len(falsified), "missing": len(missing), "orphan": len(orphan)},
+        "grade_distribution": _grade_dist(verified),
         "verified": verified, "pending": pending, "falsified": falsified,
         "missing": missing, "orphan": orphan, "broken": broken,
         "dead_refs": dead_refs,
@@ -238,9 +255,10 @@ def check(root=None):
     cov = cur.get("coverage") or {}
     rows.append({"item": "GV", "level": "体检位", "doc": "通过" if not errors else "未通过",
                  "guard": "ERROR（裁而无证/视图陈旧）；缺登/待裁/证伪/孤儿报 WARN",
-                 "note": "生长验证：承重 %d / verified %d / 待裁 %d / 证伪 %d / 缺登 %d / 孤儿 %d"
+                 "note": "生长验证：承重 %d / verified %d / 待裁 %d / 证伪 %d / 缺登 %d / 孤儿 %d；证据分等 %s（R419 诚实分等：只报数不判红）"
                          % (cur.get("bearing_total", 0), cov.get("verified", 0), cov.get("pending", 0),
-                            cov.get("falsified", 0), cov.get("missing", 0), cov.get("orphan", 0))})
+                            cov.get("falsified", 0), cov.get("missing", 0), cov.get("orphan", 0),
+                            "/".join("%s=%d" % (g, (cur.get("grade_distribution") or {}).get(g, 0)) for g in GRADES))})
     return errors, warnings, rows
 
 
@@ -280,20 +298,29 @@ def add(root, system, sub, hypothesis, experiment):
     return True, "added %s/%s → pending" % (system, sub)
 
 
-def adjudicate(root, system, sub, state, evidence):
-    """G3 裁定：verified/falsified 须 evidence＋experiment 非空（不预支、裁而有证）。"""
+def adjudicate(root, system, sub, state, evidence, grade=None):
+    """G3 裁定：verified/falsified 须 evidence＋experiment 非空（不预支、裁而有证）。
+
+    R419 裁决A：grade=evidence_grade 分等（mechanism|practice|external）；未给 grade
+    时不动既有分等（build 侧默认 mechanism——诚实默认，无证据不声称更高等级）。
+    """
     if state not in ("verified", "falsified"):
         return False, "state 只认 verified/falsified"
     if not (evidence or "").strip():
         return False, "裁定须附 evidence（不预支）"
+    if grade is not None and grade not in GRADES:
+        return False, "evidence_grade 只认 %s（R419 分等）" % "/".join(GRADES)
     reg = _reg_load(root)
     for e in reg.get("entries") or []:
         if (e.get("system"), e.get("sub")) == (system, sub):
             if not (e.get("experiment") or "").strip():
                 return False, "裁定须实验验证法非空（先补 experiment）"
             e.update({"state": state, "evidence": evidence, "at": _now()})
+            if grade is not None:
+                e["evidence_grade"] = grade
             _reg_save(root, reg)
-            return True, "%s/%s → %s" % (system, sub, state)
+            return True, "%s/%s → %s%s" % (system, sub, state,
+                                           ("[%s]" % grade) if grade else "")
     return False, "%s/%s 未登记（先 --add）" % (system, sub)
 
 
@@ -396,6 +423,19 @@ def selftest():
         d3 = build(root)
         rep(any(d["ref"].endswith("nonexistent_xyz_r416.py") for d in d3.get("dead_refs") or []),
             "负例 死引用被抓")
+        # R419 证据分等（裁决A：诚实分等只报数，不新增判红）
+        absd2 = {"systems": [{"name": "K", "claims": [
+            {"sub": "c1", "bearing": True}, {"sub": "c2", "bearing": True},
+            {"sub": "c3", "bearing": False}, {"sub": "c4", "bearing": True}]}]}
+        (root / ABS_REL).write_text(json.dumps(absd2), encoding="utf-8")
+        add(root, "K", "c4", "若实践测量则读数 Y 应成立", "实践测量:R419-selftest")
+        okk, _m4 = adjudicate(root, "K", "c4", "verified", "实践测量读数 Y 成立", grade="practice")
+        rep(okk, "正例 --grade practice 裁定成功")
+        gp = build(root)
+        rep((gp.get("grade_distribution") or {}).get("practice") == 1, "正例 practice 级计入分布")
+        rep((gp.get("grade_distribution") or {}).get("mechanism") >= 2, "正例 未分等默认 mechanism 级（诚实默认）")
+        okk2, _m5 = adjudicate(root, "K", "c4", "verified", "e", grade="foo")
+        rep(not okk2, "负例 非法 evidence_grade 被拒")
     return ok, rows
 
 
@@ -409,6 +449,8 @@ def main():
     ap.add_argument("--falsify", nargs=2, metavar=("SYSTEM", "SUB"))
     ap.add_argument("--modify", nargs=2, metavar=("SYSTEM", "SUB"))
     ap.add_argument("--evidence", default="")
+    ap.add_argument("--grade", default=None, choices=list(GRADES),
+                    help="证据分等（R419）：mechanism|practice|external；未给默认 mechanism 级")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
@@ -425,11 +467,11 @@ def main():
         print(msg)
         return 0 if okk else 1
     if a.verify:
-        okk, msg = adjudicate(a.root, a.verify[0], a.verify[1], "verified", a.evidence)
+        okk, msg = adjudicate(a.root, a.verify[0], a.verify[1], "verified", a.evidence, a.grade)
         print(msg)
         return 0 if okk else 1
     if a.falsify:
-        okk, msg = adjudicate(a.root, a.falsify[0], a.falsify[1], "falsified", a.evidence)
+        okk, msg = adjudicate(a.root, a.falsify[0], a.falsify[1], "falsified", a.evidence, a.grade)
         print(msg)
         return 0 if okk else 1
     if a.modify:
@@ -452,9 +494,11 @@ def main():
     else:
         e, w = validate(d)
         cov = d["coverage"]
-        print("生长验证：承重 %d / verified %d / 待裁 %d / 证伪 %d / 缺登 %d / 孤儿 %d；err=%d warn=%d"
+        gd = d.get("grade_distribution") or {}
+        print("生长验证：承重 %d / verified %d / 待裁 %d / 证伪 %d / 缺登 %d / 孤儿 %d；分等 %s；err=%d warn=%d"
               % (d["bearing_total"], cov["verified"], cov["pending"], cov["falsified"],
-                 cov["missing"], cov["orphan"], len(e), len(w)))
+                 cov["missing"], cov["orphan"],
+                 "/".join("%s=%d" % (g, gd.get(g, 0)) for g in GRADES), len(e), len(w)))
     return 0
 
 

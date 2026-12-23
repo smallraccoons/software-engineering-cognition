@@ -42,7 +42,6 @@
   ]
  },
  "window": [
-  388,
   389,
   390,
   391,
@@ -61,24 +60,10 @@
   406,
   407,
   408,
-  418
+  418,
+  419
  ],
  "phases": [
-  {
-   "round": 388,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
   {
    "round": 389,
    "stages": {
@@ -345,7 +330,7 @@
     "deposit": true,
     "consume": true,
     "reflow": true,
-    "reenter": false
+    "reenter": true
    },
    "born": 0,
    "touched": [
@@ -356,8 +341,11 @@
     "check_cognitive_preflight",
     "check_growth_verification"
    ],
-   "n_stages": 4,
-   "complete": false
+   "reenter_in": [
+    419
+   ],
+   "n_stages": 5,
+   "complete": true
   },
   {
    "round": 418,
@@ -373,13 +361,35 @@
    "deposit_evidence": [],
    "n_stages": 1,
    "complete": false
+  },
+  {
+   "round": 419,
+   "stages": {
+    "produce": true,
+    "deposit": true,
+    "consume": true,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [
+    "check_cognitive_bootstrap",
+    "check_growth_verification"
+   ],
+   "deposit_evidence": [
+    "check_cognitive_bootstrap",
+    "check_growth_verification"
+   ],
+   "pending": "reenter",
+   "n_stages": 3,
+   "complete": false
   }
  ],
  "n_rounds": 20,
- "n_complete": 0,
- "turn_rate": null,
- "turn_rate_basis": "insufficient_criteria_active_rounds(2<3)",
- "n_active_rounds": 2,
+ "n_complete": 1,
+ "turn_rate": 0.333,
+ "turn_rate_basis": "criteria_active_rounds",
+ "n_active_rounds": 3,
  "reuse_gain": 0.825,
  "reuse_basis": "existing_criteria_fallback(no new born in window)",
  "net_force": 0.825,
@@ -396,14 +406,6 @@
   "n_rulings_active": 24
  },
  "slip": [
-  {
-   "round": 388,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
   {
    "round": 389,
    "missing": [
@@ -541,12 +543,6 @@
    ]
   },
   {
-   "round": 408,
-   "missing": [
-    "reenter"
-   ]
-  },
-  {
    "round": 418,
    "missing": [
     "deposit",
@@ -556,13 +552,15 @@
    ]
   }
  ],
- "n_slip": 20,
- "pending": [],
- "n_pending": 0,
+ "n_slip": 18,
+ "pending": [
+  419
+ ],
+ "n_pending": 1,
  "ok": {
   "turn_rate": true,
   "reuse_gain": true
  },
- "src_hash": "4b817fa3f8dd6461",
- "at": "2026-12-23 07:25:05"
+ "src_hash": "2fed80b972a6736d",
+ "at": "2026-12-23 09:12:48"
 }

@@ -1,0 +1,48 @@
+{
+  "audit": "R419 审视①：吸收外界抽象认知的实践印证链（用户指令：「属于理论，需要在实践中印证，才是真正的吸收」）",
+  "auditor": "lead",
+  "round": "R419",
+  "chain_inventory": {
+    "absorption_audit": "L0引用→L1声明→L2载体→L3判据→L4元门禁→L5回流；A1-A5 承重分级 SOP（反吸收通胀）；产物 archive/.absorption-audit.json",
+    "deep_absorption": "D1 detect→D2 savepoint→D3 land逐级→D4 verify判别力自证→D5 commit/rollback；产物 archive/.deep-absorption.json",
+    "growth_verification": "G1 declare可证伪假设→G2 experiment实跑（specimens --run／实践测量）→G3 adjudicate附evidence→G4 reconcile→G5 reflow（verified→L5闭环证据）→G6 selfproof；产物 archive/.growth-verification.json",
+    "say_do_alignment": "say↔do 双向四类失配（SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK）；产物 archive/.say-do-alignment.json",
+    "joint_audit": "吸收表落点可解析性（口号=落点为空）；references/58"
+  },
+  "current_readings": {
+    "absorption_audit": "9 系统 / 38 子机理；级分布 L1=3, L2=10, L5=25（无 L3/L4 停留——承重直达 L5）；承重 21/21 met_target 且 closed_loop=true；浅吸收=0；未闭环=0",
+    "deep_absorption": "detected_gaps=0；3 条 land_plans（curriculum_order/garden_pathing/prerequisite_graph）全部 in_shallow_gaps=false",
+    "growth_verification": "bearing_total=21；verified=21；pending=0；falsified=0；missing=0；orphan=0；broken=0；dead_refs=0",
+    "say_do_alignment": "38 单元；四类失配全 0；decision_gaps=0",
+    "practice_loop": "accepted=18；external_acceptance=1；assistant_acceptance=17",
+    "specimens": "实践测量通道存在（total/passed/failed 读数在案，self-health 报 26/26），但从未进入任何 GV evidence 字段"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "name": "证据质量未分等——「机制验证」冒充「实践验证」",
+      "evidence": "21 条 verified 的 evidence 逐条核查：全部为 selftest 断言＋内部实跑读数（R413/R414 实测，如 cognitive_bootstrap --selftest 12/12、deep_absorption --selftest 13/13、对现行注册表实跑 errors=0）；G2 SOP 明写「实跑实验（specimens --run／实践测量）取读数」，但实践测量分支 0 次被引用；L5 证据锚点全为代码复用引用（scripts#…），非实践成果。verified 实际语义＝机制存在＋有判别力＋消费真实数据（机制验证），而 G5 语义声称「L5 闭环证据（实践吸收闭环）」——名实之间缺一环。",
+      "severity": "结构性（视图语义高估）"
+    },
+    {
+      "id": "F2",
+      "name": "证伪压力零兑现",
+      "evidence": "GV 注册表自 R413 存在至今（≥10 轮）falsified=0、pending=0——没有任何可证伪假设被证伪过。假设构造集中于机制行为类（selftest 判别力、注册表实跑读数——此类必然成立），无承载风险的实践成果类假设；「可证伪」停留在句法层：selftest 负例证明裁定机制可证伪，但假设本身未被置于真实失败风险中。R418 模式2 已自承「证伪压力未显性兑现」。",
+      "severity": "结构性（校准信号缺失）"
+    },
+    {
+      "id": "F3",
+      "name": "实践信号不回流——闭环只在代码仓内合拢",
+      "evidence": "全插件唯一外部实践读数 PIL external_acceptance=1（外部用户验收 1 次）未被 GV/L5 消费；specimens 实践测量通道有读数在案但 0 次进入证据字段；「理论→实践」的印证回路从未走出代码仓（门禁/selftest/内部注册表）。理论吸收的最后一公里（真实任务中理论是否结出果实）没有测量接入点。",
+      "severity": "结构性（测量断链）"
+    }
+  ],
+  "honest_note": "插件已半自觉此缺口：R418 模式2「verified 证据仍主要是 selftest/实跑读数…证伪压力未显性兑现」；gate PASS 射程声明「退出码 0 仅代表文档自洽，不代表原则已在真实系统中落地、E/ρ 已验证或行为一致」。本审视将该自觉上升为结构裁定：吸收链的「印证」环节当前＝机制自证，实践印证≈0，21/21 全绿作为机制验证为真、作为实践验证为过度声称。",
+  "what_is_solid": "应如实承认链路的扎实面：①分级纪律真实（A2 承重分级使 17 个背景机理合规停在 L1-L2，不冒充已吸收）；②R412 三重门槛（真承重×可靠机检×非冗余）对外部理论文档执行过「不落 L3」的诚实收口（references/118）；③GV 的假设-实验-裁定-对账-回流骨架完整且 selftest 有判别力（裁而无证/孤儿/不可证伪判红）；④知行对账 38 单元零失配。缺口不在骨架，在证据供给。",
+  "ruling_candidates": {
+    "A_最小诚实分等（推荐）": "GV 条目增加 evidence_grade 维度（mechanism|practice|external），视图如实报分布（现状 mechanism=21/practice=0/external=0）；存量 21 条诚实归等机制级——不删除、不判红，只是语义精确化；gate 只报数不新增硬门禁（循 J-002 收益/成本裁定逻辑）。",
+    "B_观察点": "仅记录，不动机制（反通胀），待专项轮。",
+    "C_全量": "PIL/specimens 等实践证据源接入 GV，practice_verified 立独立状态，gate 设实践覆盖率红线。成本高且涉及价值方向，不宜单方升格。"
+  },
+  "boundary": "本审视只审计印证链的结构与证据质量，不重裁 21 条假设的语义真伪（属 META/MANUAL）；不据本报告判任何机制失效——机制验证本身有效，缺的是更高等级的证据。"
+}
