@@ -6,6 +6,10 @@
 
 **它不替代**：`bid-tech-proposal`（投标文稿交付）、`prd-closure-audit`（PRD 闭环评分）、`delivery-no-pseudoblock`（交付前 D1–D12 终检）。本插件只吸收四者的**认知机制**，交付动作仍归原 skill。
 
+## 协议（License）
+
+**Apache License 2.0**（2026-12-23／R420 起；见仓库根 `LICENSE` 与 `NOTICE`）。历史版本 npm `@coco_water/dsh-plugin` 0.2.0 / 0.2.1 为 **MIT**。宽松许可：可商用、修改、分发；再分发时保留版权与许可声明；含显式专利授权。
+
 ## 30 秒上手
 
 ```bash
@@ -114,7 +118,7 @@ python scripts/install_hosts.py --hosts '{"opencode":"<abs>","deepseek-harness":
 
 **诚实边界**：本轮实测到"列得出、字段解析正确"这一层；**"模型实际按 name 触发并正确执行脚本"** 只在 WorkBuddy 有完整闭环证据，opencode/DSH 的模型触发属浅层验证。规范出处见 `agentskills.io/specification`、`opencode.ai/docs/skills`、DSH `docs/subsystems/skills.zh.md`。
 
-**"市场已安装"为什么看不到本插件（R200）**：DSH profile 的已安装列表读 `~/.dsh/profiles/<p>/pnpm-lock.yaml` 的 `importers..dependencies` + `node_modules/@<scope>/` 包。本插件当时（R200）只以 **skill 目录投影**位于另一项目的 `.agents/skills/`，由 `dsh_skill_adapter.py` 派生，从不进 lock、也不在 node_modules——所以市场列表看不到是**必然**，不是安装失败。**skill 投影 ≠ npm plugin 安装**：要在市场"已安装"里可见，须走 npm plugin 装载（`npm publish` 后 `dsh plugin --profile web add @scope/name`）。（R409 现状更新：本包已以 `@coco_water/dsh-plugin` 发布 npm（latest=0.2.0），desktop profile 以 `file:` 依赖装载并经 plugin_manager 热重载，市场"已安装"列表已可见。）
+**"市场已安装"为什么看不到本插件（R200）**：DSH profile 的已安装列表读 `~/.dsh/profiles/<p>/pnpm-lock.yaml` 的 `importers..dependencies` + `node_modules/@<scope>/` 包。本插件当时（R200）只以 **skill 目录投影**位于另一项目的 `.agents/skills/`，由 `dsh_skill_adapter.py` 派生，从不进 lock、也不在 node_modules——所以市场列表看不到是**必然**，不是安装失败。**skill 投影 ≠ npm plugin 安装**：要在市场"已安装"里可见，须走 npm plugin 装载（`npm publish` 后 `dsh plugin --profile web add @scope/name`）。（R409 现状更新·R420 复核：本包已以 `@coco_water/dsh-plugin` 发布 npm（latest=0.2.1；协议现为 Apache-2.0，历史 0.2.0/0.2.1 为 MIT），desktop profile 以 `file:` 依赖装载并经 plugin_manager 热重载，市场"已安装"列表已可见。）
 
 ## DSH npm plugin（R194 · 目标 B）
 
@@ -161,4 +165,4 @@ STALE（源前进、派生物过期）与 drifted（派生物被手改）是正�
 1. `npm publish` 包（`dist/npm-plugin/software-engineering-cognition/` 已具 publishConfig public + registry.npmjs.org、peerDependencies、cordis patch；本轮 `npm pack --dry-run` 165 文件、私存/运行态零泄漏已复验）。
 2. 在 `github.com/awesome-dsh-plugin/awesome-dsh-plugin` 提条目 PR（catalog `count=15274`、条目标签如 `agi`）。
 
-**当前硬缺**：npm 包 `package.json` 无 `repository` 字段（已上架灵枢有 `git+https://github.com/...`），本地仓有 git 无 remote；且 dsh CLI 不在 PATH，本机无法真机 `dsh plugin add` 装包实测。GitHub scope/公开性、是否真 publish、公开哪些判据属取向裁定，未擅自执行。
+**当前状态（R420 复核）**：`package.json` 已具 `repository` 字段、本地仓已绑 `origin` remote（github.com/smallraccoons/software-engineering-cognition，public）；npm 已发布 0.2.0 / 0.2.1，协议切换为 Apache-2.0（自下一版本生效）。尚余缺口：仓库零 GitHub Release、tag 仅到 v0.2.0（落后 npm）、dsh CLI 不在 PATH 未真机 `dsh plugin add` 装包实测、市场投稿（awesome-dsh-plugin PR）未做。是否 publish、发哪一版属取向裁定，未擅自执行。

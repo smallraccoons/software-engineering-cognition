@@ -14718,6 +14718,46 @@
    "reflow_to": "growth_verification 的 evidence_grade 维度＋grade_distribution 视图字段＋gate GV 体检位 note＋criteria-index(check_growth_verification)",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "N-364",
+   "kind": "N",
+   "round": 420,
+   "claim": "**N-364（R420·实践级印证首次实践消费与协议切换 Apache-2.0）** 用户指令「①推进实践级印证——理论强就在实践中印证认知和理论；②检查版本发布情况（npm/github）与插件介绍优化，注意项目协议」。①实践级印证推进（F3 实践信号回流首次真实落地）：R419 诊断 GV 21 条 verifi",
+   "effective": true,
+   "borrowed_from": [
+    "N-363",
+    "R419"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若 5 条升等后视图 grade_distribution 仍为 mechanism=21/practice=0、或任一升等条目证据缺真实实践证据源（specimens 读数/R419 门禁收据）、或余 16 条被一并升 practice 冒充实践验证，则「实践级印证推进」被证伪；若协议四处（LICENSE/NOTICE/package.json/README）不一致或历史版本被误改 Apache-2.0，则「协议切换」被证伪。",
+   "reverse_target": [
+    "scripts/growth_verification.py#build",
+    "archive/governance/growth-verification.json",
+    "LICENSE",
+    "NOTICE"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/growth_verification.py#build",
+     "exists": true
+    },
+    {
+     "raw": "archive/governance/growth-verification.json",
+     "exists": true
+    },
+    {
+     "raw": "LICENSE",
+     "exists": true
+    },
+    {
+     "raw": "NOTICE",
+     "exists": true
+    }
+   ],
+   "reflow_to": "下一轮候选——①npm 是否 bump 0.2.2 并发布（Apache-2.0 首版）待用户裁定；②GitHub 是否补 tag v0.2.1/0.2.2＋Release 待用户裁定；③余 16 条 mechanism 级条目继续累积实践证据（每轮真实任务门禁收据可登记为实践证据）。",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -16056,7 +16096,15 @@
    "domain_coverage": 0,
    "abstract_ratio": 0.0,
    "bad_ref": 0
+  },
+  {
+   "round": 420,
+   "items": 1,
+   "assembly_depth": 2,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
   }
  ],
- "src_hash": "ca766a3684bb27e2"
+ "src_hash": "fa0f0bb2db55f85f"
 }

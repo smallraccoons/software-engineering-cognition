@@ -398,12 +398,10 @@
  "attention": {
   "n_gaps": 5,
   "by_mode": {
-   "守": 1,
-   "炼": 4
+   "炼": 5
   },
   "by_bucket": {
-   "maintenance": 1,
-   "support": 4
+   "support": 5
   },
   "wip": {
    "limits": {
@@ -429,15 +427,6 @@
   },
   "queue": [
    {
-    "mode": "守",
-    "bucket": "maintenance",
-    "priority": "p0",
-    "owner": "assistant",
-    "due": "2027-03-31",
-    "title": "白名单动作待执行或产物陈旧：acl_refresh",
-    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
-   },
-   {
     "mode": "炼",
     "bucket": "support",
     "priority": "p0",
@@ -462,6 +451,15 @@
     "owner": "assistant",
     "due": "2027-03-31",
     "title": "R419 无任何补正回流 R 条（四步闭环真缺步）",
+    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
+   },
+   {
+    "mode": "炼",
+    "bucket": "support",
+    "priority": "p1",
+    "owner": "assistant",
+    "due": "2027-03-31",
+    "title": "R420 无任何补正回流 R 条（四步闭环真缺步）",
     "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
    },
    {
@@ -559,7 +557,7 @@
   "turn_rate": 0.333,
   "reuse_gain": 0.825,
   "n_born_win": 0,
-  "n_slip": 18
+  "n_slip": 19
  },
  "telemetry": {
   "available": true,
@@ -584,24 +582,40 @@
    {
     "round": "R419",
     "turn": 30,
-    "status": "in_progress",
-    "wall_seconds": 2372.1,
-    "assistant_messages": 91,
-    "input_tokens_uncached": 11075416,
-    "output_tokens": 156889,
+    "status": "completed",
+    "wall_seconds": 2787.3,
+    "assistant_messages": 104,
+    "input_tokens_uncached": 13011403,
+    "output_tokens": 186179,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
-    "total_observed_tokens": 11232305
+    "total_observed_tokens": 13197582
+   },
+   {
+    "round": "R420",
+    "turn": [
+     31,
+     32,
+     33
+    ],
+    "status": "in_progress",
+    "wall_seconds": 2142.0,
+    "assistant_messages": 67,
+    "input_tokens_uncached": 7901860,
+    "output_tokens": 155946,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 8057806
    }
   ],
   "roi_status": "closed_not_estimable_no_benefit_data",
   "unit": "assistant_user_turn（一轮=R；轮内多项不精确分摊）",
   "note": "实测逐轮usage/墙钟，仅成本向量非货币非ROI；rounds为快照，R当前轮可能in_progress；不混入易变会话元数据（session/captured_at）以保哈希稳定；session等见AT快照。"
  },
- "telemetry_hash": "a3f2e1ee7399ae6b",
+ "telemetry_hash": "7a1e68256e0814a2",
  "schema": 1,
  "role": "derived",
- "generated_at": "2026-12-23T01:17:06+00:00",
- "src_hash": "2fd960034264e247",
+ "generated_at": "2026-12-23T02:26:31+00:00",
+ "src_hash": "3ed4615cc20e8675",
  "note": "总情简报是方向/案卷/成长队列的只读投影，不是新真相源；不用于替代证据或确定性门禁。"
 }

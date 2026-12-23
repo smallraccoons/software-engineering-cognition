@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-23 08:57:57",
- "round": "R419",
- "src_hash": "dbcbe733d3576c94",
+ "at": "2026-12-23 10:08:20",
+ "round": "R420",
+ "src_hash": "51451ceafa230d68",
  "who": "R393 lifecycle跨载体推广（criteria+docket第二/第三载体）；references由ref_lifecycle管",
  "bad_lines": [],
  "objects": [
@@ -16914,19 +16914,31 @@
    "verdict": "",
    "last_reviewer": "",
    "review_due": false
+  },
+  {
+   "object": "growth:N-364",
+   "carrier": "growth",
+   "id": "N-364",
+   "registered": true,
+   "owner": "assistant",
+   "review_at": "R428",
+   "last_reviewed": "",
+   "verdict": "",
+   "last_reviewer": "",
+   "review_due": false
   }
  ],
  "unregistered": [],
  "review_due": [],
  "summary": {
-  "total": 1409,
+  "total": 1410,
   "by_carrier": {
    "criteria": 154,
    "docket": 2,
    "mechanism": 20,
-   "growth": 1233
+   "growth": 1234
   },
-  "registered": 1409,
+  "registered": 1410,
   "unregistered": 0,
   "review_due": 0,
   "registered_carriers": [

@@ -1,13 +1,13 @@
 {
-  "source_hash": "06fefacbf4572153234c653777f32332a95325f6a1d26351bdf0aef21049ca01",
+  "source_hash": "bfdebcb8e8cd32ae5ecede69770e88afafa3c25bd9384a57a6855795447f4db1",
   "n_sources": 521,
   "status": "PASS",
-  "at": "2026-12-23 09:20:18",
+  "at": "2026-12-23 10:28:37",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 3,
+  "n_warn": 4,
   "n_matrix": 179,
-  "elapsed_ms": 146054,
+  "elapsed_ms": 123650,
   "errs": [],
   "warns": [
     {
@@ -24,13 +24,18 @@
       "h": "320fa4c64e38",
       "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
       "m": "四步闭环：R419 无任何「补正回流产生层」R 条（真缺步）"
+    },
+    {
+      "h": "96bb8f5fc6c4",
+      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
+      "m": "四步闭环：R420 无任何「补正回流产生层」R 条（真缺步）"
     }
   ],
   "prev": {
-    "source_hash": "06fefacbf4572153234c653777f32332a95325f6a1d26351bdf0aef21049ca01",
+    "source_hash": "bfdebcb8e8cd32ae5ecede69770e88afafa3c25bd9384a57a6855795447f4db1",
     "status": "PASS",
-    "at": "2026-12-23 09:17:00",
-    "n_warn": 4,
+    "at": "2026-12-23 10:24:49",
+    "n_warn": 5,
     "same": true
   }
 }

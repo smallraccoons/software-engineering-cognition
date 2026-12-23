@@ -42,7 +42,6 @@
   ]
  },
  "window": [
-  389,
   390,
   391,
   392,
@@ -61,24 +60,10 @@
   407,
   408,
   418,
-  419
+  419,
+  420
  ],
  "phases": [
-  {
-   "round": 389,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
   {
    "round": 390,
    "stages": {
@@ -380,8 +365,22 @@
     "check_cognitive_bootstrap",
     "check_growth_verification"
    ],
-   "pending": "reenter",
    "n_stages": 3,
+   "complete": false
+  },
+  {
+   "round": 420,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 1,
    "complete": false
   }
  ],
@@ -406,14 +405,6 @@
   "n_rulings_active": 24
  },
  "slip": [
-  {
-   "round": 389,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
   {
    "round": 390,
    "missing": [
@@ -550,17 +541,31 @@
     "reflow",
     "reenter"
    ]
+  },
+  {
+   "round": 419,
+   "missing": [
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 420,
+   "missing": [
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
   }
  ],
- "n_slip": 18,
- "pending": [
-  419
- ],
- "n_pending": 1,
+ "n_slip": 19,
+ "pending": [],
+ "n_pending": 0,
  "ok": {
   "turn_rate": true,
   "reuse_gain": true
  },
- "src_hash": "2fed80b972a6736d",
- "at": "2026-12-23 09:12:48"
+ "src_hash": "ecbb42094f8eda1f",
+ "at": "2026-12-23 10:26:15"
 }

@@ -303,11 +303,12 @@
    415,
    416,
    418,
-   419
+   419,
+   420
   ],
-  "total_rounds": 225,
+  "total_rounds": 226,
   "first": 1,
-  "last": 419,
+  "last": 420,
   "heading_rounds": [
    11,
    12,
@@ -577,9 +578,10 @@
    407,
    408,
    418,
-   419
+   419,
+   420
   ],
-  "n_heading_rounds": 269,
+  "n_heading_rounds": 270,
   "has_archived_pointer": true,
   "gaps": [
    2,
@@ -3451,11 +3453,18 @@
     },
     "n": 1,
     "carriers": []
+   },
+   "420": {
+    "kinds": {
+     "N": 1
+    },
+    "n": 1,
+    "carriers": []
    }
   }
  },
  "round_attestation": {
-  "L1": 331,
+  "L1": 332,
   "L2": 61,
   "L0": 27,
   "L2_map": {
@@ -3719,7 +3728,7 @@
    409,
    417
   ],
-  "total": 419,
+  "total": 420,
   "attest_rate": 0.936
  },
  "depth": {
@@ -3789,7 +3798,7 @@
     "name": "闭环完成率",
     "question": "近轮里有多少轮『四步闭环齐全』（有出生判据 + 有回流 R 条）？",
     "reading": "n_closed_rounds / n_recent_rounds",
-    "value": 0.8,
+    "value": 0.733,
     "min": 0.6,
     "ok": true,
     "short": false
@@ -3802,7 +3811,7 @@
    "evidence": 1.0,
    "selftest": 0.877,
    "hygiene": 1.0,
-   "closure": 0.8
+   "closure": 0.733
   },
   "n_crit": 154,
   "n_born": 125,
@@ -3814,11 +3823,12 @@
   "n_gate_sleep_err": 0,
   "n_gate_new_err": 0,
   "n_closure_den": 15,
-  "n_closure_closed": 12,
+  "n_closure_closed": 11,
   "closure_missing": [
    405,
    418,
-   419
+   419,
+   420
   ],
   "depth_score": 1.0
  },
@@ -3854,7 +3864,7 @@
    }
   ],
   "current": {
-   "big_ratio": 0.76,
+   "big_ratio": 0.761,
    "contr_in_big": 32,
    "contr_all": 32,
    "stage": "P4"
@@ -3924,7 +3934,7 @@
    {
     "kind": "inherit",
     "object": "closure",
-    "claim": "闭环完成率 读数 0.80 应保持 ≥0.60",
+    "claim": "闭环完成率 读数 0.73 应保持 ≥0.60",
     "falsifier": "下段该维读数 < 0.60（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
@@ -4001,6 +4011,6 @@
   }
  ],
  "evidence_level": "E2",
- "src_hash": "d761a3acfa00b478",
- "at": "2026-12-23 09:12:53"
+ "src_hash": "1a2a636ce088ac60",
+ "at": "2026-12-23 10:26:19"
 }

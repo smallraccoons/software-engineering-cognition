@@ -1,35 +1,35 @@
 {
- "at": "2026-12-23T09:12:38",
- "src_hash": "f14e732997f75ad816bd09a1f057dd40a975efcf99fffd7ab31eac01205b6102",
+ "at": "2026-12-23T10:22:05",
+ "src_hash": "0cb11aaee4d6768d97b4f64c36b8747548c03faf7eb5fd27cf5cfd03ae4ce732",
  "total": 26,
  "passed": 26,
  "failed": [],
  "ids": [
+  "IDEMPOTENT",
+  "TIMEBASE",
+  "SP-IN-NOFORM",
   "SP-SP-BROKEN",
   "SP-SP-CONTRADICT",
-  "SP-L3-FAILED",
-  "SP-HC-ABS",
-  "SP-IN-NOFORM",
   "SP-NV-FAILOPEN",
   "SP-MU-UNREACH",
   "SP-EXIT-CONS",
+  "SP-L3-FAILED",
   "SP-FAILCLOSED",
+  "SP-HC-ABS",
   "SP-TR-POLLUTE",
   "SP-JR-MARK2",
   "SP-TR-REGRESS",
+  "SP-LC-ORPHAN",
+  "SP-OP-NA",
   "SP-XD-NO-RCPT",
   "SP-LL-DANGLING",
   "SP-CGQ-FAKE-NAME",
   "SP-RA-DUP",
+  "SP-WO-NOWRITER",
+  "SP-WO-AIRDECL",
   "SP-CLG-NOPROBE",
   "SP-CLG-NOSPEC",
   "SP-CLG-BADTARGET",
-  "IDEMPOTENT",
-  "TIMEBASE",
-  "SP-LC-ORPHAN",
-  "SP-OP-NA",
-  "SP-WO-NOWRITER",
-  "SP-WO-AIRDECL",
   "SP-RF-NO-RECEIPT"
  ],
  "per_file": {
@@ -39,7 +39,7 @@
   "archive/.coordinate-authority.json": "b4235bcedddf59b1e2d1b45d1bfea0bc941e93db5b83246ad24ca9d5068af57b",
   "archive/.criteria-index.json": "7af976044a97c592e2ecb02a41dd7126e5de4fb0c4acb6ff18d323bd66753a4b",
   "archive/.dimension-map-dispositions.json": "b941333e863d0e25a68e6b4edd546824fd226e715993a9fe8ec77bc356989cca",
-  "archive/.direction.json": "3f42b91f737591c8abd8fa093facab155ef1de21b6a51de5cf6910fea137e324",
+  "archive/.direction.json": "a908b01de8e6865b685c1e33b1951745e32885540df57ec3efc570f12e41a3a8",
   "archive/.disposition-matrix.json": "e35a0e60fdcad7aa412a679277c57773ca7370688658a3f97c135e62be9f8934",
   "archive/.essence-contract.json": "c25a5a3de48f84b383bc13e13098fac1162d23de6bf145fd9571b70a2a51e09e",
   "archive/.family-cell-map.json": "37f734f2d0c8f5e8f2282e5ebd6ca4f26350d79e3d745c50062c6e349dbd7b15",
@@ -341,13 +341,5 @@
   "scripts/write_points.py": "945342fea1b0bf6831c6915841a22bae75f9917d72d80ef11e80925c7c8bf702",
   "scripts/write_points_sources.py": "2d5dcbf8a6735b8745a03d925fd2242bd1ec648d6ee084383f2beb2641f13fa5",
   "scripts/xdomain.py": "685cbb6fa70c17e3fb28cb42211ae43bccc1d2a5e3a1fdaef11574b2f0ca754b"
- },
- "incremental": {
-  "used": true,
-  "full": false,
-  "affected": [],
-  "changed": [
-   "references/118-R411-实践抽象控制论收束体系对照映射.md"
-  ]
  }
 }

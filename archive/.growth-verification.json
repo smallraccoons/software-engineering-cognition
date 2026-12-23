@@ -56,8 +56,8 @@
   "orphan": 0
  },
  "grade_distribution": {
-  "mechanism": 21,
-  "practice": 0,
+  "mechanism": 16,
+  "practice": 5,
   "external": 0
  },
  "verified": [
@@ -67,8 +67,8 @@
    "state": "verified",
    "hypothesis": "若 cache-and-reuse 复用链真承重（borrowed_from 非装饰性声明而被 gate 真对账），则可观测到：①cognitive_bootstrap selftest 注入假引用（borrowed_from 指向不存在标识）须被抓「假复用」（对账逻辑有判别力，非恒真）；②真实账本中新轮（≥R321）M/N 认知条目的 borrowed_from 引用全部通过权威源存在性对账（强制射程内假引用=0），且复用链读数（assembly_depth/假引用计数）逐轮可复算。若①FAIL，或②强制射程内存在假引用却未判红，则证伪。",
    "experiment": "python scripts/cognitive_bootstrap.py --selftest ; python scripts/cognitive_bootstrap.py --check",
-   "evidence": "R414 实测：selftest 12/12 断言 PASS（负例「假复用被抓」判红），RC=0；--check errors=0/warnings=0，RC=0，认知条目 699/末轮 R413 assembly_depth=1/假引用 3（全属豁免 C 类存量，合「存量不追溯」边界）；另实测新轮 M/N 95 条 borrowed_from 声明 95、强制射程内假引用 0。RC=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R414 原裁定保留）：selftest 12/12（假复用被拒）＋--check errors=0＋新轮 M/N 95 条 borrowed_from 假引用 0。实践级（R420 印证强化）：R419 真实轮次 N-363 申报补正的 borrowed_from（check_cognitive_bootstrap、R413、R418）通过权威源存在对账（真实轮次、真实引用，archive/governance/growth-ledger.md）；assembly_depth 逐轮可复算。复用链在真实轮次承压。",
+   "evidence_grade": "practice"
   },
   {
    "system": "conceptual_bootstrapping",
@@ -94,8 +94,8 @@
    "state": "verified",
    "hypothesis": "若 reprocessing 反向优化出口真承重（reverse_target 真对账：锚点路径须存在，断链反向优化判红），则可观测到：①cognitive_bootstrap selftest 注入「reverse_target 锚点全不存在」须被抓「断链反向优化」；②真实账本中新轮 M/N 条目的 reverse_target 真被声明且锚点可达（强制射程内无「断链的反向优化」ERROR）——「用新认知回头重看旧实践」有可达锚点，而非只增不改。若①FAIL，或②存在不可达锚点却未判红，则证伪。",
    "experiment": "python scripts/cognitive_bootstrap.py --selftest ; python scripts/cognitive_bootstrap.py --check",
-   "evidence": "R414 实测：selftest 12/12 断言 PASS（负例「断链反向优化被抓」判红），RC=0；--check errors=0/warnings=0，RC=0（强制射程内无断链反向优化）；另实测新轮 M/N 95 条 reverse_target 声明 95/锚点可达 95（100%）。RC=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R414 原裁定保留）：selftest 12/12（断链逆向优化注入被拒）＋--check errors=0＋新轮 M/N 95 条 reverse_target 声明 95／锚可达 95（100%）。实践级（R420 印证强化）：R419 真实轮次 N-363 申报补正的 reverse_target（scripts/growth_verification.py#build、archive/governance/r419-audit/_r419_absorption_practice.json）双锚 exists=True 通过可达对账——『用新认知回看旧实践』在真实轮次有可达锚。",
+   "evidence_grade": "practice"
   },
   {
    "system": "retrieval_grounded_fca",
@@ -103,8 +103,8 @@
    "state": "verified",
    "hypothesis": "若反例强制真承重，则无 falsifier 的认知必须在入库时被拒，bootstrap 入库门须抓得住「不可证伪」负例",
    "experiment": "python scripts/cognitive_bootstrap.py --selftest（空更正块/不可证伪负例判红）",
-   "evidence": "R413 实测：cognitive_bootstrap --selftest 全 PASS（负例判红），RC=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R413 原裁定保留）：cognitive_bootstrap --selftest 全 PASS，不可证伪负例／空修正块被拒，RC=0。实践级（R420 印证强化）：R419 真实轮次中，存量 N-363 条目被 validate 以缺 falsifier（ERROR 规则）／缺 reverse_target 点名，申报补正强制补齐 FCA 四要素（ledger_append 追加式，archive/governance/growth-ledger.md）。证伪纪律在真实轮次抓住真实缺口并强制补正，非仅合成负例通过。",
+   "evidence_grade": "practice"
   },
   {
    "system": "assembly_theory",
@@ -184,8 +184,8 @@
    "state": "verified",
    "hypothesis": "若容错机制（fail-closed＋收据留痕，check_silence_and_fail_open 的 do 侧承载）真承重，则故障注入样本须被抓出而非静默通过：ACL 注入未执行收据须判「缺有效收据」、注入任意命令须被白名单拒绝；AL 注入伪 LOOP/无边证据/递归未解析/遍历对账不平须被验证器抓出；任一注入样本静默通过（FAIL）即证伪。",
    "experiment": "python scripts/active_cognition_loop.py --selftest; python scripts/abstraction_lattice.py --selftest",
-   "evidence": "R414 实测：ACL selftest 8/8 PASS（注入未执行被抓出＝收据强制／注入任意命令被拒绝＝白名单 fail-closed）RC_ACL=0；AL selftest 12/12 PASS（注入伪 LOOP/无边证据/未解析/对账不平全部被抓出）RC_AL=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R414 原裁定保留）：ACL selftest 8/8 PASS＋AL selftest 12/12 PASS，假 LOOP 注入／无回执／未对账全被抓出（fail-closed＋回执强制）。实践级（R420 印证强化）：①specimens 负例回归床在真实树上全量故障注入 26/26 全被抓出而非静默通过（R420 当日 09:12 读数，archive/.specimens-state.json，src_hash f14e7329）；②R419 真实轮次门禁未静默放行——EXIT=1 强制收敛，实抓 17 个真实派生视图陈旧缺口（提交 814a229）。fail-closed 在真实故障注入与真实轮次双重承压。",
+   "evidence_grade": "practice"
   },
   {
    "system": "engineering_cybernetics_qian",
@@ -229,8 +229,8 @@
    "state": "verified",
    "hypothesis": "若单一真值真承重，则平行第二真值源（派生件漏登记）必须被对账抓出，自指漂移不得进判据哈希",
    "experiment": "python scripts/verdict.py --selftest（自产件漏登记须被抓）",
-   "evidence": "R413 实测：verdict --selftest 16 断言 0 失败，RC=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R414 原裁定保留）：verdict --selftest 16 断言 0 失败，RC=0。实践级（R420 印证强化）：R419 真实轮次门禁陈旧检查（源哈希比对）实抓 17 个真实『平行第二真值源』漂移（派生视图滞后于源：acl 源哈希 6f4bb41≠ec1c004、growth_loop/self_health 陈旧），并以 execute-all 拓扑强制收敛（提交 814a229）。单一真值源对账在真实轮次承压，非仅合成 selftest。",
+   "evidence_grade": "practice"
   },
   {
    "system": "software_architecture",
@@ -257,5 +257,5 @@
  "orphan": [],
  "broken": [],
  "dead_refs": [],
- "src_hash": "65b77abc61e6e1a2"
+ "src_hash": "6e979abf1e6b56cf"
 }

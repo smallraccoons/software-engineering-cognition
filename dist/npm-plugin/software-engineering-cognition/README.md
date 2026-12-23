@@ -96,4 +96,4 @@ python audit_tarball.py <tgz>    # 解包审计：文件齐 / 私存零泄漏 / 
 
 上述能力边界属我们的**归纳（本域适配级）**，不是普适定理；下列是磁盘可复核的事实，不是能力宣称：`host_sync.py --verify-hosts`、`host_sync --selftest`、`cognition_protocol.py --selftest` 等命令存在且可复跑。多宿主一致性与多用户共享的现状见上方「诚实边界」——按该节原样为准，本节不抬高其结论。
 
-MIT · 承袭 `software-engineering-cognition` 认知底座契约 E1–E5。
+Apache-2.0 · 承袭 `software-engineering-cognition` 认知底座契约 E1–E5。
