@@ -234,10 +234,11 @@ function registerWorkbenchEndpoint(
     const props = (raw.properties || {}) as Record<string, unknown>
     takesRoot.set(t.name, Object.prototype.hasOwnProperty.call(props, 'root'))
   }
-  const callSection = async (toolName: string): Promise<Record<string, unknown>> => {
+  // R434 端点扩段：extraArgs 透传工具窄参（如 disposition_list{limit:8}），把回包压进 6000 字符切片内，避免截断致 data=null。
+  const callSection = async (toolName: string, extraArgs?: Record<string, unknown>): Promise<Record<string, unknown>> => {
     try {
       const root = configuredRoot || getLastRoot()
-      const args: Record<string, unknown> = {}
+      const args: Record<string, unknown> = { ...(extraArgs || {}) }
       if (root && takesRoot.get(toolName)) args.root = root
       const r = await bridge.callTool(toolName, args) as {
         content?: Array<{ text?: string }>
@@ -266,10 +267,16 @@ function registerWorkbenchEndpoint(
         const root = configuredRoot || getLastRoot() || null
         let payload: Record<string, unknown>
         try {
-          const [gate, brief, pending] = await Promise.all([
+          // R434 扩段：debts/criteria/jr/harvest 供数（窄参压切片内）。tasks(practice) 因嵌套 events 超 6000 字符切片、
+          // 截断致 data=null 会回落裸 JSON 文本——本波暂缓，待工具侧提供分页/仅统计模式再补（不假绿）。
+          const [gate, brief, pending, debts, criteria, jr, harvest] = await Promise.all([
             callSection('gate'),
             callSection('executive_brief'),
             callSection('rulings_pending'),
+            callSection('disposition_list', { limit: 8 }),
+            callSection('criteria_list', { limit: 20 }),
+            callSection('jr_latest'),
+            callSection('harvest_status'),
           ])
           payload = {
             ok: true,
@@ -277,7 +284,7 @@ function registerWorkbenchEndpoint(
             bridgeReady: true,
             root,
             tools: tools.map((t) => t.name),
-            sections: { gate, brief, pending },
+            sections: { gate, brief, pending, debts, criteria, jr, harvest },
           }
         } catch (e) {
           payload = { ok: false, error: String(e) }

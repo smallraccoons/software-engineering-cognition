@@ -55,6 +55,8 @@ window.__ModuleLoader__.load({
         metricWaived: '已豁免',
         metricPending: '待裁决',
         metricDebts: '欠账逾期',
+        unitItem: '项',
+        unitEntry: '条',
         metricUnavailable: '门禁读数不可用——详见下方卡片',
         verdictAt: '裁定时间',
         tipErr: '门禁错误条数',
@@ -210,6 +212,8 @@ window.__ModuleLoader__.load({
         metricWaived: 'Waived',
         metricPending: 'Pending',
         metricDebts: 'Overdue',
+        unitItem: '',
+        unitEntry: '',
         metricUnavailable: 'Gate readings unavailable — see cards below',
         verdictAt: 'verdict at',
         tipErr: 'gate error count',
@@ -402,9 +406,8 @@ window.__ModuleLoader__.load({
       '.sc-root ::-webkit-scrollbar-thumb:hover{background:rgba(120,120,128,.48)}',
       '.sc-root ::-webkit-scrollbar-track{background:transparent}',
       '.sc-navbtn{background:transparent;color:var(--dsw-alias-label-secondary,inherit);transition:background .16s ease,color .16s ease}',
-      '.sc-navbtn:hover{background:rgba(120,120,128,.10)}',
-      '.sc-navbtn.sc-on{background:var(--dsw-alias-fill-secondary,rgba(120,120,128,.15));color:var(--dsw-alias-label-primary,inherit);font-weight:600}',
-      '.sc-navbtn.sc-on:hover{background:var(--dsw-alias-fill-secondary,rgba(120,120,128,.15))}',
+      '.sc-navbtn.sc-on{background:var(--dsw-alias-accent-subtle,rgba(0,113,227,.12));color:var(--dsw-alias-accent,#0071e3);font-weight:600}',
+      '.sc-navbtn.sc-on:hover{background:var(--dsw-alias-accent-subtle,rgba(0,113,227,.12))}',
       '.sc-card{box-shadow:0 1px 2px rgba(0,0,0,.045);transition:box-shadow .2s ease}',
       '.sc-card:hover{box-shadow:0 3px 10px rgba(0,0,0,.08)}',
       '.sc-tile{transition:transform .16s ease,box-shadow .2s ease}',
@@ -413,6 +416,17 @@ window.__ModuleLoader__.load({
       '.sc-root button:active{transform:scale(.97)}',
       '.sc-root :focus-visible{outline:2px solid var(--dsw-alias-accent,#0071e3);outline-offset:2px}',
     ].join('\n');
+
+    // R434 侧边栏图标：SF Symbols 风格线性图标（Feather 笔画节奏，24 viewBox，stroke=currentColor 随文字色）。
+    // 六视图对应「回答的问题」：方向＝指南针、队列＝清单、健康＝脉搏、台账＝册、实践＝检核、元＝认知回路。
+    const SC_ICON_SVG = {
+      direction: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      queue: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      health: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      ledger: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+      practice: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+      meta: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
+    };
 
     const TOKEN = {
       card: {
@@ -478,15 +492,18 @@ window.__ModuleLoader__.load({
       // 磁贴升为按钮（H2）：点击/Enter/Space 定位并展开对应卡——加可点手势。
       tileBtn: { cursor: 'pointer' },
       // R426 灵枢骨骼：大数字细字重（stat-value 节奏：30px/400/-1px 的侧栏缩放版）。
-      metricNum: { fontSize: 24, fontWeight: 400, lineHeight: 1.1, letterSpacing: -0.5 },
+      metricNum: { fontSize: 24, fontWeight: 400, lineHeight: 1.1, letterSpacing: -0.5, fontVariantNumeric: 'tabular-nums' },
       metricLabel: {
         fontSize: 11, fontWeight: 600, marginTop: 4, letterSpacing: 0.3,
         color: 'var(--dsw-alias-label-tertiary, gray)',
       },
-      // L1 当下行（主攻·主约束）：一行白话读数。
+      // R434 苹果总览 hero：「当下最重要的一件事」（主攻·主约束）＝accent 淡底卡＋较大字号（3-30-300：注意力自左上起）。
       nowRow: {
-        fontSize: 12.5, lineHeight: 1.6, marginTop: 8,
-        color: 'var(--dsw-alias-label-secondary, inherit)',
+        fontSize: 13.5, lineHeight: 1.6, marginTop: 8,
+        color: 'var(--dsw-alias-label-primary, inherit)',
+        background: 'var(--dsw-alias-accent-subtle, rgba(0,113,227,.08))',
+        border: '1px solid var(--dsw-alias-accent-subtle, rgba(0,113,227,.16))',
+        borderRadius: 12, padding: '10px 14px',
       },
       list: { margin: 0, paddingLeft: 18, fontSize: 12.5, lineHeight: 1.6 },
       listItem: { marginBottom: 4, wordBreak: 'break-word' },
@@ -551,8 +568,8 @@ window.__ModuleLoader__.load({
       // R433 苹果风格：navbtn 底色/hover/激活态移交作用域 CSS（.sc-navbtn/.sc-on）——
       // 内联样式优先于类选择器，hover 改不动内联底色；此处只留布局与静态属性。
       navBtn: {
-        display: 'flex', alignItems: 'center', width: '100%',
-        padding: '7px 10px', borderRadius: 8, border: 'none', cursor: 'pointer',
+        display: 'flex', alignItems: 'center', gap: 9, width: '100%',
+        padding: '8px 10px', borderRadius: 8, border: 'none', cursor: 'pointer',
         textAlign: 'left', fontSize: 12.5, lineHeight: 1.4,
       },
       // R432 灵枢外壳：shell grid＋sidebar 索引＋brand＋workspace（借灵枢 .shell/.sidebar/.brand/.workspace 骨）。
@@ -1378,11 +1395,11 @@ window.__ModuleLoader__.load({
 
       // L1 指标条（5 磁贴）：错误/警告/已豁免/待裁决/欠账逾期；升为按钮（定位展开）。
       const metrics = [
-        { label: t.metricErr, value: gateReadable ? gateDataRaw.n_err : null, tone: !gateReadable ? 'neutral' : (gateDataRaw.n_err > 0 ? 'err' : 'ok'), tip: t.tipErr, target: 'gate' },
-        { label: t.metricWarn, value: gateReadable && typeof gateDataRaw.n_warn === 'number' ? gateDataRaw.n_warn : null, tone: !gateReadable ? 'neutral' : (gateDataRaw.n_warn > 0 ? 'warn' : 'ok'), tip: t.tipWarn, target: 'gate' },
-        { label: t.metricWaived, value: gateReadable && typeof gateDataRaw.n_waived === 'number' ? gateDataRaw.n_waived : null, tone: 'neutral', tip: t.tipWaived, target: 'gate' },
-        { label: t.metricPending, value: pendingCount, tone: 'neutral', tip: t.tipPending, target: 'pending' },
-        { label: t.metricDebts, value: debtsOverdue, tone: debtsOverdue == null ? 'neutral' : (debtsOverdue > 0 ? 'warn' : 'ok'), tip: t.tipDebts, target: 'debts' },
+        { label: t.metricErr, value: gateReadable ? gateDataRaw.n_err : null, tone: !gateReadable ? 'neutral' : (gateDataRaw.n_err > 0 ? 'err' : 'ok'), tip: t.tipErr, target: 'gate', unit: t.unitItem },
+        { label: t.metricWarn, value: gateReadable && typeof gateDataRaw.n_warn === 'number' ? gateDataRaw.n_warn : null, tone: !gateReadable ? 'neutral' : (gateDataRaw.n_warn > 0 ? 'warn' : 'ok'), tip: t.tipWarn, target: 'gate', unit: t.unitItem },
+        { label: t.metricWaived, value: gateReadable && typeof gateDataRaw.n_waived === 'number' ? gateDataRaw.n_waived : null, tone: 'neutral', tip: t.tipWaived, target: 'gate', unit: t.unitItem },
+        { label: t.metricPending, value: pendingCount, tone: 'neutral', tip: t.tipPending, target: 'pending', unit: t.unitItem },
+        { label: t.metricDebts, value: debtsOverdue, tone: debtsOverdue == null ? 'neutral' : (debtsOverdue > 0 ? 'warn' : 'ok'), tip: t.tipDebts, target: 'debts', unit: t.unitEntry },
       ];
       const metricsRow = h('div', null,
         h('div', { style: TOKEN.metricsRow }, metrics.map(function (m, i) {
@@ -1400,7 +1417,10 @@ window.__ModuleLoader__.load({
             },
           },
             h('div', { style: Object.assign({}, TOKEN.metricNum, { color: color }) },
-              (m.value == null) ? '—' : String(m.value)),
+              (m.value == null) ? '—' : String(m.value),
+              (m.value != null && m.unit)
+                ? h('span', { style: { fontSize: 12, fontWeight: 500, marginLeft: 3, color: 'var(--dsw-alias-label-tertiary, inherit)' } }, m.unit)
+                : null),
             h('div', { style: TOKEN.metricLabel }, m.label));
         })),
         gateReadable
@@ -1416,7 +1436,11 @@ window.__ModuleLoader__.load({
       if (briefData) {
         if (briefData.available === false) {
           nowRow = h('div', {
-            style: Object.assign({}, TOKEN.nowRow, { color: 'var(--dsw-alias-label-tertiary, gray)' }),
+            style: Object.assign({}, TOKEN.nowRow, {
+              color: 'var(--dsw-alias-label-tertiary, gray)',
+              background: 'var(--dsw-alias-fill-quaternary, rgba(128,128,128,0.05))',
+              border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.12))',
+            }),
           }, t.briefNoDir + (briefData.reason != null ? '：' + String(briefData.reason) : ''));
         } else {
           const bet = (briefData.primary_bet != null) ? String(briefData.primary_bet) : '';
@@ -1510,7 +1534,14 @@ window.__ModuleLoader__.load({
               onClick: function () { setActiveView(gk); },
               className: 'sc-navbtn' + (active ? ' sc-on' : ''),
               style: TOKEN.navBtn,
-            }, sectionLabel(gk));
+            }, [
+              h('span', {
+                key: 'ic', 'aria-hidden': true,
+                style: { display: 'flex', alignItems: 'center', flexShrink: 0 },
+                dangerouslySetInnerHTML: { __html: SC_ICON_SVG[gk] || '' },
+              }),
+              h('span', { key: 'lb' }, sectionLabel(gk)),
+            ]);
           })),
         d.at ? h('div', { style: TOKEN.sidebarBottom }, t.dataAt + ' ' + fmtStamp(d.at, t)) : null);
 
