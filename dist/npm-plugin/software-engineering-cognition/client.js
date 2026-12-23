@@ -545,22 +545,18 @@ window.__ModuleLoader__.load({
 
     // 机器面回执（灵枢骨骼）：原始 JSON 折叠进「原始回执（机器面，未改写）」——
     // 普通层只见白话；专业层展开见原文（只加指针，不改写数据）。
+    // R427 回归修复：旧版此处用 React.useState，但本函数是被当普通函数调用的
+    // （parts.push(MachineReceipt(data, t))，非 h() 渲染的组件）——loading→ready
+    // 时 renderGateBody 仅在 gateReadable 为真才调用，Panel 钩子数随相位变化，
+    // 触发 hooks 顺序违规 React 抛错，整槽位 blanking（用户实证「控制台什么也
+    // 不显示」）。改原生 <details>/<summary>（灵枢 raw 回执即此模式）：零钩子、
+    // 零 JS 状态、折叠由浏览器托管——对调用形态免疫。
     function MachineReceipt(data, t) {
-      const [open, setOpen] = React.useState(false);
       let raw = '';
       try { raw = JSON.stringify(data, null, 2); } catch (e) { raw = String(data); }
-      return h('div', null,
-        h('div', {
-          style: TOKEN.machineHead,
-          role: 'button', tabIndex: 0, 'aria-expanded': open ? 'true' : 'false',
-          onClick: function () { setOpen(!open); },
-          onKeyDown: function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); }
-          },
-        }, (open ? '▾ ' : '▸ ') + t.machineSurface),
-        open
-          ? h('pre', { style: Object.assign({}, TOKEN.pre, TOKEN.preMono, { fontSize: 11, marginTop: 4 }) }, raw)
-          : null);
+      return h('details', { style: { marginTop: 8 } },
+        h('summary', { style: TOKEN.machineHead }, t.machineSurface),
+        h('pre', { style: Object.assign({}, TOKEN.pre, TOKEN.preMono, { fontSize: 11, marginTop: 4 }) }, raw));
     }
 
     // gate 专项体（L2）：errors_top/warns_top 可下钻列表＋裁定时间/缓存/源哈希/提示。
