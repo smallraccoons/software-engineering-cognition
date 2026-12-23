@@ -3940,6 +3940,38 @@ def check_skeleton_reconciliation(root):
     return errors, warnings, rows
 
 
+def check_round_alignment(root):
+    """R445 轮次对账体检位：审「工作轮（提交标签）与台账登记轮分叉」（回流欠账可见化）。
+
+    第一性：工作轮计数器（提交标签，每增量＋1）与台账认知登记轮（alloc_round 取号，
+    仅认知登记时＋1）是两种粒度的线。两线曾同源（同止于 R425），其后提交标签继续
+    递增而台账登记停驻——分叉静默增长＝回流欠账不可见（与 alloc_round.py R39 同族）。
+    本检位消费 round_alignment 做对账三角：期望声明＝工作轮（git log 客观读最新带
+    R 标签提交），实际比较＝台账登记轮（ledger_paths.latest_titles['L'] 真值），偏差＝
+    缺口（工作轮−台账轮）>0 即回流欠账报 WARN。诚实边界：只测量不改台账（append-only
+    ＋链锚，D-257 教训）；补登走 ledger_append 正门＋alloc_round 取号属回流任务射程。
+    判别力退化（selftest 负例未抓出）判 ERROR，不得静默通过。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import round_alignment as _ra
+        e, w, r = _ra.check(str(root))
+        ok_s, _rows_s = _ra.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("轮次对账体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "RA", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("轮次对账自证未通过（判别力退化：注入坏样本未被抓出）")
+    return errors, warnings, rows
+
+
 def check_active_cognition_loop(root):
     """R318 主动认知闭环体检位：审「执行层收据 + 执行回流 + 主动挖掘防重造」。
 
@@ -7564,6 +7596,10 @@ def main():
     errors.extend(_sr_err)
     warnings.extend(_sr_warn)
     rows.extend(_sr_rows)
+    _ra_err, _ra_warn, _ra_rows = check_round_alignment(root)
+    errors.extend(_ra_err)
+    warnings.extend(_ra_warn)
+    rows.extend(_ra_rows)
     _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root)
     errors.extend(_acl_err)
     warnings.extend(_acl_warn)
