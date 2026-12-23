@@ -39,7 +39,7 @@ window.__ModuleLoader__.load({
         jr: '联审 · 最近',
         harvest: '认知队列',
         sectionError: '本段读取失败',
-        none: '暂无数据',
+        none: '这里还没有记录。',
         noSection: '端点暂未供数——可在对话里用对应工具查询。',
         guideTitle: '怎么用',
         guideSay: '在对话里说：「体检」跑门禁、「总情/简报」看一屏总情、「复盘」沉淀认知、「判据清单」「待裁决」看队列。',
@@ -105,6 +105,8 @@ window.__ModuleLoader__.load({
         timeLocal: '本地',
         channelOk: '通道就绪',
         channelBad: '通道未就绪',
+        machineSurface: '原始回执（机器面，未改写）',
+        heroSub: '让工程认知，有迹可循。',
       },
       en: {
         label: 'Cognition',
@@ -123,7 +125,7 @@ window.__ModuleLoader__.load({
         jr: 'JR · latest',
         harvest: 'Harvest queue',
         sectionError: 'This section failed to load',
-        none: 'No data',
+        none: 'Nothing recorded yet.',
         noSection: 'Endpoint does not serve this section yet — ask the matching tool in chat.',
         guideTitle: 'How to use',
         guideSay: 'In chat, ask the agent: "体检" (health check) to run the gate, "总情" (brief) for the one-screen summary, "复盘" (retrospective) to distill cognition, "待裁决" (pending rulings) for the queue. The agent understands both languages.',
@@ -189,6 +191,8 @@ window.__ModuleLoader__.load({
         timeLocal: 'local',
         channelOk: 'channel ready',
         channelBad: 'channel not ready',
+        machineSurface: 'Raw receipt (machine surface, unmodified)',
+        heroSub: 'Making engineering cognition traceable.',
       },
     };
     const lang = (typeof navigator !== 'undefined'
@@ -229,8 +233,8 @@ window.__ModuleLoader__.load({
       card: {
         background: 'var(--dsw-alias-card-fill, transparent)',
         border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.25))',
-        borderRadius: 8,
-        padding: '10px 12px',
+        borderRadius: 9,
+        padding: '12px 14px',
       },
       label: {
         fontSize: 12,
@@ -281,14 +285,15 @@ window.__ModuleLoader__.load({
       },
       metricsRow: { display: 'flex', gap: 8, flexWrap: 'wrap' },
       metricTile: {
-        flex: '1 1 90px', minWidth: 84, padding: '10px 12px',
+        flex: '1 1 90px', minWidth: 84, padding: '12px 14px',
         background: 'var(--dsw-alias-card-fill, transparent)',
         border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.25))',
         borderRadius: 8,
       },
       // 磁贴升为按钮（H2）：点击/Enter/Space 定位并展开对应卡——加可点手势。
       tileBtn: { cursor: 'pointer' },
-      metricNum: { fontSize: 22, fontWeight: 700, lineHeight: 1.15 },
+      // R426 灵枢骨骼：大数字细字重（stat-value 节奏：30px/400/-1px 的侧栏缩放版）。
+      metricNum: { fontSize: 24, fontWeight: 400, lineHeight: 1.1, letterSpacing: -0.5 },
       metricLabel: {
         fontSize: 11, fontWeight: 600, marginTop: 4, letterSpacing: 0.3,
         color: 'var(--dsw-alias-label-tertiary, gray)',
@@ -300,10 +305,15 @@ window.__ModuleLoader__.load({
       },
       list: { margin: 0, paddingLeft: 18, fontSize: 12.5, lineHeight: 1.6 },
       listItem: { marginBottom: 4, wordBreak: 'break-word' },
-      kvRow: { display: 'flex', gap: 10, fontSize: 12.5, lineHeight: 1.55, marginBottom: 4 },
+      // R426 灵枢骨骼：status-line 节奏（两端对齐＋发丝分隔线＋11-12px）；
+      // kvKey 去等宽——键已是白话译名，等宽字族是原始字段名的视觉残留。
+      kvRow: {
+        display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12, lineHeight: 1.55,
+        padding: '7px 0', borderBottom: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.18))',
+      },
       kvKey: {
-        color: 'var(--dsw-alias-label-tertiary, gray)', minWidth: 72, flexShrink: 0,
-        fontFamily: 'ui-monospace, Consolas, monospace', fontSize: 11.5,
+        color: 'var(--dsw-alias-label-tertiary, gray)', minWidth: 84, flexShrink: 0,
+        fontSize: 11.5, letterSpacing: 0.3,
       },
       kvVal: { wordBreak: 'break-word', flex: 1 },
       code: {
@@ -331,6 +341,19 @@ window.__ModuleLoader__.load({
       },
       // 页眉通道点（bridgeReady）：通道健康与状态健康分离呈现。
       dot: { width: 8, height: 8, borderRadius: 8, flexShrink: 0 },
+      // R426 灵枢骨骼：机器面回执折叠头／友好空状态／hero 副题行。
+      machineHead: {
+        fontSize: 11, cursor: 'pointer', userSelect: 'none', marginTop: 8,
+        color: 'var(--dsw-alias-label-tertiary, gray)',
+      },
+      empty: {
+        padding: '26px 16px', textAlign: 'center', fontSize: 12, lineHeight: 1.8,
+        color: 'var(--dsw-alias-label-tertiary, gray)',
+      },
+      heroSub: {
+        fontSize: 11.5, marginTop: -6,
+        color: 'var(--dsw-alias-label-tertiary, gray)',
+      },
     };
 
     // 侧栏入口图标：闭环（圆环箭头）＋勾——「错误→规则→自动检查」的闭环验证。
@@ -415,7 +438,7 @@ window.__ModuleLoader__.load({
       if (data == null) return null;
       const lim = (limit === undefined) ? { arr: 200, obj: 160 } : limit;
       if (Array.isArray(data)) {
-        if (!data.length) return h('div', { style: TOKEN.label }, t.none);
+        if (!data.length) return h('div', { style: TOKEN.empty }, t.none);
         return h('ol', { style: TOKEN.list }, data.map(function (item, i) {
           return h('li', { key: i, style: TOKEN.listItem },
             (item && typeof item === 'object')
@@ -425,7 +448,7 @@ window.__ModuleLoader__.load({
       }
       if (typeof data === 'object') {
         const rows = Object.keys(data).filter(function (k) { return data[k] != null; });
-        if (!rows.length) return h('div', { style: TOKEN.label }, t.none);
+        if (!rows.length) return h('div', { style: TOKEN.empty }, t.none);
         return h('div', null, rows.map(function (k) {
           const v = data[k];
           const inner = (v && typeof v === 'object')
@@ -474,7 +497,7 @@ window.__ModuleLoader__.load({
           : null);
     }
     function DrillList(items, t) {
-      if (!Array.isArray(items) || !items.length) return h('div', { style: TOKEN.label }, t.none);
+      if (!Array.isArray(items) || !items.length) return h('div', { style: TOKEN.empty }, t.none);
       return h('div', null, items.map(function (item, i) {
         return h(DrillItem, { key: i, item: item, t: t });
       }));
@@ -520,12 +543,47 @@ window.__ModuleLoader__.load({
       }));
     }
 
+    // 机器面回执（灵枢骨骼）：原始 JSON 折叠进「原始回执（机器面，未改写）」——
+    // 普通层只见白话；专业层展开见原文（只加指针，不改写数据）。
+    function MachineReceipt(data, t) {
+      const [open, setOpen] = React.useState(false);
+      let raw = '';
+      try { raw = JSON.stringify(data, null, 2); } catch (e) { raw = String(data); }
+      return h('div', null,
+        h('div', {
+          style: TOKEN.machineHead,
+          role: 'button', tabIndex: 0, 'aria-expanded': open ? 'true' : 'false',
+          onClick: function () { setOpen(!open); },
+          onKeyDown: function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); }
+          },
+        }, (open ? '▾ ' : '▸ ') + t.machineSurface),
+        open
+          ? h('pre', { style: Object.assign({}, TOKEN.pre, TOKEN.preMono, { fontSize: 11, marginTop: 4 }) }, raw)
+          : null);
+    }
+
     // gate 专项体（L2）：errors_top/warns_top 可下钻列表＋裁定时间/缓存/源哈希/提示。
-    // 形态漂移（无数组）回落 renderData——不造结构。
+    // 健康/降级态（无 arrays）：白话 kv 行——不再回落原始字段（R426 修正：旧版
+    // 此处回落 renderData，把 exit_code/ok/n_err 直显上屏，经用户实证指出）。
     function renderGateBody(data, t) {
       const hasErrors = Array.isArray(data.errors_top);
       const hasWarns = Array.isArray(data.warns_top);
-      if (!hasErrors && !hasWarns) return renderData(data, t, true);
+      if (!hasErrors && !hasWarns) {
+        const rows = [];
+        if (typeof data.n_err === 'number') rows.push(kvRow(t.metricErr, h('span', null, String(data.n_err))));
+        if (typeof data.n_warn === 'number') rows.push(kvRow(t.metricWarn, h('span', null, String(data.n_warn))));
+        if (typeof data.n_waived === 'number') rows.push(kvRow(t.metricWaived, h('span', null, String(data.n_waived))));
+        if (data.verdict_at != null) rows.push(kvRow(t.verdictAt, h('span', null, fmtVerdict(data.verdict_at, data.cached, t))));
+        if (typeof data.cached === 'boolean') rows.push(kvRow(t.kCached, h('span', null, data.cached ? t.cachedYes : t.cachedNo)));
+        if (data.source_key != null) rows.push(kvRow(t.sourceKey, h('code', { style: TOKEN.code }, String(data.source_key))));
+        if (data.hint != null) rows.push(kvRow(t.hintLabel, h('span', null, String(data.hint))));
+        const parts = [];
+        if (rows.length) parts.push(h('div', null, rows));
+        else parts.push(h('div', { style: TOKEN.empty }, t.none));
+        parts.push(MachineReceipt(data, t));
+        return h('div', null, parts);
+      }
       const parts = [];
       if (hasErrors && data.errors_top.length) {
         parts.push(h('div', { style: Object.assign({}, TOKEN.label, { marginTop: 2 }) }, t.errorsTop));
@@ -555,6 +613,7 @@ window.__ModuleLoader__.load({
         meta.push(kvRow(t.hintLabel, h('span', null, String(data.hint))));
       }
       if (meta.length) parts.push(h('div', { style: { marginTop: 8 } }, meta));
+      parts.push(MachineReceipt(data, t));
       return h('div', null, parts);
     }
 
@@ -627,7 +686,7 @@ window.__ModuleLoader__.load({
                                 ? h('pre', {
                                     style: Object.assign({}, TOKEN.pre, props.mono ? TOKEN.preMono : {}, { fontSize: 11.5, opacity: 0.9 }),
                                   }, text)
-                                : h('div', { style: TOKEN.label }, t.none)))))
+                                : h('div', { style: TOKEN.empty }, t.none)))))
           : h('div', { style: TOKEN.preview }, preview));
     }
 
@@ -852,6 +911,9 @@ window.__ModuleLoader__.load({
             onClick: () => { load(); },
           }, t.refresh)));
 
+      // R426 灵枢骨骼：hero 副题行（标题区节奏——借骨不借结论）。
+      const heroLine = h('div', { style: TOKEN.heroSub }, t.heroSub);
+
       const guide = h('div', { style: TOKEN.card },
         h('div', { style: TOKEN.label }, t.guideTitle),
         h('div', { style: Object.assign({}, TOKEN.pre, { fontFamily: 'inherit', fontSize: 12, lineHeight: 1.6 }) }, t.guideSay),
@@ -907,7 +969,7 @@ window.__ModuleLoader__.load({
           display: 'flex', flexDirection: 'column', gap: 12,
           color: 'var(--dsw-alias-label-primary, inherit)',
         },
-      }, header, body, guide);
+      }, header, heroLine, body, guide);
     }
 
     return {
