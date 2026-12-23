@@ -6056,3 +6056,21 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - reverse_target: archive/governance/growth-verification.json, archive/.growth-verification.json
 - reflow_to: 下一轮候选——①余 11 条 mechanism 级条目继续累积实践证据（每轮真实任务真实实例＋门禁收据可登记）；②feedback_loop 若未来出现真 SAY_ONLY/DO_ONLY 实例再议升等；③controllability 体检位若未来由 WARN 观测升为强制补正再评估其 actuate 强执行力。
 
+
+**M-278（R424·用户反思挖掘结晶：骨架对账律）** 元机制——「骨架对账律：改动须锚定既定骨架并受其真对账；未被对账环消费的骨架＝死骨架＝等于无骨架」。用户反思「在做复杂工程（特别是软件开发）中，修复和补充时需要自我核验的点是改动是否在原先规划的框架内；不然之前对智能体的规划，改动没有骨架，自然偏移」——联合三源认知挖掘结晶。①骨架是独立守卫：references/63「support≥3 能防『无依据』，但不能防『无骨架』」→有依据≠有骨架；②框架先定、改动只填差异：Template Method（archive/cold/115-R395 父类定骨架 register→review→retire，子载体只实现差异）；③改动须回流产生层、禁旁路：层拓扑 F→O（反馈先回取向层），手改派生层（D→C/X1）＝非法反向边＝漂移；④自我核验＝对骨架对账：cognitive_preflight「声明→真对账（非自填）→判别力回测（selftest）」三态真跑；⑤写作实践同构（用户点名）：「结构骨架＝判断句层级」、脉络契约「成稿节父链必须上溯到骨架 H2，否则阻断出稿」、JR-083「骨架的物理量＝页序与归属而非措辞」、X1 案「跳过结构骨架步→逐页塞素材→F→C 直连→D→C 手改派生层，根因取向层缺脉络契约」；⑥世界知识：控制论（骨架＝参照信号、对账＝比较器 say_do、偏移＝误差累积；M-233 用世界知识骨架作元框架串母题成回路）、Design by Contract（前置/后置条件）、PDCA 之 Check、specification/goal drift（多智能体无共享骨架则目标漂移）、outline-first 写作、脚手架泄漏（scaffold 漏进成品＝漂移）。**关键增量（非平凡·可证伪假设）**：骨架若只声明而不被对账环（门禁/selftest）真正消费，即「死骨架」＝等于无骨架——与门禁「死通道」（读漂移输入→恒跳过却报通过，mem_1797917361616）同构；把 references/63「有依据≠有骨架」推进为「有骨架≠防漂移，须骨架被机器可走地对账」。证据级E2（跨域锚点皆实：references/63/cold-115-R395/harvest-queue X1＋JR-083/M-233/N-316 control_loop_lens；新增量为可证伪假设，cg 节点 mem_1798002579913_261046 现处未验证态待验）。
+- borrowed_from: M-233（世界知识骨架作元框架）, references/63（无骨架独立守卫）, N-316（control_loop_lens 控制回路：骨架＝参照信号）, cognitive_preflight（声明→对账→selftest 自验骨架）, harvest-queue X1 案＋JR-083（写作实践结构骨架/脉络契约）, mem_1797917361616（门禁死通道「读到的还是真的吗」）
+- falsifier: 若①无骨架对账的改动仍被门禁真开火抓到（即门禁不依赖骨架也能抓漂移）、或②不被对账环消费的「死骨架」被证仍能防漂移、或③写作实践「父链上溯骨架 H2 否则阻断出稿」被证实际不阻断、或④M-233 世界知识骨架映射被证无信息量（轴不能对应要素），则本律被证伪。
+- reverse_target: scripts/cognitive_preflight.py, scripts/control_loop_lens.py, references/63, archive/cold/115-R395, scripts/joint_audit.py（死通道同构）
+- reflow_to: cg 结构化认知节点 mem_1798002579913_261046（骨架对账律 CCG 六要素，derived_from 用户提问节点）；下一轮候选——①「框架对账」轻量自验点是否升为产生层机制（改前声明目标骨架节点 id＋改后核父链上溯骨架，写作实践「父链上溯骨架 H2 否则阻断」的通用化）；②cg 节点未验证→verified 的验证（以 references/63/cold-115/X1/JR-083 锚点为证据基底）。
+
+**声明更正·M-278（R424）** 更正 borrowed_from（原值为注释式标识、非权威源可解析，触 cognitive_bootstrap 假复用判红；改为纯可解析 ID，描述性出处已在正文。append-only 不手改原块）
+- borrowed_from: M-233, N-316, X1
+- borrowed_from_before: M-233（世界知识骨架作元框架）, references/63（无骨架独立守卫）, N-316（control_loop_lens 控制回路：骨架＝参照信号）, cognitive_preflight（声明→对账→selftest 自验骨架）, harvest-queue X1 案＋JR-083（写作实践结构骨架/脉络契约）, mem_1797917361616（门禁死通道「读到的还是真的吗」）
+
+## R425 认知登记（写入器自动补标题）
+
+**M-279（R425·元骨架：骨架对账律升层至认知插件本体＋自指＋世界知识收束）** 用户四点指令「认知插件本身的修正也要遵循变更是有骨架的，既要能约束不偏离、又能传到下面的关键性变更；联合世界知识收束为机制/模式/范式」。深挖以往实践发现：此律早已埋在插件自己的骨架里——本质契约 archive/.essence-contract.json _law②「每条 E 必须同时有『声明』与『现插件消费载体』，缺任一项即 UNPROVEN（不因写了文字就算落地）」、E5「元方法本身可被审视与修改，修改须留痕」。元骨架＝M-278 骨架对账律升层 L2 并落到插件本体：①锚定——认知插件本身的修正须锚定 E1–E5 本质契约并受其真对账；②双重功能（用户点名"既约束又传导"）——约束不偏离：essence/form/content 三层不得互相冒充、修正不得漂离本质；传导到关键性变更：修正须传导到载体层被消费、骨架结构向下驱动关键变更而非止于声明；③自指（references/28 A2「元认知自指」同构）——本律对自身适用，"提炼元骨架"本身也须锚定骨架＋留痕＋被对账环消费；④世界知识收束——机制＝世界知识是骨架/参照信号供给者（不直接解题，供给经战检验的骨架交对账环消费）、模式＝跨域同构的「期望声明→实际比较→偏差纠正」对账三角（控制论/DbC/PDCA 之 Check/spec drift/outline-first/脚手架泄漏皆同一模式实例，识别法＝同构映射）、范式＝借骨不借结论（直接给结论＝无骨架＝漂移风险，给骨架＝对账环可消费，是 M-233「世界知识骨架作元框架」的明确化）。关键增量（非平凡·可证伪）：骨架对账律不仅约束外部改动、亦同等约束插件自身的修正（自指），且骨架具「约束不偏离＋传导关键变更」双重功能——只约束不传导的骨架是半骨架。证据级E2（essence_contract --audit 实跑 PASS，E1–E5 全「声明＋消费载体」齐备可解析；M-278/references/28 A2 为同构锚点；新增量为自指＋双重功能之可证伪假设）。
+- borrowed_from: M-278, M-233
+- falsifier: 若漂离 E1–E5 的插件修正仍被门禁/selftest 真开火抓到（骨架对插件自身修正非必要）、或「只声明无载体」的 E 被证仍能运转（死骨架有效）、或元骨架「双重功能」被证实为单功能（只约束不传导、或只传导不约束）、或世界知识收束被证无信息量（六源不能归约为同一对账模式），则本律被证伪。
+- reverse_target: archive/.essence-contract.json, scripts/essence_contract.py, references/28-通用认知律.md
+- reflow_to: cg 结构化认知节点（元骨架 CCG 六要素，derived_from M-278 节点 mem_1798002579913_261046）；下一轮候选——①元骨架是否升 references/28 L2 通用律独立条目（A8，循 A1–A3 升层链）；②skill 可见性落地优化（骨架须在使用者时空被消费：普通使用者看不到插件＝死骨架，用户第三点）。

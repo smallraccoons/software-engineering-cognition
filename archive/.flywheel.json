@@ -42,7 +42,6 @@
   ]
  },
  "window": [
-  391,
   392,
   393,
   394,
@@ -61,24 +60,10 @@
   418,
   419,
   420,
-  424
+  424,
+  425
  ],
  "phases": [
-  {
-   "round": 391,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
   {
    "round": 392,
    "stages": {
@@ -395,8 +380,22 @@
     "check_say_do_alignment",
     "check_scope_split"
    ],
-   "pending": "reenter",
    "n_stages": 3,
+   "complete": false
+  },
+  {
+   "round": 425,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 1,
    "complete": false
   }
  ],
@@ -421,14 +420,6 @@
   "n_rulings_active": 24
  },
  "slip": [
-  {
-   "round": 391,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
   {
    "round": 392,
    "missing": [
@@ -564,17 +555,31 @@
     "reflow",
     "reenter"
    ]
+  },
+  {
+   "round": 424,
+   "missing": [
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 425,
+   "missing": [
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
   }
  ],
- "n_slip": 18,
- "pending": [
-  424
- ],
- "n_pending": 1,
+ "n_slip": 19,
+ "pending": [],
+ "n_pending": 0,
  "ok": {
   "turn_rate": false,
   "reuse_gain": true
  },
- "src_hash": "6d9a7a952574c8c4",
- "at": "2026-12-23 12:53:31"
+ "src_hash": "afb7936b1e6069c4",
+ "at": "2026-12-23 13:41:16"
 }

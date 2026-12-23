@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "role": "derived",
- "captured_at": "2026-12-23T04:53:43+00:00",
+ "captured_at": "2026-12-23T05:53:21+00:00",
  "session": {
   "id": "session-c94f87b4-1700-40c6-ade6-b058724bf351",
   "file": "session.v4.jsonl.zstd",
-  "events_scanned": 7767,
-  "last_seq": 7765
+  "events_scanned": 8353,
+  "last_seq": 8351
  },
  "unit": "assistant_user_turn（一轮=R；轮内多项不精确分摊）",
  "turns": [
@@ -638,17 +638,65 @@
    "turn": 40,
    "start_seq": 7282,
    "started_at": "2026-12-23T12:09:19+08:00",
-   "last_event_seq": 7765,
-   "status": "in_progress",
-   "end_reason": "",
-   "wall_ms": 2643562,
-   "wall_seconds": 2643.6,
-   "assistant_messages": 60,
-   "input_tokens_uncached": 7136735,
-   "output_tokens": 365509,
+   "last_event_seq": 7878,
+   "status": "completed",
+   "end_reason": "completed",
+   "wall_ms": 2991284,
+   "wall_seconds": 2991.3,
+   "assistant_messages": 75,
+   "input_tokens_uncached": 8941008,
+   "output_tokens": 408352,
    "cache_read_tokens": 0,
    "cache_write_tokens": 0,
-   "total_observed_tokens": 7502244
+   "total_observed_tokens": 9349360
+  },
+  {
+   "turn": 41,
+   "start_seq": 7879,
+   "started_at": "2026-12-23T13:05:23+08:00",
+   "last_event_seq": 7908,
+   "status": "completed",
+   "end_reason": "completed",
+   "wall_ms": 80868,
+   "wall_seconds": 80.9,
+   "assistant_messages": 4,
+   "input_tokens_uncached": 512697,
+   "output_tokens": 18747,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 531444
+  },
+  {
+   "turn": 42,
+   "start_seq": 7909,
+   "started_at": "2026-12-23T13:08:00+08:00",
+   "last_event_seq": 8114,
+   "status": "completed",
+   "end_reason": "completed",
+   "wall_ms": 1024828,
+   "wall_seconds": 1024.8,
+   "assistant_messages": 27,
+   "input_tokens_uncached": 3237559,
+   "output_tokens": 104745,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 3342304
+  },
+  {
+   "turn": 43,
+   "start_seq": 8115,
+   "started_at": "2026-12-23T13:28:21+08:00",
+   "last_event_seq": 8351,
+   "status": "in_progress",
+   "end_reason": "",
+   "wall_ms": 1497412,
+   "wall_seconds": 1497.4,
+   "assistant_messages": 33,
+   "input_tokens_uncached": 4185253,
+   "output_tokens": 187733,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 4372986
   }
  ],
  "round_costs": {
@@ -848,14 +896,14 @@
    ]
   },
   "R424": {
-   "wall_ms": 4110842,
-   "wall_seconds": 4110.9,
-   "assistant_messages": 90,
-   "input_tokens_uncached": 10817365,
-   "output_tokens": 539820,
+   "wall_ms": 4458564,
+   "wall_seconds": 4458.6,
+   "assistant_messages": 105,
+   "input_tokens_uncached": 12621638,
+   "output_tokens": 582663,
    "cache_read_tokens": 0,
    "cache_write_tokens": 0,
-   "total_observed_tokens": 11357185,
+   "total_observed_tokens": 13204301,
    "turn": [
     37,
     38,
@@ -869,15 +917,15 @@
     40
    ],
    "start_seq": 7010,
-   "last_event_seq": 7765,
+   "last_event_seq": 7878,
    "started_at": "2026-12-23T11:30:43+08:00",
-   "status": "in_progress",
-   "end_reason": "completed+completed+completed+in_progress",
+   "status": "completed",
+   "end_reason": "completed+completed+completed+completed",
    "constituent_statuses": [
     "completed",
     "completed",
     "completed",
-    "in_progress"
+    "completed"
    ],
    "constituent_turns": [
     {
@@ -932,17 +980,97 @@
      "turn": 40,
      "start_seq": 7282,
      "started_at": "2026-12-23T12:09:19+08:00",
-     "last_event_seq": 7765,
-     "status": "in_progress",
-     "end_reason": "",
-     "wall_ms": 2643562,
-     "wall_seconds": 2643.6,
-     "assistant_messages": 60,
-     "input_tokens_uncached": 7136735,
-     "output_tokens": 365509,
+     "last_event_seq": 7878,
+     "status": "completed",
+     "end_reason": "completed",
+     "wall_ms": 2991284,
+     "wall_seconds": 2991.3,
+     "assistant_messages": 75,
+     "input_tokens_uncached": 8941008,
+     "output_tokens": 408352,
      "cache_read_tokens": 0,
      "cache_write_tokens": 0,
-     "total_observed_tokens": 7502244
+     "total_observed_tokens": 9349360
+    }
+   ]
+  },
+  "R425": {
+   "wall_ms": 2603108,
+   "wall_seconds": 2603.1,
+   "assistant_messages": 64,
+   "input_tokens_uncached": 7935509,
+   "output_tokens": 311225,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 8246734,
+   "turn": [
+    41,
+    42,
+    43
+   ],
+   "turns": [
+    41,
+    42,
+    43
+   ],
+   "start_seq": 7879,
+   "last_event_seq": 8351,
+   "started_at": "2026-12-23T13:05:23+08:00",
+   "status": "in_progress",
+   "end_reason": "completed+completed+in_progress",
+   "constituent_statuses": [
+    "completed",
+    "completed",
+    "in_progress"
+   ],
+   "constituent_turns": [
+    {
+     "turn": 41,
+     "start_seq": 7879,
+     "started_at": "2026-12-23T13:05:23+08:00",
+     "last_event_seq": 7908,
+     "status": "completed",
+     "end_reason": "completed",
+     "wall_ms": 80868,
+     "wall_seconds": 80.9,
+     "assistant_messages": 4,
+     "input_tokens_uncached": 512697,
+     "output_tokens": 18747,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0,
+     "total_observed_tokens": 531444
+    },
+    {
+     "turn": 42,
+     "start_seq": 7909,
+     "started_at": "2026-12-23T13:08:00+08:00",
+     "last_event_seq": 8114,
+     "status": "completed",
+     "end_reason": "completed",
+     "wall_ms": 1024828,
+     "wall_seconds": 1024.8,
+     "assistant_messages": 27,
+     "input_tokens_uncached": 3237559,
+     "output_tokens": 104745,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0,
+     "total_observed_tokens": 3342304
+    },
+    {
+     "turn": 43,
+     "start_seq": 8115,
+     "started_at": "2026-12-23T13:28:21+08:00",
+     "last_event_seq": 8351,
+     "status": "in_progress",
+     "end_reason": "",
+     "wall_ms": 1497412,
+     "wall_seconds": 1497.4,
+     "assistant_messages": 33,
+     "input_tokens_uncached": 4185253,
+     "output_tokens": 187733,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0,
+     "total_observed_tokens": 4372986
     }
    ]
   }
@@ -958,5 +1086,5 @@
  "roi_status": "closed_not_estimable_no_benefit_data",
  "roi_decision": "R376收束：不把单标量ROI/权重比例作为本horizon持续欠项；保留真实成本分项，待有结果收益证据且可归因时重开（direction.closed_questions Q-ROI/Q-PERITEM）。",
  "boundary": "真实usage/墙钟只读快照，不是货币成本；cache_read是重复上下文读取，不能直接等同有效思考；禁止用token量冒充价值。",
- "src_hash": "d8f641f2b91db8b4"
+ "src_hash": "8022477445b8d1ab"
 }

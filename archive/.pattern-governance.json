@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-23 12:53:30",
+ "at": "2026-12-23 13:58:54",
  "version": "R410",
- "src_hash": "12b6b87684ad0d59",
+ "src_hash": "8f8134821349bcac",
  "patterns": [
   "lifecycle-v1",
   "night-watchman",
@@ -141,10 +141,10 @@
    "gate_row": "CL",
    "owner": "assistant",
    "night_watchman": false,
-   "objects": 1235,
-   "registered": 1235,
-   "review_due": 0,
-   "cases": "reviewed=1233",
+   "objects": 1237,
+   "registered": 1237,
+   "review_due": 1,
+   "cases": "reviewed=1234",
    "evidence": {
     "registered": true,
     "gate": true,

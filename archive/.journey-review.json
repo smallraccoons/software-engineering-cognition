@@ -305,11 +305,12 @@
    418,
    419,
    420,
-   424
+   424,
+   425
   ],
-  "total_rounds": 227,
+  "total_rounds": 228,
   "first": 1,
-  "last": 424,
+  "last": 425,
   "heading_rounds": [
    11,
    12,
@@ -581,9 +582,10 @@
    418,
    419,
    420,
-   424
+   424,
+   425
   ],
-  "n_heading_rounds": 271,
+  "n_heading_rounds": 272,
   "has_archived_pointer": true,
   "gaps": [
    2,
@@ -3471,7 +3473,15 @@
    },
    "424": {
     "kinds": {
-     "C": 1
+     "C": 1,
+     "M": 1
+    },
+    "n": 2,
+    "carriers": []
+   },
+   "425": {
+    "kinds": {
+     "M": 1
     },
     "n": 1,
     "carriers": []
@@ -3479,7 +3489,7 @@
   }
  },
  "round_attestation": {
-  "L1": 333,
+  "L1": 334,
   "L2": 61,
   "L0": 30,
   "L2_map": {
@@ -3746,7 +3756,7 @@
    422,
    423
   ],
-  "total": 424,
+  "total": 425,
   "attest_rate": 0.929
  },
  "depth": {
@@ -3806,17 +3816,17 @@
     "name": "门禁卫生",
     "question": "门禁自己是不是被守夜点压住（err 里有几个是存量守夜点 vs 本轮引入）？",
     "reading": "1 - (n_err - n_sleep_err)/max(1, n_err+1)；≈ 1 好",
-    "value": 0.571,
+    "value": 1.0,
     "min": 0.9,
-    "ok": false,
-    "short": true
+    "ok": true,
+    "short": false
    },
    {
     "key": "closure",
     "name": "闭环完成率",
     "question": "近轮里有多少轮『四步闭环齐全』（有出生判据 + 有回流 R 条）？",
     "reading": "n_closed_rounds / n_recent_rounds",
-    "value": 0.667,
+    "value": 0.6,
     "min": 0.6,
     "ok": true,
     "short": false
@@ -3828,30 +3838,29 @@
    "reflow": 0.755,
    "evidence": 1.0,
    "selftest": 0.877,
-   "hygiene": 0.571,
-   "closure": 0.667
+   "hygiene": 1.0,
+   "closure": 0.6
   },
   "n_crit": 154,
   "n_born": 125,
   "n_consumes": 59,
   "n_reflow": 213,
   "n_neg": 135,
-  "shallow": [
-   "hygiene"
-  ],
-  "n_gate_err": 6,
-  "n_gate_sleep_err": 3,
-  "n_gate_new_err": 3,
+  "shallow": [],
+  "n_gate_err": 0,
+  "n_gate_sleep_err": 0,
+  "n_gate_new_err": 0,
   "n_closure_den": 15,
-  "n_closure_closed": 10,
+  "n_closure_closed": 9,
   "closure_missing": [
    405,
    418,
    419,
    420,
-   424
+   424,
+   425
   ],
-  "depth_score": 0.857
+  "depth_score": 1.0
  },
  "stages": {
   "stage_predicates": [
@@ -3885,7 +3894,7 @@
    }
   ],
   "current": {
-   "big_ratio": 0.77,
+   "big_ratio": 0.771,
    "contr_in_big": 32,
    "contr_all": 32,
    "stage": "P4"
@@ -3947,16 +3956,16 @@
    },
    {
     "kind": "inherit",
-    "object": "closure",
-    "claim": "闭环完成率 读数 0.67 应保持 ≥0.60",
-    "falsifier": "下段该维读数 < 0.60（深度退化）",
+    "object": "hygiene",
+    "claim": "门禁卫生 读数 1.00 应保持 ≥0.90",
+    "falsifier": "下段该维读数 < 0.90（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
-    "kind": "revisit",
-    "object": "hygiene",
-    "claim": "门禁卫生 读数 0.57 低于阈值 0.90",
-    "falsifier": "下一轮读数仍 < 0.90（浅未修）",
+    "kind": "inherit",
+    "object": "closure",
+    "claim": "闭环完成率 读数 0.60 应保持 ≥0.60",
+    "falsifier": "下段该维读数 < 0.60（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
@@ -4032,6 +4041,6 @@
   }
  ],
  "evidence_level": "E2",
- "src_hash": "ce50360d8c12973c",
- "at": "2026-12-23 12:53:34"
+ "src_hash": "e4e70d925bd0c1f3",
+ "at": "2026-12-23 13:41:20"
 }

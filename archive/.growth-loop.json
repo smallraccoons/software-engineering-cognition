@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "role": "derived",
- "at": "2026-12-23T04:53:54+00:00",
+ "at": "2026-12-23T05:58:54+00:00",
  "today": "2026-12-23",
  "why": "R373 主动成长飞轮 v2：方向契约→P5判断/校准探针→统一队列→五模一观/注意力桶分格→白名单调度→同量复核",
  "boundary": "缺口是待处置候选，不是已证缺陷；模式/桶是注意力路由不是价值正确性证明；waiver是期限欠账；机器不代裁取向与外部归属。",
@@ -80,8 +80,31 @@
   ],
   "review": "只认同口径重算：消失才 resolved；仍在=past ineffective；新增单列"
  },
- "src_hash": "ef50a4c6a018d91f",
+ "src_hash": "26fe9caf48cad5f3",
  "queue": [
+  {
+   "id": "G-002027a39b",
+   "key": "active_cognition_loop:stale_action_output:carrier_lifecycle_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "carrier_lifecycle_refresh",
+   "title": "白名单动作待执行或产物陈旧：carrier_lifecycle_refresh",
+   "evidence": {
+    "action": "carrier_lifecycle_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.carrier-lifecycle.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "carrier_lifecycle_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
   {
    "id": "G-d12118246a",
    "key": "direction_contract:direction_review_due:R409",
@@ -91,7 +114,7 @@
    "title": "方向契约到复看轮 R409：对照结果/假设决定续/改/停/退役",
    "evidence": {
     "review_at_round": "R409",
-    "current_round": 424,
+    "current_round": 425,
     "primary_bet": "R386用户定向：外部真实实践入口与验收闭环（Practice Intake Loop）——让来自用户/外部会话/项目的真实任务经MCP/CLI登记（带来源+可验收标准+owner/due），走完交付→验收→认知/教训回流；P5判断试点保持关闭、不重开；不新增P5工具/仪表。"
    },
    "decidability": "human",
@@ -180,6 +203,25 @@
    "bucket": null
   },
   {
+   "id": "G-d202e81e89",
+   "key": "round_closure:round_without_reflow:R425",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R425",
+   "title": "R425 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 425
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
    "id": "G-bfc7855967",
    "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py",
    "source": "scale_redline",
@@ -203,6 +245,19 @@
   }
  ],
  "schedule": [
+  {
+   "gap_id": "G-002027a39b",
+   "key": "active_cognition_loop:stale_action_output:carrier_lifecycle_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：carrier_lifecycle_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "carrier_lifecycle_refresh"
+  },
   {
    "gap_id": "G-d12118246a",
    "key": "direction_contract:direction_review_due:R409",
@@ -269,6 +324,19 @@
    "action": null
   },
   {
+   "gap_id": "G-d202e81e89",
+   "key": "round_closure:round_without_reflow:R425",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R425 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
    "gap_id": "G-bfc7855967",
    "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py",
    "lane": "agent_patch",
@@ -283,25 +351,29 @@
   }
  ],
  "summary": {
-  "n_gaps": 6,
+  "n_gaps": 8,
   "by_source": {
+   "active_cognition_loop": 1,
    "direction_contract": 1,
-   "round_closure": 4,
+   "round_closure": 5,
    "scale_redline": 1
   },
   "by_decidability": {
-   "human": 1,
-   "machine": 5
+   "machine": 7,
+   "human": 1
   },
   "by_lane": {
+   "auto_exec": 1,
    "user_decision": 1,
-   "agent_patch": 5
+   "agent_patch": 6
   },
   "by_mode": {
-   "炼": 6
+   "守": 1,
+   "炼": 7
   },
   "by_bucket": {
-   "support": 6
+   "maintenance": 1,
+   "support": 7
   },
   "probes_ok": 12,
   "probes_total": 12
@@ -345,7 +417,7 @@
   {
    "probe": "round_closure",
    "ok": true,
-   "n": 4
+   "n": 5
   },
   {
    "probe": "user_actions",
@@ -355,7 +427,7 @@
   {
    "probe": "active_cognition_loop",
    "ok": true,
-   "n": 0
+   "n": 1
   },
   {
    "probe": "attention_ledger",
@@ -1815,8 +1887,8 @@
   },
   "G-bfc7855967": {
    "first_seen": "2026-12-20T02:42:57+00:00",
-   "observed_runs": 49,
-   "last_seen": "2026-12-23T04:53:54+00:00",
+   "observed_runs": 59,
+   "last_seen": "2026-12-23T05:58:54+00:00",
    "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py"
   },
   "G-d29517c52b": {
@@ -1881,8 +1953,8 @@
   },
   "G-002027a39b": {
    "first_seen": "2026-12-21T12:11:34+00:00",
-   "observed_runs": 11,
-   "last_seen": "2026-12-23T04:38:29+00:00",
+   "observed_runs": 13,
+   "last_seen": "2026-12-23T05:58:54+00:00",
    "key": "active_cognition_loop:stale_action_output:carrier_lifecycle_refresh"
   },
   "G-74661cc6da": {
@@ -1923,33 +1995,39 @@
   },
   "G-d12118246a": {
    "first_seen": "2026-12-22T23:25:18+00:00",
-   "observed_runs": 19,
-   "last_seen": "2026-12-23T04:53:54+00:00",
+   "observed_runs": 29,
+   "last_seen": "2026-12-23T05:58:54+00:00",
    "key": "direction_contract:direction_review_due:R409"
   },
   "G-dee25a11bf": {
    "first_seen": "2026-12-22T23:25:18+00:00",
-   "observed_runs": 19,
-   "last_seen": "2026-12-23T04:53:54+00:00",
+   "observed_runs": 29,
+   "last_seen": "2026-12-23T05:58:54+00:00",
    "key": "round_closure:round_without_reflow:R418"
   },
   "G-c6b94f3ddb": {
    "first_seen": "2026-12-23T00:50:34+00:00",
-   "observed_runs": 16,
-   "last_seen": "2026-12-23T04:53:54+00:00",
+   "observed_runs": 26,
+   "last_seen": "2026-12-23T05:58:54+00:00",
    "key": "round_closure:round_without_reflow:R419"
   },
   "G-efd49b2914": {
    "first_seen": "2026-12-23T02:02:26+00:00",
-   "observed_runs": 10,
-   "last_seen": "2026-12-23T04:53:54+00:00",
+   "observed_runs": 20,
+   "last_seen": "2026-12-23T05:58:54+00:00",
    "key": "round_closure:round_without_reflow:R420"
   },
   "G-50ca078032": {
    "first_seen": "2026-12-23T04:38:29+00:00",
-   "observed_runs": 4,
-   "last_seen": "2026-12-23T04:53:54+00:00",
+   "observed_runs": 14,
+   "last_seen": "2026-12-23T05:58:54+00:00",
    "key": "round_closure:round_without_reflow:R424"
+  },
+  "G-d202e81e89": {
+   "first_seen": "2026-12-23T05:41:27+00:00",
+   "observed_runs": 5,
+   "last_seen": "2026-12-23T05:58:54+00:00",
+   "key": "round_closure:round_without_reflow:R425"
   }
  },
  "last_review": "RV-20261220T030350Z",

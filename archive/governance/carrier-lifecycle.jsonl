@@ -15684,3 +15684,6 @@
 {"event": "register", "object": "growth:N-364", "at": "2026-12-23 10:08:19", "round": "R420", "owner": "assistant", "review_at": "R428", "note": "R420 实践级印证轮：N-364 台账载体生命周期登记"}
 {"event": "register", "object": "growth:C-368", "carrier": "growth", "at": "2026-12-23 12:38:26", "round": "R424", "owner": "assistant", "review_at": "R395", "note": "R393 baseline跨载体登记（不回填历史复审）"}
 {"event": "review", "object": "growth:C-368", "at": "2026-12-23 12:53:30", "round": "R424", "reviewer": "auto:class-rule", "verdict": "keep", "note": "R403类规则自动复审：载体已登记且无失效/替代证据（历史账本不可变/判据仍登记/机制条目仍有效）；默认keep，守夜人可改判/退役；review_at R407", "review_at": "R407"}
+{"event": "register", "object": "growth:M-278", "carrier": "growth", "at": "2026-12-23 13:15:54", "round": "R424", "owner": "assistant", "review_at": "R395", "note": "R393 baseline跨载体登记（不回填历史复审）"}
+{"event": "review", "object": "growth:M-278", "at": "2026-12-23 13:20:22", "round": "R424", "reviewer": "auto:class-rule", "verdict": "keep", "note": "R403类规则自动复审：载体已登记且无失效/替代证据（历史账本不可变/判据仍登记/机制条目仍有效）；默认keep，守夜人可改判/退役；review_at R407", "review_at": "R407"}
+{"event": "register", "object": "growth:M-279", "carrier": "growth", "at": "2026-12-23 13:46:27", "round": "R425", "owner": "assistant", "review_at": "R395", "note": "R393 baseline跨载体登记（不回填历史复审）"}

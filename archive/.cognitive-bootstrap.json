@@ -14788,6 +14788,108 @@
    "reflow_to": "下一轮候选——①余 11 条 mechanism 级条目继续累积实践证据（每轮真实任务真实实例＋门禁收据可登记）；②feedback_loop 若未来出现真 SAY_ONLY/DO_ONLY 实例再议升等；③controllability 体检位若未来由 WARN 观测升为强制补正再评估其 actuate 强执行力。",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "M-278",
+   "kind": "M",
+   "round": 424,
+   "claim": "**M-278（R424·用户反思挖掘结晶：骨架对账律）** 元机制——「骨架对账律：改动须锚定既定骨架并受其真对账；未被对账环消费的骨架＝死骨架＝等于无骨架」。用户反思「在做复杂工程（特别是软件开发）中，修复和补充时需要自我核验的点是改动是否在原先规划的框架内；不然之前对智能体的规划，改动没有骨架，自然偏移」——联合",
+   "effective": true,
+   "borrowed_from": [
+    "M-233",
+    "N-316",
+    "X1"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若①无骨架对账的改动仍被门禁真开火抓到（即门禁不依赖骨架也能抓漂移）、或②不被对账环消费的「死骨架」被证仍能防漂移、或③写作实践「父链上溯骨架 H2 否则阻断出稿」被证实际不阻断、或④M-233 世界知识骨架映射被证无信息量（轴不能对应要素），则本律被证伪。",
+   "reverse_target": [
+    "scripts/cognitive_preflight.py",
+    "scripts/control_loop_lens.py",
+    "references/63",
+    "archive/cold/115-R395",
+    "scripts/joint_audit.py（死通道同构）"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/cognitive_preflight.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/control_loop_lens.py",
+     "exists": true
+    },
+    {
+     "raw": "references/63",
+     "exists": false
+    },
+    {
+     "raw": "archive/cold/115-R395",
+     "exists": false
+    },
+    {
+     "raw": "scripts/joint_audit.py（死通道同构）",
+     "exists": false
+    }
+   ],
+   "reflow_to": "cg 结构化认知节点 mem_1798002579913_261046（骨架对账律 CCG 六要素，derived_from 用户提问节点）；下一轮候选——①「框架对账」轻量自验点是否升为产生层机制（改前声明目标骨架节点 id＋改后核父链上溯骨架，写作实践「父链上溯骨架 H2 否则阻断」的通用化）；②cg 节点未验证→verified 的验证（以 references/63/cold-115/X1/JR-083 锚点为证据基底）。",
+   "amended": [
+    {
+     "field": "borrowed_from",
+     "before": [
+      "M-233（世界知识骨架作元框架）",
+      "references/63（无骨架独立守卫）",
+      "N-316（control_loop_lens",
+      "控制回路：骨架＝参照信号）",
+      "cognitive_preflight（声明→对账→selftest",
+      "自验骨架）",
+      "harvest-queue",
+      "X1",
+      "案＋JR-083（写作实践结构骨架/脉络契约）",
+      "mem_1797917361616（门禁死通道「读到的还是真的吗」）"
+     ],
+     "after": [
+      "M-233",
+      "N-316",
+      "X1"
+     ]
+    }
+   ],
+   "amendment_noop": false
+  },
+  {
+   "id": "M-279",
+   "kind": "M",
+   "round": 425,
+   "claim": "**M-279（R425·元骨架：骨架对账律升层至认知插件本体＋自指＋世界知识收束）** 用户四点指令「认知插件本身的修正也要遵循变更是有骨架的，既要能约束不偏离、又能传到下面的关键性变更；联合世界知识收束为机制/模式/范式」。深挖以往实践发现：此律早已埋在插件自己的骨架里——本质契约 archive/.essence",
+   "effective": true,
+   "borrowed_from": [
+    "M-278",
+    "M-233"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若漂离 E1–E5 的插件修正仍被门禁/selftest 真开火抓到（骨架对插件自身修正非必要）、或「只声明无载体」的 E 被证仍能运转（死骨架有效）、或元骨架「双重功能」被证实为单功能（只约束不传导、或只传导不约束）、或世界知识收束被证无信息量（六源不能归约为同一对账模式），则本律被证伪。",
+   "reverse_target": [
+    "archive/.essence-contract.json",
+    "scripts/essence_contract.py",
+    "references/28-通用认知律.md"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "archive/.essence-contract.json",
+     "exists": true
+    },
+    {
+     "raw": "scripts/essence_contract.py",
+     "exists": true
+    },
+    {
+     "raw": "references/28-通用认知律.md",
+     "exists": true
+    }
+   ],
+   "reflow_to": "cg 结构化认知节点（元骨架 CCG 六要素，derived_from M-278 节点 mem_1798002579913_261046）；下一轮候选——①元骨架是否升 references/28 L2 通用律独立条目（A8，循 A1–A3 升层链）；②skill 可见性落地优化（骨架须在使用者时空被消费：普通使用者看不到插件＝死骨架，用户第三点）。",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -16137,12 +16239,20 @@
   },
   {
    "round": 424,
+   "items": 2,
+   "assembly_depth": 3,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.5,
+   "bad_ref": 0
+  },
+  {
+   "round": 425,
    "items": 1,
    "assembly_depth": 2,
    "domain_coverage": 0,
-   "abstract_ratio": 0.0,
+   "abstract_ratio": 1.0,
    "bad_ref": 0
   }
  ],
- "src_hash": "2dc35d8d7afba97a"
+ "src_hash": "fdcc2654f84b48cc"
 }
