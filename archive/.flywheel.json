@@ -42,7 +42,6 @@
   ]
  },
  "window": [
-  390,
   391,
   392,
   393,
@@ -61,24 +60,10 @@
   408,
   418,
   419,
-  420
+  420,
+  424
  ],
  "phases": [
-  {
-   "round": 390,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
   {
    "round": 391,
    "stages": {
@@ -354,7 +339,7 @@
     "deposit": true,
     "consume": true,
     "reflow": false,
-    "reenter": false
+    "reenter": true
    },
    "born": 0,
    "touched": [
@@ -365,7 +350,10 @@
     "check_cognitive_bootstrap",
     "check_growth_verification"
    ],
-   "n_stages": 3,
+   "reenter_in": [
+    424
+   ],
+   "n_stages": 4,
    "complete": false
   },
   {
@@ -382,13 +370,41 @@
    "deposit_evidence": [],
    "n_stages": 1,
    "complete": false
+  },
+  {
+   "round": 424,
+   "stages": {
+    "produce": true,
+    "deposit": true,
+    "consume": true,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [
+    "check_cognitive_bootstrap",
+    "check_mech_attribution",
+    "check_round_closure",
+    "check_say_do_alignment",
+    "check_scope_split"
+   ],
+   "deposit_evidence": [
+    "check_cognitive_bootstrap",
+    "check_mech_attribution",
+    "check_round_closure",
+    "check_say_do_alignment",
+    "check_scope_split"
+   ],
+   "pending": "reenter",
+   "n_stages": 3,
+   "complete": false
   }
  ],
  "n_rounds": 20,
  "n_complete": 1,
- "turn_rate": 0.333,
+ "turn_rate": 0.25,
  "turn_rate_basis": "criteria_active_rounds",
- "n_active_rounds": 3,
+ "n_active_rounds": 4,
  "reuse_gain": 0.825,
  "reuse_basis": "existing_criteria_fallback(no new born in window)",
  "net_force": 0.825,
@@ -405,14 +421,6 @@
   "n_rulings_active": 24
  },
  "slip": [
-  {
-   "round": 390,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
   {
    "round": 391,
    "missing": [
@@ -545,8 +553,7 @@
   {
    "round": 419,
    "missing": [
-    "reflow",
-    "reenter"
+    "reflow"
    ]
   },
   {
@@ -559,13 +566,15 @@
    ]
   }
  ],
- "n_slip": 19,
- "pending": [],
- "n_pending": 0,
+ "n_slip": 18,
+ "pending": [
+  424
+ ],
+ "n_pending": 1,
  "ok": {
-  "turn_rate": true,
+  "turn_rate": false,
   "reuse_gain": true
  },
- "src_hash": "ecbb42094f8eda1f",
- "at": "2026-12-23 10:26:15"
+ "src_hash": "6d9a7a952574c8c4",
+ "at": "2026-12-23 12:53:31"
 }

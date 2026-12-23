@@ -396,12 +396,12 @@
   }
  ],
  "attention": {
-  "n_gaps": 5,
+  "n_gaps": 6,
   "by_mode": {
-   "炼": 5
+   "炼": 6
   },
   "by_bucket": {
-   "support": 5
+   "support": 6
   },
   "wip": {
    "limits": {
@@ -460,6 +460,15 @@
     "owner": "assistant",
     "due": "2027-03-31",
     "title": "R420 无任何补正回流 R 条（四步闭环真缺步）",
+    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
+   },
+   {
+    "mode": "炼",
+    "bucket": "support",
+    "priority": "p1",
+    "owner": "assistant",
+    "due": "2027-03-31",
+    "title": "R424 无任何补正回流 R 条（四步闭环真缺步）",
     "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
    },
    {
@@ -554,10 +563,10 @@
   "note": "Brier=(p-y)^2，0完美/1最坏；n<5只报原始分与样本数，不排等级、不当能力结论"
  },
  "maintenance_signals": {
-  "turn_rate": 0.333,
+  "turn_rate": 0.25,
   "reuse_gain": 0.825,
   "n_born_win": 0,
-  "n_slip": 19
+  "n_slip": 18
  },
  "telemetry": {
   "available": true,
@@ -598,24 +607,41 @@
      32,
      33
     ],
-    "status": "in_progress",
-    "wall_seconds": 2142.0,
-    "assistant_messages": 67,
-    "input_tokens_uncached": 7901860,
-    "output_tokens": 155946,
+    "status": "completed_after_abort",
+    "wall_seconds": 2583.3,
+    "assistant_messages": 78,
+    "input_tokens_uncached": 9402164,
+    "output_tokens": 194033,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
-    "total_observed_tokens": 8057806
+    "total_observed_tokens": 9596197
+   },
+   {
+    "round": "R424",
+    "turn": [
+     37,
+     38,
+     39,
+     40
+    ],
+    "status": "in_progress",
+    "wall_seconds": 4110.9,
+    "assistant_messages": 90,
+    "input_tokens_uncached": 10817365,
+    "output_tokens": 539820,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "total_observed_tokens": 11357185
    }
   ],
   "roi_status": "closed_not_estimable_no_benefit_data",
   "unit": "assistant_user_turn（一轮=R；轮内多项不精确分摊）",
   "note": "实测逐轮usage/墙钟，仅成本向量非货币非ROI；rounds为快照，R当前轮可能in_progress；不混入易变会话元数据（session/captured_at）以保哈希稳定；session等见AT快照。"
  },
- "telemetry_hash": "7a1e68256e0814a2",
+ "telemetry_hash": "62dbb23c3d491765",
  "schema": 1,
  "role": "derived",
- "generated_at": "2026-12-23T02:26:31+00:00",
- "src_hash": "3ed4615cc20e8675",
+ "generated_at": "2026-12-23T04:53:54+00:00",
+ "src_hash": "5f036d315d3913da",
  "note": "总情简报是方向/案卷/成长队列的只读投影，不是新真相源；不用于替代证据或确定性门禁。"
 }

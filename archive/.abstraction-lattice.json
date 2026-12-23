@@ -15801,7 +15801,34 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0188",
+   "src": "COG:H-0261",
+   "dst": "COG:H-0419",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0131",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0400",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
    "dst": "COG:H-0129",
    "relation": "CONTAIN",
    "evidence": {
@@ -15810,7 +15837,115 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0188",
+   "src": "COG:H-0261",
+   "dst": "COG:H-0483",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0054",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0177",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0312",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0648",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0650",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0261",
    "dst": "COG:H-0349",
    "relation": "CONTAIN",
    "evidence": {
@@ -15819,133 +15954,7 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0312",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0419",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0218",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0261",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0421",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0101",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0379",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0188",
+   "src": "COG:H-0261",
    "dst": "COG:H-0236",
    "relation": "CONTAIN",
    "evidence": {
@@ -15954,7 +15963,16 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0188",
+   "src": "COG:H-0261",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
    "dst": "COG:H-0131",
    "relation": "CONTAIN",
    "evidence": {
@@ -15963,7 +15981,61 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0188",
+   "src": "COG:H-0419",
+   "dst": "COG:H-0400",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0129",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0483",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0054",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0177",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0312",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
    "dst": "COG:H-0648",
    "relation": "CONTAIN",
    "evidence": {
@@ -15972,7 +16044,70 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0129",
+   "src": "COG:H-0419",
+   "dst": "COG:H-0650",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
    "dst": "COG:H-0349",
    "relation": "CONTAIN",
    "evidence": {
@@ -15981,1520 +16116,71 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0129",
+   "src": "COG:H-0419",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0419",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0131",
+   "dst": "COG:H-0400",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0131",
+   "dst": "COG:H-0129",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0131",
+   "dst": "COG:H-0483",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0131",
+   "dst": "COG:H-0054",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0131",
+   "dst": "COG:H-0177",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0131",
    "dst": "COG:H-0312",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0419",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0218",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0261",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0421",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0101",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0379",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0129",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0312",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0419",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0218",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0261",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0421",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0101",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0379",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0349",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0419",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0218",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0261",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0421",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0101",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0379",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0312",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0218",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0261",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0421",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0101",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0379",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0419",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0261",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0421",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0101",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0379",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0218",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0421",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0101",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0379",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0261",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0101",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0379",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0421",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0379",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0101",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0400",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0379",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0400",
-   "dst": "COG:H-0263",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0400",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0400",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0400",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0400",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0400",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0400",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0400",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0400",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0263",
-   "dst": "COG:H-0631",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0263",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0263",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0263",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0263",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0263",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0263",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0263",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0631",
-   "dst": "COG:H-0650",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0631",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0631",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0631",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0631",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0631",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0631",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0650",
-   "dst": "COG:H-0177",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0650",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0650",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0650",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0650",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0650",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0177",
-   "dst": "COG:H-0483",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0177",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0177",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0177",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0177",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0483",
-   "dst": "COG:H-0054",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0483",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0483",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0483",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0054",
-   "dst": "COG:H-0236",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0054",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0054",
-   "dst": "COG:H-0648",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0236",
-   "dst": "COG:H-0131",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "判据形态"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0236",
-   "dst": "COG:H-0648",
    "relation": "CONTAIN",
    "evidence": {
     "family": "判据形态"
@@ -17511,160 +16197,1357 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0477",
-   "dst": "COG:H-0682",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0650",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "派生"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0425",
-   "dst": "COG:H-0415",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0379",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0425",
-   "dst": "COG:H-0386",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0101",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0425",
-   "dst": "COG:H-0295",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0188",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0425",
-   "dst": "COG:H-0496",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0631",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0425",
-   "dst": "COG:H-0225",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0218",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0415",
-   "dst": "COG:H-0386",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0263",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0415",
-   "dst": "COG:H-0295",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0349",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0415",
-   "dst": "COG:H-0496",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0236",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0415",
-   "dst": "COG:H-0225",
+   "src": "COG:H-0131",
+   "dst": "COG:H-0421",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0386",
-   "dst": "COG:H-0295",
+   "src": "COG:H-0400",
+   "dst": "COG:H-0129",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0386",
-   "dst": "COG:H-0496",
+   "src": "COG:H-0400",
+   "dst": "COG:H-0483",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0386",
-   "dst": "COG:H-0225",
+   "src": "COG:H-0400",
+   "dst": "COG:H-0054",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0295",
-   "dst": "COG:H-0496",
+   "src": "COG:H-0400",
+   "dst": "COG:H-0177",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0295",
-   "dst": "COG:H-0225",
+   "src": "COG:H-0400",
+   "dst": "COG:H-0312",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0496",
-   "dst": "COG:H-0225",
+   "src": "COG:H-0400",
+   "dst": "COG:H-0648",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "自证"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0376",
-   "dst": "COG:H-0521",
+   "src": "COG:H-0400",
+   "dst": "COG:H-0650",
    "relation": "CONTAIN",
    "evidence": {
-    "family": "载体"
+    "family": "判据形态"
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0456",
+   "src": "COG:H-0400",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0400",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0400",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0400",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0400",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0400",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0400",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0400",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0400",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0483",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0054",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0177",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0312",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0648",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0650",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0129",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0054",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0177",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0312",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0648",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0650",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0483",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0177",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0312",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0648",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0650",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0054",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0312",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0648",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0650",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0177",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0648",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0650",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0312",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0650",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0648",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0650",
+   "dst": "COG:H-0379",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0650",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0650",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0650",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0650",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0650",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0650",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0650",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0650",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0379",
+   "dst": "COG:H-0101",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0379",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0379",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0379",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0379",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0379",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0379",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0379",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0101",
+   "dst": "COG:H-0188",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0101",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0101",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0101",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0101",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0101",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0101",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0188",
+   "dst": "COG:H-0631",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0188",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0188",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0188",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0188",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0188",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0631",
+   "dst": "COG:H-0218",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0631",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0631",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0631",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0631",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0218",
+   "dst": "COG:H-0263",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0218",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0218",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0218",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0263",
+   "dst": "COG:H-0349",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0263",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0263",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0349",
+   "dst": "COG:H-0236",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0349",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0236",
+   "dst": "COG:H-0421",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "判据形态"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
+   "dst": "COG:H-0674",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
+   "dst": "COG:H-0085",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
+   "dst": "COG:H-0595",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
+   "dst": "COG:H-0456",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
    "dst": "COG:H-0402",
    "relation": "CONTAIN",
    "evidence": {
@@ -17673,88 +17556,7 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0456",
-   "dst": "COG:H-0674",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0456",
-   "dst": "COG:H-0140",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0456",
-   "dst": "COG:H-0085",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0456",
-   "dst": "COG:H-0595",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0456",
-   "dst": "COG:H-0304",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0402",
-   "dst": "COG:H-0674",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0402",
-   "dst": "COG:H-0140",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0402",
-   "dst": "COG:H-0085",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0402",
-   "dst": "COG:H-0595",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0402",
+   "src": "COG:H-0140",
    "dst": "COG:H-0304",
    "relation": "CONTAIN",
    "evidence": {
@@ -17764,15 +17566,6 @@
   },
   {
    "src": "COG:H-0674",
-   "dst": "COG:H-0140",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0674",
    "dst": "COG:H-0085",
    "relation": "CONTAIN",
    "evidence": {
@@ -17791,7 +17584,7 @@
   },
   {
    "src": "COG:H-0674",
-   "dst": "COG:H-0304",
+   "dst": "COG:H-0456",
    "relation": "CONTAIN",
    "evidence": {
     "family": "作用域"
@@ -17799,8 +17592,8 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0140",
-   "dst": "COG:H-0085",
+   "src": "COG:H-0674",
+   "dst": "COG:H-0402",
    "relation": "CONTAIN",
    "evidence": {
     "family": "作用域"
@@ -17808,16 +17601,7 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0140",
-   "dst": "COG:H-0595",
-   "relation": "CONTAIN",
-   "evidence": {
-    "family": "作用域"
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0140",
+   "src": "COG:H-0674",
    "dst": "COG:H-0304",
    "relation": "CONTAIN",
    "evidence": {
@@ -17828,6 +17612,24 @@
   {
    "src": "COG:H-0085",
    "dst": "COG:H-0595",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0085",
+   "dst": "COG:H-0456",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0085",
+   "dst": "COG:H-0402",
    "relation": "CONTAIN",
    "evidence": {
     "family": "作用域"
@@ -17845,10 +17647,199 @@
   },
   {
    "src": "COG:H-0595",
+   "dst": "COG:H-0456",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0595",
+   "dst": "COG:H-0402",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0595",
    "dst": "COG:H-0304",
    "relation": "CONTAIN",
    "evidence": {
     "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0456",
+   "dst": "COG:H-0402",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0456",
+   "dst": "COG:H-0304",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0402",
+   "dst": "COG:H-0304",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "作用域"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0521",
+   "dst": "COG:H-0376",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "载体"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0425",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0225",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0496",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0295",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0415",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0425",
+   "dst": "COG:H-0225",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0425",
+   "dst": "COG:H-0496",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0425",
+   "dst": "COG:H-0295",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0425",
+   "dst": "COG:H-0415",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0225",
+   "dst": "COG:H-0496",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0225",
+   "dst": "COG:H-0295",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0225",
+   "dst": "COG:H-0415",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0496",
+   "dst": "COG:H-0295",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0496",
+   "dst": "COG:H-0415",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0295",
+   "dst": "COG:H-0415",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "自证"
    },
    "granularity_bridge": "same:认知条目"
   },
@@ -17862,25 +17853,190 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0165",
-   "dst": "COG:H-0191",
+   "src": "COG:H-0682",
+   "dst": "COG:H-0477",
+   "relation": "CONTAIN",
+   "evidence": {
+    "family": "派生"
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
+   "dst": "COG:H-0386",
    "relation": "CONTAIN",
    "evidence": {
     "cell": [
-     "FACT",
-     "ALIGN"
+     "CRITERION",
+     "COVER"
     ]
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0165",
-   "dst": "COG:H-0482",
+   "src": "COG:H-0140",
+   "dst": "COG:H-0425",
    "relation": "CONTAIN",
    "evidence": {
     "cell": [
-     "FACT",
-     "ALIGN"
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
+   "dst": "COG:H-0225",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
+   "dst": "COG:H-0496",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
+   "dst": "COG:H-0295",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0140",
+   "dst": "COG:H-0415",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0674",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0085",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0595",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0456",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0402",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0386",
+   "dst": "COG:H-0304",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0425",
+   "dst": "COG:H-0674",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0425",
+   "dst": "COG:H-0085",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0425",
+   "dst": "COG:H-0595",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
     ]
    },
    "granularity_bridge": "same:认知条目"
@@ -17911,6 +18067,18 @@
   },
   {
    "src": "COG:H-0425",
+   "dst": "COG:H-0304",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0225",
    "dst": "COG:H-0674",
    "relation": "CONTAIN",
    "evidence": {
@@ -17922,19 +18090,7 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0425",
-   "dst": "COG:H-0140",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0425",
+   "src": "COG:H-0225",
    "dst": "COG:H-0085",
    "relation": "CONTAIN",
    "evidence": {
@@ -17946,7 +18102,7 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0425",
+   "src": "COG:H-0225",
    "dst": "COG:H-0595",
    "relation": "CONTAIN",
    "evidence": {
@@ -17958,8 +18114,164 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0425",
+   "src": "COG:H-0225",
+   "dst": "COG:H-0456",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0225",
+   "dst": "COG:H-0402",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0225",
    "dst": "COG:H-0304",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0674",
+   "dst": "COG:H-0496",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0674",
+   "dst": "COG:H-0295",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0674",
+   "dst": "COG:H-0415",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0085",
+   "dst": "COG:H-0496",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0085",
+   "dst": "COG:H-0295",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0085",
+   "dst": "COG:H-0415",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0595",
+   "dst": "COG:H-0496",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0595",
+   "dst": "COG:H-0295",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0595",
+   "dst": "COG:H-0415",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0456",
+   "dst": "COG:H-0496",
+   "relation": "CONTAIN",
+   "evidence": {
+    "cell": [
+     "CRITERION",
+     "COVER"
+    ]
+   },
+   "granularity_bridge": "same:认知条目"
+  },
+  {
+   "src": "COG:H-0456",
+   "dst": "COG:H-0295",
    "relation": "CONTAIN",
    "evidence": {
     "cell": [
@@ -17982,55 +18294,7 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0456",
-   "dst": "COG:H-0386",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0456",
-   "dst": "COG:H-0295",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0456",
-   "dst": "COG:H-0496",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0456",
-   "dst": "COG:H-0225",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0415",
+   "src": "COG:H-0496",
    "dst": "COG:H-0402",
    "relation": "CONTAIN",
    "evidence": {
@@ -18042,55 +18306,7 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0415",
-   "dst": "COG:H-0674",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0415",
-   "dst": "COG:H-0140",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0415",
-   "dst": "COG:H-0085",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0415",
-   "dst": "COG:H-0595",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0415",
+   "src": "COG:H-0496",
    "dst": "COG:H-0304",
    "relation": "CONTAIN",
    "evidence": {
@@ -18103,18 +18319,6 @@
   },
   {
    "src": "COG:H-0402",
-   "dst": "COG:H-0386",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0402",
    "dst": "COG:H-0295",
    "relation": "CONTAIN",
    "evidence": {
@@ -18127,199 +18331,7 @@
   },
   {
    "src": "COG:H-0402",
-   "dst": "COG:H-0496",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0402",
-   "dst": "COG:H-0225",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0386",
-   "dst": "COG:H-0674",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0386",
-   "dst": "COG:H-0140",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0386",
-   "dst": "COG:H-0085",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0386",
-   "dst": "COG:H-0595",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0386",
-   "dst": "COG:H-0304",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0674",
-   "dst": "COG:H-0295",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0674",
-   "dst": "COG:H-0496",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0674",
-   "dst": "COG:H-0225",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0140",
-   "dst": "COG:H-0295",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0140",
-   "dst": "COG:H-0496",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0140",
-   "dst": "COG:H-0225",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0085",
-   "dst": "COG:H-0295",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0085",
-   "dst": "COG:H-0496",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0085",
-   "dst": "COG:H-0225",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0295",
-   "dst": "COG:H-0595",
+   "dst": "COG:H-0415",
    "relation": "CONTAIN",
    "evidence": {
     "cell": [
@@ -18342,19 +18354,7 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0496",
-   "dst": "COG:H-0595",
-   "relation": "CONTAIN",
-   "evidence": {
-    "cell": [
-     "CRITERION",
-     "COVER"
-    ]
-   },
-   "granularity_bridge": "same:认知条目"
-  },
-  {
-   "src": "COG:H-0496",
+   "src": "COG:H-0415",
    "dst": "COG:H-0304",
    "relation": "CONTAIN",
    "evidence": {
@@ -18366,25 +18366,25 @@
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0595",
-   "dst": "COG:H-0225",
+   "src": "COG:H-0165",
+   "dst": "COG:H-0191",
    "relation": "CONTAIN",
    "evidence": {
     "cell": [
-     "CRITERION",
-     "COVER"
+     "FACT",
+     "ALIGN"
     ]
    },
    "granularity_bridge": "same:认知条目"
   },
   {
-   "src": "COG:H-0225",
-   "dst": "COG:H-0304",
+   "src": "COG:H-0165",
+   "dst": "COG:H-0482",
    "relation": "CONTAIN",
    "evidence": {
     "cell": [
-     "CRITERION",
-     "COVER"
+     "FACT",
+     "ALIGN"
     ]
    },
    "granularity_bridge": "same:认知条目"
@@ -38266,5 +38266,5 @@
   "n_sop": 118,
   "n_loop": 1
  },
- "src_hash": "8c22ee05655b08af"
+ "src_hash": "c11308efadb618f7"
 }

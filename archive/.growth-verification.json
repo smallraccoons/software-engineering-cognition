@@ -56,8 +56,8 @@
   "orphan": 0
  },
  "grade_distribution": {
-  "mechanism": 16,
-  "practice": 5,
+  "mechanism": 11,
+  "practice": 10,
   "external": 0
  },
  "verified": [
@@ -139,8 +139,8 @@
    "state": "verified",
    "hypothesis": "若协议解耦真承重（认知经 MCP stdio 单端口与具体宿主解耦，M×N→M+N），则 mcp_server.py --selftest 协议五项——S1 initialize 回协议版本/S2 tools/list 与实现同源/S3 未知工具 fail-closed/S4 未知方法 fail-closed/S6 工具名逐字同源无宿主前缀——须全 PASS；任一 FAIL 即证伪解耦声明。",
    "experiment": "python scripts/mcp_server.py --selftest",
-   "evidence": "R414 实测：mcp_server --selftest 自证 PASS（21/21），协议五项 S1 回协议版本/S2 tools-list 同源/S3 未知工具 fail-closed/S4 未知方法 fail-closed/S6 工具名逐字同源无宿主前缀全 PASS；S21 确认自测不写 mcp-calls 使用日志（只读自证）RC=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R414 原裁定保留）：R414 实测 mcp_server --selftest 自证 PASS（21/21），协议五项 S1 回协议版本/S2 tools-list 同源/S3 未知工具 fail-closed/S4 未知方法 fail-closed/S6 工具名逐字同源无宿主前缀全 PASS；S21 确认自测不写 mcp-calls 使用日志（只读自证）RC=0。实践级（R424 印证强化）：真实宿主真实会话真实 MCP 调用——R297 DSH 在认知仓目录会话调用认知插件工具 114 次（criteria_list 28/jr_latest 27/disposition_list 26/rulings_pending 26/gate 4），裁定「装好了、用起来了」，纠正 R296/R294「没被用」误判（该误判只看 deepseek-harness 目录的 mcp-calls；N-282:3879-3889/M-201:3891 迁移律「mcp-calls 是 per-cwd 的，只看一个目录=盲人摸象」）；R294 WorkBuddy 宿主 1809 条（N-279:3760）；R383 8 条只读为 R378 自测隔离后首次非自测 MCP 流量（.workbuddy/mcp-calls.jsonl 8 条实核）。M+N 解耦在真实跨宿主流量中成立、工具名逐字无宿主前缀（S6 真实流量中保持）。诚实边界：114/1809 系台账记录（会话级原始日志部分失盘、per-cwd 现日志不能干净隔离自测流量）；R383 8 条只读来源会话不可核且未延续；项目自裁「不冒充 P5 价值」——P5/外部采用仍 0，本条证 MCP 解耦机理被真实宿主真实行使，非价值采用。出处：growth-ledger.md N-282:3879-3889/M-201:3891/N-279:3760；.workbuddy/mcp-calls.jsonl。",
+   "evidence_grade": "practice"
   },
   {
    "system": "protocol_decoupling_lsp_mcp",
@@ -157,8 +157,8 @@
    "state": "verified",
    "hypothesis": "若评审意见证据绑定真承重（L4 锚点须绑定真在 gate 且真守该 claim 的判据，防改串刷绿），则 say_do_alignment.source_anchor_weak 须对文案锚点与「判据不守该 claim」锚点判弱，对 critique_evidence_binding 的真 L4 锚点（check_say_do_alignment，真在 gate 接入且守该 claim）判合法放行；若假锚点放行，则证伪。",
    "experiment": "python scripts/say_do_alignment.py --selftest; python -c \"import sys; sys.path.insert(0,'scripts'); import say_do_alignment as sda; gc=sda._gate_called_checks(); idx=sda._index_criteria(); print('real_weak=%s' % sda.source_anchor_weak('critique_evidence_binding', {'L4':['check_say_do_alignment']}, gc, idx)); print('fake_weak=%s' % sda.source_anchor_weak('critique_evidence_binding', {'L4':['无反例被抓']}, gc, idx)); print('wrong_guard_weak=%s' % sda.source_anchor_weak('critique_evidence_binding', {'L4':['check_prerequisite']}, gc, idx))\"",
-   "evidence": "R414 实测：say_do_alignment --selftest 13/13 PASS（含文案锚点/断言文案/判据不守claim 三类锚点负例被抓）；真实绑定：check_say_do_alignment（guard 真在 gate 主流程接入）=False 放行，假文案「无反例被抓」=True、错挂 check_prerequisite=True 均判弱 RC=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R414 原裁定保留）：R414 实测 say_do_alignment --selftest 13/13 PASS（含文案锚点/断言文案/判据不守claim 三类锚点负例被抓）；真实绑定：check_say_do_alignment（guard 真在 gate 主流程接入）=False 放行，假文案「无反例被抓」=True、错挂 check_prerequisite=True 均判弱 RC=0。实践级（R424 印证强化）：R326 真实轮次 say_do_alignment 对账 20 真实单元锁定唯一 ANCHOR_WEAK——counterexample_required 的 L4 锚点为 selftest 断言文案「无反例被抓」（真实注册表中的真实假锚点，致 absorption_audit 实测该单元 L3 未闭环、say 报低于 do），对账抓住后锚点真实归位判据名 check_cognitive_bootstrap＋三向对账（真锚点放行/文案锚点判红/do 侧判据真在 index+gate 双接入）证明非改串刷绿，重跑 absorption_audit L3→L5、closed_loop=True、四失配归零（D-217:4480/R-301:4484，X32 状态轴错位裁定 C-293:4482）；R328 本机理自身 L4 锚点初挂 check_mech_attribution（归属态判据、错量纲=改串刷绿），对账 surfaced SAY_ONLY/ANCHOR_WEAK 回流 check_say_do_alignment（真锚点、真守该 claim）DO_GUARDS 映射收敛（growth-ledger.md:4530/4534）。机理自身检查（source_anchor_weak/ANCHOR_WEAK）在真实轮次抓真实假锚点、强制真实归位。诚实边界：机理与首次真实捕获同轮 built（R326）；R419 复跑 38 单元四类全 0 为监控态（无新抓取）。出处：growth-ledger.md D-217:4480/R-301:4484/C-293:4482/R328:4526-4538。",
+   "evidence_grade": "practice"
   },
   {
    "system": "engineering_cybernetics_qian",
@@ -175,8 +175,8 @@
    "state": "verified",
    "hypothesis": "若拓扑完整性对账（_topo_complete_errors：从各动作脚本 _src_hash 自动推导真实输入依赖，与手写 after 声明对账）真承重于回路稳定，则推导出的依赖集须非空（对账在真实数据上运行而非空转），且当前 after 声明须全覆盖（topo_errors=0，刷新链拓扑序无漏声明、派生物不致陈旧）；若 deps 为空（空转对账）或 errors>0（漏声明→回路失稳），则证伪。",
    "experiment": "python -c \"import sys; sys.path.insert(0,'scripts'); import active_cognition_loop as acl; deps=acl._declared_output_deps(); nd=sum(1 for v in deps.values() if v); edges=sum(len(v) for v in deps.values()); errs=acl._topo_complete_errors(); print('actions=%d deps_nonempty=%d dep_edges=%d topo_errors=%d'%(len(deps),nd,edges,len(errs))); [print('ERR',e) for e in errs]\"",
-   "evidence": "R414 实测：actions=43 deps_nonempty=16 dep_edges=31 topo_errors=0（真实依赖集非空且 after 声明全覆盖，无「ACTION 拓扑不完整」错误输出）RC=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R414 原裁定保留）：R414 实测 actions=43 deps_nonempty=16 dep_edges=31 topo_errors=0（真实依赖集非空且 after 声明全覆盖，无「ACTION 拓扑不完整」错误输出）RC=0。实践级（R424 印证强化）：R329-R330 真实轮次，_topo_complete_errors（scripts/active_cognition_loop.py:542 定义/:569 接入门禁）从各动作脚本 _src_hash 自动推导真实输入依赖、与手写 after 声明对账，真抓 R329 漏声明 3 处（cognition_graph/multiround_ablation/acl_refresh，D-218:4553）＋扩射程后再抓 6 处漏声明（metabolism/dimension_reset/lattice/crosscut/say_do/deep_absorption，补正·N-314:4570）＋暴露真环 1 处并破除（补正·N-314·二:4571），全部真实补齐；终态 21 动作拓扑 0 err 无环 rc=0（R-303:4565）。机理自身检查在真实轮次抓真实漏声明与真环、强制真实补正，非合成负例。出处：growth-ledger.md D-218:4553/补正·N-314:4570/补正·N-314·二:4571/R-303:4565。",
+   "evidence_grade": "practice"
   },
   {
    "system": "engineering_cybernetics_qian",
@@ -202,8 +202,8 @@
    "state": "verified",
    "hypothesis": "若可控性判据（actuate 段：暴露→处置＝施加作用，trigger_dispose 轴承载）真承重，则 actuate 要素的承载判据不仅须在 criteria-index 登记，还须是 cognition_gate.py 中真定义的 check_* 判据（仅登记不真定义＝空话）；若 actuate 段无承载、或承载判据在 gate 中无真定义，则证伪。",
    "experiment": "python -c \"import sys,json,pathlib; sys.path.insert(0,'scripts'); import control_loop_lens as cll; d=cll.build(); els={e['element']:e for e in d['elements']}; a=els.get('actuate'); gate=pathlib.Path('scripts/cognition_gate.py').read_text(encoding='utf-8',errors='ignore'); defs={ln.split()[1].split('(')[0] for ln in gate.splitlines() if ln.startswith('def check_')}; carried=(a or {}).get('carried_by_index') or []; real=[c for c in carried if c in defs]; print('actuate=',json.dumps(a,ensure_ascii=False)); print('carried_checked=%d real_gate_defs=%d missing=%s'%(len(carried),len(real),[c for c in carried if c not in defs]))\"",
-   "evidence": "R414 实测：actuate 段（axis=trigger_dispose）members=6 carried_n=6 has_carrier=true；6 条承载判据（check_cognition_ledger/check_dimension_reflow/check_disposition_matrix/check_obs_disposition/check_operator_adopt/check_round_closure）在 cognition_gate.py 全部真定义（carried_checked=6 real_gate_defs=6 missing=[]）RC=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R414 原裁定保留）：R414 实测 actuate 段（轴=trigger_dispose）members=6 carried_n=6 has_carrier=true；6 承载判据（check_cognition_ledger/check_dimension_reflow/check_disposition_matrix/check_obs_disposition/check_operator_adopt/check_round_closure）均在 cognition_gate.py 真定义（carried_checked=6 real_gate_defs=6 missing=[]）RC=0。实践级（R424 印证强化）：check_round_closure（cognition_gate.py:5230 真定义/:7677 真接入）在 R418/R419 真实门禁真开火，抓真实缺步——「RC 体检位 未通过 WARN（近 20 轮无任何补正回流 R 条=真缺步）」（archive/.gate-run-r418.log:138,205；archive/.gate-run-r419.log:138,205-206），R418/R419 均改产生层却未登记「补正回流产生层」R 条，体检位真报出。诚实边界：该体检位为 WARN 级观测（无新判据、不判红），所抓为流程记账缺口（非功能缺陷），抓取后无强制补正记录在案——证 actuate 承载判据真定义且真行使，不证强执行力、不冒充价值。出处：cognition_gate.py:5230/:7677；archive/.gate-run-r418.log:138,205；archive/.gate-run-r419.log:138,205-206。",
+   "evidence_grade": "practice"
   },
   {
    "system": "engineering_cybernetics_qian",
@@ -220,8 +220,8 @@
    "state": "verified",
    "hypothesis": "若作用域分档（引擎资产不得从状态根解析、拼接作用域≠载体作用域即缺陷）真承重，则 scope_split.py 的 AST 审计遇到「root 拼引擎资产」须点名（file:line）报 ERROR，且不得把 state 档合法拼接误判为错配；若审计输出 engine_hits>0 而 errors 为空（漏报），或 state 档拼接被误报为 error（作用域混淆），则证伪。",
    "experiment": "python scripts/scope_split.py",
-   "evidence": "R414 实测：scope_split.py AST 审计 scanned=166、engine_hits=1 且 errors=1 点名 scripts/_r414_aggregate.py:13 用 root 拼引擎资产 'scripts'（作用域错配判 ERROR，发布后必崩的缺陷形态被机检抓住）；state_hits=130 只报数不判（未混淆作用域）；io_closure.ok=38 err=[]（paths.py 载体有真实消费边）RC=0",
-   "evidence_grade": "mechanism"
+   "evidence": "机制级（R414 原裁定保留）：R414 实测 scope_split.py AST 审计 scanned=166、engine_hits=1 且 errors=1 点名 scripts/_r414_aggregate.py:13 用 root 拼引擎资产 scripts（作用域错配判 ERROR，发布后必崩的缺陷形态被机检抓住）；state_hits=130 只报数不判（未混淆作用域）；io_closure.ok=38 err=[]（paths.py 载体有真实消费边）RC=0。实践级（R424 印证强化）：R197 check_scope_split（SS 作用域审计）真抓 host_capability.py:28 用 root 拼引擎资产——模块级 SRC=ROOT/archive/... 在 mode=target 下指向目标项目必崩，修＝paths.eng() 函数内解析、复验 SS 错误归零；台账自证「这三处正是插件价值实证：它检出了我自己引入的、我未预料的三类缺陷」（C-165:2064）。另 R272 D-165:2978「③adjudicate 引擎资产用 root 拼（SS 作用域错配，实测门禁判红）」——真实门禁判红同族；与 R182/R301/R302 等轮次（见台账）构成「root 拼引擎资产」作用域错配缺陷的反复真实抓取链，均机检抓住并强制真实修复。出处：growth-ledger.md C-165:2064/D-165:2977-2978。",
+   "evidence_grade": "practice"
   },
   {
    "system": "software_architecture",
@@ -257,5 +257,5 @@
  "orphan": [],
  "broken": [],
  "dead_refs": [],
- "src_hash": "6e979abf1e6b56cf"
+ "src_hash": "30a89dae61c323d9"
 }
