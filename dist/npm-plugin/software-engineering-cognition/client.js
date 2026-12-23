@@ -107,6 +107,67 @@ window.__ModuleLoader__.load({
         channelBad: '通道未就绪',
         machineSurface: '原始回执（机器面，未改写）',
         heroSub: '让工程认知，有迹可循。',
+        // —— R428 A线（条目解析规格 §4）：人读条目 22 键（zh/en 对称，键序与 en 一致）
+        itemArrayN: '数组 · {n} 条',
+        itemObjectN: '对象 · {n} 字段',
+        itemEmpty: '（空）',
+        fVersion: '版本',
+        mId: '编号',
+        mStatus: '状态',
+        mOwner: '负责',
+        mDue: '到期',
+        mClass: '分档',
+        mProject: '项目',
+        mDecideBy: '裁定人',
+        mExpires: '失效',
+        mCls: '类别',
+        mCell: '格位',
+        mMechRole: '归属',
+        mObj: '对象',
+        mWhy: '理由',
+        mMatch: '命中',
+        mEvidence: '证据',
+        mEvents: '事件流',
+        mAcceptance: '验收标准',
+        mBody: '原文',
+        // —— R428 B线（工具指南规格 §6）：组 eyebrow 6＋工具介绍 11＋示例说法 11＋卡导览 8＋回落 1
+        guideGroupHealth: '健康',
+        guideGroupDirection: '方向',
+        guideGroupQueue: '队列',
+        guideGroupLedger: '台账',
+        guideGroupPractice: '实践',
+        guideGroupMeta: '元 · 机制自身',
+        guideIntroGate: '一键体检：错误、警告一目了然',
+        guideIntroBrief: '一屏看清当下主攻与主要约束',
+        guideIntroRoute: '给处境打信号，得守断探用炼建议',
+        guideIntroHarvestStatus: '看认知队列：多少待落位、待裁定',
+        guideIntroHarvestPromote: '把外源收获并入主队列，先演后并',
+        guideIntroCriteria: '查判据清单：名字、格位、作用域',
+        guideIntroDisposition: '查欠账处置册：谁欠、何时到期',
+        guideIntroRulings: '列待你裁决的事：理由与期限',
+        guideIntroJr: '读最近联审：决策差异与收敛判定',
+        guideIntroPractice: '登记真实任务，交付、验收、回流',
+        guideIntroSelftest: '自检判据本身还抓不抓得住缺陷',
+        guideUseGate: '「体检」「跑门禁」',
+        guideUseBrief: '「总情」「简报」「现在主攻什么」',
+        guideUseRoute: '「这任务该守还是该断」「帮我判个域」',
+        guideUseHarvestStatus: '「队列现状」「认知队列」',
+        guideUseHarvestPromote: '「收获晋升」「把外源认知并进来」',
+        guideUseCriteria: '「判据清单」「有哪些判据」',
+        guideUseDisposition: '「欠账」「处置册」「逾期的欠账」',
+        guideUseRulings: '「待裁决」「有什么要我定」',
+        guideUseJr: '「复盘」「最近联审」',
+        guideUsePractice: '「登记任务」「做完验收」',
+        guideUseSelftest: '「自检」「判据还灵不灵」',
+        cardGuideGate: '门禁体检结果：错误、警告与豁免；交付或收口前先看',
+        cardGuideDebts: '欠账处置册：谁欠、到期没有；定期清账时看',
+        cardGuideBrief: '当下主攻与主约束；开工或换向前先看',
+        cardGuidePending: '待你裁决的事项与期限；被打断或收口时看',
+        cardGuideTasks: '实践任务的闭环进度；验收或复盘时看',
+        cardGuideCriteria: '已登记判据清单；定规则、查射程时看',
+        cardGuideJr: '最近联审的决策差异与收敛；复盘时看',
+        cardGuideHarvest: '认知队列待落位情况；收获之后看',
+        guideOtherEyebrow: '其他（未分组）',
       },
       en: {
         label: 'Cognition',
@@ -193,8 +254,92 @@ window.__ModuleLoader__.load({
         channelBad: 'channel not ready',
         machineSurface: 'Raw receipt (machine surface, unmodified)',
         heroSub: 'Making engineering cognition traceable.',
+        itemArrayN: 'array · {n} items',
+        itemObjectN: 'object · {n} fields',
+        itemEmpty: '(empty)',
+        fVersion: 'version',
+        mId: 'id',
+        mStatus: 'status',
+        mOwner: 'owner',
+        mDue: 'due',
+        mClass: 'class',
+        mProject: 'project',
+        mDecideBy: 'decide by',
+        mExpires: 'expires',
+        mCls: 'cls',
+        mCell: 'cell',
+        mMechRole: 'mech role',
+        mObj: 'subject',
+        mWhy: 'why',
+        mMatch: 'match',
+        mEvidence: 'evidence',
+        mEvents: 'events',
+        mAcceptance: 'acceptance',
+        mBody: 'body',
+        guideGroupHealth: 'Health',
+        guideGroupDirection: 'Direction',
+        guideGroupQueue: 'Queue',
+        guideGroupLedger: 'Ledger',
+        guideGroupPractice: 'Practice',
+        guideGroupMeta: 'Meta · the machinery itself',
+        guideIntroGate: 'One-shot health check: errors and warnings at a glance.',
+        guideIntroBrief: 'One-screen view of the current focus and main constraint.',
+        guideIntroRoute: 'Feed signals, get a守/断/探/用/炼 routing suggestion.',
+        guideIntroHarvestStatus: 'Cognition queue status: unplaced and awaiting items.',
+        guideIntroHarvestPromote: 'Merge harvested items into the main queue; dry-run first.',
+        guideIntroCriteria: 'List registered criteria: name, cell, scope.',
+        guideIntroDisposition: 'Debt disposition ledger: who owes, by when.',
+        guideIntroRulings: 'List rulings awaiting your decision, with reasons.',
+        guideIntroJr: 'Latest joint review: decision deltas and convergence.',
+        guideIntroPractice: 'Real-task loop: intake, deliver, accept, learn.',
+        guideIntroSelftest: 'Self-check: do the criteria still catch defects?',
+        guideUseGate: '"health check" / "run the gate"',
+        guideUseBrief: '"brief" / "what\'s the focus now"',
+        guideUseRoute: '"route this task" / "hold or cut?"',
+        guideUseHarvestStatus: '"queue status"',
+        guideUseHarvestPromote: '"promote the harvest"',
+        guideUseCriteria: '"criteria list"',
+        guideUseDisposition: '"debts" / "overdue ledger"',
+        guideUseRulings: '"pending rulings"',
+        guideUseJr: '"retrospect" / "latest JR"',
+        guideUsePractice: '"log a task" / "accept it"',
+        guideUseSelftest: '"selftest" / "do criteria still work"',
+        cardGuideGate: 'Gate verdict: errors and warnings; read before delivery.',
+        cardGuideDebts: 'Debt ledger: who owes and when; review periodically.',
+        cardGuideBrief: 'Current focus and constraint; read before starting.',
+        cardGuidePending: 'Rulings awaiting you; check when pausing or wrapping.',
+        cardGuideTasks: 'Practice task loop progress; check at acceptance.',
+        cardGuideCriteria: 'Registered criteria; check when setting rules.',
+        cardGuideJr: 'Latest JR decision deltas; read during retrospection.',
+        cardGuideHarvest: 'Harvest queue status; check after harvesting.',
+        guideOtherEyebrow: 'Other (ungrouped)',
       },
     };
+
+    // —— R428 工具显示元数据：name 与 mcp_server.py _tools() 注册名逐字一致（唯一真相源）；
+    // introKey/useKey 只是呈现层文案的 I18N 键，不承载工具语义（语义真源仍是 _tools() 描述）。
+    const TOOL_GROUPS = [
+      { key: 'health', labelKey: 'guideGroupHealth' },
+      { key: 'direction', labelKey: 'guideGroupDirection' },
+      { key: 'queue', labelKey: 'guideGroupQueue' },
+      { key: 'ledger', labelKey: 'guideGroupLedger' },
+      { key: 'practice', labelKey: 'guideGroupPractice' },
+      { key: 'meta', labelKey: 'guideGroupMeta' },
+    ];
+    // 数组序＝_tools() 声明序；组内渲染按组过滤后保持数组序。
+    const TOOL_META = [
+      { name: 'gate', group: 'health', introKey: 'guideIntroGate', useKey: 'guideUseGate' },
+      { name: 'executive_brief', group: 'direction', introKey: 'guideIntroBrief', useKey: 'guideUseBrief' },
+      { name: 'route_task', group: 'direction', introKey: 'guideIntroRoute', useKey: 'guideUseRoute' },
+      { name: 'harvest_status', group: 'queue', introKey: 'guideIntroHarvestStatus', useKey: 'guideUseHarvestStatus' },
+      { name: 'harvest_promote', group: 'queue', introKey: 'guideIntroHarvestPromote', useKey: 'guideUseHarvestPromote' },
+      { name: 'criteria_list', group: 'ledger', introKey: 'guideIntroCriteria', useKey: 'guideUseCriteria' },
+      { name: 'disposition_list', group: 'ledger', introKey: 'guideIntroDisposition', useKey: 'guideUseDisposition' },
+      { name: 'rulings_pending', group: 'queue', introKey: 'guideIntroRulings', useKey: 'guideUseRulings' },
+      { name: 'jr_latest', group: 'meta', introKey: 'guideIntroJr', useKey: 'guideUseJr' },
+      { name: 'practice', group: 'practice', introKey: 'guideIntroPractice', useKey: 'guideUsePractice' },
+      { name: 'selftest', group: 'meta', introKey: 'guideIntroSelftest', useKey: 'guideUseSelftest' },
+    ];
     const lang = (typeof navigator !== 'undefined'
       && String(navigator.language || '').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en';
 
@@ -328,6 +473,26 @@ window.__ModuleLoader__.load({
         color: 'var(--dsw-alias-label-secondary, inherit)',
         fontFamily: 'ui-monospace, Consolas, monospace',
       },
+      // R428 灵枢骨骼：eyebrow 节奏（借 .eyebrow：10px/字距1.7/三级色；无 textTransform——CJK 无大写）。
+      eyebrow: {
+        fontSize: 10, fontWeight: 600, letterSpacing: 1.7,
+        marginTop: 10, marginBottom: 4,
+        color: 'var(--dsw-alias-label-tertiary, gray)',
+      },
+      // guide 卡工具行：借 .row-item/.quick-action 骨（发丝分隔＋基线对齐）。
+      guideToolRow: {
+        display: 'flex', alignItems: 'baseline', gap: 8,
+        padding: '6px 0',
+        borderBottom: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.18))',
+      },
+      guideIntro: {
+        flex: 1, fontSize: 12, lineHeight: 1.6,
+        color: 'var(--dsw-alias-label-secondary, inherit)',
+      },
+      guideUse: {
+        flexShrink: 0, fontSize: 11.5, whiteSpace: 'nowrap',
+        color: 'var(--dsw-alias-label-tertiary, gray)',
+      },
       error: { color: 'var(--dsw-alias-state-error-primary, #c0392b)', fontSize: 12 },
       // L3 单项下钻：行首摘要（可点）＋展开体字段 kv。
       drillItem: { marginBottom: 6 },
@@ -434,26 +599,129 @@ window.__ModuleLoader__.load({
     // R425 呈现层：通用数据渲染——工具输出为 JSON（端点 fail-safe 解析）时按形态
     // 布局：数组→编号列表、对象→键值行、标量→文本；形态漂移不崩溃、不假结构。
     // limit：undefined＝默认截断（arr 200 / obj 160，带「…」）；null＝不截断（L3 全文）。
+    // —— R428 人读条目（规格 r428-item-parser-spec §1）：parseItem 纯函数——
+    // 零钩子零副作用（R427 教训：被当普通函数调用的帮助函数不得持钩子）。
+    // 定形返回 { kind, title（已截断，显式「…」）, titleMono, meta（≤4 chip，label 过 t、
+    // 值原样不翻译）, raw（原引用，仅供机器面折叠）}。铁律：人读层零序列化——
+    // 原始 JSON 唯一容身处是折叠 <details> 机器面（MachineReceipt）。
+    // TITLE_FIELDS 按各分区真实字段排序（§1.1），首个命中即停。
+    const TITLE_FIELDS = ['title', 'name', 'question', 'content', 'text', 'goal', 'summary',
+      'match', 'obj', 'statement', 'message', 'label', 'reason', 'why',
+      'note', 'preview', 'context', 'description', 'plan', 'result', 'outcome'];
+    // 容器未知时的通用 metaSpec：取前 4 个存在键（criteria 等回落路径靠 cell/mech_role 出 chip）。
+    const GENERIC_META = [
+      { key: 'id', labelKey: 'mId' },
+      { key: 'status', labelKey: 'mStatus' },
+      { key: 'class', labelKey: 'mClass' },
+      { key: 'due', labelKey: 'mDue' },
+      { key: 'cell', labelKey: 'mCell' },
+      { key: 'mech_role', labelKey: 'mMechRole' },
+    ];
+    // 逐分区 metaSpec（§1.2 表——chip 序按分区，前 4 取）。
+    const PENDING_META = [
+      { key: 'id', labelKey: 'mId' }, { key: 'cls', labelKey: 'mCls' },
+      { key: 'decide_by', labelKey: 'mDecideBy' }, { key: 'expires', labelKey: 'mExpires' },
+    ];
+    const DEBTS_META = [
+      { key: 'id', labelKey: 'mId' }, { key: 'class', labelKey: 'mClass' },
+      { key: 'owner', labelKey: 'mOwner' }, { key: 'due', labelKey: 'mDue' },
+    ];
+    const TASKS_META = [
+      { key: 'id', labelKey: 'mId' }, { key: 'status', labelKey: 'mStatus' },
+      { key: 'owner', labelKey: 'mOwner' }, { key: 'due', labelKey: 'mDue' },
+    ];
+    const OUTCOME_META = [{ key: 'id', labelKey: 'mId' }];
+    function parseItem(item, t, metaSpec) {
+      if (item == null) return { kind: 'null', title: t.itemEmpty, titleMono: false, meta: [], raw: item };
+      if (typeof item === 'string') {
+        const s = item.replace(/\s+/g, ' ').trim();
+        return { kind: 'string', title: s ? cut(s, 160) : t.itemEmpty, titleMono: false, meta: [], raw: item };
+      }
+      if (typeof item === 'number' || typeof item === 'boolean') {
+        return { kind: 'number', title: String(item), titleMono: false, meta: [], raw: item };
+      }
+      if (Array.isArray(item)) {
+        return { kind: 'array', title: t.itemArrayN.replace('{n}', String(item.length)), titleMono: false, meta: [], raw: item };
+      }
+      // 对象：标题字段优先级 →「对象 · N 字段」→「（空）」。
+      // 旧版第 5 级「截断 JSON 兜底（titleMono）」已废——任何对象都有白话标题，
+      // 人读层永不 stringify（比规格兜底链更严；titleMono 字段保留仅为渲染兼容）。
+      let title = '';
+      for (const f of TITLE_FIELDS) {
+        const v = item[f];
+        if ((typeof v === 'string' || typeof v === 'number') && String(v).trim() !== '') {
+          title = cut(String(v).replace(/\s+/g, ' ').trim(), 160);
+          break;
+        }
+      }
+      if (!title) {
+        const keys = Object.keys(item).filter(function (k) { return item[k] != null; });
+        title = keys.length
+          ? t.itemObjectN.replace('{n}', String(keys.length))
+          : t.itemEmpty;
+      }
+      const spec = metaSpec || GENERIC_META;
+      const meta = [];
+      for (const s of spec) {
+        const v = item[s.key];
+        if (v == null || v === '') continue;
+        meta.push({ label: t[s.labelKey] || s.key, value: String(v) });
+        if (meta.length >= 4) break;
+      }
+      return { kind: 'object', title: title, titleMono: false, meta: meta, raw: item };
+    }
+    // R428：中性 chip（badge 形态、无健康色——健康色只留卡级徽章，chip 不发明第二语义色）。
+    function metaChip(c, key) {
+      return h('span', {
+        key: key,
+        style: Object.assign({}, TOKEN.badge, {
+          color: 'var(--dsw-alias-label-tertiary, gray)',
+          borderColor: 'var(--dsw-alias-border-l1, rgba(128,128,128,0.25))',
+          fontWeight: 400, fontSize: 10.5,
+        }),
+      }, c.label + ': ' + c.value);
+    }
+    // R428 数组块：条数上限 20＋超出显式 topNote（与 renderObjectBody caps 纪律对齐）；
+    // 条目一律经 parseItem 出人读行（对象条目附 ≤3 chip）；limit===null 时不封顶（L3 全文语义）。
+    function renderArrayBlock(arr, t, metaSpec, limit) {
+      if (!arr.length) return h('div', { style: TOKEN.empty }, t.none);
+      const noCap = (limit === null);
+      const capped = !noCap && arr.length > 20;
+      const view = capped ? arr.slice(0, 20) : arr;
+      const rows = view.map(function (item, i) {
+        const p = parseItem(item, t, metaSpec);
+        const isObj = (item && typeof item === 'object' && !Array.isArray(item));
+        return h('li', { key: i, style: TOKEN.listItem },
+          h('span', { style: { display: 'inline-flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' } },
+            p.titleMono ? h('code', { style: TOKEN.code }, p.title) : p.title,
+            (isObj ? p.meta.slice(0, 3) : []).map(function (c, j) {
+              return metaChip(c, j);
+            })));
+      });
+      const out = [h('ol', { key: 'ol', style: TOKEN.list }, rows)];
+      if (capped) out.push(h('div', { key: 'top', style: Object.assign({}, TOKEN.caption, { marginTop: 4 }) }, t.topNote));
+      return h('div', null, out);
+    }
     function renderData(data, t, mono, limit) {
       if (data == null) return null;
-      const lim = (limit === undefined) ? { arr: 200, obj: 160 } : limit;
-      if (Array.isArray(data)) {
-        if (!data.length) return h('div', { style: TOKEN.empty }, t.none);
-        return h('ol', { style: TOKEN.list }, data.map(function (item, i) {
-          return h('li', { key: i, style: TOKEN.listItem },
-            (item && typeof item === 'object')
-              ? cut(JSON.stringify(item), lim ? lim.arr : null)
-              : String(item));
-        }));
-      }
+      if (Array.isArray(data)) return renderArrayBlock(data, t, null, limit);
       if (typeof data === 'object') {
         const rows = Object.keys(data).filter(function (k) { return data[k] != null; });
         if (!rows.length) return h('div', { style: TOKEN.empty }, t.none);
         return h('div', null, rows.map(function (k) {
           const v = data[k];
-          const inner = (v && typeof v === 'object')
-            ? h('code', { style: TOKEN.code }, cut(JSON.stringify(v), lim ? lim.obj : null))
-            : h('span', null, String(v));
+          let inner;
+          if (Array.isArray(v)) {
+            // R428：嵌套数组——对象元素走 DrillList（可下钻），标量元素走单行块；内联 stringify 已废。
+            inner = (v[0] && typeof v[0] === 'object')
+              ? DrillList(v, t, null)
+              : renderArrayBlock(v, t, null, limit);
+          } else if (v && typeof v === 'object') {
+            // R428：嵌套对象 → 递归 kv（只加结构，不造译名——无 labelMap 白名单时键名原样）。
+            inner = renderObjectBody(v, t, null, null, null, null);
+          } else {
+            inner = h('span', null, String(v));
+          }
           return kvRow(k, inner, mono);
         }));
       }
@@ -461,28 +729,28 @@ window.__ModuleLoader__.load({
     }
 
     // —— L3 单项下钻：列表项＝按钮（role/tabIndex/aria-expanded/Enter/Space），
-    // 点击行内展开该项字段 kv（再点收起，各项独立状态）；不弹窗、不跳转。
-    function drillSummary(item) {
-      if (item == null) return '—';
-      if (typeof item === 'string') return cut(item, 90);
-      if (typeof item === 'number' || typeof item === 'boolean') return String(item);
-      if (Array.isArray(item)) return cut(JSON.stringify(item), 90);
-      if (typeof item === 'object') {
-        const scalars = Object.keys(item).filter(function (k) {
-          const v = item[k];
-          return v != null && (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean');
-        });
-        if (!scalars.length) return cut(JSON.stringify(item), 90);
-        const head = (scalars.indexOf('id') >= 0) ? String(item.id) : '';
-        const rest = scalars.filter(function (k) { return k !== 'id'; }).slice(0, 2)
-          .map(function (k) { return k + '=' + String(item[k]); });
-        return cut([head].concat(rest).filter(Boolean).join(' · '), 96);
-      }
-      return String(item);
+    // 点击行内展开（再点收起，各项独立状态）；不弹窗、不跳转。
+    // R428：drillSummary 废——人读摘要统一由 parseItem 产出（§1 契约）；展开体三段式＝
+    // 人读 kv（events cap 5）＋逐项机器面（MachineReceipt＝唯一 stringify 点）；字符串条目
+    // 展开即全文 pre（renderObjectBody→renderData 标量分支）。
+    // 展开体键名白名单：容器级＋条目级＋R428 新键；未映射键回落原键名（全文面允许残留）。
+    function drillItemLabels(t) {
+      return {
+        total: t.kTotal, by_class: t.dByClass, today: t.todayLabel,
+        overdue: t.dOverdue, matched: t.matchedLabel, entries: t.dEntries,
+        n: t.tCount, counts: t.tCounts, closed_with_learning: t.tClosedLearning,
+        external_acceptance: t.tExternalAcceptance, assistant_acceptance: t.tAssistantAcceptance,
+        reused_decisions: t.tReused, items: t.tItems,
+        id: t.mId, obj: t.mObj, why: t.mWhy, cls: t.mCls, decide_by: t.mDecideBy, expires: t.mExpires,
+        match: t.mMatch, class: t.mClass, owner: t.mOwner, due: t.mDue, evidence: t.mEvidence,
+        events: t.mEvents, acceptance: t.mAcceptance, body: t.mBody, status: t.mStatus, project: t.mProject,
+        cell: t.mCell, mech_role: t.mMechRole,
+      };
     }
     function DrillItem(props) {
       const [open, setOpen] = React.useState(false);
       const item = props.item;
+      const p = parseItem(item, props.t, props.metaSpec || null);
       return h('div', { style: TOKEN.drillItem },
         h('div', {
           style: TOKEN.drillHead,
@@ -491,22 +759,29 @@ window.__ModuleLoader__.load({
           onKeyDown: function (e) {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); }
           },
-        }, (open ? '▾ ' : '▸ ') + drillSummary(item)),
+        }, h('span', { style: { display: 'inline-flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' } },
+            h('span', null, (open ? '▾ ' : '▸ ') + (p.titleMono ? h('code', { style: TOKEN.code }, p.title) : p.title)),
+            // R428 验收 A3：行＝标题＋chip（≤4）——chip 序由调用方 metaSpec 定（逐分区死值）。
+            p.meta.slice(0, 4).map(function (c, j) { return metaChip(c, j); }))),
         open
-          ? h('div', { style: TOKEN.drillBody }, renderData(item, props.t, false, null))
+          ? h('div', { style: TOKEN.drillBody },
+              renderObjectBody(item, props.t, drillItemLabels(props.t), null, { events: 5 }),
+              MachineReceipt(item, props.t))
           : null);
     }
-    function DrillList(items, t) {
+    function DrillList(items, t, metaSpec) {
       if (!Array.isArray(items) || !items.length) return h('div', { style: TOKEN.empty }, t.none);
       return h('div', null, items.map(function (item, i) {
-        return h(DrillItem, { key: i, item: item, t: t });
+        return h(DrillItem, { key: i, item: item, t: t, metaSpec: metaSpec || null });
       }));
     }
 
     // 通用对象体：键值行；已知键经 labelMap 白话化（普通层屏蔽原始字段名，
     // 专业层经下钻见原始形态——只加指针，不造第二真相源）；数组→DrillList
     // （对象数组）或 renderData（标量数组）；caps 限制数组展示条数并显式 Top-N 声明。
-    function renderObjectBody(data, t, labelMap, skipKeys, caps) {
+    // R428：新增第 6 参 metaSpecs（容器键→条目 metaSpec 映射）——pending/debts/tasks/brief
+    // 的 DrillList 由此拿到逐分区 chip 序；缺席＝GENERIC_META 兜底。
+    function renderObjectBody(data, t, labelMap, skipKeys, caps, metaSpecs) {
       if (!data || typeof data !== 'object' || Array.isArray(data)) return renderData(data, t, false);
       const keys = Object.keys(data).filter(function (k) {
         return data[k] != null && !(skipKeys && skipKeys.indexOf(k) >= 0);
@@ -526,7 +801,7 @@ window.__ModuleLoader__.load({
           if (!arr.length) {
             inner = h('div', { style: TOKEN.label }, t.none);
           } else if (arr[0] && typeof arr[0] === 'object') {
-            inner = DrillList(arr, t);
+            inner = DrillList(arr, t, metaSpecs && metaSpecs[k]);
           } else {
             inner = renderData(arr, t, false);
           }
@@ -632,14 +907,80 @@ window.__ModuleLoader__.load({
         calibration: t.fCalibration,
         maintenance_signals: t.fMaintenanceSignals,
         outcomes: t.fOutcomes,
+        src_hash: t.sourceKey,
+        version: t.fVersion,
+        note: t.noteLabel,
       };
-      return renderObjectBody(data, t, labelMap, ['available', 'text'], null);
+      return renderObjectBody(data, t, labelMap, ['available', 'text'], null, { outcomes: OUTCOME_META });
+    }
+
+    // —— R428 guide 卡工具面：分组 eyebrow＋每工具一行（名称徽章＋介绍＋示例说法）。
+    // 契约：普通函数、零钩子（R427 钩子顺序教训——见 MachineReceipt 注释），返回 vnode 或 null。
+    // toolNames＝端点 d.tools（string[]）；非非空数组 → null（卡回落标题＋guideSay）。
+    // 已知工具按 TOOL_GROUPS 序渲染（组内保持 TOOL_META 序）；未知名回落「其他」eyebrow 下的 chips。
+    function renderToolGuide(t, toolNames) {
+      if (!Array.isArray(toolNames) || !toolNames.length) return null;
+      const metaOf = {};
+      for (const m of TOOL_META) metaOf[m.name] = m;
+      const known = toolNames.filter(function (n) { return !!metaOf[n]; });
+      const unknown = toolNames.filter(function (n) { return !metaOf[n]; });
+      const parts = [];
+      for (const g of TOOL_GROUPS) {
+        const inGroup = known.filter(function (n) { return metaOf[n].group === g.key; });
+        if (!inGroup.length) continue;
+        parts.push(h('div', { key: g.key },
+          h('div', { style: TOKEN.eyebrow }, t[g.labelKey] || g.key),
+          inGroup.map(function (n, i) {
+            const m = metaOf[n];
+            const last = (i === inGroup.length - 1);
+            return h('div', {
+              key: n,
+              style: Object.assign({}, TOKEN.guideToolRow, last ? { borderBottom: 'none' } : {}),
+            },
+              h('span', { style: TOKEN.chip }, n),
+              h('span', { style: TOKEN.guideIntro }, t[m.introKey] || ''),
+              h('span', { style: TOKEN.guideUse }, t[m.useKey] || ''));
+          })));
+      }
+      if (unknown.length) {
+        parts.push(h('div', { key: '__other' },
+          h('div', { style: TOKEN.eyebrow }, t.guideOtherEyebrow),
+          h('div', null, unknown.map(function (n, i) {
+            return h('span', { key: i, style: TOKEN.chip }, n);
+          }))));
+      }
+      return h('div', { style: { marginTop: 8 } }, parts);
     }
 
     // 可展开卡片（「点看得到结构」）：头部常显（chevron＋标题＋徽章），点击/回车
     // 展开体；收起态显示单行预览（首行截断），结构即点即见。
+    // R428：可选 prop guide＝卡头下功能导览行（「这张卡告诉你什么＋什么时候看」）——
+    // 收起与展开均可见（导览行是卡的元信息，不依赖供数）；缺席＝null，与旧形态一致。
     // 迭代：open 受控于 Panel（磁贴可定位展开）；missing＝端点未供数（如实标注，
     // 不以「暂无数据」冒充工具空结果）；body＝专项体（缺省回落 renderData）。
+    // R428：收起态预览的人读摘要（规格 A 未覆盖的实测泄漏——端点 text 字段是工具
+    // 原始 JSON 文本，收起态预览 lines[0] 直显上屏，违背「人读层零原始 JSON」铁律）。
+    // 结构化数据可派生摘要时派生（计数/主攻/健康）；不可派生返回 null，调用方回落。
+    function dataPreview(section, t) {
+      const d = section && section.data;
+      if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
+      if (typeof d.n_err === 'number' && typeof d.n_warn === 'number') {
+        if (d.n_err > 0) return t.metricErr + ' ' + d.n_err;
+        if (d.n_warn > 0) return t.metricWarn + ' ' + d.n_warn;
+        return t.badgeOk;
+      }
+      if (typeof d.total === 'number') {
+        let s = t.kTotal + ' ' + d.total;
+        if (typeof d.overdue === 'number' && d.overdue > 0) s += ' · ' + t.dOverdue + ' ' + d.overdue;
+        return s;
+      }
+      if (typeof d.n === 'number') return t.tCount + ' ' + d.n;
+      if (d.available === false) return t.briefNoDir;
+      if (typeof d.primary_bet === 'string' && d.primary_bet.trim()) {
+        return t.mainBet + ' ' + cut(d.primary_bet.trim(), 40);
+      }
+      return null;
+    }
     function SectionCard(props) {
       const t = props.t;
       const section = props.section || {};
@@ -648,7 +989,12 @@ window.__ModuleLoader__.load({
       const lines = text ? text.split('\n').filter(function (l) { return l.trim(); }) : [];
       const preview = section.error
         ? (t.sectionError + ': ' + cut(String(section.error), 80))
-        : (props.missing ? cut(t.noSection, 88) : (cut(lines[0] || '', 88) || t.none));
+        : (props.missing
+            ? cut(t.noSection, 88)
+            // R428：人读摘要优先；text 首行仅在「非 JSON 形态」时可用（/^\s*[{[]/ 即机器面）；
+            // 两者皆无 → t.none（不以原始 JSON 冒充预览）。
+            : (dataPreview(section, t)
+                || ((text && !/^\s*[{[]/.test(text)) ? (cut(lines[0] || '', 88) || t.none) : t.none)));
       return h('div', { id: props.domId, key: props.title, style: TOKEN.card },
         h('div', {
           style: TOKEN.sectionHeader,
@@ -667,6 +1013,9 @@ window.__ModuleLoader__.load({
                 }),
               }, props.badge.text)
             : null),
+        props.guide
+          ? h('div', { style: Object.assign({}, TOKEN.caption, { marginTop: 4 }) }, props.guide)
+          : null,
         open
           ? h('div', { style: { marginTop: 8 } },
               section.error
@@ -848,14 +1197,14 @@ window.__ModuleLoader__.load({
       // 序＝注意力优先级：A 健康（坏消息先见）→ B 方向 → C 队列 → D 台账（备查）。
       // optional＝二期台账组：先立组位，端点供数才出现（VOI：不改变行动的空卡不占注意力）。
       const registry = [
-        { key: 'gate', title: t.gate, mono: true },
-        { key: 'debts', title: t.debts, mono: false },
-        { key: 'brief', title: t.brief, mono: false },
-        { key: 'pending', title: t.pending, mono: true },
-        { key: 'tasks', title: t.tasks, mono: false },
-        { key: 'criteria', title: t.criteria, mono: false, optional: true },
-        { key: 'jr', title: t.jr, mono: false, optional: true },
-        { key: 'harvest', title: t.harvest, mono: false, optional: true },
+        { key: 'gate', title: t.gate, mono: true, guideKey: 'cardGuideGate' },
+        { key: 'debts', title: t.debts, mono: false, guideKey: 'cardGuideDebts' },
+        { key: 'brief', title: t.brief, mono: false, guideKey: 'cardGuideBrief' },
+        { key: 'pending', title: t.pending, mono: true, guideKey: 'cardGuidePending' },
+        { key: 'tasks', title: t.tasks, mono: false, guideKey: 'cardGuideTasks' },
+        { key: 'criteria', title: t.criteria, mono: false, optional: true, guideKey: 'cardGuideCriteria' },
+        { key: 'jr', title: t.jr, mono: false, optional: true, guideKey: 'cardGuideJr' },
+        { key: 'harvest', title: t.harvest, mono: false, optional: true, guideKey: 'cardGuideHarvest' },
       ];
       const debtLabels = {
         total: t.kTotal, by_class: t.dByClass, today: t.todayLabel,
@@ -871,9 +1220,9 @@ window.__ModuleLoader__.load({
         gate: gateReadable ? renderGateBody(gateDataRaw, t) : null,
         brief: briefData ? renderBriefBody(briefData, t) : null,
         pending: (pendingData && typeof pendingData === 'object')
-          ? renderObjectBody(pendingData, t, pendingLabels, ['ok'], null) : null,
-        debts: debtsData ? renderObjectBody(debtsData, t, debtLabels, ['ok'], { entries: 8 }) : null,
-        tasks: tasksData ? renderObjectBody(tasksData, t, taskLabels, ['ok'], { items: 10 }) : null,
+          ? renderObjectBody(pendingData, t, pendingLabels, ['ok'], null, { pending: PENDING_META }) : null,
+        debts: debtsData ? renderObjectBody(debtsData, t, debtLabels, ['ok'], { entries: 8 }, { entries: DEBTS_META }) : null,
+        tasks: tasksData ? renderObjectBody(tasksData, t, taskLabels, ['ok'], { items: 10 }, { items: TASKS_META }) : null,
       };
 
       const header = h('div', {
@@ -913,13 +1262,9 @@ window.__ModuleLoader__.load({
       const guide = h('div', { style: TOKEN.card },
         h('div', { style: TOKEN.label }, t.guideTitle),
         h('div', { style: Object.assign({}, TOKEN.pre, { fontFamily: 'inherit', fontSize: 12, lineHeight: 1.6 }) }, t.guideSay),
-        Array.isArray(d.tools) && d.tools.length
-          ? h('div', { style: { marginTop: 8 } },
-              h('div', { style: Object.assign({}, TOKEN.label, { marginBottom: 4 }) }, t.guideTools),
-              h('div', null, d.tools.map(function (name, i) {
-                return h('span', { key: i, style: TOKEN.chip }, name);
-              })))
-          : null);
+        // R428：工具名平铺 chips → 分组 eyebrow＋每工具一行（名称＋介绍＋示例说法）；
+        // 未知名回落「其他（未分组）」chips；d.tools 缺席 → null（卡只剩标题＋guideSay）。
+        renderToolGuide(t, d.tools));
 
       let body;
       if (state.phase === 'loading') {
@@ -955,6 +1300,7 @@ window.__ModuleLoader__.load({
               onToggle: function () { toggleCard(c.key); },
               missing: (sec == null),
               body: (cardBodies[c.key] != null) ? cardBodies[c.key] : null,
+              guide: c.guideKey ? (t[c.guideKey] || null) : null,
             });
           }));
       }
