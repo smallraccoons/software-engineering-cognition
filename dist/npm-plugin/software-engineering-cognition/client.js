@@ -604,6 +604,39 @@ window.__ModuleLoader__.load({
       },
     };
 
+    // R442 成果挖掘：《实践—抽象—控制论收束体系》辩证吸收对照映射（R411 映射表／R412 判别式机制化复核）。
+    // 此记录此前沉于冷存 references/118、未面板化；此处挖掘呈现到闭环总览主地图（loopsNode 第④段）。
+    // 历史记录非活读数：映射即该轮吸收之对照结论；诚实边界——背景机理、源文档外置待内化、不声称全量吸收。
+    // 双语常量随 lang 选择（与 I18N 内联字典同基语言）；载体：references/118（cold）＋源文档外置。
+    const ABSORPTION_RECORD = {
+      title: { zh: '外部理论吸收 · 同构映射', en: 'External-theory absorption · isomorphism map' },
+      theory: { zh: '实践—抽象—控制论收束体系', en: 'Practice–Abstraction–Cybernetics Convergence System' },
+      rounds: { zh: 'R411 辩证吸收 · R412 判别式机制化复核', en: 'R411 dialectical absorption · R412 mechanization review' },
+      depth: { zh: 'L1–2 背景机理 · 裁定不落 L3+ 判据（反吸收通胀）', en: 'L1–2 background mechanism · no L3+ criterion landed (anti-inflation)' },
+      mapLabel: { zh: '对照映射 · 文档概念 ↔ 插件既有载体', en: 'Mapping · document concept ↔ plugin carrier' },
+      verdictFull: { zh: '同构', en: 'isomorphic' },
+      verdictPartial: { zh: '部分同构', en: 'partial' },
+      rows: [
+        { c: { zh: '四条尺度回路（频率分级：微观高频→元层超低频）', en: 'Four scale loops (frequency-graded: micro-high → meta-ultra-low)' }, k: { zh: '62-ACL 主动闭环 + control_loop_lens', en: '62-ACL active loop + control_loop_lens' }, v: 'partial' },
+        { c: { zh: 'L0—L16 抽象主脊', en: 'L0—L16 abstraction spine' }, k: { zh: 'CG 五层 + 63-抽象格 + 76-四层图', en: 'CG 5 layers + 63-abstraction grid + 76-four-layer map' }, v: 'partial' },
+        { c: { zh: '四类跨层有限接口', en: 'Four cross-layer finite interfaces' }, k: { zh: '26-联合审查 + 71-知行对账 + 产生层回流', en: '26-joint review + 71-say-do alignment + generation reflow' }, v: 'partial' },
+        { c: { zh: '证据分级（经典/同行评议/预印本）', en: 'Evidence grading (classic / peer-review / preprint)' }, k: { zh: '43-证据级分层 + E1/E2/E3', en: '43-evidence tiers + E1/E2/E3' }, v: 'partial' },
+        { c: { zh: '残余开环显式保留', en: 'Residual open loops explicitly preserved' }, k: { zh: '31-不适用边界与域诊断 + 声称≠实际', en: '31-N/A boundary & domain diagnosis + claim≠actual' }, v: 'full' },
+        { c: { zh: '检验接口（下层回嵌检验上层）', en: 'Verification interface (lower layer embeds checking upper)' }, k: { zh: '否定性断言取证律(R410) + specimens + E1/E2/E3(43)', en: 'Negative-assertion evidence law (R410) + specimens + E1/E2/E3(43)' }, v: 'full' },
+        { c: { zh: '禁「根本语法直接解释具体实践」', en: 'No "fundamental grammar directly explains practice"' }, k: { zh: '30-三条非法反向边 + 产生层回流', en: '30-three illegal reverse edges + generation reflow' }, v: 'full' },
+        { c: { zh: '数量谬误（实践量≠螺旋闭合）', en: 'Quantity fallacy (practice volume ≠ spiral closure)' }, k: { zh: 'R359 规模红线 + 57-基数读数守卫', en: 'R359 scale redline + 57-cardinality reading guard' }, v: 'full' },
+        { c: { zh: '层级塌缩检测', en: 'Hierarchy-collapse detection' }, k: { zh: '41-自我守护律与角色塌缩检测', en: '41-self-guard law & role-collapse detection' }, v: 'full' },
+      ],
+      incLabel: { zh: '真实增量（文档比插件精细处）', en: 'True increments (where the document is finer)' },
+      increments: [
+        { zh: '频率分级回路觉知——微观高频→元层超低频，与抽象层级绑定', en: 'Frequency-graded loop awareness — bound to the abstraction level' },
+        { zh: '残余开环显式分类学（归纳跳跃/再情境化鸿沟/可观测性边界等 6 类）', en: 'Residual open-loop taxonomy (6 types: induction jump, re-contextualization gap, observability boundary, …)' },
+        { zh: '认识论错误检测成套（层级塌缩/跨层短路/过度闭环/数量谬误/元层空转）', en: 'Systematic epistemological-error detection (collapse, cross-layer shortcut, over-closure, quantity fallacy, meta-idling)' },
+        { zh: '数学收束装置（伴随函子/层论 sheaves/有限最优递归深度 2-3 层）', en: 'Mathematical convergence devices (adjoint functors, sheaves, finite optimal recursion depth 2–3)' },
+      ],
+      source: { zh: '载体 references/118（已冷归档）· 源文档外置待内化 · 不声称全量吸收', en: 'Carrier references/118 (cold-archived) · source doc external, pending internalization · not full absorption' },
+    };
+
     // —— R428 工具显示元数据：name 与 mcp_server.py _tools() 注册名逐字一致（唯一真相源）；
     // introKey/useKey 只是呈现层文案的 I18N 键，不承载工具语义（语义真源仍是 _tools() 描述）。
     const TOOL_GROUPS = [
@@ -2495,6 +2528,42 @@ window.__ModuleLoader__.load({
             return h('span', { key: i, style: Object.assign({}, TOKEN.badge, { borderRadius: 8, whiteSpace: 'normal', textAlign: 'left', lineHeight: 1.5, padding: '4px 10px', fontWeight: 500 }) }, t[k] || k);
           })),
         ]));
+        // ④ 外部理论吸收记录（R442 挖掘）：《实践—抽象—控制论收束体系》对照映射。
+        // 历史记录非活读数：映射此前沉于冷存 references/118、未面板化，此处挖掘呈现到主地图。
+        // 双语常量随 lang 选择（与 I18N 内联字典同基语言）；诚实边界：背景机理、不声称全量吸收。
+        (function () {
+          const R = ABSORPTION_RECORD;
+          if (!R || !Array.isArray(R.rows)) return;
+          const ap = function (x) { return (x && (x[lang] || x.zh)) || ''; };
+          const kids = [
+            h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, ap(R.title)),
+            h('div', { key: 'meta', style: Object.assign({}, TOKEN.caption, { marginBottom: 4 }) }, ap(R.theory) + ' · ' + ap(R.rounds)),
+            h('div', { key: 'depth', style: Object.assign({}, TOKEN.caption, { marginBottom: 8 }) }, ap(R.depth)),
+            h('div', { key: 'ml', style: Object.assign({}, TOKEN.bandLabel, { margin: '4px 0' }) }, ap(R.mapLabel)),
+          ];
+          R.rows.forEach(function (row, i) {
+            const isFull = row.v === 'full';
+            kids.push(h('div', { key: 'r' + i, style: { display: 'flex', alignItems: 'flex-start', gap: 8, padding: '3px 0' } }, [
+              h('span', {
+                key: 'v',
+                style: Object.assign({}, TOKEN.badge, { flexShrink: 0 }, isFull
+                  ? { color: acc, border: '1px solid ' + acc }
+                  : { color: 'var(--dsw-alias-label-tertiary, gray)', border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.28))' }),
+              }, isFull ? ap(R.verdictFull) : ap(R.verdictPartial)),
+              h('span', { key: 't', style: { fontSize: 12, lineHeight: 1.55, flex: 1, minWidth: 0 } }, [
+                h('span', { key: 'c', style: { fontWeight: 500 } }, ap(row.c)),
+                h('span', { key: 'ar', style: { opacity: 0.55, padding: '0 5px' } }, '↔'),
+                h('span', { key: 'k', style: { opacity: 0.92 } }, ap(row.k)),
+              ]),
+            ]));
+          });
+          kids.push(h('div', { key: 'il', style: Object.assign({}, TOKEN.bandLabel, { margin: '8px 0 4px' }) }, ap(R.incLabel)));
+          R.increments.forEach(function (inc, i) {
+            kids.push(h('div', { key: 'inc' + i, style: Object.assign({}, TOKEN.caption, { padding: '1px 0', lineHeight: 1.5 }) }, '· ' + ap(inc)));
+          });
+          kids.push(h('div', { key: 'src', style: Object.assign({}, TOKEN.caption, { marginTop: 8, opacity: 0.72 }) }, ap(R.source)));
+          out.push(h('div', { key: 'abs', style: TOKEN.spiralRing }, kids));
+        })();
         return out.length ? h('div', { style: TOKEN.spiralWrap }, out) : null;
       })();
 
