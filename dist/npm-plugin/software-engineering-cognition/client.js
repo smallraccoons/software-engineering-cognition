@@ -284,6 +284,34 @@ window.__ModuleLoader__.load({
         cardGuideJr: '最近联审的决策差异与收敛；复盘时看',
         cardGuideHarvest: '认知队列待落位情况；收获之后看',
         guideOtherEyebrow: '其他（未分组）',
+        viewLoops: '闭环总览',
+        viewTaglineLoops: '问渠——骨架为底，十三环生长其上；上栏者已上面板可下钻，未上栏者载体存于仓库。',
+        loopsSkeletonTitle: '骨架 · 恒久抽象阶梯',
+        loopsDashTitle: '闭环仪表盘 · 十三环',
+        loopsLayersTitle: '层级速览 · 六套',
+        loopsDashNote: '上栏＝有面板载体（可下钻）；未上栏＝载体存于仓库、尚未面板化。读数为线索，缺数显「—」。',
+        loopOnPanel: '上栏',
+        loopOffPanel: '未上栏',
+        loopDrill: '查看',
+        loopPractice: '实践闭环',
+        loopSpiral: '螺旋闭环',
+        loopGovernance: '治理闭环',
+        loopHarvest: '采集闭环',
+        loopCogGrowth: '认知生长闭环',
+        loopLifecycle: '生命周期闭环',
+        loopMetaDistill: '元认知提炼闭环',
+        loopContradiction: '矛盾消融闭环',
+        loopKnowledgeAction: '知行对账闭环',
+        loopPatternGov: '模式治理闭环',
+        loopCapacityGov: '容量治理闭环',
+        loopRecurError: '复发错误闭环',
+        loopCogTransfer: '认知传递闭环',
+        loopsLaySkeleton: '骨架四层 · L0 事实 / L1 对象 / L2 元规则 / L3 治理',
+        loopsLayBackbone: '骨干四层投影 · 机制族 / 拓扑 / 格阵 / 认知图',
+        loopsLayLadder: '恒久抽象阶梯 · 果实→认知→判据→机制族→母规则',
+        loopsLayObs: '观察层次 · INSTANCE / MECHANISM / FAMILY / MOTHER_RULE',
+        loopsLayLifecycle: '生命周期六态 · candidate→evaluation→formal→retired',
+        loopsLayFruits: '果实五态 · baseline / landed / open / retired / waived',
       },
       en: {
         label: 'Cognition',
@@ -545,6 +573,34 @@ window.__ModuleLoader__.load({
         cardGuideJr: 'Latest JR decision deltas; read during retrospection.',
         cardGuideHarvest: 'Harvest queue status; check after harvesting.',
         guideOtherEyebrow: 'Other (ungrouped)',
+        viewLoops: 'Loops',
+        viewTaglineLoops: 'The canal — the skeleton is the base; thirteen loops grow on it. Surfaced loops have a panel to drill into; the rest live in the repo.',
+        loopsSkeletonTitle: 'Skeleton · permanent abstraction ladder',
+        loopsDashTitle: 'Loop dashboard · thirteen loops',
+        loopsLayersTitle: 'Layer quick view · six sets',
+        loopsDashNote: 'Surfaced = has a panel carrier (drillable); off-panel = carrier lives in the repo, not yet surfaced. Numbers are clues; missing shows —.',
+        loopOnPanel: 'Surfaced',
+        loopOffPanel: 'Off-panel',
+        loopDrill: 'View',
+        loopPractice: 'Practice loop',
+        loopSpiral: 'Spiral loop',
+        loopGovernance: 'Governance loop',
+        loopHarvest: 'Harvest loop',
+        loopCogGrowth: 'Cognition-growth loop',
+        loopLifecycle: 'Lifecycle loop',
+        loopMetaDistill: 'Meta-distill loop',
+        loopContradiction: 'Contradiction loop',
+        loopKnowledgeAction: 'Know-act loop',
+        loopPatternGov: 'Pattern-governance loop',
+        loopCapacityGov: 'Capacity-governance loop',
+        loopRecurError: 'Recurring-error loop',
+        loopCogTransfer: 'Cognition-transfer loop',
+        loopsLaySkeleton: 'Skeleton 4 layers · L0 fact / L1 object / L2 meta-rule / L3 governance',
+        loopsLayBackbone: 'Backbone 4-layer projection · mech-map / topology / lattice / cog-graph',
+        loopsLayLadder: 'Permanent ladder · fruit → cognition → criterion → family → mother-rule',
+        loopsLayObs: 'Observation layers · INSTANCE / MECHANISM / FAMILY / MOTHER_RULE',
+        loopsLayLifecycle: 'Lifecycle 6 states · candidate → evaluation → formal → retired',
+        loopsLayFruits: 'Fruit 5 states · baseline / landed / open / retired / waived',
       },
     };
 
@@ -562,6 +618,7 @@ window.__ModuleLoader__.load({
     // 闭环骨架锚定已验证认知（实践—认知螺旋 · 内环治理＋外环价值 · 回流闭合）。每视图一句策展定位（显式骨架）。
     // iconKey→SC_ICON_SVG；labelKey/taglineKey→I18N。工具面（TOOL_GROUPS/TOOL_META）与此解耦，原样不动。
     const PANEL_VIEWS = [
+      { key: 'loops', labelKey: 'viewLoops', taglineKey: 'viewTaglineLoops', iconKey: 'loops' },
       { key: 'spiral', labelKey: 'viewSpiral', taglineKey: 'viewTaglineSpiral', iconKey: 'spiral' },
       { key: 'practice', labelKey: 'viewPractice', taglineKey: 'viewTaglinePractice', iconKey: 'practice' },
       { key: 'cognition', labelKey: 'viewCognition', taglineKey: 'viewTaglineCognition', iconKey: 'cognition' },
@@ -654,6 +711,9 @@ window.__ModuleLoader__.load({
     SC_ICON_SVG.spiral = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
     SC_ICON_SVG.cognition = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>';
     SC_ICON_SVG.governance = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+
+    // R440 闭环总览图标：四格仪表盘（主地图·总览），与螺旋循环箭头区分。
+    SC_ICON_SVG.loops = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>';
 
     const TOKEN = {
       card: {
@@ -2325,6 +2385,104 @@ window.__ModuleLoader__.load({
         ]);
       })();
 
+      // R440 闭环总览：主地图——骨架基座（恒久抽象阶梯）＋十三环仪表盘＋六套层级速览。
+      // 纪律：零图，全卡＋徽标＋横档；读数取 cognition_map 聚合，缺数显「—」不造假；
+      // 上栏＝有面板载体（registry/视图事实），未上栏＝载体存于仓库尚未面板化；数字是线索不是承重证明。
+      const loopsNode = (function () {
+        const cm = cognitionMapData || {};
+        const sk = cm.skeleton || {};
+        const fr = cm.fruits || {};
+        const gr = sk.growth_classes || {};
+        const bb = cm.backbone || {};
+        const ab = cm.abstraction || {};
+        const src = cm.sources || {};
+        const ver = cm.verification || {};
+        const acc = 'var(--dsw-alias-accent, #0071e3)';
+        const isNum = function (x) { return (typeof x === 'number' && isFinite(x)); };
+        const num = function (x) { return isNum(x) ? String(x) : '—'; };
+        const pct = function (x) { return isNum(x) ? (x * 100).toFixed(1) + '%' : '—'; };
+        const growthTotal = isNum(gr.N) ? (gr.N + (gr.M || 0) + (gr.D || 0) + (gr.C || 0) + (gr.R || 0)) : null;
+        const out = [];
+        // ① 骨架基座：恒久抽象阶梯（五段：具体实例→最根本原则）。阶段名恒久（I18N 常量），数字活占位；缺源显「—」。
+        const ladder = Array.isArray(ab.ladder) ? ab.ladder : [];
+        const stName = {
+          fruit: t.absFruit, cognition: t.absCognition, criterion: t.absCriterion,
+          family: t.absFamily, mother_rule: t.absMother,
+        };
+        if (ladder.length) {
+          out.push(h('div', { key: 'lad', style: TOKEN.spiralRing }, [
+            h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.loopsSkeletonTitle),
+            h('div', { key: 'row', style: TOKEN.backboneRow }, ladder.map(function (st, i) {
+              const isMother = st.stage === 'mother_rule';
+              const c = isNum(st.count) ? st.count : null;
+              return h('div', {
+                key: i,
+                style: Object.assign({}, TOKEN.backboneChip, isMother ? { border: '1px solid ' + acc } : null),
+              }, [
+                h('div', { key: 'n', style: Object.assign({}, TOKEN.backboneChipName, isMother ? { color: acc } : null) }, stName[st.stage] || st.stage),
+                h('div', { key: 'v', style: Object.assign({}, TOKEN.backboneChipVal, isMother ? { color: acc } : null) }, (c == null) ? '—' : String(c)),
+                st.stage === 'fruit'
+                  ? h('div', { key: 'l', style: Object.assign({}, TOKEN.backboneChipName, { marginTop: 2 }) },
+                    (isNum(st.landed) ? t.landedMark + ' ' + st.landed : '—'))
+                  : null,
+              ]);
+            })),
+            h('div', { key: 'iron', style: TOKEN.ironNote }, t.ironNote),
+          ]));
+        }
+        // ② 闭环仪表盘：十三闭环。每环＝上栏徽标＋环名＋载体＋读数＋下钻（切对应视图）。
+        // 上栏＝有面板载体（registry/视图事实）；未上栏＝载体存于仓库尚未面板化。读数取 cognition_map，缺显「—」。
+        const loops = [
+          { nameKey: 'loopPractice', carrier: 'practice', on: true, drill: 'practice', read: num(fr.total) },
+          { nameKey: 'loopSpiral', carrier: 'spiral', on: true, drill: 'spiral', read: pct(ver.landed_rate) },
+          { nameKey: 'loopGovernance', carrier: 'gate · disposition', on: true, drill: 'governance', read: num(src.criteria) },
+          { nameKey: 'loopHarvest', carrier: 'harvest-queue', on: true, drill: 'cognition', read: '—' },
+          { nameKey: 'loopCogGrowth', carrier: 'growth-ledger', on: true, drill: 'cognition', read: (growthTotal == null) ? '—' : String(growthTotal) },
+          { nameKey: 'loopLifecycle', carrier: 'state.json', on: true, drill: 'cognition', read: '—' },
+          { nameKey: 'loopMetaDistill', carrier: 'cognition-graph', on: true, drill: 'cognition', read: num((bb.cognition_graph || {}).nodes) },
+          { nameKey: 'loopContradiction', carrier: 'contradictions.md', on: false, drill: null, read: '—' },
+          { nameKey: 'loopKnowledgeAction', carrier: 'references/71', on: false, drill: null, read: '—' },
+          { nameKey: 'loopPatternGov', carrier: 'references/115–117', on: false, drill: null, read: '—' },
+          { nameKey: 'loopCapacityGov', carrier: 'references/100–102', on: false, drill: null, read: '—' },
+          { nameKey: 'loopRecurError', carrier: 'references/65', on: false, drill: null, read: '—' },
+          { nameKey: 'loopCogTransfer', carrier: 'references/66', on: false, drill: null, read: '—' },
+        ];
+        const dashKids = [h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.loopsDashTitle)];
+        loops.forEach(function (L, i) {
+          const rowKids = [
+            h('span', {
+              key: 'st',
+              style: Object.assign({}, TOKEN.badge, L.on
+                ? { color: acc, border: '1px solid ' + acc }
+                : { color: 'var(--dsw-alias-label-tertiary, gray)', border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.28))' }),
+            }, L.on ? t.loopOnPanel : t.loopOffPanel),
+            h('span', { key: 'nm', style: Object.assign({}, TOKEN.bandLabel, { flex: '0 0 100px', fontSize: 12 }) }, t[L.nameKey] || L.nameKey),
+            h('span', { key: 'cr', style: Object.assign({}, TOKEN.caption, { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }), title: L.carrier }, L.carrier),
+            h('span', { key: 'rd', style: Object.assign({}, TOKEN.bandCount, { minWidth: 44 }) }, L.read),
+          ];
+          if (L.drill) {
+            rowKids.push(h('button', {
+              key: 'dr',
+              type: 'button',
+              style: Object.assign({}, TOKEN.button, { padding: '2px 10px', fontSize: 11, flexShrink: 0 }),
+              onClick: function () { setActiveView(L.drill); },
+            }, t.loopDrill + ' →'));
+          }
+          dashKids.push(h('div', { key: i, style: TOKEN.bandRow }, rowKids));
+        });
+        dashKids.push(h('div', { key: 'note', style: Object.assign({}, TOKEN.caption, { marginTop: 8 }) }, t.loopsDashNote));
+        out.push(h('div', { key: 'dash', style: TOKEN.spiralRing }, dashKids));
+        // ③ 层级速览：六套层级（名＋结构描述）。详情在认知视图（⑦⑨⑩），此处只铺地图。
+        const layKeys = ['loopsLaySkeleton', 'loopsLayBackbone', 'loopsLayLadder', 'loopsLayObs', 'loopsLayLifecycle', 'loopsLayFruits'];
+        out.push(h('div', { key: 'lays', style: TOKEN.spiralRing }, [
+          h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.loopsLayersTitle),
+          h('div', { key: 'row', style: TOKEN.badgeRow }, layKeys.map(function (k, i) {
+            return h('span', { key: i, style: Object.assign({}, TOKEN.badge, { borderRadius: 8, whiteSpace: 'normal', textAlign: 'left', lineHeight: 1.5, padding: '4px 10px', fontWeight: 500 }) }, t[k] || k);
+          })),
+        ]));
+        return out.length ? h('div', { style: TOKEN.spiralWrap }, out) : null;
+      })();
+
       // main：当前分区视图（只渲染 activeView 的卡）；loading/error 态占位。
       let mainContent;
       if (state.phase === 'loading') {
@@ -2362,11 +2520,13 @@ window.__ModuleLoader__.load({
             guide: c.guideKey ? (t[c.guideKey] || null) : null,
           });
         });
-        // R435：螺旋视图渲双环总览；其余视图渲卡栈；定位句恒置主区顶。
+        // R435/R440：闭环总览渲主地图；螺旋视图渲双环总览；其余视图渲卡栈；定位句恒置主区顶。
         mainContent = h('div', { style: TOKEN.groupBlock },
-          (activeView === 'spiral')
-            ? [taglineNode, spiralNode]
-            : [taglineNode].concat(cardNodes.length ? cardNodes : [h('div', { style: TOKEN.empty }, t.none)]));
+          (activeView === 'loops')
+            ? [taglineNode, loopsNode]
+            : (activeView === 'spiral')
+              ? [taglineNode, spiralNode]
+              : [taglineNode].concat(cardNodes.length ? cardNodes : [h('div', { style: TOKEN.empty }, t.none)]));
       }
       const main = h('main', { style: TOKEN.main }, mainContent);
 
