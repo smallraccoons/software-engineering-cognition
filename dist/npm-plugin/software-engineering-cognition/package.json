@@ -1,7 +1,7 @@
 {
   "name": "@coco_water/dsh-plugin",
-  "version": "0.2.2",
-  "description": "软件工程认知：工程产物闭环审计与多智能体协作纠偏，作为 DeepSeek Harness plugin 暴露 11 个 MCP 工具",
+  "version": "0.3.0",
+  "description": "软件工程认知：工程产物闭环审计与多智能体协作纠偏——11 个对话工具＋认知工作台（侧栏面板）＋运行时技能，作为 DeepSeek Harness plugin",
   "type": "module",
   "license": "Apache-2.0",
   "repository": {
@@ -15,7 +15,10 @@
   "main": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
-    "./bridge": "./src/bridge.js"
+    "./bridge": "./src/bridge.js",
+    "./client": "./client.js",
+    "./locale/*": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "bin": {
     "sec-mcp": "scripts/mcp-bridge-cli.mjs"
@@ -31,7 +34,11 @@
     "README.md",
     "python",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "client.js",
+    "locale",
+    "docs",
+    "icon.svg"
   ],
   "keywords": [
     "deepseek",
@@ -63,6 +70,14 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
     }
   },
   "scripts": {

@@ -9,6 +9,7 @@
 import { fileURLToPath } from 'node:url'
 import { dirname, join, isAbsolute, resolve } from 'node:path'
 import { createRequire } from 'node:module'
+import { readFileSync } from 'node:fs'
 import { McpBridge } from './bridge.js'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -42,6 +43,23 @@ interface PluginContext {
     warn?(msg: string): void
   }
 }
+
+// —— 工作台与知识面最小形状（R425）。只声明实际消费的字段，不依赖 peer 包类型
+// （与上方 PluginContext 同纪律）。webServer 的 WebRoute 形状对照
+// @deepseek-ai/dsh-host-webserver src/index.ts（kind/path/handler/auth）。
+interface WebResponseLike {
+  writeHead(status: number, headers: Record<string, string>): unknown
+  end(chunk?: string): unknown
+}
+interface WebRouteLike {
+  kind: 'exact' | 'prefix'
+  path: string
+  handler: (req: unknown, res: WebResponseLike, peer?: unknown) => void | Promise<void>
+}
+interface WebServerLike { register?(route: WebRouteLike): (() => void) }
+// skills 的运行时注册形状对照 dsh-skill-registry SkillRegistration
+// （name/description/content/source/path/resourceBase/invocation）。
+interface SkillsLike { register?(skill: Record<string, unknown>): (() => void) }
 
 export interface Config {
   python: string
@@ -140,6 +158,172 @@ async function resolveCallRoot(
   return { ...baseArgs, root: cwd }
 }
 
+// 可选服务读取：宿主没有该服务（旧版本/非 web 宿主）时不抛，交由调用方降级。
+function getOptional<T>(ctx: PluginContext, svcName: string): T | undefined {
+  try {
+    if (typeof ctx.get === 'function') return ctx.get(svcName) as T | undefined
+  } catch { /* 可选服务：宿主没有时不抛 */ }
+  return undefined
+}
+
+// 最小 frontmatter 解析（只取 name/description 与正文；不引 YAML 依赖）。
+// 不齐即由调用方 fail-closed（不注册残缺技能）。
+function parseSkillFrontmatter(raw: string): { name?: string; description?: string; body: string } {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(raw)
+  if (!m) return { body: raw }
+  const fields: Record<string, string> = {}
+  for (const line of m[1].split(/\r?\n/)) {
+    const i = line.indexOf(':')
+    if (i > 0) fields[line.slice(0, i).trim()] = line.slice(i + 1).trim()
+  }
+  return { name: fields.name, description: fields.description, body: raw.slice(m[0].length).replace(/^\r?\n/, '') }
+}
+
+// 【R425】schema 规范化：当前 dsh-tools 的 schema 编译器要求 additionalProperties
+// 显式为 true/false；引擎侧可能产出 {}（宽松对象 schema，语义＝放行）。等价转
+// true，避免单字段把整个工具打入降级注册。递归处理 properties/items 嵌套。
+function normalizeAdditionalProperties(node: unknown): unknown {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) return node
+  const out: Record<string, unknown> = { ...(node as Record<string, unknown>) }
+  const ap = out.additionalProperties
+  if (ap && typeof ap === 'object') out.additionalProperties = true
+  else if (!('additionalProperties' in out) && out.type === 'object') {
+    // 开放对象（如 route_task.signals：{type:'object', description}）——标准
+    // JSON Schema 缺省即放行，但 dsh-tools 编译器要求显式；补 true 语义等价。
+    out.additionalProperties = true
+  }
+  if (out.properties && typeof out.properties === 'object' && !Array.isArray(out.properties)) {
+    out.properties = normalizePropertyMap(out.properties)
+  }
+  if (out.items) out.items = normalizeAdditionalProperties(out.items)
+  return out
+}
+
+// 参数映射层（参数名→字段 schema）：逐值规范化（映射的键不是 schema 关键字，
+// 不能按节点处理——现场教训：按节点处理会漏掉全部字段级 additionalProperties）。
+function normalizePropertyMap(map: unknown): unknown {
+  if (!map || typeof map !== 'object' || Array.isArray(map)) return map
+  const out: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(map as Record<string, unknown>)) {
+    out[k] = normalizeAdditionalProperties(v)
+  }
+  return out
+}
+
+// —— 工作台数据端点（R425）：webServer 命名路由，复用同一 McpBridge。
+// 「一个操作，两个调用者」（dsh-doc user-actions）：agent 工具与面板共享同一
+// 工具实现，不另立逻辑。每段独立 try/catch（一段失败不拖垮整板）。
+// root 解析：配置 root > 最近一次工具调用的 root > null（面板如实标注）。
+function registerWorkbenchEndpoint(
+  ctx: PluginContext,
+  bridge: McpBridge,
+  tools: Array<{ name: string; inputSchema?: unknown }>,
+  configuredRoot: string,
+  getLastRoot: () => string | undefined,
+  disposers: Disposer[],
+): string {
+  const webServer = getOptional<WebServerLike>(ctx, 'webServer')
+  if (!webServer || typeof webServer.register !== 'function') {
+    ctx.logger?.info?.('sec-cognition: webServer 服务不可用，工作台数据端点未注册（面板降级为引导）')
+    return 'skipped(no-webServer)'
+  }
+  // 仅当工具 inputSchema 声明 root 参数时才传 root（避免未知参数被工具拒收）。
+  const takesRoot = new Map<string, boolean>()
+  for (const t of tools) {
+    const raw = (t.inputSchema || {}) as Record<string, unknown>
+    const props = (raw.properties || {}) as Record<string, unknown>
+    takesRoot.set(t.name, Object.prototype.hasOwnProperty.call(props, 'root'))
+  }
+  const callSection = async (toolName: string): Promise<Record<string, string>> => {
+    try {
+      const root = configuredRoot || getLastRoot()
+      const args: Record<string, unknown> = {}
+      if (root && takesRoot.get(toolName)) args.root = root
+      const r = await bridge.callTool(toolName, args) as {
+        content?: Array<{ text?: string }>
+        isError?: boolean
+      }
+      const text = r?.content?.map((c) => c.text || '').join('\n') || ''
+      return r?.isError ? { error: (text || 'tool error').slice(0, 400) } : { text: text.slice(0, 6000) }
+    } catch (e) {
+      return { error: String(e).slice(0, 300) }
+    }
+  }
+  try {
+    const dispose = webServer.register({
+      kind: 'exact',
+      path: '/plugins/sec-cognition/status',
+      handler: async (_req, res) => {
+        const root = configuredRoot || getLastRoot() || null
+        let payload: Record<string, unknown>
+        try {
+          const [gate, brief, pending] = await Promise.all([
+            callSection('gate'),
+            callSection('executive_brief'),
+            callSection('rulings_pending'),
+          ])
+          payload = {
+            ok: true,
+            at: new Date().toISOString(),
+            bridgeReady: true,
+            root,
+            tools: tools.map((t) => t.name),
+            sections: { gate, brief, pending },
+          }
+        } catch (e) {
+          payload = { ok: false, error: String(e) }
+        }
+        res.writeHead(200, {
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'no-store',
+        })
+        res.end(JSON.stringify(payload))
+      },
+    })
+    if (typeof dispose === 'function') disposers.push(dispose)
+    ctx.logger?.info?.('sec-cognition: 工作台数据端点已注册（/plugins/sec-cognition/status）')
+    return 'registered'
+  } catch (e) {
+    ctx.logger?.warn?.(`sec-cognition: 工作台端点注册失败（fail-closed）：${String(e)}`)
+    return `register-threw(${String(e).slice(0, 200)})`
+  }
+}
+
+// —— 运行时技能（R425 原任务：skill 可见性落地）：把包内 python/SKILL.md 注册为
+// DSH 运行时技能。普通用户装插件即得可见技能，无需手动落盘 ~/.agents/skills。
+// fail-closed：skills 服务缺失 / SKILL.md 缺失 / frontmatter 不齐 → 告警跳过。
+function registerRuntimeSkill(ctx: PluginContext, disposers: Disposer[]): string {
+  const skills = getOptional<SkillsLike>(ctx, 'skills')
+  if (!skills || typeof skills.register !== 'function') {
+    ctx.logger?.info?.('sec-cognition: skills 服务不可用，运行时技能未注册（知识面退化为对话入口）')
+    return 'skipped(no-skills)'
+  }
+  try {
+    const skillFile = join(PACKAGE_ROOT, 'python', 'SKILL.md')
+    const raw = readFileSync(skillFile, 'utf-8')
+    const fm = parseSkillFrontmatter(raw)
+    if (!fm.name || !fm.description) {
+      ctx.logger?.warn?.('sec-cognition: python/SKILL.md frontmatter 不齐（缺 name/description），技能未注册（fail-closed）')
+      return 'skipped(frontmatter-incomplete)'
+    }
+    const dispose = skills.register({
+      name: fm.name,
+      description: fm.description,
+      content: fm.body,
+      source: 'runtime',
+      path: skillFile,
+      resourceBase: { kind: 'directory', path: join(PACKAGE_ROOT, 'python') },
+      invocation: { modelInvocable: true, userInvocable: true },
+    })
+    if (typeof dispose === 'function') disposers.push(dispose)
+    ctx.logger?.info?.(`sec-cognition: 运行时技能已注册（${fm.name}）`)
+    return `registered(${fm.name})`
+  } catch (e) {
+    ctx.logger?.warn?.(`sec-cognition: 运行时技能注册失败（fail-closed）：${String(e)}`)
+    return `threw(${String(e).slice(0, 200)})`
+  }
+}
+
 export async function apply(ctx: PluginContext, config: Config = Config): Promise<() => void> {
   if (config.enabled === false) {
     ctx.logger?.warn?.('sec-cognition: enabled=false，工具未注册（fail-closed，不冒充就绪）')
@@ -156,6 +340,9 @@ export async function apply(ctx: PluginContext, config: Config = Config): Promis
   if (!script && config.moduleArgs?.length) bridge.args = config.moduleArgs
 
   let disposers: Disposer[] = []
+  // 工作台端点无会话上下文：记住最近一次工具调用的状态根
+  // （面板标注「最近活动工作区」；从未调用过工具且未配置 root 时为 null，如实呈现）。
+  let lastRoot = configuredRoot || undefined
   const boot = async (): Promise<void> => {
     try {
       await bridge.start()
@@ -194,33 +381,57 @@ export async function apply(ctx: PluginContext, config: Config = Config): Promis
             const baseArgs = (args || {}) as Record<string, unknown>
             const withRoot = await resolveCallRoot(
               baseArgs, configuredRoot, ctx, exec as ExecContext | undefined)
+            const usedRoot = (withRoot as Record<string, unknown>).root
+            if (typeof usedRoot === 'string' && usedRoot) lastRoot = usedRoot
             return callToolFn(withRoot)
           }
           let def: ToolDef | undefined
+          // 【R425】逐工具隔离＋三段注册：单个工具的 schema 被宿主拒绝时
+          // 不得中断整个 boot（现场教训：一个畸形 schema 连坐 9 个工具未注册）。
+          // 段1 rc.7 形（参数映射＋output）；段2 旧两参形（rc.6 之前宿主）；
+          // 段3 降级（空参数映射——工具仍可用，引擎侧 python 校验兜底；显式告警）。
+          const outputSpec = {
+            schema: { type: 'string' as const },
+            render: (_a: unknown, v: unknown) => [{ type: 'text', text: String(v ?? '') }],
+          }
           try {
             // rc.7 形：单 options 对象，parameters 是「参数名→字段定义」映射
             // （隐式开放对象根；不是带 type:object 的 JSON Schema 包裹）。
             // 实测 defineTool 传 {type:'object', properties} → JsonSchemaError
             // 「parameters.type must be a value schema object」；必须传 properties 映射。
             const raw = (t.inputSchema || {}) as Record<string, unknown>
-            const props = (raw.properties || {}) as Record<string, unknown>
+            const props = normalizePropertyMap(raw.properties || {}) as Record<string, unknown>
             def = dshTools.defineTool({
               name: t.name,
               description: t.description || '',
               parameters: props,
-              output: {
-                schema: { type: 'string' },
-                render: (_a: unknown, v: unknown) => [{ type: 'text', text: String(v ?? '') }],
-              },
+              output: outputSpec,
               execute: executeTool,
             })
-          } catch {
-            // 旧两参形兜底：defineTool(def, fn)（rc.6 之前 / 旧 defineTool 形态）
-            def = dshTools.defineTool({
-              name: t.name,
-              description: t.description || '',
-              parameters: t.inputSchema || { type: 'object', properties: {} },
-            }, executeTool)
+          } catch (e1) {
+            try {
+              // 旧两参形兜底：defineTool(def, fn)（rc.6 之前 / 旧 defineTool 形态）
+              def = dshTools.defineTool({
+                name: t.name,
+                description: t.description || '',
+                parameters: t.inputSchema || { type: 'object', properties: {} },
+              }, executeTool)
+            } catch {
+              try {
+                // 降级注册：空参数映射（宿主拒绝该工具 schema；工具仍可用，
+                // 引擎侧 python 校验兜底）。显式告警，不静默降级。
+                def = dshTools.defineTool({
+                  name: t.name,
+                  description: t.description || '',
+                  parameters: {},
+                  output: outputSpec,
+                  execute: executeTool,
+                })
+                ctx.logger?.warn?.(`sec-cognition: 工具 ${t.name} 参数 schema 被宿主拒绝，已降级注册（无参数 schema）：${String(e1 instanceof Error ? e1.message : e1).slice(0, 200)}`)
+              } catch (e3) {
+                ctx.logger?.warn?.(`sec-cognition: 工具 ${t.name} 注册失败，跳过（不影响其他工具）：${String(e3)}`)
+              }
+            }
           }
           if (def) disposers.push(ctx.tools?.register(def) ?? (() => {}))
         } else {
@@ -228,6 +439,10 @@ export async function apply(ctx: PluginContext, config: Config = Config): Promis
         }
       }
       ctx.logger?.info?.(`sec-cognition: 已注册 ${disposers.length} 个工具（${tools.map((t) => t.name).join(', ')}）`)
+      // 工作台（R425）：数据端点＋运行时技能——均为可选服务，缺失则告警跳过
+      // （fail-closed，不冒充就绪；与工具注册同纪律）。
+      registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, () => lastRoot, disposers)
+      registerRuntimeSkill(ctx, disposers)
     } catch (e) {
       ctx.logger?.warn?.(`sec-cognition: bridge 启动失败，工具未注册（fail-closed）：${String(e)}`)
     }
