@@ -277,7 +277,7 @@ function registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, getLastRo
                     // transform 先解析全量再压缩（顶层统计＋前 6 条 decision 记录，lesson 截 400 字符），序列化控 6000 内。
                     // insights/insightStats(cg read/insight) 暂缓：cg 不在 bridge 工具注册表（mcp_server.py TOOLS，
                     // tools/call fail-closed 未知工具 -32601）——不硬凑、不造假数据（段缺席 optional 卡自动隐藏）。
-                    const [gate, brief, pending, debts, criteria, jr, harvest, lessons] = await Promise.all([
+                    const [gate, brief, pending, debts, criteria, jr, harvest, lessons, cognitionMap] = await Promise.all([
                         callSection('gate'),
                         callSection('executive_brief'),
                         callSection('rulings_pending'),
@@ -286,6 +286,8 @@ function registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, getLastRo
                         callSection('jr_latest'),
                         callSection('harvest_status'),
                         callSection('practice', { action: 'list' }, transformLessons),
+                        // R436：cognition_map 聚合段（四层投影骨干＋N/M/D/C/R 五类＋分族/时带/承重），回包已控 6000 内，pass-through 不 transform。
+                        callSection('cognition_map'),
                     ]);
                     payload = {
                         ok: true,
@@ -293,7 +295,7 @@ function registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, getLastRo
                         bridgeReady: true,
                         root,
                         tools: tools.map((t) => t.name),
-                        sections: { gate, brief, pending, debts, criteria, jr, harvest, lessons },
+                        sections: { gate, brief, pending, debts, criteria, jr, harvest, lessons, cognitionMap },
                     };
                 }
                 catch (e) {

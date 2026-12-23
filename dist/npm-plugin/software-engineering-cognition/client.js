@@ -117,7 +117,7 @@ window.__ModuleLoader__.load({
         viewCognition: '认知',
         viewGovernance: '治理',
         viewDirection: '方向',
-        viewTaglineSpiral: '问渠——实践与认知的双环，靠回流闭合；源头活水则渠清。',
+        viewTaglineSpiral: '问渠——真闭环七站生长认知，靠回流闭合；果实挂于四层投影骨架。',
         viewTaglinePractice: '螺旋源头——真实任务流入处；验收即认知回流的入口。',
         viewTaglineCognition: '螺旋实质——学到什么：洞见、教训、五类账与收割队列。',
         viewTaglineGovernance: '螺旋压舱石——内环是否健全：门禁、判据、欠账、联审。',
@@ -133,6 +133,46 @@ window.__ModuleLoader__.load({
         insightCards: '洞见',
         lessonCards: '教训',
         insightStatsTitle: '洞见解剖',
+        // R436 真闭环螺旋＋认知骨架与果实（zh/en 对称，键序与 en 一致）。
+        loopTitle: '真闭环 · 认知生长引擎',
+        stageFourStep: '四步闭环',
+        stageFiveClass: '五类生长',
+        stageVerify: '验证',
+        stageSelfAware: '自感知',
+        fourStepDesc: '层归因',
+        backboneTitle: '骨架 · 四层投影',
+        layerMechMap: '语义检索层',
+        layerTopology: '治理拓扑层',
+        layerLattice: '抽象关系层',
+        layerCogGraph: '认知关系层',
+        unitsFamilies: '族',
+        unitsSlots: '槽',
+        unitsNodes: '节点',
+        unitsEdges: '边',
+        ironNote: '别把邻接边当承重——数字是线索，不是承重证明。',
+        reconLanded: '落地率',
+        reconBearing: '承重族',
+        reconConnect: '连通',
+        cogMapTitle: '认知骨架与果实',
+        growthTitle: '五类生长 · N/M/D/C/R',
+        gN: '新增',
+        gM: '归并',
+        gD: '消融',
+        gC: '修正',
+        gR: '失败回流',
+        familyTitle: '分族横档 · 宽∝计数',
+        bearingMark: '承重',
+        landedMark: '落地',
+        timeTitle: '时间带 · 现在/近期/历史',
+        timeNow: '现在 7d',
+        timeRecent: '近期 30d',
+        timeHistory: '历史',
+        roundAxis: '轮次轴',
+        granTitle: '粒度与量纲',
+        granBuckets: '粒度 · 字',
+        dimForm: '形态',
+        dimLocus: '落点',
+        dimLandRate: '落地率',
         // —— R429 IA（L0 动作聚合带）：3 键（zh/en 对称，键序与 en 一致）
         actionBand: '{n} 项待处理',
         allClear: '一切正常 · 无待处理',
@@ -296,7 +336,7 @@ window.__ModuleLoader__.load({
         viewCognition: 'Cognition',
         viewGovernance: 'Governance',
         viewDirection: 'Direction',
-        viewTaglineSpiral: 'The canal — two interlocking rings (practice & cognition), closed by feedback; living water at the source.',
+        viewTaglineSpiral: 'The canal — a true seven-stage loop grows cognition, closed by feedback; fruits hang on the four-layer backbone.',
         viewTaglinePractice: 'Source of the spiral — where real tasks flow in; acceptance is the entry for feedback.',
         viewTaglineCognition: 'Substance of the spiral — what was learned: insights, lessons, five ledgers, harvest.',
         viewTaglineGovernance: 'Ballast of the spiral — is the inner ring sound: gate, criteria, debts, review.',
@@ -312,6 +352,46 @@ window.__ModuleLoader__.load({
         insightCards: 'Insights',
         lessonCards: 'Lessons',
         insightStatsTitle: 'Insight anatomy',
+        // R436 true-loop spiral + cognition skeleton & fruits (zh/en symmetric, key order matches zh)
+        loopTitle: 'True loop · cognition growth engine',
+        stageFourStep: 'Four-step',
+        stageFiveClass: 'Five-class',
+        stageVerify: 'Verify',
+        stageSelfAware: 'Self-aware',
+        fourStepDesc: 'layer attribution',
+        backboneTitle: 'Backbone · four projections',
+        layerMechMap: 'Semantic layer',
+        layerTopology: 'Topology layer',
+        layerLattice: 'Lattice layer',
+        layerCogGraph: 'Cognition-graph layer',
+        unitsFamilies: 'fam',
+        unitsSlots: 'slot',
+        unitsNodes: 'nodes',
+        unitsEdges: 'edges',
+        ironNote: 'Adjacency edges ≠ load-bearing — numbers are clues, not proof.',
+        reconLanded: 'landed',
+        reconBearing: 'bearing fams',
+        reconConnect: 'connectivity',
+        cogMapTitle: 'Cognition skeleton & fruits',
+        growthTitle: 'Five-class growth · N/M/D/C/R',
+        gN: 'new',
+        gM: 'merge',
+        gD: 'ablate',
+        gC: 'correct',
+        gR: 'fail-reflow',
+        familyTitle: 'Families · width ∝ count',
+        bearingMark: 'bearing',
+        landedMark: 'landed',
+        timeTitle: 'Time · now/recent/history',
+        timeNow: 'now 7d',
+        timeRecent: 'recent 30d',
+        timeHistory: 'history',
+        roundAxis: 'round axis',
+        granTitle: 'Granularity & dimensions',
+        granBuckets: 'granularity · chars',
+        dimForm: 'form',
+        dimLocus: 'locus',
+        dimLandRate: 'landed rate',
         // —— R429 IA (L0 action band): 3 keys, zh/en symmetric
         actionBand: '{n} to handle now',
         allClear: 'All clear · nothing needs you now',
@@ -505,6 +585,22 @@ window.__ModuleLoader__.load({
       spiralArrow: { alignSelf: 'center', color: 'var(--dsw-alias-label-tertiary, gray)', fontSize: 14, flexShrink: 0 },
       spiralCanal: { fontSize: 12, lineHeight: 1.6, color: 'var(--dsw-alias-label-secondary, inherit)', background: 'var(--dsw-alias-fill-quaternary, rgba(128,128,128,0.05))', border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.12))', borderRadius: 8, padding: '8px 12px' },
       viewTagline: { fontSize: 12, lineHeight: 1.6, color: 'var(--dsw-alias-label-tertiary, gray)', padding: '0 2px 10px' },
+      // R436 真闭环螺旋＋认知骨架与果实（果实挂骨架）样式。
+      backboneRow: { display: 'flex', gap: 6, flexWrap: 'wrap' },
+      backboneChip: { flex: '1 1 0', minWidth: 96, background: 'var(--dsw-alias-fill-quaternary, rgba(128,128,128,0.05))', borderRadius: 8, padding: '8px 10px' },
+      backboneChipName: { fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)', marginBottom: 3 },
+      backboneChipVal: { fontSize: 13.5, fontWeight: 600, fontVariantNumeric: 'tabular-nums', lineHeight: 1.3 },
+      ironNote: { fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)', marginTop: 8, lineHeight: 1.5 },
+      bandRow: { display: 'flex', alignItems: 'center', gap: 8, padding: '2.5px 0', fontSize: 12 },
+      bandLabel: { flex: '0 0 88px', color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 11.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+      bandTrack: { flex: 1, minWidth: 40, height: 8, background: 'var(--dsw-alias-fill-quaternary, rgba(128,128,128,0.10))', borderRadius: 4, overflow: 'hidden' },
+      bandFill: { display: 'block', height: '100%', borderRadius: 4, background: 'var(--dsw-alias-accent, #0071e3)' },
+      bandCount: { flex: '0 0 auto', fontVariantNumeric: 'tabular-nums', fontWeight: 600, fontSize: 11.5, minWidth: 28, textAlign: 'right' },
+      bandSub: { flex: '0 0 auto', fontVariantNumeric: 'tabular-nums', fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)', minWidth: 30 },
+      badgeRow: { display: 'flex', gap: 6, flexWrap: 'wrap' },
+      badge: { display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 999, fontSize: 11, fontWeight: 600, fontVariantNumeric: 'tabular-nums', background: 'var(--dsw-alias-fill-quaternary, rgba(128,128,128,0.08))' },
+      timeBand: { display: 'flex', height: 10, borderRadius: 5, overflow: 'hidden', margin: '6px 0' },
+      timeLegend: { display: 'flex', gap: 10, fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)', flexWrap: 'wrap' },
       // R435 认知提炼卡体样式（洞见/教训列表＋解剖统计行）。
       itemBlock: { padding: '8px 0', borderTop: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.10))' },
       itemTitle: { fontSize: 12.5, fontWeight: 600, marginBottom: 4 },
@@ -1448,6 +1544,9 @@ window.__ModuleLoader__.load({
         ? sections.lessons.data : null;
       const statsData = (sections.insightStats && sections.insightStats.data && typeof sections.insightStats.data === 'object' && !Array.isArray(sections.insightStats.data))
         ? sections.insightStats.data : null;
+      // R436 认知骨架与果实：cognition_map 聚合段（骨干四层投影＋五类＋分族＋时带＋量纲）；缺席→optional 卡隐藏。
+      const cognitionMapData = (sections.cognitionMap && sections.cognitionMap.data && typeof sections.cognitionMap.data === 'object' && !Array.isArray(sections.cognitionMap.data))
+        ? sections.cognitionMap.data : null;
 
       // L2 卡展开态受控（磁贴点击→展开并定位）。
       const [openMap, setOpenMap] = React.useState({
@@ -1557,6 +1656,8 @@ window.__ModuleLoader__.load({
         { key: 'brief', group: 'direction', title: t.brief, mono: false, guideKey: 'cardGuideBrief' },
         { key: 'pending', group: 'direction', title: t.pending, mono: true, guideKey: 'cardGuidePending' },
         { key: 'tasks', group: 'practice', title: t.tasks, mono: false, guideKey: 'cardGuideTasks' },
+        // R436 认知骨架与果实：认知视图主卡——果实挂四层投影骨架（cognition_map 聚合）。
+        { key: 'cognitionMap', group: 'cognition', title: t.cogMapTitle, mono: false, optional: true },
         { key: 'harvest', group: 'cognition', title: t.harvest, mono: false, optional: true, guideKey: 'cardGuideHarvest' },
         // R435 认知提炼层三卡（optional＝端点供数才现；认知视图＝螺旋实质之家）。
         { key: 'insights', group: 'cognition', title: t.insightCards, mono: false, optional: true },
@@ -1625,6 +1726,130 @@ window.__ModuleLoader__.load({
         });
         return rows.length ? h('div', null, rows) : null;
       };
+      // R436 认知骨架与果实：果实挂骨架——骨干四层投影＋五类＋分族横档＋时带＋粒度量纲。
+      // 灵枢铁律：零图/SVG，卡＋横档＋徽标；量纲分离（计数＝条/比率＝填充/类别＝徽标/时间＝带）；
+      // 数字是线索不是承重证明——缺数显「—」或整段隐藏，不造假、不硬凑。
+      const renderCognitionMapBody = function (cm, t) {
+        if (!cm || typeof cm !== 'object') return null;
+        const bb = cm.backbone || {};
+        const sk = cm.skeleton || {};
+        const fr = cm.fruits || {};
+        const gr = sk.growth_classes || {};
+        const ver = cm.verification || {};
+        const out = [];
+        const isNum = function (x) { return (typeof x === 'number' && isFinite(x)); };
+        const pct = function (x) { return isNum(x) ? (x * 100).toFixed(1) + '%' : '—'; };
+        // ① 骨干·四层投影（果实挂之处）＋承重对账（机制族 成员×边度 双前四分位）。
+        const layerDefs = [
+          { name: t.layerMechMap, d: bb.mechanism_map, aKey: 'families', bKey: 'slots', aUnit: t.unitsFamilies, bUnit: t.unitsSlots },
+          { name: t.layerTopology, d: bb.topology, aKey: 'nodes', bKey: 'edges', aUnit: t.unitsNodes, bUnit: t.unitsEdges },
+          { name: t.layerLattice, d: bb.lattice, aKey: 'nodes', bKey: 'edges', aUnit: t.unitsNodes, bUnit: t.unitsEdges },
+          { name: t.layerCogGraph, d: bb.cognition_graph, aKey: 'nodes', bKey: 'edges', aUnit: t.unitsNodes, bUnit: t.unitsEdges },
+        ];
+        const bearing = Array.isArray(sk.families_bearing) ? sk.families_bearing : [];
+        out.push(h('div', { key: 'bb', style: { marginBottom: 12 } }, [
+          h('div', { key: 'hd', style: TOKEN.label }, t.backboneTitle),
+          h('div', { key: 'row', style: TOKEN.backboneRow }, layerDefs.map(function (L, i) {
+            const d = L.d || {};
+            const a = d[L.aKey], b = d[L.bKey];
+            const val = (L.d == null) ? '—'
+              : ((isNum(a) ? a + ' ' + L.aUnit : '—') + (isNum(b) ? ' / ' + b + ' ' + L.bUnit : ''));
+            return h('div', { key: i, style: TOKEN.backboneChip }, [
+              h('div', { key: 'n', style: TOKEN.backboneChipName }, L.name),
+              h('div', { key: 'v', style: TOKEN.backboneChipVal }, val),
+            ]);
+          })),
+          bearing.length ? h('div', { key: 'brg', style: Object.assign({}, TOKEN.caption, { marginTop: 6 }) },
+            t.reconBearing + ': ' + bearing.map(function (row) {
+              return Array.isArray(row) ? (String(row[0]) + ' ' + row[1] + '/' + row[2]) : String(row);
+            }).join(' · ')) : null,
+          h('div', { key: 'iron', style: TOKEN.ironNote }, t.ironNote),
+        ]));
+        // ② 五类生长（N/M/D/C/R——果实分类学）。
+        const gDefs = [
+          { k: 'N', label: t.gN, color: 'var(--dsw-alias-accent, #0071e3)' },
+          { k: 'M', label: t.gM, color: 'var(--dsw-alias-accent, #0071e3)' },
+          { k: 'D', label: t.gD, color: 'var(--dsw-alias-label-secondary, inherit)' },
+          { k: 'C', label: t.gC, color: 'var(--dsw-alias-accent, #0071e3)' },
+          { k: 'R', label: t.gR, color: 'var(--dsw-alias-negative, #ff453a)' },
+        ];
+        out.push(h('div', { key: 'gr', style: { marginBottom: 12 } }, [
+          h('div', { key: 'hd', style: TOKEN.label }, t.growthTitle),
+          h('div', { key: 'row', style: TOKEN.badgeRow }, gDefs.map(function (g, i) {
+            const v = gr[g.k];
+            return h('span', { key: i, style: Object.assign({}, TOKEN.badge, { color: g.color }) },
+              g.label + ' ' + (isNum(v) ? v : '—'));
+          })),
+        ]));
+        // ③ 分族横档（收割族：宽∝计数＋落地数；机制族承重另列于①，两套分类学不混挂）。
+        const fam = fr.by_family_top || {};
+        const famEntries = Object.keys(fam).filter(function (k) { return isNum(fam[k]); })
+          .map(function (k) { return { name: k, count: fam[k] }; })
+          .sort(function (a, b) { return b.count - a.count; });
+        const maxFam = famEntries.length ? famEntries[0].count : 0;
+        const landedFam = ver.landed_by_family_top || {};
+        if (famEntries.length) {
+          out.push(h('div', { key: 'fam', style: { marginBottom: 12 } },
+            [h('div', { key: 'hd', style: TOKEN.label }, t.familyTitle)].concat(famEntries.map(function (e, i) {
+              const w = maxFam > 0 ? Math.max(2, Math.round((e.count / maxFam) * 100)) : 0;
+              const ld = landedFam[e.name];
+              return h('div', { key: i, style: TOKEN.bandRow }, [
+                h('span', { key: 'l', style: TOKEN.bandLabel, title: e.name }, e.name),
+                h('span', { key: 't', style: TOKEN.bandTrack },
+                  h('span', { key: 'f', style: Object.assign({}, TOKEN.bandFill, { width: w + '%' }) })),
+                h('span', { key: 'c', style: TOKEN.bandCount }, String(e.count)),
+                isNum(ld) ? h('span', { key: 's', style: TOKEN.bandSub }, '↓' + ld) : null,
+              ]);
+            }))));
+        }
+        // ④ 时间带（现在/近期/历史三段＋轮次轴；harvest 无 intake 时间戳，以 at 为代理）。
+        const tm = fr.time || {};
+        const tSegs = [
+          { v: tm.now, label: t.timeNow, color: 'var(--dsw-alias-accent, #0071e3)' },
+          { v: tm.recent, label: t.timeRecent, color: 'var(--dsw-alias-label-secondary, #8e8e93)' },
+          { v: tm.history, label: t.timeHistory, color: 'var(--dsw-alias-fill-tertiary, rgba(128,128,128,0.28))' },
+        ];
+        const tTotal = tSegs.reduce(function (s, x) { return s + (isNum(x.v) ? x.v : 0); }, 0);
+        const tmo = cm.time || {};
+        if (tTotal > 0) {
+          out.push(h('div', { key: 'tm', style: { marginBottom: 12 } }, [
+            h('div', { key: 'hd', style: TOKEN.label }, t.timeTitle),
+            h('div', { key: 'band', style: TOKEN.timeBand }, tSegs.map(function (s, i) {
+              return h('span', { key: i, style: { width: ((isNum(s.v) ? s.v : 0) / tTotal * 100) + '%', background: s.color } });
+            })),
+            h('div', { key: 'lg', style: TOKEN.timeLegend },
+              tSegs.map(function (s, i) {
+                return h('span', { key: i }, s.label + ' ' + (isNum(s.v) ? s.v : '—'));
+              }).concat([h('span', { key: 'px' }, tm.proxy || '')])),
+            (isNum(tmo.rounds) || Array.isArray(tmo.recent_rounds))
+              ? h('div', { key: 'ra', style: Object.assign({}, TOKEN.caption, { marginTop: 4 }) },
+                t.roundAxis + ': ' + (tmo.round_span || '—') + (Array.isArray(tmo.recent_rounds) && tmo.recent_rounds.length ? ' · ' + tmo.recent_rounds.join(' / ') : ''))
+              : null,
+          ]));
+        }
+        // ⑤ 粒度与量纲（粒度桶＋形态＋落点＋落地率）。
+        const buckets = (cm.granularity && cm.granularity.text_len_buckets) || {};
+        out.push(h('div', { key: 'dim' }, [
+          h('div', { key: 'hd', style: TOKEN.label }, t.granTitle),
+          Object.keys(buckets).length ? h('div', { key: 'g', style: TOKEN.statRow }, [
+            h('span', { key: 'k', style: TOKEN.statKey }, t.granBuckets),
+            h('span', { key: 'v', style: TOKEN.statVal }, Object.keys(buckets).map(function (k) { return k + ':' + buckets[k]; }).join(' · ')),
+          ]) : null,
+          (fr.by_form && Object.keys(fr.by_form).length) ? h('div', { key: 'f', style: TOKEN.statRow }, [
+            h('span', { key: 'k', style: TOKEN.statKey }, t.dimForm),
+            h('span', { key: 'v', style: TOKEN.statVal }, Object.keys(fr.by_form).map(function (k) { return k + ' ' + fr.by_form[k]; }).join(' · ')),
+          ]) : null,
+          (fr.by_locus && Object.keys(fr.by_locus).length) ? h('div', { key: 'lo', style: TOKEN.statRow }, [
+            h('span', { key: 'k', style: TOKEN.statKey }, t.dimLocus),
+            h('span', { key: 'v', style: TOKEN.statVal }, Object.keys(fr.by_locus).map(function (k) { return k + ' ' + fr.by_locus[k]; }).join(' · ')),
+          ]) : null,
+          h('div', { key: 'lr', style: TOKEN.statRow }, [
+            h('span', { key: 'k', style: TOKEN.statKey }, t.dimLandRate),
+            h('span', { key: 'v', style: TOKEN.statVal }, pct(ver.landed_rate) + ' (' + (isNum(fr.landed) ? fr.landed : '—') + '/' + (isNum(fr.total) ? fr.total : '—') + ')'),
+          ]),
+        ]));
+        return out.length ? h('div', null, out) : null;
+      };
       const cardBodies = {
         gate: gateReadable ? renderGateBody(gateDataRaw, t) : null,
         brief: briefData ? renderBriefBody(briefData, t) : null,
@@ -1635,6 +1860,7 @@ window.__ModuleLoader__.load({
         insights: renderInsightList(insightsData),
         lessons: renderLessonList(lessonsData),
         insightStats: renderStatsBody(statsData),
+        cognitionMap: cognitionMapData ? renderCognitionMapBody(cognitionMapData, t) : null,
       };
 
       // R432 灵枢外壳：sidebar 索引＋点击切视图＋breadcrumb 头（借灵枢 .shell/.sidebar/.brand/.workspace 骨）。
@@ -1728,17 +1954,20 @@ window.__ModuleLoader__.load({
         return tg ? h('div', { style: TOKEN.viewTagline }, tg) : null;
       })();
 
-      // R435 螺旋总览：环为骨架、数据为血肉——聚合现有段读数，缺数显「—」不造假。
-      // 价值环（外·源头活水）：实践→提炼→方向→回流；治理环（内·压舱石）：判据→门禁→欠账→联审。
+      // R436 螺旋总览＝真闭环：实践→四步→五类→治理→验证→回流→自感知，挂四层投影骨干＋承重对账。
+      // 读数由 cognition_map 聚合——缺数显「—」不造假；邻接边≠承重，数字是线索。
       const spiralNode = (function () {
-        const g = gateDataRaw || {};
-        const tk = tasksData || {};
-        const hv = (sections.harvest && sections.harvest.data) || {};
-        const br = briefData || {};
-        const cr = (sections.criteria && sections.criteria.data) || {};
-        const db = debtsData || {};
-        const jr = (sections.jr && sections.jr.data) || {};
-        const num = function (x) { return (typeof x === 'number') ? String(x) : '—'; };
+        const cm = cognitionMapData || {};
+        const sk = cm.skeleton || {};
+        const fr = cm.fruits || {};
+        const gr = sk.growth_classes || {};
+        const bb = cm.backbone || {};
+        const ver = cm.verification || {};
+        const net = cm.network || {};
+        const src = cm.sources || {};
+        const isNum = function (x) { return (typeof x === 'number' && isFinite(x)); };
+        const num = function (x) { return isNum(x) ? String(x) : '—'; };
+        const pct = function (x) { return isNum(x) ? (x * 100).toFixed(1) + '%' : '—'; };
         const stage = function (label, value, sub) {
           return h('div', { key: label, style: TOKEN.spiralStage }, [
             h('div', { key: 'l', style: TOKEN.spiralStageLabel }, label),
@@ -1749,34 +1978,54 @@ window.__ModuleLoader__.load({
         const arrow = function (k) {
           return h('span', { key: k, 'aria-hidden': true, style: TOKEN.spiralArrow }, '→');
         };
-        const ring = function (title, titleColor, stages) {
-          return h('div', { key: title, style: TOKEN.spiralRing }, [
-            h('div', { key: 'rt', style: Object.assign({}, TOKEN.spiralRingTitle, { color: titleColor }) }, title),
-            h('div', { key: 'rs', style: TOKEN.spiralStages }, stages),
+        const growthTotal = isNum(gr.N) ? (gr.N + (gr.M || 0) + (gr.D || 0) + (gr.C || 0) + (gr.R || 0)) : null;
+        const loopStages = [
+          stage(t.viewPractice, num(fr.total), null),
+          arrow('la1'),
+          stage(t.stageFourStep, t.fourStepDesc, null),
+          arrow('la2'),
+          stage(t.stageFiveClass, num(growthTotal), 'N·M·D·C·R'),
+          arrow('la3'),
+          stage(t.viewGovernance, num(src.criteria), null),
+          arrow('la4'),
+          stage(t.stageVerify, pct(ver.landed_rate), isNum(fr.landed) ? (t.landedMark + ' ' + fr.landed) : null),
+          arrow('la5'),
+          stage(t.spiralFeedback, num(gr.R), t.gR),
+          arrow('la6'),
+          stage(t.stageSelfAware, 'S0–S3', 'ρ'),
+        ];
+        const layerDefs = [
+          { name: t.layerMechMap, d: bb.mechanism_map, aKey: 'families', bKey: 'slots', aUnit: t.unitsFamilies, bUnit: t.unitsSlots },
+          { name: t.layerTopology, d: bb.topology, aKey: 'nodes', bKey: 'edges', aUnit: t.unitsNodes, bUnit: t.unitsEdges },
+          { name: t.layerLattice, d: bb.lattice, aKey: 'nodes', bKey: 'edges', aUnit: t.unitsNodes, bUnit: t.unitsEdges },
+          { name: t.layerCogGraph, d: bb.cognition_graph, aKey: 'nodes', bKey: 'edges', aUnit: t.unitsNodes, bUnit: t.unitsEdges },
+        ];
+        const backboneChips = layerDefs.map(function (L, i) {
+          const d = L.d || {};
+          const a = d[L.aKey], b = d[L.bKey];
+          const val = (L.d == null) ? '—'
+            : ((isNum(a) ? a + ' ' + L.aUnit : '—') + (isNum(b) ? ' / ' + b + ' ' + L.bUnit : ''));
+          return h('div', { key: i, style: TOKEN.backboneChip }, [
+            h('div', { key: 'n', style: TOKEN.backboneChipName }, L.name),
+            h('div', { key: 'v', style: TOKEN.backboneChipVal }, val),
           ]);
-        };
-        const valueRing = ring(t.spiralValueRing, 'var(--dsw-alias-accent, #0071e3)', [
-          stage(t.viewPractice, num(tk.n), (tk.external_acceptance != null) ? (t.tExternalAcceptance + ' ' + tk.external_acceptance) : null),
-          arrow('va1'),
-          stage(t.spiralRefine, num(hv.unplaced != null ? hv.unplaced : hv.total), t.unitEntry),
-          arrow('va2'),
-          stage(t.viewDirection, br.primary_bet ? String(br.primary_bet).slice(0, 16) : '—', null),
-          arrow('va3'),
-          stage(t.spiralFeedback, num(tk.reused_decisions), t.tReused),
-        ]);
-        const govRing = ring(t.spiralGovRing, 'var(--dsw-alias-label-secondary, inherit)', [
-          stage(t.criteria, num(cr.total != null ? cr.total : cr.count), null),
-          arrow('ga1'),
-          stage(t.gate, num(g.n_err) + ' / ' + num(g.n_warn), t.spiralErrWarn),
-          arrow('ga2'),
-          stage(t.debts, num(db.overdue), t.spiralOverdue),
-          arrow('ga3'),
-          stage(t.jr, num(jr.total), null),
-        ]);
+        });
+        const bearing = Array.isArray(sk.families_bearing) ? sk.families_bearing : [];
+        const reconParts = [];
+        if (isNum(ver.landed_rate)) reconParts.push(t.reconLanded + ' ' + pct(ver.landed_rate));
+        if (bearing.length) reconParts.push(t.reconBearing + ' ' + bearing.length);
+        if (isNum(net.components)) reconParts.push(t.reconConnect + ' ' + net.components + ' / ' + (isNum(net.isolated) ? net.isolated : '—'));
         return h('div', { style: TOKEN.spiralWrap }, [
-          valueRing,
-          govRing,
-          h('div', { key: 'canal', style: TOKEN.spiralCanal }, t.spiralCanal),
+          h('div', { key: 'loop', style: TOKEN.spiralRing }, [
+            h('div', { key: 'rt', style: Object.assign({}, TOKEN.spiralRingTitle, { color: 'var(--dsw-alias-accent, #0071e3)' }) }, t.loopTitle),
+            h('div', { key: 'rs', style: TOKEN.spiralStages }, loopStages),
+          ]),
+          h('div', { key: 'bb', style: TOKEN.spiralRing }, [
+            h('div', { key: 'rt', style: TOKEN.spiralRingTitle }, t.backboneTitle),
+            h('div', { key: 'row', style: TOKEN.backboneRow }, backboneChips),
+            h('div', { key: 'iron', style: TOKEN.ironNote }, t.ironNote),
+          ]),
+          h('div', { key: 'recon', style: TOKEN.spiralCanal }, reconParts.length ? reconParts.join(' · ') : '—'),
         ]);
       })();
 
