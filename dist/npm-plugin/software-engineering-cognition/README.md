@@ -12,7 +12,12 @@
 
 **它明确不做的**：不自动替你合并有冲突的判断（判断权留给人）；不把项目真实正文 / 客户数据打包外传；不承诺"自动闭环、自我进化"。
 
-**状态与安装**：以 npm 官方 `@coco_water/dsh-plugin` 的 `dist-tags` 为准，版本与校验值请当场查询，本文件不写死快照数字。当前 `latest` 与 tarball 由官方 registry 提供；DeepSeek Harness 内用 `dsh plugin --profile <档名> add @coco_water/dsh-plugin` 安装，装后调用 `selftest` 确认可调用；完整协议自证是 `python python/scripts/mcp_server.py --selftest`（S1–S10），分发包自证是 `node scripts/selftest.mjs`（C1–C9）。市场可见性以 catalog 实际收录为准，未收录不影响按包名直装。
+**状态与安装**：
+
+- 以 npm 官方 `@coco_water/dsh-plugin` 的 `dist-tags` 为准，版本与校验值请当场查询，本文件不写死快照数字。
+- DeepSeek Harness 内安装：`dsh plugin --profile <档名> add @coco_water/dsh-plugin`，装后调用 `selftest` 确认可调用。
+- 自证：完整协议自证 `python python/scripts/mcp_server.py --selftest`（S1–S10）；分发包自证 `node scripts/selftest.mjs`（C1–C9）。
+- 市场可见性以 catalog 实际收录为准，未收录不影响按包名直装。
 
 ---
 
@@ -22,7 +27,7 @@
 
 ### 它做什么（工具面）
 
-把「软件工程认知」判据体系从"人记得跑脚本"变成"协议保证可调用"。11 个工具（R247/R249 时代 8 个 + R373–R386 新增 executive_brief/route_task/practice）：
+把「软件工程认知」判据体系从"人记得跑脚本"变成"协议保证可调用"。11 个工具：
 
 | 工具 | 作用 | 副作用 |
 |---|---|---|
@@ -35,10 +40,10 @@
 | `jr_latest` | 读最新联合评审三问与收敛判定（无台账时返回 unavailable） | 只读 |
 | `executive_brief` | P5 一屏总情简报：主攻/结果/主约束、在押判断与待校准预测、维护读数 | 只读 |
 | `route_task` | 判域建议模板 v1：仅对显式 signals 做可解释规则查表，不自动抽取、不自动终裁 | 只读 |
-| `practice` | 真实实践闭环 intake/deliver/decide/list（R386）：登记须带来源/请求人/验收标准/owner/due | 写（显式） |
+| `practice` | 真实实践闭环 intake/deliver/decide/list：登记须带来源/请求人/验收标准/owner/due | 写（显式） |
 | `selftest` | 跑 scope_check 反向自证（5 项）；工具名同源由 mcp_server --selftest 的 S6 守 | 只读 |
 
-工具名遵循**唯一口径**：所有宿主逐字同名，server 名不作前缀（吸收灵枢 toolPrefix 事故的教训）。包内 `scripts/selftest.mjs` 的 C5 位守这条。
+工具名遵循**唯一口径**：所有宿主逐字同名，server 名不作前缀。包内 `scripts/selftest.mjs` 的 C5 位守这条。
 
 ### 架构
 
@@ -49,7 +54,7 @@ DSH (cordis)  →  src/index.js   ← ts/index.ts  插件入口（tsc 编译，�
                        └─ scripts/mcp_server.py   11 工具 + S6 工具名口径自证
 ```
 
-- **TS 是官方范式**：DSH 自身 packages 全是 `src/*.ts → lib/*.js`，本插件用 `tsconfig.json`（NodeNext + strict）+ `tsc` 编译，与灵枢一致。类型约束来自 `@types/node`；peerDependencies（cordis / dsh-tools / schemastery）由宿主提供——其中 `@deepseek-ai/schemastery` 是必需 peer：cordis 4.1.0 的 `resolveConfig` 读 `Config["~standard"].validate`，`Config` 必须是 schemastery schema（0.1.8 修复点）。
+- **TS 是官方范式**：DSH 自身 packages 全是 `src/*.ts → lib/*.js`，本插件用 `tsconfig.json`（NodeNext + strict）+ `tsc` 编译。类型约束来自 `@types/node`；peerDependencies（cordis / dsh-tools / schemastery）由宿主提供——其中 `@deepseek-ai/schemastery` 是必需 peer：cordis 4.1.0 的 `resolveConfig` 读 `Config["~standard"].validate`，`Config` 必须是 schemastery schema（0.1.8 修复点）。
 - **单一真源**：`ts/*.ts` 是手写真源，`src/*.js` 是 tsc 派生（禁手改）；`audit_tarball.py` 的 A3 位在解包后用 tsc 重编译比对哈希，手改 JS 判红。
 - **物理基底**是 Python 脚本，不是 TS 重写的判据——判据体系只有一个真源，TS 侧只做注册与进程生命周期。
 - `python/` 由 `build_plugin.py` 复用本仓 `pack.py` 的引擎清单与脱敏投影构建，零重造文件清单。
@@ -78,14 +83,14 @@ python audit_tarball.py <tgz>    # 解包审计：文件齐 / 私存零泄漏 / 
 
 ### 诚实边界
 
-- **分层可见面**：机制本体随包分发（文件数以 `python/.engine-manifest.json` 为准，含登记判据与 16 份被暖层指针消费的 cold 知识正文）；项目历史正文（旧轮全文、历史副本、客户数据）属状态根，不进包。冷知识按“暖层是否真引用”裁定归属，不按目录名一刀切——R248 前曾把 17 条暖层指针打成悬空，已由发布态 K5 判据守住。
-- **私存零泄漏**：引擎子目录继承 pack.py 脱敏（alias 表、迁移映射不进包）；`build_plugin.py --check` 既核本地哈希，也核与当前源包载荷一致（R249 起），旧版只核自洽、放过过期副本。
+- **分层可见面**：机制本体随包分发（文件数以 `python/.engine-manifest.json` 为准，含登记判据与 16 份被暖层指针消费的 cold 知识正文）；项目历史正文（旧轮全文、历史副本、客户数据）属状态根，不进包。冷知识按“暖层是否真引用”裁定归属，不按目录名一刀切——发布态 K5 判据守住悬空指针。
+- **私存零泄漏**：引擎子目录继承 pack.py 脱敏（alias 表、迁移映射不进包）；`build_plugin.py --check` 既核本地哈希，也核与当前源包载荷一致。
 - **多宿主由安装器守，不由文档声明守**：`install_hosts.py --apply/--verify` 对三宿主逐字节对账并核包络干净；`host_sync.py` 的跨宿主语义映射仍属观测面，不宣称自动同步。发布版 `INSTALLED` 不可自检——这是声明的边界，不是已验证能力。
 - **多用户共享是设计，非能力**：署名 / 仲裁 / 回溯 / 脱敏四条件在单机各有载体，跨用户协议层（贡献者身份、判据订阅合并、冲突仲裁流程）尚未建立。
 - **AΩ 机制开关**：`mechanism_enabled=false` 时不产生自主候选，S3 跨源判据为 false；是否授权启用属人裁定，包内不自置 true。
 - **仓库挂账按四态处置**：全量门禁处置后 0 ERR / 0 WARN；逐条状态（obs / waived / debt / closed）与证据锚点见 `archive/.warn-disposition.json`。仍有在期 human-judgment 项保持 debt，不以改标签冒充闭环。
 
-### 关于「认知 harness」的说明（R224 裁定 B）
+### 关于「认知 harness」的说明
 
 我们把重复的判定规则固化成可执行夹具（skill / 判据脚本），让**同类检查过程**在不同主体间可复现、判据可共享——这是我们对「认知 harness」的实际含义。四点成立边界须与这项能力一并阅读：
 
@@ -96,4 +101,4 @@ python audit_tarball.py <tgz>    # 解包审计：文件齐 / 私存零泄漏 / 
 
 上述能力边界属我们的**归纳（本域适配级）**，不是普适定理；下列是磁盘可复核的事实，不是能力宣称：`host_sync.py --verify-hosts`、`host_sync --selftest`、`cognition_protocol.py --selftest` 等命令存在且可复跑。多宿主一致性与多用户共享的现状见上方「诚实边界」——按该节原样为准，本节不抬高其结论。
 
-Apache-2.0 · 承袭 `software-engineering-cognition` 认知底座契约 E1–E5。
+Apache-2.0。
