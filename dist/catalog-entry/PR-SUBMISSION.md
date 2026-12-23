@@ -64,7 +64,7 @@ npm ci && node scripts/generate-readme.mjs   # 非 0 退出即打印问题
 
 ## 诚实边界
 
-- **已提交并合并（R423 纠正，原记"尚未提交"）**：PR #22388「Add software-engineering-cognition (dev)」由 smallraccoons 提交、**2026-12-11 merged**（GitHub 实测 state=closed、merged=true、merged_at=2026-12-11T16:24:36Z），条目已在上游 catalog `data/plugins/`（抓取型，经 `repository` 字段自动富化）。R217/R219 备战时的两项障碍（fork 不存在、未满 24h）均已消除。
+- **已提交并合并**：PR #22388「Add software-engineering-cognition (dev)」由 smallraccoons 提交、**2026-12-11 merged**（state=closed、merged=true、merged_at=2026-12-11T16:24:36Z），条目已在上游 catalog `data/plugins/`（抓取型，经 `repository` 字段自动富化）。
 - 真装实测已完成（R218）：`dsh --version = 0.2.2-rc.5`；隔离 profile `r217-isolated` 的 `dsh plugin add @coco_water/dsh-plugin@0.1.7` → EXIT=0，装后 selftest 6/6 PASS。desktop profile 被 Electron 独占管理，CLI 拒绝写入（设计保护，非缺陷）。
 - 上游 main 基线：`260bdb73fde1`（2026-12-10T22:51:12Z），PR base 应对此。
 - 上架不等于质量审查；catalog 只做最小门禁与描述核对。
