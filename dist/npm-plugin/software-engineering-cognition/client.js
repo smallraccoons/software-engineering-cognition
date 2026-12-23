@@ -1825,8 +1825,10 @@ window.__ModuleLoader__.load({
       }
       const main = h('main', { style: TOKEN.main }, mainContent);
 
+      // R436 滚动修复：宿主容器若为 auto 高度，height:100% 链塌陷→主区被内容撑开无内滚动。
+      // 改 100vh 给确定高度，主区（flex:1 minHeight:0 overflowY:auto）得以内滚动、侧栏恒固定。
       const rootStyle = {
-        height: '100%', boxSizing: 'border-box',
+        height: '100vh', boxSizing: 'border-box',
         color: 'var(--dsw-alias-label-primary, inherit)',
         fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif",
       };
