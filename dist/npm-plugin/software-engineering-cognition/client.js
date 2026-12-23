@@ -111,6 +111,28 @@ window.__ModuleLoader__.load({
         // R432 灵枢外壳：brand 副题＋sidebar nav caption（zh/en 对称，键序与 en 一致）。
         brandSub: '认知工作台',
         navCaption: '工作空间',
+        // R435 闭环重组：五视图标签＋策展定位句＋螺旋总览文案（zh/en 对称，键序与 en 一致）。
+        viewSpiral: '螺旋',
+        viewPractice: '实践',
+        viewCognition: '认知',
+        viewGovernance: '治理',
+        viewDirection: '方向',
+        viewTaglineSpiral: '问渠——实践与认知的双环，靠回流闭合；源头活水则渠清。',
+        viewTaglinePractice: '螺旋源头——真实任务流入处；验收即认知回流的入口。',
+        viewTaglineCognition: '螺旋实质——学到什么：洞见、教训、五类账与收割队列。',
+        viewTaglineGovernance: '螺旋压舱石——内环是否健全：门禁、判据、欠账、联审。',
+        viewTaglineDirection: '螺旋方向盘——外环舵：主攻、主约束、待裁定、预测。',
+        spiralValueRing: '价值环 · 源头活水',
+        spiralGovRing: '治理环 · 压舱石',
+        spiralRefine: '提炼',
+        spiralFeedback: '回流',
+        spiralErrWarn: '错/警',
+        spiralOverdue: '逾期',
+        spiralCanal: '外环未闭合——真实实践薄，源头活水不足；内环活跃——门禁健全。闭合靠回流，不靠自觉。',
+        // R435 认知提炼层卡题（zh/en 对称，键序与 en 一致）。
+        insightCards: '洞见',
+        lessonCards: '教训',
+        insightStatsTitle: '洞见解剖',
         // —— R429 IA（L0 动作聚合带）：3 键（zh/en 对称，键序与 en 一致）
         actionBand: '{n} 项待处理',
         allClear: '一切正常 · 无待处理',
@@ -268,6 +290,28 @@ window.__ModuleLoader__.load({
         // R432 Lingshu shell: brand sub + sidebar nav caption (zh/en symmetric)
         brandSub: 'Cognitive Workspace',
         navCaption: 'Workspace',
+        // R435 loop reorg: five view labels + curated taglines + spiral copy (zh/en symmetric)
+        viewSpiral: 'Spiral',
+        viewPractice: 'Practice',
+        viewCognition: 'Cognition',
+        viewGovernance: 'Governance',
+        viewDirection: 'Direction',
+        viewTaglineSpiral: 'The canal — two interlocking rings (practice & cognition), closed by feedback; living water at the source.',
+        viewTaglinePractice: 'Source of the spiral — where real tasks flow in; acceptance is the entry for feedback.',
+        viewTaglineCognition: 'Substance of the spiral — what was learned: insights, lessons, five ledgers, harvest.',
+        viewTaglineGovernance: 'Ballast of the spiral — is the inner ring sound: gate, criteria, debts, review.',
+        viewTaglineDirection: 'Steering of the spiral — outer rudder: main bet, constraint, rulings, predictions.',
+        spiralValueRing: 'Value ring · living water',
+        spiralGovRing: 'Governance ring · ballast',
+        spiralRefine: 'Refine',
+        spiralFeedback: 'Feedback',
+        spiralErrWarn: 'err/warn',
+        spiralOverdue: 'overdue',
+        spiralCanal: 'Outer ring not closed — real practice is thin, the living water is short; inner ring active — gate sound. Closes by feedback, not by will.',
+        // R435 cognition refinement card titles (zh/en symmetric)
+        insightCards: 'Insights',
+        lessonCards: 'Lessons',
+        insightStatsTitle: 'Insight anatomy',
         // —— R429 IA (L0 action band): 3 keys, zh/en symmetric
         actionBand: '{n} to handle now',
         allClear: 'All clear · nothing needs you now',
@@ -346,8 +390,17 @@ window.__ModuleLoader__.load({
       { key: 'practice', labelKey: 'guideGroupPractice' },
       { key: 'meta', labelKey: 'guideGroupMeta' },
     ];
-    // R429 L1：面板体组序（注意力序）——与 guide 卡（工具声明序）词表同、序不同（规格 §4.2）。
-    const PANEL_GROUP_ORDER = ['direction', 'queue', 'health', 'ledger', 'practice', 'meta'];
+    // R435 闭环重组：侧栏＝认知的自我闭环（螺旋双环），类别即环本身——从闭环推导，不盲从举例。
+    // 闭环骨架锚定已验证认知（实践—认知螺旋 · 内环治理＋外环价值 · 回流闭合）。每视图一句策展定位（显式骨架）。
+    // iconKey→SC_ICON_SVG；labelKey/taglineKey→I18N。工具面（TOOL_GROUPS/TOOL_META）与此解耦，原样不动。
+    const PANEL_VIEWS = [
+      { key: 'spiral', labelKey: 'viewSpiral', taglineKey: 'viewTaglineSpiral', iconKey: 'spiral' },
+      { key: 'practice', labelKey: 'viewPractice', taglineKey: 'viewTaglinePractice', iconKey: 'practice' },
+      { key: 'cognition', labelKey: 'viewCognition', taglineKey: 'viewTaglineCognition', iconKey: 'cognition' },
+      { key: 'governance', labelKey: 'viewGovernance', taglineKey: 'viewTaglineGovernance', iconKey: 'governance' },
+      { key: 'direction', labelKey: 'viewDirection', taglineKey: 'viewTaglineDirection', iconKey: 'direction' },
+    ];
+    const PANEL_GROUP_ORDER = PANEL_VIEWS.map(function (v) { return v.key; });
     // 数组序＝_tools() 声明序；组内渲染按组过滤后保持数组序。
     const TOOL_META = [
       { name: 'gate', group: 'health', introKey: 'guideIntroGate', useKey: 'guideUseGate' },
@@ -428,6 +481,11 @@ window.__ModuleLoader__.load({
       meta: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
     };
 
+    // R435 闭环五视图新增图标（螺旋＝循环箭头、认知＝灯泡、治理＝盾）；实践/方向沿用。旧图标留而不删（无引用，无害）。
+    SC_ICON_SVG.spiral = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
+    SC_ICON_SVG.cognition = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>';
+    SC_ICON_SVG.governance = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+
     const TOKEN = {
       card: {
         background: 'var(--dsw-alias-card-fill, transparent)',
@@ -435,6 +493,26 @@ window.__ModuleLoader__.load({
         borderRadius: 12,
         padding: '14px 16px',
       },
+      // R435 螺旋总览＋视图定位句样式。
+      spiralWrap: { display: 'flex', flexDirection: 'column', gap: 12 },
+      spiralRing: { background: 'var(--dsw-alias-card-fill, transparent)', border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.16))', borderRadius: 12, padding: '12px 14px' },
+      spiralRingTitle: { fontSize: 12, fontWeight: 600, marginBottom: 8 },
+      spiralStages: { display: 'flex', alignItems: 'stretch', gap: 6, flexWrap: 'wrap' },
+      spiralStage: { flex: '1 1 0', minWidth: 84, background: 'var(--dsw-alias-fill-quaternary, rgba(128,128,128,0.05))', borderRadius: 8, padding: '8px 10px' },
+      spiralStageLabel: { fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)', marginBottom: 3 },
+      spiralStageValue: { fontSize: 16, fontWeight: 600, fontVariantNumeric: 'tabular-nums', lineHeight: 1.2 },
+      spiralStageSub: { fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)', marginTop: 2 },
+      spiralArrow: { alignSelf: 'center', color: 'var(--dsw-alias-label-tertiary, gray)', fontSize: 14, flexShrink: 0 },
+      spiralCanal: { fontSize: 12, lineHeight: 1.6, color: 'var(--dsw-alias-label-secondary, inherit)', background: 'var(--dsw-alias-fill-quaternary, rgba(128,128,128,0.05))', border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.12))', borderRadius: 8, padding: '8px 12px' },
+      viewTagline: { fontSize: 12, lineHeight: 1.6, color: 'var(--dsw-alias-label-tertiary, gray)', padding: '0 2px 10px' },
+      // R435 认知提炼卡体样式（洞见/教训列表＋解剖统计行）。
+      itemBlock: { padding: '8px 0', borderTop: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.10))' },
+      itemTitle: { fontSize: 12.5, fontWeight: 600, marginBottom: 4 },
+      itemMeta: { fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)', marginTop: 4 },
+      statRow: { display: 'flex', justifyContent: 'space-between', gap: 8, padding: '3px 0', fontSize: 12 },
+      statKey: { color: 'var(--dsw-alias-label-secondary, inherit)' },
+      statVal: { fontVariantNumeric: 'tabular-nums', fontWeight: 600 },
+      statSug: { fontSize: 11.5, color: 'var(--dsw-alias-label-secondary, inherit)', marginTop: 4, lineHeight: 1.5 },
       label: {
         fontSize: 12,
         color: 'var(--dsw-alias-label-tertiary, gray)',
@@ -1363,6 +1441,13 @@ window.__ModuleLoader__.load({
       const tasksSec = sections.tasks;
       const tasksData = (tasksSec && tasksSec.data && typeof tasksSec.data === 'object' && !Array.isArray(tasksSec.data))
         ? tasksSec.data : null;
+      // R435 认知提炼层三段（端点供数；缺席→optional 卡整卡隐藏，骨架不塌）。
+      const insightsData = (sections.insights && sections.insights.data && typeof sections.insights.data === 'object' && !Array.isArray(sections.insights.data))
+        ? sections.insights.data : null;
+      const lessonsData = (sections.lessons && sections.lessons.data && typeof sections.lessons.data === 'object' && !Array.isArray(sections.lessons.data))
+        ? sections.lessons.data : null;
+      const statsData = (sections.insightStats && sections.insightStats.data && typeof sections.insightStats.data === 'object' && !Array.isArray(sections.insightStats.data))
+        ? sections.insightStats.data : null;
 
       // L2 卡展开态受控（磁贴点击→展开并定位）。
       const [openMap, setOpenMap] = React.useState({
@@ -1465,19 +1550,22 @@ window.__ModuleLoader__.load({
               : { text: t.badgeOk, color: 'var(--dsw-alias-state-success-primary, #2da44e)' })));
 
       // 分区注册表（唯一的结构性重构：数组驱动卡片栈——新卡＝数组加项，DOM 形态不变）。
-      // R429 L1：组序＝注意力优先级（方向→队列→健康→台账→实践→元；规格 r429-panel-ia-spec §4.2 论证）；
-      // 词表复用 TOOL_GROUPS（§4.1）；group 字段驱动组循环渲染。健康不置顶的理由：「坏消息先见」
-      // 已由 L0 带动（err>0 带在最上方、chip 直达 gate），gate 置顶＝同一信号三处重复曝光。
-      // optional＝端点供数才出现（VOI）；空组整组隐藏（§4.4）。
+      // R435 闭环重组：group＝五闭环视图（螺旋为总览无卡）。卡按「属哪环」重映射：
+      // 方向＝方向盘（主攻＋待裁定）、实践＝源头、认知＝提炼实质（收割中间产物）、治理＝压舱石（门禁/判据/欠账/联审）。
+      // optional＝端点供数才出现（VOI）；空组整组隐藏。focusCard 读 group 切视图，磁贴/chip 导航自动跟随。
       const registry = [
         { key: 'brief', group: 'direction', title: t.brief, mono: false, guideKey: 'cardGuideBrief' },
-        { key: 'pending', group: 'queue', title: t.pending, mono: true, guideKey: 'cardGuidePending' },
-        { key: 'gate', group: 'health', title: t.gate, mono: true, guideKey: 'cardGuideGate' },
-        { key: 'debts', group: 'ledger', title: t.debts, mono: false, guideKey: 'cardGuideDebts' },
-        { key: 'criteria', group: 'ledger', title: t.criteria, mono: false, optional: true, guideKey: 'cardGuideCriteria' },
+        { key: 'pending', group: 'direction', title: t.pending, mono: true, guideKey: 'cardGuidePending' },
         { key: 'tasks', group: 'practice', title: t.tasks, mono: false, guideKey: 'cardGuideTasks' },
-        { key: 'jr', group: 'meta', title: t.jr, mono: false, optional: true, guideKey: 'cardGuideJr' },
-        { key: 'harvest', group: 'queue', title: t.harvest, mono: false, optional: true, guideKey: 'cardGuideHarvest' },
+        { key: 'harvest', group: 'cognition', title: t.harvest, mono: false, optional: true, guideKey: 'cardGuideHarvest' },
+        // R435 认知提炼层三卡（optional＝端点供数才现；认知视图＝螺旋实质之家）。
+        { key: 'insights', group: 'cognition', title: t.insightCards, mono: false, optional: true },
+        { key: 'lessons', group: 'cognition', title: t.lessonCards, mono: false, optional: true },
+        { key: 'insightStats', group: 'cognition', title: t.insightStatsTitle, mono: false, optional: true },
+        { key: 'gate', group: 'governance', title: t.gate, mono: true, guideKey: 'cardGuideGate' },
+        { key: 'debts', group: 'governance', title: t.debts, mono: false, guideKey: 'cardGuideDebts' },
+        { key: 'criteria', group: 'governance', title: t.criteria, mono: false, optional: true, guideKey: 'cardGuideCriteria' },
+        { key: 'jr', group: 'governance', title: t.jr, mono: false, optional: true, guideKey: 'cardGuideJr' },
       ];
       const debtLabels = {
         total: t.kTotal, by_class: t.dByClass, today: t.todayLabel,
@@ -1489,6 +1577,54 @@ window.__ModuleLoader__.load({
         external_acceptance: t.tExternalAcceptance, assistant_acceptance: t.tAssistantAcceptance,
         reused_decisions: t.tReused, items: t.tItems,
       };
+      // R435 认知提炼卡体渲染器（防御式：无数据/空列表→null，卡自动隐藏）。
+      const renderInsightList = function (data) {
+        if (!data || !Array.isArray(data.items) || !data.items.length) return null;
+        return h('div', null, data.items.map(function (it, i) {
+          const meta = [it.layer, Array.isArray(it.tags) ? it.tags.slice(0, 3).join('·') : '',
+            it.verification_state, it.created_at ? String(it.created_at).slice(0, 10) : ''].filter(Boolean).join(' · ');
+          return h('div', { key: it.id || i, style: TOKEN.itemBlock }, [
+            h('div', { key: 'c', style: TOKEN.pre }, String(it.content == null ? '' : it.content).slice(0, 600)),
+            meta ? h('div', { key: 'm', style: TOKEN.itemMeta }, meta) : null,
+          ]);
+        }));
+      };
+      const renderLessonList = function (data) {
+        if (!data || !Array.isArray(data.items) || !data.items.length) return null;
+        return h('div', null, data.items.map(function (it, i) {
+          const refs = Array.isArray(it.reuse_refs) ? it.reuse_refs.length : 0;
+          const meta = [it.cognition_ref, refs ? 'reuse×' + refs : '', it.outcome,
+            it.at ? String(it.at).slice(0, 10) : ''].filter(Boolean).join(' · ');
+          return h('div', { key: it.id || i, style: TOKEN.itemBlock }, [
+            h('div', { key: 'ti', style: TOKEN.itemTitle }, String(it.title || it.id || '')),
+            h('div', { key: 'l', style: TOKEN.pre }, String(it.lesson == null ? '' : it.lesson).slice(0, 400)),
+            meta ? h('div', { key: 'm', style: TOKEN.itemMeta }, meta) : null,
+          ]);
+        }));
+      };
+      const renderStatsBody = function (data) {
+        if (!data || typeof data !== 'object') return null;
+        const rows = [];
+        const push = function (label, value) {
+          if (value == null) return;
+          rows.push(h('div', { key: label, style: TOKEN.statRow }, [
+            h('span', { key: 'k', style: TOKEN.statKey }, String(label)),
+            h('span', { key: 'v', style: TOKEN.statVal }, String(value)),
+          ]));
+        };
+        push(t.kTotal, data.total);
+        if (data.layers && typeof data.layers === 'object') {
+          Object.keys(data.layers).slice(0, 5).forEach(function (k) { push(k, data.layers[k]); });
+        }
+        push('7d', data.recent7d);
+        push('growth 7d', data.growth7d);
+        const sug = Array.isArray(data.suggestions) ? data.suggestions : [];
+        sug.slice(0, 3).forEach(function (s, i) {
+          const txt = (typeof s === 'string') ? s : ((s && (s.text || s.title || s.action)) || '');
+          if (txt) rows.push(h('div', { key: 'sug' + i, style: TOKEN.statSug }, '· ' + String(txt).slice(0, 120)));
+        });
+        return rows.length ? h('div', null, rows) : null;
+      };
       const cardBodies = {
         gate: gateReadable ? renderGateBody(gateDataRaw, t) : null,
         brief: briefData ? renderBriefBody(briefData, t) : null,
@@ -1496,6 +1632,9 @@ window.__ModuleLoader__.load({
           ? renderObjectBody(pendingData, t, pendingLabels, ['ok'], null, { pending: PENDING_META }) : null,
         debts: debtsData ? renderObjectBody(debtsData, t, debtLabels, ['ok'], { entries: 8 }, { entries: DEBTS_META }) : null,
         tasks: tasksData ? renderObjectBody(tasksData, t, taskLabels, ['ok'], { items: 10 }, { items: TASKS_META }) : null,
+        insights: renderInsightList(insightsData),
+        lessons: renderLessonList(lessonsData),
+        insightStats: renderStatsBody(statsData),
       };
 
       // R432 灵枢外壳：sidebar 索引＋点击切视图＋breadcrumb 头（借灵枢 .shell/.sidebar/.brand/.workspace 骨）。
@@ -1510,10 +1649,14 @@ window.__ModuleLoader__.load({
           }, focusCard)
         : null;
 
-      // 分区白话标签（复用既有 labelKey，nav/breadcrumb 同源）。
+      // 分区白话标签＋策展定位句（R435：改读 PANEL_VIEWS，与工具面 TOOL_GROUPS 解耦）。
       const sectionLabel = function (gk) {
-        const g = TOOL_GROUPS.filter(function (x) { return x.key === gk; })[0];
-        return g ? (t[g.labelKey] || gk) : gk;
+        const v = PANEL_VIEWS.filter(function (x) { return x.key === gk; })[0];
+        return v ? (t[v.labelKey] || gk) : gk;
+      };
+      const sectionTagline = function (gk) {
+        const v = PANEL_VIEWS.filter(function (x) { return x.key === gk; })[0];
+        return (v && v.taglineKey) ? (t[v.taglineKey] || '') : '';
       };
 
       // sidebar：brand＋nav-caption＋分区索引（点击切视图）＋底部数据时间（新鲜度证据）。
@@ -1525,7 +1668,8 @@ window.__ModuleLoader__.load({
             h('small', { style: TOKEN.brandSub }, t.brandSub))),
         h('div', { style: TOKEN.navCaption }, t.navCaption),
         h('nav', { 'aria-label': t.navLabel, style: TOKEN.nav },
-          PANEL_GROUP_ORDER.map(function (gk) {
+          PANEL_VIEWS.map(function (v) {
+            const gk = v.key;
             const active = activeView === gk;
             return h('button', {
               key: gk,
@@ -1538,7 +1682,7 @@ window.__ModuleLoader__.load({
               h('span', {
                 key: 'ic', 'aria-hidden': true,
                 style: { display: 'flex', alignItems: 'center', flexShrink: 0 },
-                dangerouslySetInnerHTML: { __html: SC_ICON_SVG[gk] || '' },
+                dangerouslySetInnerHTML: { __html: SC_ICON_SVG[v.iconKey] || '' },
               }),
               h('span', { key: 'lb' }, sectionLabel(gk)),
             ]);
@@ -1578,6 +1722,64 @@ window.__ModuleLoader__.load({
         ? h('div', { style: TOKEN.strip }, bandNode, metricsRow, nowRow)
         : null;
 
+      // R435 视图定位句（策展·显式骨架）：每视图一句，置于主区顶。
+      const taglineNode = (function () {
+        const tg = sectionTagline(activeView);
+        return tg ? h('div', { style: TOKEN.viewTagline }, tg) : null;
+      })();
+
+      // R435 螺旋总览：环为骨架、数据为血肉——聚合现有段读数，缺数显「—」不造假。
+      // 价值环（外·源头活水）：实践→提炼→方向→回流；治理环（内·压舱石）：判据→门禁→欠账→联审。
+      const spiralNode = (function () {
+        const g = gateDataRaw || {};
+        const tk = tasksData || {};
+        const hv = (sections.harvest && sections.harvest.data) || {};
+        const br = briefData || {};
+        const cr = (sections.criteria && sections.criteria.data) || {};
+        const db = debtsData || {};
+        const jr = (sections.jr && sections.jr.data) || {};
+        const num = function (x) { return (typeof x === 'number') ? String(x) : '—'; };
+        const stage = function (label, value, sub) {
+          return h('div', { key: label, style: TOKEN.spiralStage }, [
+            h('div', { key: 'l', style: TOKEN.spiralStageLabel }, label),
+            h('div', { key: 'v', style: TOKEN.spiralStageValue }, value),
+            sub ? h('div', { key: 's', style: TOKEN.spiralStageSub }, sub) : null,
+          ]);
+        };
+        const arrow = function (k) {
+          return h('span', { key: k, 'aria-hidden': true, style: TOKEN.spiralArrow }, '→');
+        };
+        const ring = function (title, titleColor, stages) {
+          return h('div', { key: title, style: TOKEN.spiralRing }, [
+            h('div', { key: 'rt', style: Object.assign({}, TOKEN.spiralRingTitle, { color: titleColor }) }, title),
+            h('div', { key: 'rs', style: TOKEN.spiralStages }, stages),
+          ]);
+        };
+        const valueRing = ring(t.spiralValueRing, 'var(--dsw-alias-accent, #0071e3)', [
+          stage(t.viewPractice, num(tk.n), (tk.external_acceptance != null) ? (t.tExternalAcceptance + ' ' + tk.external_acceptance) : null),
+          arrow('va1'),
+          stage(t.spiralRefine, num(hv.unplaced != null ? hv.unplaced : hv.total), t.unitEntry),
+          arrow('va2'),
+          stage(t.viewDirection, br.primary_bet ? String(br.primary_bet).slice(0, 16) : '—', null),
+          arrow('va3'),
+          stage(t.spiralFeedback, num(tk.reused_decisions), t.tReused),
+        ]);
+        const govRing = ring(t.spiralGovRing, 'var(--dsw-alias-label-secondary, inherit)', [
+          stage(t.criteria, num(cr.total != null ? cr.total : cr.count), null),
+          arrow('ga1'),
+          stage(t.gate, num(g.n_err) + ' / ' + num(g.n_warn), t.spiralErrWarn),
+          arrow('ga2'),
+          stage(t.debts, num(db.overdue), t.spiralOverdue),
+          arrow('ga3'),
+          stage(t.jr, num(jr.total), null),
+        ]);
+        return h('div', { style: TOKEN.spiralWrap }, [
+          valueRing,
+          govRing,
+          h('div', { key: 'canal', style: TOKEN.spiralCanal }, t.spiralCanal),
+        ]);
+      })();
+
       // main：当前分区视图（只渲染 activeView 的卡）；loading/error 态占位。
       let mainContent;
       if (state.phase === 'loading') {
@@ -1593,31 +1795,33 @@ window.__ModuleLoader__.load({
         const cards = registry.filter(function (c) {
           return c.group === activeView && !(c.optional && sections[c.key] == null);
         });
-        mainContent = cards.length
-          ? h('div', { style: TOKEN.groupBlock },
-              cards.map(function (c) {
-                const sec = sections[c.key];
-                const badge = (c.key === 'gate')
-                  ? gateBadge
-                  : ((c.key === 'debts' && debtsOverdue != null && debtsOverdue > 0)
-                    ? { text: t.badgeOverdue, color: 'var(--dsw-alias-state-warn-primary, #bf8700)' }
-                    : null);
-                return h(SectionCard, {
-                  key: c.key,
-                  t: t,
-                  title: c.title,
-                  section: sec || {},
-                  mono: !!c.mono,
-                  badge: badge,
-                  domId: 'sec-cog-card-' + c.key,
-                  open: !!openMap[c.key],
-                  onToggle: function () { toggleCard(c.key); },
-                  missing: (sec == null),
-                  body: (cardBodies[c.key] != null) ? cardBodies[c.key] : null,
-                  guide: c.guideKey ? (t[c.guideKey] || null) : null,
-                });
-              }))
-          : h('div', { style: TOKEN.empty }, t.none);
+        const cardNodes = cards.map(function (c) {
+          const sec = sections[c.key];
+          const badge = (c.key === 'gate')
+            ? gateBadge
+            : ((c.key === 'debts' && debtsOverdue != null && debtsOverdue > 0)
+              ? { text: t.badgeOverdue, color: 'var(--dsw-alias-state-warn-primary, #bf8700)' }
+              : null);
+          return h(SectionCard, {
+            key: c.key,
+            t: t,
+            title: c.title,
+            section: sec || {},
+            mono: !!c.mono,
+            badge: badge,
+            domId: 'sec-cog-card-' + c.key,
+            open: !!openMap[c.key],
+            onToggle: function () { toggleCard(c.key); },
+            missing: (sec == null),
+            body: (cardBodies[c.key] != null) ? cardBodies[c.key] : null,
+            guide: c.guideKey ? (t[c.guideKey] || null) : null,
+          });
+        });
+        // R435：螺旋视图渲双环总览；其余视图渲卡栈；定位句恒置主区顶。
+        mainContent = h('div', { style: TOKEN.groupBlock },
+          (activeView === 'spiral')
+            ? [taglineNode, spiralNode]
+            : [taglineNode].concat(cardNodes.length ? cardNodes : [h('div', { style: TOKEN.empty }, t.none)]));
       }
       const main = h('main', { style: TOKEN.main }, mainContent);
 
