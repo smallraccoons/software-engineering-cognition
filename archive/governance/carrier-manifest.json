@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "R410",
- "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。",
+ "version": "R443",
+ "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。R443 元骨架 SOP 化：机制/模式/范式三层（骨架对账律/对账三角/借骨不借结论）入护照为版本化模式，各绑定真实消费载体（见各 desc），防死骨架。",
  "patterns": [
   {
    "id": "lifecycle-v1",
@@ -36,6 +36,21 @@
   {
    "id": "negative-evidence-law-v1",
    "desc": "否定性断言须证据面枚举：单探针失败≠全称否定；≥2独立探针面+逐面evidence+真目标阳性探针+凭证掩码；承载=CPF probe面（R410，复发史R200/R249/R250/R268→R369→R410）",
+   "version": "v1"
+  },
+  {
+   "id": "skeleton-reconciliation-v1",
+   "desc": "骨架对账律（元骨架 M-278/M-279）：改动须锚定既定骨架并受其真对账；只声明而不被对账环（gate/selftest）消费＝死骨架＝等于无骨架；自指适用于认知插件自身修正（锚定本质契约 E1–E5）；消费载体＝essence_contract --audit＋cognitive_preflight（声明→真对账→判别力回测）",
+   "version": "v1"
+  },
+  {
+   "id": "reconciliation-triangle-v1",
+   "desc": "对账三角（元骨架模式层）：跨域同构的『期望声明→实际比较→偏差纠正』；同构实例＝控制论 say_do/规格漂移/DbC 前后置条件/PDCA 之 Check/outline-first/脚手架泄漏；识别法＝同构映射；消费载体＝say_do_alignment.py",
+   "version": "v1"
+  },
+  {
+   "id": "borrow-bone-paradigm-v1",
+   "desc": "借骨不借结论（元骨架范式层）：直接给结论＝无骨架＝漂移风险；给骨架＝对账环可消费；世界知识以骨架形态而非结论形态注入对账环；消费载体＝absorption_audit/deep_absorption 吸收流水线",
    "version": "v1"
   }
  ],

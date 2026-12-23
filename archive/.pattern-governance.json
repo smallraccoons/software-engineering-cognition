@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-23 15:35:05",
- "version": "R410",
- "src_hash": "aedee10c52a31dc1",
+ "at": "2026-12-23 22:56:39",
+ "version": "R443",
+ "src_hash": "1e3220ebcd7cd612",
  "patterns": [
   "lifecycle-v1",
   "night-watchman",
@@ -11,7 +11,10 @@
   "fitness-functions",
   "review-cadence-v1",
   "remediation-registry-v1",
-  "negative-evidence-law-v1"
+  "negative-evidence-law-v1",
+  "skeleton-reconciliation-v1",
+  "reconciliation-triangle-v1",
+  "borrow-bone-paradigm-v1"
  ],
  "summary": {
   "carriers": 6,
@@ -25,7 +28,7 @@
   "adoption_avg_substantive": 3.83,
   "substantive_reviews_total": 26,
   "auto_reviews_total": null,
-  "patterns": 7
+  "patterns": 10
  },
  "evaluation": {
   "breadth": "有 gate row/声明覆盖的载体占比",
@@ -41,8 +44,8 @@
    "gate_row": "RL/REF-USE",
    "owner": "assistant",
    "night_watchman": true,
-   "objects": 99,
-   "registered": 99,
+   "objects": 100,
+   "registered": 100,
    "review_due": 0,
    "cases": "promote=2,retire=5,access=1",
    "evidence": {
