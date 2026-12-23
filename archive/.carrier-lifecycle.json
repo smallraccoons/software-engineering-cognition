@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-23 15:21:39",
+ "at": "2026-12-23 15:35:05",
  "round": "R425",
- "src_hash": "6d2fe075a7ac7612",
+ "src_hash": "95c314c34a37391d",
  "who": "R393 lifecycle跨载体推广（criteria+docket第二/第三载体）；references由ref_lifecycle管",
  "bad_lines": [],
  "objects": [
@@ -16981,17 +16981,15 @@
    "id": "D-257",
    "registered": true,
    "owner": "assistant",
-   "review_at": "R395",
-   "last_reviewed": "",
-   "verdict": "",
-   "last_reviewer": "",
-   "review_due": true
+   "review_at": "R407",
+   "last_reviewed": "R425",
+   "verdict": "keep",
+   "last_reviewer": "auto:class-rule",
+   "review_due": false
   }
  ],
  "unregistered": [],
- "review_due": [
-  "growth:D-257"
- ],
+ "review_due": [],
  "summary": {
   "total": 1415,
   "by_carrier": {
@@ -17002,7 +17000,7 @@
   },
   "registered": 1415,
   "unregistered": 0,
-  "review_due": 1,
+  "review_due": 0,
   "registered_carriers": [
    "criteria",
    "docket",
@@ -17010,7 +17008,7 @@
    "mechanism"
   ],
   "substantive_reviews": 1,
-  "auto_reviews": 1411,
+  "auto_reviews": 1412,
   "not_migrated": []
  },
  "coverage": {

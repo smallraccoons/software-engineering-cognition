@@ -396,13 +396,11 @@
   }
  ],
  "attention": {
-  "n_gaps": 8,
+  "n_gaps": 7,
   "by_mode": {
-   "守": 1,
    "炼": 7
   },
   "by_bucket": {
-   "maintenance": 1,
    "support": 7
   },
   "wip": {
@@ -428,15 +426,6 @@
    "note": "R379：断=待决定案卷 + 已决/已复盘但复看到期仍未复盘者（防止已决僵尸漏算）；探=在制探索；support=在制支撑/维护项（若方向设了上限）；支持桶在制超限同样触发WIP超限。工作项计数不是工时"
   },
   "queue": [
-   {
-    "mode": "守",
-    "bucket": "maintenance",
-    "priority": "p0",
-    "owner": "assistant",
-    "due": "2027-03-31",
-    "title": "白名单动作待执行或产物陈旧：carrier_lifecycle_refresh",
-    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
-   },
    {
     "mode": "炼",
     "bucket": "support",
@@ -677,7 +666,7 @@
  "telemetry_hash": "ced810b31c3ba54b",
  "schema": 1,
  "role": "derived",
- "generated_at": "2026-12-23T07:25:40+00:00",
- "src_hash": "211ca619e06d870f",
+ "generated_at": "2026-12-23T07:35:21+00:00",
+ "src_hash": "fbfbe4dba8d202a6",
  "note": "总情简报是方向/案卷/成长队列的只读投影，不是新真相源；不用于替代证据或确定性门禁。"
 }

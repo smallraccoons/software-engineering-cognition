@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-23 15:23:30",
+ "at": "2026-12-23 15:35:05",
  "version": "R410",
- "src_hash": "0e1fb46546528e4e",
+ "src_hash": "aedee10c52a31dc1",
  "patterns": [
   "lifecycle-v1",
   "night-watchman",
@@ -143,8 +143,8 @@
    "night_watchman": false,
    "objects": 1239,
    "registered": 1239,
-   "review_due": 1,
-   "cases": "reviewed=1236",
+   "review_due": 0,
+   "cases": "reviewed=1237",
    "evidence": {
     "registered": true,
     "gate": true,

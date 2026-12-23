@@ -23914,7 +23914,7 @@
       "dst": "crit:check_cognitive_preflight",
       "type": "GUARDED_BY",
       "source": "archive/governance/contradictions.md",
-      "note": "矛盾 X18 落点守卫载具对账（modbase:cognitive_preflight.py,mod:scripts/cognitive_preflight.py）→ 判据 check_cognitive_preflight"
+      "note": "矛盾 X18 落点守卫载具对账（mod:scripts/cognitive_preflight.py,modbase:cognitive_preflight.py）→ 判据 check_cognitive_preflight"
     },
     {
       "src": "contr:X18",
@@ -24068,7 +24068,7 @@
       "dst": "crit:check_abstraction_lattice",
       "type": "GUARDED_BY",
       "source": "archive/governance/contradictions.md",
-      "note": "矛盾 X27 落点守卫载具对账（modbase:abstraction_lattice.py,mod:abstraction_lattice.py）→ 判据 check_abstraction_lattice"
+      "note": "矛盾 X27 落点守卫载具对账（mod:abstraction_lattice.py,modbase:abstraction_lattice.py）→ 判据 check_abstraction_lattice"
     },
     {
       "src": "contr:X27",

@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "role": "derived",
- "captured_at": "2026-12-23T07:17:41+00:00",
+ "captured_at": "2026-12-23T07:35:18+00:00",
  "session": {
   "id": "session-c94f87b4-1700-40c6-ade6-b058724bf351",
   "file": "session.v4.jsonl.zstd",
-  "events_scanned": 10361,
-  "last_seq": 10359
+  "events_scanned": 10693,
+  "last_seq": 10691
  },
  "unit": "assistant_user_turn（一轮=R；轮内多项不精确分摊）",
  "turns": [
@@ -718,17 +718,65 @@
    "turn": 45,
    "start_seq": 9831,
    "started_at": "2026-12-23T14:49:58+08:00",
-   "last_event_seq": 10359,
-   "status": "in_progress",
-   "end_reason": "",
-   "wall_ms": 1640111,
-   "wall_seconds": 1640.1,
-   "assistant_messages": 66,
-   "input_tokens_uncached": 8383304,
-   "output_tokens": 145773,
+   "last_event_seq": 10561,
+   "status": "completed",
+   "end_reason": "completed",
+   "wall_ms": 2356232,
+   "wall_seconds": 2356.2,
+   "assistant_messages": 79,
+   "input_tokens_uncached": 9806742,
+   "output_tokens": 167387,
    "cache_read_tokens": 0,
    "cache_write_tokens": 0,
-   "total_observed_tokens": 8529077
+   "total_observed_tokens": 9974129
+  },
+  {
+   "turn": 46,
+   "start_seq": 10562,
+   "started_at": "2026-12-23T15:29:33+08:00",
+   "last_event_seq": 10590,
+   "status": "completed",
+   "end_reason": "completed",
+   "wall_ms": 25664,
+   "wall_seconds": 25.7,
+   "assistant_messages": 3,
+   "input_tokens_uncached": 388001,
+   "output_tokens": 2725,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 390726
+  },
+  {
+   "turn": 47,
+   "start_seq": 10591,
+   "started_at": "2026-12-23T15:31:49+08:00",
+   "last_event_seq": 10615,
+   "status": "completed",
+   "end_reason": "completed",
+   "wall_ms": 26070,
+   "wall_seconds": 26.1,
+   "assistant_messages": 3,
+   "input_tokens_uncached": 415433,
+   "output_tokens": 4371,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 419804
+  },
+  {
+   "turn": 48,
+   "start_seq": 10616,
+   "started_at": "2026-12-23T15:33:37+08:00",
+   "last_event_seq": 10691,
+   "status": "in_progress",
+   "end_reason": "",
+   "wall_ms": 83617,
+   "wall_seconds": 83.6,
+   "assistant_messages": 8,
+   "input_tokens_uncached": 1265809,
+   "output_tokens": 9786,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 1275595
   }
  ],
  "round_costs": {
@@ -1118,5 +1166,5 @@
  "roi_status": "closed_not_estimable_no_benefit_data",
  "roi_decision": "R376收束：不把单标量ROI/权重比例作为本horizon持续欠项；保留真实成本分项，待有结果收益证据且可归因时重开（direction.closed_questions Q-ROI/Q-PERITEM）。",
  "boundary": "真实usage/墙钟只读快照，不是货币成本；cache_read是重复上下文读取，不能直接等同有效思考；禁止用token量冒充价值。",
- "src_hash": "9bae2e3b33922fea"
+ "src_hash": "e7e5f7a5e6627dc3"
 }
