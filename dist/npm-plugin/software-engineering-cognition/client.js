@@ -188,6 +188,35 @@ window.__ModuleLoader__.load({
         samplesTitle: '果实实感 · 提炼与生长',
         samplesFruitsLabel: '提炼 · 落地果实',
         samplesGrowthLabel: '生长 · 近期台账',
+        // R439 全面呈现：关系网络/骨架深层/果实状态/源与时间跨度（zh/en 对称，键序与 en 一致）。
+        netTitle: '关系网络 · 节点与边',
+        netKindsLabel: '节点种类 · 宽∝计数',
+        netEdgesLabel: '边类型 · 宽∝计数',
+        netConnectLabel: '连通性',
+        netComponents: '连通分量',
+        netIsolated: '孤立节点',
+        netKeyNodesLabel: '关键节点 · 枢纽',
+        skelTitle: '骨架深层 · 层次与承重',
+        skelLayersLabel: '四层骨架',
+        skelCellsLabel: '顶格 · 判据角色',
+        skelMechRoleLabel: '机制角色',
+        roleInfra: '基础设施',
+        roleMember: '机制族成员',
+        skelMethodsLabel: '方法',
+        skelFamiliesLabel: '机制族',
+        statusTitle: '果实状态 · 分布',
+        statusBaseline: '基线',
+        statusLanded: '落地',
+        statusOpen: '开放',
+        statusRetired: '退役',
+        statusWaived: '豁免',
+        srcTitle: '源与时间跨度',
+        srcHarvest: '收割果实',
+        srcTopology: '治理拓扑',
+        srcGraph: '认知图',
+        srcCriteria: '判据',
+        timeRounds: '轮次',
+        timeLandedRange: '落地时间跨度',
         // —— R429 IA（L0 动作聚合带）：3 键（zh/en 对称，键序与 en 一致）
         actionBand: '{n} 项待处理',
         allClear: '一切正常 · 无待处理',
@@ -422,6 +451,35 @@ window.__ModuleLoader__.load({
         samplesTitle: 'Fruit samples · distilled & grown',
         samplesFruitsLabel: 'Distilled · landed fruits',
         samplesGrowthLabel: 'Grown · recent ledger',
+        // R439 comprehensive presentation: network/skeleton-deep/fruit-status/sources-time (zh/en symmetric, key order matches zh)
+        netTitle: 'Relational network · nodes & edges',
+        netKindsLabel: 'Node kinds · width ∝ count',
+        netEdgesLabel: 'Edge types · width ∝ count',
+        netConnectLabel: 'Connectivity',
+        netComponents: 'components',
+        netIsolated: 'isolated',
+        netKeyNodesLabel: 'Key nodes · hubs',
+        skelTitle: 'Skeleton deep structure',
+        skelLayersLabel: 'Four layers',
+        skelCellsLabel: 'Top cells · criterion roles',
+        skelMechRoleLabel: 'Mechanism roles',
+        roleInfra: 'infra',
+        roleMember: 'member',
+        skelMethodsLabel: 'methods',
+        skelFamiliesLabel: 'families',
+        statusTitle: 'Fruit status · distribution',
+        statusBaseline: 'baseline',
+        statusLanded: 'landed',
+        statusOpen: 'open',
+        statusRetired: 'retired',
+        statusWaived: 'waived',
+        srcTitle: 'Sources & time span',
+        srcHarvest: 'harvest',
+        srcTopology: 'topology',
+        srcGraph: 'graph',
+        srcCriteria: 'criteria',
+        timeRounds: 'rounds',
+        timeLandedRange: 'landed range',
         // —— R429 IA (L0 action band): 3 keys, zh/en symmetric
         actionBand: '{n} to handle now',
         allClear: 'All clear · nothing needs you now',
@@ -564,10 +622,11 @@ window.__ModuleLoader__.load({
     // 故 navbtn 底色、card/tile 阴影移交本表，内联只留布局与静态属性。类名前缀 sc- 防泄漏到宿主。
     const SC_CSS = [
       '.sc-root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}',
-      '.sc-root ::-webkit-scrollbar{width:8px;height:8px}',
-      '.sc-root ::-webkit-scrollbar-thumb{background:rgba(120,120,128,.30);border-radius:8px}',
-      '.sc-root ::-webkit-scrollbar-thumb:hover{background:rgba(120,120,128,.48)}',
-      '.sc-root ::-webkit-scrollbar-track{background:transparent}',
+      '.sc-root ::-webkit-scrollbar{width:11px;height:11px}',
+      '.sc-root ::-webkit-scrollbar-thumb{background:rgba(120,120,128,.50);border-radius:8px;border:2px solid transparent;background-clip:padding-box;min-height:28px}',
+      '.sc-root ::-webkit-scrollbar-thumb:hover{background:rgba(120,120,128,.66);background-clip:padding-box}',
+      '.sc-root ::-webkit-scrollbar-thumb:active{background:rgba(120,120,128,.80);background-clip:padding-box}',
+      '.sc-root ::-webkit-scrollbar-track{background:rgba(120,120,128,.10);border-radius:8px}',
       '.sc-navbtn{background:transparent;color:var(--dsw-alias-label-secondary,inherit);transition:background .16s ease,color .16s ease}',
       '.sc-navbtn.sc-on{background:var(--dsw-alias-accent-subtle,rgba(0,113,227,.12));color:var(--dsw-alias-accent,#0071e3);font-weight:600}',
       '.sc-navbtn.sc-on:hover{background:var(--dsw-alias-accent-subtle,rgba(0,113,227,.12))}',
@@ -1772,6 +1831,15 @@ window.__ModuleLoader__.load({
         const out = [];
         const isNum = function (x) { return (typeof x === 'number' && isFinite(x)); };
         const pct = function (x) { return isNum(x) ? (x * 100).toFixed(1) + '%' : '—'; };
+        // R439 横档助手（零图纪律：标签＋轨道＋填充＋计数，宽∝计数，缺数显「—」）。
+        const bar = function (key, name, count, max, color) {
+          const w = (isNum(count) && isNum(max) && max > 0) ? Math.max(2, Math.round((count / max) * 100)) : 0;
+          return h('div', { key: key, style: TOKEN.bandRow }, [
+            h('span', { key: 'l', style: TOKEN.bandLabel, title: name }, name),
+            h('span', { key: 't', style: TOKEN.bandTrack }, h('span', { key: 'f', style: Object.assign({}, TOKEN.bandFill, { width: w + '%', background: color || 'var(--dsw-alias-accent, #0071e3)' }) })),
+            h('span', { key: 'c', style: TOKEN.bandCount }, isNum(count) ? String(count) : '—'),
+          ]);
+        };
         // ① 骨干·四层投影（果实挂之处）＋承重对账（机制族 成员×边度 双前四分位）。
         const layerDefs = [
           { name: t.layerMechMap, d: bb.mechanism_map, aKey: 'families', bKey: 'slots', aUnit: t.unitsFamilies, bUnit: t.unitsSlots },
@@ -1815,12 +1883,19 @@ window.__ModuleLoader__.load({
           })),
         ]));
         // ③ 分族横档（收割族：宽∝计数＋落地数；机制族承重另列于①，两套分类学不混挂）。
-        const fam = fr.by_family_top || {};
-        const famEntries = Object.keys(fam).filter(function (k) { return isNum(fam[k]); })
-          .map(function (k) { return { name: k, count: fam[k] }; })
+        // R439 ③ 修复：by_family_top 实为 [[名,数],…] 二元组列表（此前按 dict 解析致横档全空）。兼容两形状。
+        const famRaw = fr.by_family_top;
+        const famPairs = Array.isArray(famRaw) ? famRaw
+          : (famRaw && typeof famRaw === 'object' ? Object.keys(famRaw).map(function (k) { return [k, famRaw[k]]; }) : []);
+        const famEntries = famPairs
+          .filter(function (row) { return Array.isArray(row) && isNum(row[1]); })
+          .map(function (row) { return { name: String(row[0]), count: row[1] }; })
           .sort(function (a, b) { return b.count - a.count; });
         const maxFam = famEntries.length ? famEntries[0].count : 0;
-        const landedFam = ver.landed_by_family_top || {};
+        const landedRaw = ver.landed_by_family_top;
+        const landedFam = {};
+        if (Array.isArray(landedRaw)) landedRaw.forEach(function (row) { if (Array.isArray(row) && row[0] != null) landedFam[String(row[0])] = row[1]; });
+        else if (landedRaw && typeof landedRaw === 'object') Object.keys(landedRaw).forEach(function (k) { landedFam[k] = landedRaw[k]; });
         if (famEntries.length) {
           out.push(h('div', { key: 'fam', style: { marginBottom: 12 } },
             [h('div', { key: 'hd', style: TOKEN.label }, t.familyTitle)].concat(famEntries.map(function (e, i) {
@@ -1965,6 +2040,109 @@ window.__ModuleLoader__.load({
             }
           }
           out.push(h('div', { key: 'ab', style: { marginTop: 12 } }, kids7));
+        }
+        // ⑧ 关系网络（network：节点种类/边类型横档＋连通性＋关键节点；数据驱动，缺数显「—」）。
+        const nw = cm.network || {};
+        const nwKinds = Array.isArray(nw.kinds_top) ? nw.kinds_top.filter(function (r) { return Array.isArray(r) && isNum(r[1]); }) : [];
+        const nwEdges = Array.isArray(nw.edge_types_top) ? nw.edge_types_top.filter(function (r) { return Array.isArray(r) && isNum(r[1]); }) : [];
+        const nwKey = Array.isArray(nw.key_nodes) ? nw.key_nodes.filter(function (r) { return Array.isArray(r) && r[0] != null; }) : [];
+        if (nwKinds.length || nwEdges.length || nwKey.length || isNum(nw.components) || isNum(nw.isolated)) {
+          const nk = [h('div', { key: 'hd', style: TOKEN.label }, t.netTitle)];
+          if (nwKinds.length) {
+            nk.push(h('div', { key: 'kl', style: Object.assign({}, TOKEN.caption, { margin: '4px 0 2px' }) }, t.netKindsLabel));
+            const kindMax = Math.max.apply(null, nwKinds.map(function (r) { return r[1]; }));
+            nwKinds.forEach(function (r) { nk.push(bar('nk' + String(r[0]), String(r[0]), r[1], kindMax, 'var(--dsw-alias-accent, #0071e3)')); });
+          }
+          if (nwEdges.length) {
+            nk.push(h('div', { key: 'el', style: Object.assign({}, TOKEN.caption, { margin: '4px 0 2px' }) }, t.netEdgesLabel));
+            const edgeMax = Math.max.apply(null, nwEdges.map(function (r) { return r[1]; }));
+            nwEdges.forEach(function (r) { nk.push(bar('ne' + String(r[0]), String(r[0]), r[1], edgeMax, 'var(--dsw-alias-state-info-primary, #0969da)')); });
+          }
+          nk.push(h('div', { key: 'cn', style: Object.assign({}, TOKEN.caption, { marginTop: 4 }) },
+            t.netConnectLabel + ': ' + (isNum(nw.components) ? String(nw.components) : '—') + ' ' + t.netComponents + ' · ' + (isNum(nw.isolated) ? String(nw.isolated) : '—') + ' ' + t.netIsolated));
+          if (nwKey.length) {
+            nk.push(h('div', { key: 'knl', style: Object.assign({}, TOKEN.caption, { margin: '6px 0 2px' }) }, t.netKeyNodesLabel));
+            nwKey.forEach(function (r, i) {
+              const desc = String(r[1] == null ? '' : r[1]);
+              nk.push(h('div', { key: 'kn' + i, style: TOKEN.statRow }, [
+                h('span', { key: 'k', style: TOKEN.statKey }, String(r[0])),
+                h('span', { key: 'v', style: Object.assign({}, TOKEN.statVal, { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }), title: desc }, desc.length > 72 ? desc.slice(0, 72) + '…' : desc),
+              ]));
+            });
+          }
+          out.push(h('div', { key: 'nw', style: { marginTop: 12 } }, nk));
+        }
+        // ⑨ 骨架深层（skeleton：四层骨架＋顶格＋机制角色＋族/方法数；键数据驱动，Object 遍历勿硬编码）。
+        const skLay = (sk.layers && typeof sk.layers === 'object') ? sk.layers : {};
+        const skLayKeys = Object.keys(skLay).filter(function (k) { return skLay[k] != null; });
+        const skCell = Array.isArray(sk.cells_top) ? sk.cells_top.filter(function (r) { return Array.isArray(r) && isNum(r[1]); }) : [];
+        const skMr = (sk.mech_role && typeof sk.mech_role === 'object') ? sk.mech_role : {};
+        const skMrKeys = Object.keys(skMr).filter(function (k) { return isNum(skMr[k]); });
+        if (skLayKeys.length || skCell.length || skMrKeys.length || isNum(sk.families) || isNum(sk.methods)) {
+          const skd = [h('div', { key: 'hd', style: TOKEN.label }, t.skelTitle)];
+          if (skLayKeys.length) {
+            skd.push(h('div', { key: 'ly', style: TOKEN.badgeRow }, skLayKeys.map(function (lk) {
+              return h('span', { key: lk, style: TOKEN.badge, title: String(skLay[lk]) }, String(skLay[lk]));
+            })));
+          }
+          if (skCell.length) {
+            skd.push(h('div', { key: 'cl', style: Object.assign({}, TOKEN.caption, { margin: '4px 0 2px' }) }, t.skelCellsLabel));
+            const cellMax = Math.max.apply(null, skCell.map(function (r) { return r[1]; }));
+            skCell.forEach(function (r) { skd.push(bar('sc' + String(r[0]), String(r[0]), r[1], cellMax, 'var(--dsw-alias-state-success-primary, #2da44e)')); });
+          }
+          if (skMrKeys.length) {
+            const mrLabel = { infra: t.roleInfra, member: t.roleMember };
+            skd.push(h('div', { key: 'mr', style: TOKEN.statRow }, [
+              h('span', { key: 'k', style: TOKEN.statKey }, t.skelMechRoleLabel),
+              h('span', { key: 'v', style: TOKEN.statVal }, skMrKeys.map(function (k) { return (mrLabel[k] || String(k)) + ' ' + skMr[k]; }).join(' · ')),
+            ]));
+          }
+          if (isNum(sk.families) || isNum(sk.methods)) {
+            skd.push(h('div', { key: 'fm', style: TOKEN.statRow }, [
+              h('span', { key: 'k', style: TOKEN.statKey }, t.skelFamiliesLabel + ' / ' + t.skelMethodsLabel),
+              h('span', { key: 'v', style: TOKEN.statVal }, (isNum(sk.families) ? sk.families : '—') + ' / ' + (isNum(sk.methods) ? sk.methods : '—')),
+            ]));
+          }
+          out.push(h('div', { key: 'skd', style: { marginTop: 12 } }, skd));
+        }
+        // ⑩ 果实状态（fruits.by_status：分布；键数据驱动，标签映射回退原键）。
+        const stMap = (fr.by_status && typeof fr.by_status === 'object') ? fr.by_status : {};
+        const stKeys = Object.keys(stMap).filter(function (k) { return isNum(stMap[k]); });
+        if (stKeys.length) {
+          const stLabel = { baseline: t.statusBaseline, landed: t.statusLanded, open: t.statusOpen, retired: t.statusRetired, waived: t.statusWaived };
+          const stColor = {
+            baseline: 'var(--dsw-alias-label-secondary, inherit)',
+            landed: 'var(--dsw-alias-state-success-primary, #2da44e)',
+            open: 'var(--dsw-alias-accent, #0071e3)',
+            retired: 'var(--dsw-alias-label-tertiary, inherit)',
+            waived: 'var(--dsw-alias-warning-primary, #bf8700)',
+          };
+          stKeys.sort(function (a, b) { return stMap[b] - stMap[a]; });
+          const stMaxV = stMap[stKeys[0]];
+          const stk = [h('div', { key: 'hd', style: TOKEN.label }, t.statusTitle)];
+          stKeys.forEach(function (k) { stk.push(bar('st' + k, stLabel[k] || String(k), stMap[k], stMaxV, stColor[k] || 'var(--dsw-alias-accent, #0071e3)')); });
+          out.push(h('div', { key: 'stk', style: { marginTop: 12 } }, stk));
+        }
+        // ⑪ 源与时间跨度（sources 溯源＋time 轮数/landed_at 跨度；topology/graph 可为 null）。
+        const srcD = (cm.sources && typeof cm.sources === 'object') ? cm.sources : {};
+        const srcTime = cm.time || {};
+        const tlD = (srcTime.landed_at && typeof srcTime.landed_at === 'object') ? srcTime.landed_at : {};
+        const srcRows = [];
+        if (isNum(srcD.harvest)) srcRows.push([t.srcHarvest, String(srcD.harvest)]);
+        if (srcD.topology && typeof srcD.topology === 'object') srcRows.push([t.srcTopology, (isNum(srcD.topology.nodes) ? srcD.topology.nodes : '—') + ' / ' + (isNum(srcD.topology.edges) ? srcD.topology.edges : '—')]);
+        if (srcD.graph && typeof srcD.graph === 'object') srcRows.push([t.srcGraph, (isNum(srcD.graph.nodes) ? srcD.graph.nodes : '—') + ' / ' + (isNum(srcD.graph.edges) ? srcD.graph.edges : '—')]);
+        if (isNum(srcD.criteria)) srcRows.push([t.srcCriteria, String(srcD.criteria)]);
+        if (isNum(srcTime.rounds)) srcRows.push([t.timeRounds, String(srcTime.rounds)]);
+        if (tlD.min != null || tlD.max != null) srcRows.push([t.timeLandedRange, (tlD.min != null ? String(tlD.min) : '—') + ' → ' + (tlD.max != null ? String(tlD.max) : '—')]);
+        if (srcRows.length) {
+          const srk = [h('div', { key: 'hd', style: TOKEN.label }, t.srcTitle)];
+          srcRows.forEach(function (row, i) {
+            srk.push(h('div', { key: 'sr' + i, style: TOKEN.statRow }, [
+              h('span', { key: 'k', style: TOKEN.statKey }, row[0]),
+              h('span', { key: 'v', style: TOKEN.statVal }, row[1]),
+            ]));
+          });
+          out.push(h('div', { key: 'srk', style: { marginTop: 12 } }, srk));
         }
         return out.length ? h('div', null, out) : null;
       };
