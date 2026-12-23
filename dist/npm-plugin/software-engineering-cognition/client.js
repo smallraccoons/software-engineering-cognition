@@ -145,6 +145,17 @@ window.__ModuleLoader__.load({
         layerTopology: '治理拓扑层',
         layerLattice: '抽象关系层',
         layerCogGraph: '认知关系层',
+        absTitle: '提炼深度 · 观察层次',
+        absFruit: '实例果实',
+        absCognition: '认知条目',
+        absCriterion: '判据',
+        absFamily: '机制族',
+        absMother: '母规则',
+        absMotherNote: '最根本原则 · 抽象前沿',
+        absFamLabel: '机制族 · 机制层粒度',
+        absLatLabel: '格阵观察层次',
+        absInstance: '实例',
+        absMech: '机理',
         unitsFamilies: '族',
         unitsSlots: '槽',
         unitsNodes: '节点',
@@ -368,6 +379,17 @@ window.__ModuleLoader__.load({
         layerTopology: 'Topology layer',
         layerLattice: 'Lattice layer',
         layerCogGraph: 'Cognition-graph layer',
+        absTitle: 'Abstraction depth · observation layers',
+        absFruit: 'Fruits',
+        absCognition: 'Cognitions',
+        absCriterion: 'Criteria',
+        absFamily: 'Families',
+        absMother: 'Mother rules',
+        absMotherNote: 'most fundamental · frontier',
+        absFamLabel: 'Mechanism families · mechanism layer',
+        absLatLabel: 'Lattice observation levels',
+        absInstance: 'Instance',
+        absMech: 'Mechanism',
         unitsFamilies: 'fam',
         unitsSlots: 'slot',
         unitsNodes: 'nodes',
@@ -1886,6 +1908,63 @@ window.__ModuleLoader__.load({
             });
           }
           out.push(h('div', { key: 'sp', style: { marginTop: 12 } }, spKids));
+        }
+        // ⑦ 提炼深度·观察层次（R438）：恒久抽象阶梯（具体实例→最根本原则）＋机制层粒度＋格阵观察层次。
+        // 纪律：阶段/层次名恒久（I18N 常量），数字为活占位；缺源显「—」不造假；零图，全卡片＋标签＋KV。
+        const ab = cm.abstraction || {};
+        const ladder = Array.isArray(ab.ladder) ? ab.ladder : [];
+        const abFams = Array.isArray(ab.families) ? ab.families : [];
+        const latLv = (ab.lattice_levels && typeof ab.lattice_levels === 'object') ? ab.lattice_levels : null;
+        if (ladder.length || abFams.length || latLv) {
+          const stName = {
+            fruit: t.absFruit, cognition: t.absCognition, criterion: t.absCriterion,
+            family: t.absFamily, mother_rule: t.absMother,
+          };
+          const acc = 'var(--dsw-alias-accent, #0071e3)';
+          const kids7 = [h('div', { key: 'hd', style: TOKEN.label }, t.absTitle)];
+          if (ladder.length) {
+            kids7.push(h('div', { key: 'lad', style: TOKEN.backboneRow }, ladder.map(function (st, i) {
+              const isMother = st.stage === 'mother_rule';
+              const c = isNum(st.count) ? st.count : null;
+              return h('div', {
+                key: i,
+                style: Object.assign({}, TOKEN.backboneChip, isMother ? { border: '1px solid ' + acc } : null),
+              }, [
+                h('div', {
+                  key: 'n',
+                  style: Object.assign({}, TOKEN.backboneChipName, isMother ? { color: acc } : null),
+                }, stName[st.stage] || st.stage),
+                h('div', {
+                  key: 'v',
+                  style: Object.assign({}, TOKEN.backboneChipVal, isMother ? { color: acc } : null),
+                }, (c == null) ? '—' : String(c)),
+                st.stage === 'fruit'
+                  ? h('div', { key: 'l', style: Object.assign({}, TOKEN.backboneChipName, { marginTop: 2 }) },
+                    (isNum(st.landed) ? t.landedMark + ' ' + st.landed : '—'))
+                  : null,
+                isMother
+                  ? h('div', { key: 'm', style: Object.assign({}, TOKEN.backboneChipName, { marginTop: 2, color: acc }) }, t.absMotherNote)
+                  : null,
+              ]);
+            })));
+          }
+          if (abFams.length) {
+            kids7.push(h('div', { key: 'fl', style: Object.assign({}, TOKEN.caption, { margin: '10px 0 4px' }) }, t.absFamLabel));
+            kids7.push(h('div', { key: 'fr', style: TOKEN.badgeRow }, abFams.map(function (f, i) {
+              return h('span', { key: i, style: TOKEN.badge, title: f }, f);
+            })));
+          }
+          if (latLv) {
+            const latName = { INSTANCE: t.absInstance, MECHANISM: t.absMech, FAMILY: t.absFamily, MOTHER_RULE: t.absMother };
+            const parts = ['INSTANCE', 'MECHANISM', 'FAMILY', 'MOTHER_RULE']
+              .filter(function (k) { return latLv[k] != null; })
+              .map(function (k) { return (latName[k] || k) + ' ' + latLv[k]; });
+            if (parts.length) {
+              kids7.push(h('div', { key: 'lt', style: Object.assign({}, TOKEN.caption, { marginTop: 6 }) },
+                t.absLatLabel + ' · ' + parts.join(' · ')));
+            }
+          }
+          out.push(h('div', { key: 'ab', style: { marginTop: 12 } }, kids7));
         }
         return out.length ? h('div', null, out) : null;
       };

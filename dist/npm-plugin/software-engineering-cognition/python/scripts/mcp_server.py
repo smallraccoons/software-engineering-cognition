@@ -791,6 +791,27 @@ def t_cognition_map(args, default_root):
     except Exception:  # noqa: BLE001
         pass
 
+    # R438 提炼深度·观察层次：恒久抽象阶梯（具体实例→最根本原则）＋格阵观察层次＋机制族粒度。
+    # 纪律：阶段/层次名恒久（常量键），数字为活占位；源缺失＝null/空列表，不造假。
+    lad_cnt = _cmap_count(n.get("level") for n in (lat or {}).get("nodes") or [])
+    lattice_levels = ({k: lad_cnt.get(k, 0)
+                       for k in ("INSTANCE", "MECHANISM", "FAMILY", "MOTHER_RULE")}
+                      if lat is not None else None)
+    cog_n = gm.get("n_nodes", len((graph or {}).get("nodes") or [])) if graph is not None else None
+    mm_entries = (mm or {}).get("entries") or []
+    abstraction = {
+        "ladder": [
+            {"stage": "fruit", "count": len(ents), "landed": landed_n},
+            {"stage": "cognition", "count": cog_n},
+            {"stage": "criterion", "count": len(crit)},
+            {"stage": "family", "count": (len(mm_entries) if mm is not None else None)},
+            {"stage": "mother_rule",
+             "count": (lattice_levels.get("MOTHER_RULE") if lattice_levels else None)},
+        ],
+        "lattice_levels": lattice_levels,
+        "families": [str(e.get("family") or "") for e in mm_entries if e.get("family")],
+    }
+
     res = {
         "generated_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
         "sources": {"harvest": len(ents),
@@ -810,6 +831,7 @@ def t_cognition_map(args, default_root):
                  "recent_rounds": ["R%d" % x for x in rnums[-3:]]},
         "granularity": {"text_len_buckets": buckets},
         "samples": samples,
+        "abstraction": abstraction,
         "verification": verification,
         "recomputed": bool(recomputed),
     }
