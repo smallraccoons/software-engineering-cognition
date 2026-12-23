@@ -6,37 +6,44 @@
   {
    "id": "lifecycle-v1",
    "desc": "register→review→use→pin/promote→retire→conformance；未登记ERROR、到期WARN、自动默认+可恢复",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "carrier_lifecycle.py", "check": "--selftest"}
   },
   {
    "id": "night-watchman",
    "desc": "人不逐步审批；可查看/改判/恢复；不可逆阈值/删除仍veto",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "veto.py", "check": "--list"}
   },
   {
    "id": "guardrail-as-code",
    "desc": "gate读取carrier状态并产出RL/CL/PG行；陈旧=ERROR",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "cognition_gate.py", "check": "gate"}
   },
   {
    "id": "fitness-functions",
    "desc": "登记率/复审到期/use证据/案例/跨轮复用/吸收深度",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "pattern_governance.py", "check": "--check"}
   },
   {
    "id": "review-cadence-v1",
    "desc": "到期错峰R407-R409 + auto-review窗口(当期+下一轮) + refresh action自动触发；auto:class-rule keep可守夜人改判",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "pattern_governance.py", "check": "--check"}
   },
   {
    "id": "remediation-registry-v1",
    "desc": "warning→类规则→自动动作→复验→manual不静默丢；禁止删警告/调阈值/假keep",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "remediation_registry.py", "check": "--run"}
   },
   {
    "id": "negative-evidence-law-v1",
    "desc": "否定性断言须证据面枚举：单探针失败≠全称否定；≥2独立探针面+逐面evidence+真目标阳性探针+凭证掩码；承载=CPF probe面（R410，复发史R200/R249/R250/R268→R369→R410）",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "cognitive_preflight.py", "check": "--check"}
   },
   {
    "id": "skeleton-reconciliation-v1",

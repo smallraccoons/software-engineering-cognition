@@ -30,6 +30,18 @@
     （那属重验证，另跑，如 R443 对三载体的实跑）；语法可编译≠语义正确，语义留 META。
   · 面 B 声明初始为空＝「尚无框架对账声明」的正常态，报 WARN 不判红；协议骨架须完整。
 
+## 改动锚定工作流（面 B 与改动流程的接合）
+
+骨架对账律要求「改动前声明目标骨架节点→改动后验父链 ascend 到骨架」。面 B 把这个
+纪律接入改动工作流，使每次改动都有可复算的骨架溯源：
+  · 改动前：`--record --kind frame_anchor --spec-json '{"change":"<改动描述>",
+    "skeleton_type":"passport_pattern|essence_contract|ledger_entry|criterion","skeleton_id":"<节点 id>"}'`
+    ——声明本次改动锚定的骨架节点（写进 archive/.skeleton-reconciliation.json）。
+  · 改动后：`--check` 真对账——验声明的骨架节点在源中实存（指向不存在节点＝伪锚定/
+    漂移＝ERROR），骨架被对账环消费而非只声明。
+  · 约定：每轮实质改动至少一条锚定声明，随改动一起提交；声明构成改动的骨架溯源轨迹，
+    gate 的 check_skeleton_reconciliation 每轮复算，防「改动脱离骨架」。
+
 用法：
   python skeleton_reconciliation.py --write       # 生成/刷新协议骨架
   python skeleton_reconciliation.py --check       # 体检（死骨架检测＋声明对账）
@@ -56,6 +68,7 @@ OUT_REL = "archive/.skeleton-reconciliation.json"
 MANIFEST_REL = "archive/governance/carrier-manifest.json"
 CONTRACT_REL = "archive/.essence-contract.json"
 LEDGER_REL = "archive/governance/growth-ledger.md"
+CRITERIA_REL = "archive/.criteria-index.json"
 SCRIPTS_DIR = "scripts"
 
 # ---- 协议骨架（唯一真相源；换人按此执行结果一致）----------------------------
@@ -74,7 +87,7 @@ PROTOCOL = {
 }
 
 # 面 B 支持的骨架类型 → 源
-SKELETON_TYPES = ("passport_pattern", "essence_contract", "ledger_entry")
+SKELETON_TYPES = ("passport_pattern", "essence_contract", "ledger_entry", "criterion")
 
 
 def _proto_hash():
@@ -186,6 +199,14 @@ def _skeleton_node_exists(root, stype, sid):
             return (found, "" if found else "%s 不在台账" % sid)
         except Exception as e:
             return False, "台账不可解析：%s" % str(e)[:60]
+    if stype == "criterion":
+        p = os.path.join(root, CRITERIA_REL.replace("/", os.sep))
+        try:
+            c = json.loads(Path(p).read_text(encoding="utf-8"))
+            crit = c.get("criteria", {})
+            return (sid in crit, "" if sid in crit else "%s 不在判据索引" % sid)
+        except Exception as e:
+            return False, "判据索引不可解析：%s" % str(e)[:60]
     return False, "未知 skeleton_type：%s" % stype
 
 
@@ -299,6 +320,40 @@ def selftest():
         e, w, r = check_frame_anchor(td)
         passed = not e
         results.append(("正例 真骨架节点通过", passed)); ok_all = ok_all and passed
+
+    # 正例2：criterion 真节点（声明指向判据索引实存判据）→ 须通过
+    with tempfile.TemporaryDirectory() as td:
+        _mk_manifest(td, [{"id": "real-pattern", "desc": "t", "version": "v1",
+                           "consumer": {"script": "essence_contract.py", "check": "--audit"}}])
+        os.makedirs(os.path.join(td, "archive"), exist_ok=True)
+        Path(os.path.join(td, "archive", ".criteria-index.json")).write_text(
+            json.dumps({"criteria": {"test-criterion": {"cell": ["CRITERION", "JUDGE"], "desc": "t"}}},
+                       ensure_ascii=False), encoding="utf-8")
+        state = {"protocol_hash": _proto_hash(), "declarations": [
+            {"change": "t", "skeleton_type": "criterion",
+             "skeleton_id": "test-criterion", "ts": time.time()}]}
+        Path(os.path.join(td, "archive", ".skeleton-reconciliation.json")).write_text(
+            json.dumps(state, ensure_ascii=False), encoding="utf-8")
+        e, w, r = check_frame_anchor(td)
+        passed = not e
+        results.append(("正例2 criterion真节点通过", passed)); ok_all = ok_all and passed
+
+    # 负例3：criterion 伪锚定（声明指向不存在判据）→ 须抓
+    with tempfile.TemporaryDirectory() as td:
+        _mk_manifest(td, [{"id": "real-pattern", "desc": "t", "version": "v1",
+                           "consumer": {"script": "essence_contract.py", "check": "--audit"}}])
+        os.makedirs(os.path.join(td, "archive"), exist_ok=True)
+        Path(os.path.join(td, "archive", ".criteria-index.json")).write_text(
+            json.dumps({"criteria": {"test-criterion": {"cell": ["CRITERION", "JUDGE"], "desc": "t"}}},
+                       ensure_ascii=False), encoding="utf-8")
+        state = {"protocol_hash": _proto_hash(), "declarations": [
+            {"change": "t", "skeleton_type": "criterion",
+             "skeleton_id": "nonexistent-criterion", "ts": time.time()}]}
+        Path(os.path.join(td, "archive", ".skeleton-reconciliation.json")).write_text(
+            json.dumps(state, ensure_ascii=False), encoding="utf-8")
+        e, w, r = check_frame_anchor(td)
+        caught = any("伪锚定" in x for x in e)
+        results.append(("负例3 criterion伪锚定", caught)); ok_all = ok_all and caught
 
     rows = [{"item": "SR-selftest", "level": "回测", "doc": "PASS" if ok_all else "FAIL",
              "note": "；".join("%s=%s" % (n, "抓住" if c else "未抓住") for n, c in results)}]
