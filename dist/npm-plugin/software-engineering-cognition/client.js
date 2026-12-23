@@ -107,6 +107,12 @@ window.__ModuleLoader__.load({
         channelBad: '通道未就绪',
         machineSurface: '原始回执（机器面，未改写）',
         heroSub: '让工程认知，有迹可循。',
+        // —— R429 IA（L0 动作聚合带）：3 键（zh/en 对称，键序与 en 一致）
+        actionBand: '{n} 项待处理',
+        allClear: '一切正常 · 无待处理',
+        bandPartial: '暂无待处理 · 部分读数不可用',
+        // R429 侧栏徽标：语言中性标点，zh/en 同值（规格 §4）——键序与 en 一致（紧随 bandPartial）
+        badgeSuffix: ' ({n})',
         // —— R428 A线（条目解析规格 §4）：人读条目 22 键（zh/en 对称，键序与 en 一致）
         itemArrayN: '数组 · {n} 条',
         itemObjectN: '对象 · {n} 字段',
@@ -254,6 +260,12 @@ window.__ModuleLoader__.load({
         channelBad: 'channel not ready',
         machineSurface: 'Raw receipt (machine surface, unmodified)',
         heroSub: 'Making engineering cognition traceable.',
+        // —— R429 IA (L0 action band): 3 keys, zh/en symmetric
+        actionBand: '{n} to handle now',
+        allClear: 'All clear · nothing needs you now',
+        bandPartial: 'Nothing pending · some readings unavailable',
+        // R429 sidebar badge: language-neutral punctuation, zh/en same value (spec §4) — key order matches zh
+        badgeSuffix: ' ({n})',
         itemArrayN: 'array · {n} items',
         itemObjectN: 'object · {n} fields',
         itemEmpty: '(empty)',
@@ -326,6 +338,8 @@ window.__ModuleLoader__.load({
       { key: 'practice', labelKey: 'guideGroupPractice' },
       { key: 'meta', labelKey: 'guideGroupMeta' },
     ];
+    // R429 L1：面板体组序（注意力序）——与 guide 卡（工具声明序）词表同、序不同（规格 §4.2）。
+    const PANEL_GROUP_ORDER = ['direction', 'queue', 'health', 'ledger', 'practice', 'meta'];
     // 数组序＝_tools() 声明序；组内渲染按组过滤后保持数组序。
     const TOOL_META = [
       { name: 'gate', group: 'health', introKey: 'guideIntroGate', useKey: 'guideUseGate' },
@@ -479,6 +493,34 @@ window.__ModuleLoader__.load({
         marginTop: 10, marginBottom: 4,
         color: 'var(--dsw-alias-label-tertiary, gray)',
       },
+      // R429 L0 动作聚合带（容器）：磁贴上方一句话结论＋可点击 chip（F 型左上第一落点）。
+      actionBand: {
+        padding: '10px 14px',
+        borderRadius: 8,
+        border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.25))',
+        background: 'var(--dsw-alias-card-fill, transparent)',
+        display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
+      },
+      // 动作态标题句／部分未知态文案：
+      actionBandText: {
+        fontSize: 12.5, lineHeight: 1.6,
+        color: 'var(--dsw-alias-label-secondary, inherit)',
+      },
+      // 动作态可点击段（chip 按钮；借 TOKEN.button 骨，圆角加大成胶囊）：
+      actionChip: {
+        border: '1px solid var(--dsw-alias-border-l2, rgba(128,128,128,0.35))',
+        background: 'transparent',
+        borderRadius: 10, padding: '2px 10px',
+        fontSize: 12, whiteSpace: 'nowrap', cursor: 'pointer',
+        color: 'var(--dsw-alias-label-secondary, inherit)',
+      },
+      // 全清态正向反馈（成功色，与 gateBadge 健康色同源）：
+      actionClear: {
+        fontSize: 12.5, fontWeight: 600, lineHeight: 1.6,
+        color: 'var(--dsw-alias-state-success-primary, #2da44e)',
+      },
+      // L1 组容器（组内卡纵向排布，间距与面板外距 gap 12 一致——格式塔邻近）：
+      groupBlock: { display: 'flex', flexDirection: 'column', gap: 12 },
       // guide 卡工具行：借 .row-item/.quick-action 骨（发丝分隔＋基线对齐）。
       guideToolRow: {
         display: 'flex', alignItems: 'baseline', gap: 8,
@@ -520,6 +562,77 @@ window.__ModuleLoader__.load({
         color: 'var(--dsw-alias-label-tertiary, gray)',
       },
     };
+
+    // —— R429 侧栏徽标：模块级徽标仓（零钩子——纯对象；读取在宿主投影的 thunk 调用时，
+    // 写入在数据回调里；两端均不在任何 render 期。与 R427 钩子教训同源：普通数据不走 state）。
+    // 口径与 renderActionBand（R429 L0 动作聚合带）逐字同式——侧栏与面板数字必须一致；
+    // 两式分离是边界使然（不改面板体），L0 若抽出共享 helper 应切换为共用（见设计文档 §6.4）。
+    const BADGE = { n: null, known: false };   // n：动作信号数；null＝尚无数据/未知（不假零）
+    let republishSidebar = null;               // apply() 内设置：同 id 重注册→slots/changed→宿主再投影
+
+    // 从端点 payload 的 sections 派生三信号——语义逐行对齐 Panel 内 gateReadable/pendingCount/
+    // debtsOverdue（含 pending 的 total→数组长度回落；debts 未供数→null 不造假）。
+    function actionSignals(data) {
+      const sections = (data && typeof data === 'object' && data.sections && typeof data.sections === 'object')
+        ? data.sections : {};
+      const gd = sections.gate;
+      const gateData = (gd && gd.data && typeof gd.data === 'object' && !Array.isArray(gd.data)) ? gd.data : null;
+      const err = (gateData && typeof gateData.n_err === 'number') ? gateData.n_err : null;
+      const pd = sections.pending ? sections.pending.data : null;
+      let pending = null;
+      if (pd && typeof pd === 'object' && !Array.isArray(pd)) {
+        pending = (typeof pd.total === 'number') ? pd.total
+          : (Array.isArray(pd.pending) ? pd.pending.length : null);
+      } else if (Array.isArray(pd)) {
+        pending = pd.length;
+      }
+      const dd = sections.debts;
+      const debtsData = (dd && dd.data && typeof dd.data === 'object' && !Array.isArray(dd.data)) ? dd.data : null;
+      const overdue = (debtsData && typeof debtsData.overdue === 'number') ? debtsData.overdue : null;
+      return { err: err, pending: pending, overdue: overdue };
+    }
+
+    // 累加规则与 renderActionBand 同式：仅计 typeof number 且 >0 的项；known＝三项皆 number。
+    function deriveBadgeN(sig) {
+      let n = 0;
+      if (typeof sig.err === 'number' && sig.err > 0) n += sig.err;
+      if (typeof sig.pending === 'number' && sig.pending > 0) n += sig.pending;
+      if (typeof sig.overdue === 'number' && sig.overdue > 0) n += sig.overdue;
+      const known = (typeof sig.err === 'number') && (typeof sig.pending === 'number')
+        && (typeof sig.overdue === 'number');
+      return { n: n, known: known };
+    }
+
+    // 徽标 label（thunk 体）：n>0 → 「工程认知 (n)」；否则素签。fail-safe：字典异常
+    // （suffix 缺 {n} 占位）回落素签——绝不渲染出「({n})」字面量。
+    function badgeLabel() {
+      const t = makeT();
+      const n = BADGE.n;
+      if (typeof n !== 'number' || !(n > 0)) return t.label;
+      const suffix = String(t.badgeSuffix || '').replace('{n}', String(n));
+      if (suffix.indexOf('{n}') >= 0) return t.label;
+      return t.label + suffix;
+    }
+
+    // 可见态签名：0 与 null 同为「无徽标」——只有可见态变化才值得重发布（去重，防事件风暴）。
+    function badgeVisibleN() {
+      return (typeof BADGE.n === 'number' && BADGE.n > 0) ? BADGE.n : 0;
+    }
+
+    // 数据回调（apply 引导 fetch 与 Panel load() 成功路径共用）：ok:false/空 payload 不动仓
+    // （保留前值或未知——通道失败不造假、不清已有真读数）；可见态变化才重发布。
+    function updateBadge(data) {
+      try {
+        if (!data || data.ok === false) return;
+        const prevVis = badgeVisibleN();
+        const d = deriveBadgeN(actionSignals(data));
+        BADGE.n = d.n;
+        BADGE.known = d.known;
+        if (badgeVisibleN() !== prevVis && typeof republishSidebar === 'function') {
+          republishSidebar();
+        }
+      } catch (e) { /* fail-safe：徽标失败不影响主流程（入口已素签在位） */ }
+    }
 
     // 侧栏入口图标：闭环（圆环箭头）＋勾——「错误→规则→自动检查」的闭环验证。
     // 原创几何，扁平单色系（对齐宿主品牌蓝），36×36，无背景片（Plugin Manager 自绘底）。
@@ -952,6 +1065,39 @@ window.__ModuleLoader__.load({
       return h('div', { style: { marginTop: 8 } }, parts);
     }
 
+    // R429 L0 动作聚合带：普通函数、零钩子（R427 钩子顺序教训——见 MachineReceipt 注释）。
+    // signals = { err, pending, overdue }——null＝端点未供数/不可读（不造假、不假零）。
+    // focusCard＝Panel 传入的现有回调；DOM 缺席时其内部静默。三态：动作／全清（严格判定）／部分未知。
+    function renderActionBand(t, signals, focusCard) {
+      const chips = [];
+      let n = 0;
+      if (typeof signals.err === 'number' && signals.err > 0) { n += signals.err; chips.push({ label: t.metricErr, value: signals.err, target: 'gate' }); }
+      if (typeof signals.pending === 'number' && signals.pending > 0) { n += signals.pending; chips.push({ label: t.metricPending, value: signals.pending, target: 'pending' }); }
+      if (typeof signals.overdue === 'number' && signals.overdue > 0) { n += signals.overdue; chips.push({ label: t.metricDebts, value: signals.overdue, target: 'debts' }); }
+      const allKnown = typeof signals.err === 'number' && typeof signals.pending === 'number' && typeof signals.overdue === 'number';
+      if (n === 0 && allKnown) {
+        return h('div', { style: TOKEN.actionBand },
+          h('span', { style: TOKEN.actionClear }, '✓ ' + t.allClear));
+      }
+      if (n === 0) {
+        return h('div', { style: TOKEN.actionBand },
+          h('span', { style: TOKEN.actionBandText }, t.bandPartial));
+      }
+      return h('div', { style: TOKEN.actionBand },
+        h('span', { style: TOKEN.actionBandText }, t.actionBand.replace('{n}', String(n))),
+        chips.map(function (c, i) {
+          return h('span', {
+            key: i, style: TOKEN.actionChip,
+            role: 'button', tabIndex: 0,
+            'aria-label': c.label + ' ' + c.value, title: c.label + ' ' + c.value,
+            onClick: function () { focusCard(c.target); },
+            onKeyDown: function (e) {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusCard(c.target); }
+            },
+          }, c.label + ' ' + c.value);
+        }));
+    }
+
     // 可展开卡片（「点看得到结构」）：头部常显（chevron＋标题＋徽章），点击/回车
     // 展开体；收起态显示单行预览（首行截断），结构即点即见。
     // R428：可选 prop guide＝卡头下功能导览行（「这张卡告诉你什么＋什么时候看」）——
@@ -1066,6 +1212,7 @@ window.__ModuleLoader__.load({
           if (j && j.ok === false) throw new Error(String(j.error || 'endpoint reported failure'));
           if (!alive.current) return;
           setState({ phase: 'ready', data: j });
+          updateBadge(j);   // ← R429 侧栏徽标：徽标仓同步（挂载/刷新/retry 三路 load 皆经此；数据回调，非渲染体）
         } catch (e) {
           if (!alive.current) return;
           setState({ phase: 'error', error: String((e && e.message) || e) });
@@ -1194,17 +1341,19 @@ window.__ModuleLoader__.load({
               : { text: t.badgeOk, color: 'var(--dsw-alias-state-success-primary, #2da44e)' })));
 
       // 分区注册表（唯一的结构性重构：数组驱动卡片栈——新卡＝数组加项，DOM 形态不变）。
-      // 序＝注意力优先级：A 健康（坏消息先见）→ B 方向 → C 队列 → D 台账（备查）。
-      // optional＝二期台账组：先立组位，端点供数才出现（VOI：不改变行动的空卡不占注意力）。
+      // R429 L1：组序＝注意力优先级（方向→队列→健康→台账→实践→元；规格 r429-panel-ia-spec §4.2 论证）；
+      // 词表复用 TOOL_GROUPS（§4.1）；group 字段驱动组循环渲染。健康不置顶的理由：「坏消息先见」
+      // 已由 L0 带动（err>0 带在最上方、chip 直达 gate），gate 置顶＝同一信号三处重复曝光。
+      // optional＝端点供数才出现（VOI）；空组整组隐藏（§4.4）。
       const registry = [
-        { key: 'gate', title: t.gate, mono: true, guideKey: 'cardGuideGate' },
-        { key: 'debts', title: t.debts, mono: false, guideKey: 'cardGuideDebts' },
-        { key: 'brief', title: t.brief, mono: false, guideKey: 'cardGuideBrief' },
-        { key: 'pending', title: t.pending, mono: true, guideKey: 'cardGuidePending' },
-        { key: 'tasks', title: t.tasks, mono: false, guideKey: 'cardGuideTasks' },
-        { key: 'criteria', title: t.criteria, mono: false, optional: true, guideKey: 'cardGuideCriteria' },
-        { key: 'jr', title: t.jr, mono: false, optional: true, guideKey: 'cardGuideJr' },
-        { key: 'harvest', title: t.harvest, mono: false, optional: true, guideKey: 'cardGuideHarvest' },
+        { key: 'brief', group: 'direction', title: t.brief, mono: false, guideKey: 'cardGuideBrief' },
+        { key: 'pending', group: 'queue', title: t.pending, mono: true, guideKey: 'cardGuidePending' },
+        { key: 'gate', group: 'health', title: t.gate, mono: true, guideKey: 'cardGuideGate' },
+        { key: 'debts', group: 'ledger', title: t.debts, mono: false, guideKey: 'cardGuideDebts' },
+        { key: 'criteria', group: 'ledger', title: t.criteria, mono: false, optional: true, guideKey: 'cardGuideCriteria' },
+        { key: 'tasks', group: 'practice', title: t.tasks, mono: false, guideKey: 'cardGuideTasks' },
+        { key: 'jr', group: 'meta', title: t.jr, mono: false, optional: true, guideKey: 'cardGuideJr' },
+        { key: 'harvest', group: 'meta', title: t.harvest, mono: false, optional: true, guideKey: 'cardGuideHarvest' },
       ];
       const debtLabels = {
         total: t.kTotal, by_class: t.dByClass, today: t.todayLabel,
@@ -1278,30 +1427,44 @@ window.__ModuleLoader__.load({
             h('button', { type: 'button', style: TOKEN.button, onClick: function () { load(); } }, t.retry)));
       } else {
         body = h(React.Fragment, null,
+          renderActionBand(t, {
+            err: gateReadable ? gateDataRaw.n_err : null,
+            pending: pendingCount,
+            overdue: debtsOverdue,
+          }, focusCard),
           metricsRow,
           nowRow,
-          registry.map(function (c) {
-            if (c.optional && sections[c.key] == null) return null;
-            const sec = sections[c.key];
-            const badge = (c.key === 'gate')
-              ? gateBadge
-              : ((c.key === 'debts' && debtsOverdue != null && debtsOverdue > 0)
-                ? { text: t.badgeOverdue, color: 'var(--dsw-alias-state-warn-primary, #bf8700)' }
-                : null);
-            return h(SectionCard, {
-              key: c.key,
-              t: t,
-              title: c.title,
-              section: sec || {},
-              mono: !!c.mono,
-              badge: badge,
-              domId: 'sec-cog-card-' + c.key,
-              open: !!openMap[c.key],
-              onToggle: function () { toggleCard(c.key); },
-              missing: (sec == null),
-              body: (cardBodies[c.key] != null) ? cardBodies[c.key] : null,
-              guide: c.guideKey ? (t[c.guideKey] || null) : null,
+          PANEL_GROUP_ORDER.map(function (gk) {
+            const cards = registry.filter(function (c) {
+              return c.group === gk && !(c.optional && sections[c.key] == null);
             });
+            if (!cards.length) return null;                       // 空组隐藏（§4.4）
+            const g = TOOL_GROUPS.filter(function (x) { return x.key === gk; })[0];
+            const label = g ? (t[g.labelKey] || gk) : gk;          // eyebrow 复用既有键
+            return h('div', { key: gk, style: TOKEN.groupBlock },
+              h('div', { style: TOKEN.eyebrow }, label),
+              cards.map(function (c) {
+                const sec = sections[c.key];
+                const badge = (c.key === 'gate')
+                  ? gateBadge
+                  : ((c.key === 'debts' && debtsOverdue != null && debtsOverdue > 0)
+                    ? { text: t.badgeOverdue, color: 'var(--dsw-alias-state-warn-primary, #bf8700)' }
+                    : null);
+                return h(SectionCard, {
+                  key: c.key,
+                  t: t,
+                  title: c.title,
+                  section: sec || {},
+                  mono: !!c.mono,
+                  badge: badge,
+                  domId: 'sec-cog-card-' + c.key,
+                  open: !!openMap[c.key],
+                  onToggle: function () { toggleCard(c.key); },
+                  missing: (sec == null),
+                  body: (cardBodies[c.key] != null) ? cardBodies[c.key] : null,
+                  guide: c.guideKey ? (t[c.guideKey] || null) : null,
+                });
+              }));
           }));
       }
 
@@ -1332,10 +1495,34 @@ window.__ModuleLoader__.load({
         } catch (e) { LOCALE_SVC = null; /* 注册失败 → 内联字典 */ }
         ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
           name: 'sidebar.panellist', id: 'sec-cognition', order: 30,
-          // thunk label（槽位契约：string | (() => string)）：宿主每次投影重读——
-          // locale 切换自动刷新侧栏入口，无需重注册（官方 thunk 语义）。
-          label: () => makeT().label,
+          // R429 侧栏徽标：label thunk 读模块级徽标仓（badgeLabel）——宿主每次投影重读，
+          // locale 切换自动刷新；计数>0 →「工程认知 (n)」，否则素签（官方 thunk 语义，零新范式）。
+          label: badgeLabel,
         }, Icon));
+        // R429 ② 重发布器＋一次性引导读取（规格 §3.3.2/§3.4）：
+        if (typeof republishSidebar !== 'function') {
+          republishSidebar = function () {
+            try {
+              // 同 id 重注册＝cell 替换语义，不产生重复 occupant；
+              // 目的仅是改变 registration set → 触发 slots/changed → 宿主再投影 → thunk 重读仓。
+              ctx.slots.register({
+                name: 'sidebar.panellist', id: 'sec-cognition', order: 30,
+                label: badgeLabel,
+              }, Icon);
+            } catch (e) { /* 重注册失败：入口已在位，等自然投影（降级条款 §3.4.4） */ }
+          };
+        }
+        // 一次性引导读取（每页加载至多一次；fire-and-forget；不 await、不轮询）：
+        // 侧栏入口不再依赖 Panel 挂载——入口自身即状态（Nielsen #1）。通道不可用→仓保持未知→素签。
+        try {
+          fetch('/plugins/sec-cognition/status', {
+            credentials: 'same-origin',
+            headers: { accept: 'application/json' },
+          })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) { updateBadge(j); })
+            .catch(function () { /* 通道不可用：素签，不装懂 */ });
+        } catch (e) { /* fail-safe */ }
         ctx.slots.inject('main', () => ctx.slots.register({
           name: 'main', key: 'sec-cognition',
         }, Panel));
