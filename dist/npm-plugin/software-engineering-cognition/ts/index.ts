@@ -210,6 +210,44 @@ function normalizePropertyMap(map: unknown): unknown {
   return out
 }
 
+// R435 端点扩段·lessons 变换：practice list 全量回包超 16KB（服务端 _bound_response 截尾
+// 保统计、budget_truncated=true）——端点只保统计＋前几条 decision 记录：lesson 截 400 字符、
+// items 至多 6 条、counts 取顶层统计（accepted/external_acceptance/reused_decisions）、
+// truncated 如实透传。序列化结果控在 6000 字符内（嵌套 events 不透传，避开回落裸 JSON）。
+function transformLessons(parsed: Record<string, unknown>): Record<string, unknown> {
+  const rawItems = Array.isArray(parsed.items) ? parsed.items : []
+  const items: Array<Record<string, unknown>> = []
+  for (const it of rawItems) {
+    if (items.length >= 6) break
+    if (!it || typeof it !== 'object') continue
+    const row = it as Record<string, unknown>
+    const dec = (row.decision && typeof row.decision === 'object')
+      ? (row.decision as Record<string, unknown>) : null
+    if (!dec) continue // 只取 decision 记录（未验收任务无 lesson 可提，不硬凑）。
+    items.push({
+      id: row.id ?? null,
+      title: typeof row.title === 'string' ? row.title.slice(0, 80) : null,
+      lesson: typeof dec.lesson === 'string' ? dec.lesson.slice(0, 400) : null,
+      cognition_ref: dec.cognition_ref ?? null,
+      reuse_refs: Array.isArray(dec.reuse_refs) ? dec.reuse_refs : null,
+      outcome: typeof dec.outcome === 'string' ? dec.outcome.slice(0, 200) : null,
+      at: row.at ?? dec.at ?? null,
+    })
+  }
+  const counts = (parsed.counts && typeof parsed.counts === 'object')
+    ? (parsed.counts as Record<string, unknown>) : {}
+  return {
+    items,
+    counts: {
+      accepted: typeof counts.accepted === 'number' ? counts.accepted
+        : (typeof parsed.n === 'number' ? parsed.n : null),
+      external_acceptance: typeof parsed.external_acceptance === 'number' ? parsed.external_acceptance : null,
+      reused_decisions: typeof parsed.reused_decisions === 'number' ? parsed.reused_decisions : null,
+    },
+    truncated: parsed.budget_truncated === true,
+  }
+}
+
 // —— 工作台数据端点（R425）：webServer 命名路由，复用同一 McpBridge。
 // 「一个操作，两个调用者」（dsh-doc user-actions）：agent 工具与面板共享同一
 // 工具实现，不另立逻辑。每段独立 try/catch（一段失败不拖垮整板）。
@@ -235,7 +273,13 @@ function registerWorkbenchEndpoint(
     takesRoot.set(t.name, Object.prototype.hasOwnProperty.call(props, 'root'))
   }
   // R434 端点扩段：extraArgs 透传工具窄参（如 disposition_list{limit:8}），把回包压进 6000 字符切片内，避免截断致 data=null。
-  const callSection = async (toolName: string, extraArgs?: Record<string, unknown>): Promise<Record<string, unknown>> => {
+  // R435：可选 transform——先解析全量 JSON 再变换为契约形状（截字段压 6000 字符内）后序列化，
+  // 切片仅兜底；避免「切片截断 JSON → data=null 回落裸文本」（R434 tasks 暂缓同根因）。不传时行为不变。
+  const callSection = async (
+    toolName: string,
+    extraArgs?: Record<string, unknown>,
+    transform?: (data: Record<string, unknown>) => Record<string, unknown>,
+  ): Promise<Record<string, unknown>> => {
     try {
       const root = configuredRoot || getLastRoot()
       const args: Record<string, unknown> = { ...(extraArgs || {}) }
@@ -246,6 +290,21 @@ function registerWorkbenchEndpoint(
       }
       const text = r?.content?.map((c) => c.text || '').join('\n') || ''
       if (r?.isError) return { error: (text || 'tool error').slice(0, 400) }
+      if (transform) {
+        let parsed: unknown = null
+        try { parsed = JSON.parse(text) } catch { /* 非 JSON → 回落切片呈现 */ }
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          return { text: text.slice(0, 6000), data: null }
+        }
+        let out: Record<string, unknown>
+        try {
+          out = transform(parsed as Record<string, unknown>)
+        } catch {
+          return { text: text.slice(0, 6000), data: null }
+        }
+        const serialized = JSON.stringify(out)
+        return { text: serialized.slice(0, 6000), data: out }
+      }
       const sliced = text.slice(0, 6000)
       // R425 呈现层：fail-safe 结构化——工具输出为 JSON 时附 data，供客户端布局
       // 指标/键值/列表；解析失败 data=null，客户端回落纯文本，绝不抛出、不假结构。
@@ -267,9 +326,12 @@ function registerWorkbenchEndpoint(
         const root = configuredRoot || getLastRoot() || null
         let payload: Record<string, unknown>
         try {
-          // R434 扩段：debts/criteria/jr/harvest 供数（窄参压切片内）。tasks(practice) 因嵌套 events 超 6000 字符切片、
-          // 截断致 data=null 会回落裸 JSON 文本——本波暂缓，待工具侧提供分页/仅统计模式再补（不假绿）。
-          const [gate, brief, pending, debts, criteria, jr, harvest] = await Promise.all([
+          // R434 扩段：debts/criteria/jr/harvest 供数（窄参压切片内）。
+          // R435：lessons(practice list) 已实现——全量回包超 16KB 且含嵌套 events（R434 tasks 暂缓根因），
+          // transform 先解析全量再压缩（顶层统计＋前 6 条 decision 记录，lesson 截 400 字符），序列化控 6000 内。
+          // insights/insightStats(cg read/insight) 暂缓：cg 不在 bridge 工具注册表（mcp_server.py TOOLS，
+          // tools/call fail-closed 未知工具 -32601）——不硬凑、不造假数据（段缺席 optional 卡自动隐藏）。
+          const [gate, brief, pending, debts, criteria, jr, harvest, lessons] = await Promise.all([
             callSection('gate'),
             callSection('executive_brief'),
             callSection('rulings_pending'),
@@ -277,6 +339,7 @@ function registerWorkbenchEndpoint(
             callSection('criteria_list', { limit: 20 }),
             callSection('jr_latest'),
             callSection('harvest_status'),
+            callSection('practice', { action: 'list' }, transformLessons),
           ])
           payload = {
             ok: true,
@@ -284,7 +347,7 @@ function registerWorkbenchEndpoint(
             bridgeReady: true,
             root,
             tools: tools.map((t) => t.name),
-            sections: { gate, brief, pending, debts, criteria, jr, harvest },
+            sections: { gate, brief, pending, debts, criteria, jr, harvest, lessons },
           }
         } catch (e) {
           payload = { ok: false, error: String(e) }
