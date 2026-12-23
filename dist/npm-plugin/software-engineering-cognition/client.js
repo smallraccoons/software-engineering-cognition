@@ -694,6 +694,8 @@ window.__ModuleLoader__.load({
       '.sc-root button{transition:background .16s ease,opacity .16s ease,transform .1s ease}',
       '.sc-root button:active{transform:scale(.97)}',
       '.sc-root :focus-visible{outline:2px solid var(--dsw-alias-accent,#0071e3);outline-offset:2px}',
+      '.sc-crumb{color:var(--dsw-alias-label-tertiary,gray);cursor:pointer;transition:color .16s ease}',
+      '.sc-crumb:hover{color:var(--dsw-alias-accent,#0071e3)}',
     ].join('\n');
 
     // R434 侧边栏图标：SF Symbols 风格线性图标（Feather 笔画节奏，24 viewBox，stroke=currentColor 随文字色）。
@@ -2274,7 +2276,20 @@ window.__ModuleLoader__.load({
       // workspace 头：breadcrumb（工程认知 / 当前分区）＋通道点＋刷新（借灵枢 header 骨）。
       const wsHeader = h('header', { style: TOKEN.wsHeader },
         h('div', { style: TOKEN.breadcrumb },
-          h('span', null, t.label),
+          // R441 双向导航：钻入子视图时面包屑头为「← 闭环总览」（点击返回主地图）；在总览时显品牌名。进入（下钻）与返回（面包屑）贯通。
+          (activeView !== 'loops')
+            ? h('button', {
+                type: 'button',
+                className: 'sc-crumb',
+                onClick: function () { setActiveView('loops'); },
+                title: t.viewLoops,
+                style: {
+                  border: 'none', background: 'transparent', padding: 0,
+                  font: 'inherit', fontSize: 'inherit',
+                  display: 'inline-flex', alignItems: 'center', gap: 3, flexShrink: 0,
+                },
+              }, '← ' + (t.viewLoops || ''))
+            : h('span', null, t.label),
           h('span', { style: TOKEN.crumbSep, 'aria-hidden': true }, '/'),
           h('span', { style: TOKEN.crumbCurrent }, sectionLabel(activeView))),
         h('div', { style: TOKEN.headerRight },
