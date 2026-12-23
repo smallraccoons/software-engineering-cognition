@@ -1,0 +1,73 @@
+{
+  "audit": "R418 设计模式偏差审视（对照 R376 基线 archive/cold/96-R376-设计模式对照.md）",
+  "auditor": "pattern-deviation-review",
+  "baseline_doc": "archive/cold/96-R376-设计模式对照.md",
+  "rechecks": [
+    {
+      "pattern": 1,
+      "name": "真值源+派生读取",
+      "r376_deviation": "派生多、自证替代现实事实，「结构齐」误当能力达标",
+      "current_status": "残留",
+      "evidence": "archive 根点起派生文件现 112 个（106 .json + 6 .jsonl，合计 6,753,027 B）；R376 时期（2026-12-20 前最后提交 da7e5ad）仅 69 个 → 增长 +62%。archive/.stores.json 登记角色分布：derived 53 / state 12 / authoritative 8 / manual 20 / config 9 / ledger 6 / retired 1；最大派生件 .cognition-topology.json / .abstraction-lattice.json / .layer-ops.jsonl / .cognitive-bootstrap.json / .dimension-reflow.json。对冲机制在场：scripts/cognition_gate.py:8024-8025 PASS 射程声明（「退出码 0 仅代表文档自洽，不代表原则已在真实系统中落地、E/ρ 已验证或行为一致」）；:264-306 JQ 判据量元判据（防存在性冒充结构完整性）；stores 单写入者治理含 writers_retired 留痕；R360/R366 自指环修复（verdict.SELF_OUTPUTS，见 archive/cold/79、85）；R413 growth_verification 假设→实验→终态。",
+      "note": "「派生多」仍存且继续增长（69→112）；「自证替代现实」已有多重制度对冲（PASS 射程声明/JQ/say-do/GV/TRJ），但健康叙事主体仍是派生视图（self_health/flywheel/journey 皆 role=derived），故判残留。"
+    },
+    {
+      "pattern": 2,
+      "name": "门禁+收据+期限",
+      "r376_deviation": "PASS 只证结构合法，不证判断收益；易让人读绿麻痹",
+      "current_status": "残留",
+      "evidence": "scripts/cognition_gate.py:8024-8025 PASS 输出自承「文档结构齐全、语义口径无漂移」＋「退出码 0 仅代表文档自洽，不代表原则已在真实系统中落地…」——门禁性质未变；全仓 grep「判断收益/收益/benefit/外部结果」仅命中 R376 文档自身，127 个 check_* 体检位（cognition_gate.py:264-6634）无一校验判断收益。对冲在场：警告差集（gate:7987-8002，verdict.diff R177）、observations/waived/closed/skips 四态分列（gate:7944-7953，R237-239）、相邻机制 GV（growth_verification.py R413 可证伪假设+实验验证）/TRJ（gate:3041「唯一可以判是不是在变好的入口」）/校准 Brier。但生长验证注册表 archive/governance/growth-verification.json 21/21 全 verified、0 falsified、0 pending，其「verified」证据仍主要是 selftest/实跑读数（N-358/N-359 自述），证伪压力未显性兑现。",
+      "note": "门禁 PASS 仍只证结构/语义自洽；「读绿麻痹」有显式对冲（射程声明+差集+分列+外部读数 external_acceptance），判断收益验证机制已出现但尚未咬合（零证伪）。判残留。"
+    },
+    {
+      "pattern": 3,
+      "name": "账本驱动元认知",
+      "r376_deviation": "五类模板+自指闭环；产出多是修门禁/自证，外部价值薄",
+      "current_status": "残留",
+      "evidence": "archive/governance/growth-ledger.md（1,127,236 B / 291 个 ## 节 / 751 条标记）近 50 轮（R367-R416，约 90 条）构成：R384-R416 段 60 条=C22/R22/N7/M6/D3，内容几乎全为内部工作（机制建设/门禁警告修复/selftest/生命周期/模式治理/manifest/取证律）；R367-R383 段亦全为内部（发布 v0.2.0、WARN 三分、caller-scope 契约、方向复盘）。外部价值信号仅：PR-018 observer=user 外部验收 1 次（archive/.practice-loop.json external_acceptance=1 vs assistant_acceptance=17，R410）、自发布 npm v0.2.0/v0.2.1（R369/C-367）、MCP 只读 8 次未转任务（C-346）。台账近 15 处如实重复「external0/P5关闭/remaining4不冒充」。",
+      "note": "五类分布均衡（模板凑类问题不显），但产出构成仍由修门禁/自证/机制建设主导，外部价值薄且仅 1 例外部门。修正面：诚实外部读数（0→1）＋PIL 真实实践入口（R386）＋校准排除自指预测，自指闭环被部分打破。构成未变，判残留。"
+    },
+    {
+      "pattern": 4,
+      "name": "编排/分层/成本",
+      "r376_deviation": "编排不问「该不该做、先做什么、何时停」；WIP满仍可刷support",
+      "current_status": "已修正",
+      "evidence": "该不该做：scripts/growth_loop.py:10「human 涉及价值取向/外部 owner…机器不代裁」＋人裁项必附推荐与期限（:773-774）；judgment_docket J-002 实问「流程是否升为每轮硬门禁」并裁定不升（「无法确认硬门禁收益大于结构凑格式/误红成本」，archive/.judgment-docket.json J-002，保留反方与重开触发）。先做什么：scripts/active_cognition_loop.py:277-281 稳定排序（EXECUTE→key→id）＋:419-432 after 拓扑排序＋budget_refresh 殿后（:432）；growth_loop priority p1/p2＋lane 路由。何时停：scripts/attention_ledger.py:72-74 在制探索缺 stop_at_round/kill_or_stop 判红＋:102-110 overdue_explores 到期点名；growth_loop.py:411「按预注册停止条件收束…想续期须新证据说明，不自自动延期」；P5 试点按 R377 预注册条款于 R380 关闭（archive/.direction.json authority 字段，J-001 closed）。WIP：growth_loop.py:784-788 超限 ERROR「先收束/复盘再承诺新事项」＋:899-901 R379 support 超限同样判红（selftest 负例）；attention_ledger.py:167-169 active_support 显式计数「供 WIP 上限约束」；executive-brief attention limits={断:2,探:1,support:1} active 0/0/0。",
+      "note": "三问均有机制＋selftest 判别力，WIP 超限（含 support）判红——R376 偏差主体已修正。保留意见：超限为事后门禁判红而非写入时拦截（attention_ledger.append 不查 WIP，仅 growth_loop.validate 判）；当前 active 0/0/0 无真实压力；EXECUTE 动作仍多为内部刷新（305 行白名单 acl_actions.py）。"
+    },
+    {
+      "pattern": 5,
+      "name": "指标自检",
+      "r376_deviation": "高读数（turn .80/reuse 2/2）内部量纲、小分母；缺外部结果",
+      "current_status": "残留",
+      "evidence": "archive/.self-health.json 10 维读数全内部（gate_errors=0/stale=0/coupling 167模块358边/born_from 125/154/消融空转3/specimens 26/26；每维映射业界对应物但读数量纲仍内部，summary ok6/warn4/crit0）；archive/.flywheel.json turn_rate=null（basis=insufficient_criteria_active_rounds(2<3)）、reuse_gain=0.825（basis=existing_criteria_fallback 内部口径）、n_complete=0/20、n_slip=19——内部停滞如实自报；scripts/journey_review.py grep external=0 匹配（无外部维度）；archive/.attention-telemetry.json roi_status=\"closed_not_estimable_no_benefit_data\"（51 turns，诚实不伪造 ROI）；校准 n_predictions=4/n_calibratable=1，PD-001/002/003 因自指/近恒真被显式排除（archive/.executive-brief.json calibration）。修正面：外部结果指标已出现——PIL external_acceptance=1 与 assistant_acceptance=17 分列（practice_loop.py:138,:370 视图分列）；.direction.json O1-O3 leading 指标明写「不是调用/条目数本身」「禁止只读计数/自测冒充价值」。",
+      "note": "内部量纲仍主导健康/飞轮/旅程叙事，小分母仍在（外部证据 n=1、校准 n=1）；但「缺外部结果」已部分改变——外部指标从 0 到 1 且口径诚实（N/A 而非假 0、空集回退有 basis）。判残留。"
+    },
+    {
+      "pattern": 6,
+      "name": "架构哲学",
+      "r376_deviation": "遇「判断质量」概念又易加门槛/看板替代真实取舍",
+      "current_status": "已修正",
+      "evidence": "archive/.direction.json（role=manual，用户主掌）non_goals 明写「不以新增判据、元机制、图谱边或 N/M/D/C/R 数量均衡作为主要进展」「不把自测样例、只读调用计数或内部仪表当作真实实践/价值证据」；真实取舍已发生并留痕：J-001 closed（decided_by=用户、confidence=0.72、options/red_team/predictions 字段齐，archive/.judgment-docket.json）、P5 试点按 R377 预注册停止条款于 R380 关闭且「机器…不代用户选择新价值方向」（.direction.json authority）；J-002 以「收益无法确认大于误红成本」拒绝把流程升为硬门禁（判断案卷字段强制「判断质量的最小结构：备选≥2、假设、反证/红队、可证伪预测、决策权限、复看/kill」，scripts/judgment_docket.py:6）；primary_bet 明写「P5判断试点保持关闭、不重开；不新增P5工具/仪表」。",
+      "note": "R376 后的行为修正真实：P5 仪表装置被关闭而非扩产，取舍留人且可核，「加门槛/看板替代取舍」被 non_goals＋案卷＋预注册停止制度化约束。残留风险：P5 看板装置仍在（未扩产）、docket 仅 2 案偏薄、「遇判断质量概念先加机制」作为倾向可能复发——现为制度约束而非倾向根除。"
+    }
+  ],
+  "new_pattern_drifts": [
+    {
+      "name": "治理主体自我豁免（审计器超自身红线）",
+      "evidence": "scripts/cognition_gate.py 现 8037 行 / 458,347 B = 规模红线硬线 2000 的 4.0 倍（scripts/scale_redline.py:15 软1000/硬2000）；archive/.scale-waivers.json 对 scripts/cognition_gate.py XFAIL 豁免（「超硬线 2000」，owner=assistant，due=2027-03-31，split_plan 在案；history 载 R372 真拆分 8153→8004/-149 行）。门禁含 127 个 check_* 函数、「体检位」出现 357 次，每轮持续新增体检位（R273-R413：LAT/OM/OA/CS/ABL/JA/MRA/CPF/ACL/AL/DR/RS/BOOT/PERF/ABS/DC/DA/CM/SDA/GV/CLL/FLY/GL/TLN/THRY/HIST/JOURNEY/TOK/CTOP…）。",
+      "note": "系统最大单体是审计器自身，且被自己执行的红线白名单豁免；元机制数量随轮次持续增长构成进展错觉来源。R376 六模式未覆盖「门禁自身」。缓解：豁免登记 owner/due/split_plan 且有真拆分执行（非纯豁免），判为受管新漂移。"
+    },
+    {
+      "name": "台账日志化·脱离总量预算",
+      "evidence": "archive/governance/growth-ledger.md 1,127,236 B / 291 个 ## 节 / 751 条，为全仓最大知识文档；scripts/cognition_gate.py:2723-2728 check_references_budget 仅扫 references/*.md（软线 200K/硬线 500K，:94-95），台账迁至 archive/governance/ 后不在总量预算域内；references 侧有 ROUND_SHARE_MAX_PCT=60%「兼当日志」判据（:101-112），台账无对等约束；每轮 C-xxx 任务日志持续写入台账。",
+      "note": "记录增长的文档自身日志化膨胀且不受任何总量/分卷判据约束——管文档规模的门禁管不到最大的知识文档。R376 模式 3 覆盖台账产出构成，未覆盖台账本体的体积/预算逃逸。"
+    },
+    {
+      "name": "备份快照永久化（安全副本堆积）",
+      "evidence": "仓库根 14 个 .xxx-backup-YYYYMMDD 目录（.abstraction-lattice/.active-loop/.dshrew/.first-principles/.fp2/.g1/.g1-interface/.life/.mra/.p0-fix/.perf-fix/.r316/.r320/.saydo），全部产生于 2026-12-17/18 两日爆发，至 R418（约 6 周后）仍在，无 owner/due/退役生命周期；另有 .dshrew-backup-latest 等指针文件。对照：reference 生命周期已有 register/review/retire 全链（scripts/ref_lifecycle.py），根级临时备份无同等机制。",
+      "note": "「小步回滚/可恢复」哲学漂移为无退场路径的副本堆积——安全机制自身成为格局负担（LH 格局体检只跟踪备份目录计数，不退役它们）。R376 未覆盖。"
+    }
+  ],
+  "summary": "六大模式：已修正 2（模式4 编排——该不该做/先做什么/何时停三问均有机制+selftest，WIP 超限含 support 判红；模式6 架构哲学——non_goals 禁止数量均衡当进展，P5 按预注册条款关闭、J-002 拒加硬门禁，真实取舍留痕），残留 4（模式1 派生视图 69→112 继续增长、健康叙事仍派生主导；模式2 门禁 PASS 仍只证结构自洽——gate:8024-8025 自承，全仓无判断收益判据，GV 21/21 全 verified 零证伪；模式3 近 50 轮台账产出仍由修门禁/自证/机制建设主导，外部验收仅 1；模式5 self_health/flywheel/journey 仍全内部量纲、外部证据 n=1 小分母仍在）。新发现设计模式漂移 3 项：治理主体自我豁免（gate 8037 行=硬线 4 倍且 XFAIL 白名单）、台账日志化脱离总量预算（1.13MB 在 references 预算域外）、备份快照永久化（14 个根级备份目录无退役）。总判断：R376 的自证/内闭环偏差在门禁声明层（PASS 射程）、WIP/停止条件层、外部入口层（PIL，外部验收 0→1）获得实质制度对冲，但指标叙事的内部量纲主导、派生数量增长、台账产出构成与门禁结构合法性本质未变；治理装置自身（门禁膨胀/台账超预算/副本堆积）成为新的漂移面。"
+}

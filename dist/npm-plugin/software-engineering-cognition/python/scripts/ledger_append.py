@@ -52,7 +52,10 @@ NUM_RE_ITEM = re.compile(r'(?m)^[ \t]*(?:[-*][ \t]*)?\*\*([NMDCR])-(\d+)')
 # 幂等（target/本批已有标题则不补）。世界知识：写入时校验 schema 是数据库/日志
 # 写入口的标准职责（write-time invariant），不是事后清洗。
 HEAD_R = re.compile(r'(?m)^#{2,3}\s*R(\d+)\b')
-ITEM_ROUND = re.compile(r'(?m)^[ \t]*(?:[-*][ \t]*)?\*\*[NMDCR]-(\d+)（R(\d+)）')
+# R418 根因修复：原正则要求数字后紧跟 ） ，不匹配实际条目格式 **N-XXX（RXXX·主题）**
+# （·主题后缀），致 ensure_round_heading 自动补标题自 R326 停摆、## 标题断档 R408、
+# state.json 保鲜与 G10 读断源（轮次记账分叉）。放宽为 （R数字(·任意非）后缀)?） 。
+ITEM_ROUND = re.compile(r'(?m)^[ \t]*(?:[-*][ \t]*)?\*\*[NMDCR]-(\d+)（R(\d+)(?:·[^）]*)?）')
 
 
 def ensure_round_heading(text, target_text):
@@ -73,6 +76,55 @@ def ensure_round_heading(text, target_text):
         return text, []
     head = "\n".join("## R%d 认知登记（写入器自动补标题）" % m for m in missing)
     return head + "\n\n" + text + "\n", missing
+
+
+def _backfill_round_allocs(root, rounds):
+    """R418 非实例修复：写入口保证「标题在 ⇒ alloc 在」一致性。
+
+    ensure_round_heading 是写前结构守卫（补缺失 ## R<m> 标题，但不取号），
+    collision_scan 要求轮次标题有注册表 alloc 事件（G31 硬判红）。两者脱钩
+    => 手写轮次号无 alloc => G31 硬判红（R418 暴露：ITEM_ROUND 修复恢复
+    补标题后，R410 起手写轮次号未取号的存量漂移显形）。
+
+    写入口对补完的轮次同步补 alloc 事件（显式兜底补录）：
+    - 轮次号取标题号（手写现实；不走 alloc_round max+1——标题已在
+      fresh_ids 中，max+1 会发错号）。
+    - note 字段显式标「writer-backfill」（区别于正常轮开取号，非静默）。
+    - 这是兜底；正路仍是轮开 alloc_round.alloc kind='round'；
+      取号缺位的根因仍需流程纪律（见台账 reflow 观察点）。
+    """
+    if not rounds:
+        return
+    import alloc_round as _ar
+    existing = set()
+    try:
+        for ev in _ar.read_events(root):
+            if ev.get("event") == "alloc" and ev.get("kind") == "round":
+                try:
+                    existing.add(int(ev["num"]))
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    import uuid
+    import time
+    import os as _os
+    from datetime import datetime
+    for m in rounds:
+        m = int(m)
+        if m in existing:
+            continue
+        _ar.append_event(root, {
+            "kind": "round", "num": m,
+            "domain": _ar.DEFAULT_DOMAIN,
+            "ts": time.time(),
+            "time": datetime.now().isoformat(timespec="seconds"),
+            "session": _os.environ.get("WB_SESSION_ID", ""),
+            "pid": _os.getpid(),
+            "token": uuid.uuid4().hex[:8],
+            "event": "alloc",
+            "note": "writer-backfill",
+        })
 
 
 def _claimed(root):
@@ -291,6 +343,10 @@ def append(root, book, text, token, actor="ledger_append", root_layer="L2",
     text, _heads_added = ensure_round_heading(text, _read_target(target))
     if _heads_added:
         rec["round_headings_added"] = _heads_added
+        # R418 非实例修复：写入口保证「标题在 ⇒ alloc 在」一致性——补完的轮次
+        # 同步补 alloc 事件，避免 collision_scan G31 硬判红（详见
+        # _backfill_round_allocs 注释；正路仍是轮开取号，兜底非静默）。
+        _backfill_round_allocs(root, _heads_added)
     # R137：追加前必须保证段落分隔。首版直接 fh.write(text)，于是
     # 「…E2。## R137 实跑登记」粘在上一行末尾——段头不在行首，
     # check_growth_escalation 的 ^## 正则认不出，台账写了但门禁读不到。

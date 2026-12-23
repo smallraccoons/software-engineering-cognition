@@ -1,0 +1,89 @@
+{
+ "rechecks": [
+  {
+   "item": 1,
+   "name": "主攻没被实践，基础设施吃掉注意力",
+   "r376_claim": "R375粗账10项main_bet仅1、support7；新增多服务自证与看板；「均衡生产→基础设施繁荣」换壳",
+   "current_status": "残留",
+   "evidence": "①主攻已改定义为R386 PIL（archive/.direction.json version=R386、primary_bet=外部真实实践入口与验收闭环、active_main_bet=True），但 archive/governance/practice-loop.jsonl 18条任务全部 source=user（用户轮内指令）且标题全为内部机制工作（生命周期推广/模式治理/Meta-SOP/GV契约等）；末条PR-018止于R410（2026-12-22 14:14:58），R411-R418无登记；.workbuddy/mcp-calls.jsonl 3914行中 practice 工具调用=0（全走CLI登记）。②近轮R414-R416产出全为基础设施：growth-ledger.md:5999 N-359（GV全覆盖21/21+ACL规模拆分）、:6006 N-360（docstring升约+两项不改裁定）、:6013 N-361（GV机制三线审计+3项P2修复）；archive/governance/r416-audit/ 两份审计件。③累计注意力仍support偏重：archive/.executive-brief.json:444-449 by_bucket main_bet=12/support=25/explore=1/maintenance=7（n=46，R406快照）。④archive/.attention-ledger.jsonl 止于R393（47行），R394-R418无粗账条目——主攻饥饿在机器读数上不可见。",
+   "note": "形态已换：从「建判断试点」转为「建实践入口」，P5确按预注册关闭（J-001 closed R380）；但外部真实任务流入仍为0，主攻机制本身成了被持续维护的基础设施，R414-R416仍全是基础设施。判残留。"
+  },
+  {
+   "item": 2,
+   "name": "预测/评分可自指，校准力弱",
+   "r376_claim": "PD-001/002/003自指；若全命中Brier好看但测的是内部书账；校准指标成假信号",
+   "current_status": "残留",
+   "evidence": "①archive/.executive-brief.json:474-518 calibration：n_predictions=4、n_calibratable=1、n_noncalibration_prob=3；PD-001/002/003 理由与R376逐字相同（:478-494），但已被显式排除出Brier（R379①校准准入：calibration+eligible+resolution_spec缺一不计分，brief:60）。②PD-005为R376/R377新增的真前瞻预测，R377诚实结算 binary=0/Brier=0.04（:496-509，resolution_spec_rule 明定非自测口径）——真实校准事件。③但R377后无任何新增可校准预测：pending_calibration_predictions=[]（:388）；PD-004 qualitative 未到期（resolution_at=2027-03-31，:358-369）。④n_calibratable=1、n_resolved=1——校准样本仍为个位数单点。",
+   "note": "自指风险被制度性containment（非校准项显式剔除+准入闸修复+PD-005诚实结算），但无新增非自指预测，校准力仍近零。判残留（部分改善）。"
+  },
+  {
+   "item": 3,
+   "name": "一屏简报与验收停在纸面，遥测未被简报消费",
+   "r376_claim": "内容长期复制R373输入，未列待决预测原文/kill条件/轮次增量；遥测未被简报消费",
+   "current_status": "残留",
+   "evidence": "①字面修复到位：scripts/executive_brief.py:97-102 消费 .attention-telemetry.json 投影（:24 import attention_telemetry），:193-199 渲染kill条件/最强反方/失败方式/待决预测原文进简报，:298-304 check强制 telemetry_hash 与现行AT快照一致（不一致判ERROR）；scripts/cognition_gate.py:4337-4341 check_growth_loop 真调用 _eb.check；实测重算hash=03f2368ed3402abd 与存储一致（archive/.executive-brief.json:984）。②但视图链整体停摆：AT快照 captured_at=2026-12-22T05:25Z、round_costs n=37 仅覆盖到R408；简报 generated_at=2026-12-22T14:49Z、assessment.as_of=R406（:51）；state.json:4 round=R408；scripts/.budget-ledger.jsonl 末条 ts=2026-12-22T22:49:25 round=408。当前R418，简报滞后10轮。③archive/.gate-verdict.json（2026-12-22 22:51:38）PASS 0err 2warn——gate只校验简报↔AT内部一致性，无「相对当前轮陈旧」探针，绿灯掩盖陈旧。",
+   "note": "「遥测未被简报消费」已在机制层修复（消费+哈希强制+gate调用）；但「停在纸面」以新形态复发——视图链停在R408且gate全绿，简报不再是活投影。判残留。"
+  },
+  {
+   "item": 4,
+   "name": "WIP语义制造僵尸，停止条件无机器探针",
+   "r376_claim": "已决仍占断车道；E-001到R375停止点未停无机器探针；support无上限却吞注意力；WIP满成回避借口",
+   "current_status": "残留",
+   "evidence": "①机制在场：archive/.direction.json orchestration.wip_limits={断:2,探:1,support:1}（support上限1）；scripts/growth_loop.py:403-413 explore_stop_due 探针（探索到预定停止轮未收束→机器报缺口）；:351-378 support_crowds_main_bet 注意力守衡探针；J-001按预注册停止条件于R380真实关闭（archive/.executive-brief.json:103-115）——停止条款被执行过一次。②当前读数无僵尸：brief attention.wip active全0、monitoring_decided=[J-002]、monitoring_past_due=[]（:406-426）；queue唯一项（cognition_gate.py+33白名单）due=2027-03-31未逾期（:428-438）。③但探针当前失效：attention-ledger.jsonl 止于R393，_probe_attention_balance 只能看到R393（该轮 main_bet=1+support=1 平衡→永不报），R394-R418注意力构成机器不可见；且 :359 active_main_bet=false 逃生门在主攻关闭时全免检。④事实上R410-R416全为机制加固（support型）而主攻外部任务=0——正是该探针应报的形态，因数据源停摆未报。",
+   "note": "僵尸占lane/已决未停的语义问题已修复（当前无违规、探针与停止条款在场且执行过）；但「support吞注意力无机器探测」半残留——探针在场而观察源R393后停摆，处于事实盲态。判残留。"
+  },
+  {
+   "item": 5,
+   "name": "自动判域v1名大于实，真实使用0",
+   "r376_claim": "route_task是显式信号查表非黑箱自动抽取；route_task全自测夹具、executive_brief真实调用0；只配称「判域建议模板」",
+   "current_status": "已修正",
+   "evidence": "①命名诚实化：route_task正名「判域建议模板v1」（R379⑤，brief:60），输出自声明 tool_role=判域建议模板 / auto_extracts_signals=False，scripts/mcp_server.py S20断言校验该声明在场（:955-960区）——与R376「只配称建议模板」的裁定一致，名实相符。②自测污染修复：scripts/mcp_server.py:663-677 _log_call R378自测期间不写使用日志，S21断言自测前后日志字节不变（:960）；R378前selftest每次向真实日志写6条的问题已除（brief:59）。③真实使用仍0（事实未变）：.workbuddy/mcp-calls.jsonl 3914行中 executive_brief=0；route_task=30 全在2026-12-20且仅2种自测签名（{}与全signals各15）；practice工具=0；R376后无新增真实调用。",
+   "note": "「名大于实」的虚名问题已修正（诚实正名+自声明+断言在场）；「真实使用0」非命名缺陷而是采用失败事实，转入项1/6与漂移3/4继续追踪，不因此判残留。"
+  },
+  {
+   "item": 6,
+   "name": "Goodhart/自证惯性，须停扩收束",
+   "r376_claim": "新工具一上线自证全过但全是夹具；无法用自测数量回答判断力提升；必须停扩、收束、把验收绑到非自测使用与真实安排改变",
+   "current_status": "恶化",
+   "evidence": "①扩产未收束（宏观恶化）：R376后新增机制族≥10——PIL(R386)、ref_lifecycle(R390)、carrier_lifecycle(R392-393)、pattern_governance+manifest(R396)、Meta-SOP(R395)、growth迁移(R399)、growth_verification契约(R413)、CPF probe面(R410)、否定性断言取证律(R410)；practice-loop 18任务、growth-ledger R407-R416每轮有新机制（brief:73-87）。direction non_goals明写「不以新增判据、元机制、图谱边或N/M/D/C/R数量均衡作为主要进展」（brief:37），但R387-R406实际产出恰是元机制推广序列。②自证仍自指：archive/governance/growth-verification.json 21条全verified、0 falsified——验证体系自诞生从未证伪过任何主张；「真实数据消费」的对象仍是仓内自身台账（699条目/162轮等），非外部使用。③自证质量确有提升（诚实记录）：17/21条证据含实跑成分，其中条目17 scope_split AST审计抓出真实违规 scripts/_r414_aggregate.py:13（真实缺陷判别）；practice_loop selftest含4个拒绝判别例（未交付先验收/无认知回流/引用不存在认知/假复用均被拒，scripts/practice_loop.py selftest节②③④④b）；S21日志隔离断言。④「验收绑到非自测使用」未实现：18/18 PIL任务由assistant验收（archive/.practice-loop.json external_acceptance=1/18，且该1亦为轮内用户指令），外部真实任务流入0。",
+   "note": "P5试点确按预注册真实关闭（R380，一次真收束）；自证质量从纯夹具升级为夹具+内部真实数据+拒绝判别。但扩产未收束、自证面随每一代工具增长、Goodhart面大于R376。宏观判恶化。"
+  }
+ ],
+ "four_drifts": [
+  {
+   "drift": "指标自我繁殖（Goodhart）",
+   "current_status": "残留",
+   "evidence": "指标族继续增长：GV覆盖率21/21=100%（growth-verification.json）、模式治理breadth=1.00/depth=0.833（growth-ledger R399）、reuse_gain=0.825（brief:522）、hygiene=0.60（gate-verdict warn）、assembly_depth/abstract_ratio/turn_rate等逐轮新读数；R392-R406轮次叙事即指标叙事（breadth 0.67→1.00等，brief:73-87）。containment面：direction non_goals明确不以此为主要进展（brief:37），gate仍出hygiene/白名单2条warn（archive/.gate-verdict.json）——自我批评读数仍在工作。"
+  },
+  {
+   "drift": "结构一致冒充决策准确",
+   "current_status": "残留",
+   "evidence": "gate结构绿灯延续：PASS 0err 2warn@515源（archive/.gate-verdict.json 2026-12-22 22:51:38）；决策准确证据仍缺席：roi_status=closed_not_estimable_no_benefit_data（brief:980）、n_calibratable=1/n_resolved=1、external_acceptance=1/18。J-001曾诚实裁（partially_supported/A3 falsified，brief:117-128）证明机制能工作，但R380后无新的决策质量复核；结构PASS与「判断更准」之间仍无证据桥。"
+  },
+  {
+   "drift": "内部观察冒充战略焦点",
+   "current_status": "恶化",
+   "evidence": "观察层自身停摆：attention-ledger止于R393、AT遥测止于R408、简报止于R406/R408、state.json=R408、budget-ledger止于R408，而growth-ledger叙事到R416。R410-R416产出全为内部机制观察/审计（N-361「机制消费链真实非自说自话」本身即内部观察，growth-ledger:6013）。MCP日志累计874×3高频只读轮询（criteria_list/disposition_list/rulings_pending/jr_latest，2026-12-13→12-21，同参数签名）——direction non_goals虽明确不把只读计数当价值证据（brief:42），但朴素「使用量」读数仍被其虚增。战略焦点（外部真实任务）仍为0。较R376更甚：当时至少遥测在实时采集。"
+  },
+  {
+   "drift": "工具产出冒充行动价值",
+   "current_status": "残留",
+   "evidence": "部分改善：验收分列external/assistant observer且分开报数（archive/.practice-loop.json external_acceptance=1/assistant_acceptance=17），认知回流强制（18/18 closed_with_learning、reused_decisions=16），J-001因「无价值证据」被关闭（原则被应用过一次）。但17/18由assistant自验收，PIL产出仍未绑定外部行动价值；executive_brief/route_task/practice MCP真实使用仍全为0。"
+  }
+ ],
+ "new_drifts": [
+  {
+   "drift": "实践入口自 practice（自指intake）",
+   "evidence": "主攻是「吸收外部真实实践」，但intake循环只吸收自身：18/18任务 source=user（用户轮内指令）且内容全为assistant自生成的机制工作；MCP practice入口调用=0（全走CLI）；外部独立验收≈0（external_acceptance=1，且该条observer亦为轮内用户指令，practice-loop.jsonl PR-018）；O1 leading「真实任务数（非自测）、来源分布」实质未达成——无一条来自独立外部意图的任务。R411-R418甚至无新登记，入口自身也在停摆。"
+  },
+  {
+   "drift": "轮次记账分叉：观察层停服而gate全绿",
+   "evidence": "state.json round=R408（generated 2026-12-22）vs growth-ledger叙事R416（N-361，archive/governance/growth-ledger.md:6013）vs 会话当前R418——三个轮次读数分叉；scripts/judgment_docket.py current_round() 读state.json，所有轮次键控探针（到期/explore_stop/方向复盘）按R408静默少算；attention-ledger止于R393、AT止于R408、budget-ledger止于R408；archive/.gate-verdict.json PASS 0err 2warn不含任何「轮次分叉/观察陈旧」条目。防漂移机制自身静默停服，而门禁仍绿——当前最重要的新漂移。"
+  },
+  {
+   "drift": "审计/加固即产出（audit-of-audit）",
+   "evidence": "R414-R416=GV全覆盖（N-359）→GV方法论docstring+两项不改裁定（N-360）→GV机制三线审计+3项P2修复（N-361），archive/governance/r416-audit/ 留两份审计件（_r416_consume_audit.json/_r416_reflow_test.json）；每轮消耗一个轮次产出内部质量保证，无外部价值增量。属漂移1/3的变体，但审计本身已成为轮次产出形态，单列。"
+  }
+ ],
+ "summary": "六项裁定：1已修正（项5命名诚实化）、4残留（项1/2/3/4）、1恶化（项6扩产未收束、自证面随代际增长）；四大漂移：3残留、1恶化（内部观察冒充战略焦点——观察层停摆而轮次叙事照旧）；新漂移3项：实践入口自practice（18/18自生成任务、外部0）、轮次记账分叉/观察层停服而gate全绿（state=R408 vs ledger=R416 vs 当前R418，探针按R408少算）、审计即产出（R414-R416）。核心判断：系统的自律层（预注册停止条款/P5真实关闭/PD-005诚实结算/observer分离/拒绝判别selftest/自测日志隔离）是真实的、优于R376；但「外部真实价值」主线仍为0证据，且观察层（注意力台账/遥测/简报/state）整体停在R393-R408而门禁全绿——防漂移机制自身停服是当前最大的残留风险，优先于任何新功能。"
+}

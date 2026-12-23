@@ -396,12 +396,12 @@
   }
  ],
  "attention": {
-  "n_gaps": 1,
+  "n_gaps": 3,
   "by_mode": {
-   "炼": 1
+   "炼": 3
   },
   "by_bucket": {
-   "support": 1
+   "support": 3
   },
   "wip": {
    "limits": {
@@ -429,10 +429,28 @@
    {
     "mode": "炼",
     "bucket": "support",
+    "priority": "p0",
+    "owner": "user",
+    "due": "2027-03-31",
+    "title": "方向契约到复看轮 R409：对照结果/假设决定续/改/停/退役",
+    "recommendation": "复盘结果与预测，续用/改主攻/换方向；不允许默认无限延期"
+   },
+   {
+    "mode": "炼",
+    "bucket": "support",
     "priority": "p1",
     "owner": "assistant",
     "due": "2027-03-31",
-    "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +33",
+    "title": "R418 无任何补正回流 R 条（四步闭环真缺步）",
+    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
+   },
+   {
+    "mode": "炼",
+    "bucket": "support",
+    "priority": "p1",
+    "owner": "assistant",
+    "due": "2027-03-31",
+    "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +38",
     "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单"
    }
   ],
@@ -521,470 +539,37 @@
   "turn_rate": null,
   "reuse_gain": 0.825,
   "n_born_win": 0,
-  "n_slip": 19
+  "n_slip": 20
  },
  "telemetry": {
   "available": true,
   "rounds": [
    {
-    "round": "R372",
-    "turn": 1,
-    "status": "completed",
-    "wall_seconds": 2520.3,
-    "assistant_messages": 183,
-    "input_tokens_uncached": 309542,
-    "output_tokens": 157392,
-    "cache_read_tokens": 58410496,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 58877430
-   },
-   {
-    "round": "R373",
-    "turn": 3,
-    "status": "completed",
-    "wall_seconds": 1082.5,
-    "assistant_messages": 55,
-    "input_tokens_uncached": 36246,
-    "output_tokens": 72183,
-    "cache_read_tokens": 31770112,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 31878541
-   },
-   {
-    "round": "R374",
-    "turn": 4,
-    "status": "completed",
-    "wall_seconds": 254.1,
-    "assistant_messages": 23,
-    "input_tokens_uncached": 17999,
-    "output_tokens": 18625,
-    "cache_read_tokens": 14532224,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 14568848
-   },
-   {
-    "round": "R375",
-    "turn": 5,
-    "status": "completed",
-    "wall_seconds": 564.9,
-    "assistant_messages": 42,
-    "input_tokens_uncached": 25008,
-    "output_tokens": 41136,
-    "cache_read_tokens": 28527360,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 28593504
-   },
-   {
-    "round": "R376",
+    "round": "R418",
     "turn": [
-     6,
-     7
+     26,
+     27,
+     28,
+     29
     ],
-    "status": "completed_after_abort",
-    "wall_seconds": 2018.1,
-    "assistant_messages": 130,
-    "input_tokens_uncached": 1269082,
-    "output_tokens": 122327,
-    "cache_read_tokens": 79062272,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 80453681
-   },
-   {
-    "round": "R377",
-    "turn": 8,
-    "status": "completed",
-    "wall_seconds": 993.6,
-    "assistant_messages": 45,
-    "input_tokens_uncached": 58095,
-    "output_tokens": 99937,
-    "cache_read_tokens": 30165504,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 30323536
-   },
-   {
-    "round": "R378",
-    "turn": 9,
-    "status": "completed",
-    "wall_seconds": 612.1,
-    "assistant_messages": 23,
-    "input_tokens_uncached": 24063,
-    "output_tokens": 29100,
-    "cache_read_tokens": 16446720,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 16499883
-   },
-   {
-    "round": "R379",
-    "turn": 10,
-    "status": "completed",
-    "wall_seconds": 952.9,
-    "assistant_messages": 67,
-    "input_tokens_uncached": 417666,
-    "output_tokens": 117956,
-    "cache_read_tokens": 14864512,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 15400134
-   },
-   {
-    "round": "R380",
-    "turn": [
-     11,
-     12
-    ],
-    "status": "completed_after_abort",
-    "wall_seconds": 3995.3,
-    "assistant_messages": 157,
-    "input_tokens_uncached": 681216,
-    "output_tokens": 164789,
-    "cache_read_tokens": 61677184,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 62523189
-   },
-   {
-    "round": "R381",
-    "turn": 13,
-    "status": "completed",
-    "wall_seconds": 1950.9,
-    "assistant_messages": 37,
-    "input_tokens_uncached": 22370,
-    "output_tokens": 42674,
-    "cache_read_tokens": 25370368,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 25435412
-   },
-   {
-    "round": "R382",
-    "turn": 14,
-    "status": "completed",
-    "wall_seconds": 2485.0,
-    "assistant_messages": 46,
-    "input_tokens_uncached": 669021,
-    "output_tokens": 56355,
-    "cache_read_tokens": 16681216,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 17406592
-   },
-   {
-    "round": "R383",
-    "turn": 15,
-    "status": "completed",
-    "wall_seconds": 727.4,
-    "assistant_messages": 16,
-    "input_tokens_uncached": 251789,
-    "output_tokens": 18844,
-    "cache_read_tokens": 4025088,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 4295721
-   },
-   {
-    "round": "R384",
-    "turn": 16,
-    "status": "completed",
-    "wall_seconds": 3942.7,
-    "assistant_messages": 82,
-    "input_tokens_uncached": 49120,
-    "output_tokens": 63630,
-    "cache_read_tokens": 27393920,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 27506670
-   },
-   {
-    "round": "R385",
-    "turn": 17,
-    "status": "completed",
-    "wall_seconds": 1827.1,
-    "assistant_messages": 23,
-    "input_tokens_uncached": 13773,
-    "output_tokens": 27518,
-    "cache_read_tokens": 9339136,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 9380427
-   },
-   {
-    "round": "R386",
-    "turn": 18,
-    "status": "aborted",
-    "wall_seconds": 2.1,
-    "assistant_messages": 1,
-    "input_tokens_uncached": 0,
-    "output_tokens": 0,
+    "status": "in_progress",
+    "wall_seconds": 2573.0,
+    "assistant_messages": 81,
+    "input_tokens_uncached": 9182342,
+    "output_tokens": 348450,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
-    "total_observed_tokens": 0
-   },
-   {
-    "round": "R387",
-    "turn": 19,
-    "status": "completed",
-    "wall_seconds": 1021.1,
-    "assistant_messages": 34,
-    "input_tokens_uncached": 21811,
-    "output_tokens": 48454,
-    "cache_read_tokens": 15771136,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 15841401
-   },
-   {
-    "round": "R388",
-    "turn": 20,
-    "status": "completed",
-    "wall_seconds": 902.9,
-    "assistant_messages": 21,
-    "input_tokens_uncached": 10164,
-    "output_tokens": 31365,
-    "cache_read_tokens": 10833792,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 10875321
-   },
-   {
-    "round": "R389",
-    "turn": 21,
-    "status": "completed",
-    "wall_seconds": 1197.0,
-    "assistant_messages": 19,
-    "input_tokens_uncached": 8304,
-    "output_tokens": 25515,
-    "cache_read_tokens": 10479360,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 10513179
-   },
-   {
-    "round": "R390",
-    "turn": 22,
-    "status": "completed",
-    "wall_seconds": 1918.2,
-    "assistant_messages": 32,
-    "input_tokens_uncached": 18563,
-    "output_tokens": 28631,
-    "cache_read_tokens": 18878720,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 18925914
-   },
-   {
-    "round": "R391",
-    "turn": 23,
-    "status": "completed",
-    "wall_seconds": 1472.1,
-    "assistant_messages": 20,
-    "input_tokens_uncached": 10175,
-    "output_tokens": 27684,
-    "cache_read_tokens": 12636032,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 12673891
-   },
-   {
-    "round": "R392",
-    "turn": 24,
-    "status": "completed",
-    "wall_seconds": 799.9,
-    "assistant_messages": 13,
-    "input_tokens_uncached": 6030,
-    "output_tokens": 21005,
-    "cache_read_tokens": 8566144,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 8593179
-   },
-   {
-    "round": "R393",
-    "turn": 25,
-    "status": "completed",
-    "wall_seconds": 842.8,
-    "assistant_messages": 12,
-    "input_tokens_uncached": 6837,
-    "output_tokens": 16513,
-    "cache_read_tokens": 8172544,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 8195894
-   },
-   {
-    "round": "R394",
-    "turn": 26,
-    "status": "completed",
-    "wall_seconds": 822.3,
-    "assistant_messages": 10,
-    "input_tokens_uncached": 6833,
-    "output_tokens": 15390,
-    "cache_read_tokens": 7062656,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 7084879
-   },
-   {
-    "round": "R395",
-    "turn": 27,
-    "status": "completed",
-    "wall_seconds": 599.9,
-    "assistant_messages": 7,
-    "input_tokens_uncached": 6018,
-    "output_tokens": 10024,
-    "cache_read_tokens": 5040768,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 5056810
-   },
-   {
-    "round": "R396",
-    "turn": 28,
-    "status": "completed",
-    "wall_seconds": 366.9,
-    "assistant_messages": 5,
-    "input_tokens_uncached": 192424,
-    "output_tokens": 9155,
-    "cache_read_tokens": 837888,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 1039467
-   },
-   {
-    "round": "R397",
-    "turn": 29,
-    "status": "completed",
-    "wall_seconds": 889.0,
-    "assistant_messages": 8,
-    "input_tokens_uncached": 4522,
-    "output_tokens": 12788,
-    "cache_read_tokens": 1773952,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 1791262
-   },
-   {
-    "round": "R398",
-    "turn": 30,
-    "status": "completed",
-    "wall_seconds": 860.1,
-    "assistant_messages": 9,
-    "input_tokens_uncached": 5436,
-    "output_tokens": 8808,
-    "cache_read_tokens": 2121472,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 2135716
-   },
-   {
-    "round": "R399",
-    "turn": 31,
-    "status": "completed",
-    "wall_seconds": 525.1,
-    "assistant_messages": 7,
-    "input_tokens_uncached": 4348,
-    "output_tokens": 8532,
-    "cache_read_tokens": 1739136,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 1752016
-   },
-   {
-    "round": "R400",
-    "turn": 32,
-    "status": "completed",
-    "wall_seconds": 755.3,
-    "assistant_messages": 10,
-    "input_tokens_uncached": 7393,
-    "output_tokens": 7392,
-    "cache_read_tokens": 2604672,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 2619457
-   },
-   {
-    "round": "R401",
-    "turn": 33,
-    "status": "completed",
-    "wall_seconds": 586.5,
-    "assistant_messages": 6,
-    "input_tokens_uncached": 4444,
-    "output_tokens": 8383,
-    "cache_read_tokens": 1647744,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 1660571
-   },
-   {
-    "round": "R402",
-    "turn": 34,
-    "status": "completed",
-    "wall_seconds": 524.8,
-    "assistant_messages": 5,
-    "input_tokens_uncached": 3591,
-    "output_tokens": 6690,
-    "cache_read_tokens": 1425792,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 1436073
-   },
-   {
-    "round": "R403",
-    "turn": 35,
-    "status": "completed",
-    "wall_seconds": 1050.4,
-    "assistant_messages": 15,
-    "input_tokens_uncached": 17299,
-    "output_tokens": 9028,
-    "cache_read_tokens": 4482560,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 4508887
-   },
-   {
-    "round": "R404",
-    "turn": 36,
-    "status": "completed",
-    "wall_seconds": 2851.4,
-    "assistant_messages": 21,
-    "input_tokens_uncached": 9825,
-    "output_tokens": 11875,
-    "cache_read_tokens": 6803840,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 6825540
-   },
-   {
-    "round": "R405",
-    "turn": 37,
-    "status": "completed",
-    "wall_seconds": 1075.8,
-    "assistant_messages": 12,
-    "input_tokens_uncached": 6748,
-    "output_tokens": 4166,
-    "cache_read_tokens": 4072704,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 4083618
-   },
-   {
-    "round": "R406",
-    "turn": 38,
-    "status": "completed",
-    "wall_seconds": 413.4,
-    "assistant_messages": 4,
-    "input_tokens_uncached": 4088,
-    "output_tokens": 6682,
-    "cache_read_tokens": 1393536,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 1404306
-   },
-   {
-    "round": "R407",
-    "turn": 49,
-    "status": "completed",
-    "wall_seconds": 1683.3,
-    "assistant_messages": 7,
-    "input_tokens_uncached": 3086,
-    "output_tokens": 5828,
-    "cache_read_tokens": 3109376,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 3118290
-   },
-   {
-    "round": "R408",
-    "turn": 51,
-    "status": "completed",
-    "wall_seconds": 2908.9,
-    "assistant_messages": 17,
-    "input_tokens_uncached": 12132,
-    "output_tokens": 20220,
-    "cache_read_tokens": 7996288,
-    "cache_write_tokens": 0,
-    "total_observed_tokens": 8028640
+    "total_observed_tokens": 9530792
    }
   ],
   "roi_status": "closed_not_estimable_no_benefit_data",
   "unit": "assistant_user_turn（一轮=R；轮内多项不精确分摊）",
   "note": "实测逐轮usage/墙钟，仅成本向量非货币非ROI；rounds为快照，R当前轮可能in_progress；不混入易变会话元数据（session/captured_at）以保哈希稳定；session等见AT快照。"
  },
- "telemetry_hash": "03f2368ed3402abd",
+ "telemetry_hash": "ab40b1e2cab7d73e",
  "schema": 1,
  "role": "derived",
- "generated_at": "2026-12-22T14:49:26+00:00",
- "src_hash": "25c495e0ac0e64bd",
+ "generated_at": "2026-12-23T00:24:54+00:00",
+ "src_hash": "6a428c169e312e01",
  "note": "总情简报是方向/案卷/成长队列的只读投影，不是新真相源；不用于替代证据或确定性门禁。"
 }

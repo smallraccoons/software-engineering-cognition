@@ -40,11 +40,11 @@
   "throughput": {
    "world": "吞吐/性能：延迟、耗时、回归（SRE latency）",
    "reading": {
-    "specimens_at": "2026-12-22T22:41:21",
+    "specimens_at": "2026-12-23T07:24:52",
     "gate_ok": null
    },
    "status": "ok",
-   "note": "specimens 26/26（at 2026-12-22T22:41:21）"
+   "note": "specimens 26/26（at 2026-12-23T07:24:52）"
   },
   "coupling": {
    "world": "耦合/依赖：fan-in/fan-out、循环依赖",
@@ -117,5 +117,5 @@
   "total": 10
  },
  "missing_world_dims": [],
- "src_hash": "df196c9e2d1543f8"
+ "src_hash": "57a1380901dde368"
 }

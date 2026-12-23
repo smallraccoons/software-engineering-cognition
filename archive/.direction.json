@@ -143,6 +143,14 @@
   "stop_rule": "进入在制前先写完成证据、复看日或停止条件；未写清不启动重大判断/实验。"
  },
  "telemetry_round_turns": {
+  "R418": [
+   26,
+   27,
+   28,
+   29
+  ]
+ },
+ "telemetry_round_turns_archive_453fc21a": {
   "R372": 1,
   "R373": 3,
   "R374": 4,
@@ -187,7 +195,7 @@
   "R407": 49,
   "R408": 51
  },
- "telemetry_note": "DSH会话自然轮次→R号映射。R372=1；R373=3（turn2为设计咨询非计轮）；R374=4；R375=5；R376=[6,7]（turn6配额中止后用户说继续，turn7续做）；R377=8；R378=9。多turn合并分项求和并显式标记状态。轮内多项不精确分摊；ROI不估计已收束。R407=49、R408=51（R409登记：钉住会话session-453fc21a的turn/start seq 10957@00:27:42 / 11034@08:23:47，磁盘工作事件seq 10963-10964 / 11152-11155实证；turn50『核查模式成熟度』为泛化指令不并入任何轮；turn51混装的R407尾部成本归入R408，属轻微高归近似，如实留痕）。",
+ "telemetry_note": "DSH会话自然轮次→R号映射。R418=[26,27,28,29]（当前主会话 session-c94f87b4；R418 治理指令 epoch 1797979365=2026-12-23T06:42:45+08 与 turn26 起点 06:42:44 吻合，turn29 为当前 in_progress 轮；轮内多项不精确分摊，turn 边界属近似归因，如实留痕）。会话更替留痕：主会话已由 session-453fc21a（turn1-51，承载 R372-R408）更替为 session-c94f87b4（turn 编号重置 1-29）；telemetry_session_id 随之改钉当前主会话。R372-R408 的轮次→turn 归属整体存档于 telemetry_round_turns_archive_453fc21a（其 turn 数据仍在 453fc21a 会话文件、git 历史可溯），不再参与当前快照解析，以免跨会话错配成本。R409-R417 未登记（归属未知，不为过门禁而臆造并入 R418）。ROI 不估计已收束；token 量不冒充价值。",
  "closed_questions": [
   {
    "id": "Q-ROI",
@@ -231,7 +239,7 @@
   }
  ],
  "roi_policy": "成本分项实测；ROI标量closed_not_estimable，不用token量冒充价值。",
- "telemetry_session_id": "session-453fc21a-3077-4125-ab65-a0f657bf4bbb",
+ "telemetry_session_id": "session-c94f87b4-1700-40c6-ade6-b058724bf351",
  "phase": "R386 user-directed pivot: build real-practice intake & acceptance loop (external value LOOP); P5 stays closed; main bet = Practice Intake Loop (PIL)",
  "pause_new_features_until": "用户给出新方向/真实任务前（P5试点已关闭；不新增P5工具/模式/仪表，仅守成维护与正确性修复）",
  "r377_review": {

@@ -1,31 +1,51 @@
 {
-  "source_hash": "fb33596d31a2cce6ea40a33fc5d1c2c026aa4aa95ac84c0e3d941e5e4ef79f3c",
+  "source_hash": "67ae07910982c750bea11c17bac248eed5c422dd3a468bb048be59856f839e05",
   "n_sources": 515,
   "status": "PASS",
-  "at": "2026-12-22 22:51:38",
+  "at": "2026-12-23 08:30:29",
   "exit_code": 0,
   "n_err": 0,
-  "n_warn": 2,
-  "n_matrix": 178,
-  "elapsed_ms": 129983,
+  "n_warn": 6,
+  "n_matrix": 179,
+  "elapsed_ms": 108987,
   "errs": [],
   "warns": [
     {
-      "h": "13da693923d3",
-      "k": "执行深度浅：hygiene=# < #（门禁卫生）",
-      "m": "执行深度浅：hygiene=0.60 < 0.90（门禁卫生）"
+      "h": "9604b3d9857a",
+      "k": "容量治理台账落后当前轮 # 轮（台账 R# / 当前 R#）——控制器未按轮运行",
+      "m": "容量治理台账落后当前轮 10 轮（台账 R408 / 当前 R418）——控制器未按轮运行"
     },
     {
-      "h": "22ed4507e5da",
+      "h": "ee51e393ef8f",
+      "k": "执行深度浅：hygiene=# < #（门禁卫生）",
+      "m": "执行深度浅：hygiene=0.36 < 0.90（门禁卫生）"
+    },
+    {
+      "h": "7086092855e7",
       "k": "规模红线：# 白名单文件行数较登记只增不减（cognition_gate.py+#）——进度条未走",
-      "m": "规模红线：1 白名单文件行数较登记只增不减（cognition_gate.py+33）——进度条未走"
+      "m": "规模红线：1 白名单文件行数较登记只增不减（cognition_gate.py+38）——进度条未走"
+    },
+    {
+      "h": "2351f5fbbdae",
+      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
+      "m": "四步闭环：R418 无任何「补正回流产生层」R 条（真缺步）"
+    },
+    {
+      "h": "3bb6f099c17c",
+      "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
+      "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
+    },
+    {
+      "h": "97cb485aded1",
+      "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
+      "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
     }
   ],
   "prev": {
-    "source_hash": "fb33596d31a2cce6ea40a33fc5d1c2c026aa4aa95ac84c0e3d941e5e4ef79f3c",
+    "source_hash": "67ae07910982c750bea11c17bac248eed5c422dd3a468bb048be59856f839e05",
     "status": "FAIL",
-    "at": "2026-12-22 22:48:44",
-    "n_warn": 3,
+    "at": "2026-12-23 08:28:13",
+    "n_warn": 6,
     "same": true
   }
 }

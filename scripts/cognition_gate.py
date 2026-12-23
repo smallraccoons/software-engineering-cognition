@@ -6779,7 +6779,12 @@ def _refresh_state_round(root):
         _gl = (Path(str(root)) / "archive" / "governance" / "growth-ledger.md")
         if not _gl.is_file():
             return
-        _n = [int(x) for x in _re2.findall(r"^##\s*R(\d+)", _gl.read_text(encoding="utf-8", errors="ignore"), _re2.M)]
+        _gl_txt = _gl.read_text(encoding="utf-8", errors="ignore")
+        _n = [int(x) for x in _re2.findall(r"^##\s*R(\d+)", _gl_txt, _re2.M)]
+        # R418 根因修复：## 标题可能断档（ledger_append ITEM_ROUND 正则曾不匹配 ·主题格式，
+        # 自动补标题停摆）；round 从全信号最大值派生（## 标题＋行首条目头 RXXX），
+        # 不再依赖单一可能断档的源——与 gap_probe G10 同口径。
+        _n += [int(m.group(2)) for m in _re2.finditer(r"(?m)^[ \t]*(?:[-*][ \t]*)?\*\*[NMDCR]-(\d+)（R(\d+)", _gl_txt)]
         if not _n:
             return
         _p = Path(str(root)) / "state.json"

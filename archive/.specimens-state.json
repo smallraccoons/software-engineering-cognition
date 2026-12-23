@@ -1,35 +1,35 @@
 {
- "at": "2026-12-22T22:41:21",
- "src_hash": "831f49929239d0e3271ca79e4a31cd6337dcd23fd3d3a1cb96e1fa020aca42b4",
+ "at": "2026-12-23T07:24:52",
+ "src_hash": "fb86af5d8b4aa52ee0162c22444a1b5a1451d3e8718a9c3dcbf9888d8f78481b",
  "total": 26,
  "passed": 26,
  "failed": [],
  "ids": [
-  "IDEMPOTENT",
-  "TIMEBASE",
-  "SP-IN-NOFORM",
   "SP-SP-BROKEN",
   "SP-SP-CONTRADICT",
+  "SP-L3-FAILED",
+  "SP-HC-ABS",
+  "SP-IN-NOFORM",
   "SP-NV-FAILOPEN",
   "SP-MU-UNREACH",
   "SP-EXIT-CONS",
-  "SP-L3-FAILED",
   "SP-FAILCLOSED",
-  "SP-HC-ABS",
   "SP-TR-POLLUTE",
   "SP-JR-MARK2",
   "SP-TR-REGRESS",
-  "SP-LC-ORPHAN",
-  "SP-OP-NA",
   "SP-XD-NO-RCPT",
   "SP-LL-DANGLING",
   "SP-CGQ-FAKE-NAME",
   "SP-RA-DUP",
-  "SP-WO-NOWRITER",
-  "SP-WO-AIRDECL",
   "SP-CLG-NOPROBE",
   "SP-CLG-NOSPEC",
   "SP-CLG-BADTARGET",
+  "IDEMPOTENT",
+  "TIMEBASE",
+  "SP-LC-ORPHAN",
+  "SP-OP-NA",
+  "SP-WO-NOWRITER",
+  "SP-WO-AIRDECL",
   "SP-RF-NO-RECEIPT"
  ],
  "per_file": {
@@ -197,7 +197,7 @@
   "scripts/closure_gate.py": "fb7f5f695152cc261fbabed15ca1f1fe3d36b0d0db250d787f0c8aedae752c0b",
   "scripts/cogledger.py": "3b9abeed549a49dd87a92ec603fe0ea9d56e49775e08438cc76f0d729bca6134",
   "scripts/cognition_ablation.py": "95e1d05be1012325f4674bcb3e13ce25f61bc961f0e213733a314316161d664b",
-  "scripts/cognition_gate.py": "f916d79456c27e3506a66358c7f5f9a2413d5ba3c3ec4f5fca152c984efe2401",
+  "scripts/cognition_gate.py": "f9c9c63c8a4c3ba19a3d6508dc4b6fe0c14b7c53cb739c1dec6ca0748017d1c4",
   "scripts/cognition_graph.py": "c66ef72c56f812607f1b4d2b44f53f3f94b7c362582e9165c83fb7389a597ff2",
   "scripts/cognition_loop_ext.py": "2187fbc0be0f7dbba370d1b409ed3aef6c9843ebe1abfa4bca5df156748675e6",
   "scripts/cognition_metabolism.py": "4d68f29fddbb3179fac87f53434d0344e7dd89f7f01f8cb293308f6662573722",
@@ -234,7 +234,7 @@
   "scripts/family_split.py": "5290905ee918d86d839270b35741ec1d63cb4e89dd97e45b8f5c3bd53cce9103",
   "scripts/flywheel.py": "e1ffab683c7f8b9cf0c3558bc6c5cca43965836a7297bc611073ff9f2ace9869",
   "scripts/formclass.py": "25fa6b4e95c6d8ea01f1cb72d7bb48fed852e35bd465a2700abea26d847e3df4",
-  "scripts/gap_probe.py": "fb50be1fad122c13cd4cbd2f7da0aec887a470f2a0728223c46816140d63d49a",
+  "scripts/gap_probe.py": "a682266f6e729bbb41f24a67313990304cff95470ab4e8aa3cd493f1c94f1860",
   "scripts/gate_sections.py": "c31c1b58810ca0fdf7f6ec83f818ee5327c80fd2c6642d41a9f2de11165be07f",
   "scripts/gate_spec.py": "4ef025df22b71ad298b066e38f2ff60bd45f7312ad45efcd392313ec0a064c32",
   "scripts/growth_loop.py": "52d33f0a17221a736b356d2291bbb98e95fe8aa8f7bd33ea282e0e5935611b1e",
@@ -263,7 +263,7 @@
   "scripts/law_cultivation.py": "3bd33fc1bbec1744b59e94ece47b9a57d1c79975dfcd578ae44d74a0555acb9a",
   "scripts/layer_ops.py": "a1363685be93dfb74e2cc434d55dc8ea582ea71429103259e0bccf245ec90aba",
   "scripts/layout_hygiene.py": "aaef3318f0c2937d6ed5f8808d852bf7f450175d61853de2d5e6fe4e642d8ac4",
-  "scripts/ledger_append.py": "bc3834b72b0cea2d7e3b68eabd98bcc64ea6b4546ca38d822f552985aa41edde",
+  "scripts/ledger_append.py": "7311dac0457173df4bc88e65620e2dbb176f508c5e94a4cea687a80682ba4b48",
   "scripts/ledger_paths.py": "618f49c62a90b3cce117476f4b0cb1a987770844948c807030e6984f870c952d",
   "scripts/ledger_sanitize.py": "4180b205602c3f366a478d2a979dc4dbe679fe1367e46c1b0eeaf3d1b4413da9",
   "scripts/legacy_probe.py": "9063fac3b52ca57b37b49c8f17709459656cea0f928bc74a44e078b4f1b3a8ec",
@@ -345,9 +345,14 @@
  "incremental": {
   "used": true,
   "full": false,
-  "affected": [],
+  "affected": [
+   "SP-SP-BROKEN",
+   "SP-SP-CONTRADICT",
+   "SP-L3-FAILED",
+   "SP-HC-ABS"
+  ],
   "changed": [
-   "scripts/growth_verification.py"
+   "scripts/ledger_append.py"
   ]
  }
 }

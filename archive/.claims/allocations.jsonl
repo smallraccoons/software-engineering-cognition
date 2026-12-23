@@ -481,3 +481,6 @@
 {"event": "release", "kind": "N", "num": 360, "domain": "cognition-core", "token": "4ff5aa38", "ts": 1797948516.1608734, "time": "2026-12-22T22:08:36"}
 {"kind": "N", "num": 361, "domain": "cognition-core", "ts": 1797950474.5872347, "time": "2026-12-22T22:41:14", "session": "r416", "pid": 18680, "token": "4bf0efc5", "event": "alloc"}
 {"event": "release", "kind": "N", "num": 361, "domain": "cognition-core", "token": "4bf0efc5", "ts": 1797950474.7711525, "time": "2026-12-22T22:41:14"}
+{"kind": "N", "num": 362, "domain": "cognition-core", "ts": 1797980126.7525668, "time": "2026-12-23T06:55:26", "session": "r418", "pid": 13600, "token": "b302d92b", "event": "alloc"}
+{"event": "release", "kind": "N", "num": 362, "domain": "cognition-core", "token": "b302d92b", "ts": 1797980193.4563837, "time": "2026-12-23T06:56:33"}
+{"kind": "round", "num": 418, "domain": "cognition-core", "ts": 1797981471.9218006, "time": "2026-12-23T07:17:51", "session": "", "pid": 15076, "token": "8f9cee2c", "event": "alloc", "note": "writer-backfill"}

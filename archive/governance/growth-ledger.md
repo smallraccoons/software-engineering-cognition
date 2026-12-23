@@ -6017,3 +6017,12 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - falsifier: 若 --modify/视图加固/死引用绊线任一致 GV 机制回退（selftest 15/15、--check、门禁任一红），则「加固有效」判断被证伪；若 G5 回流实测被复证有缺陷（surfaced 静默），则「机制健康」判断被证伪；若死引用绊线对合法引用误报（正则误抽取），则绊线设计被证伪。
 - reverse_target: scripts/growth_verification.py, archive/governance/r416-audit/
 - reflow_to: 下一轮候选——①hygiene=0.47 读数波动归因（R415 观察点，specimens 重跑重建状态/台账构成相关，待验证）；②specimens SP-id 接入面（若要接仅 --add 时 SP-id 存在性对账即可，勿建状态反馈环——C 线审计建议）；③cognitive_bootstrap abstract_ratio 连续三轮 0 的台账构成读数归因（N-360 reflow 承继）。
+
+## R418 认知登记（写入器自动补标题）
+
+**N-362（R418·行为范式与设计模式审视与轮次记账分叉三点修复）** 用户指令「开启长期治理项，审视当前认知插件的行为范式和设计模式。发现问题，推进第一性原理的非实例修复」。三线并行审视（A 行为范式漂移／B 设计模式偏差／C cognition_gate.py 结构）→第一性裁定与修复。①轮次记账分叉三点修复（最重要真缺口，fail-open 面）：根因＝ledger_append 的 ITEM_ROUND 正则（要求数字后紧跟右括号）不匹配实际条目格式（RXXX·主题），致自动补标题自 R326 停摆、## 标题断档 R408、保鲜机制与 G10 读断源——state.json 停 R408（账本叙事已 R416）、轮次键控探针静默少算、门禁全绿不察。修复：ITEM_ROUND 正则放宽（允许·主题后缀，交叉引用误配测试通过）＋保鲜机制改全信号派生（## 标题＋行首条目头 RXXX 取最大）＋G10 同口径；实测 state.json R408→R416、自动补标题恢复（幂等验证通过）。②cognition_gate.py 瘦身裁定「无可行」：127 判据＋1239 行编排器被门禁元判据钉死（函数名/行号/调用位全登记），无 ACL 式纯数据块，唯一候选 gate_selftest 触及自判死装置；真杠杆是白名单净减增速控制而非抽取。③R376 漂移复审：行为 1 修正/4 残留/1 恶化，设计模式 2 修正/4 残留；新漂移记观察点（备份快照历史存量/治理自我豁免/台账日志化超预算/实践入口自指/审计即产出）；.gate-sections.json 已重算（消 148 行号失配）。证据级E2
+
+- borrowed_from: N-361, N-360
+- falsifier: 若修复后 state.json round 仍 <R416，或下一次台账登记未自动补 ## 标题（ensure_round_heading added 空），则本修复被证伪；若全信号派生使 round 被交叉引用虚增（超账本真实最新轮），则派生口径被证伪。
+- reverse_target: scripts/ledger_append.py, scripts/cognition_gate.py, scripts/gap_probe.py
+- reflow_to: 观察下一轮登记是否自动补 ## 标题（ITEM_ROUND 修复生效验证）；根级 14 个备份目录历史存量清理待用户裁定（不可逆操作勿擅自删除）；规模红线若持续恶化评估白名单净减增速控制（专项轮）。

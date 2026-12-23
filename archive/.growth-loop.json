@@ -1,8 +1,8 @@
 {
  "schema": 2,
  "role": "derived",
- "at": "2026-12-22T14:49:26+00:00",
- "today": "2026-12-22",
+ "at": "2026-12-23T00:24:54+00:00",
+ "today": "2026-12-23",
  "why": "R373 主动成长飞轮 v2：方向契约→P5判断/校准探针→统一队列→五模一观/注意力桶分格→白名单调度→同量复核",
  "boundary": "缺口是待处置候选，不是已证缺陷；模式/桶是注意力路由不是价值正确性证明；waiver是期限欠账；机器不代裁取向与外部归属。",
  "protocol": {
@@ -80,20 +80,60 @@
   ],
   "review": "只认同口径重算：消失才 resolved；仍在=past ineffective；新增单列"
  },
- "src_hash": "ecfb86ec85dbc275",
+ "src_hash": "2a7265d8270023f8",
  "queue": [
+  {
+   "id": "G-d12118246a",
+   "key": "direction_contract:direction_review_due:R409",
+   "source": "direction_contract",
+   "kind": "direction_review_due",
+   "subject": "R409",
+   "title": "方向契约到复看轮 R409：对照结果/假设决定续/改/停/退役",
+   "evidence": {
+    "review_at_round": "R409",
+    "current_round": 418,
+    "primary_bet": "R386用户定向：外部真实实践入口与验收闭环（Practice Intake Loop）——让来自用户/外部会话/项目的真实任务经MCP/CLI登记（带来源+可验收标准+owner/due），走完交付→验收→认知/教训回流；P5判断试点保持关闭、不重开；不新增P5工具/仪表。"
+   },
+   "decidability": "human",
+   "owner": "user",
+   "recommendation": "复盘结果与预测，续用/改主攻/换方向；不允许默认无限延期",
+   "action": null,
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": "炼",
+   "bucket": "support"
+  },
+  {
+   "id": "G-dee25a11bf",
+   "key": "round_closure:round_without_reflow:R418",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R418",
+   "title": "R418 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 418
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
   {
    "id": "G-bfc7855967",
    "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py",
    "source": "scale_redline",
    "kind": "waived_file_growth",
    "subject": "scripts/cognition_gate.py",
-   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +33",
+   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +38",
    "evidence": {
     "file": "scripts/cognition_gate.py",
-    "lines": 8037,
+    "lines": 8042,
     "base": 8004,
-    "delta": 33
+    "delta": 38
    },
    "decidability": "machine",
    "owner": "assistant",
@@ -107,12 +147,38 @@
  ],
  "schedule": [
   {
+   "gap_id": "G-d12118246a",
+   "key": "direction_contract:direction_review_due:R409",
+   "lane": "user_decision",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "方向契约到复看轮 R409：对照结果/假设决定续/改/停/退役",
+   "recommendation": "复盘结果与预测，续用/改主攻/换方向；不允许默认无限延期",
+   "owner": "user",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-dee25a11bf",
+   "key": "round_closure:round_without_reflow:R418",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R418 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
    "gap_id": "G-bfc7855967",
    "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py",
    "lane": "agent_patch",
    "mode": "炼",
    "bucket": "support",
-   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +33",
+   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +38",
    "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单",
    "owner": "assistant",
    "priority": "p1",
@@ -121,21 +187,25 @@
   }
  ],
  "summary": {
-  "n_gaps": 1,
+  "n_gaps": 3,
   "by_source": {
+   "direction_contract": 1,
+   "round_closure": 1,
    "scale_redline": 1
   },
   "by_decidability": {
-   "machine": 1
+   "human": 1,
+   "machine": 2
   },
   "by_lane": {
-   "agent_patch": 1
+   "user_decision": 1,
+   "agent_patch": 2
   },
   "by_mode": {
-   "炼": 1
+   "炼": 3
   },
   "by_bucket": {
-   "support": 1
+   "support": 3
   },
   "probes_ok": 12,
   "probes_total": 12
@@ -144,7 +214,7 @@
   {
    "probe": "direction_contract",
    "ok": true,
-   "n": 0
+   "n": 1
   },
   {
    "probe": "judgment_docket",
@@ -179,7 +249,7 @@
   {
    "probe": "round_closure",
    "ok": true,
-   "n": 0
+   "n": 1
   },
   {
    "probe": "user_actions",
@@ -1649,8 +1719,8 @@
   },
   "G-bfc7855967": {
    "first_seen": "2026-12-20T02:42:57+00:00",
-   "observed_runs": 30,
-   "last_seen": "2026-12-22T14:49:26+00:00",
+   "observed_runs": 33,
+   "last_seen": "2026-12-23T00:24:54+00:00",
    "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py"
   },
   "G-d29517c52b": {
@@ -1754,6 +1824,18 @@
    "observed_runs": 2,
    "last_seen": "2026-12-22T09:13:14+00:00",
    "key": "active_cognition_loop:stale_action_output:absorption_audit_refresh"
+  },
+  "G-d12118246a": {
+   "first_seen": "2026-12-22T23:25:18+00:00",
+   "observed_runs": 3,
+   "last_seen": "2026-12-23T00:24:54+00:00",
+   "key": "direction_contract:direction_review_due:R409"
+  },
+  "G-dee25a11bf": {
+   "first_seen": "2026-12-22T23:25:18+00:00",
+   "observed_runs": 3,
+   "last_seen": "2026-12-23T00:24:54+00:00",
+   "key": "round_closure:round_without_reflow:R418"
   }
  },
  "last_review": "RV-20261220T030350Z",

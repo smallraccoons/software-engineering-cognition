@@ -1,0 +1,815 @@
+{
+ "structure": {
+  "total_lines": 8037,
+  "n_functions": 158,
+  "n_check_functions": 127,
+  "n_noncheck_functions": 31,
+  "composition": {
+   "header_imports_constants": "1-263（模块常量63-128约65行：EXPECTED_LEVEL/tokens/阈值，全部被内部检查消费）",
+   "check_functions": "264-6274（127个check_*，约5786行：60个委托包装2398行中位28行；67个自含检查3388行中位41行）",
+   "infrastructure_selftest_target_verdict": "6275-6799（30个非check函数共2204行：main除外最大为gate_selftest 199行/capacity_metrics 80行）",
+   "main_orchestration": "6800-8038（1239行=代码950+注释230+空行59；127个显式check调用位+target模式+收据+JSON出口）"
+  },
+  "check_positions": [
+   {
+    "name": "check_judge_quantum",
+    "lines": "264-308",
+    "n_lines": 45
+   },
+   {
+    "name": "check_mechanism_map",
+    "lines": "309-393",
+    "n_lines": 85
+   },
+   {
+    "name": "check_naming_lint",
+    "lines": "407-475",
+    "n_lines": 69
+   },
+   {
+    "name": "check_write_points",
+    "lines": "476-540",
+    "n_lines": 65
+   },
+   {
+    "name": "check_family_members",
+    "lines": "541-594",
+    "n_lines": 54
+   },
+   {
+    "name": "check_landing_forms",
+    "lines": "595-620",
+    "n_lines": 26
+   },
+   {
+    "name": "check_origin",
+    "lines": "621-646",
+    "n_lines": 26
+   },
+   {
+    "name": "check_source_coverage",
+    "lines": "647-770",
+    "n_lines": 124
+   },
+   {
+    "name": "check_scope_split",
+    "lines": "771-822",
+    "n_lines": 52
+   },
+   {
+    "name": "check_mech_attribution",
+    "lines": "823-947",
+    "n_lines": 125
+   },
+   {
+    "name": "check_skill_distribution",
+    "lines": "977-1020",
+    "n_lines": 44
+   },
+   {
+    "name": "check_npm_install_freshness",
+    "lines": "1060-1190",
+    "n_lines": 131
+   },
+   {
+    "name": "check_trigger_receipt",
+    "lines": "1191-1243",
+    "n_lines": 53
+   },
+   {
+    "name": "check_landing_link",
+    "lines": "1244-1292",
+    "n_lines": 49
+   },
+   {
+    "name": "check_cell_gap_queue",
+    "lines": "1293-1324",
+    "n_lines": 32
+   },
+   {
+    "name": "check_reduce_audit",
+    "lines": "1325-1363",
+    "n_lines": 39
+   },
+   {
+    "name": "check_docnum",
+    "lines": "1364-1389",
+    "n_lines": 26
+   },
+   {
+    "name": "check_rulings",
+    "lines": "1390-1448",
+    "n_lines": 59
+   },
+   {
+    "name": "check_neg_forms",
+    "lines": "1449-1492",
+    "n_lines": 44
+   },
+   {
+    "name": "check_budget_action",
+    "lines": "1493-1518",
+    "n_lines": 26
+   },
+   {
+    "name": "check_motif_carrier",
+    "lines": "1519-1549",
+    "n_lines": 31
+   },
+   {
+    "name": "check_closure_domains",
+    "lines": "1550-1583",
+    "n_lines": 34
+   },
+   {
+    "name": "check_essence_contract",
+    "lines": "1584-1606",
+    "n_lines": 23
+   },
+   {
+    "name": "check_host_capability",
+    "lines": "1607-1629",
+    "n_lines": 23
+   },
+   {
+    "name": "check_host_sync",
+    "lines": "1630-1681",
+    "n_lines": 52
+   },
+   {
+    "name": "check_bak_recursion",
+    "lines": "1682-1721",
+    "n_lines": 40
+   },
+   {
+    "name": "check_generated_block",
+    "lines": "1722-1746",
+    "n_lines": 25
+   },
+   {
+    "name": "check_metacognitions",
+    "lines": "1747-1805",
+    "n_lines": 59
+   },
+   {
+    "name": "check_skill_exit_conservation",
+    "lines": "1806-1864",
+    "n_lines": 59
+   },
+   {
+    "name": "check_process_gates",
+    "lines": "1865-1903",
+    "n_lines": 39
+   },
+   {
+    "name": "check_status_axis",
+    "lines": "1904-1963",
+    "n_lines": 60
+   },
+   {
+    "name": "check_semantic_drift",
+    "lines": "1964-1984",
+    "n_lines": 21
+   },
+   {
+    "name": "check_joint_reviews",
+    "lines": "2079-2196",
+    "n_lines": 118
+   },
+   {
+    "name": "check_general_layer",
+    "lines": "2197-2247",
+    "n_lines": 51
+   },
+   {
+    "name": "check_promoted_principles",
+    "lines": "2248-2268",
+    "n_lines": 21
+   },
+   {
+    "name": "check_self_awareness",
+    "lines": "2269-2338",
+    "n_lines": 70
+   },
+   {
+    "name": "check_role_guard",
+    "lines": "2339-2394",
+    "n_lines": 56
+   },
+   {
+    "name": "check_gap_injection_hard",
+    "lines": "2395-2515",
+    "n_lines": 121
+   },
+   {
+    "name": "check_capacity_governance",
+    "lines": "2516-2668",
+    "n_lines": 153
+   },
+   {
+    "name": "check_layout_hygiene",
+    "lines": "2669-2702",
+    "n_lines": 34
+   },
+   {
+    "name": "check_references_budget",
+    "lines": "2723-2764",
+    "n_lines": 42
+   },
+   {
+    "name": "check_contradictions",
+    "lines": "2765-2828",
+    "n_lines": 64
+   },
+   {
+    "name": "check_growth_escalation",
+    "lines": "2829-2885",
+    "n_lines": 57
+   },
+   {
+    "name": "check_assert_bind",
+    "lines": "2886-2926",
+    "n_lines": 41
+   },
+   {
+    "name": "check_addr_law",
+    "lines": "2927-2960",
+    "n_lines": 34
+   },
+   {
+    "name": "check_specimens",
+    "lines": "2961-3039",
+    "n_lines": 79
+   },
+   {
+    "name": "check_trajectory",
+    "lines": "3040-3100",
+    "n_lines": 61
+   },
+   {
+    "name": "check_hardcode",
+    "lines": "3101-3148",
+    "n_lines": 48
+   },
+   {
+    "name": "check_silence_and_fail_open",
+    "lines": "3149-3292",
+    "n_lines": 144
+   },
+   {
+    "name": "check_family_cap",
+    "lines": "3293-3321",
+    "n_lines": 29
+   },
+   {
+    "name": "check_family_exclusive",
+    "lines": "3322-3352",
+    "n_lines": 31
+   },
+   {
+    "name": "check_capacity_rate",
+    "lines": "3353-3410",
+    "n_lines": 58
+   },
+   {
+    "name": "check_scope",
+    "lines": "3411-3475",
+    "n_lines": 65
+   },
+   {
+    "name": "check_mcp_dispatch",
+    "lines": "3476-3522",
+    "n_lines": 47
+   },
+   {
+    "name": "check_collision_selftest",
+    "lines": "3523-3560",
+    "n_lines": 38
+   },
+   {
+    "name": "check_spaces",
+    "lines": "3561-3598",
+    "n_lines": 38
+   },
+   {
+    "name": "check_intake_carrier",
+    "lines": "3599-3654",
+    "n_lines": 56
+   },
+   {
+    "name": "check_mu_nu",
+    "lines": "3655-3690",
+    "n_lines": 36
+   },
+   {
+    "name": "check_lattice",
+    "lines": "3691-3715",
+    "n_lines": 25
+   },
+   {
+    "name": "check_operator_mine",
+    "lines": "3716-3742",
+    "n_lines": 27
+   },
+   {
+    "name": "check_operator_adopt",
+    "lines": "3743-3772",
+    "n_lines": 30
+   },
+   {
+    "name": "check_criterion_synth",
+    "lines": "3773-3798",
+    "n_lines": 26
+   },
+   {
+    "name": "check_cognition_ablation",
+    "lines": "3799-3823",
+    "n_lines": 25
+   },
+   {
+    "name": "check_joint_audit",
+    "lines": "3824-3845",
+    "n_lines": 22
+   },
+   {
+    "name": "check_multiround_ablation",
+    "lines": "3846-3876",
+    "n_lines": 31
+   },
+   {
+    "name": "check_cognitive_preflight",
+    "lines": "3877-3909",
+    "n_lines": 33
+   },
+   {
+    "name": "check_active_cognition_loop",
+    "lines": "3910-3939",
+    "n_lines": 30
+   },
+   {
+    "name": "check_abstraction_lattice",
+    "lines": "3940-3968",
+    "n_lines": 29
+   },
+   {
+    "name": "check_dimension_reflow",
+    "lines": "3969-3995",
+    "n_lines": 27
+   },
+   {
+    "name": "check_recurrence_sop",
+    "lines": "3996-4022",
+    "n_lines": 27
+   },
+   {
+    "name": "check_cognitive_bootstrap",
+    "lines": "4023-4052",
+    "n_lines": 30
+   },
+   {
+    "name": "check_perf_dimension",
+    "lines": "4053-4081",
+    "n_lines": 29
+   },
+   {
+    "name": "check_absorption_audit",
+    "lines": "4082-4110",
+    "n_lines": 29
+   },
+   {
+    "name": "check_decision_closure",
+    "lines": "4111-4138",
+    "n_lines": 28
+   },
+   {
+    "name": "check_deep_absorption",
+    "lines": "4139-4166",
+    "n_lines": 28
+   },
+   {
+    "name": "check_curriculum_order",
+    "lines": "4184-4188",
+    "n_lines": 5
+   },
+   {
+    "name": "check_garden_path",
+    "lines": "4189-4193",
+    "n_lines": 5
+   },
+   {
+    "name": "check_prerequisite",
+    "lines": "4194-4198",
+    "n_lines": 5
+   },
+   {
+    "name": "check_crosscut_miner",
+    "lines": "4199-4225",
+    "n_lines": 27
+   },
+   {
+    "name": "check_say_do_alignment",
+    "lines": "4226-4252",
+    "n_lines": 27
+   },
+   {
+    "name": "check_growth_verification",
+    "lines": "4253-4279",
+    "n_lines": 27
+   },
+   {
+    "name": "check_control_loop_lens",
+    "lines": "4280-4307",
+    "n_lines": 28
+   },
+   {
+    "name": "check_flywheel",
+    "lines": "4308-4332",
+    "n_lines": 25
+   },
+   {
+    "name": "check_growth_loop",
+    "lines": "4333-4347",
+    "n_lines": 15
+   },
+   {
+    "name": "check_timeline",
+    "lines": "4348-4373",
+    "n_lines": 26
+   },
+   {
+    "name": "check_theory_lens",
+    "lines": "4374-4399",
+    "n_lines": 26
+   },
+   {
+    "name": "check_history_scope",
+    "lines": "4400-4425",
+    "n_lines": 26
+   },
+   {
+    "name": "check_journey_review",
+    "lines": "4426-4452",
+    "n_lines": 27
+   },
+   {
+    "name": "check_token_cost_governance",
+    "lines": "4453-4476",
+    "n_lines": 24
+   },
+   {
+    "name": "check_cognition_topology",
+    "lines": "4477-4661",
+    "n_lines": 185
+   },
+   {
+    "name": "check_ast_op_sem",
+    "lines": "4662-4683",
+    "n_lines": 22
+   },
+   {
+    "name": "check_cognition_graph",
+    "lines": "4684-4705",
+    "n_lines": 22
+   },
+   {
+    "name": "check_meta_distill",
+    "lines": "4706-4727",
+    "n_lines": 22
+   },
+   {
+    "name": "check_dimension_map",
+    "lines": "4728-4772",
+    "n_lines": 45
+   },
+   {
+    "name": "check_meta_domain",
+    "lines": "4773-4794",
+    "n_lines": 22
+   },
+   {
+    "name": "check_cognition_metabolism",
+    "lines": "4795-4816",
+    "n_lines": 22
+   },
+   {
+    "name": "check_family_split",
+    "lines": "4817-4838",
+    "n_lines": 22
+   },
+   {
+    "name": "check_self_health",
+    "lines": "4839-4866",
+    "n_lines": 28
+   },
+   {
+    "name": "check_self_outputs",
+    "lines": "4867-4897",
+    "n_lines": 31
+   },
+   {
+    "name": "check_counter_map",
+    "lines": "4898-4919",
+    "n_lines": 22
+   },
+   {
+    "name": "check_human_bandwidth",
+    "lines": "4920-4941",
+    "n_lines": 22
+   },
+   {
+    "name": "check_gate_sections",
+    "lines": "4942-4963",
+    "n_lines": 22
+   },
+   {
+    "name": "check_remaining_work",
+    "lines": "4964-4985",
+    "n_lines": 22
+   },
+   {
+    "name": "check_scale_redline",
+    "lines": "4986-5007",
+    "n_lines": 22
+   },
+   {
+    "name": "check_dep_observe",
+    "lines": "5008-5028",
+    "n_lines": 21
+   },
+   {
+    "name": "check_obs_disposition",
+    "lines": "5029-5050",
+    "n_lines": 22
+   },
+   {
+    "name": "check_user_actions",
+    "lines": "5051-5095",
+    "n_lines": 45
+   },
+   {
+    "name": "check_disposition_matrix",
+    "lines": "5096-5123",
+    "n_lines": 28
+   },
+   {
+    "name": "check_error_traverse",
+    "lines": "5124-5168",
+    "n_lines": 45
+   },
+   {
+    "name": "check_threshold_basis",
+    "lines": "5169-5201",
+    "n_lines": 33
+   },
+   {
+    "name": "check_meta_probe",
+    "lines": "5202-5229",
+    "n_lines": 28
+   },
+   {
+    "name": "check_round_closure",
+    "lines": "5230-5256",
+    "n_lines": 27
+   },
+   {
+    "name": "check_members_basis",
+    "lines": "5257-5296",
+    "n_lines": 40
+   },
+   {
+    "name": "check_legacy_coverage",
+    "lines": "5297-5328",
+    "n_lines": 32
+   },
+   {
+    "name": "check_cognition_ledger",
+    "lines": "5329-5409",
+    "n_lines": 81
+   },
+   {
+    "name": "check_review_carrier",
+    "lines": "5410-5474",
+    "n_lines": 65
+   },
+   {
+    "name": "check_a4_self_audit",
+    "lines": "5475-5543",
+    "n_lines": 69
+   },
+   {
+    "name": "check_signal_consumption",
+    "lines": "5544-5624",
+    "n_lines": 81
+   },
+   {
+    "name": "check_growth_ledger",
+    "lines": "5667-5707",
+    "n_lines": 41
+   },
+   {
+    "name": "check_audit_log",
+    "lines": "5708-5744",
+    "n_lines": 37
+   },
+   {
+    "name": "check_cases",
+    "lines": "5745-5762",
+    "n_lines": 18
+   },
+   {
+    "name": "check_state",
+    "lines": "5763-5891",
+    "n_lines": 129
+   },
+   {
+    "name": "check_generalized_mechanisms",
+    "lines": "5892-6114",
+    "n_lines": 223
+   },
+   {
+    "name": "check_retirement_edges",
+    "lines": "6115-6133",
+    "n_lines": 19
+   },
+   {
+    "name": "check_transition_edges",
+    "lines": "6134-6241",
+    "n_lines": 108
+   },
+   {
+    "name": "check_layer_ops_hard",
+    "lines": "6247-6274",
+    "n_lines": 28
+   },
+   {
+    "name": "check_verdict",
+    "lines": "6634-6667",
+    "n_lines": 34
+   }
+  ],
+  "responsibility_clusters": [
+   {
+    "name": "content_structure",
+    "lines": "264-947",
+    "n_checks": 10,
+    "desc": "判据量类型/机制图/命名lint/写点/族成员/落位形态/出处/来源覆盖/作用域分离/机制归属"
+   },
+   {
+    "name": "distribution_trigger_edges",
+    "lines": "948-1721",
+    "n_checks": 16,
+    "desc": "DSH安装/技能分发/npm新鲜度/触发边四件/文档编号/裁定/否定形态/预算动作/母题载体/闭包域/本质契约/宿主能力/宿主同步/备份套娃"
+   },
+   {
+    "name": "skill_content_status_axis",
+    "lines": "1722-2515",
+    "n_checks": 12,
+    "desc": "生成块/元认知/出口守恒/过程门禁/状态轴/语义漂移/JR三问/通用层/晋级原则/自觉/角色守卫/缺口注入"
+   },
+   {
+    "name": "capacity_budget_layout",
+    "lines": "2516-3654",
+    "n_checks": 19,
+    "desc": "容量治理/格局卫生/REF预算/矛盾/生长升级/断言绑定/寻址律/样本/轨迹/硬编码/静默fail-open/族上限/族排他/容量率/射程/MCP分发/碰撞自证/空间/入口载体"
+   },
+   {
+    "name": "operator_math_closure",
+    "lines": "3655-3876",
+    "n_checks": 8,
+    "desc": "μν算子/格/算子挖掘/算子采纳/判据合成/认知消融/联合审计/多轮消融"
+   },
+   {
+    "name": "cognition_loop_sop",
+    "lines": "3877-4476",
+    "n_checks": 24,
+    "desc": "认知预检/主动认知环/抽象格/维度回流/复发SOP/认知自举/性能维/吸收审计/决策闭包/深吸收/课程序/花园路径/前置/横跨母题/知行对账/生长验证/控制环透镜/飞轮/生长环/时间线/理论透镜/历史作用域/旅程回顾/token成本"
+   },
+   {
+    "name": "meta_topology_index",
+    "lines": "4477-5328",
+    "n_checks": 25,
+    "desc": "认知拓扑/AST算子语义/认知图/元蒸馏/维度图/元域/认知代谢/族分裂/自身健康/自身产出/计数图/人带宽/门禁分区/剩余工作/规模红线/依赖观测/观测处置/用户动作/处置矩阵/错误遍历/阈值依据/元探针/轮次闭包/成员依据/legacy覆盖"
+   },
+   {
+    "name": "ledger_audit",
+    "lines": "5329-5891",
+    "n_checks": 8,
+    "desc": "认知台账/检视载体/A4自审/信号消费/生长台账/审计日志/案例/状态（另有3个hard_enabled辅助）"
+   },
+   {
+    "name": "generalized_mechanisms_edges",
+    "lines": "5892-6274",
+    "n_checks": 4,
+    "desc": "通用化机制(223行最大单检)/退役边/迁移边(自读源码)/层操作硬门禁"
+   },
+   {
+    "name": "verdict_receipt",
+    "lines": "6275-6799",
+    "n_checks": 1,
+    "desc": "裁定收据check_verdict（另有print_matrix/schema守卫/gate_selftest/target模式等基础设施）"
+   }
+  ],
+  "note": "127个check_*全部落入10个职责簇（程序化核验，无未归簇）。135个main内check_形态调用中8个为跨模块委托（_mod/_lpc/_msv/_mi/_es/pack_audit/port_audit），直接调用127个=定义全集。"
+ },
+ "extractable_blocks": [
+  {
+   "name": "gate_selftest（内嵌自证套件）",
+   "lines": "scripts/cognition_gate.py:6324-6522",
+   "type": "test-suite",
+   "est_saving": 200,
+   "verdict": "唯一干净候选，但价值边际（2.5%）且触及自判死装置",
+   "migration": "迁至scripts/gate_selftests.py；函数内lazy import cognition_gate避免循环；globals()[\"ENG\"]装置改写为_g.ENG（跨模块全局变更，须保持R37判例6359-6362「装置与实现同源」语义，finally恢复）；--selftest分支(6835)经再导出或lazy import保持；配套gate_sections.py --write重算.gate-sections.json（行号漂移）",
+   "risk": "低-中。①未登记criteria-index、无外部Python消费者（peer_gate.py命中系其自身tempfile前缀，非引用）；②装置调用内部_apply_disposition/_verify_closed/check_growth_escalation并变更gate模块全局ENG——迁移破坏装置=门禁失去「自身可判死」元判据；③.gate-sections.json登记有gate_selftest(family辅助)须重算地图；④仅减2.5%，不改变「白名单进度条未走」性质"
+  },
+  {
+   "name": "自含检查族（67个自含check_*）",
+   "lines": "scripts/cognition_gate.py:散布264-6274（如ledger_audit簇5329-5891、content结构簇264-947）",
+   "type": "check-family",
+   "est_saving": 0,
+   "verdict": "否——机械钉死，不可安全抽取",
+   "migration": "理论可分族迁出+import再导出（ACL先例），但被四道机制钉死：①scope_check.py:365 key=fn.name仅当fn_file==\"cognition_gate.py\"，迁出即变\"file#name\"→.criteria-index.json的127个裸名键失配；②check_transition_edges:6155,6165自读源码扫描\"check_retirement_edges(root)\"字符串→retirement_edges及其调用位钉死本文件；③CT消费层按main调用点扫描（R158/R159/R239实测前科：循环化/助手隐藏即判「无调用点」）；④R289成文裁定（gate_sections.py:8-12）「不硬拆，做分区导航」——硬拆=共享helper import面+回归风险",
+   "risk": "高。须原子改3+文件（cognition_gate.py+scope_check.py或.criteria-index.json+自扫描字符串+地图重算），恰是仓内禁止的「第二声明源」漂移形态"
+  },
+  {
+   "name": "模块常量（EXPECTED_LEVEL/tokens/阈值）",
+   "lines": "scripts/cognition_gate.py:63-128",
+   "type": "data",
+   "est_saving": 0,
+   "verdict": "否",
+   "migration": "—",
+   "risk": "体量仅约65行；且.criteria-index.json有22条scope字段按名引用常量（如\"scope\":\"STATUS_AXIS_TOKENS\"），经scope_check._resolve_src解析——迁出即断引用。无ACL式305行纯数据块存在（已程序化扫描：无≥20行密集字面量块）"
+  },
+  {
+   "name": "main()编排",
+   "lines": "scripts/cognition_gate.py:6800-8038",
+   "type": "orchestrator",
+   "est_saving": 0,
+   "verdict": "否",
+   "migration": "—",
+   "risk": "127个显式调用位是CT消费层硬约束（不得循环化/不得藏入助手）；230行注释为R编号治理档案（R158-R413判例史），非死重。可抽的仅是出口装配逻辑，但局部变量交织、收益不抵风险"
+  },
+  {
+   "name": "委托包装（60个delegating check_*）",
+   "lines": "scripts/cognition_gate.py:散布（中位28行/个，共2398行）",
+   "type": "delegation-wrapper",
+   "est_saving": 0,
+   "verdict": "否",
+   "migration": "—",
+   "risk": "执行器早已外置（本文件即编排器：scope_check/scale_redline/port_audit/pack_audit/flywheel等经_mod或import委派）；包装本身是criteria-index登记的裸名消费判据，迁出破坏键控且每个仅省数行样板"
+  }
+ ],
+ "external_consumers": [
+  {
+   "consumer": "scripts/budget_action.py:36,78",
+   "usage": "import cognition_gate as G + getattr(G,name,None)动态取属性",
+   "contract": "模块属性面须完整（动态getattr，非显式import名）"
+  },
+  {
+   "consumer": "scripts/dep_observe.py:36-44",
+   "usage": "getattr(_g,fn_name,None)+inspect.signature适配",
+   "contract": "同上；check函数须保持可动态发现+签名不变"
+  },
+  {
+   "consumer": "scripts/ledger_append.py:244-245",
+   "usage": "_gate.check_joint_reviews(text,audit_log_text=\"\")",
+   "contract": "具名函数+签名（JR写入门禁，fail-closed）"
+  },
+  {
+   "consumer": "scripts/negatives/a4_consumer_guard.py:12",
+   "usage": "cg.check_a4_self_audit",
+   "contract": "具名函数"
+  },
+  {
+   "consumer": "scripts/negatives/auto_promote.py:18",
+   "usage": "cg.check_state",
+   "contract": "具名函数"
+  },
+  {
+   "consumer": "scripts/negatives/signal_consumption.py:15",
+   "usage": "cg.check_signal_consumption",
+   "contract": "具名函数"
+  },
+  {
+   "consumer": "scripts/negatives/transition_edges.py:14",
+   "usage": "cg.check_retirement_edges, cg.check_transition_edges",
+   "contract": "具名函数（二者互引：transition_edges自扫描retirement_edges调用位）"
+  },
+  {
+   "consumer": "archive/.criteria-index.json",
+   "usage": "127个criteria键=check裸名；22条scope按名引用模块常量；scope声明\"scripts/cognition_gate.py#check_* (AST全集)\"",
+   "contract": "键控+scope解析依赖函数留在本文件且常量名不变"
+  },
+  {
+   "consumer": "archive/.gate-sections.json",
+   "usage": "函数注册表{name,line,family}；check_gate_sections校验地图新鲜",
+   "contract": "任何行号漂移须gate_sections.py --write重算（当前已陈旧：148条行号失配+10新函数未登记——文件7730→8038漂移的直接证据）"
+  },
+  {
+   "consumer": "README.md:13",
+   "usage": "python scripts/cognition_gate.py CLI入口",
+   "contract": "CLI行为不变"
+  }
+ ],
+ "slimming_plan": "第一性结论：本文件无安全可抽取的减行块。唯一干净候选是gate_selftest（6324-6522，199行/2.5%）——未登记index、无外部消费者、单一CLI调用位，但迁移须改写其全局ENG变更装置（触及「门禁自身可判死」元判据），价值边际。其余体量是结构性的：127个登记判据+1239行编排器，其函数名/行号/调用位被门禁自身的元判据钉死（scope_check.py:365键控、check_transition_edges:6165源码自扫描、CT调用点约束、criteria-index裸名键）。这与R289成文裁定一致（gate_sections.py:8-12「不硬拆，做分区导航」——大本身非缺陷，硬拆=import面+回归风险）。「白名单进度条未走(+33)」的真杠杆不是抽取而是增速控制：每个新check增30-40行，+33漂移=基线后净新增检查；应强制白名单净减（新检查须抵偿移除），并在任何编辑后重算.gate-sections.json（当前148条陈旧）。若治理硬要求减行，gate_selftest迁移是唯一可执行路径（预期8037→约7840），风险如列。",
+ "summary": "cognition_gate.py 8037行=158函数（127个check_*分属10职责簇+31辅助），质量主体是已登记判据而非可迁数据：无ACL式纯数据块（最大密集字面量块<20行），60个委托包装的执行器早已外置。可安全抽取块=1（gate_selftest，约200行/2.5%，边际价值且触及自判死装置）；检查族/常量/main/委托包装均被scope_check键控、源码自扫描、CT调用点、criteria-index裸名键四道机制钉死——诚实答案：无有意义的可抽取瘦身，真杠杆是白名单净减增速控制。外部消费者7个Python模块（2个动态getattr+5个具名调用）+3个数据契约文件，任何迁移须保契约（ACL式import再导出仅解决属性面，解决不了键控与自扫描）。"
+}

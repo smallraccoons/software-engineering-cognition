@@ -14652,6 +14652,41 @@
    "reflow_to": "下一轮候选——①hygiene=0.47 读数波动归因（R415 观察点，specimens 重跑重建状态/台账构成相关，待验证）；②specimens SP-id 接入面（若要接仅 --add 时 SP-id 存在性对账即可，勿建状态反馈环——C 线审计建议）；③cognitive_bootstrap abstract_ratio 连续三轮 0 的台账构成读数归因（N-360 reflow 承继）。",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "N-362",
+   "kind": "N",
+   "round": 418,
+   "claim": "**N-362（R418·行为范式与设计模式审视与轮次记账分叉三点修复）** 用户指令「开启长期治理项，审视当前认知插件的行为范式和设计模式。发现问题，推进第一性原理的非实例修复」。三线并行审视（A 行为范式漂移／B 设计模式偏差／C cognition_gate.py 结构）→第一性裁定与修复。①轮次记账分叉三点修复",
+   "effective": true,
+   "borrowed_from": [
+    "N-361",
+    "N-360"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若修复后 state.json round 仍 <R416，或下一次台账登记未自动补 ## 标题（ensure_round_heading added 空），则本修复被证伪；若全信号派生使 round 被交叉引用虚增（超账本真实最新轮），则派生口径被证伪。",
+   "reverse_target": [
+    "scripts/ledger_append.py",
+    "scripts/cognition_gate.py",
+    "scripts/gap_probe.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/ledger_append.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/gap_probe.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "观察下一轮登记是否自动补 ## 标题（ITEM_ROUND 修复生效验证）；根级 14 个备份目录历史存量清理待用户裁定（不可逆操作勿擅自删除）；规模红线若持续恶化评估白名单净减增速控制（专项轮）。",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -15974,7 +16009,15 @@
    "domain_coverage": 0,
    "abstract_ratio": 0.0,
    "bad_ref": 0
+  },
+  {
+   "round": 418,
+   "items": 1,
+   "assembly_depth": 2,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
   }
  ],
- "src_hash": "c282c8599a6144fa"
+ "src_hash": "a35f65638878dfc5"
 }

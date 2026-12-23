@@ -1,7 +1,7 @@
 {
  "_derived": true,
  "why": "判据红形态的派生清单。守卫表达式即「什么输入会让它红」的机读形态。本文件不得手改：改判据 → 重扫；清单与源码不同源即失效。",
- "src_hash": "0e531c1cc4d8df5d",
+ "src_hash": "30c9f6038fc12545",
  "n_criteria": 154,
  "n_forms": 374,
  "criteria": {
@@ -2439,12 +2439,12 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 225,
+     "line": 277,
      "guard": "miss"
     },
     {
      "kind": "verdict",
-     "line": 227,
+     "line": 279,
      "guard": "return (not issues), …：issues 非空即红"
     }
    ],
@@ -2455,12 +2455,12 @@
    "forms": [
     {
      "kind": "verdict",
-     "line": 246,
+     "line": 298,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     },
     {
      "kind": "verdict",
-     "line": 249,
+     "line": 301,
      "guard": "return (not errs), …：errs 非空即红"
     }
    ],
@@ -2471,27 +2471,27 @@
    "forms": [
     {
      "kind": "cond",
-     "line": 143,
+     "line": 195,
      "guard": "(kind, num) in dup"
     },
     {
      "kind": "cond",
-     "line": 149,
+     "line": 201,
      "guard": "num != nxt"
     },
     {
      "kind": "cond",
-     "line": 153,
+     "line": 205,
      "guard": "not auto_claim"
     },
     {
      "kind": "cond",
-     "line": 166,
+     "line": 218,
      "guard": "int(got) != int(num)"
     },
     {
      "kind": "verdict",
-     "line": 172,
+     "line": 224,
      "guard": "except Exception: fail-closed——判据不可执行即红"
     }
    ],

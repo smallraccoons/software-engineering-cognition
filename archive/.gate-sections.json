@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "file": "scripts/cognition_gate.py",
- "lines": 7730,
- "n_funcs": 148,
+ "lines": 8043,
+ "n_funcs": 158,
  "sections": [
   {
    "family": "辅助",
@@ -10,30 +10,30 @@
   },
   {
    "family": "判据",
-   "n": 21
+   "n": 25
   },
   {
-   "family": "问题发现探针",
-   "n": 12
+   "family": "双表征互证",
+   "n": 15
+  },
+  {
+   "family": "治理收束探针",
+   "n": 13
   },
   {
    "family": "判据自指体检",
    "n": 11
   },
   {
-   "family": "双表征互证",
-   "n": 9
-  },
-  {
    "family": "全集对账",
    "n": 9
   },
   {
-   "family": "治理收束探针",
-   "n": 8
+   "family": "消费守卫",
+   "n": 7
   },
   {
-   "family": "消费守卫",
+   "family": "问题发现探针",
    "n": 7
   },
   {
@@ -80,742 +80,792 @@
  "funcs": [
   {
    "name": "_swallow_trace",
-   "line": 50,
+   "line": 49,
    "family": "辅助"
   },
   {
    "name": "_hoard_share",
-   "line": 111,
+   "line": 105,
    "family": "辅助"
   },
   {
    "name": "capacity_metrics",
-   "line": 137,
+   "line": 130,
    "family": "辅助"
   },
   {
    "name": "_setup_stdout",
-   "line": 218,
+   "line": 210,
    "family": "辅助"
   },
   {
    "name": "read_utf8",
-   "line": 226,
+   "line": 217,
    "family": "辅助"
   },
   {
    "name": "section_between",
-   "line": 238,
+   "line": 228,
    "family": "辅助"
   },
   {
    "name": "subsection",
-   "line": 248,
+   "line": 237,
    "family": "辅助"
   },
   {
    "name": "_gate_spec",
-   "line": 261,
+   "line": 250,
    "family": "辅助"
   },
   {
    "name": "check_judge_quantum",
-   "line": 275,
+   "line": 264,
    "family": "判据自指体检"
   },
   {
    "name": "check_mechanism_map",
-   "line": 320,
+   "line": 309,
    "family": "格坐标检索"
   },
   {
    "name": "_mod",
-   "line": 405,
+   "line": 394,
    "family": "辅助"
   },
   {
    "name": "check_naming_lint",
-   "line": 418,
+   "line": 407,
    "family": "格坐标检索"
   },
   {
    "name": "check_write_points",
-   "line": 487,
+   "line": 476,
    "family": "入口落盘"
   },
   {
    "name": "check_family_members",
-   "line": 552,
+   "line": 541,
    "family": "判据自指体检"
   },
   {
    "name": "check_landing_forms",
-   "line": 606,
+   "line": 595,
    "family": "软引用解耦"
   },
   {
    "name": "check_origin",
-   "line": 632,
+   "line": 621,
    "family": "判据自指体检"
   },
   {
    "name": "check_source_coverage",
-   "line": 658,
+   "line": 647,
    "family": "迁移边闭合"
   },
   {
    "name": "check_scope_split",
-   "line": 782,
+   "line": 771,
    "family": "射程声明"
   },
   {
    "name": "check_mech_attribution",
-   "line": 834,
+   "line": 823,
    "family": "判据"
   },
   {
    "name": "_dsh_install_target",
-   "line": 950,
+   "line": 948,
    "family": "辅助"
   },
   {
    "name": "check_skill_distribution",
-   "line": 979,
+   "line": 977,
    "family": "双表征互证"
   },
   {
    "name": "_dsh_entry_script",
-   "line": 1023,
+   "line": 1021,
    "family": "辅助"
   },
   {
    "name": "check_npm_install_freshness",
-   "line": 1062,
+   "line": 1060,
    "family": "双表征互证"
   },
   {
    "name": "check_trigger_receipt",
-   "line": 1173,
+   "line": 1191,
    "family": "判据自指体检"
   },
   {
    "name": "check_landing_link",
-   "line": 1226,
+   "line": 1244,
    "family": "软引用解耦"
   },
   {
    "name": "check_cell_gap_queue",
-   "line": 1275,
+   "line": 1293,
    "family": "射程声明"
   },
   {
    "name": "check_reduce_audit",
-   "line": 1307,
+   "line": 1325,
    "family": "冷热分层"
   },
   {
    "name": "check_docnum",
-   "line": 1344,
+   "line": 1364,
    "family": "判据"
   },
   {
    "name": "check_rulings",
-   "line": 1370,
+   "line": 1390,
    "family": "判据"
   },
   {
    "name": "check_neg_forms",
-   "line": 1429,
+   "line": 1449,
    "family": "生成器派生"
   },
   {
    "name": "check_budget_action",
-   "line": 1473,
+   "line": 1493,
    "family": "分段预算"
   },
   {
    "name": "check_motif_carrier",
-   "line": 1499,
+   "line": 1519,
    "family": "判据自指体检"
   },
   {
    "name": "check_closure_domains",
-   "line": 1530,
+   "line": 1550,
    "family": "消费守卫"
   },
   {
    "name": "check_essence_contract",
-   "line": 1564,
+   "line": 1584,
    "family": "判据"
   },
   {
    "name": "check_host_capability",
-   "line": 1587,
+   "line": 1607,
    "family": "判据"
   },
   {
    "name": "check_host_sync",
-   "line": 1610,
+   "line": 1630,
    "family": "判据"
   },
   {
    "name": "check_bak_recursion",
-   "line": 1662,
+   "line": 1682,
    "family": "判据"
   },
   {
    "name": "check_generated_block",
-   "line": 1702,
+   "line": 1722,
    "family": "生成器派生"
   },
   {
    "name": "check_metacognitions",
-   "line": 1727,
+   "line": 1747,
    "family": "判据"
   },
   {
    "name": "check_skill_exit_conservation",
-   "line": 1786,
+   "line": 1806,
    "family": "守恒对账"
   },
   {
    "name": "check_process_gates",
-   "line": 1845,
+   "line": 1865,
    "family": "判据"
   },
   {
    "name": "check_status_axis",
-   "line": 1884,
+   "line": 1904,
    "family": "判据"
   },
   {
    "name": "check_semantic_drift",
-   "line": 1944,
+   "line": 1964,
    "family": "双表征互证"
   },
   {
    "name": "_cold_jr_verify",
-   "line": 1965,
+   "line": 1985,
    "family": "辅助"
   },
   {
    "name": "jr_errata_ok",
-   "line": 2000,
+   "line": 2020,
    "family": "辅助"
   },
   {
    "name": "check_joint_reviews",
-   "line": 2059,
+   "line": 2079,
    "family": "全集对账"
   },
   {
    "name": "check_general_layer",
-   "line": 2177,
+   "line": 2197,
    "family": "判据"
   },
   {
    "name": "check_promoted_principles",
-   "line": 2228,
+   "line": 2248,
    "family": "消费守卫"
   },
   {
    "name": "check_self_awareness",
-   "line": 2249,
+   "line": 2269,
    "family": "判据"
   },
   {
    "name": "check_role_guard",
-   "line": 2319,
+   "line": 2339,
    "family": "入口落盘"
   },
   {
    "name": "check_gap_injection_hard",
-   "line": 2375,
+   "line": 2395,
    "family": "消费守卫"
   },
   {
    "name": "check_capacity_governance",
-   "line": 2496,
+   "line": 2516,
    "family": "冷热分层"
   },
   {
    "name": "check_layout_hygiene",
-   "line": 2646,
+   "line": 2669,
    "family": "判据"
   },
   {
    "name": "_budget_observe_only",
-   "line": 2678,
+   "line": 2703,
    "family": "辅助"
   },
   {
    "name": "check_references_budget",
-   "line": 2698,
+   "line": 2723,
    "family": "分段预算"
   },
   {
    "name": "check_contradictions",
-   "line": 2737,
+   "line": 2765,
    "family": "判据"
   },
   {
    "name": "check_growth_escalation",
-   "line": 2801,
+   "line": 2829,
    "family": "全集对账"
   },
   {
    "name": "check_assert_bind",
-   "line": 2858,
+   "line": 2886,
    "family": "入口落盘"
   },
   {
    "name": "check_addr_law",
-   "line": 2899,
+   "line": 2927,
    "family": "软引用解耦"
   },
   {
    "name": "check_specimens",
-   "line": 2933,
+   "line": 2961,
    "family": "守恒对账"
   },
   {
    "name": "check_trajectory",
-   "line": 3012,
+   "line": 3040,
    "family": "判据"
   },
   {
    "name": "check_hardcode",
-   "line": 3073,
+   "line": 3101,
    "family": "软引用解耦"
   },
   {
    "name": "check_silence_and_fail_open",
-   "line": 3121,
+   "line": 3149,
    "family": "判据自指体检"
   },
   {
    "name": "check_family_cap",
-   "line": 3264,
+   "line": 3293,
    "family": "家族上限"
   },
   {
    "name": "check_family_exclusive",
-   "line": 3303,
+   "line": 3322,
    "family": "家族上限"
   },
   {
    "name": "check_capacity_rate",
-   "line": 3334,
+   "line": 3353,
    "family": "冷热分层"
   },
   {
    "name": "check_scope",
-   "line": 3392,
+   "line": 3411,
    "family": "射程声明"
   },
   {
    "name": "check_mcp_dispatch",
-   "line": 3457,
+   "line": 3476,
    "family": "判据"
   },
   {
    "name": "check_collision_selftest",
-   "line": 3504,
+   "line": 3523,
    "family": "判据自指体检"
   },
   {
    "name": "check_spaces",
-   "line": 3542,
+   "line": 3561,
    "family": "判据"
   },
   {
    "name": "check_intake_carrier",
-   "line": 3580,
+   "line": 3599,
    "family": "入口落盘"
   },
   {
    "name": "check_mu_nu",
-   "line": 3636,
+   "line": 3655,
    "family": "迁移边闭合"
   },
   {
    "name": "check_lattice",
-   "line": 3672,
+   "line": 3691,
    "family": "判据自指体检"
   },
   {
    "name": "check_operator_mine",
-   "line": 3697,
+   "line": 3716,
    "family": "判据自指体检"
   },
   {
    "name": "check_operator_adopt",
-   "line": 3724,
+   "line": 3743,
    "family": "生成器派生"
   },
   {
    "name": "check_criterion_synth",
-   "line": 3754,
+   "line": 3773,
    "family": "生成器派生"
   },
   {
    "name": "check_cognition_ablation",
-   "line": 3780,
+   "line": 3799,
    "family": "全集对账"
   },
   {
    "name": "check_joint_audit",
-   "line": 3805,
+   "line": 3824,
    "family": "双表征互证"
   },
   {
    "name": "check_multiround_ablation",
-   "line": 3827,
+   "line": 3846,
    "family": "双表征互证"
   },
   {
    "name": "check_cognitive_preflight",
-   "line": 3858,
+   "line": 3877,
    "family": "双表征互证"
   },
   {
    "name": "check_active_cognition_loop",
-   "line": 3891,
-   "family": "问题发现探针"
+   "line": 3910,
+   "family": "双表征互证"
   },
   {
    "name": "check_abstraction_lattice",
-   "line": 3921,
-   "family": "问题发现探针"
+   "line": 3940,
+   "family": "双表征互证"
   },
   {
    "name": "check_dimension_reflow",
-   "line": 3950,
-   "family": "问题发现探针"
+   "line": 3969,
+   "family": "双表征互证"
   },
   {
    "name": "check_recurrence_sop",
-   "line": 3977,
-   "family": "问题发现探针"
+   "line": 3996,
+   "family": "双表征互证"
   },
   {
    "name": "check_cognitive_bootstrap",
-   "line": 4004,
-   "family": "问题发现探针"
+   "line": 4023,
+   "family": "双表征互证"
   },
   {
    "name": "check_perf_dimension",
-   "line": 4034,
-   "family": "问题发现探针"
+   "line": 4053,
+   "family": "双表征互证"
   },
   {
    "name": "check_absorption_audit",
-   "line": 4063,
+   "line": 4082,
    "family": "治理收束探针"
   },
   {
    "name": "check_decision_closure",
-   "line": 4092,
+   "line": 4111,
    "family": "治理收束探针"
   },
   {
    "name": "check_deep_absorption",
-   "line": 4120,
+   "line": 4139,
    "family": "治理收束探针"
   },
   {
    "name": "_da_check",
-   "line": 4148,
+   "line": 4167,
    "family": "辅助"
   },
   {
    "name": "check_curriculum_order",
-   "line": 4165,
+   "line": 4184,
    "family": "治理收束探针"
   },
   {
    "name": "check_garden_path",
-   "line": 4170,
+   "line": 4189,
    "family": "治理收束探针"
   },
   {
    "name": "check_prerequisite",
-   "line": 4175,
+   "line": 4194,
    "family": "治理收束探针"
   },
   {
    "name": "check_crosscut_miner",
-   "line": 4180,
+   "line": 4199,
    "family": "治理收束探针"
   },
   {
    "name": "check_say_do_alignment",
-   "line": 4207,
+   "line": 4226,
    "family": "治理收束探针"
   },
   {
+   "name": "check_growth_verification",
+   "line": 4253,
+   "family": "治理收束探针"
+  },
+  {
+   "name": "check_control_loop_lens",
+   "line": 4280,
+   "family": "判据"
+  },
+  {
+   "name": "check_flywheel",
+   "line": 4308,
+   "family": "治理收束探针"
+  },
+  {
+   "name": "check_growth_loop",
+   "line": 4333,
+   "family": "判据"
+  },
+  {
+   "name": "check_timeline",
+   "line": 4348,
+   "family": "治理收束探针"
+  },
+  {
+   "name": "check_theory_lens",
+   "line": 4374,
+   "family": "治理收束探针"
+  },
+  {
+   "name": "check_history_scope",
+   "line": 4400,
+   "family": "治理收束探针"
+  },
+  {
+   "name": "check_journey_review",
+   "line": 4426,
+   "family": "问题发现探针"
+  },
+  {
+   "name": "check_token_cost_governance",
+   "line": 4453,
+   "family": "判据"
+  },
+  {
+   "name": "check_cognition_topology",
+   "line": 4477,
+   "family": "判据"
+  },
+  {
    "name": "check_ast_op_sem",
-   "line": 4234,
+   "line": 4662,
    "family": "双表征互证"
   },
   {
    "name": "check_cognition_graph",
-   "line": 4256,
+   "line": 4684,
    "family": "全集对账"
   },
   {
    "name": "check_meta_distill",
-   "line": 4278,
+   "line": 4706,
    "family": "全集对账"
   },
   {
    "name": "check_dimension_map",
-   "line": 4300,
+   "line": 4728,
    "family": "射程声明"
   },
   {
    "name": "check_meta_domain",
-   "line": 4348,
+   "line": 4773,
    "family": "格坐标检索"
   },
   {
    "name": "check_cognition_metabolism",
-   "line": 4370,
+   "line": 4795,
    "family": "消费守卫"
   },
   {
    "name": "check_family_split",
-   "line": 4392,
+   "line": 4817,
    "family": "家族上限"
   },
   {
    "name": "check_self_health",
-   "line": 4414,
+   "line": 4839,
    "family": "双表征互证"
   },
   {
    "name": "check_self_outputs",
-   "line": 4436,
+   "line": 4867,
    "family": "生成器派生"
   },
   {
    "name": "check_counter_map",
-   "line": 4467,
+   "line": 4898,
    "family": "全集对账"
   },
   {
    "name": "check_human_bandwidth",
-   "line": 4489,
+   "line": 4920,
    "family": "守恒对账"
   },
   {
    "name": "check_gate_sections",
-   "line": 4511,
+   "line": 4942,
    "family": "格坐标检索"
   },
   {
    "name": "check_remaining_work",
-   "line": 4533,
+   "line": 4964,
    "family": "全集对账"
   },
   {
    "name": "check_scale_redline",
-   "line": 4555,
+   "line": 4986,
    "family": "家族上限"
   },
   {
    "name": "check_dep_observe",
-   "line": 4577,
+   "line": 5008,
    "family": "双表征互证"
   },
   {
    "name": "check_obs_disposition",
-   "line": 4598,
+   "line": 5029,
    "family": "消费守卫"
   },
   {
    "name": "check_user_actions",
-   "line": 4620,
+   "line": 5051,
    "family": "问题发现探针"
   },
   {
    "name": "check_disposition_matrix",
-   "line": 4649,
+   "line": 5096,
    "family": "问题发现探针"
   },
   {
    "name": "check_error_traverse",
-   "line": 4677,
+   "line": 5124,
    "family": "问题发现探针"
   },
   {
    "name": "check_threshold_basis",
-   "line": 4722,
+   "line": 5169,
    "family": "问题发现探针"
   },
   {
    "name": "check_meta_probe",
-   "line": 4750,
+   "line": 5202,
    "family": "问题发现探针"
   },
   {
    "name": "check_round_closure",
-   "line": 4778,
+   "line": 5230,
    "family": "问题发现探针"
   },
   {
    "name": "check_members_basis",
-   "line": 4843,
+   "line": 5257,
    "family": "判据自指体检"
   },
   {
    "name": "check_legacy_coverage",
-   "line": 4883,
+   "line": 5297,
    "family": "判据自指体检"
   },
   {
    "name": "check_cognition_ledger",
-   "line": 4915,
+   "line": 5329,
    "family": "判据"
   },
   {
    "name": "check_review_carrier",
-   "line": 4996,
+   "line": 5410,
    "family": "入口落盘"
   },
   {
    "name": "check_a4_self_audit",
-   "line": 5061,
+   "line": 5475,
    "family": "消费守卫"
   },
   {
    "name": "check_signal_consumption",
-   "line": 5130,
+   "line": 5544,
    "family": "消费守卫"
   },
   {
    "name": "self_reference_hard_enabled",
-   "line": 5211,
+   "line": 5625,
    "family": "辅助"
   },
   {
    "name": "g31_hard_enabled",
-   "line": 5225,
+   "line": 5639,
    "family": "辅助"
   },
   {
    "name": "ct_hard_enabled",
-   "line": 5239,
+   "line": 5653,
    "family": "辅助"
   },
   {
    "name": "check_growth_ledger",
-   "line": 5253,
+   "line": 5667,
    "family": "全集对账"
   },
   {
    "name": "check_audit_log",
-   "line": 5294,
+   "line": 5708,
    "family": "全集对账"
   },
   {
    "name": "check_cases",
-   "line": 5331,
+   "line": 5745,
    "family": "判据"
   },
   {
    "name": "check_state",
-   "line": 5349,
+   "line": 5763,
    "family": "迁移边闭合"
   },
   {
    "name": "check_generalized_mechanisms",
-   "line": 5478,
+   "line": 5892,
    "family": "判据"
   },
   {
    "name": "check_retirement_edges",
-   "line": 5701,
+   "line": 6115,
    "family": "迁移边闭合"
   },
   {
    "name": "check_transition_edges",
-   "line": 5720,
+   "line": 6134,
    "family": "迁移边闭合"
   },
   {
    "name": "_lo_hard_enabled",
-   "line": 5828,
+   "line": 6242,
    "family": "辅助"
   },
   {
    "name": "check_layer_ops_hard",
-   "line": 5833,
+   "line": 6247,
    "family": "迁移边闭合"
   },
   {
    "name": "print_matrix",
-   "line": 5861,
+   "line": 6275,
    "family": "辅助"
   },
   {
    "name": "_matrix_schema_errors",
-   "line": 5880,
+   "line": 6294,
    "family": "辅助"
   },
   {
    "name": "gate_selftest",
-   "line": 5910,
+   "line": 6324,
    "family": "辅助"
   },
   {
    "name": "_run_target_mode",
-   "line": 6107,
+   "line": 6523,
    "family": "辅助"
   },
   {
    "name": "_install_timers",
-   "line": 6176,
+   "line": 6592,
    "family": "辅助"
   },
   {
    "name": "_mark",
-   "line": 6207,
+   "line": 6623,
    "family": "辅助"
   },
   {
    "name": "check_verdict",
-   "line": 6218,
+   "line": 6634,
    "family": "判据"
   },
   {
    "name": "_store_roles",
-   "line": 6252,
+   "line": 6668,
    "family": "辅助"
   },
   {
    "name": "_host_state_evidence",
-   "line": 6268,
+   "line": 6684,
    "family": "辅助"
   },
   {
    "name": "_verify_closed",
-   "line": 6291,
+   "line": 6707,
    "family": "辅助"
   },
   {
    "name": "_apply_disposition",
-   "line": 6347,
+   "line": 6763,
    "family": "辅助"
   },
   {
    "name": "_refresh_state_round",
-   "line": 6491,
+   "line": 6770,
    "family": "辅助"
   },
   {
    "name": "main",
-   "line": 6521,
+   "line": 6805,
    "family": "辅助"
   }
  ]

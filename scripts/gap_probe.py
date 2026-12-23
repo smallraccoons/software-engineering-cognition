@@ -343,7 +343,10 @@ def probe(project, skill, gate_json=None):
         _gl = (sroot / "archive" / "governance" / "growth-ledger.md")
         _rs10 = []
         if _gl.is_file():
-            _rs10 = [int(x) for x in _re10.findall(r"^##\s*R(\d+)", _gl.read_text(encoding="utf-8", errors="ignore"), _re10.M)]
+            _gl_txt = _gl.read_text(encoding="utf-8", errors="ignore")
+            _rs10 = [int(x) for x in _re10.findall(r"^##\s*R(\d+)", _gl_txt, _re10.M)]
+            # R418：与保鲜机制全信号口径一致（## 标题＋条目头 RXXX），## 标题断档不再漏检陈旧。
+            _rs10 += [int(m.group(2)) for m in _re10.finditer(r"(?m)^[ \t]*(?:[-*][ \t]*)?\*\*[NMDCR]-(\d+)（R(\d+)", _gl_txt)]
         if _m and _rs10 and int(_m.group(1)) < max(_rs10) - 2:
             gaps.append({"id": "G10_STATE_STALE", "severity": "low",
                          "evidence": "state.json round=%s 落后账本最新 R%d（差 %d）"
