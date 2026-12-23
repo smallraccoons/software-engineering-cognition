@@ -1,6 +1,6 @@
 {
   "name": "@coco_water/dsh-plugin",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "软件工程认知：工程产物闭环审计与多智能体协作纠偏，作为 DeepSeek Harness plugin 暴露 11 个 MCP 工具",
   "type": "module",
   "license": "Apache-2.0",
@@ -29,7 +29,9 @@
     "cordis.patch.yml",
     "cordis.yml.example",
     "README.md",
-    "python"
+    "python",
+    "LICENSE",
+    "NOTICE"
   ],
   "keywords": [
     "deepseek",
