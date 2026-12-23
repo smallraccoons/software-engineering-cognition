@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "R443",
+ "version": "R446",
  "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。R443 元骨架 SOP 化：机制/模式/范式三层（骨架对账律/对账三角/借骨不借结论）入护照为版本化模式，各绑定真实消费载体（见各 desc），防死骨架。",
  "patterns": [
   {
@@ -62,6 +62,12 @@
    "desc": "借骨不借结论（元骨架范式层）：直接给结论＝无骨架＝漂移风险；给骨架＝对账环可消费；世界知识以骨架形态而非结论形态注入对账环；消费载体＝absorption_audit/deep_absorption 吸收流水线",
    "version": "v1",
    "consumer": {"script": "absorption_audit.py", "check": "--check"}
+  },
+  {
+   "id": "round-alignment-v1",
+   "desc": "轮次对账（元机制·R445）：工作轮（提交标签）×台账登记轮（alloc_round）对账三角实例——期望声明＝工作轮 git 客观读取，实际比较＝台账轮 ledger_paths 真值，偏差＝缺口>0 报回流欠账 WARN；只测量不改台账（append-only＋链锚），补登走 ledger_append 正门。reconciliation-triangle-v1 在轮次治理域的实例（R446 SOP 推广入护照）",
+   "version": "v1",
+   "consumer": {"script": "round_alignment.py", "check": "--check"}
   }
  ],
  "carriers": [
@@ -125,7 +131,7 @@
   },
   {
    "carrier": "growth",
-   "object_source": "archive/growth-ledger.md",
+   "object_source": "archive/governance/growth-ledger.md",
    "owner": "assistant",
    "review_interval": 3,
    "use_signals": [
