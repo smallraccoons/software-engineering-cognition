@@ -14890,6 +14890,74 @@
    "reflow_to": "cg 结构化认知节点（元骨架 CCG 六要素，derived_from M-278 节点 mem_1798002579913_261046）；下一轮候选——①元骨架是否升 references/28 L2 通用律独立条目（A8，循 A1–A3 升层链）；②skill 可见性落地优化（骨架须在使用者时空被消费：普通使用者看不到插件＝死骨架，用户第三点）。",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "N-365",
+   "kind": "N",
+   "round": 425,
+   "claim": "**N-365（R425·工作台落地：DSH 宿主面集成机制认知）** 用户第三点「skill 可见性→认知插件最小工作台」落地轮（数据端点＋11/11 工具＋运行时技能＋客户端侧栏面板，提交 60a83be）。四条可复用宿主集成认知：①schema 显式性机制——dsh-tools schema 编译器要求 type",
+   "effective": true,
+   "borrowed_from": [
+    "M-279"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若①某宿主接受无 additionalProperties 的 object 字段（sanitizer 非必要）、②单工具注册失败不影响其他工具（隔离非必要）、③cordis_inspect 看不到 live 槽位状态（验证面无效）、④UX 审查抓不到真问题（流程无效），则对应认知被证伪。",
+   "reverse_target": [
+    "dist/npm-plugin/software-engineering-cognition/ts/index.ts",
+    "dist/npm-plugin/software-engineering-cognition/client.js",
+    "dist/npm-plugin/software-engineering-cognition/scripts/selftest.mjs"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "dist/npm-plugin/software-engineering-cognition/ts/index.ts",
+     "exists": true
+    },
+    {
+     "raw": "dist/npm-plugin/software-engineering-cognition/client.js",
+     "exists": true
+    },
+    {
+     "raw": "dist/npm-plugin/software-engineering-cognition/scripts/selftest.mjs",
+     "exists": true
+    }
+   ],
+   "reflow_to": "cg contextual 节点 mem_1798008386274_71be27（落地实证与技术发现）；下一轮候选——①浏览器侧面板视觉实证（有浏览器控制时）；②npm 0.3.0 发布与市场目录同步属用户逐次裁定；③M-279 载体复审本轮闭环（carrier_lifecycle --review keep）。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "D-257",
+   "kind": "D",
+   "round": 425,
+   "claim": "**D-257（R425·台账就地编辑截断信号：N-365 borrowed_from 行缩写的更正记录）** 缺陷载体＝growth-ledger.md 就地编辑（N-365 borrowed_from 行被 edit 工具缩短 188 B，文件 1151088 B 短于末条链锚 1151276 B）；证据＝门禁 W",
+   "effective": true,
+   "borrowed_from": [
+    "M-89"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若台账就地编辑不再触发链锚告警（长度/sha 检查被绕过）、或更正后 WD-12/13 仍脱钩（chain_ok 分支未恢复覆盖/回滚告警）、或纯 ID 的 borrowed_from 行仍被假复用抓（解析器不认纯 ID），则本认知被证伪。",
+   "reverse_target": [
+    "scripts/ledger_paths.py",
+    "scripts/cognitive_bootstrap.py",
+    "archive/governance/growth-ledger.md"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/ledger_paths.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognitive_bootstrap.py",
+     "exists": true
+    },
+    {
+     "raw": "archive/governance/growth-ledger.md",
+     "exists": true
+    }
+   ],
+   "reflow_to": "cg structural 节点（链锚更正通道）；下一轮候选——①台账写入口是否加「就地编辑防护」（只读钩子/哈希预检）；②括号说明的解析器容缺持保留（纯 ID 纪律不变）。",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
@@ -16247,12 +16315,12 @@
   },
   {
    "round": 425,
-   "items": 1,
+   "items": 3,
    "assembly_depth": 2,
    "domain_coverage": 0,
-   "abstract_ratio": 1.0,
+   "abstract_ratio": 0.333,
    "bad_ref": 0
   }
  ],
- "src_hash": "fdcc2654f84b48cc"
+ "src_hash": "10b054428397fd24"
 }

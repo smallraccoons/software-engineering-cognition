@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-23 13:58:54",
+ "at": "2026-12-23 15:23:30",
  "version": "R410",
- "src_hash": "8f8134821349bcac",
+ "src_hash": "0e1fb46546528e4e",
  "patterns": [
   "lifecycle-v1",
   "night-watchman",
@@ -23,7 +23,7 @@
   "depth_substantive": 0.767,
   "adoption_avg": 4.33,
   "adoption_avg_substantive": 3.83,
-  "substantive_reviews_total": 25,
+  "substantive_reviews_total": 26,
   "auto_reviews_total": null,
   "patterns": 7
  },
@@ -141,10 +141,10 @@
    "gate_row": "CL",
    "owner": "assistant",
    "night_watchman": false,
-   "objects": 1237,
-   "registered": 1237,
+   "objects": 1239,
+   "registered": 1239,
    "review_due": 1,
-   "cases": "reviewed=1234",
+   "cases": "reviewed=1236",
    "evidence": {
     "registered": true,
     "gate": true,
@@ -153,8 +153,8 @@
     "auto": false
    },
    "adoption": 4,
-   "substantive_reviews": 3,
-   "substantive_coverage": 0.002,
+   "substantive_reviews": 4,
+   "substantive_coverage": 0.003,
    "substantive_case": false,
    "adoption_substantive": 3,
    "gap": "substantive review coverage/use/retire"

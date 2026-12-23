@@ -660,24 +660,24 @@
      42,
      43
     ],
-    "status": "in_progress",
-    "wall_seconds": 2603.1,
-    "assistant_messages": 64,
-    "input_tokens_uncached": 7935509,
-    "output_tokens": 311225,
+    "status": "completed",
+    "wall_seconds": 3720.6,
+    "assistant_messages": 86,
+    "input_tokens_uncached": 10804564,
+    "output_tokens": 403431,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
-    "total_observed_tokens": 8246734
+    "total_observed_tokens": 11207995
    }
   ],
   "roi_status": "closed_not_estimable_no_benefit_data",
   "unit": "assistant_user_turn（一轮=R；轮内多项不精确分摊）",
   "note": "实测逐轮usage/墙钟，仅成本向量非货币非ROI；rounds为快照，R当前轮可能in_progress；不混入易变会话元数据（session/captured_at）以保哈希稳定；session等见AT快照。"
  },
- "telemetry_hash": "10d3138e8ec476cb",
+ "telemetry_hash": "ced810b31c3ba54b",
  "schema": 1,
  "role": "derived",
- "generated_at": "2026-12-23T05:58:54+00:00",
- "src_hash": "b72d77671b11edf9",
+ "generated_at": "2026-12-23T07:25:40+00:00",
+ "src_hash": "211ca619e06d870f",
  "note": "总情简报是方向/案卷/成长队列的只读投影，不是新真相源；不用于替代证据或确定性门禁。"
 }

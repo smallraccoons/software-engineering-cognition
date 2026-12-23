@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "role": "derived",
- "captured_at": "2026-12-23T05:53:21+00:00",
+ "captured_at": "2026-12-23T07:17:41+00:00",
  "session": {
   "id": "session-c94f87b4-1700-40c6-ade6-b058724bf351",
   "file": "session.v4.jsonl.zstd",
-  "events_scanned": 8353,
-  "last_seq": 8351
+  "events_scanned": 10361,
+  "last_seq": 10359
  },
  "unit": "assistant_user_turn（一轮=R；轮内多项不精确分摊）",
  "turns": [
@@ -686,17 +686,49 @@
    "turn": 43,
    "start_seq": 8115,
    "started_at": "2026-12-23T13:28:21+08:00",
-   "last_event_seq": 8351,
-   "status": "in_progress",
-   "end_reason": "",
-   "wall_ms": 1497412,
-   "wall_seconds": 1497.4,
-   "assistant_messages": 33,
-   "input_tokens_uncached": 4185253,
-   "output_tokens": 187733,
+   "last_event_seq": 8507,
+   "status": "completed",
+   "end_reason": "completed",
+   "wall_ms": 2614935,
+   "wall_seconds": 2614.9,
+   "assistant_messages": 55,
+   "input_tokens_uncached": 7054308,
+   "output_tokens": 279939,
    "cache_read_tokens": 0,
    "cache_write_tokens": 0,
-   "total_observed_tokens": 4372986
+   "total_observed_tokens": 7334247
+  },
+  {
+   "turn": 44,
+   "start_seq": 8508,
+   "started_at": "2026-12-23T14:13:08+08:00",
+   "last_event_seq": 9830,
+   "status": "completed",
+   "end_reason": "completed",
+   "wall_ms": 2132523,
+   "wall_seconds": 2132.5,
+   "assistant_messages": 157,
+   "input_tokens_uncached": 18998595,
+   "output_tokens": 246293,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 19244888
+  },
+  {
+   "turn": 45,
+   "start_seq": 9831,
+   "started_at": "2026-12-23T14:49:58+08:00",
+   "last_event_seq": 10359,
+   "status": "in_progress",
+   "end_reason": "",
+   "wall_ms": 1640111,
+   "wall_seconds": 1640.1,
+   "assistant_messages": 66,
+   "input_tokens_uncached": 8383304,
+   "output_tokens": 145773,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "total_observed_tokens": 8529077
   }
  ],
  "round_costs": {
@@ -995,14 +1027,14 @@
    ]
   },
   "R425": {
-   "wall_ms": 2603108,
-   "wall_seconds": 2603.1,
-   "assistant_messages": 64,
-   "input_tokens_uncached": 7935509,
-   "output_tokens": 311225,
+   "wall_ms": 3720631,
+   "wall_seconds": 3720.6,
+   "assistant_messages": 86,
+   "input_tokens_uncached": 10804564,
+   "output_tokens": 403431,
    "cache_read_tokens": 0,
    "cache_write_tokens": 0,
-   "total_observed_tokens": 8246734,
+   "total_observed_tokens": 11207995,
    "turn": [
     41,
     42,
@@ -1014,14 +1046,14 @@
     43
    ],
    "start_seq": 7879,
-   "last_event_seq": 8351,
+   "last_event_seq": 8507,
    "started_at": "2026-12-23T13:05:23+08:00",
-   "status": "in_progress",
-   "end_reason": "completed+completed+in_progress",
+   "status": "completed",
+   "end_reason": "completed+completed+completed",
    "constituent_statuses": [
     "completed",
     "completed",
-    "in_progress"
+    "completed"
    ],
    "constituent_turns": [
     {
@@ -1060,17 +1092,17 @@
      "turn": 43,
      "start_seq": 8115,
      "started_at": "2026-12-23T13:28:21+08:00",
-     "last_event_seq": 8351,
-     "status": "in_progress",
-     "end_reason": "",
-     "wall_ms": 1497412,
-     "wall_seconds": 1497.4,
-     "assistant_messages": 33,
-     "input_tokens_uncached": 4185253,
-     "output_tokens": 187733,
+     "last_event_seq": 8507,
+     "status": "completed",
+     "end_reason": "completed",
+     "wall_ms": 2614935,
+     "wall_seconds": 2614.9,
+     "assistant_messages": 55,
+     "input_tokens_uncached": 7054308,
+     "output_tokens": 279939,
      "cache_read_tokens": 0,
      "cache_write_tokens": 0,
-     "total_observed_tokens": 4372986
+     "total_observed_tokens": 7334247
     }
    ]
   }
@@ -1086,5 +1118,5 @@
  "roi_status": "closed_not_estimable_no_benefit_data",
  "roi_decision": "R376收束：不把单标量ROI/权重比例作为本horizon持续欠项；保留真实成本分项，待有结果收益证据且可归因时重开（direction.closed_questions Q-ROI/Q-PERITEM）。",
  "boundary": "真实usage/墙钟只读快照，不是货币成本；cache_read是重复上下文读取，不能直接等同有效思考；禁止用token量冒充价值。",
- "src_hash": "8022477445b8d1ab"
+ "src_hash": "9bae2e3b33922fea"
 }

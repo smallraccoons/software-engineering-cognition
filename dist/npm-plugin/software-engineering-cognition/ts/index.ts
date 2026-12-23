@@ -234,7 +234,7 @@ function registerWorkbenchEndpoint(
     const props = (raw.properties || {}) as Record<string, unknown>
     takesRoot.set(t.name, Object.prototype.hasOwnProperty.call(props, 'root'))
   }
-  const callSection = async (toolName: string): Promise<Record<string, string>> => {
+  const callSection = async (toolName: string): Promise<Record<string, unknown>> => {
     try {
       const root = configuredRoot || getLastRoot()
       const args: Record<string, unknown> = {}
@@ -244,7 +244,16 @@ function registerWorkbenchEndpoint(
         isError?: boolean
       }
       const text = r?.content?.map((c) => c.text || '').join('\n') || ''
-      return r?.isError ? { error: (text || 'tool error').slice(0, 400) } : { text: text.slice(0, 6000) }
+      if (r?.isError) return { error: (text || 'tool error').slice(0, 400) }
+      const sliced = text.slice(0, 6000)
+      // R425 呈现层：fail-safe 结构化——工具输出为 JSON 时附 data，供客户端布局
+      // 指标/键值/列表；解析失败 data=null，客户端回落纯文本，绝不抛出、不假结构。
+      let data: unknown = null
+      try {
+        const parsed = JSON.parse(sliced)
+        if (parsed && typeof parsed === 'object') data = parsed
+      } catch { /* 非 JSON → 保持 null */ }
+      return { text: sliced, data }
     } catch (e) {
       return { error: String(e).slice(0, 300) }
     }
