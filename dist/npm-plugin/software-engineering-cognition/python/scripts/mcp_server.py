@@ -760,6 +760,37 @@ def t_cognition_map(args, default_root):
             _cmap_count(e.get("family") for e in ents if e.get("status") == "landed"), 5),
     }
 
+    # R437 果实实感：真实样本——提炼（harvest 落地果实）＋生长（生长台账近条）。
+    # 纪律：截断短句（果实≤80/生长≤90 字），不透传全文；源缺失即空列表，不造假。
+    samples = {"fruits": [], "growth": []}
+    try:
+        landed_ents = sorted((e for e in ents if e.get("status") == "landed"),
+                             key=lambda e: str(e.get("at") or ""), reverse=True)
+        for e in landed_ents[:8]:
+            txt = str(e.get("text") or "").replace("**", "").replace("\n", " ").strip()
+            samples["fruits"].append({"id": str(e.get("id") or ""), "text": txt[:80],
+                                      "family": str(e.get("family") or ""),
+                                      "form": str(e.get("form") or "")})
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        lp = Path(str(root)) / "archive" / "governance" / "growth-ledger.md"
+        if lp.exists():
+            gpat = _re.compile(r"^\*\*([NMDCR])-(\d+)（R(\d+)([^）]*)）\*\*\s*(.*)")
+            grecs = []
+            with io.open(str(lp), "r", encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    gmatch = gpat.match(line)
+                    if gmatch:
+                        sub = (gmatch.group(4) or "").lstrip("·• ").strip()
+                        body = (gmatch.group(5) or "").strip()
+                        head = ((sub + "：") if sub else "") + body
+                        grecs.append({"cls": gmatch.group(1), "round": "R" + gmatch.group(3),
+                                      "text": head.replace("**", "").strip()[:90]})
+            samples["growth"] = grecs[-6:]
+    except Exception:  # noqa: BLE001
+        pass
+
     res = {
         "generated_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
         "sources": {"harvest": len(ents),
@@ -778,6 +809,7 @@ def t_cognition_map(args, default_root):
                                if ats else None),
                  "recent_rounds": ["R%d" % x for x in rnums[-3:]]},
         "granularity": {"text_len_buckets": buckets},
+        "samples": samples,
         "verification": verification,
         "recomputed": bool(recomputed),
     }

@@ -173,6 +173,10 @@ window.__ModuleLoader__.load({
         dimForm: '形态',
         dimLocus: '落点',
         dimLandRate: '落地率',
+        // R437 果实实感样本（zh/en 对称，键序与 en 一致）。
+        samplesTitle: '果实实感 · 提炼与生长',
+        samplesFruitsLabel: '提炼 · 落地果实',
+        samplesGrowthLabel: '生长 · 近期台账',
         // —— R429 IA（L0 动作聚合带）：3 键（zh/en 对称，键序与 en 一致）
         actionBand: '{n} 项待处理',
         allClear: '一切正常 · 无待处理',
@@ -392,6 +396,10 @@ window.__ModuleLoader__.load({
         dimForm: 'form',
         dimLocus: 'locus',
         dimLandRate: 'landed rate',
+        // R437 fruit samples (zh/en symmetric, key order matches zh)
+        samplesTitle: 'Fruit samples · distilled & grown',
+        samplesFruitsLabel: 'Distilled · landed fruits',
+        samplesGrowthLabel: 'Grown · recent ledger',
         // —— R429 IA (L0 action band): 3 keys, zh/en symmetric
         actionBand: '{n} to handle now',
         allClear: 'All clear · nothing needs you now',
@@ -599,6 +607,9 @@ window.__ModuleLoader__.load({
       bandSub: { flex: '0 0 auto', fontVariantNumeric: 'tabular-nums', fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)', minWidth: 30 },
       badgeRow: { display: 'flex', gap: 6, flexWrap: 'wrap' },
       badge: { display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 999, fontSize: 11, fontWeight: 600, fontVariantNumeric: 'tabular-nums', background: 'var(--dsw-alias-fill-quaternary, rgba(128,128,128,0.08))' },
+      // R437 果实实感样本行（feed 行：族徽标＋截断短句；生长行＝类徽标＋轮次＋截断短句）。
+      sampleRow: { display: 'flex', alignItems: 'flex-start', gap: 8, padding: '4px 0', borderBottom: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.08))' },
+      sampleText: { flex: 1, minWidth: 0, fontSize: 12, lineHeight: 1.5, color: 'var(--dsw-alias-label-secondary, inherit)' },
       timeBand: { display: 'flex', height: 10, borderRadius: 5, overflow: 'hidden', margin: '6px 0' },
       timeLegend: { display: 'flex', gap: 10, fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)', flexWrap: 'wrap' },
       // R435 认知提炼卡体样式（洞见/教训列表＋解剖统计行）。
@@ -1848,6 +1859,34 @@ window.__ModuleLoader__.load({
             h('span', { key: 'v', style: TOKEN.statVal }, pct(ver.landed_rate) + ' (' + (isNum(fr.landed) ? fr.landed : '—') + '/' + (isNum(fr.total) ? fr.total : '—') + ')'),
           ]),
         ]));
+        // ⑥ 果实实感（提炼＝落地果实样本；生长＝台账近条样本；源缺失即不渲染，不造假）。
+        const sp = cm.samples || {};
+        const spFruits = Array.isArray(sp.fruits) ? sp.fruits : [];
+        const spGrowth = Array.isArray(sp.growth) ? sp.growth : [];
+        if (spFruits.length || spGrowth.length) {
+          const clsLabel = { N: t.gN, M: t.gM, D: t.gD, C: t.gC, R: t.gR };
+          const spKids = [h('div', { key: 'hd', style: TOKEN.label }, t.samplesTitle)];
+          if (spFruits.length) {
+            spKids.push(h('div', { key: 'fl', style: Object.assign({}, TOKEN.caption, { margin: '8px 0 2px' }) }, t.samplesFruitsLabel));
+            spFruits.forEach(function (e, i) {
+              spKids.push(h('div', { key: 'f' + i, style: TOKEN.sampleRow }, [
+                h('span', { key: 'b', style: TOKEN.badge }, e.family || '—'),
+                h('span', { key: 'x', style: TOKEN.sampleText, title: e.text }, e.text || '—'),
+              ]));
+            });
+          }
+          if (spGrowth.length) {
+            spKids.push(h('div', { key: 'gl', style: Object.assign({}, TOKEN.caption, { margin: '10px 0 2px' }) }, t.samplesGrowthLabel));
+            spGrowth.forEach(function (g, i) {
+              spKids.push(h('div', { key: 'g' + i, style: TOKEN.sampleRow }, [
+                h('span', { key: 'c', style: Object.assign({}, TOKEN.badge, { color: 'var(--dsw-alias-accent, #0071e3)' }) },
+                  (clsLabel[g.cls] || g.cls || '—') + (g.round ? ' · ' + g.round : '')),
+                h('span', { key: 'x', style: TOKEN.sampleText, title: g.text }, g.text || '—'),
+              ]));
+            });
+          }
+          out.push(h('div', { key: 'sp', style: { marginTop: 12 } }, spKids));
+        }
         return out.length ? h('div', null, out) : null;
       };
       const cardBodies = {
