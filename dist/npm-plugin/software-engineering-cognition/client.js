@@ -392,12 +392,34 @@ window.__ModuleLoader__.load({
       return base;
     };
 
+    // R433 苹果风格作用域样式：字体栈＋细滚动条＋导航 hover/激活＋卡片/磁贴悬浮＋按压反馈＋焦点环。
+    // 悬停/滚动条/焦点环必须走 CSS——内联样式优先级高于类选择器，hover 改不动内联属性；
+    // 故 navbtn 底色、card/tile 阴影移交本表，内联只留布局与静态属性。类名前缀 sc- 防泄漏到宿主。
+    const SC_CSS = [
+      '.sc-root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}',
+      '.sc-root ::-webkit-scrollbar{width:8px;height:8px}',
+      '.sc-root ::-webkit-scrollbar-thumb{background:rgba(120,120,128,.30);border-radius:8px}',
+      '.sc-root ::-webkit-scrollbar-thumb:hover{background:rgba(120,120,128,.48)}',
+      '.sc-root ::-webkit-scrollbar-track{background:transparent}',
+      '.sc-navbtn{background:transparent;color:var(--dsw-alias-label-secondary,inherit);transition:background .16s ease,color .16s ease}',
+      '.sc-navbtn:hover{background:rgba(120,120,128,.10)}',
+      '.sc-navbtn.sc-on{background:var(--dsw-alias-fill-secondary,rgba(120,120,128,.15));color:var(--dsw-alias-label-primary,inherit);font-weight:600}',
+      '.sc-navbtn.sc-on:hover{background:var(--dsw-alias-fill-secondary,rgba(120,120,128,.15))}',
+      '.sc-card{box-shadow:0 1px 2px rgba(0,0,0,.045);transition:box-shadow .2s ease}',
+      '.sc-card:hover{box-shadow:0 3px 10px rgba(0,0,0,.08)}',
+      '.sc-tile{transition:transform .16s ease,box-shadow .2s ease}',
+      '.sc-tile:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}',
+      '.sc-root button{transition:background .16s ease,opacity .16s ease,transform .1s ease}',
+      '.sc-root button:active{transform:scale(.97)}',
+      '.sc-root :focus-visible{outline:2px solid var(--dsw-alias-accent,#0071e3);outline-offset:2px}',
+    ].join('\n');
+
     const TOKEN = {
       card: {
         background: 'var(--dsw-alias-card-fill, transparent)',
-        border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.25))',
-        borderRadius: 9,
-        padding: '12px 14px',
+        border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.16))',
+        borderRadius: 12,
+        padding: '14px 16px',
       },
       label: {
         fontSize: 12,
@@ -425,8 +447,8 @@ window.__ModuleLoader__.load({
         border: '1px solid var(--dsw-alias-border-l2, rgba(128,128,128,0.35))',
         background: 'transparent',
         color: 'var(--dsw-alias-label-secondary, inherit)',
-        borderRadius: 6,
-        padding: '3px 10px',
+        borderRadius: 8,
+        padding: '4px 12px',
         fontSize: 12,
         cursor: 'pointer',
       },
@@ -438,7 +460,7 @@ window.__ModuleLoader__.load({
         color: 'var(--dsw-alias-label-tertiary, gray)',
       },
       badge: {
-        fontSize: 11, fontWeight: 600, padding: '1px 8px', borderRadius: 10,
+        fontSize: 11, fontWeight: 600, padding: '1px 8px', borderRadius: 999,
         border: '1px solid', flexShrink: 0, whiteSpace: 'nowrap',
       },
       preview: {
@@ -448,10 +470,10 @@ window.__ModuleLoader__.load({
       },
       metricsRow: { display: 'flex', gap: 8, flexWrap: 'wrap' },
       metricTile: {
-        flex: '1 1 90px', minWidth: 84, padding: '12px 14px',
+        flex: '1 1 90px', minWidth: 84, padding: '13px 14px',
         background: 'var(--dsw-alias-card-fill, transparent)',
-        border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.25))',
-        borderRadius: 8,
+        border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.16))',
+        borderRadius: 12,
       },
       // 磁贴升为按钮（H2）：点击/Enter/Space 定位并展开对应卡——加可点手势。
       tileBtn: { cursor: 'pointer' },
@@ -526,32 +548,29 @@ window.__ModuleLoader__.load({
       // L1 组容器（组内卡纵向排布，间距与面板外距 gap 12 一致——格式塔邻近）：
       groupBlock: { display: 'flex', flexDirection: 'column', gap: 12 },
       // R430 富导航：分区导航 rail 按钮（左栏）＋激活态。透明底→激活填充（借 .quick-action 骨）。
+      // R433 苹果风格：navbtn 底色/hover/激活态移交作用域 CSS（.sc-navbtn/.sc-on）——
+      // 内联样式优先于类选择器，hover 改不动内联底色；此处只留布局与静态属性。
       navBtn: {
         display: 'flex', alignItems: 'center', width: '100%',
         padding: '7px 10px', borderRadius: 8, border: 'none', cursor: 'pointer',
-        background: 'transparent', textAlign: 'left',
-        color: 'var(--dsw-alias-label-secondary, inherit)',
-        fontSize: 12.5, lineHeight: 1.4,
-      },
-      navBtnActive: {
-        background: 'var(--dsw-alias-fill-secondary, rgba(128,128,128,0.14))',
-        color: 'var(--dsw-alias-label-primary, inherit)',
-        fontWeight: 600,
+        textAlign: 'left', fontSize: 12.5, lineHeight: 1.4,
       },
       // R432 灵枢外壳：shell grid＋sidebar 索引＋brand＋workspace（借灵枢 .shell/.sidebar/.brand/.workspace 骨）。
       shell: { display: 'grid', gridTemplateColumns: '180px 1fr', height: '100%', boxSizing: 'border-box' },
       sidebar: {
         borderRight: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.18))',
+        background: 'var(--dsw-alias-sidebar-fill, rgba(120,120,128,0.05))',
         padding: '16px 10px', display: 'flex', flexDirection: 'column',
         position: 'sticky', top: 0, height: '100%', boxSizing: 'border-box',
         overflowY: 'auto', minWidth: 0,
       },
       brand: { display: 'flex', alignItems: 'center', gap: 10, padding: '2px 6px 6px' },
+      // R433 苹果风格：brand 标记＝填充实心圆角方块＋白字（app-icon 节奏），替代描边/衬线。
       mark: {
-        width: 30, height: 32, flexShrink: 0,
-        border: '1px solid var(--dsw-alias-accent, #426a55)',
-        borderRadius: '8px 8px 3px 8px', color: 'var(--dsw-alias-accent, #426a55)',
-        display: 'grid', placeItems: 'center', fontFamily: 'serif', fontSize: 16,
+        width: 32, height: 32, flexShrink: 0,
+        background: 'var(--dsw-alias-accent, #0071e3)',
+        borderRadius: 8, color: '#fff',
+        display: 'grid', placeItems: 'center', fontSize: 15, fontWeight: 600,
       },
       brandText: { display: 'flex', flexDirection: 'column', minWidth: 0 },
       brandName: {
@@ -1217,7 +1236,7 @@ window.__ModuleLoader__.load({
             // 两者皆无 → t.none（不以原始 JSON 冒充预览）。
             : (dataPreview(section, t)
                 || ((text && !/^\s*[{[]/.test(text)) ? (cut(lines[0] || '', 88) || t.none) : t.none)));
-      return h('div', { id: props.domId, key: props.title, style: TOKEN.card },
+      return h('div', { id: props.domId, key: props.title, className: 'sc-card', style: TOKEN.card },
         h('div', {
           style: TOKEN.sectionHeader,
           onClick: props.onToggle,
@@ -1372,6 +1391,7 @@ window.__ModuleLoader__.load({
               : 'var(--dsw-alias-label-primary, inherit)');
           return h('div', {
             key: i,
+            className: 'sc-tile',
             style: Object.assign({}, TOKEN.metricTile, TOKEN.tileBtn),
             role: 'button', tabIndex: 0, 'aria-label': m.label, title: m.tip,
             onClick: function () { focusCard(m.target); },
@@ -1433,7 +1453,7 @@ window.__ModuleLoader__.load({
         { key: 'criteria', group: 'ledger', title: t.criteria, mono: false, optional: true, guideKey: 'cardGuideCriteria' },
         { key: 'tasks', group: 'practice', title: t.tasks, mono: false, guideKey: 'cardGuideTasks' },
         { key: 'jr', group: 'meta', title: t.jr, mono: false, optional: true, guideKey: 'cardGuideJr' },
-        { key: 'harvest', group: 'meta', title: t.harvest, mono: false, optional: true, guideKey: 'cardGuideHarvest' },
+        { key: 'harvest', group: 'queue', title: t.harvest, mono: false, optional: true, guideKey: 'cardGuideHarvest' },
       ];
       const debtLabels = {
         total: t.kTotal, by_class: t.dByClass, today: t.todayLabel,
@@ -1488,7 +1508,8 @@ window.__ModuleLoader__.load({
               type: 'button',
               'aria-current': active ? 'true' : undefined,
               onClick: function () { setActiveView(gk); },
-              style: Object.assign({}, TOKEN.navBtn, active ? TOKEN.navBtnActive : {}),
+              className: 'sc-navbtn' + (active ? ' sc-on' : ''),
+              style: TOKEN.navBtn,
             }, sectionLabel(gk));
           })),
         d.at ? h('div', { style: TOKEN.sidebarBottom }, t.dataAt + ' ' + fmtStamp(d.at, t)) : null);
@@ -1531,7 +1552,7 @@ window.__ModuleLoader__.load({
       if (state.phase === 'loading') {
         mainContent = h('div', { style: Object.assign({}, TOKEN.pre, { color: 'var(--dsw-alias-label-secondary, inherit)' }) }, t.loading);
       } else if (state.phase === 'error') {
-        mainContent = h('div', { style: TOKEN.card },
+        mainContent = h('div', { className: 'sc-card', style: TOKEN.card },
           h('div', { style: Object.assign({}, TOKEN.error, { marginBottom: 6, fontWeight: 600 }) }, t.errTitle),
           h('div', { style: Object.assign({}, TOKEN.pre, { fontFamily: 'inherit', fontSize: 12, lineHeight: 1.6 }) }, t.errHint),
           h('div', { style: Object.assign({}, TOKEN.caption, { marginTop: 6 }) }, String(state.error || '')),
@@ -1572,8 +1593,11 @@ window.__ModuleLoader__.load({
       const rootStyle = {
         height: '100%', boxSizing: 'border-box',
         color: 'var(--dsw-alias-label-primary, inherit)',
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif",
       };
-      return h('div', { style: rootStyle },
+      // R433 苹果风格：.sc-root 作用域样式（字体栈/细滚动条/悬浮/焦点环）随面板注入；类名前缀防泄漏宿主。
+      return h('div', { className: 'sc-root', style: rootStyle },
+        h('style', { dangerouslySetInnerHTML: { __html: SC_CSS } }),
         h('div', { style: TOKEN.shell },
           sidebar,
           h('div', { style: TOKEN.workspace }, wsHeader, strip, main)));
