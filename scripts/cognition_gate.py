@@ -3907,6 +3907,39 @@ def check_cognitive_preflight(root):
     return errors, warnings, rows
 
 
+def check_skeleton_reconciliation(root):
+    """R443 框架对账机制体检位：审「骨架对账律是否被对账环消费」（防死骨架）。
+
+    第一性：骨架对账律（M-278/M-279）——骨架若只声明而不被对账环（gate/selftest）
+    消费＝死骨架＝等于无骨架。该律此前只存在于认知登记（growth-ledger）与护照声明
+    （skeleton-reconciliation-v1），无独立可复算检查——正是「只声明不被消费」的
+    自我违背。本检位消费 skeleton_reconciliation，验两面：面A 死骨架检测——护照每个
+    模式是否声明消费载体且载体脚本可解析（声明 consumer 但脚本缺失/不可编译＝死骨架
+    ＝ERROR）；面B 框架对账声明——改动锚定的骨架节点（skeleton_type＋skeleton_id）在
+    对应源中实存（真对账非自填，指向不存在节点＝伪锚定/漂移＝ERROR）。判别力退化
+    （selftest 负例未抓出）判 ERROR，不得静默通过。本检位不裁定改动对错，只保证骨架
+    锚定被声明且可解析、可换人执行。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import skeleton_reconciliation as _sr
+        e, w, r = _sr.check(str(root))
+        ok_s, _rows_s = _sr.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("框架对账机制体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "SR", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("框架对账机制自证未通过（判别力退化：注入坏样本未被抓出）")
+    return errors, warnings, rows
+
+
 def check_active_cognition_loop(root):
     """R318 主动认知闭环体检位：审「执行层收据 + 执行回流 + 主动挖掘防重造」。
 
@@ -7527,6 +7560,10 @@ def main():
     errors.extend(_cpf_err)
     warnings.extend(_cpf_warn)
     rows.extend(_cpf_rows)
+    _sr_err, _sr_warn, _sr_rows = check_skeleton_reconciliation(root)
+    errors.extend(_sr_err)
+    warnings.extend(_sr_warn)
+    rows.extend(_sr_rows)
     _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root)
     errors.extend(_acl_err)
     warnings.extend(_acl_warn)

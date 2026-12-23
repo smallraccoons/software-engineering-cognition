@@ -41,17 +41,20 @@
   {
    "id": "skeleton-reconciliation-v1",
    "desc": "骨架对账律（元骨架 M-278/M-279）：改动须锚定既定骨架并受其真对账；只声明而不被对账环（gate/selftest）消费＝死骨架＝等于无骨架；自指适用于认知插件自身修正（锚定本质契约 E1–E5）；消费载体＝essence_contract --audit＋cognitive_preflight（声明→真对账→判别力回测）",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "essence_contract.py", "check": "--audit"}
   },
   {
    "id": "reconciliation-triangle-v1",
    "desc": "对账三角（元骨架模式层）：跨域同构的『期望声明→实际比较→偏差纠正』；同构实例＝控制论 say_do/规格漂移/DbC 前后置条件/PDCA 之 Check/outline-first/脚手架泄漏；识别法＝同构映射；消费载体＝say_do_alignment.py",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "say_do_alignment.py", "check": "--check"}
   },
   {
    "id": "borrow-bone-paradigm-v1",
    "desc": "借骨不借结论（元骨架范式层）：直接给结论＝无骨架＝漂移风险；给骨架＝对账环可消费；世界知识以骨架形态而非结论形态注入对账环；消费载体＝absorption_audit/deep_absorption 吸收流水线",
-   "version": "v1"
+   "version": "v1",
+   "consumer": {"script": "absorption_audit.py", "check": "--check"}
   }
  ],
  "carriers": [

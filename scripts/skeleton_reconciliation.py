@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""skeleton_reconciliation · 框架对账机制（骨架对账律的产生层实现，R443）。
+
+## 第一性：为什么这是机制而不是提醒
+
+骨架对账律（M-278/M-279）：改动须锚定既定骨架并受其真对账；骨架若只声明
+而不被对账环（gate/selftest）消费＝死骨架＝等于无骨架。该律此前只存在于认知
+登记（growth-ledger M-278/M-279）与模式护照声明（skeleton-reconciliation-v1），
+**无独立的可复算检查**——正是「只声明不被消费」的自我违背。本机制把律变成两面
+体检，闭合「骨架对账律须被对账环消费」这一元要求：
+
+  面 A PATTERN-CONSUME（死骨架检测）：审模式护照（carrier-manifest.json）每个模式
+      是否声明消费载体（consumer 字段）且载体脚本可解析（存在＋语法可编译）。
+      声明了 consumer 但脚本缺失/不可编译＝死骨架＝ERROR；未声明＝WARN（死骨架风险）。
+      ——这是 essence-contract _law②「每条 E 须有声明＋消费载体，缺任一即 UNPROVEN」
+      在模式护照上的同构泛化。
+  面 B FRAME-ANCHOR（框架对账声明）：审改动声明的骨架锚定（skeleton_type＋skeleton_id）
+      在对应源中实存（真对账非自填）。声明指向不存在的骨架节点＝伪锚定/漂移＝ERROR。
+      ——这是「改动前声明目标骨架节点→改动后验父链 ascend 到骨架」的可复算化。
+
+两面具同一骨架：**声明(derived) → 真对账(非自填) → 判别力回测(selftest)**。
+被 cognition_gate.check_skeleton_reconciliation 消费（与 check_cognitive_preflight 同构）。
+
+## 诚实边界（不造假达标）
+
+  · 本机制不裁定改动对错，只审「骨架锚定是否被声明且可解析」，与 cognitive_preflight
+    「不执行检索、只审声明合规」同构；执行属运行时动作，裁定留人。
+  · 面 A 轻量探针＝脚本存在＋语法编译（compile），不执行 consumer 的完整 --check
+    （那属重验证，另跑，如 R443 对三载体的实跑）；语法可编译≠语义正确，语义留 META。
+  · 面 B 声明初始为空＝「尚无框架对账声明」的正常态，报 WARN 不判红；协议骨架须完整。
+
+用法：
+  python skeleton_reconciliation.py --write       # 生成/刷新协议骨架
+  python skeleton_reconciliation.py --check       # 体检（死骨架检测＋声明对账）
+  python skeleton_reconciliation.py --selftest    # 判别力回测
+  python skeleton_reconciliation.py --record --kind frame_anchor --spec-json '{...}'
+  python skeleton_reconciliation.py --json        # 打印全量
+输出 archive/.skeleton-reconciliation.json（可复算、hash 封存）。
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
+sys.path.insert(0, SCRIPT_DIR)
+
+OUT_REL = "archive/.skeleton-reconciliation.json"
+MANIFEST_REL = "archive/governance/carrier-manifest.json"
+CONTRACT_REL = "archive/.essence-contract.json"
+LEDGER_REL = "archive/governance/growth-ledger.md"
+SCRIPTS_DIR = "scripts"
+
+# ---- 协议骨架（唯一真相源；换人按此执行结果一致）----------------------------
+PROTOCOL = {
+    "version": "R443",
+    "faces": {
+        "pattern_consume": {
+            "desc": "死骨架检测：模式须声明消费载体且载体脚本可解析",
+            "consumer_field": "consumer",
+            "consumer_keys": ["script", "check"],
+        },
+        "frame_anchor": {
+            "desc": "框架对账声明：改动锚定的骨架节点须在源中实存（真对账非自填）",
+        },
+    },
+}
+
+# 面 B 支持的骨架类型 → 源
+SKELETON_TYPES = ("passport_pattern", "essence_contract", "ledger_entry")
+
+
+def _proto_hash():
+    blob = json.dumps(PROTOCOL, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def _load_state(root=None):
+    root = root or DEFAULT_ROOT
+    p = os.path.join(root, OUT_REL.replace("/", os.sep))
+    if os.path.exists(p):
+        try:
+            return json.loads(Path(p).read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"protocol_hash": _proto_hash(), "declarations": []}
+
+
+def _save_state(state, root=None):
+    root = root or DEFAULT_ROOT
+    p = os.path.join(root, OUT_REL.replace("/", os.sep))
+    Path(p).parent.mkdir(parents=True, exist_ok=True)
+    Path(p).write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _load_manifest(root):
+    p = os.path.join(root, MANIFEST_REL.replace("/", os.sep))
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _script_resolves(root, script):
+    """consumer 脚本轻量探针：存在＋语法可编译（不执行）。返回 (ok, why)。"""
+    if not script:
+        return False, "consumer.script 空"
+    p = os.path.join(root, SCRIPTS_DIR, script)
+    if not os.path.exists(p):
+        return False, "脚本不存在 scripts/%s" % script
+    try:
+        src = Path(p).read_text(encoding="utf-8", errors="ignore")
+        compile(src, script, "exec")  # 仅语法编译，不执行
+        return True, "ok"
+    except Exception as e:
+        return False, "脚本语法不可编译：%s" % str(e)[:80]
+
+
+# ---- 面 A：死骨架检测 --------------------------------------------------------
+def check_pattern_consume(root):
+    """返回 (errors, warnings, rows)。声明了 consumer 但不可解析＝死骨架＝ERROR。"""
+    errors, warnings, rows = [], [], []
+    man = _load_manifest(root)
+    if man is None:
+        errors.append("模式护照不可解析：%s" % MANIFEST_REL)
+        rows.append({"item": "SR-PC", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（护照不可解析）", "note": MANIFEST_REL})
+        return errors, warnings, rows
+    patterns = man.get("patterns", [])
+    declared = dead = 0
+    undeclared = []
+    for pat in patterns:
+        pid = pat.get("id", "?")
+        consumer = pat.get("consumer")
+        if not consumer:
+            undeclared.append(pid)
+            continue
+        declared += 1
+        script = consumer.get("script", "") if isinstance(consumer, dict) else ""
+        ok, why = _script_resolves(root, script)
+        if not ok:
+            dead += 1
+            errors.append("死骨架：模式 %s 声明消费载体 %s 但解析失败（%s）" % (pid, script, why))
+    if undeclared:
+        warnings.append("%d 个模式未声明消费载体（死骨架风险，宜逐步补 consumer 字段）：%s"
+                        % (len(undeclared), "、".join(undeclared)))
+    rows.append({
+        "item": "SR-PC", "level": "体检位",
+        "doc": "通过" if not errors else "未通过",
+        "guard": "ERROR（声明 consumer 但脚本缺失/不可编译＝死骨架）；WARN（未声明 consumer）",
+        "note": "%d 模式 / %d 声明消费载体 / %d 死骨架 / %d 未声明"
+                % (len(patterns), declared, dead, len(undeclared)),
+    })
+    return errors, warnings, rows
+
+
+# ---- 面 B：框架对账声明对账 --------------------------------------------------
+def _skeleton_node_exists(root, stype, sid):
+    """真对账（非自填）：骨架节点在对应源中实存。返回 (ok, why)。"""
+    if stype == "passport_pattern":
+        man = _load_manifest(root)
+        if man is None:
+            return False, "护照不可解析"
+        ids = {p.get("id") for p in man.get("patterns", [])}
+        return (sid in ids, "" if sid in ids else "模式 %s 不在护照" % sid)
+    if stype == "essence_contract":
+        p = os.path.join(root, CONTRACT_REL.replace("/", os.sep))
+        try:
+            c = json.loads(Path(p).read_text(encoding="utf-8"))
+            ess = c.get("essence", {})
+            return (sid in ess, "" if sid in ess else "%s 不在本质契约" % sid)
+        except Exception as e:
+            return False, "本质契约不可解析：%s" % str(e)[:60]
+    if stype == "ledger_entry":
+        p = os.path.join(root, LEDGER_REL.replace("/", os.sep))
+        try:
+            txt = Path(p).read_text(encoding="utf-8", errors="ignore")
+            found = sid in txt
+            return (found, "" if found else "%s 不在台账" % sid)
+        except Exception as e:
+            return False, "台账不可解析：%s" % str(e)[:60]
+    return False, "未知 skeleton_type：%s" % stype
+
+
+def check_frame_anchor(root):
+    """返回 (errors, warnings, rows)。声明指向不存在骨架节点＝伪锚定＝ERROR。"""
+    errors, warnings, rows = [], [], []
+    state = _load_state(root)
+    decls = state.get("declarations", [])
+    if not decls:
+        warnings.append("无框架对账声明（正常态：尚未发生改动锚定声明）")
+    bad = 0
+    for d in decls:
+        stype = d.get("skeleton_type", "")
+        sid = d.get("skeleton_id", "")
+        if stype not in SKELETON_TYPES:
+            errors.append("框架对账声明 skeleton_type 未知：%s" % stype)
+            bad += 1
+            continue
+        ok, why = _skeleton_node_exists(root, stype, sid)
+        if not ok:
+            errors.append("框架对账伪锚定：声明指向不存在骨架节点（%s/%s：%s）" % (stype, sid, why))
+            bad += 1
+    rows.append({
+        "item": "SR-FA", "level": "体检位",
+        "doc": "通过" if not errors else "未通过",
+        "guard": "ERROR（声明指向不存在骨架节点＝伪锚定/漂移）",
+        "note": "%d 框架对账声明 / %d 伪锚定" % (len(decls), bad),
+    })
+    return errors, warnings, rows
+
+
+# ---- 体检位（被 gate 消费）---------------------------------------------------
+def check(root=None):
+    """体检位：死骨架检测＋框架对账声明对账。返回 (errors, warnings, rows)。"""
+    root = root or DEFAULT_ROOT
+    errors, warnings, rows = [], [], []
+    e, w, r = check_pattern_consume(root)
+    errors.extend(e); warnings.extend(w); rows.extend(r)
+    e, w, r = check_frame_anchor(root)
+    errors.extend(e); warnings.extend(w); rows.extend(r)
+    return errors, warnings, rows
+
+
+def record(kind, spec, root=None):
+    """记录框架对账声明（面 B）。返回 (decl, msg)。"""
+    root = root or DEFAULT_ROOT
+    state = _load_state(root)
+    if state.get("protocol_hash") != _proto_hash():
+        return None, "协议已变更：须先 --write 刷新骨架再 --record"
+    if kind != "frame_anchor":
+        return None, "未知 record kind：%s（支持 frame_anchor）" % kind
+    stype = spec.get("skeleton_type", "")
+    sid = spec.get("skeleton_id", "")
+    if stype not in SKELETON_TYPES:
+        return None, "未知 skeleton_type：%s（支持 %s）" % (stype, "/".join(SKELETON_TYPES))
+    if not sid:
+        return None, "skeleton_id 不可空"
+    decl = {"change": spec.get("change", ""), "skeleton_type": stype,
+            "skeleton_id": sid, "ts": time.time()}
+    state.setdefault("declarations", []).append(decl)
+    state["protocol_hash"] = _proto_hash()
+    _save_state(state, root)
+    return decl, "已记录框架对账声明：%s/%s" % (stype, sid)
+
+
+def selftest():
+    """判别力回测：注入坏样本须被抓住。返回 (ok, rows)。"""
+    import tempfile
+    results = []
+    ok_all = True
+
+    def _mk_manifest(td, patterns):
+        os.makedirs(os.path.join(td, "archive", "governance"), exist_ok=True)
+        os.makedirs(os.path.join(td, "scripts"), exist_ok=True)
+        man = {"schema": 1, "version": "test", "patterns": patterns, "carriers": []}
+        Path(os.path.join(td, "archive", "governance", "carrier-manifest.json")).write_text(
+            json.dumps(man, ensure_ascii=False), encoding="utf-8")
+
+    # 负例1：死骨架（声明 consumer 但脚本不存在）→ 须抓
+    with tempfile.TemporaryDirectory() as td:
+        _mk_manifest(td, [{"id": "test-dead", "desc": "t", "version": "v1",
+                           "consumer": {"script": "nonexistent_xyz.py", "check": "--check"}}])
+        e, w, r = check_pattern_consume(td)
+        caught = any("死骨架" in x for x in e)
+        results.append(("负例1 死骨架检测", caught)); ok_all = ok_all and caught
+
+    # 负例2：框架对账伪锚定（声明指向不存在模式）→ 须抓
+    with tempfile.TemporaryDirectory() as td:
+        _mk_manifest(td, [{"id": "real-pattern", "desc": "t", "version": "v1",
+                           "consumer": {"script": "essence_contract.py", "check": "--audit"}}])
+        os.makedirs(os.path.join(td, "archive"), exist_ok=True)
+        state = {"protocol_hash": _proto_hash(), "declarations": [
+            {"change": "t", "skeleton_type": "passport_pattern",
+             "skeleton_id": "nonexistent-pattern", "ts": time.time()}]}
+        Path(os.path.join(td, "archive", ".skeleton-reconciliation.json")).write_text(
+            json.dumps(state, ensure_ascii=False), encoding="utf-8")
+        e, w, r = check_frame_anchor(td)
+        caught = any("伪锚定" in x for x in e)
+        results.append(("负例2 伪锚定检测", caught)); ok_all = ok_all and caught
+
+    # 正例：真骨架节点（声明指向实存模式）→ 须通过
+    with tempfile.TemporaryDirectory() as td:
+        _mk_manifest(td, [{"id": "real-pattern", "desc": "t", "version": "v1",
+                           "consumer": {"script": "essence_contract.py", "check": "--audit"}}])
+        os.makedirs(os.path.join(td, "archive"), exist_ok=True)
+        state = {"protocol_hash": _proto_hash(), "declarations": [
+            {"change": "t", "skeleton_type": "passport_pattern",
+             "skeleton_id": "real-pattern", "ts": time.time()}]}
+        Path(os.path.join(td, "archive", ".skeleton-reconciliation.json")).write_text(
+            json.dumps(state, ensure_ascii=False), encoding="utf-8")
+        e, w, r = check_frame_anchor(td)
+        passed = not e
+        results.append(("正例 真骨架节点通过", passed)); ok_all = ok_all and passed
+
+    rows = [{"item": "SR-selftest", "level": "回测", "doc": "PASS" if ok_all else "FAIL",
+             "note": "；".join("%s=%s" % (n, "抓住" if c else "未抓住") for n, c in results)}]
+    return ok_all, rows
+
+
+def write(root=None):
+    """生成/刷新协议骨架。"""
+    root = root or DEFAULT_ROOT
+    state = _load_state(root)
+    state["protocol_hash"] = _proto_hash()
+    state.setdefault("declarations", [])
+    _save_state(state, root)
+    return state
+
+
+def main():
+    ap = argparse.ArgumentParser(description="框架对账机制（骨架对账律产生层实现）")
+    ap.add_argument("--root", default=DEFAULT_ROOT)
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--record", action="store_true")
+    ap.add_argument("--kind", choices=("frame_anchor",))
+    ap.add_argument("--spec-json", default=None)
+    a = ap.parse_args()
+    root = a.root
+
+    if a.write:
+        write(root)
+        print("协议骨架已刷新：%s（protocol_hash=%s）" % (OUT_REL, _proto_hash()))
+        return
+    if a.record:
+        spec = json.loads(a.spec_json) if a.spec_json else {}
+        _decl, msg = record(a.kind, spec, root)
+        print(msg)
+        return
+    if a.selftest:
+        ok, rows = selftest()
+        for r in rows:
+            print("%s %s" % ("PASS" if ok else "FAIL", r.get("note", "")))
+        print("selftest %s" % ("PASS" if ok else "FAIL"))
+        sys.exit(0 if ok else 1)
+    if a.json:
+        print(json.dumps(_load_state(root), ensure_ascii=False, indent=1))
+        return
+
+    # 默认／--check：体检
+    errors, warnings, rows = check(root)
+    for r in rows:
+        print("[%s] %s：%s — %s" % (r["item"], r["level"], r["doc"], r["note"]))
+    for w in warnings:
+        print("WARN: %s" % w)
+    for e in errors:
+        print("ERROR: %s" % e)
+    print("check: %d errors / %d warnings" % (len(errors), len(warnings)))
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()
