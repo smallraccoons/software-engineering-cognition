@@ -77,7 +77,7 @@ TOOL_NAME_POLICY = {
     "rule": "工具名＝裸名，逐字同源；server_name 不得作为前缀",
     "forbidden_prefixes": ("lingshu_", "mdcg_", "sec_", "sec_", SERVER_NAME + "_"),
     "canonical": ("gate", "executive_brief", "route_task", "harvest_status", "harvest_promote",
-                  "criteria_list", "disposition_list", "rulings_pending",
+                  "criteria_list", "cognition_map", "disposition_list", "rulings_pending",
                   "jr_latest", "practice", "selftest"),
 }
 
@@ -169,6 +169,16 @@ def _tools():
                 "mech_role": {"type": "string", "description": "归属角色过滤：member(机制族) / infra(治理产物第二检索面) / orphan(若有)"},
                 "limit": {"type": "integer", "description": "缺省 40；最大 500；0 只回统计"},
                 "offset": {"type": "integer", "description": "分页偏移，缺省 0"}}},
+        },
+        {
+            "name": "cognition_map",
+            "description": "R436 认知语料多维聚合（只读）：backbone 四层投影（机制族/拓扑/格阵/关系网）、"
+                           "skeleton（判据层/格位/角色/growth 五类/承重族）、fruits（采集队列状态/形态/落点/时间三段）、"
+                           "network（节点边 kind/components/hub 短句）、time（轮次跨度与落位时间）、"
+                           "granularity（文本长度桶）、verification（落地率）。只回计数+top-N+代表短句，<6000 字符；"
+                           "派生清单缺失时内存复算并标 recomputed；不可测层如实标 null，不造假。",
+            "inputSchema": {"type": "object", "properties": {
+                "root": {"type": "string", "description": "状态根（项目目录）；缺省当前工作目录"}}},
         },
         {
             "name": "disposition_list",
@@ -481,6 +491,357 @@ def t_criteria_list(args, default_root):
     return out
 
 
+def _cmap_load(rel, root):
+    """R436：读状态根语料 JSON；缺失/损坏回 None（调用方决定回落内存复算或标 null）。
+
+    paths.st() 是状态作用域权威访问器；旧版 paths 无 st/configure 时退回直拼。
+    状态语料不走 _P.eng()——引擎根在包内，.cognition-*.json 不在那里（R436 实测）。
+    """
+    try:
+        _P.configure(root=str(root))
+        p = _P.st(rel) if hasattr(_P, "st") else _P.state().joinpath(rel)
+    except Exception:  # noqa: BLE001
+        p = Path(root) / rel
+    try:
+        if not Path(p).is_file():
+            return None
+        return json.loads(io.open(str(p), encoding="utf-8").read())
+    except (OSError, ValueError):
+        return None
+
+
+def _cmap_eng_load(rel):
+    """R436：读引擎资产 JSON（.mechanism-map.json 按 paths.py 清单属引擎）；缺失回 None。"""
+    try:
+        p = _P.eng(*rel.split("/"))
+        if p.is_file():
+            return json.loads(io.open(str(p), encoding="utf-8").read())
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def _cmap_count(vals):
+    """R436：计数聚合（跳过空值，None 键不入回包）。"""
+    d = {}
+    for v in vals:
+        if v is None or v == "":
+            continue
+        d[str(v)] = d.get(str(v), 0) + 1
+    return d
+
+
+def _cmap_sorted(d):
+    """R436：计数 dict 按键排序（跨运行稳定输出）。"""
+    return {k: d[k] for k in sorted(d)}
+
+
+def _cmap_top(counter, n):
+    """R436：按计数取 top-N（同数按名 tie-break），[[键,计数],...]。"""
+    return [[k, v] for k, v in sorted(counter.items(), key=lambda x: (-x[1], x[0]))[:n]]
+
+
+def _cmap_fit(res, limit=5800):
+    """R436 回包预算：超限迭代裁最长列表尾部并声明 truncated（统计标量字段不裁）。"""
+    def size(o):
+        return len(json.dumps(o, ensure_ascii=False))
+    if size(res) <= limit:
+        res["truncated"] = False
+        return res
+    res["truncated"] = True
+    while size(res) > limit:
+        cands = []
+        for k, v in res.items():
+            if isinstance(v, list) and v:
+                cands.append((len(v), (k,)))
+            elif isinstance(v, dict):
+                for k2, v2 in v.items():
+                    if isinstance(v2, list) and v2:
+                        cands.append((len(v2), (k, k2)))
+        if not cands:
+            break
+        cands.sort(key=lambda x: -x[0])
+        path = cands[0][1]
+        obj = res
+        for p in path[:-1]:
+            obj = obj[p]
+        obj[path[-1]].pop()
+    return res
+
+
+def t_cognition_map(args, default_root):
+    """R436 认知语料多维聚合（只读，供工程认知面板）。
+
+    数据源＝状态根语料：references/harvest-queue.json（果实）、
+    archive/.cognition-topology.json、archive/.cognition-graph.json、
+    archive/.abstraction-lattice.json、archive/.criteria-index.json（骨架）；
+    机制族取引擎资产 .mechanism-map.json。派生清单缺失时回落
+    cognition_topology.build()/cognition_graph.build() 内存复算，回包标 recomputed。
+    回包纪律：计数+top-N+代表短句（≤60 字），不透传全文，<6000 字符；
+    不可测层/字段如实标 null 并入 missing——存在性不是结构完整性，不造假。
+    """
+    root = _root(args, default_root)
+    recomputed, missing = [], []
+
+    q = _cmap_load("references/harvest-queue.json", root)
+    ents = (q or {}).get("entries") or []
+    if q is None:
+        missing.append("references/harvest-queue.json")
+    ci = _cmap_load("archive/.criteria-index.json", root)
+    crit = (ci or {}).get("criteria") or {}
+    if ci is None:
+        missing.append("archive/.criteria-index.json")
+    topo = _cmap_load("archive/.cognition-topology.json", root)
+    if topo is None:
+        try:
+            import cognition_topology as _ct
+            topo = _ct.build(root=root)
+            recomputed.append("topology")
+        except Exception:  # noqa: BLE001
+            topo = None
+            missing.append("archive/.cognition-topology.json")
+    graph = _cmap_load("archive/.cognition-graph.json", root)
+    if graph is None:
+        try:
+            import cognition_graph as _cg
+            graph = _cg.build()
+            recomputed.append("graph")
+        except Exception:  # noqa: BLE001
+            graph = None
+            missing.append("archive/.cognition-graph.json")
+    lat = _cmap_load("archive/.abstraction-lattice.json", root)
+    if lat is None:
+        missing.append("archive/.abstraction-lattice.json")
+    mm = _cmap_eng_load("archive/.mechanism-map.json") or \
+        _cmap_load("archive/.mechanism-map.json", root)
+    if mm is None:
+        missing.append("archive/.mechanism-map.json")
+
+    tn = (topo or {}).get("nodes") or []
+    te = (topo or {}).get("edges") or []
+    gm = (graph or {}).get("metrics") or {}
+    kinds = _cmap_count(n.get("kind") for n in tn)
+    etypes = _cmap_count(e.get("type") for e in te)
+
+    # backbone 四层投影（R436 增补）：机制族/拓扑/格阵/认知关系网；不可测层＝null
+    mm_cells = set()
+    mm_by_id = {}
+    for e in (mm or {}).get("entries") or []:
+        c = e.get("cell")
+        if isinstance(c, list) and len(c) == 2:
+            mm_cells.add(tuple(str(x) for x in c))
+        mid = str(e.get("id") or "")
+        if mid:
+            mm_by_id[mid] = {"family": str(e.get("family") or ""),
+                             "members": len(e.get("members") or [])}
+    backbone = {
+        "mechanism_map": ({"families": len(mm.get("entries") or []), "slots": len(mm_cells)}
+                          if mm is not None else None),
+        "topology": ({"nodes": len(tn), "edges": len(te)} if topo is not None else None),
+        "lattice": ({"nodes": len(lat.get("nodes") or []), "edges": len(lat.get("edges") or [])}
+                    if lat is not None else None),
+        "cognition_graph": ({"nodes": gm.get("n_nodes", len((graph or {}).get("nodes") or [])),
+                             "edges": gm.get("n_edges", len((graph or {}).get("edges") or []))}
+                            if graph is not None else None),
+    }
+
+    # skeleton：判据层（实测定义）/格位 top/角色归属/族与方法计数/growth 五类（果实分类学）
+    fam_name = {}
+    fam_deg = {}
+    fam_ids = set()
+    for n in tn:
+        if n.get("kind") == "family":
+            fid = str(n.get("id"))
+            fam_ids.add(fid)
+            fam_name[fid] = str(n.get("name") or fid)
+    for e in te:
+        s, d = str(e.get("src")), str(e.get("dst"))
+        if s in fam_ids:
+            fam_deg[s] = fam_deg.get(s, 0) + 1
+        if d in fam_ids and d != s:
+            fam_deg[d] = fam_deg.get(d, 0) + 1
+    gcls = {}
+    for n in tn:
+        m = _re.match(r"growth:([NMDCR])", str(n.get("id") or ""))
+        if m:
+            gcls[m.group(1)] = gcls.get(m.group(1), 0) + 1
+    skeleton = {
+        "layers": (ci or {}).get("layers") or {},
+        "cells_top": _cmap_top(_cmap_count("/".join(str(x) for x in (c.get("cell") or []))
+                                           for c in crit.values()), 6),
+        "mech_role": _cmap_sorted(_cmap_count(c.get("mech_role") for c in crit.values())),
+        "families": kinds.get("family", 0),
+        "methods": kinds.get("method", 0),
+    }
+    if gcls:
+        skeleton["growth_classes"] = {k: gcls.get(k, 0) for k in ("N", "M", "D", "C", "R")}
+    # R436 承重标记：成员规模（mechanism-map members）与边覆盖（拓扑度）双前四分位才标，
+    # 任一指标不可测（机制族源缺失）即不标——判不出承重就只给计数，不造承重。
+    if mm_by_id:
+        nq = max(1, (len(mm_by_id) + 3) // 4)
+        rank_m = sorted(mm_by_id, key=lambda mid: (-mm_by_id[mid]["members"], mid))
+        rank_d = sorted(mm_by_id, key=lambda mid: (-fam_deg.get("fam:" + mid, 0), mid))
+        bearing = []
+        for mid in sorted(set(rank_m[:nq]) & set(rank_d[:nq])):
+            fid = "fam:" + mid
+            bearing.append([fam_name.get(fid) or mm_by_id[mid]["family"] or mid,
+                            mm_by_id[mid]["members"], fam_deg.get(fid, 0)])
+        if bearing:
+            skeleton["families_bearing"] = bearing
+
+    # 时间轴：轮次跨度（round 节点）与落位时间（harvest 无 intake 时间戳，以 at 为代理）
+    rnums = sorted({int(m.group(1)) for m in
+                    (_re.match(r"round:R(\d+)$", str(n.get("id") or "")) for n in tn) if m})
+    round_span = ("R%d→R%d" % (rnums[0], rnums[-1])) if rnums else None
+    today = __import__("datetime").date.today()
+    d7 = (today - __import__("datetime").timedelta(days=7)).isoformat()
+    d30 = (today - __import__("datetime").timedelta(days=30)).isoformat()
+    tb = {"now": 0, "recent": 0, "history": 0}
+    with_at = 0
+    for e in ents:
+        d = str(e.get("at") or "")[:10]
+        if not d:
+            continue
+        with_at += 1
+        if d >= d7:
+            tb["now"] += 1
+        elif d >= d30:
+            tb["recent"] += 1
+        else:
+            tb["history"] += 1
+    ats = sorted(str(e.get("at") or "")[:10] for e in ents if e.get("at"))
+
+    # fruits：采集队列状态/形态/落点分布 + 时间三段
+    status = _cmap_count(e.get("status") for e in ents)
+    landed_n = status.get("landed", 0)
+    fruits = {
+        "total": len(ents), "landed": landed_n,
+        "by_status": _cmap_sorted(status),
+        "by_family_top": _cmap_top(_cmap_count(e.get("family") for e in ents), 6),
+        "by_form": _cmap_sorted(_cmap_count(e.get("form") for e in ents)),
+        "by_locus": _cmap_sorted(_cmap_count(e.get("locus") for e in ents)),
+        "time": {"now": tb["now"], "recent": tb["recent"], "history": tb["history"],
+                 "with_at": with_at, "round_span": round_span,
+                 "proxy": "harvest 无 intake 时间戳，以 at 字段为时间代理"},
+    }
+
+    # network：拓扑节点/边 kind top + 关系网中心度（分量/孤立/hub 短句）
+    gmap = {n.get("id"): n for n in (graph or {}).get("nodes") or []}
+    key_nodes = [[str(kid), str((gmap.get(kid) or {}).get("text") or "")[:60]]
+                 for kid in ((graph or {}).get("key_nodes") or [])[:5]]
+    network = {
+        "kinds_top": _cmap_top(kinds, 8),
+        "edge_types_top": _cmap_top(etypes, 8),
+        "components": gm.get("n_components"),
+        "isolated": gm.get("n_isolated"),
+        "key_nodes": key_nodes,
+    }
+
+    # granularity：文本长度桶（实测口径 <50 / 50-120 / 120-200；>200 出现才另报）
+    buckets = {"<50": 0, "50-120": 0, "120-200": 0}
+    over = 0
+    for e in ents:
+        n = len(str(e.get("text") or ""))
+        if n < 50:
+            buckets["<50"] += 1
+        elif n < 120:
+            buckets["50-120"] += 1
+        elif n <= 200:
+            buckets["120-200"] += 1
+        else:
+            over += 1
+    if over:
+        buckets[">200"] = over
+
+    # verification：落地率 + 落地族集中度
+    verification = {
+        "landed_rate": round(landed_n / len(ents), 3) if ents else None,
+        "landed_by_family_top": _cmap_top(
+            _cmap_count(e.get("family") for e in ents if e.get("status") == "landed"), 5),
+    }
+
+    # R437 果实实感：真实样本——提炼（harvest 落地果实）＋生长（生长台账近条）。
+    # 纪律：截断短句（果实≤80/生长≤90 字），不透传全文；源缺失即空列表，不造假。
+    samples = {"fruits": [], "growth": []}
+    try:
+        landed_ents = sorted((e for e in ents if e.get("status") == "landed"),
+                             key=lambda e: str(e.get("at") or ""), reverse=True)
+        for e in landed_ents[:8]:
+            txt = str(e.get("text") or "").replace("**", "").replace("\n", " ").strip()
+            samples["fruits"].append({"id": str(e.get("id") or ""), "text": txt[:80],
+                                      "family": str(e.get("family") or ""),
+                                      "form": str(e.get("form") or "")})
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        lp = Path(str(root)) / "archive" / "governance" / "growth-ledger.md"
+        if lp.exists():
+            gpat = _re.compile(r"^\*\*([NMDCR])-(\d+)（R(\d+)([^）]*)）\*\*\s*(.*)")
+            grecs = []
+            with io.open(str(lp), "r", encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    gmatch = gpat.match(line)
+                    if gmatch:
+                        sub = (gmatch.group(4) or "").lstrip("·• ").strip()
+                        body = (gmatch.group(5) or "").strip()
+                        head = ((sub + "：") if sub else "") + body
+                        grecs.append({"cls": gmatch.group(1), "round": "R" + gmatch.group(3),
+                                      "text": head.replace("**", "").strip()[:90]})
+            samples["growth"] = grecs[-6:]
+    except Exception:  # noqa: BLE001
+        pass
+
+    # R438 提炼深度·观察层次：恒久抽象阶梯（具体实例→最根本原则）＋格阵观察层次＋机制族粒度。
+    # 纪律：阶段/层次名恒久（常量键），数字为活占位；源缺失＝null/空列表，不造假。
+    lad_cnt = _cmap_count(n.get("level") for n in (lat or {}).get("nodes") or [])
+    lattice_levels = ({k: lad_cnt.get(k, 0)
+                       for k in ("INSTANCE", "MECHANISM", "FAMILY", "MOTHER_RULE")}
+                      if lat is not None else None)
+    cog_n = gm.get("n_nodes", len((graph or {}).get("nodes") or [])) if graph is not None else None
+    mm_entries = (mm or {}).get("entries") or []
+    abstraction = {
+        "ladder": [
+            {"stage": "fruit", "count": len(ents), "landed": landed_n},
+            {"stage": "cognition", "count": cog_n},
+            {"stage": "criterion", "count": len(crit)},
+            {"stage": "family", "count": (len(mm_entries) if mm is not None else None)},
+            {"stage": "mother_rule",
+             "count": (lattice_levels.get("MOTHER_RULE") if lattice_levels else None)},
+        ],
+        "lattice_levels": lattice_levels,
+        "families": [str(e.get("family") or "") for e in mm_entries if e.get("family")],
+    }
+
+    res = {
+        "generated_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+        "sources": {"harvest": len(ents),
+                    "topology": ({"nodes": len(tn), "edges": len(te)}
+                                 if topo is not None else None),
+                    "graph": ({"nodes": gm.get("n_nodes", len((graph or {}).get("nodes") or [])),
+                               "edges": gm.get("n_edges", len((graph or {}).get("edges") or []))}
+                              if graph is not None else None),
+                    "criteria": len(crit)},
+        "backbone": backbone,
+        "skeleton": skeleton,
+        "fruits": fruits,
+        "network": network,
+        "time": {"round_span": round_span, "rounds": len(rnums),
+                 "landed_at": ({"min": ats[0], "max": ats[-1], "with_at": len(ats)}
+                               if ats else None),
+                 "recent_rounds": ["R%d" % x for x in rnums[-3:]]},
+        "granularity": {"text_len_buckets": buckets},
+        "samples": samples,
+        "abstraction": abstraction,
+        "verification": verification,
+        "recomputed": bool(recomputed),
+    }
+    if recomputed:
+        res["recomputed_sources"] = recomputed
+    if missing:
+        res["missing"] = missing
+    return _cmap_fit(res)
+
+
 def t_disposition_list(args, default_root):
     """欠账处置册读态。逾期口径＝due < today（ISO 字符串可比，与 gate 同口径）。"""
     d = _read_json(_P.eng("archive", ".warn-disposition.json"))
@@ -653,6 +1014,7 @@ def t_selftest(args, default_root):
 TOOLS = {"gate": t_gate, "executive_brief": t_executive_brief,
          "route_task": t_route_task, "harvest_status": t_harvest_status,
          "harvest_promote": t_harvest_promote, "criteria_list": t_criteria_list,
+         "cognition_map": t_cognition_map,
          "disposition_list": t_disposition_list, "rulings_pending": t_rulings_pending,
          "jr_latest": t_jr_latest, "practice": t_practice, "selftest": t_selftest}
 
