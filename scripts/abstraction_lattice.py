@@ -617,6 +617,32 @@ def build(root=None):
                 linked_mothers.add(endp)
     ascent_cov = (round(len(linked_mothers) / len(mother_ids), 3)
                   if mother_ids else None)
+    # R453 横纵轴贯通（非实例·产生层从真实边计算）：纵向＝顶达率（非顶层节点经无向
+    # 路径上达 MOTHER_RULE 顶的比例·抽象 lineage 可追溯性）；横向＝lateral 率（有同层边
+    # src.level==dst.level 的节点比例）；贯通＝纵横皆满足。缺口诚实报·不伪造。
+    _pen_adj = {}
+    for e in edges:
+        _pen_adj.setdefault(e["src"], set()).add(e["dst"])
+        _pen_adj.setdefault(e["dst"], set()).add(e["src"])
+    _reach = set(mother_ids)
+    _pq = deque(mother_ids)
+    while _pq:
+        _c = _pq.popleft()
+        for _n in _pen_adj.get(_c, ()):
+            if _n not in _reach:
+                _reach.add(_n)
+                _pq.append(_n)
+    _non_apex = [nid for nid in nodes if nodes[nid]["level"] != "MOTHER_RULE"]
+    vertical_penetration = (round(len(_reach & set(_non_apex)) / len(_non_apex), 3)
+                            if _non_apex else None)
+    _lvl = {nid: n["level"] for nid, n in nodes.items()}
+    _h_nodes = set()
+    for e in edges:
+        if _lvl.get(e["src"]) and _lvl.get(e["src"]) == _lvl.get(e["dst"]):
+            _h_nodes.add(e["src"])
+            _h_nodes.add(e["dst"])
+    horizontal_penetration = round(len(_h_nodes) / len(nodes), 3) if nodes else None
+    penetration = round(len(_reach & _h_nodes) / len(nodes), 3) if nodes else None
     hunger = {
         "concrete_per_abstract": round(inst / max(1, abstract), 2),
         "abstract_starvation": inst > 3 * max(1, abstract),
@@ -640,6 +666,11 @@ def build(root=None):
             "note": "认知环＝前向链（认知→抽象，COG 真实边）＋回向链（抽象→实践，reverse_actions 真实记录；端点为实践文件，计证据不造边）；E2 为母规则声明",
         },
         "ascent_gap": "FAMILY→MOTHER_RULE 射程映射无机器可读源；law-semantic-map 有 13 条 R-RULE→MM 亲缘链接（亲缘≠射程，不据此造边）；上升覆盖被测量、缺口诚实登记（不伪造）",
+        # R453 横纵轴贯通读数（纵向顶达／横向 lateral／贯通＝皆满足）：
+        "vertical_penetration": vertical_penetration,
+        "horizontal_penetration": horizontal_penetration,
+        "penetration": penetration,
+        "penetration_note": "纵向＝非顶层节点经无向路径上达 MOTHER_RULE 顶的比例（抽象 lineage 可追溯）；横向＝有同层边节点的比例（lateral 连接）；贯通＝纵横皆满足。产生层从真实边计算·缺口诚实报；格搜索原语见 lattice_search.py",
     }
 
     return {
@@ -773,6 +804,13 @@ def validate(plan):
     _cf = h.get("cognitive_feedback") or {}
     if _cf and _cf.get("reverse_actions", 0) == 0 and _cf.get("execution_feedback", 0) == 0:
         warnings.append("纵轴饥饿：认知/执行级 FEEDBACK 回边皆 0（LOOP 无环）")
+    # R453 横纵轴贯通三态（承 R452 测量失败≠声明违规）：真实缺口才报，读数缺（合成正例/分发包）跳过不误报。
+    _vp = h.get("vertical_penetration")
+    if h.get("mother_rule_count", 0) > 0 and _vp is not None and _vp < 0.5:
+        warnings.append("横纵轴贯通不足：纵向顶达率 %s（<0.5；多节点上不达顶层；查上升边与 FAMILY→MOTHER_RULE 映射缺口）" % _vp)
+    _hp = h.get("horizontal_penetration")
+    if _hp is not None and _hp < 0.3:
+        warnings.append("横轴贯通不足：lateral 连接率 %s（<0.3；多节点缺同层邻居，横轴未贯通）" % _hp)
     return errors, warnings
 
 
@@ -909,6 +947,8 @@ def check(root):
     vnote = " | 纵轴 mother=%s apex=%s ascent=%s cog_fb(cog=%s,ra=%s,exec=%s)" % (
         hg.get("mother_rule_count"), hg.get("apex_survival"), hg.get("ascent_coverage"),
         cf.get("cog_linked_edges"), cf.get("reverse_actions"), cf.get("execution_feedback"))
+    vnote += " | 贯通 vert=%s horiz=%s both=%s" % (
+        hg.get("vertical_penetration"), hg.get("horizontal_penetration"), hg.get("penetration"))
     rows.append({
         "item": "AL", "level": "体检位",
         "doc": "通过" if not (errors or w) else ("未通过" if errors else "观测"),

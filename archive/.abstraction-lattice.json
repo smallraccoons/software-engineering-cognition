@@ -38938,7 +38938,11 @@
    "essence_loop_declaration": "META:essence:E2",
    "note": "认知环＝前向链（认知→抽象，COG 真实边）＋回向链（抽象→实践，reverse_actions 真实记录；端点为实践文件，计证据不造边）；E2 为母规则声明"
   },
-  "ascent_gap": "FAMILY→MOTHER_RULE 射程映射无机器可读源；law-semantic-map 有 13 条 R-RULE→MM 亲缘链接（亲缘≠射程，不据此造边）；上升覆盖被测量、缺口诚实登记（不伪造）"
+  "ascent_gap": "FAMILY→MOTHER_RULE 射程映射无机器可读源；law-semantic-map 有 13 条 R-RULE→MM 亲缘链接（亲缘≠射程，不据此造边）；上升覆盖被测量、缺口诚实登记（不伪造）",
+  "vertical_penetration": 0.302,
+  "horizontal_penetration": 0.589,
+  "penetration": 0.047,
+  "penetration_note": "纵向＝非顶层节点经无向路径上达 MOTHER_RULE 顶的比例（抽象 lineage 可追溯）；横向＝有同层边节点的比例（lateral 连接）；贯通＝纵横皆满足。产生层从真实边计算·缺口诚实报；格搜索原语见 lattice_search.py"
  },
  "metrics": {
   "n_nodes": 900,
