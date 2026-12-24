@@ -450,6 +450,46 @@ def _r458_ledger_round_nodes(idx, nodes):
     return n
 
 
+def _r460_consumer_nodes(cm, nodes, script_exists):
+    """R460 产生层派生规则·登记 consumer 机制判据节点：为 carrier-manifest 中未获向下指导的母规则
+    （META:pattern:*）补建其 consumer 脚本对应判据节点 CRIT:check_<base>，使既有 _r454_pattern_crit_edges
+    自动落母→consumer CONTAIN 治理边（topdown_guidance↑·_r455_hypotheses confirmed↑）。
+
+    从实践中来：节点 grounded in carrier-manifest desc（机制真实声明）＋consumer 脚本磁盘实存验证；
+    到实践中去：补入格·母规则获得向下指导。验证不伪造三保险＝脚本存在验证＋desc 逐字 basis＋source
+    出身声明（carrier-manifest·不冒充 criteria-index）。前向兼容：criteria-index 注册真判据后权威版
+    自动胜出（nid 已存在即跳过·本规则变 no-op）。改源不改派生：规则在源·格重派即得。
+    """
+    n = 0
+    for p in (cm.get("patterns") or []):
+        pid = str(p.get("id") or "")
+        if not pid:
+            continue
+        msrc = "META:pattern:" + pid
+        if msrc not in nodes:
+            continue
+        script = str((p.get("consumer") or {}).get("script") or "")
+        if not script.endswith(".py"):
+            continue
+        base = script[:-3]
+        if not script_exists(script):  # 磁盘实存验证（不伪造：consumer 脚本须真实）
+            continue
+        nid = "CRIT:check_" + base
+        if nid in nodes:
+            continue  # criteria-index 权威优先·不覆盖（前向兼容）
+        desc = str(p.get("desc") or "")[:200]
+        if not desc:
+            continue
+        nodes[nid] = {
+            "id": nid, "level": "MECHANISM", "granularity": "判据",
+            "dimension": "CONTAIN", "basis": desc,
+            "view_by": "derived:level", "view": "消费",
+            "source": "carrier-manifest:" + pid + "·consumer-verified",
+        }
+        n += 1
+    return n
+
+
 def build(root=None):
     """从既有权威派生件构建抽象格；所有节点/边可复算，不手填。"""
     g = _load(GRAPH_REL, {}) or {}
@@ -725,10 +765,23 @@ def build(root=None):
                     "evidence": {"essence": eid, "criterion_token": tok},
                     "granularity_bridge": "母规则（元）→判据（机制）：criterion 字段映射",
                 })
+            # R460: .py token → check_<stem> 归一候选（essence criterion 指向脚本判据·与 _r454 同一映射约定·
+            # 目标节点实存守卫·不伪造）。E1–E4 用裸 check_* token 已命中，不受影响；E5 之 self_awareness.py 由此归一。
+            if tok.endswith(".py"):
+                cand2 = "CRIT:check_" + tok[:-3]
+                if cand2 in nodes and (msrc, cand2, "CONTAIN") not in seen:
+                    seen.add((msrc, cand2, "CONTAIN"))
+                    edges.append({
+                        "src": msrc, "dst": cand2, "relation": "CONTAIN",
+                        "evidence": {"essence": eid, "criterion_token": tok, "normalized": True},
+                        "granularity_bridge": "母规则（元）→判据（机制）：criterion 字段映射",
+                    })
 
     # R454 贯通加速：三真实源边（构建时验证·不伪造）。复用 R452 权威源派生模式。
     _r458_reference_carriers(nodes, seen, edges)
     _r458_ledger_round_nodes(idx, nodes)
+    # R460 产生层派生：consumer 机制判据节点补建（grounded carrier-manifest·脚本实存验证·不伪造）。
+    _r460_consumer_nodes(cm, nodes, lambda s: _eng("scripts/" + s).exists())
     _r454_pattern_crit_edges(cm, nodes, seen, edges)
     _r454_family_cell_edges(mm, nodes, seen, edges)
     _r454_round_order_edges(nodes, seen, edges)
@@ -1238,6 +1291,20 @@ def selftest():
     _nodes458 = {}
     _r458_ledger_round_nodes(_idx458, _nodes458)
     rep(len(_nodes458) == 0, "R458 ledger-round 负案：derived_by 轮号无台账实践证据→不补节点（不凑数）")
+    # R460 consumer 机制判据节点派生判别案（合成·不触真实工件·存在性谓词注入·验证不伪造）。
+    _cm460 = {"patterns": [
+        {"id": "p1", "desc": "机制一", "consumer": {"script": "foo.py"}},
+        {"id": "p2", "desc": "机制二", "consumer": {"script": "missing.py"}},
+        {"id": "p3", "desc": "机制三", "consumer": {"script": "bar.py"}}]}
+    _nodes460 = {"META:pattern:p1": {}, "META:pattern:p2": {}, "META:pattern:p3": {},
+                 "CRIT:check_bar": {"source": "criteria-index"}}
+    _n460 = _r460_consumer_nodes(_cm460, _nodes460, lambda s: s in ("foo.py", "bar.py"))
+    rep(_n460 == 1 and "CRIT:check_foo" in _nodes460 and "CRIT:check_missing" not in _nodes460
+        and _nodes460["CRIT:check_foo"]["source"] == "carrier-manifest:p1·consumer-verified",
+        "R460 正案：consumer 脚本实存→建 CRIT:check_foo（source 诚实标 carrier-manifest）；负案：missing.py 不实存→不建（不伪造）")
+    rep(_nodes460["CRIT:check_bar"]["source"] == "criteria-index",
+        "R460 前向兼容案：CRIT:check_bar 已存在（criteria-index 权威）→不覆盖·source 保持 criteria-index")
+
     return ok, rows
 
 
