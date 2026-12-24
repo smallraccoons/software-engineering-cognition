@@ -199,6 +199,69 @@ def _borrowed():
     ]
 
 
+def _r454_pattern_crit_edges(cm, nodes, seen, edges):
+    """R454 V1：pattern→判据上升边（carrier-manifest consumer 脚本 <base>.py → CRIT:check_<base>）。
+    构建时验证目标存在才落 CONTAIN 边（复用 R452 权威源派生模式）；无目标不落（不伪造）。"""
+    n = 0
+    for p in (cm.get("patterns") or []):
+        pid = str(p.get("id") or "")
+        msrc = "META:pattern:" + pid
+        if not pid or msrc not in nodes:
+            continue
+        script = str((p.get("consumer") or {}).get("script") or "")
+        base = script[:-3] if script.endswith(".py") else script
+        if not base:
+            continue
+        cand = "CRIT:check_" + base
+        if cand in nodes and (msrc, cand, "CONTAIN") not in seen:
+            seen.add((msrc, cand, "CONTAIN"))
+            edges.append({"src": msrc, "dst": cand, "relation": "CONTAIN",
+                          "evidence": {"pattern": pid, "consumer_script": script},
+                          "granularity_bridge": "模式（元）→判据（机制）：consumer 脚本映射"})
+            n += 1
+    return n
+
+
+def _r454_family_cell_edges(mm, nodes, seen, edges):
+    """R454 H2：族→cell SAME_CELL 横向边（MM cell[obj,rel] → CELL:obj/rel·真实格坐标）。
+    构建时验证 CELL 节点存在才落（SAME_CELL 量纲·映射 CONTAIN）；不存在不落。"""
+    n = 0
+    for e in (mm.get("entries") or []):
+        fid = e.get("id")
+        cell = e.get("cell") or []
+        if not fid or len(cell) < 2:
+            continue
+        msrc = "FAMILY:" + str(fid)
+        cn = "CELL:" + "/".join(str(x) for x in cell[:2])
+        if msrc in nodes and cn in nodes and (msrc, cn, "CONTAIN") not in seen:
+            seen.add((msrc, cn, "CONTAIN"))
+            edges.append({"src": msrc, "dst": cn, "relation": "CONTAIN",
+                          "evidence": {"family": fid, "cell": cell[:2], "via": "SAME_CELL"},
+                          "granularity_bridge": "族↔cell：真实格坐标 SAME_CELL"})
+            n += 1
+    return n
+
+
+def _r454_round_order_edges(nodes, seen, edges):
+    """R454 H3：ROUND 时序链（连续轮号都存在 → ORDER 边·真实时序·碎片收束）。
+    号断＝非相邻轮，不落边（不伪造）。"""
+    def _rid(i):
+        digits = "".join(ch for ch in i.split(":", 1)[1] if ch.isdigit())
+        return int(digits) if digits else 0
+    rounds = sorted((i for i in nodes if i.startswith("ROUND:")), key=_rid)
+    n = 0
+    for a, b in zip(rounds, rounds[1:]):
+        na, nb = _rid(a), _rid(b)
+        if nb != na + 1:
+            continue
+        if (a, b, "ORDER") not in seen:
+            seen.add((a, b, "ORDER"))
+            edges.append({"src": a, "dst": b, "relation": "ORDER",
+                          "evidence": {"round_from": na, "round_to": nb},
+                          "granularity_bridge": "轮次时序链：连续轮号＝真实时序顺序"})
+            n += 1
+    return n
+
 def build(root=None):
     """从既有权威派生件构建抽象格；所有节点/边可复算，不手填。"""
     g = _load(GRAPH_REL, {}) or {}
@@ -475,6 +538,10 @@ def build(root=None):
                     "granularity_bridge": "母规则（元）→判据（机制）：criterion 字段映射",
                 })
 
+    # R454 贯通加速：三真实源边（构建时验证·不伪造）。复用 R452 权威源派生模式。
+    _r454_pattern_crit_edges(cm, nodes, seen, edges)
+    _r454_family_cell_edges(mm, nodes, seen, edges)
+    _r454_round_order_edges(nodes, seen, edges)
     # 拓扑主次量纲：度数、割点、介数（不把 support 计数当主次）
     adj = defaultdict(set)
     for e in edges:
@@ -919,6 +986,30 @@ def selftest():
                                "cognitive_feedback": {"reverse_actions": 3, "execution_feedback": 12}}
     e, w = validate(b)
     rep(not e and not any("纵轴饥饿" in x for x in w), "真实纵轴读数（顶层有/覆盖>0/反馈有）不误报")
+    # R454 贯通加速三边派生判别案（合成·不触真实工件）。
+    seen_t, edges_t = set(), []
+    nodes_t = {"META:pattern:p1": {}, "META:pattern:p2": {}, "CRIT:check_foo": {}, "CRIT:check_bar": {}}
+    cm_t = {"patterns": [{"id": "p1", "consumer": {"script": "foo.py"}},
+                         {"id": "p2", "consumer": {"script": "bar.py"}}]}
+    _r454_pattern_crit_edges(cm_t, nodes_t, seen_t, edges_t)
+    rep(len(edges_t) == 2 and {e["dst"] for e in edges_t} == {"CRIT:check_foo", "CRIT:check_bar"},
+        "V1 正案：consumer 脚本映射到存在 CRIT → 落上升边")
+    seen_t2, edges_t2 = set(), []
+    nodes_t2 = {"META:pattern:p1": {}, "CRIT:check_foo": {}}
+    cm_t2 = {"patterns": [{"id": "p1", "consumer": {"script": "missing.py"}}]}
+    _r454_pattern_crit_edges(cm_t2, nodes_t2, seen_t2, edges_t2)
+    rep(not edges_t2, "V1 负案：consumer 脚本无对应 CRIT → 不落边（不伪造）")
+    seen_h, edges_h = set(), []
+    nodes_h = {"FAMILY:MM-01": {}, "CELL:A/B": {}}
+    mm_h = {"entries": [{"id": "MM-01", "cell": ["A", "B"]}, {"id": "MM-09", "cell": ["A", "Z"]}]}
+    _r454_family_cell_edges(mm_h, nodes_h, seen_h, edges_h)
+    rep(len(edges_h) == 1 and edges_h[0]["dst"] == "CELL:A/B",
+        "H2 正案：MM cell 映射到存在 CELL → 落横向边；负案：CELL 不存在不落")
+    seen_r, edges_r = set(), []
+    nodes_r = {"ROUND:R1": {}, "ROUND:R2": {}, "ROUND:R4": {}}
+    _r454_round_order_edges(nodes_r, seen_r, edges_r)
+    rep(len(edges_r) == 1 and edges_r[0]["src"] == "ROUND:R1" and edges_r[0]["dst"] == "ROUND:R2",
+        "H3 正案：连续轮号落 ORDER；负案：号断（R2→R4）不落")
     return ok, rows
 
 
