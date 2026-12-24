@@ -40,7 +40,7 @@
    "desc": "元认知声明在场",
    "scope": "headings",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -72,7 +72,7 @@
    "desc": "过程门禁声明在场",
    "scope": "range(1, 7)",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "role": "required",
     "kind": "declared",
@@ -101,7 +101,7 @@
    "desc": "E/rho 轴声明在场；归因类目「状态轴错位」类目守卫（R350：状态轴 ρ 层级不可错位）",
    "scope": "STATUS_AXIS_TOKENS",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "role": "required",
     "kind": "declared",
@@ -134,7 +134,7 @@
    "desc": "语义无漂移",
    "scope": "SKILL.md#§M5 权威口径 / §M6 域边界 token",
    "value": "bare",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "role": "required",
     "kind": "declared",
@@ -170,7 +170,7 @@
    "desc": "JR 三问覆盖",
    "scope": "heads",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -202,7 +202,7 @@
    "desc": "L2 定义双向指针",
    "scope": "archive/.gate-spec.json#spec.general_layer × SKILL.md#通用认知律 × references/28·29",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "role": "required",
     "kind": "declared",
@@ -237,7 +237,7 @@
    "desc": "正式态消费守卫",
    "scope": "SKILL.md#M-05 L1 条款 × references/28#L2 完整定义",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "role": "single",
     "kind": "param",
@@ -302,7 +302,7 @@
    "desc": "REF/SKILL 预算",
    "scope": "'*.md'",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -331,7 +331,7 @@
    "desc": "消融四要素齐",
    "scope": "CONTRADICTION_IDS",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -359,7 +359,7 @@
    "desc": "五类升级覆盖",
    "scope": "type_pats.items()",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -403,7 +403,7 @@
    "desc": "五类登记齐",
    "scope": "type_marks.items()",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -434,7 +434,7 @@
    "desc": "审计轮次覆盖",
    "scope": "HISTORICAL_MANUAL_TOKENS",
    "value": "bare",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "role": "required",
     "kind": "declared",
@@ -462,7 +462,7 @@
    "desc": "案例指针在场",
    "scope": "enumerate(case_heads[:3], 1)",
    "value": "bare",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "role": "required",
     "kind": "declared",
@@ -495,7 +495,7 @@
    "desc": "状态机一致性",
    "scope": "objects",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -523,7 +523,7 @@
    "desc": "机制四环可执行",
    "scope": "needed",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "delegated",
     "role": "universe",
@@ -558,7 +558,7 @@
    "desc": "R49 LO硬门禁：账本REJECTED越界尝试判红EXIT=1",
    "scope": "archive/.layer-ops.jsonl#REJECTED 越界事件",
    "value": "bare",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "delegated",
     "role": "universe",
@@ -585,7 +585,7 @@
    "desc": "R50 检视载体双向判据：静默标记与台账载体须有且仅有一个在场",
    "scope": "<project>/.workbuddy/cognition-hook-state.json#last_review / last_silent_check",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -614,7 +614,7 @@
    "desc": "S1b A4自审消费守卫：consumer在场+决策差异指针可解析+负例能力，不代判R301/R2",
    "scope": "'*.py'",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -643,7 +643,7 @@
    "desc": "R57 迁移边体检：晋级/退役边声明须有可机检 feeder 与检测位",
    "scope": "declared",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -673,7 +673,7 @@
    "desc": "R57 退役边独立检测：三条件结构与候选可查，真伪仍 R2",
    "scope": "trs",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -706,7 +706,7 @@
    "desc": "S1 进化信号L3消费层：载体落盘+援引+差异指针在场性，L4真伪留R2",
    "scope": "signals",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "delegated",
     "role": "universe",
@@ -754,7 +754,7 @@
    "desc": "R99 AΩ 自我守护律载体在场自检（六要素/双向指针/钩子句；不判命题真伪，WARN 体检位）",
    "scope": "param:root",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -798,7 +798,7 @@
    "desc": "R100 自觉性取证体检位：S0-S3 证据链+AΩ纠正频率读数（WARN；档位裁定属 R2）",
    "scope": "scripts/self_awareness.py#S0–S3 证据链与纠正频率读数",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "delegated",
     "role": "universe",
@@ -831,7 +831,7 @@
    "desc": "R103 缺口驱动注入硬门禁：可执行行为判据=无缺口静默（R2 授权升格，fail-closed）",
    "scope": "cases",
    "value": "tuple2",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "derived",
     "role": "universe",
@@ -873,7 +873,7 @@
    "desc": "R137 认知台账体检位：三轨统一对象模型后的四判据（消费/期限/出口/跨轨）；只消费 cogledger 判定，已证伪项硬判红、未证明项 WARN",
    "scope": "sorted(r['by_layer'].items())",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "delegated",
     "role": "universe",
@@ -901,7 +901,7 @@
    "desc": "R138 断言-载体绑定：文档声称的经验证/负样本数，必须在 negatives 等载体侧存在；零命中判 SKIP 并做活性自检（防射程为空的恒绿判据）",
    "scope": "r['rules']",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "delegated",
     "role": "universe",
@@ -928,7 +928,7 @@
    "desc": "R139 寻址律：复现 11 次的「按字面形式寻址」提级为机检（AD-1 序号当身份 / AD-2 自报标签分派 / AD-3 定位压布尔）；挂账须有 owner+due，逾期判红；归因类目「指针断链」类目守卫（R349）",
    "scope": "r['rules']",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "delegated",
     "role": "universe",
@@ -954,7 +954,7 @@
    "desc": "R139 旧判据判别力：存在性（未删）与判别力（仍在判）分离；覆盖须由可核用例指针声明，未声明记欠账并带机制生成期限",
    "scope": "delegate:_lp",
    "value": "tuple3",
-   "derived_by": "criteria_sv.py:R151",
+   "derived_by": null,
    "universe": {
     "kind": "delegated",
     "role": "universe",

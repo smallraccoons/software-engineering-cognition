@@ -450,6 +450,62 @@ def _r458_ledger_round_nodes(idx, nodes):
     return n
 
 
+def _r463_ledger_dependency_edges(nodes, seen, edges, led_text=None):
+    """R463 推荐2·台账引用挖掘：从台账过往实践挖 ROUND→ROUND DEPEND 依赖边（验证不伪造）。
+    两路（均回指·源/目标 ROUND 节点实存才落边）：
+      ① borrowed_from 显式依赖：条目「borrowed_from: C-294,…」→ 解析被引条目锚轮（eid→round）→ 被引轮<本条轮 → DEPEND。
+      ② 散文回指（严标记·防假阳性）：引用动词「见/引/基于/参照/沿用/依据 Ryyy」或反引号物证「Ryyy `物证`」→ 被引轮<本条轮 → DEPEND。先剥条目自身锚（自家轮号不作候选·防桥接误捕）。
+    前向引用不落（依赖指向既往工作）·节点不实存不落边（不伪造）·borrowed_from 仅解析条目引用（判据名等不落）。
+    从实践中来（台账显式引用）到实践中去（连入格·可导航依赖）。改源不改派生：重派格即得。"""
+    if led_text is None:
+        try:
+            led_text = _eng("archive/governance/growth-ledger.md").read_text(encoding="utf-8")
+        except OSError:
+            return 0
+    anchor_re = re.compile(r"\*\*([NMDCR])-(\d+)（R(\d+)）\*\*")
+    anchors = [(m.start(), m.group(1) + "-" + m.group(2), int(m.group(3))) for m in anchor_re.finditer(led_text)]
+    if not anchors:
+        return 0
+    eid2round = {eid: rnd for _, eid, rnd in anchors}
+    anchor_head_re = re.compile(r"^\*\*[NMDCR]-\d+（R\d+）\*\*")
+    blocks = []
+    for i, (pos, eid, rnd) in enumerate(anchors):
+        end = anchors[i + 1][0] if i + 1 < len(anchors) else len(led_text)
+        # 剥掉条目自身锚：自家轮号（**N-301（R30）** 之 R30）不得作散文引用候选·防桥接误捕
+        blocks.append((rnd, eid, anchor_head_re.sub("", led_text[pos:end], count=1)))
+    cite_pats = [
+        re.compile(r"(?:见|引|基于|参照|沿用|依据)\s*R(\d{2,3})"),  # 引用动词＋轮号（沿用 R45）
+        re.compile(r"R(\d{2,3})\s+`[^`]+`"),                        # 轮号＋反引号物证（R300 `.family-cap-review`）
+    ]
+    n = 0
+    for rnd, eid, text in blocks:
+        src_id = "ROUND:R%d" % rnd
+        if src_id not in nodes:
+            continue
+        cited = set()
+        for m in re.finditer(r"borrowed_from:\s*([^\n]+)", text):
+            for it in re.findall(r"[NMDCR]-\d+", m.group(1)):
+                r2 = eid2round.get(it)
+                if r2 is not None and r2 < rnd:
+                    cited.add(r2)
+        for pat in cite_pats:
+            for m in pat.finditer(text):
+                r2 = int(m.group(1))
+                if r2 < rnd:
+                    cited.add(r2)
+        for r2 in sorted(cited):
+            dst_id = "ROUND:R%d" % r2
+            if dst_id in nodes and (src_id, dst_id, "DEPEND") not in seen:
+                seen.add((src_id, dst_id, "DEPEND"))
+                edges.append({
+                    "src": src_id, "dst": dst_id, "relation": "DEPEND",
+                    "evidence": {"ledger_entry": eid, "cited_round": "R%d" % r2, "mined_by": "r463-ledger-deps"},
+                    "granularity_bridge": "台账引用→轮次依赖：borrowed_from 显式／散文回指标记（验证存在·不伪造）",
+                })
+                n += 1
+    return n
+
+
 def _r460_consumer_nodes(cm, nodes, script_exists):
     """R460 产生层派生规则·登记 consumer 机制判据节点：为 carrier-manifest 中未获向下指导的母规则
     （META:pattern:*）补建其 consumer 脚本对应判据节点 CRIT:check_<base>，使既有 _r454_pattern_crit_edges
@@ -786,6 +842,8 @@ def build(root=None):
     _r454_family_cell_edges(mm, nodes, seen, edges)
     _r454_round_order_edges(nodes, seen, edges)
     _r455_provenance_edges(idx, nodes, seen, edges)
+    # R463 推荐2·台账引用挖掘：ROUND→ROUND DEPEND 依赖边（borrowed_from 显式＋散文回指·验证不伪造）。
+    _r463_ledger_dependency_edges(nodes, seen, edges)
     # 拓扑主次量纲：度数、割点、介数（不把 support 计数当主次）
     adj = defaultdict(set)
     for e in edges:
@@ -1291,6 +1349,25 @@ def selftest():
     _nodes458 = {}
     _r458_ledger_round_nodes(_idx458, _nodes458)
     rep(len(_nodes458) == 0, "R458 ledger-round 负案：derived_by 轮号无台账实践证据→不补节点（不凑数）")
+    # R463 台账引用挖掘判别案（合成台账·不触真实工件·验证不伪造）。
+    _n463 = {"ROUND:R10": {}, "ROUND:R20": {}, "ROUND:R30": {}}
+    _seen463, _edges463 = set(), []
+    _synth463 = ("**N-101（R10）** 基础条目\n"
+                 "**N-201（R20）** ①borrowed_from: N-101, check_foo 显式依赖\n"
+                 "**N-301（R30）** ②见 R20 已论证·沿用 R10 分类\n")
+    _r463_ledger_dependency_edges(_n463, _seen463, _edges463, led_text=_synth463)
+    rep(len(_edges463) == 3 and all(e["relation"] == "DEPEND" for e in _edges463),
+        "R463 挖掘正案：borrowed_from 显式＋散文回指（见/沿用）→ 3 DEPEND 边")
+    rep(("ROUND:R20", "ROUND:R10", "DEPEND") in _seen463 and ("ROUND:R30", "ROUND:R20", "DEPEND") in _seen463,
+        "R463 正案细查：R20→R10（borrowed_from）·R30→R20（见/已论证）落边")
+    _n463b, _seen463b, _edges463b = {"ROUND:R20": {}}, set(), []
+    _r463_ledger_dependency_edges(_n463b, _seen463b, _edges463b,
+                                  led_text="**N-201（R20）** borrowed_from: N-999")
+    rep(len(_edges463b) == 0, "R463 挖掘负案：目标 ROUND 节点不实存→不落边（不伪造）")
+    _n463c, _seen463c, _edges463c = {"ROUND:R10": {}, "ROUND:R20": {}}, set(), []
+    _r463_ledger_dependency_edges(_n463c, _seen463c, _edges463c,
+                                  led_text="**N-101（R10）** 见 R20 未来轮\n**N-201（R20）** 基础")
+    rep(len(_edges463c) == 0, "R463 挖掘负案：前向引用（R10 见 R20）不落·依赖只指向既往")
     # R460 consumer 机制判据节点派生判别案（合成·不触真实工件·存在性谓词注入·验证不伪造）。
     _cm460 = {"patterns": [
         {"id": "p1", "desc": "机制一", "consumer": {"script": "foo.py"}},
