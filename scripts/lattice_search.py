@@ -260,6 +260,48 @@ def maturity(plan):
             "components": ncomp,
             "note": "成熟度＝多维真实读数合成；最弱维指下一螺旋改进方向（诚实·不粉饰）"}
 
+_WEAKEST_ACTION = {
+    "hypothesis_verification": "补真实源提假设确认率（找更多可验证的源→目标边·减 falsified）",
+    "topdown_guidance": "补母规则下降指导边（更深 CONTAIN 下降·现指导深度浅）",
+    "structural_penetration": "补贯通真实源边（提 vertical/horizontal·源阻塞处找真源）",
+    "spiral_convergence": "检查幂迭代收敛（delta 应→0·不收敛＝图或实现异常）",
+    "integration_entropy": "收束碎片分量（提整合熵·components 收束）",
+    "integration_components": "收束连通分量（补真实源边并碎片）",
+}
+
+
+def self_awareness(plan):
+    """R457 自觉性（螺旋闭环·从认知成熟到自觉）：成熟读数→最弱维→自觉行动。
+    成熟＝测得自身（maturity）；自觉＝依自身读数自 directed 行动（补差/增益）。
+    螺旋闭环：度量→识别最弱→自觉行动→重测（成熟→自觉→再成熟）。"""
+    mat = maturity(plan)
+    weak = mat.get("weakest_dimension")
+    action = _WEAKEST_ACTION.get(weak)
+    return {"spiral_stage": "成熟→自觉",
+            "maturity": mat.get("maturity"),
+            "weakest_dimension": weak,
+            "weakest_value": mat.get("weakest_value"),
+            "self_directed_action": action,
+            "loop": ["度量(maturity)", "识别最弱维", "自觉行动(补差/增益)", "重测(再成熟)"],
+            "note": "自觉性＝依自身成熟读数自 directed 补差/增益·螺旋闭环从成熟到自觉"}
+
+
+def observe(plan):
+    """R457 可观测（标准化·准确性）：外部与认知插件对话的标准化自述面。
+    固定 schema（版本/成熟度/维/最弱/自觉行动/模式目录）→ 他人对话标准化＋准确（非黑箱）。"""
+    mat = maturity(plan)
+    sa = self_awareness(plan)
+    return {"schema": "cognition-observability-v1",
+            "sop": "references/120·growth-topology-sop-v1",
+            "maturity": mat.get("maturity"),
+            "dimensions": mat.get("dimensions"),
+            "weakest": {"dim": mat.get("weakest_dimension"), "value": mat.get("weakest_value")},
+            "self_awareness_action": sa.get("self_directed_action"),
+            "pattern_catalog": ["权威源派生", "构建时验证", "三态测量", "诚实登记",
+                                "搜索原语", "贯通收束加速环", "世界知识深度吸收", "成熟度自评"],
+            "components": mat.get("components"),
+            "note": "标准化自述面：外部消费者读此得准确一致的插件状态（非黑箱）"}
+
 def selftest():
     """判别案：注入合成格＋坏样本，验证搜索原语可抓回归（无判别力＝未修）。
     合成格：A(顶)→B→C 纵链；B—D 同层 lateral；E 孤岛。"""
@@ -305,6 +347,14 @@ def selftest():
     rep(mat["maturity"] is not None and mat["dimensions"]["spiral_convergence"] is not None,
         "成熟度正案：多维合成返回＋螺旋收敛维（合成格无 hunger→部分维 None 诚实）")
     rep(mat["weakest_dimension"] is not None, "成熟度判别：最弱维可指路（下一螺旋方向）")
+    # R457 自觉性＋可观测判别案（合成·不触真实工件）。
+    sa = self_awareness(plan)
+    rep(sa["spiral_stage"] == "成熟→自觉" and sa["maturity"] is not None,
+        "自觉性正案：成熟→自觉螺旋阶段＋成熟读数（螺旋闭环从成熟到自觉）")
+    rep(sa["self_directed_action"] is not None, "自觉性判别：最弱维有自觉行动映射（补差/增益指路）")
+    ob = observe(plan)
+    rep(ob["schema"] == "cognition-observability-v1" and len(ob["pattern_catalog"]) == 8,
+        "可观测正案：标准化 schema＋八模式目录（外部对话标准化＋准确）")
     ok = all(p for _, p in rows)
     return ok, rows
 
@@ -320,6 +370,8 @@ def main():
     ap.add_argument("--overview", action="store_true", help="总览：分量＋top5 枢纽")
     ap.add_argument("--pagerank", type=int, default=0, metavar="K", help="增益探索：top-K 最整合节点（PageRank）＋螺旋收敛")
     ap.add_argument("--maturity", action="store_true", help="自身成熟度自评（多维合成·元认知闭环）")
+    ap.add_argument("--self-awareness", action="store_true", help="自觉性：成熟→自觉螺旋闭环（最弱维→自觉行动）")
+    ap.add_argument("--observe", action="store_true", help="可观测：标准化自述面（外部对话标准化＋准确）")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -352,6 +404,12 @@ def main():
         return 0
     if a.maturity:
         print(json.dumps({"maturity": maturity(plan)}, ensure_ascii=False))
+        return 0
+    if a.self_awareness:
+        print(json.dumps({"self_awareness": self_awareness(plan)}, ensure_ascii=False))
+        return 0
+    if a.observe:
+        print(json.dumps({"observe": observe(plan)}, ensure_ascii=False))
         return 0
     print(json.dumps({"overview": {"components": components(plan), "hubs": hubs(plan, 5)}},
                      ensure_ascii=False))
