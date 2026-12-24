@@ -4281,7 +4281,7 @@
    "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
    "scope": "独立执行器：审 machine:rule_redemption 产出的落位，防第39轮155条假兑现复发",
    "value": "tuple3",
-   "derived_by": "R189",
+   "derived_by": "R258",
    "universe": {
     "kind": "derived",
     "role": "required",
@@ -4337,7 +4337,7 @@
    "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
    "scope": "独立执行器：meta层检测新实践认知是否被机制承接，区别于XD/ML/xdomain-audit",
    "value": "tuple3",
-   "derived_by": "R189",
+   "derived_by": "R261",
    "universe": {
     "kind": "derived",
     "role": "required",
@@ -4394,7 +4394,7 @@
    "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
    "scope": "archive/.coordinate-authority.json 与 semantic_alignment#check_coordinate_authority，独立于语义命中率",
    "value": "tuple3",
-   "derived_by": "R44：MM-18 执行器；与 meta_gap 同格防跨格漂移",
+   "derived_by": "R264：MM-18 执行器；与 meta_gap 同格防跨格漂移",
    "universe": {
     "kind": "declared",
     "role": "required",
@@ -6499,7 +6499,7 @@
    "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
    "scope": "archive/.cognition-topology.json × archive/governance/contradictions.md",
    "value": "tuple3",
-   "derived_by": "R189",
+   "derived_by": "R230",
    "universe": {
     "kind": "declared",
     "role": "required",
@@ -6815,6 +6815,114 @@
    "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "consumes": [],
    "consumes_by": "landing_link.render:R158"
+  },
+  "check_skeleton_reconciliation": {
+   "alias": "check_skeleton_reconciliation",
+   "desc": "R443 骨架对账律门禁消费：模式护照声明消费载体且脚本可解析、改动锚定骨架节点实存（防死骨架/伪锚定）",
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "scripts/cognition_gate.py#check_skeleton_reconciliation -> scripts/skeleton_reconciliation.py#check/selftest x archive/.pattern-passport.json",
+   "value": "tuple3",
+   "derived_by": "R448:CT R56 归类补登",
+   "universe": {
+    "kind": "declared",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+   }
+  },
+  "check_round_alignment": {
+   "alias": "check_round_alignment",
+   "desc": "R445 工作轮与台账登记轮对账：git 提交标签工作轮 vs ledger_paths.L 登记轮，偏差>0 报登记滞后（欠账上界，非必欠账）",
+   "cell": [
+    "LEDGER",
+    "ALIGN"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "scripts/cognition_gate.py#check_round_alignment -> scripts/round_alignment.py#check/selftest x archive/governance/growth-ledger.md",
+   "value": "tuple3",
+   "derived_by": "R448:CT R56 归类补登",
+   "universe": {
+    "kind": "declared",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+   }
+  },
+  "check_carrier_kernel": {
+   "alias": "check_carrier_kernel",
+   "desc": "R447 manifest 驱动载体内核门禁消费：载体护照描述符完备、对象源可解析、字段有效；明细走 evidence 出口",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "scripts/cognition_gate.py#check_carrier_kernel -> scripts/carrier_kernel.py#check/selftest x archive/governance/carrier-manifest.json",
+   "value": "tuple3",
+   "derived_by": "R448:CT R56 归类补登",
+   "universe": {
+    "kind": "declared",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+   }
+  },
+  "carrier_kernel.py#check_carrier": {
+   "alias": "carrier_kernel.py#check_carrier",
+   "desc": "R446 单载体三面无差别检查：描述符完备/对象源可解析/字段有效（manifest 驱动元机制）",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "scripts/carrier_kernel.py#check_carrier -> 单载体 descriptor x 文件系统对象源",
+   "value": "tuple3",
+   "derived_by": "R448:CT R56 归类补登",
+   "universe": {
+    "kind": "declared",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+   }
+  },
+  "skeleton_reconciliation.py#check_frame_anchor": {
+   "alias": "skeleton_reconciliation.py#check_frame_anchor",
+   "desc": "R443 框架对账声明锚定实存：改动锚定的 skeleton_type/skeleton_id 须指向对应源中实存节点",
+   "cell": [
+    "CRITERION",
+    "REFER"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "scripts/skeleton_reconciliation.py#check_frame_anchor -> 改动锚定声明 x 骨架节点真值",
+   "value": "tuple3",
+   "derived_by": "R448:CT R56 归类补登",
+   "universe": {
+    "kind": "declared",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+   }
+  },
+  "skeleton_reconciliation.py#check_pattern_consume": {
+   "alias": "skeleton_reconciliation.py#check_pattern_consume",
+   "desc": "R443 模式消费载体可解析：模式护照声明 consumer 但脚本缺失/不可编译=死骨架判红",
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "scripts/skeleton_reconciliation.py#check_pattern_consume -> archive/.pattern-passport.json x scripts/*.py",
+   "value": "tuple3",
+   "derived_by": "R448:CT R56 归类补登",
+   "universe": {
+    "kind": "declared",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+   }
   }
  },
  "policies": {
