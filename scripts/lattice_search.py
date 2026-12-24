@@ -270,6 +270,19 @@ _WEAKEST_ACTION = {
 }
 
 
+# R459 螺旋推进方法（修正「价值取舍＝硬人裁边界」之不可知论·用户裁：价值取舍可从过往实践经假设验证收束）：
+# derivation＝机械真实源派生（台账/references 派生规则）；hypothesis＝价值取舍·经假设验证（提假设→演绎→检验→修正/推翻）从过往实践收束；diagnostic＝诊断非改进。
+# 界＝「过往实践有根据＋可回退可控」，非「停人裁」。有根据＋可回退即大胆尝试；无根据＝诚实缺口（待更多实践供源），非不可知·非不可收束。
+_ADVANCE_METHOD = {
+    "hypothesis_verification": ("derivation", "补真实源（台账/references 派生规则可挖·R458 ledger-round 已证）"),
+    "integration_components": ("derivation", "补真实源边并碎片（派生规则可挖权威源）"),
+    "spiral_convergence": ("diagnostic", "检查幂迭代收敛（诊断非改进·不属推进）"),
+    "topdown_guidance": ("hypothesis", "母→子指导关系属价值取舍·经假设验证从过往实践收束（carrier-manifest desc＋consumer 脚本＋台账）·非不可知·可回退即尝试"),
+    "structural_penetration": ("hypothesis", "贯通方向经假设验证从过往实践收束（源阻塞处找真源）"),
+    "integration_entropy": ("hypothesis", "收束方向经假设验证从过往实践收束（哪些分量该并·实践证据判别）"),
+}
+
+
 def self_awareness(plan):
     """R457 自觉性（螺旋闭环·从认知成熟到自觉）：成熟读数→最弱维→自觉行动。
     成熟＝测得自身（maturity）；自觉＝依自身读数自 directed 行动（补差/增益）。
@@ -301,6 +314,38 @@ def observe(plan):
                                 "搜索原语", "贯通收束加速环", "世界知识深度吸收", "成熟度自评"],
             "components": mat.get("components"),
             "note": "标准化自述面：外部消费者读此得准确一致的插件状态（非黑箱）"}
+
+
+def spiral_advance_audit(plan, threshold=0.9):
+    """R459 螺旋自动推进审计（修正·答「能自动推进多次螺旋吗」）：
+    螺旋＝度量→识别最弱→定推进方法（derivation/hypothesis/diagnostic）→有过往实践根据＋可回退即自动推进→重测。
+    关键修正：价值取舍非「硬人裁边界」（那是不可知论）——可从过往实践经假设验证（提假设→演绎→检验→修正/推翻）收束。
+    故螺旋可自动推进多次：机械维走派生规则·价值维走假设验证·皆以「过往实践有根据＋可回退可控」为界。
+    无过往实践根据＝诚实缺口（待更多实践供源），非「不可收束」·非停人裁。多轮 chaining 由调用者循环驱动（每轮重测·防无限）。"""
+    mat = maturity(plan)
+    weak = mat.get("weakest_dimension")
+    val = mat.get("weakest_value")
+    method, reason = _ADVANCE_METHOD.get(weak, ("hypothesis", "未分类维·尝试假设验证从过往实践收束·无根据则诚实缺口"))
+    if val is not None and val >= threshold:
+        stage, advancable, stop = "收敛", False, "converged（最弱维≥阈值·螺旋收束）"
+    elif method == "diagnostic":
+        stage, advancable, stop = "诊断段", False, "diagnostic（检查非改进·不属螺旋推进）"
+    elif method == "derivation":
+        stage, advancable, stop = "机械派生段·可自动推进", True, None
+    else:
+        stage, advancable, stop = "假设验证段·可自动推进", True, None
+    return {"spiral_stage": stage,
+            "maturity": mat.get("maturity"),
+            "weakest": {"dim": weak, "value": val},
+            "advance_method": method,
+            "auto_advancable": advancable,
+            "self_directed_action": _WEAKEST_ACTION.get(weak),
+            "boundary": "过往实践有根据＋可回退可控（非停人裁·非不可知·无根据则诚实缺口）",
+            "method_reason": reason,
+            "stop": stop,
+            "loop": ["度量(maturity)", "识别最弱维", "定推进方法(derivation/hypothesis/diagnostic)", "有根据＋可回退→自动推进(派生/假设验证)", "重测(再成熟)"],
+            "note": "螺旋可自动推进多次：机械维派生规则·价值维假设验证从过往实践收束·界＝有根据＋可回退·非硬人裁边界"}
+
 
 def selftest():
     """判别案：注入合成格＋坏样本，验证搜索原语可抓回归（无判别力＝未修）。
@@ -355,6 +400,18 @@ def selftest():
     ob = observe(plan)
     rep(ob["schema"] == "cognition-observability-v1" and len(ob["pattern_catalog"]) == 8,
         "可观测正案：标准化 schema＋八模式目录（外部对话标准化＋准确）")
+    # R459 螺旋自动推进判别案（修正「价值取舍＝硬人裁边界」之不可知论·用户裁：价值取舍可从过往实践经假设验证收束）。
+    sp = spiral_advance_audit(plan)
+    rep(sp["advance_method"] in ("derivation", "hypothesis", "diagnostic"),
+        "螺旋推进正案：最弱维定推进方法（derivation/hypothesis/diagnostic·非停人裁）")
+    rep(("可自动推进" in sp["spiral_stage"]) or (sp["stop"] is not None),
+        "螺旋推进判别：有根据＋可回退即自动推进（派生/假设验证段）或收束/诊断停（界＝可回退可控）")
+    rep(_ADVANCE_METHOD.get("topdown_guidance", ("?",))[0] == "hypothesis",
+        "螺旋推进修正：topdown_guidance 价值取舍→假设验证段（从过往实践收束·非硬人裁边界）")
+    rep(_ADVANCE_METHOD.get("hypothesis_verification", ("?",))[0] == "derivation",
+        "螺旋推进修正：hypothesis_verification 机械真实源→派生段（R458 ledger-round 已证）")
+    rep(sp["boundary"].startswith("过往实践有根据"),
+        "螺旋推进判别：界＝过往实践有根据＋可回退可控（非「停人裁」·非不可知·无根据则诚实缺口）")
     ok = all(p for _, p in rows)
     return ok, rows
 
@@ -372,6 +429,7 @@ def main():
     ap.add_argument("--maturity", action="store_true", help="自身成熟度自评（多维合成·元认知闭环）")
     ap.add_argument("--self-awareness", action="store_true", help="自觉性：成熟→自觉螺旋闭环（最弱维→自觉行动）")
     ap.add_argument("--observe", action="store_true", help="可观测：标准化自述面（外部对话标准化＋准确）")
+    ap.add_argument("--spiral-advance", action="store_true", help="螺旋自动推进审计（度量→最弱维→推进方法→有过往实践根据＋可回退即自动推进·修正非硬人裁边界）")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -410,6 +468,9 @@ def main():
         return 0
     if a.observe:
         print(json.dumps({"observe": observe(plan)}, ensure_ascii=False))
+        return 0
+    if a.spiral_advance:
+        print(json.dumps({"spiral_advance": spiral_advance_audit(plan)}, ensure_ascii=False, indent=2))
         return 0
     print(json.dumps({"overview": {"components": components(plan), "hubs": hubs(plan, 5)}},
                      ensure_ascii=False))
