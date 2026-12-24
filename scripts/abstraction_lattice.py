@@ -364,6 +364,92 @@ def _r455_hypotheses(cm, mm, idx, nodes, edges):
             falsified += 1
     return {"tested": tested, "confirmed": confirmed, "falsified": falsified}
 
+_R458_NODE_RE = re.compile(r"\b((?:META|ROUND|RECEIPT|FAMILY|CELL|CRIT|LEDGER|COG|FILE|REF):[A-Za-z0-9_./-]+)")
+
+
+def _r458_scan_citations(text, nodes):
+    """R458 纯：扫文本中引用且目标节点实存的格节点 ID（验证不伪造·模式示例如 Rxxx/<base> 不入）。"""
+    cited = set()
+    for m in _R458_NODE_RE.finditer(text):
+        tok = m.group(1).rstrip(".,;:)）】、，。")
+        if tok in nodes:
+            cited.add(tok)
+    return cited
+
+
+def _r458_reference_carriers(nodes, seen, edges):
+    """R458 下一螺旋·从过往实践挖真实源：扫 references/*.md 对格节点 ID 的引用，
+    目标节点存在才落 REF→节点 DEPEND 边（机器派生·改源不改派生·验证不伪造）。
+    从实践中来（references 实践文档）到实践中去（连入格·可导航）。"""
+    ref_dir = _eng("references")
+    if not ref_dir or not ref_dir.exists():
+        return 0
+    n = 0
+    for f in sorted(ref_dir.glob("*.md")):
+        try:
+            text = f.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        cited = _r458_scan_citations(text, nodes)
+        if not cited:
+            continue
+        ref_id = "REF:references/" + f.name
+        if ref_id not in nodes:
+            nodes[ref_id] = {
+                "id": ref_id, "level": "INSTANCE", "granularity": "实践文档",
+                "dimension": "ORDER",
+                "basis": "references 实践文档引用格节点（R458 挖过往实践真实源）",
+                "view_by": "derived:level", "view": "执行",
+                "source": "r458-reference-carriers",
+            }
+        for tok in sorted(cited):
+            if (ref_id, tok, "DEPEND") not in seen:
+                seen.add((ref_id, tok, "DEPEND"))
+                edges.append({
+                    "src": ref_id, "dst": tok, "relation": "DEPEND",
+                    "evidence": {"cited_in": f.name, "node_id": tok},
+                    "granularity_bridge": "实践文档→格节点：reference 引用节点（验证存在·不伪造）",
+                })
+                n += 1
+    return n
+
+
+def _r458_ledger_round_nodes(idx, nodes):
+    """R458 下一螺旋·补真实源提假设验证：从台账过往实践挖轮号，为「判据 derived_by 引用
+    且台账有实践证据（## Rxxx 标题）但格中缺 ROUND 节点」的轮补 ROUND 节点（机器派生·验证不伪造）。
+    补上后 _r455_provenance 自动确认溯源边→假设验证维提升。从实践中来（台账）到实践中去（confirmed）。"""
+    ref_rounds = set()
+    for cid, c in (idx.get("criteria") or {}).items():
+        if not isinstance(c, dict):
+            continue
+        src = c.get("derived_by")
+        if isinstance(src, dict):
+            src = src.get("by") or src.get("round")
+        m = re.search(r"R(\d+)", str(src or ""))
+        if m:
+            ref_rounds.add(int(m.group(1)))
+    ledger_rounds = set()
+    try:
+        led = _eng("archive/governance/growth-ledger.md").read_text(encoding="utf-8")
+        for m in re.finditer(r"(?m)^##\s*R(\d+)", led):
+            ledger_rounds.add(int(m.group(1)))
+    except OSError:
+        return 0
+    n = 0
+    for rn in sorted(ref_rounds & ledger_rounds):
+        rid = "ROUND:R" + str(rn)
+        if rid not in nodes:
+            nodes[rid] = {
+                "id": rid, "level": "FAMILY", "granularity": "轮次",
+                "dimension": "ORDER",
+                "basis": "台账实践轮次锚 R%d（R458 挖过往实践补真实源·判据 derived_by 实证）" % rn,
+                "view_by": "derived:level", "view": "治理",
+                "source": "r458-ledger-rounds",
+            }
+            n += 1
+    return n
+
+
 def build(root=None):
     """从既有权威派生件构建抽象格；所有节点/边可复算，不手填。"""
     g = _load(GRAPH_REL, {}) or {}
@@ -641,6 +727,8 @@ def build(root=None):
                 })
 
     # R454 贯通加速：三真实源边（构建时验证·不伪造）。复用 R452 权威源派生模式。
+    _r458_reference_carriers(nodes, seen, edges)
+    _r458_ledger_round_nodes(idx, nodes)
     _r454_pattern_crit_edges(cm, nodes, seen, edges)
     _r454_family_cell_edges(mm, nodes, seen, edges)
     _r454_round_order_edges(nodes, seen, edges)
@@ -1140,6 +1228,16 @@ def selftest():
     edges_h2 = [{"src": "META:pattern:p1", "dst": "CRIT:check_foo", "relation": "CONTAIN"}]
     hyp = _r455_hypotheses(cm_h, mm_h, idx_h, nodes_h2, edges_h2)
     rep(hyp == {"tested": 1, "confirmed": 1, "falsified": 0}, "假设验证正案：consumer 映射实落→confirmed（负案见 R454 V1 负案）")
+    # R458 从过往实践挖真实源·判别案（验证不伪造·不凑数）
+    _n458 = {"FAMILY:MM-13": {}, "RECEIPT:execution": {}, "CELL:CRITERION/JUDGE": {}}
+    _c458 = _r458_scan_citations("引用 FAMILY:MM-13 与 RECEIPT:execution 与 CELL:CRITERION/JUDGE 与 FAMILY:MM-99（不存在）", _n458)
+    rep("FAMILY:MM-13" in _c458 and "RECEIPT:execution" in _c458 and "CELL:CRITERION/JUDGE" in _c458 and "FAMILY:MM-99" not in _c458,
+        "R458 扫描正案：引用且实存节点入·不存在节点不入（验证不伪造）")
+    rep(len(_r458_scan_citations("无任何节点引用", _n458)) == 0, "R458 扫描负案：无引用则空")
+    _idx458 = {"criteria": {"check_x": {"derived_by": "R999999"}, "check_y": {"derived_by": "R888888"}}}
+    _nodes458 = {}
+    _r458_ledger_round_nodes(_idx458, _nodes458)
+    rep(len(_nodes458) == 0, "R458 ledger-round 负案：derived_by 轮号无台账实践证据→不补节点（不凑数）")
     return ok, rows
 
 
