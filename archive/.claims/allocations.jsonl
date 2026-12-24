@@ -499,3 +499,21 @@
 {"kind": "M", "num": 280, "domain": "cognition-core", "ts": 1798073577.5286837, "time": "2026-12-24T08:52:57", "session": "ledger_append-auto", "pid": 16396, "token": "60b1dc50", "event": "alloc"}
 {"kind": "round", "num": 427, "domain": "cognition-core", "ts": 1798074058.5137038, "time": "2026-12-24T09:00:58", "session": "", "pid": 32396, "token": "e21e067a", "event": "alloc"}
 {"kind": "M", "num": 281, "domain": "cognition-core", "ts": 1798074204.0704024, "time": "2026-12-24T09:03:24", "session": "ledger_append-auto", "pid": 45568, "token": "bb2d70ca", "event": "alloc"}
+{"kind": "N", "num": 366, "domain": "cognition-core", "ts": 1798075429.1404676, "time": "2026-12-24T09:23:49", "session": "spiral-auto-1224", "pid": 37960, "token": "65c5b5e6", "event": "alloc"}
+{"kind": "N", "num": 367, "domain": "cognition-core", "ts": 1798075472.3163042, "time": "2026-12-24T09:24:32", "session": "spiral-auto-1224", "pid": 33592, "token": "f2d543d8", "event": "alloc"}
+{"kind": "M", "num": 282, "domain": "cognition-core", "ts": 1798075474.1842973, "time": "2026-12-24T09:24:34", "session": "spiral-auto-1224", "pid": 18364, "token": "da8283ca", "event": "alloc"}
+{"kind": "D", "num": 258, "domain": "cognition-core", "ts": 1798075476.8018746, "time": "2026-12-24T09:24:36", "session": "spiral-auto-1224", "pid": 42604, "token": "5e7fefc1", "event": "alloc"}
+{"kind": "C", "num": 369, "domain": "cognition-core", "ts": 1798075478.2871096, "time": "2026-12-24T09:24:38", "session": "spiral-auto-1224", "pid": 28440, "token": "1fdf7f52", "event": "alloc"}
+{"kind": "R", "num": 406, "domain": "cognition-core", "ts": 1798075480.9292836, "time": "2026-12-24T09:24:40", "session": "spiral-auto-1224", "pid": 36040, "token": "2528eb93", "event": "alloc"}
+{"kind": "JR", "num": 256, "domain": "cognition-core", "ts": 1798075483.5849447, "time": "2026-12-24T09:24:43", "session": "spiral-auto-1224", "pid": 14596, "token": "9e35f636", "event": "alloc"}
+{"kind": "JR", "num": 257, "domain": "cognition-core", "ts": 1798075501.7580862, "time": "2026-12-24T09:25:01", "session": "spiral-auto-1224", "pid": 17232, "token": "c24363e8", "event": "alloc"}
+{"event": "release", "kind": "N", "num": 366, "domain": "cognition-core", "token": "65c5b5e6", "ts": 1798075520.437544, "time": "2026-12-24T09:25:20"}
+{"event": "release", "kind": "N", "num": 367, "domain": "cognition-core", "token": "f2d543d8", "ts": 1798075522.1394544, "time": "2026-12-24T09:25:22"}
+{"event": "release", "kind": "M", "num": 282, "domain": "cognition-core", "token": "da8283ca", "ts": 1798075523.510342, "time": "2026-12-24T09:25:23"}
+{"event": "release", "kind": "D", "num": 258, "domain": "cognition-core", "token": "5e7fefc1", "ts": 1798075524.3533149, "time": "2026-12-24T09:25:24"}
+{"event": "release", "kind": "C", "num": 369, "domain": "cognition-core", "token": "1fdf7f52", "ts": 1798075525.3085215, "time": "2026-12-24T09:25:25"}
+{"event": "release", "kind": "R", "num": 406, "domain": "cognition-core", "token": "2528eb93", "ts": 1798075526.2107718, "time": "2026-12-24T09:25:26"}
+{"event": "release", "kind": "JR", "num": 256, "domain": "cognition-core", "token": "9e35f636", "ts": 1798075527.72914, "time": "2026-12-24T09:25:27"}
+{"event": "release", "kind": "JR", "num": 257, "domain": "cognition-core", "token": "c24363e8", "ts": 1798075529.3844306, "time": "2026-12-24T09:25:29"}
+{"kind": "round", "num": 428, "domain": "cognition-core", "ts": 1798075710.6836576, "time": "2026-12-24T09:28:30", "session": "R449-reflow", "pid": 5408, "token": "bde43ffc", "event": "alloc"}
+{"kind": "M", "num": 283, "domain": "cognition-core", "ts": 1798075906.5433946, "time": "2026-12-24T09:31:46", "session": "ledger_append-auto", "pid": 20688, "token": "42ca1ad2", "event": "alloc"}

@@ -6102,3 +6102,42 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - falsifier: 若①缺口>0 仍被判为 debt 且门禁/selftest 未抓出（判据回归不可检）、或②「诚实报滞差不谎称欠账」判据被证实际导致回流欠账漏检（代理框定有害）、或③对账三角偏差腿能把代理量升格为直接量而不误指射程（偏差腿纪律非必要）、或④护照 desc 消解后语义与 round_alignment 实际行为分叉（骨架对账断裂·死骨架），则本认知被证伪。
 - reverse_target: scripts/round_alignment.py, archive/governance/carrier-manifest.json, scripts/cognition_gate.py
 - reflow_to: cg contextual 节点 mem_1798074169754_6cf6ef（判据消解·对账偏差腿代理认知地位，CCG 六要素；问题侧见两线分叉结构认知 mem_1798073624765_5420cf）；下一轮候选——①真欠账测量（逐轮认知信号）是否值得建（需每工作轮增认知信号采集，成本效益待裁）；②偏差腿纪律是否升独立模式条目（proxy-status-v1）或留 reconciliation-triangle-v1 内；③其他对账实例（say_do_alignment 等）是否共用同一偏差腿纪律。
+
+**N-367（R427·自动体检：新机制接入必须复用既有元契约出口）** 本轮 observe 档体检（无 AI 触发器）与语义审视归纳出同一复发族：R443–R447 新增的骨架对账、轮次对账、manifest 驱动载体内核，在接入门禁/拓扑/判据索引时各自绕过了既有元契约——载体内核把每载体对象源明细直接 `rows.extend(r)` 混入 5 字段覆盖矩阵（8 行异 schema 硬红，违背 R46 四元组出口分离）；语义边把「更正记录而非改写（N-98 同族原则）」按关键词升为 CORRECTS（违背 R306 引用语境排除）；六条新判据未按 R160 唯一写入口登记进 criteria-index（CT R56 硬判红）。第一性：缺陷量＝跨层出口契约违例，判据量＝出口分列＋语境排除＋唯一登记三既有机制，不是加严阈值、不是手改派生产物、也不是「新建机制」（Grep 确认三机制均已存在）。
+- borrowed_from: M-278, M-279, M-280, M-281
+- falsifier: 若载体内核明细仍混入矩阵、D-257→N-98 仍判 CORRECTS、CT orphan>0 却门禁全绿，或真修正例 C-154→C-153/C-195→C-194 被误降为 REFERENCES，则本认知被证伪。
+- reverse_target: scripts/cognition_gate.py, scripts/cognition_topology.py, archive/.criteria-index.json
+- reflow_to: 产生层双根同步（cognition_gate.py#check_carrier_kernel 四元组、cognition_topology.py#_relation_type 语境排除＋S18、registry.add_criterion 六条登记）；下一轮候选——把「新判据接入必过 CT 登记＋出口 schema 自证」固化为接入清单 SOP。
+
+**M-282（R427·方法：强语义边两阶段定型与双向判别力自证）** 对五类生长关系定型采用「先剥引文/代码跨度（R306 `_unquoted`），再查目标号紧后的引用性标记（同族/参见/参照/沿用/援引/继承/类比/原则）」两阶段法；命中引用语境即降 REFERENCES，不增删关键词集。判据量对齐缺陷量：缺陷是「引用性语境被关键词误升强边」，故排除域限定在目标号紧后 8 字符窗口，避免误伤真自述修正。selftest 同时保留真修正正例与 D-257 同族反例（S11–S18），实现双向自证。
+- borrowed_from: N-366, C-154, C-195, D-257
+- falsifier: 若真修正例（C-154→C-153、C-195→C-194）被误降、或 D-257→N-98 仍判 CORRECTS、或 selftest 少于 23 案通过，则本方法被证伪。
+- reverse_target: scripts/cognition_topology.py, scripts/cognition_gate.py
+- reflow_to: scripts/cognition_topology.py#_relation_type（唯一关系定型入口）＋ selftest 新增 S18；派生图经 `cognition_topology.py --build` 重算，禁手改 .cognition-topology。
+
+**D-258（R427·缺陷：R443–R447 新机制接入绕过既有元契约出口）** 缺陷载体＝`scripts/cognition_gate.py#check_carrier_kernel`（R447 集成）、`scripts/cognition_topology.py#_relation_type`（R306 射程外形态）、`archive/.criteria-index.json`（R443–R447 判据登记缺口）。证据＝本轮状态根全量门禁 30 ERR/19 WARN 中：覆盖矩阵行 84–90 共 8 行 `carrier/object_source/resolvable/detail` 异 schema 明细触发 R46 出口守卫硬红；`D-257→N-98` 由「更正记录而非改写（N-98 同族原则）」误升 CORRECTS；`criteria_taxonomy.check` 报 6 条孤儿（check_skeleton_reconciliation / check_round_alignment / check_carrier_kernel / carrier_kernel.py#check_carrier / skeleton_reconciliation.py#check_frame_anchor / check_pattern_consume）并在 PORT P1 与主场各判红一次。根因＝产生层集成未消费既有元契约，非载体内容缺陷。
+- borrowed_from: N-366, M-282, D-239
+- falsifier: 若修复后 _matrix_schema_errors 仍有异 schema 行、CT orphan>0、RV-T1 仍含 D-257→N-98 假边，或上述三处产生层回退却门禁全绿，则本缺陷归因被证伪。
+- reverse_target: scripts/cognition_gate.py, scripts/cognition_topology.py, scripts/registry.py
+- reflow_to: 产生层三处修复＋双根字节回流（备份 .bak-spiral-20261224-0910 / .criteria-index.json.bak-spiral-20261224-0922）；正规入口重跑 negderived --scan / specimens --run / cognition_topology --build。
+
+**C-369（R427·自动体检语义审视结论与诚实边界）** 对 observe 报告 7 条候选逐条独立证伪：RV-M1（收据 FAIL）经本轮状态根收据 30E/19W 复核实证为真缺口，非过期自证；RV-M2（回归集状态失配）经 `.specimens-state.json` src_hash 8481c0be≠现行值证实；RV-M5（拓扑旧快照）经 gate E13 证实；RV-M4（孤儿 fam:MM-16）经 R357 D-239/C-318 判例证实为「零成员族节点存在但无边」的有意表示，不造边；RV-T1 三条中 C-154→C-153、C-195→C-194 经 growth-ledger 原文证真，D-257→N-98 经原文「N-98 同族原则」证伪并回流产生层。审视自身过「判据量↔缺陷量」对齐问：每条结论均绑定本轮磁盘依据与既有判例，独立视角不免检。WARN 集合增量（09:00→09:05）＋1 容量治理台账滞后、−1 信号消费载体落盘，不伪造下降。
+- borrowed_from: C-366, N-366, M-282
+- falsifier: 若任一宣称「已修复」项无当前 source_hash 收据或无本轮磁盘证据、或 WARN 下降无集合差集凭据、或语义审视为 NOT_PERFORMED 却宣称已审，则本结论被证伪。
+- reverse_target: scripts/spiral_run.py, scripts/cognition_gate.py, scripts/cognition_topology.py
+- reflow_to: 机械审视候选→宿主语义证伪→产生层修复→正规入口派生重建→重跑 observe 对齐收据；脚本 semantic_review=NOT_PERFORMED 边界如实保留。
+
+**R-406（R427·失败回流：新机制接入绕过元契约，回流产生层与唯一登记入口）** 回流对象非派生产物：①`scripts/cognition_gate.py#check_carrier_kernel` 改 R46 四元组（矩阵只收 CK 体检位行，明细走 evidence 出口），调用点 `evidence.extend(_ck_evi)`；②`scripts/cognition_topology.py#_relation_type` 增目标号紧后引用语境排除并加 selftest S18（22/22→23/23）；③`registry.add_criterion` 唯一写入口补登 6 条 R443–R447 判据（CT orphan/consumerless/stale → 0/0/0）。双根字节回流一致（cognition_gate 3d79c69f…、cognition_topology 2434f821…），四份脚本备份 `.bak-spiral-20261224-0910` 与索引备份可回退。未收敛项不以本回流宣称完成：DS/PORT/PKA 重装属授权边界，遥测映射缺真实会话源拒填数，其余派生 stale 仅走各自正规入口（不在本档授权范围者如实挂账）。
+- borrowed_from: D-258, M-282, N-366
+- falsifier: 若双根字节不一致、备份缺失不可回退、派生链未走正规入口而手改 .neg-forms/.specimens/.cognition-topology、或回退任一产生层后门禁仍全绿，则本回流被证伪。
+- reverse_target: scripts/cognition_gate.py, scripts/cognition_topology.py, scripts/registry.py, archive/.criteria-index.json
+- reflow_to: 产生层已落盘并双根同步；下一轮候选——把 R46/R160/R306 三条元契约收进新判据接入 SOP，减少跨轮复发。
+
+## R428 认知登记（写入器自动补标题）
+
+**M-283（R428·判据消解：矛盾深度消解与SOP抽取——三脚本非实例修复＋矛盾消融五步法）** 用户指令「1、继续推进矛盾深度消解，可以使用多智能体加速 2、思考解决矛盾消融的过程是否可以提取SOP机制、元机制、模式和范式？更具备推广价值」。本条为 git 工作轮 R449 矛盾深度消解的回流登记：①多智能体审计（3 只读子智能体审计 6 对账脚本偏差腿纪律——代理量是否升格为直接量；R448 round_alignment 为参照样例）＋root 收口非实例修复：say_do_alignment.py（R448 式类别错误修复·17 selftest PASS）、skeleton_reconciliation.py（三缺陷：缺 import re、ledger_entry 改条目头结构化匹配根治前缀误配 M-27 命中 M-279、check_frame_anchor 三分 absent 伪锚定/undetermined 不可判/corrupt fail-closed·8 selftest 全 PASS·真实 --check 0E/0W）、carrier_kernel.py（两缺陷：docstring「v1不接门禁」与事实不符（cognition_gate L3975 已接入）、_load_manifest corrupt 恒空、check 三分 corrupt→ERROR fail-closed·11 selftest PASS·6 载体 0E/0W）、budget_action.py（L376「净增长可证」→「无未决净增长告警」代理不升格精化·17 断言 PASS）；semantic_alignment/growth_verification 净（负结论诚实记录·非过度应用）。②SOP 抽取（指令2）：五步法（①第一性诊断类别识别②类别错误定位代理升格＝根因③非实例修复④判别案锚定⑤声明同步＋诚实回流）＋元机制四律（判据不得将代理量升格为直接量/修复须非实例/修复须有判别力/fail-closed）＋偏差腿纪律四升格族（(a)检测缺口→证据不存在 (b)结构失配→意图指控 (c)测量失败→声明违规 (d)同源双呈现）；登记入 carrier-manifest.json 为 contradiction-dissolution-sop-v1 模式（版本 R448→R449·consumer 绑定 say_do_alignment.py --selftest 防死骨架·skeleton SR-PC 12 模式 0 死骨架验证）。关键增量（非平凡·可证伪）：矛盾消融是可复用五步过程而非逐条复审——类别错误根因统一为「判据将代理量升格为直接量」，修复须非实例（改判据逻辑本身惠及所有未来轮）且须有判别力（selftest 负例能抓回归·无判别力＝未修）；此 SOP 居 reconciliation-triangle-v1 上一层级（三角是结构·五步法是过程），跨域同构（任何「期望声明→实际比较→偏差纠正」对账均可用）。证据级 E2（py_compile 全 OK、各 selftest PASS 含新判别案、carrier_kernel --check 6 载体 0E/0W、skeleton --check SR-PC 12 模式 0 死骨架＋SR-FA 0 伪锚定、pattern_governance --write-view breadth=1.00、git 提交可复算）。回流边界（诚实声明）：本条登记于取号轮 R428（取号器连续下一号），内容对应 git 工作轮 R449；工作轮与取号轮缺口 22 为覆盖缺口（欠账上界）而非欠账本身（M-281 偏差腿纪律）；取号器尾实为 M-282（R427 强语义边条目·checkpoint 旧称 M-282 待用已过时），本条顺次取 M-283；M-280 的 reflow_to「其他对账实例共用同一偏差腿纪律」由本条实现——say_do/skeleton/carrier 三脚本审计修复＋六脚本净负结论印证偏差腿纪律跨实例同构。适用边界：仅本插件对账判据面与 SOP 治理面；不裁定台账内容质量、不裁定载体退场；真欠账测量需逐轮认知信号（现无），本判据只报代理不测真欠账。
+- borrowed_from: M-278, M-279, M-280, M-281
+- falsifier: 若①修复后三脚本 selftest 判别案抓不住原类别错误回归（修复无判别力）、或②contradiction-dissolution-sop-v1 模式 consumer 为死骨架（say_do --selftest 不可解析）而门禁全绿、或③偏差腿纪律四升格族在任何对账实例有反例（代理量可升格为直接量而不误指射程）、或④SOP 五步法被证不可推广（仅适用 say_do 单案·不能覆盖 skeleton/carrier 修复），则本认知被证伪。
+- reverse_target: scripts/say_do_alignment.py, scripts/skeleton_reconciliation.py, scripts/carrier_kernel.py, scripts/budget_action.py, archive/governance/carrier-manifest.json
+- reflow_to: cg contextual 节点 mem_1798075783310_3528d1（矛盾消融五步法·CCG 六要素）；下一轮候选——①偏差腿纪律四升格族是否升独立模式条目（proxy-status-v1）或留 contradiction-dissolution-sop-v1 内；②其他对账实例（collision_scan/gap_probe 等）是否共用同一五步法；③真欠账测量（逐轮认知信号）是否值得建（成本效益待裁）。
+
