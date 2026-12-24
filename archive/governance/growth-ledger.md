@@ -6086,3 +6086,11 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 - falsifier: 若台账就地编辑不再触发链锚告警（长度/sha 检查被绕过）、或更正后 WD-12/13 仍脱钩（chain_ok 分支未恢复覆盖/回滚告警）、或纯 ID 的 borrowed_from 行仍被假复用抓（解析器不认纯 ID），则本认知被证伪。
 - reverse_target: scripts/ledger_paths.py, scripts/cognitive_bootstrap.py, archive/governance/growth-ledger.md
 - reflow_to: cg structural 节点（链锚更正通道）；下一轮候选——①台账写入口是否加「就地编辑防护」（只读钩子/哈希预检）；②括号说明的解析器容缺持保留（纯 ID 纪律不变）。
+
+## R426 认知登记（写入器自动补标题）
+
+**M-280（R426·回流补登：元机制 SOP 化与 manifest 驱动载体内核门禁集成——工作轮线 R443–R447）** 用户指令「1、专项轮推进 2、按照第一性原理继续推进回流」。本条为认知插件元 SOP 推进轮（git 工作轮 R446–R447，提交 5b24171/15ec2dc/753a886）的回流补登，登记 R395 元 SOP「manifest 驱动内核尚未实现——下一期真正的元机制落地」的首个可复算实现：①scripts/carrier_kernel.py（v1）——读载体护照（archive/governance/carrier-manifest.json）对每载体做三面无差别体检：描述符完备（黄金路径四项＋治理字段）／对象源可解析（文件或 glob 命中≥1）／字段有效，selftest 8 案；首个真实对账即发现 growth 载体对象源漂移（archive/growth-ledger.md 不存在→修正为 archive/governance/growth-ledger.md），证体检有真实判别力。②门禁集成（R447 专项轮）——check_carrier_kernel 体检位接入 cognition_gate 聚合（循 check_round_alignment 模式：定义＋聚合两点），元机制被门禁消费防死机制，直调 errors 0 warnings 0。③SOP 推广——护照增 round-alignment-v1（11 模式，consumer round_alignment.py --check）、version R443→R446、.skeleton-reconciliation.json 第 3 条 frame_anchor。关键增量（非平凡·可证伪）：载体护照从「每载体各写一行门禁」升为「manifest 驱动统一体检」，新载体只须护照声明即被门禁消费——现有 RL/CL 手写行是其两个手写实例，本步是归并第一步。证据级 E2（carrier_kernel --check 6/6 可解析 0 议题、SR --check 11 模式 0 死骨架 3 锚定 0 伪锚定、check_carrier_kernel 直调 0E/0W、git 提交可复算）。回流边界（诚实声明）：本条登记于取号轮 R426（取号器连续下一号），内容对应工作轮线 R446–R447；两线分叉（取号轮滞于 R425 × 工作轮已达 R447）即 round_alignment 所测回流欠账——历史工作轮 R426–R442 的认知内容非本会话可达，不虚构、不补造。适用边界：仅本插件载体护照体检面；不裁定载体内容质量、不裁定载体退场。
+- borrowed_from: M-279, M-278
+- falsifier: 若载体护照「只声明不被消费」仍能运转（carrier_kernel 不被门禁消费却不报死机制）、或 manifest 驱动体检漏掉手写行能抓的描述符缺口／对象源不可解析案（内核判别力弱于手写行）、或新载体仍须手写门禁行才被消费（manifest 驱动非必要）、或本回流条被 round_alignment/collision_scan 解析为异常（正门路径错），则本认知被证伪。
+- reverse_target: scripts/carrier_kernel.py, scripts/cognition_gate.py, archive/governance/carrier-manifest.json
+- reflow_to: cg contextual 节点 mem_1798040984497_c0ffe5（manifest 驱动载体内核 carrier_kernel，CCG 六要素）；下一轮候选——①RL/CL 手写门禁行全量统一进 manifest 驱动（专项轮后续，需全量 gate 验证）；②循 R395 优先级全景登记新载体（mechanism→growth→PIL）；③两线分叉的结构性消解：非每一工作轮必产台账登记，round_alignment 缺口判据或许须区分「未登记认知」与「该轮无认知」以免把纯实现轮误报为回流欠账。
