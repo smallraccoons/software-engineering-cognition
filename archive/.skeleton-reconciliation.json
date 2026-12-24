@@ -1,5 +1,5 @@
 {
- "protocol_hash": "1eb104d35674b718",
+ "protocol_hash": "e59aaf2047a8c52c",
  "declarations": [
   {
    "change": "R443 元骨架SOP化：护照三层元模式＋消费路径实跑",
@@ -24,6 +24,18 @@
    "skeleton_type": "passport_pattern",
    "skeleton_id": "growth-topology-sop-v1",
    "ts": 1798077068.6990411
+  },
+  {
+   "change": "R451 面C 层模型对照锚存活检查 SR-LMA（死锚/空心锚/孤悬锚＝ERROR·三态承 R449）＋PROTOCOL R451 增 layer_model_anchor 面",
+   "skeleton_type": "passport_pattern",
+   "skeleton_id": "growth-topology-sop-v1",
+   "ts": 1798078160.3852637
+  },
+  {
+   "change": "R451 生长即重建 --if-stale＋审计留痕 rebuilds.jsonl＋lattice_refresh 对齐（判定与写盘分离·无反馈环）",
+   "skeleton_type": "passport_pattern",
+   "skeleton_id": "growth-topology-sop-v1",
+   "ts": 1798078160.5591044
   }
  ]
 }

@@ -35,7 +35,7 @@ R282 已有 cognition_graph（41 认知节点 / 756 边 / 5 类边），但边�
   - 无既有 loop/SOP 复用清单 → ERROR（防重造，与 ACL 同纪律）
   - 抽象饥饿（具象/抽象比、无量纲边、伪 LOOP）→ WARN 并进入触发器，不静默
 
-用法：python abstraction_lattice.py [--write|--check|--selftest|--json] [--root ...]
+用法：python abstraction_lattice.py [--write|--check|--selftest|--json] [--if-stale] [--root ...]
 输出：archive/.abstraction-lattice.json
 """
 from __future__ import annotations
@@ -46,6 +46,8 @@ import json
 import os
 import re
 import sys
+import tempfile
+import time
 from collections import defaultdict, deque
 from pathlib import Path
 
@@ -63,6 +65,7 @@ MAP_REL = "archive/.mechanism-map.json"
 IDX_REL = "archive/.criteria-index.json"
 ACL_REL = "archive/.active-cognition-loop.json"
 MRA_REL = "archive/.multiround-ablation.json"
+REBUILD_AUDIT_REL = "archive/.abstraction-lattice-rebuilds.jsonl"
 
 # R320 遍历递归：有界深度，防无源递归无限展开（第一性：递归必须有终止量纲）
 MAX_TRAVERSE_DEPTH = 5
@@ -131,6 +134,43 @@ def _src_hash():
     h.update(json.dumps([{k: x.get(k) for k in ("id", "decision_ref", "basis", "level")}
                          for x in dec], ensure_ascii=False, sort_keys=True).encode("utf-8"))
     return h.hexdigest()[:16]
+
+
+def _rebuild_decision(cur, cur_hash):
+    """R451 生长即重建：纯判定函数（与磁盘 IO 分离，selftest 可直测）。
+
+    返回 (needs, trigger)：missing=格不存在；stale=源已变；None=无需重建。
+    第一性：格是纯派生件，「陈旧」恒意味着「从源重算」——不存在需人工裁决的第三态；
+    判定与写盘分离才能让「按需重建」既免手动滞后、又不无谓改写新鲜工件。
+    """
+    if cur is None:
+        return True, "missing"
+    if cur.get("src_hash") != cur_hash:
+        return True, "stale"
+    return False, None
+
+
+def _rebuild_audit_rec(old_plan, new_plan, trigger):
+    """R451 审计记录（纯函数）：保「生长→重建」信号——新旧 hash＋节点/边增量。"""
+    om = (old_plan or {}).get("metrics") or {}
+    nm = (new_plan or {}).get("metrics") or {}
+    return {
+        "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "trigger": trigger,
+        "old_src_hash": (old_plan or {}).get("src_hash"),
+        "new_src_hash": new_plan.get("src_hash"),
+        "n_nodes": nm.get("n_nodes"), "n_edges": nm.get("n_edges"),
+        "d_nodes": (nm.get("n_nodes") or 0) - (om.get("n_nodes") or 0),
+        "d_edges": (nm.get("n_edges") or 0) - (om.get("n_edges") or 0),
+    }
+
+
+def _append_rebuild_audit(path, rec):
+    """R451 审计落盘：append-only JSONL。该文件不入 _src_hash（无派生链反馈环）。"""
+    p = Path(str(path))
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
 def _borrowed():
@@ -715,6 +755,24 @@ def selftest():
     b = base(); b["hunger"] = {"traverse": {"visited": 3, "resolved": 1, "unresolved": [], "max_depth": 5}}
     e, _ = validate(b)
     rep(any("遍历对账不平" in x for x in e), "注入遍历对账不平被抓出")
+    # R451 生长即重建机制化判别案：判定/审计记录/审计落盘（不触真实工件）
+    needs, trig = _rebuild_decision(None, "h1")
+    rep(needs and trig == "missing", "重建判定：格缺失→须重建（missing）")
+    needs, trig = _rebuild_decision({"src_hash": "old"}, "new")
+    rep(needs and trig == "stale", "重建判定：src_hash 不等→须重建（stale）")
+    needs, trig = _rebuild_decision({"src_hash": "same"}, "same")
+    rep(not needs and trig is None, "重建判定：新鲜→跳过（免改写防 churn）")
+    rec = _rebuild_audit_rec({"src_hash": "old", "metrics": {"n_nodes": 876, "n_edges": 1988}},
+                             {"src_hash": "new", "metrics": {"n_nodes": 882, "n_edges": 1999}}, "stale")
+    rep(rec.get("trigger") == "stale" and rec.get("d_nodes") == 6 and rec.get("d_edges") == 11
+        and rec.get("old_src_hash") == "old" and rec.get("new_src_hash") == "new",
+        "审计记录：新旧 hash 与节点/边增量齐（生长信号不被吞）")
+    with tempfile.TemporaryDirectory() as td:
+        _append_rebuild_audit(Path(td) / "audit.jsonl", rec)
+        _append_rebuild_audit(Path(td) / "audit.jsonl", rec)
+        lines_t = (Path(td) / "audit.jsonl").read_text(encoding="utf-8").splitlines()
+    rep(len(lines_t) == 2 and all(json.loads(x).get("trigger") == "stale" for x in lines_t),
+        "审计落盘：append-only JSONL 逐行可解析")
     return ok, rows
 
 
@@ -755,6 +813,8 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--if-stale", action="store_true",
+                    help="配合 --write：仅当格缺失或 src_hash 陈旧时重建（审计留痕），新鲜则跳过")
     a = ap.parse_args()
     if a.selftest:
         ok, rows = selftest()
@@ -762,13 +822,25 @@ def main():
             print(("PASS " if passed else "FAIL ") + msg)
         return 0 if ok else 1
     if a.write:
+        cur = _load(OUT_REL, None)
+        needs, trigger = _rebuild_decision(cur, _src_hash())
+        if a.if_stale and not needs:
+            # R451 生长即重建：新鲜则跳过改写（免 churn）；--check 仍是纯信号面
+            print("write --if-stale: 格新鲜（src_hash 等于现行语料），跳过重建")
+            e_v, _w_v = validate(cur) if cur else ([], [])
+            for x in e_v:
+                print("ERR", x)
+            return 1 if e_v else 0
         plan = build(a.root)
         p = _eng(OUT_REL)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(plan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        # R451 审计留痕：格文件变更⟺有审计记录——「生长→重建」信号落盘，不被自动重建吞掉
+        aud = trigger if needs else "force"
+        _append_rebuild_audit(_eng(REBUILD_AUDIT_REL), _rebuild_audit_rec(cur, plan, aud))
         e, w = validate(plan)
-        print("write %s: nodes=%d edges=%d key=%d err=%d warn=%d"
-              % (OUT_REL, plan["metrics"]["n_nodes"], plan["metrics"]["n_edges"],
+        print("write %s [%s]: nodes=%d edges=%d key=%d err=%d warn=%d"
+              % (OUT_REL, aud, plan["metrics"]["n_nodes"], plan["metrics"]["n_edges"],
                  plan["metrics"]["n_key"], len(e), len(w)))
         for x in e:
             print("ERR", x)

@@ -18,8 +18,12 @@
   面 B FRAME-ANCHOR（框架对账声明）：审改动声明的骨架锚定（skeleton_type＋skeleton_id）
       在对应源中实存（真对账非自填）。声明指向不存在的骨架节点＝伪锚定/漂移＝ERROR。
       ——这是「改动前声明目标骨架节点→改动后验父链 ascend 到骨架」的可复算化。
+  面 C LAYER-MODEL-ANCHOR（层模型对照锚存活·R451）：审 references/118 层模型映射表
+      是否实存、不空心且被 120 生长拓扑 SOP 引用（120 §三声明其为 active 对照锚）。
+      锚缺失/空心/孤悬＝声明-消费脱节＝ERROR；源不可读＝不可判＝WARN。
+      ——这是面 A 死骨架律在「文档锚」上的同构泛化：声明 active 而不被核验＝仍是死文档。
 
-两面具同一骨架：**声明(derived) → 真对账(非自填) → 判别力回测(selftest)**。
+三面具同一骨架：**声明(derived) → 真对账(非自填) → 判别力回测(selftest)**。
 被 cognition_gate.check_skeleton_reconciliation 消费（与 check_cognitive_preflight 同构）。
 
 ## 诚实边界（不造假达标）
@@ -29,6 +33,8 @@
   · 面 A 轻量探针＝脚本存在＋语法编译（compile），不执行 consumer 的完整 --check
     （那属重验证，另跑，如 R443 对三载体的实跑）；语法可编译≠语义正确，语义留 META。
   · 面 B 声明初始为空＝「尚无框架对账声明」的正常态，报 WARN 不判红；协议骨架须完整。
+  · 面 C 只保锚存活（实存＋被引用＋不空心），不裁层模型内容优劣；「新层模型须附投影映射」
+    的机制化需层模型注册表（前置未备，登记为欠账·见 120 §八），本机制不冒充已机制化。
 
 ## 改动锚定工作流（面 B 与改动流程的接合）
 
@@ -44,7 +50,7 @@
 
 用法：
   python skeleton_reconciliation.py --write       # 生成/刷新协议骨架
-  python skeleton_reconciliation.py --check       # 体检（死骨架检测＋声明对账）
+  python skeleton_reconciliation.py --check       # 体检（死骨架检测＋声明对账＋对照锚存活）
   python skeleton_reconciliation.py --selftest    # 判别力回测
   python skeleton_reconciliation.py --record --kind frame_anchor --spec-json '{...}'
   python skeleton_reconciliation.py --json        # 打印全量
@@ -74,7 +80,7 @@ SCRIPTS_DIR = "scripts"
 
 # ---- 协议骨架（唯一真相源；换人按此执行结果一致）----------------------------
 PROTOCOL = {
-    "version": "R443",
+    "version": "R451",
     "faces": {
         "pattern_consume": {
             "desc": "死骨架检测：模式须声明消费载体且载体脚本可解析",
@@ -83,6 +89,9 @@ PROTOCOL = {
         },
         "frame_anchor": {
             "desc": "框架对账声明：改动锚定的骨架节点须在源中实存（真对账非自填）",
+        },
+        "layer_model_anchor": {
+            "desc": "层模型对照锚存活：118 映射表须实存、含映射内容且被 120 声明面引用（防声明active实死文档）",
         },
     },
 }
@@ -262,14 +271,72 @@ def check_frame_anchor(root):
     return errors, warnings, rows
 
 
+# ---- 面 C：层模型对照锚存活（R451）--------------------------------------------
+ANCHOR_PREFIX = "118"  # references/118-R411-实践抽象控制论收束体系对照映射.md（层模型对照锚）
+SOP_PREFIX = "120"     # references/120-R450-实践认知生长拓扑SOP.md（§三声明锚为 active）
+
+
+def check_layer_model_anchor(root):
+    """返回 (errors, warnings, rows)。面 C（R451）：层模型对照锚须存活——防「声明 active 实为死文档」。
+
+    第一性：120 §三声明 references/118 映射表为「active 对照锚」（层模型单一真值源对照面），
+    但若无机制核验其存在与被引用，声明-消费脱节会静默复发（与面 A 死骨架同族）。
+    三态分离（承 R449 纪律）：锚缺失/空心/孤悬＝声明违规＝ERROR；源不可读＝不可判＝WARN。
+    「新层模型须附投影映射」的机制化需层模型注册表（前置未备，登记为欠账）——本检只保锚存活。
+    """
+    errors, warnings, rows = [], [], []
+    ref_dir = os.path.join(root, "references")
+    try:
+        names = os.listdir(ref_dir)
+    except OSError as e:
+        warnings.append("层模型对照锚不可判：references/ 目录不可读（%s）——测量失败≠声明违规" % str(e)[:60])
+        rows.append({"item": "SR-LMA", "level": "体检位", "doc": "不可判",
+                     "guard": "WARN（源不可读＝不可判，非违规）", "note": "references/ 目录不可读"})
+        return errors, warnings, rows
+    anchor = next((n for n in names if n.startswith(ANCHOR_PREFIX) and n.endswith(".md")), None)
+    sop = next((n for n in names if n.startswith(SOP_PREFIX) and n.endswith(".md")), None)
+    # 1) 锚文件实存（声明 active 而不存在＝死锚＝声明违规）
+    if anchor is None:
+        errors.append("死对照锚：120 §三声明 %s* 映射表为 active 对照锚，但文件不存在（声明-消费脱节）" % ANCHOR_PREFIX)
+    else:
+        # 2) 锚不空心（内容不可读＝不可判已 WARN；内容无「映射」＝对照职能被掏空）
+        try:
+            txt = Path(os.path.join(ref_dir, anchor)).read_text(encoding="utf-8", errors="ignore")
+        except OSError as e:
+            warnings.append("层模型对照锚不可判：%s 不可读（%s）" % (anchor, str(e)[:60]))
+            txt = ""
+        if txt and "映射" not in txt:
+            errors.append("空心对照锚：%s 内容无「映射」（映射表被掏空＝对照职能丧失）" % anchor)
+    # 3) 声明面（120）须指向锚（孤悬锚＝声明面断链＝死锚同族）
+    if sop is None:
+        errors.append("死对照锚：生长拓扑 SOP（%s* 映射表声明面）不存在" % SOP_PREFIX)
+    else:
+        try:
+            sop_txt = Path(os.path.join(ref_dir, sop)).read_text(encoding="utf-8", errors="ignore")
+        except OSError as e:
+            warnings.append("层模型对照锚不可判：%s 不可读（%s）" % (sop, str(e)[:60]))
+            sop_txt = ""
+        if sop_txt and ANCHOR_PREFIX not in sop_txt:
+            errors.append("孤悬对照锚：%s 未引用 %s 映射表（声明面断链＝对照锚死）" % (sop, ANCHOR_PREFIX))
+    rows.append({
+        "item": "SR-LMA", "level": "体检位",
+        "doc": "通过" if not errors else "未通过",
+        "guard": "ERROR（死锚/空心锚/孤悬锚＝声明-消费脱节）；WARN（源不可读＝不可判，非违规）",
+        "note": "对照锚 %s / 声明面 %s / %d 违规" % (anchor or "缺失", sop or "缺失", len(errors)),
+    })
+    return errors, warnings, rows
+
+
 # ---- 体检位（被 gate 消费）---------------------------------------------------
 def check(root=None):
-    """体检位：死骨架检测＋框架对账声明对账。返回 (errors, warnings, rows)。"""
+    """体检位：死骨架检测＋框架对账声明对账＋层模型对照锚存活。返回 (errors, warnings, rows)。"""
     root = root or DEFAULT_ROOT
     errors, warnings, rows = [], [], []
     e, w, r = check_pattern_consume(root)
     errors.extend(e); warnings.extend(w); rows.extend(r)
     e, w, r = check_frame_anchor(root)
+    errors.extend(e); warnings.extend(w); rows.extend(r)
+    e, w, r = check_layer_model_anchor(root)
     errors.extend(e); warnings.extend(w); rows.extend(r)
     return errors, warnings, rows
 
@@ -416,6 +483,48 @@ def selftest():
         e, w, r = check_frame_anchor(td)
         caught = any("M-999" in x for x in e) and not any("M-888" in x for x in e)
         results.append(("负例6 台账引用非条目判伪锚定", caught)); ok_all = ok_all and caught
+
+    # 负例7（R451 面C 判别）：死对照锚（120 声明 active 但 118 不存在）→ 须抓
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "references"), exist_ok=True)
+        Path(os.path.join(td, "references", "120-R450-test.md")).write_text(
+            "# 120\n对照锚见 references/118 映射表", encoding="utf-8")
+        e, w, r = check_layer_model_anchor(td)
+        caught = any("死对照锚" in x for x in e)
+        results.append(("负例7 死对照锚", caught)); ok_all = ok_all and caught
+
+    # 负例8（R451 面C 判别）：孤悬锚（118 实存但 120 未引用）→ 须抓
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "references"), exist_ok=True)
+        Path(os.path.join(td, "references", "118-R411-test.md")).write_text(
+            "# 118 对照映射\n映射表正文", encoding="utf-8")
+        Path(os.path.join(td, "references", "120-R450-test.md")).write_text(
+            "# 120\n层模型投影表（未引用映射表）", encoding="utf-8")
+        e, w, r = check_layer_model_anchor(td)
+        caught = any("孤悬对照锚" in x for x in e)
+        results.append(("负例8 孤悬对照锚", caught)); ok_all = ok_all and caught
+
+    # 负例9（R451 面C 判别）：空心锚（118 实存但内容无「映射」）→ 须抓
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "references"), exist_ok=True)
+        Path(os.path.join(td, "references", "118-R411-test.md")).write_text(
+            "# 118\n目录页（正文被掏空）", encoding="utf-8")
+        Path(os.path.join(td, "references", "120-R450-test.md")).write_text(
+            "# 120\n见 references/118", encoding="utf-8")
+        e, w, r = check_layer_model_anchor(td)
+        caught = any("空心对照锚" in x for x in e)
+        results.append(("负例9 空心对照锚", caught)); ok_all = ok_all and caught
+
+    # 正例3（R451 面C）：锚存活（118 实存含映射＋120 引用）→ 须通过
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "references"), exist_ok=True)
+        Path(os.path.join(td, "references", "118-R411-test.md")).write_text(
+            "# 118 对照映射\n映射表正文", encoding="utf-8")
+        Path(os.path.join(td, "references", "120-R450-test.md")).write_text(
+            "# 120\n对照锚见 references/118 映射表", encoding="utf-8")
+        e, w, r = check_layer_model_anchor(td)
+        passed = not e
+        results.append(("正例3 对照锚存活通过", passed)); ok_all = ok_all and passed
 
     rows = [{"item": "SR-selftest", "level": "回测", "doc": "PASS" if ok_all else "FAIL",
              "note": "；".join("%s=%s" % (n, "抓住" if c else "未抓住") for n, c in results)}]
