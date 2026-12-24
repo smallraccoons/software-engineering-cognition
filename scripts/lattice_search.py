@@ -162,6 +162,104 @@ def components(plan):
             "isolated": isolated, "top5_sizes": [len(c) for c in comps[:5]]}
 
 
+def _pagerank(plan, damping=0.85, tol=1e-7, max_iter=100):
+    """R456 PageRank（世界知识·随机冲浪者模型·幂迭代）：增益探索＝重要性传播。
+    深度同构：幂迭代收敛＝不动点螺旋——与「螺旋上升」同一收敛结构（迭代至 delta→0）。
+    立足自身：纯函数于格邻接（无向·dangling 均匀回退·概率和守恒），不触格生产层。
+    返回 (pr_dict, 收敛 delta, 迭代数)。"""
+    nodes, _, adj, _ = _index(plan)
+    ids = sorted(nodes)
+    n = len(ids)
+    if n == 0:
+        return {}, 0.0, 0
+    pr = {i: 1.0 / n for i in ids}
+    delta = 1.0
+    it = 0
+    for it in range(1, max_iter + 1):
+        hang = sum(pr[i] for i in ids if not adj.get(i))
+        base = (1.0 - damping) / n + damping * hang / n
+        new = {}
+        for i in ids:
+            s = 0.0
+            for j in adj.get(i, ()):
+                deg = len(adj.get(j, ()))
+                if deg:
+                    s += pr[j] / deg
+            new[i] = base + damping * s
+        delta = max(abs(new[i] - pr[i]) for i in ids)
+        pr = new
+        if delta < tol:
+            break
+    return pr, delta, it
+
+
+def _pr_entropy(pr):
+    """PageRank 分布归一化熵（0..1）：高＝重要性均匀分布（整合好），低＝集中（枢纽主导）。"""
+    import math
+    tot = sum(pr.values())
+    n = len(pr)
+    if tot <= 0 or n <= 1:
+        return 0.0
+    h = 0.0
+    for v in pr.values():
+        p = v / tot
+        if p > 0:
+            h -= p * math.log(p)
+    return h / math.log(n)
+
+
+def pagerank_top(plan, k=10):
+    """增益探索：top-K 最整合节点（PageRank 中心性）＋螺旋收敛读数。"""
+    pr, delta, it = _pagerank(plan)
+    top = sorted(pr.items(), key=lambda x: (-x[1], x[0]))[:k]
+    return {"top": [{"id": i, "pagerank": round(v, 6)} for i, v in top],
+            "convergence_delta": round(delta, 9), "iterations": it,
+            "entropy": round(_pr_entropy(pr), 4)}
+
+
+def maturity(plan):
+    """R456 自身成熟度自评（元认知闭环·优秀认知能做到的闭环）：
+    多维真实读数合成（非单一黑箱）——结构贯通×自顶向下指导×假设验证×螺旋收敛×整合度。
+    最弱维＝下一螺旋改进方向（指路·非粉饰）。"""
+    nodes, _, adj, _ = _index(plan)
+    hunger = plan.get("hunger") or {}
+    pr, delta, it = _pagerank(plan)
+    hyp = hunger.get("hypotheses") or {}
+    tested = hyp.get("tested") or 0
+    conf = hyp.get("confirmed") or 0
+    seen = set()
+    ncomp = 0
+    for nid in nodes:
+        if nid in seen:
+            continue
+        ncomp += 1
+        st = [nid]
+        seen.add(nid)
+        while st:
+            x = st.pop()
+            for y in adj.get(x, ()):
+                if y not in seen:
+                    seen.add(y)
+                    st.append(y)
+    n = max(1, len(nodes))
+    subs = {
+        "structural_penetration": hunger.get("penetration"),
+        "topdown_guidance": hunger.get("guidance_coverage"),
+        "hypothesis_verification": round(conf / tested, 3) if tested else None,
+        "spiral_convergence": round(1.0 - min(delta, 1.0), 3),
+        "integration_entropy": round(_pr_entropy(pr), 3),
+        "integration_components": round(1.0 - min(ncomp / n, 1.0), 3),
+    }
+    avail = [v for v in subs.values() if v is not None]
+    composite = round(sum(avail) / len(avail), 3) if avail else None
+    weakest = min(((k, v) for k, v in subs.items() if v is not None),
+                  key=lambda x: x[1], default=(None, None))
+    return {"maturity": composite, "dimensions": subs,
+            "weakest_dimension": weakest[0], "weakest_value": weakest[1],
+            "pagerank_iterations": it, "pagerank_delta": round(delta, 9),
+            "components": ncomp,
+            "note": "成熟度＝多维真实读数合成；最弱维指下一螺旋改进方向（诚实·不粉饰）"}
+
 def selftest():
     """判别案：注入合成格＋坏样本，验证搜索原语可抓回归（无判别力＝未修）。
     合成格：A(顶)→B→C 纵链；B—D 同层 lateral；E 孤岛。"""
@@ -196,6 +294,17 @@ def selftest():
     c = components(plan)
     rep(c["count"] == 2, "components 连通分量：2（{A,B,C,D}＋{E}）")
     rep(c["isolated"] == 1 and c["largest"] == 4, "components 孤岛1＋最大分量4")
+    # R456 PageRank＋成熟度判别案（合成·不触真实工件）。
+    pr_r, delta_r, it_r = _pagerank(plan)
+    rep(abs(sum(pr_r.values()) - 1.0) < 1e-6, "PageRank 正案：概率和归一≈1（随机冲浪者守恒）")
+    rep(delta_r < 1e-6 and it_r >= 1, "PageRank 正案：幂迭代收敛 delta→0（不动点螺旋·螺旋上升同构）")
+    rep(pr_r["B"] > pr_r["C"], "PageRank 判别：B（度3·多入链）中心性 > C（度1 叶）")
+    pr_top = pagerank_top(plan, k=2)
+    rep(len(pr_top["top"]) == 2 and pr_top["top"][0]["id"] == "B", "pagerank_top：top-K 最整合节点（B 居首）")
+    mat = maturity(plan)
+    rep(mat["maturity"] is not None and mat["dimensions"]["spiral_convergence"] is not None,
+        "成熟度正案：多维合成返回＋螺旋收敛维（合成格无 hunger→部分维 None 诚实）")
+    rep(mat["weakest_dimension"] is not None, "成熟度判别：最弱维可指路（下一螺旋方向）")
     ok = all(p for _, p in rows)
     return ok, rows
 
@@ -209,6 +318,8 @@ def main():
     ap.add_argument("--hubs", type=int, default=0, metavar="K", help="度中心性：top-K 枢纽")
     ap.add_argument("--components", action="store_true", help="连通分量")
     ap.add_argument("--overview", action="store_true", help="总览：分量＋top5 枢纽")
+    ap.add_argument("--pagerank", type=int, default=0, metavar="K", help="增益探索：top-K 最整合节点（PageRank）＋螺旋收敛")
+    ap.add_argument("--maturity", action="store_true", help="自身成熟度自评（多维合成·元认知闭环）")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -235,6 +346,12 @@ def main():
         return 0
     if a.components:
         print(json.dumps({"components": components(plan)}, ensure_ascii=False))
+        return 0
+    if a.pagerank:
+        print(json.dumps({"pagerank": pagerank_top(plan, a.pagerank)}, ensure_ascii=False))
+        return 0
+    if a.maturity:
+        print(json.dumps({"maturity": maturity(plan)}, ensure_ascii=False))
         return 0
     print(json.dumps({"overview": {"components": components(plan), "hubs": hubs(plan, 5)}},
                      ensure_ascii=False))
