@@ -31,8 +31,9 @@ manifest 声明（期望）→ 文件系统实况（实际）→ 漂移（偏差
   · 本机制只审「描述符是否完备、对象源是否可解析、字段是否有效」，不审载体内容
     质量（那属各载体自己的 consumer，如 pattern_governance 适应度函数），不裁定
     载体退场（那属人/守夜人），不改 manifest（只测量报出，漂移纠正另走治理增量）。
-  · v1 不接门禁：「把 RL/CL 统一下来」涉及改 cognition_gate 手写行，属专项轮；
-    先独立成机制＋selftest，门禁集成另案增量（循 round_alignment 两步走）。
+  · 门禁已接入（R447）：cognition_gate.check_carrier_kernel 消费本体检（循
+    check_round_alignment 模式：定义＋聚合两点），元机制被门禁消费防死机制；
+    「把 RL/CL 统一下来」由 manifest 驱动统一体检完成，不再逐载体手写门禁行。
   · glob 用 stdlib 非递归匹配；object_source 空串计为不可解析（不豁免——空声明
     本身就是登记不完备）。
 
@@ -63,11 +64,16 @@ VALID_STATUS = ("golden-path", "registered", "task-loop")
 
 
 def _load_manifest(root):
+    """读载体护照。返回 (manifest, status)：status ∈ {ok, absent, corrupt}。
+    R449 修复：解析失败不再静默返 {}（fail-open），显式标 corrupt——check 须
+    区分『无载体（正常态）』与『护照损坏（对账不可判）』，不得把损坏报成『无 carriers 数组』。"""
     p = os.path.join(root, MANIFEST_REL.replace("/", os.sep))
+    if not os.path.exists(p):
+        return {}, "absent"
     try:
-        return json.loads(Path(p).read_text(encoding="utf-8"))
+        return json.loads(Path(p).read_text(encoding="utf-8")), "ok"
     except Exception:
-        return {}
+        return {}, "corrupt"
 
 
 def _resolve_object_source(obj, root):
@@ -121,10 +127,16 @@ def check_carrier(carrier, root):
 def check(root):
     """manifest 驱动载体体检。返回 (errors, warnings, rows)。"""
     errors, warnings, rows = [], [], []
-    manifest = _load_manifest(root)
+    manifest, mstatus = _load_manifest(root)
+    if mstatus == "corrupt":
+        errors.append("载体内核对账不可判：护照文件损坏（%s 不可解析）——不得当『无载体正常态』（fail-closed）" % MANIFEST_REL)
+        return errors, warnings, rows
     carriers = manifest.get("carriers")
     if not isinstance(carriers, list) or not carriers:
-        warnings.append("载体内核不可判：manifest 无 carriers 数组（%s）" % MANIFEST_REL)
+        if mstatus == "absent":
+            warnings.append("载体内核不可判：护照不存在（%s）——正常态：尚未登记载体" % MANIFEST_REL)
+        else:
+            warnings.append("载体内核不可判：manifest 无 carriers 数组（%s）——正常态：尚未登记载体" % MANIFEST_REL)
         return errors, warnings, rows
     n_res, n_bad = 0, 0
     for c in carriers:
@@ -202,6 +214,33 @@ def selftest():
         i8, _ = check_carrier(dict(base, carrier="empty", object_source=""), td)
         if not any("对象源不可解析" in x for x in i8):
             fails.append("案8 空 object_source 应报不可解析")
+
+    # 案9（R449 缺陷②判别）：护照损坏 → check 报 ERROR 不可判（fail-closed，非「无载体」WARN）
+    with tempfile.TemporaryDirectory() as td9:
+        os.makedirs(os.path.join(td9, "archive", "governance"), exist_ok=True)
+        Path(os.path.join(td9, "archive", "governance", "carrier-manifest.json")).write_text("{invalid", encoding="utf-8")
+        e9, w9, _ = check(td9)
+        if not any("损坏" in x for x in e9) or any("无 carriers" in x for x in w9):
+            fails.append("案9 护照损坏应报 ERROR 不可判，非 WARN 无载体")
+
+    # 案10（R449 缺陷②判别）：护照不存在 → WARN 不存在（非 ERROR，与损坏区分）
+    with tempfile.TemporaryDirectory() as td10:
+        e10, w10, _ = check(td10)
+        if any("损坏" in x for x in e10) or not any("不存在" in x for x in w10):
+            fails.append("案10 护照缺对应报 WARN 不存在，非 ERROR 损坏")
+
+    # 案11（R449 缺陷②判别）：护照正常含 carriers → check 进入载体对账（不提前返回）
+    with tempfile.TemporaryDirectory() as td11:
+        os.makedirs(os.path.join(td11, "archive", "governance"), exist_ok=True)
+        Path(os.path.join(td11, "real.md")).write_text("x", encoding="utf-8")
+        man = {"carriers": [{"carrier": "c1", "object_source": "real.md", "owner": "a",
+                             "review_interval": 3, "use_signals": ["s"], "retire_policy": "e",
+                             "backup_policy": "e", "gate_row": "CL", "status": "registered", "adoption": 1}]}
+        Path(os.path.join(td11, "archive", "governance", "carrier-manifest.json")).write_text(
+            json.dumps(man, ensure_ascii=False), encoding="utf-8")
+        e11, w11, r11 = check(td11)
+        if e11 or not any(r.get("carrier") == "c1" for r in r11):
+            fails.append("案11 正常护照应进入载体对账")
 
     if fails:
         return False, "；".join(fails)

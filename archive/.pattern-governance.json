@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-23 22:56:39",
- "version": "R443",
- "src_hash": "1e3220ebcd7cd612",
+ "at": "2026-12-24 09:26:24",
+ "version": "R449",
+ "src_hash": "edf2189c3f81cfbf",
  "patterns": [
   "lifecycle-v1",
   "night-watchman",
@@ -14,7 +14,9 @@
   "negative-evidence-law-v1",
   "skeleton-reconciliation-v1",
   "reconciliation-triangle-v1",
-  "borrow-bone-paradigm-v1"
+  "borrow-bone-paradigm-v1",
+  "round-alignment-v1",
+  "contradiction-dissolution-sop-v1"
  ],
  "summary": {
   "carriers": 6,
@@ -28,7 +30,7 @@
   "adoption_avg_substantive": 3.83,
   "substantive_reviews_total": 26,
   "auto_reviews_total": null,
-  "patterns": 10
+  "patterns": 12
  },
  "evaluation": {
   "breadth": "有 gate row/声明覆盖的载体占比",

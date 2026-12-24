@@ -56,6 +56,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -98,12 +99,14 @@ def _proto_hash():
 def _load_state(root=None):
     root = root or DEFAULT_ROOT
     p = os.path.join(root, OUT_REL.replace("/", os.sep))
-    if os.path.exists(p):
-        try:
-            return json.loads(Path(p).read_text(encoding="utf-8"))
-        except Exception:
-            pass
-    return {"protocol_hash": _proto_hash(), "declarations": []}
+    # R449 修复（缺陷③）：损坏不再静默回空（fail-open），显式返回三态——
+    # 调用方须区分『无声明（正常态）』与『状态损坏（对账不可判）』，不得把损坏当空声明报正常态。
+    if not os.path.exists(p):
+        return {"protocol_hash": _proto_hash(), "declarations": []}, "absent"
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8")), "ok"
+    except Exception:
+        return {"protocol_hash": _proto_hash(), "declarations": []}, "corrupt"
 
 
 def _save_state(state, root=None):
@@ -176,48 +179,66 @@ def check_pattern_consume(root):
 
 # ---- 面 B：框架对账声明对账 --------------------------------------------------
 def _skeleton_node_exists(root, stype, sid):
-    """真对账（非自填）：骨架节点在对应源中实存。返回 (ok, why)。"""
+    """真对账（非自填）：骨架节点在对应源中实存。返回 (status, why)。
+
+    R449 修复（缺陷①②）：status 三态 {exists, absent, undetermined}——
+    原返回 bool，把『源不可解析』（测量失败）与『节点真不在』（声明违规）同返 False，
+    check_frame_anchor 一律报『伪锚定』，测量失败被升格为声明违规（类别错误）。现三态分离，
+    保留偏差认知地位。ledger_entry 改条目头结构匹配（**M-xxx（：子串会前缀误配（M-27 命中
+    M-279）且误计引用提及（borrowed_from），降为诚实的『文本命中非条目本体』。"""
     if stype == "passport_pattern":
         man = _load_manifest(root)
         if man is None:
-            return False, "护照不可解析"
+            return "undetermined", "护照不可解析"
         ids = {p.get("id") for p in man.get("patterns", [])}
-        return (sid in ids, "" if sid in ids else "模式 %s 不在护照" % sid)
+        return ("exists", "") if sid in ids else ("absent", "模式 %s 不在护照" % sid)
     if stype == "essence_contract":
         p = os.path.join(root, CONTRACT_REL.replace("/", os.sep))
         try:
             c = json.loads(Path(p).read_text(encoding="utf-8"))
             ess = c.get("essence", {})
-            return (sid in ess, "" if sid in ess else "%s 不在本质契约" % sid)
+            return ("exists", "") if sid in ess else ("absent", "%s 不在本质契约" % sid)
         except Exception as e:
-            return False, "本质契约不可解析：%s" % str(e)[:60]
+            return "undetermined", "本质契约不可解析：%s" % str(e)[:60]
     if stype == "ledger_entry":
         p = os.path.join(root, LEDGER_REL.replace("/", os.sep))
         try:
             txt = Path(p).read_text(encoding="utf-8", errors="ignore")
-            found = sid in txt
-            return (found, "" if found else "%s 不在台账" % sid)
         except Exception as e:
-            return False, "台账不可解析：%s" % str(e)[:60]
+            return "undetermined", "台账不可解析：%s" % str(e)[:60]
+        if re.search(r"\*\*\s*" + re.escape(sid) + r"\s*[（(]", txt):
+            return "exists", ""
+        if sid in txt:
+            return "absent", "%s 仅文本命中非条目本体（出现于引用/正文，非 **%s（ 条目头）" % (sid, sid)
+        return "absent", "%s 不在台账" % sid
     if stype == "criterion":
         p = os.path.join(root, CRITERIA_REL.replace("/", os.sep))
         try:
             c = json.loads(Path(p).read_text(encoding="utf-8"))
             crit = c.get("criteria", {})
-            return (sid in crit, "" if sid in crit else "%s 不在判据索引" % sid)
+            return ("exists", "") if sid in crit else ("absent", "%s 不在判据索引" % sid)
         except Exception as e:
-            return False, "判据索引不可解析：%s" % str(e)[:60]
-    return False, "未知 skeleton_type：%s" % stype
+            return "undetermined", "判据索引不可解析：%s" % str(e)[:60]
+    return "absent", "未知 skeleton_type：%s" % stype
 
 
 def check_frame_anchor(root):
-    """返回 (errors, warnings, rows)。声明指向不存在骨架节点＝伪锚定＝ERROR。"""
+    """返回 (errors, warnings, rows)。声明指向不存在骨架节点＝伪锚定＝ERROR。
+
+    R449 修复（缺陷①③）：三态分离——absent（声明违规）＝ERROR 伪锚定；undetermined（源
+    不可解析）＝WARN 不可判；状态损坏＝WARN 不可判。测量失败不得报成声明违规。"""
     errors, warnings, rows = [], [], []
-    state = _load_state(root)
+    state, sst = _load_state(root)
     decls = state.get("declarations", [])
+    if sst == "corrupt":
+        warnings.append("框架对账不可判：状态文件损坏（archive/.skeleton-reconciliation.json 不可解析）——不得当『无声明正常态』（fail-closed）")
+        rows.append({"item": "SR-FA", "level": "体检位", "doc": "不可判",
+                     "guard": "WARN（状态损坏，对账不可判）", "note": "状态文件损坏，0 声明可核"})
+        return errors, warnings, rows
     if not decls:
         warnings.append("无框架对账声明（正常态：尚未发生改动锚定声明）")
     bad = 0
+    undet = 0
     for d in decls:
         stype = d.get("skeleton_type", "")
         sid = d.get("skeleton_id", "")
@@ -225,15 +246,18 @@ def check_frame_anchor(root):
             errors.append("框架对账声明 skeleton_type 未知：%s" % stype)
             bad += 1
             continue
-        ok, why = _skeleton_node_exists(root, stype, sid)
-        if not ok:
+        status, why = _skeleton_node_exists(root, stype, sid)
+        if status == "absent":
             errors.append("框架对账伪锚定：声明指向不存在骨架节点（%s/%s：%s）" % (stype, sid, why))
             bad += 1
+        elif status == "undetermined":
+            warnings.append("框架对账不可判：源不可解析，无法判定声明指向（%s/%s：%s）——测量失败≠声明违规" % (stype, sid, why))
+            undet += 1
     rows.append({
         "item": "SR-FA", "level": "体检位",
         "doc": "通过" if not errors else "未通过",
-        "guard": "ERROR（声明指向不存在骨架节点＝伪锚定/漂移）",
-        "note": "%d 框架对账声明 / %d 伪锚定" % (len(decls), bad),
+        "guard": "ERROR（声明指向不存在骨架节点＝伪锚定/漂移）；WARN（源不可解析＝不可判，非违规）",
+        "note": "%d 框架对账声明 / %d 伪锚定 / %d 不可判" % (len(decls), bad, undet),
     })
     return errors, warnings, rows
 
@@ -253,7 +277,9 @@ def check(root=None):
 def record(kind, spec, root=None):
     """记录框架对账声明（面 B）。返回 (decl, msg)。"""
     root = root or DEFAULT_ROOT
-    state = _load_state(root)
+    state, sst = _load_state(root)
+    if sst == "corrupt":
+        return None, "状态文件损坏：须先修复 archive/.skeleton-reconciliation.json 再 record（不得静默覆盖损坏状态）"
     if state.get("protocol_hash") != _proto_hash():
         return None, "协议已变更：须先 --write 刷新骨架再 --record"
     if kind != "frame_anchor":
@@ -355,6 +381,42 @@ def selftest():
         caught = any("伪锚定" in x for x in e)
         results.append(("负例3 criterion伪锚定", caught)); ok_all = ok_all and caught
 
+    # 负例4（R449 缺陷①判别）：源不可解析（护照损坏）→ 判『不可判』非『伪锚定』
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "archive", "governance"), exist_ok=True)
+        Path(os.path.join(td, "archive", "governance", "carrier-manifest.json")).write_text("{invalid", encoding="utf-8")
+        os.makedirs(os.path.join(td, "archive"), exist_ok=True)
+        state = {"protocol_hash": _proto_hash(), "declarations": [
+            {"change": "t", "skeleton_type": "passport_pattern", "skeleton_id": "any", "ts": time.time()}]}
+        Path(os.path.join(td, "archive", ".skeleton-reconciliation.json")).write_text(
+            json.dumps(state, ensure_ascii=False), encoding="utf-8")
+        e, w, r = check_frame_anchor(td)
+        caught = (not any("伪锚定" in x for x in e)) and any("不可判" in x for x in w)
+        results.append(("负例4 不可判不判伪锚定", caught)); ok_all = ok_all and caught
+
+    # 负例5（R449 缺陷③判别）：状态文件损坏 → 判『不可判』非『无声明正常态』
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "archive"), exist_ok=True)
+        Path(os.path.join(td, "archive", ".skeleton-reconciliation.json")).write_text("{corrupt", encoding="utf-8")
+        e, w, r = check_frame_anchor(td)
+        caught = any("损坏" in x for x in w)
+        results.append(("负例5 状态损坏判不可判", caught)); ok_all = ok_all and caught
+
+    # 负例6（R449 缺陷②判别）：台账 id 仅文本命中（引用）非条目头 → 判伪锚定；条目头 → 不误伤
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "archive", "governance"), exist_ok=True)
+        Path(os.path.join(td, "archive", "governance", "growth-ledger.md")).write_text(
+            "- borrowed_from: M-999\n\n**M-888（R1·test）**：正文\n", encoding="utf-8")
+        os.makedirs(os.path.join(td, "archive"), exist_ok=True)
+        state = {"protocol_hash": _proto_hash(), "declarations": [
+            {"change": "t", "skeleton_type": "ledger_entry", "skeleton_id": "M-999", "ts": time.time()},
+            {"change": "t", "skeleton_type": "ledger_entry", "skeleton_id": "M-888", "ts": time.time()}]}
+        Path(os.path.join(td, "archive", ".skeleton-reconciliation.json")).write_text(
+            json.dumps(state, ensure_ascii=False), encoding="utf-8")
+        e, w, r = check_frame_anchor(td)
+        caught = any("M-999" in x for x in e) and not any("M-888" in x for x in e)
+        results.append(("负例6 台账引用非条目判伪锚定", caught)); ok_all = ok_all and caught
+
     rows = [{"item": "SR-selftest", "level": "回测", "doc": "PASS" if ok_all else "FAIL",
              "note": "；".join("%s=%s" % (n, "抓住" if c else "未抓住") for n, c in results)}]
     return ok_all, rows
@@ -363,7 +425,7 @@ def selftest():
 def write(root=None):
     """生成/刷新协议骨架。"""
     root = root or DEFAULT_ROOT
-    state = _load_state(root)
+    state, _sst = _load_state(root)
     state["protocol_hash"] = _proto_hash()
     state.setdefault("declarations", [])
     _save_state(state, root)
@@ -399,7 +461,7 @@ def main():
         print("selftest %s" % ("PASS" if ok else "FAIL"))
         sys.exit(0 if ok else 1)
     if a.json:
-        print(json.dumps(_load_state(root), ensure_ascii=False, indent=1))
+        print(json.dumps(_load_state(root)[0], ensure_ascii=False, indent=1))
         return
 
     # 默认／--check：体检

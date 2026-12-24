@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "R448",
+ "version": "R449",
  "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。R443 元骨架 SOP 化：机制/模式/范式三层（骨架对账律/对账三角/借骨不借结论）入护照为版本化模式，各绑定真实消费载体（见各 desc），防死骨架。",
  "patterns": [
   {
@@ -68,6 +68,12 @@
    "desc": "轮次对账（元机制·R445）：工作轮（提交标签）×台账登记轮（alloc_round）对账三角实例——期望声明＝工作轮 git 客观读取，实际比较＝台账轮 ledger_paths 真值，偏差＝缺口>0 报登记滞后 WARN。R448 判据消解（类别错误纠正）：工作轮与台账轮是两种独立的计数器、台账登记是工作的真子集（非每轮都产登记级认知），缺口是欠账上界（覆盖缺口）而非欠账本身；真欠账＝已产未登记认知，需逐轮认知信号方能测（现无信号）——判据诚实报滞后、不把滞后数谎称欠账数。只测量不改台账（append-only＋链锚），补登走 ledger_append 正门。reconciliation-triangle-v1 在轮次治理域的实例",
    "version": "v1",
    "consumer": {"script": "round_alignment.py", "check": "--check"}
+  },
+  {
+   "id": "contradiction-dissolution-sop-v1",
+   "desc": "矛盾消融五步法（元机制·R449·reconciliation-triangle-v1 上一层级）：消解对账类别错误的可复用过程——①第一性诊断（类别识别：直接量/代理量/不可测）②类别错误定位（代理升格为直接量＝根因）③非实例修复（改判据逻辑本身·重框偏差为代理＋诚实界）④判别案锚定（selftest 负例·无判别力＝未修）⑤声明同步＋诚实回流（骨架对账律）。元机制四律：判据不得将代理量升格为直接量·修复须非实例·修复须有判别力·fail-closed。偏差腿纪律四升格族：(a)检测缺口→证据不存在 (b)结构失配→意图指控 (c)测量失败→声明违规 (d)同源双呈现。推广印证：六脚本审计（say_do 有错→修；semantic/budget/growth 净→非过度应用）。三角是结构·五步法是过程。消费载体＝say_do_alignment.py --selftest（判别案实例化·防死骨架）",
+   "version": "v1",
+   "consumer": {"script": "say_do_alignment.py", "check": "--selftest"}
   }
  ],
  "carriers": [
