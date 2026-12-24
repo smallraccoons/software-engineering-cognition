@@ -116,7 +116,7 @@
    "support": 14,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1986,
+    "betweenness_sample": 2001,
     "degree": 14
    },
    "role": "key"
@@ -133,7 +133,7 @@
    "support": 67,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 4394,
+    "betweenness_sample": 4449,
     "degree": 67
    },
    "role": "key"
@@ -184,7 +184,7 @@
    "support": 2,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 370,
+    "betweenness_sample": 374,
     "degree": 2
    },
    "role": "leaf"
@@ -201,7 +201,7 @@
    "support": 67,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 4394,
+    "betweenness_sample": 4449,
     "degree": 67
    },
    "role": "key"
@@ -218,7 +218,7 @@
    "support": 67,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 4394,
+    "betweenness_sample": 4449,
     "degree": 67
    },
    "role": "key"
@@ -235,7 +235,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 515,
+    "betweenness_sample": 545,
     "degree": 4
    },
    "role": "key"
@@ -269,7 +269,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 984,
+    "betweenness_sample": 1048,
     "degree": 4
    },
    "role": "key"
@@ -286,7 +286,7 @@
    "support": 74,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 5604,
+    "betweenness_sample": 5671,
     "degree": 74
    },
    "role": "key"
@@ -320,7 +320,7 @@
    "support": 21,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2763,
+    "betweenness_sample": 2832,
     "degree": 21
    },
    "role": "key"
@@ -337,7 +337,7 @@
    "support": 14,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1986,
+    "betweenness_sample": 2001,
     "degree": 14
    },
    "role": "key"
@@ -354,7 +354,7 @@
    "support": 2,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 370,
+    "betweenness_sample": 374,
     "degree": 2
    },
    "role": "leaf"
@@ -371,7 +371,7 @@
    "support": 8,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1606,
+    "betweenness_sample": 1622,
     "degree": 8
    },
    "role": "key"
@@ -388,7 +388,7 @@
    "support": 14,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1986,
+    "betweenness_sample": 2001,
     "degree": 14
    },
    "role": "key"
@@ -405,7 +405,7 @@
    "support": 67,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 4394,
+    "betweenness_sample": 4449,
     "degree": 67
    },
    "role": "key"
@@ -422,7 +422,7 @@
    "support": 67,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 4394,
+    "betweenness_sample": 4449,
     "degree": 67
    },
    "role": "key"
@@ -541,7 +541,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 867,
+    "betweenness_sample": 899,
     "degree": 4
    },
    "role": "key"
@@ -555,11 +555,11 @@
    "view_by": "derived:level",
    "view": "消费",
    "source": "criteria-index",
-   "support": 3,
+   "support": 4,
    "topology_basis": {
     "cut_vertex": true,
-    "betweenness_sample": 439,
-    "degree": 3
+    "betweenness_sample": 501,
+    "degree": 4
    },
    "role": "key"
   },
@@ -592,7 +592,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1892,
+    "betweenness_sample": 1912,
     "degree": 4
    },
    "role": "key"
@@ -660,7 +660,7 @@
    "support": 3,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 431,
+    "betweenness_sample": 462,
     "degree": 3
    },
    "role": "key"
@@ -728,7 +728,7 @@
    "support": 3,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 431,
+    "betweenness_sample": 462,
     "degree": 3
    },
    "role": "key"
@@ -759,11 +759,11 @@
    "view_by": "derived:level",
    "view": "消费",
    "source": "criteria-index",
-   "support": 3,
+   "support": 4,
    "topology_basis": {
-    "cut_vertex": false,
-    "betweenness_sample": 180,
-    "degree": 3
+    "cut_vertex": true,
+    "betweenness_sample": 240,
+    "degree": 4
    },
    "role": "key"
   },
@@ -779,7 +779,7 @@
    "support": 6,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1902,
+    "betweenness_sample": 1922,
     "degree": 6
    },
    "role": "key"
@@ -796,7 +796,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1430,
+    "betweenness_sample": 1464,
     "degree": 4
    },
    "role": "key"
@@ -830,7 +830,7 @@
    "support": 8,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2520,
+    "betweenness_sample": 2545,
     "degree": 8
    },
    "role": "key"
@@ -898,7 +898,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1552,
+    "betweenness_sample": 1595,
     "degree": 4
    },
    "role": "key"
@@ -932,7 +932,7 @@
    "support": 8,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2520,
+    "betweenness_sample": 2545,
     "degree": 8
    },
    "role": "key"
@@ -983,7 +983,7 @@
    "support": 5,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1365,
+    "betweenness_sample": 1394,
     "degree": 5
    },
    "role": "key"
@@ -1068,7 +1068,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1119,
+    "betweenness_sample": 1145,
     "degree": 4
    },
    "role": "key"
@@ -1221,7 +1221,7 @@
    "support": 3,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 775,
+    "betweenness_sample": 786,
     "degree": 3
    },
    "role": "key"
@@ -1272,7 +1272,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1743,
+    "betweenness_sample": 1761,
     "degree": 4
    },
    "role": "key"
@@ -1289,7 +1289,7 @@
    "support": 3,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 731,
+    "betweenness_sample": 789,
     "degree": 3
    },
    "role": "key"
@@ -1323,7 +1323,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2033,
+    "betweenness_sample": 2054,
     "degree": 4
    },
    "role": "key"
@@ -1340,7 +1340,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 341,
+    "betweenness_sample": 345,
     "degree": 4
    },
    "role": "key"
@@ -1357,7 +1357,7 @@
    "support": 8,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2520,
+    "betweenness_sample": 2545,
     "degree": 8
    },
    "role": "key"
@@ -1374,7 +1374,7 @@
    "support": 9,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1417,
+    "betweenness_sample": 1433,
     "degree": 9
    },
    "role": "key"
@@ -1391,7 +1391,7 @@
    "support": 6,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 946,
+    "betweenness_sample": 957,
     "degree": 6
    },
    "role": "key"
@@ -1442,7 +1442,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 538,
+    "betweenness_sample": 542,
     "degree": 4
    },
    "role": "key"
@@ -1459,7 +1459,7 @@
    "support": 3,
    "topology_basis": {
     "cut_vertex": true,
-    "betweenness_sample": 1094,
+    "betweenness_sample": 1158,
     "degree": 3
    },
    "role": "key"
@@ -1476,7 +1476,7 @@
    "support": 2,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 693,
+    "betweenness_sample": 694,
     "degree": 2
    },
    "role": "leaf"
@@ -1493,7 +1493,7 @@
    "support": 5,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1421,
+    "betweenness_sample": 1434,
     "degree": 5
    },
    "role": "key"
@@ -1527,7 +1527,7 @@
    "support": 2,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 153,
+    "betweenness_sample": 154,
     "degree": 2
    },
    "role": "leaf"
@@ -1663,7 +1663,7 @@
    "support": 3,
    "topology_basis": {
     "cut_vertex": true,
-    "betweenness_sample": 814,
+    "betweenness_sample": 878,
     "degree": 3
    },
    "role": "key"
@@ -1748,7 +1748,7 @@
    "support": 3,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 154,
+    "betweenness_sample": 155,
     "degree": 3
    },
    "role": "key"
@@ -1762,11 +1762,11 @@
    "view_by": "derived:level",
    "view": "消费",
    "source": "criteria-index",
-   "support": 7,
+   "support": 8,
    "topology_basis": {
-    "cut_vertex": false,
-    "betweenness_sample": 84,
-    "degree": 7
+    "cut_vertex": true,
+    "betweenness_sample": 144,
+    "degree": 8
    },
    "role": "key"
   },
@@ -1796,11 +1796,11 @@
    "view_by": "derived:level",
    "view": "消费",
    "source": "criteria-index",
-   "support": 13,
+   "support": 14,
    "topology_basis": {
-    "cut_vertex": false,
-    "betweenness_sample": 4004,
-    "degree": 13
+    "cut_vertex": true,
+    "betweenness_sample": 4104,
+    "degree": 14
    },
    "role": "key"
   },
@@ -1867,7 +1867,7 @@
    "support": 5,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 711,
+    "betweenness_sample": 717,
     "degree": 5
    },
    "role": "key"
@@ -3159,7 +3159,7 @@
    "support": 20,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2439,
+    "betweenness_sample": 2463,
     "degree": 20
    },
    "role": "key"
@@ -3176,7 +3176,7 @@
    "support": 14,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1223,
+    "betweenness_sample": 1239,
     "degree": 14
    },
    "role": "key"
@@ -3193,7 +3193,7 @@
    "support": 20,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2439,
+    "betweenness_sample": 2463,
     "degree": 20
    },
    "role": "key"
@@ -3227,7 +3227,7 @@
    "support": 20,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 583,
+    "betweenness_sample": 587,
     "degree": 20
    },
    "role": "key"
@@ -3244,7 +3244,7 @@
    "support": 14,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1422,
+    "betweenness_sample": 1444,
     "degree": 14
    },
    "role": "key"
@@ -3261,7 +3261,7 @@
    "support": 3,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 309,
+    "betweenness_sample": 312,
     "degree": 3
    },
    "role": "key"
@@ -3278,7 +3278,7 @@
    "support": 25,
    "topology_basis": {
     "cut_vertex": true,
-    "betweenness_sample": 3544,
+    "betweenness_sample": 3613,
     "degree": 25
    },
    "role": "key"
@@ -3295,7 +3295,7 @@
    "support": 21,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1698,
+    "betweenness_sample": 1730,
     "degree": 21
    },
    "role": "key"
@@ -3329,7 +3329,7 @@
    "support": 24,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 3414,
+    "betweenness_sample": 3478,
     "degree": 24
    },
    "role": "key"
@@ -3363,7 +3363,7 @@
    "support": 13,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1588,
+    "betweenness_sample": 1604,
     "degree": 13
    },
    "role": "key"
@@ -3380,7 +3380,7 @@
    "support": 24,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 3414,
+    "betweenness_sample": 3478,
     "degree": 24
    },
    "role": "key"
@@ -3397,7 +3397,7 @@
    "support": 24,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 3414,
+    "betweenness_sample": 3478,
     "degree": 24
    },
    "role": "key"
@@ -3414,7 +3414,7 @@
    "support": 24,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 3414,
+    "betweenness_sample": 3478,
     "degree": 24
    },
    "role": "key"
@@ -3431,7 +3431,7 @@
    "support": 15,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2123,
+    "betweenness_sample": 2141,
     "degree": 15
    },
    "role": "key"
@@ -3448,7 +3448,7 @@
    "support": 24,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 3197,
+    "betweenness_sample": 3251,
     "degree": 24
    },
    "role": "key"
@@ -3465,7 +3465,7 @@
    "support": 22,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2244,
+    "betweenness_sample": 2284,
     "degree": 22
    },
    "role": "key"
@@ -3482,7 +3482,7 @@
    "support": 23,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 3246,
+    "betweenness_sample": 3310,
     "degree": 23
    },
    "role": "key"
@@ -3499,7 +3499,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": true,
-    "betweenness_sample": 723,
+    "betweenness_sample": 727,
     "degree": 4
    },
    "role": "key"
@@ -3516,7 +3516,7 @@
    "support": 22,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 733,
+    "betweenness_sample": 736,
     "degree": 22
    },
    "role": "key"
@@ -3533,7 +3533,7 @@
    "support": 15,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2688,
+    "betweenness_sample": 2723,
     "degree": 15
    },
    "role": "key"
@@ -3550,7 +3550,7 @@
    "support": 20,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2439,
+    "betweenness_sample": 2463,
     "degree": 20
    },
    "role": "key"
@@ -3584,7 +3584,7 @@
    "support": 13,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1588,
+    "betweenness_sample": 1604,
     "degree": 13
    },
    "role": "key"
@@ -3601,7 +3601,7 @@
    "support": 22,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 733,
+    "betweenness_sample": 736,
     "degree": 22
    },
    "role": "key"
@@ -3618,7 +3618,7 @@
    "support": 22,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 733,
+    "betweenness_sample": 736,
     "degree": 22
    },
    "role": "key"
@@ -3635,7 +3635,7 @@
    "support": 15,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2688,
+    "betweenness_sample": 2723,
     "degree": 15
    },
    "role": "key"
@@ -3652,7 +3652,7 @@
    "support": 17,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2968,
+    "betweenness_sample": 3008,
     "degree": 17
    },
    "role": "key"
@@ -3720,7 +3720,7 @@
    "support": 3,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 309,
+    "betweenness_sample": 312,
     "degree": 3
    },
    "role": "key"
@@ -3805,7 +3805,7 @@
    "support": 22,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 733,
+    "betweenness_sample": 736,
     "degree": 22
    },
    "role": "key"
@@ -3822,7 +3822,7 @@
    "support": 22,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 733,
+    "betweenness_sample": 736,
     "degree": 22
    },
    "role": "key"
@@ -3839,7 +3839,7 @@
    "support": 22,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2404,
+    "betweenness_sample": 2429,
     "degree": 22
    },
    "role": "key"
@@ -3856,7 +3856,7 @@
    "support": 13,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 722,
+    "betweenness_sample": 728,
     "degree": 13
    },
    "role": "key"
@@ -3873,10 +3873,316 @@
    "support": 6,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1898,
+    "betweenness_sample": 1920,
     "degree": 6
    },
    "role": "key"
+  },
+  {
+   "id": "META:pattern:lifecycle-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "register→review→use→pin/promote→retire→conformance；未登记ERROR、到期WARN、自动默认+可恢复",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:carrier_lifecycle.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:night-watchman",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "人不逐步审批；可查看/改判/恢复；不可逆阈值/删除仍veto",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:veto.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:guardrail-as-code",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "gate读取carrier状态并产出RL/CL/PG行；陈旧=ERROR",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:cognition_gate.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:fitness-functions",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "登记率/复审到期/use证据/案例/跨轮复用/吸收深度",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:pattern_governance.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:review-cadence-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "到期错峰R407-R409 + auto-review窗口(当期+下一轮) + refresh action自动触发；auto:class-rule keep可守夜人改判",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:pattern_governance.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:remediation-registry-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "warning→类规则→自动动作→复验→manual不静默丢；禁止删警告/调阈值/假keep",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:remediation_registry.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:negative-evidence-law-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "否定性断言须证据面枚举：单探针失败≠全称否定；≥2独立探针面+逐面evidence+真目标阳性探针+凭证掩码；承载=CPF probe面（R410，复发史R200/R249/R250/R268→R369→R410）",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:cognitive_preflight.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:skeleton-reconciliation-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "骨架对账律（元骨架 M-278/M-279）：改动须锚定既定骨架并受其真对账；只声明而不被对账环（gate/selftest）消费＝死骨架＝等于无骨架；自指适用于认知插件自身修正（锚定本质契约 E1–E5）；消费载体＝essence_contract --audit＋cognitive_preflight（声明→真对账→判别力回测）",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:essence_contract.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:reconciliation-triangle-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "对账三角（元骨架模式层）：跨域同构的『期望声明→实际比较→偏差纠正』；偏差腿纪律（R448）：偏差量须保留认知地位，代理量（如两计数器之差）不得升格为直接量（如欠账数），真值不可测时诚实报代理及其界（上/下界）不谎称；同构实例＝控制论 say_do/规格漂移/DbC 前后置条件/PDCA 之 Check/outline-first/脚手架泄漏；识别法＝同构映射；消费载体＝say_do_alignm",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:say_do_alignment.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:borrow-bone-paradigm-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "借骨不借结论（元骨架范式层）：直接给结论＝无骨架＝漂移风险；给骨架＝对账环可消费；世界知识以骨架形态而非结论形态注入对账环；消费载体＝absorption_audit/deep_absorption 吸收流水线",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:absorption_audit.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:round-alignment-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "轮次对账（元机制·R445）：工作轮（提交标签）×台账登记轮（alloc_round）对账三角实例——期望声明＝工作轮 git 客观读取，实际比较＝台账轮 ledger_paths 真值，偏差＝缺口>0 报登记滞后 WARN。R448 判据消解（类别错误纠正）：工作轮与台账轮是两种独立的计数器、台账登记是工作的真子集（非每轮都产登记级认知），缺口是欠账上界（覆盖缺口）而非欠账本身；真欠账＝已产未登",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:round_alignment.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:contradiction-dissolution-sop-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "矛盾消融五步法（元机制·R449·reconciliation-triangle-v1 上一层级）：消解对账类别错误的可复用过程——①第一性诊断（类别识别：直接量/代理量/不可测）②类别错误定位（代理升格为直接量＝根因）③非实例修复（改判据逻辑本身·重框偏差为代理＋诚实界）④判别案锚定（selftest 负例·无判别力＝未修）⑤声明同步＋诚实回流（骨架对账律）。元机制四律：判据不得将代理量升格为直",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:say_do_alignment.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:pattern:growth-topology-sop-v1",
+   "level": "MOTHER_RULE",
+   "granularity": "元机制/模式",
+   "dimension": "META",
+   "basis": "实践认知生长拓扑 SOP（元机制·R450·两指令统一收束·references/120）：实践→抽象非固定流水线而是生长拓扑——认知作为节点生长（时间·轮次/会话 × 空间·层/族），由六类关系量纲（ORDER/DEPEND/RECONCILE/CONTAIN/EQUIV/FEEDBACK）连接；五套层模型（skill L1-L5／M8 L0-L3／抽象格四级／CG 五层／L0–L16 主脊）皆",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "carrier-manifest:abstraction_lattice.py",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:essence:E1",
+   "level": "MOTHER_RULE",
+   "granularity": "本质契约",
+   "dimension": "META",
+   "basis": "至少两层：有界摘要 + 可追溯细节；摘要有长度上限，细节可定位。",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "essence-contract:check_references_budget / SINK 分卷 / SKIL",
+   "support": 1,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 60,
+    "degree": 1
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:essence:E2",
+   "level": "MOTHER_RULE",
+   "granularity": "本质契约",
+   "dimension": "META",
+   "basis": "每次实践同时产出认知与下一轮指引（practice→problem→cognition→verify→apply 五层）；无裸露实践、无孤儿认知。",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "essence-contract:harvest.py（实践→认知）/ motif_mine.py（复现→母规则）",
+   "support": 1,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 60,
+    "degree": 1
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:essence:E3",
+   "level": "MOTHER_RULE",
+   "granularity": "本质契约",
+   "dimension": "META",
+   "basis": "认知有编号、有状态（candidate/formal）、有适用边界；合并/消解/剪枝/归档（归档是移动不是删除）。",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "essence-contract:cogledger.py 分表 / registry.py / rotate_a",
+   "support": 1,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 60,
+    "degree": 1
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:essence:E4",
+   "level": "MOTHER_RULE",
+   "granularity": "本质契约",
+   "dimension": "META",
+   "basis": "claim→actuality→root-cause 三步带可复算证据；未验证项进 backlog、每轮先查；历史认知递归复验。",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "essence-contract:references/32-已知缺口.md / rulings.py --pen",
+   "support": 1,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 60,
+    "degree": 1
+   },
+   "role": "leaf"
+  },
+  {
+   "id": "META:essence:E5",
+   "level": "MOTHER_RULE",
+   "granularity": "本质契约",
+   "dimension": "META",
+   "basis": "有自我评估分级；元方法本身可被审视与修改，修改须留痕。",
+   "view_by": "derived:level",
+   "view": "元",
+   "source": "essence-contract:self_awareness.py（S0–S3 三层对账：触发/送达/消费）/ ",
+   "support": 0,
+   "topology_basis": {
+    "cut_vertex": false,
+    "betweenness_sample": 0,
+    "degree": 0
+   },
+   "role": "leaf"
   },
   {
    "id": "EXEC:EXEC-dimension_reset",
@@ -4111,7 +4417,7 @@
    "support": 21,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 2764,
+    "betweenness_sample": 2833,
     "degree": 21
    },
    "role": "key"
@@ -4128,7 +4434,7 @@
    "support": 11,
    "topology_basis": {
     "cut_vertex": true,
-    "betweenness_sample": 1030,
+    "betweenness_sample": 1031,
     "degree": 11
    },
    "role": "key"
@@ -4145,7 +4451,7 @@
    "support": 8,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1607,
+    "betweenness_sample": 1623,
     "degree": 8
    },
    "role": "key"
@@ -4162,7 +4468,7 @@
    "support": 14,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 1987,
+    "betweenness_sample": 2002,
     "degree": 14
    },
    "role": "key"
@@ -4179,7 +4485,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 516,
+    "betweenness_sample": 546,
     "degree": 4
    },
    "role": "key"
@@ -4213,7 +4519,7 @@
    "support": 67,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 4394,
+    "betweenness_sample": 4449,
     "degree": 67
    },
    "role": "key"
@@ -4298,7 +4604,7 @@
    "support": 4,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 984,
+    "betweenness_sample": 1048,
     "degree": 4
    },
    "role": "key"
@@ -4366,7 +4672,7 @@
    "support": 2,
    "topology_basis": {
     "cut_vertex": false,
-    "betweenness_sample": 370,
+    "betweenness_sample": 374,
     "degree": 2
    },
    "role": "leaf"
@@ -14583,7 +14889,7 @@
    "support": 2,
    "topology_basis": {
     "cut_vertex": true,
-    "betweenness_sample": 758,
+    "betweenness_sample": 822,
     "degree": 2
    },
    "role": "leaf"
@@ -14600,7 +14906,7 @@
    "support": 6,
    "topology_basis": {
     "cut_vertex": true,
-    "betweenness_sample": 692,
+    "betweenness_sample": 752,
     "degree": 6
    },
    "role": "key"
@@ -37416,6 +37722,46 @@
     "member": "check_perf_dimension"
    },
    "granularity_bridge": "族层判据→机制层成员：由 MM-13 成员关系映射"
+  },
+  {
+   "src": "META:essence:E1",
+   "dst": "CRIT:check_references_budget",
+   "relation": "CONTAIN",
+   "evidence": {
+    "essence": "E1",
+    "criterion_token": "check_references_budget"
+   },
+   "granularity_bridge": "母规则（元）→判据（机制）：criterion 字段映射"
+  },
+  {
+   "src": "META:essence:E2",
+   "dst": "CRIT:check_motif_carrier",
+   "relation": "CONTAIN",
+   "evidence": {
+    "essence": "E2",
+    "criterion_token": "check_motif_carrier"
+   },
+   "granularity_bridge": "母规则（元）→判据（机制）：criterion 字段映射"
+  },
+  {
+   "src": "META:essence:E3",
+   "dst": "CRIT:check_retirement_edges",
+   "relation": "CONTAIN",
+   "evidence": {
+    "essence": "E3",
+    "criterion_token": "check_retirement_edges"
+   },
+   "granularity_bridge": "母规则（元）→判据（机制）：criterion 字段映射"
+  },
+  {
+   "src": "META:essence:E4",
+   "dst": "CRIT:check_neg_forms",
+   "relation": "CONTAIN",
+   "evidence": {
+    "essence": "E4",
+    "criterion_token": "check_neg_forms"
+   },
+   "granularity_bridge": "母规则（元）→判据（机制）：criterion 字段映射"
   }
  ],
  "templates": [
@@ -37436,7 +37782,7 @@
    "kind": "SOP"
   },
   {
-   "nodes": 266,
+   "nodes": 270,
    "forward_relations": [
     "CONTAIN",
     "DEPEND",
@@ -38481,10 +38827,94 @@
    ],
    "has_feedback": false,
    "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
+  },
+  {
+   "nodes": 1,
+   "forward_relations": [],
+   "has_feedback": false,
+   "kind": "SOP"
   }
  ],
  "hunger": {
-  "concrete_per_abstract": 0.49,
+  "concrete_per_abstract": 0.44,
   "abstract_starvation": false,
   "untyped_edges": 0,
   "missing_relations": [],
@@ -38497,14 +38927,25 @@
    "resolved": 0,
    "unresolved": [],
    "max_depth": 5
-  }
+  },
+  "mother_rule_count": 18,
+  "apex_survival": true,
+  "ascent_coverage": 0.222,
+  "cognitive_feedback": {
+   "cog_linked_edges": 421,
+   "reverse_actions": 3,
+   "execution_feedback": 12,
+   "essence_loop_declaration": "META:essence:E2",
+   "note": "认知环＝前向链（认知→抽象，COG 真实边）＋回向链（抽象→实践，reverse_actions 真实记录；端点为实践文件，计证据不造边）；E2 为母规则声明"
+  },
+  "ascent_gap": "FAMILY→MOTHER_RULE 射程映射无机器可读源；law-semantic-map 有 13 条 R-RULE→MM 亲缘链接（亲缘≠射程，不据此造边）；上升覆盖被测量、缺口诚实登记（不伪造）"
  },
  "metrics": {
-  "n_nodes": 882,
-  "n_edges": 1999,
+  "n_nodes": 900,
+  "n_edges": 2003,
   "n_key": 184,
-  "n_sop": 118,
+  "n_sop": 132,
   "n_loop": 1
  },
- "src_hash": "9ab509a542918e4c"
+ "src_hash": "fb145556787e28d6"
 }

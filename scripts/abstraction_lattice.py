@@ -65,6 +65,9 @@ MAP_REL = "archive/.mechanism-map.json"
 IDX_REL = "archive/.criteria-index.json"
 ACL_REL = "archive/.active-cognition-loop.json"
 MRA_REL = "archive/.multiround-ablation.json"
+# R452 Gap①：母规则顶层源——carrier-manifest 模式（元机制/模式）＋ essence-contract E1–E5（机制本体）。
+CM_REL = "archive/governance/carrier-manifest.json"
+EC_REL = "archive/.essence-contract.json"
 REBUILD_AUDIT_REL = "archive/.abstraction-lattice-rebuilds.jsonl"
 
 # R320 遍历递归：有界深度，防无源递归无限展开（第一性：递归必须有终止量纲）
@@ -120,7 +123,9 @@ def _sha(rel):
 
 def _src_hash():
     h = hashlib.sha256()
-    for rel in (GRAPH_REL, MAP_REL, IDX_REL, MRA_REL,
+    # R452 Gap①：carrier-manifest/essence-contract 是稳定治理件（非每轮追加），
+    # 整文件入 hash 不引入派生链反馈环（与 ACL 收据每轮追加须只取 DECISION 项不同）→ 纳入陈旧判定。
+    for rel in (GRAPH_REL, MAP_REL, IDX_REL, MRA_REL, CM_REL, EC_REL,
                 "archive/.dimension-reflow.json"):
         h.update(rel.encode("utf-8"))
         h.update(_eng(rel).read_bytes() if _eng(rel).exists() else b"missing")
@@ -292,6 +297,28 @@ def build(root=None):
             node("DEC:" + str(it.get("id")), "MOTHER_RULE", "裁定",
                  dim or "ORDER", basis, "active-loop-decision:" + origin)
 
+    # R452 Gap① 母规则顶层源：顶层死锁根因＝生产器只门控 ACL mode=DECISION
+    # （实测 12 项全 EXECUTE、0 DECISION → MOTHER_RULE=0，生长路径在 FAMILY 断）。
+    # 第一性修复：母规则不是手填，是已登记元认知，从两个真实权威源派生（非伪造）：
+    #   · carrier-manifest 模式（元机制/模式/范式·各带真实 consumer，scripts/ 口径 13/13 可解析）
+    #   · essence-contract E1–E5（机制本体·各带真实 criterion·E2=Practice loop 是认知环母规则声明）
+    cm = _load(CM_REL, {}) or {}
+    for p in (cm.get("patterns") or []):
+        pid = p.get("id")
+        if not pid:
+            continue
+        cons = p.get("consumer") or {}
+        node("META:pattern:" + str(pid), "MOTHER_RULE", "元机制/模式",
+             "META", str(p.get("desc") or "")[:200],
+             "carrier-manifest:" + str(cons.get("script") or "unknown"))
+    ec = _load(EC_REL, {}) or {}
+    for eid, ev in (ec.get("essence") or {}).items():
+        if not isinstance(ev, dict):
+            continue
+        node("META:essence:" + str(eid), "MOTHER_RULE", "本质契约",
+             "META", str(ev.get("definition") or ev.get("name") or "")[:200],
+             "essence-contract:" + str(ev.get("criterion") or "")[:40])
+
     # 边：由 cognition_graph 既有边映射，evidence 原样保留（真对账）
     edges = []
     seen = set()
@@ -424,6 +451,30 @@ def build(root=None):
                 "granularity_bridge": e.get("granularity_bridge") or "",
             })
 
+    # R452 Gap② 上升边：自底向上抽象须有真实证据。essence criterion 指向判据，
+    # 构建时验证目标节点存在才落 CONTAIN 边（母规则对象集覆盖判据）——无目标不落（不伪造）。
+    # 切分口径含全角括号（E4 check_neg_forms 后紧跟全角括注，不切则假阴性）。
+    # FAMILY→MOTHER_RULE「治理」射程映射无机器可读源 → 登记 hunger.ascent_gap，不伪造边。
+    ec_a = _load(EC_REL, {}) or {}
+    for eid, ev in (ec_a.get("essence") or {}).items():
+        if not isinstance(ev, dict):
+            continue
+        msrc = "META:essence:" + str(eid)
+        if msrc not in nodes:
+            continue
+        for tok in re.split(r"[/\s、,，（）]+", str(ev.get("criterion") or "")):
+            tok = tok.strip()
+            if not tok:
+                continue
+            cand = "CRIT:" + tok
+            if cand in nodes and (msrc, cand, "CONTAIN") not in seen:
+                seen.add((msrc, cand, "CONTAIN"))
+                edges.append({
+                    "src": msrc, "dst": cand, "relation": "CONTAIN",
+                    "evidence": {"essence": eid, "criterion_token": tok},
+                    "granularity_bridge": "母规则（元）→判据（机制）：criterion 字段映射",
+                })
+
     # 拓扑主次量纲：度数、割点、介数（不把 support 计数当主次）
     adj = defaultdict(set)
     for e in edges:
@@ -539,12 +590,33 @@ def build(root=None):
         # 所有关系量纲都算关联，含 FEEDBACK 回边（回边是 LOOP 的承重量纲，不是孤儿）
         related.add(e["src"])
         related.add(e["dst"])
-    isolated_ids = [nid for nid in nodes if nid not in related]
+    # R452 Gap④：顶层 MOTHER_RULE 悬空由 ascent_coverage 精专测量（治理射程映射
+    # 尚不存在，属登记缺口），不计入通用孤儿指标——避免「格空缺」判据术语误标顶层。
+    isolated_ids = [nid for nid in nodes if nid not in related
+                    and nodes[nid]["level"] != "MOTHER_RULE"]
     # 可归位判据：有格坐标（cell 非空），无论该坐标当前是否有族承载——
     # 格坐标本身是一等抽象节点，缺族不等于缺边，应作为 CELL 节点接入而非当孤岛挂起。
     actionable_iso = [nid for nid in isolated_ids
                       if nid.startswith("CRIT:")
                       and tuple(crit.get(nid[5:], {}).get("cell") or [])]
+    # R452 Gap③④ 纵轴测量：认知环（前向链＝认知→抽象 COG 真实边，
+    # 回向链＝抽象→实践 reverse_actions 真实记录）＋顶层存活＋上升覆盖。
+    ra_real = [ra for ra in (reflow.get("reverse_actions") or [])
+               if ra.get("exists") and ra.get("anchor_ok")]
+    exec_fb = sum(1 for e in edges if e.get("relation") == "FEEDBACK"
+                  and str(e.get("src", "")).startswith("RECEIPT:"))
+    cog_linked = sum(1 for e in edges
+                     if str(e.get("src", "")).startswith("COG:")
+                     or str(e.get("dst", "")).startswith("COG:"))
+    mother_ids = [nid for nid, n in nodes.items() if n["level"] == "MOTHER_RULE"]
+    mother_set = set(mother_ids)
+    linked_mothers = set()
+    for e in edges:
+        for endp in (str(e.get("src", "")), str(e.get("dst", ""))):
+            if endp in mother_set:
+                linked_mothers.add(endp)
+    ascent_cov = (round(len(linked_mothers) / len(mother_ids), 3)
+                  if mother_ids else None)
     hunger = {
         "concrete_per_abstract": round(inst / max(1, abstract), 2),
         "abstract_starvation": inst > 3 * max(1, abstract),
@@ -556,6 +628,18 @@ def build(root=None):
         "key_without_topology": [n["id"] for n in nodes.values()
                                  if n["role"] == "key" and not any(n["topology_basis"].values())],
         "traverse": traverse,
+        # R452 Gap④ 纵轴三态读数（堵「0E/0W 全绿掩盖路径不完整」盲点）：
+        "mother_rule_count": len(mother_ids),
+        "apex_survival": bool(mother_ids),
+        "ascent_coverage": ascent_cov,
+        "cognitive_feedback": {
+            "cog_linked_edges": cog_linked,
+            "reverse_actions": len(ra_real),
+            "execution_feedback": exec_fb,
+            "essence_loop_declaration": "META:essence:E2",
+            "note": "认知环＝前向链（认知→抽象，COG 真实边）＋回向链（抽象→实践，reverse_actions 真实记录；端点为实践文件，计证据不造边）；E2 为母规则声明",
+        },
+        "ascent_gap": "FAMILY→MOTHER_RULE 射程映射无机器可读源；law-semantic-map 有 13 条 R-RULE→MM 亲缘链接（亲缘≠射程，不据此造边）；上升覆盖被测量、缺口诚实登记（不伪造）",
     }
 
     return {
@@ -679,6 +763,16 @@ def validate(plan):
     if h.get("isolated_components", 0) > 10:
         warnings.append("抽象饥饿：孤岛 %d 个，其中格空缺 %d 个（观测，不造族凑边；可归位未归位已判红）"
                         % (h["isolated_components"], h.get("cell_gap_isolated", 0)))
+    # R452 Gap④ 纵轴三态（承 R449 测量失败≠声明违规）：真实损坏＝ERROR／真实缺席＝WARN 饥饿／不可判＝跳过。
+    # 全用 .get 守卫——hunger 缺纵轴读数（合成正例/分发包）时整体跳过，不误报。
+    if h.get("mother_rule_count") == 0:
+        warnings.append("纵轴饥饿：MOTHER_RULE 顶层 0 节点（生长路径在 FAMILY 断；查母规则源接入 carrier-manifest/essence）")
+    _ac = h.get("ascent_coverage")
+    if h.get("mother_rule_count", 0) > 0 and _ac == 0:
+        warnings.append("纵轴饥饿：上升覆盖 0（顶层节点全悬空；登记治理映射缺口，勿伪造边）")
+    _cf = h.get("cognitive_feedback") or {}
+    if _cf and _cf.get("reverse_actions", 0) == 0 and _cf.get("execution_feedback", 0) == 0:
+        warnings.append("纵轴饥饿：认知/执行级 FEEDBACK 回边皆 0（LOOP 无环）")
     return errors, warnings
 
 
@@ -773,6 +867,20 @@ def selftest():
         lines_t = (Path(td) / "audit.jsonl").read_text(encoding="utf-8").splitlines()
     rep(len(lines_t) == 2 and all(json.loads(x).get("trigger") == "stale" for x in lines_t),
         "审计落盘：append-only JSONL 逐行可解析")
+    # R452 纵轴三态判别案：母规则顶层存活/上升覆盖/认知反馈（合成 hunger，不触真实工件、不依赖磁盘）。
+    b = base(); b["hunger"] = {"mother_rule_count": 0}
+    _, w = validate(b)
+    rep(any("纵轴饥饿" in x and "顶层 0" in x for x in w), "注入顶层 0 节点被抓出（纵轴饥饿 WARN）")
+    b = base(); b["hunger"] = {"mother_rule_count": 5, "ascent_coverage": 0}
+    _, w = validate(b)
+    rep(any("上升覆盖 0" in x for x in w), "注入顶层全悬空被抓出（上升覆盖 0 WARN）")
+    b = base(); b["hunger"] = {"cognitive_feedback": {"reverse_actions": 0, "execution_feedback": 0}}
+    _, w = validate(b)
+    rep(any("LOOP 无环" in x for x in w), "注入 FEEDBACK 回边皆 0 被抓出（LOOP 无环 WARN）")
+    b = base(); b["hunger"] = {"mother_rule_count": 18, "ascent_coverage": 0.22,
+                               "cognitive_feedback": {"reverse_actions": 3, "execution_feedback": 12}}
+    e, w = validate(b)
+    rep(not e and not any("纵轴饥饿" in x for x in w), "真实纵轴读数（顶层有/覆盖>0/反馈有）不误报")
     return ok, rows
 
 
@@ -795,13 +903,19 @@ def check(root):
     if not ok_s:
         errors.append("抽象格自证未通过（判别力退化：注入坏样本未被抓出）")
     m = cur.get("metrics") or {}
+    # R452 Gap④ 纵轴读数（堵「全绿掩盖路径不完整」盲点）：顶层/上升/认知反馈。
+    hg = cur.get("hunger") or {}
+    cf = hg.get("cognitive_feedback") or {}
+    vnote = " | 纵轴 mother=%s apex=%s ascent=%s cog_fb(cog=%s,ra=%s,exec=%s)" % (
+        hg.get("mother_rule_count"), hg.get("apex_survival"), hg.get("ascent_coverage"),
+        cf.get("cog_linked_edges"), cf.get("reverse_actions"), cf.get("execution_feedback"))
     rows.append({
         "item": "AL", "level": "体检位",
         "doc": "通过" if not (errors or w) else ("未通过" if errors else "观测"),
         "guard": "ERROR（源陈旧/key 四元组缺/关系量纲非法/跨粒度无 bridge/伪 LOOP/基数冒充拓扑/自证退化）",
         "note": "抽象格：节点 %d / 边 %d / key %d / SOP %d / LOOP %d，实跑 %d err / %d warn"
                 % (m.get("n_nodes", 0), m.get("n_edges", 0), m.get("n_key", 0),
-                   m.get("n_sop", 0), m.get("n_loop", 0), len(e), len(w)),
+                   m.get("n_sop", 0), m.get("n_loop", 0), len(e), len(w)) + vnote,
     })
     return errors, warnings, rows
 

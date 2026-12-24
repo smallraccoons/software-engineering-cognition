@@ -1,0 +1,549 @@
+{
+ "generated_at": "2026-12-24T10:40:32+08:00",
+ "patterns": [
+  {
+   "id": "lifecycle-v1",
+   "desc": "register→review→use→pin/promote→retire→conformance；未登记ERROR、到期WARN、自动默认+可恢复",
+   "consumer_script": "carrier_lifecycle.py",
+   "consumer_exists": true,
+   "consumer_check": "--selftest",
+   "consumer_script_resolved": "scripts\\carrier_lifecycle.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "night-watchman",
+   "desc": "人不逐步审批；可查看/改判/恢复；不可逆阈值/删除仍veto",
+   "consumer_script": "veto.py",
+   "consumer_exists": true,
+   "consumer_check": "--list",
+   "consumer_script_resolved": "scripts\\veto.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "guardrail-as-code",
+   "desc": "gate读取carrier状态并产出RL/CL/PG行；陈旧=ERROR",
+   "consumer_script": "cognition_gate.py",
+   "consumer_exists": true,
+   "consumer_check": "gate",
+   "consumer_script_resolved": "scripts\\cognition_gate.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "fitness-functions",
+   "desc": "登记率/复审到期/use证据/案例/跨轮复用/吸收深度",
+   "consumer_script": "pattern_governance.py",
+   "consumer_exists": true,
+   "consumer_check": "--check",
+   "consumer_script_resolved": "scripts\\pattern_governance.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "review-cadence-v1",
+   "desc": "到期错峰R407-R409 + auto-review窗口(当期+下一轮) + refresh action自动触发；auto:class-rule keep可守夜人改判",
+   "consumer_script": "pattern_governance.py",
+   "consumer_exists": true,
+   "consumer_check": "--check",
+   "consumer_script_resolved": "scripts\\pattern_governance.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "remediation-registry-v1",
+   "desc": "warning→类规则→自动动作→复验→manual不静默丢；禁止删警告/调阈值/假keep",
+   "consumer_script": "remediation_registry.py",
+   "consumer_exists": true,
+   "consumer_check": "--run",
+   "consumer_script_resolved": "scripts\\remediation_registry.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "negative-evidence-law-v1",
+   "desc": "否定性断言须证据面枚举：单探针失败≠全称否定；≥2独立探针面+逐面evidence+真目标阳性探针+凭证掩码；承载=CPF probe面（R410，复发史R200/R249/R250/R268→R369→R410）",
+   "consumer_script": "cognitive_preflight.py",
+   "consumer_exists": true,
+   "consumer_check": "--check",
+   "consumer_script_resolved": "scripts\\cognitive_preflight.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "skeleton-reconciliation-v1",
+   "desc": "骨架对账律（元骨架 M-278/M-279）：改动须锚定既定骨架并受其真对账；只声明而不被对账环（gate/selftest）消费＝死骨架＝等于无骨架；自指适用于认知插件自身修正（锚定本质契约 E1–E5）；消费载体＝essence_contract --audit＋cognitive_preflight（声明→真对账→判别力回测）",
+   "consumer_script": "essence_contract.py",
+   "consumer_exists": true,
+   "consumer_check": "--audit",
+   "consumer_script_resolved": "scripts\\essence_contract.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "reconciliation-triangle-v1",
+   "desc": "对账三角（元骨架模式层）：跨域同构的『期望声明→实际比较→偏差纠正』；偏差腿纪律（R448）：偏差量须保留认知地位，代理量（如两计数器之差）不得升格为直接量（如欠账数），真值不可测时诚实报代理及其界（上/下界）不谎称；同构实例＝控制论 say_do/规格漂移/DbC 前后置条件/PDCA 之 Check/outline-first/脚手架泄漏；识别法＝同构映射；消费载体＝say_do_alignment.py",
+   "consumer_script": "say_do_alignment.py",
+   "consumer_exists": true,
+   "consumer_check": "--check",
+   "consumer_script_resolved": "scripts\\say_do_alignment.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "borrow-bone-paradigm-v1",
+   "desc": "借骨不借结论（元骨架范式层）：直接给结论＝无骨架＝漂移风险；给骨架＝对账环可消费；世界知识以骨架形态而非结论形态注入对账环；消费载体＝absorption_audit/deep_absorption 吸收流水线",
+   "consumer_script": "absorption_audit.py",
+   "consumer_exists": true,
+   "consumer_check": "--check",
+   "consumer_script_resolved": "scripts\\absorption_audit.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "round-alignment-v1",
+   "desc": "轮次对账（元机制·R445）：工作轮（提交标签）×台账登记轮（alloc_round）对账三角实例——期望声明＝工作轮 git 客观读取，实际比较＝台账轮 ledger_paths 真值，偏差＝缺口>0 报登记滞后 WARN。R448 判据消解（类别错误纠正）：工作轮与台账轮是两种独立的计数器、台账登记是工作的真子集（非每轮都产登记级认知），缺口是欠账上界（覆盖缺口）而非欠账本身；真欠账＝已产未登记认知，需逐轮认知信号方能测（现无信号）——判据诚实报滞后、不把滞后数谎称欠账数。只测量不改台账（append-only＋链锚），补登走 ledger_append 正门。reconciliation-triangle-v1 在轮次治理域的实例",
+   "consumer_script": "round_alignment.py",
+   "consumer_exists": true,
+   "consumer_check": "--check",
+   "consumer_script_resolved": "scripts\\round_alignment.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "contradiction-dissolution-sop-v1",
+   "desc": "矛盾消融五步法（元机制·R449·reconciliation-triangle-v1 上一层级）：消解对账类别错误的可复用过程——①第一性诊断（类别识别：直接量/代理量/不可测）②类别错误定位（代理升格为直接量＝根因）③非实例修复（改判据逻辑本身·重框偏差为代理＋诚实界）④判别案锚定（selftest 负例·无判别力＝未修）⑤声明同步＋诚实回流（骨架对账律）。元机制四律：判据不得将代理量升格为直接量·修复须非实例·修复须有判别力·fail-closed。偏差腿纪律四升格族：(a)检测缺口→证据不存在 (b)结构失配→意图指控 (c)测量失败→声明违规 (d)同源双呈现。推广印证：六脚本审计（say_do 有错→修；semantic/budget/growth 净→非过度应用）。三角是结构·五步法是过程。消费载体＝say_do_alignment.py --selftest（判别案实例化·防死骨架）",
+   "consumer_script": "say_do_alignment.py",
+   "consumer_exists": true,
+   "consumer_check": "--selftest",
+   "consumer_script_resolved": "scripts\\say_do_alignment.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  },
+  {
+   "id": "growth-topology-sop-v1",
+   "desc": "实践认知生长拓扑 SOP（元机制·R450·两指令统一收束·references/120）：实践→抽象非固定流水线而是生长拓扑——认知作为节点生长（时间·轮次/会话 × 空间·层/族），由六类关系量纲（ORDER/DEPEND/RECONCILE/CONTAIN/EQUIV/FEEDBACK）连接；五套层模型（skill L1-L5／M8 L0-L3／抽象格四级／CG 五层／L0–L16 主脊）皆是同一拓扑的粒度投影，新模型须附投影映射（防第六套竞争真值源＝熵增）；按生长补齐时空拓扑关系（格重建纪律·饥饿触发指缺·不伪造边凑全）；协同生长拓扑＝联邦式多层网络（四类有限接口承诺/检验/异常/前馈·三段式只读并行→写隔离→门禁复验·交骨架不交结论·可靠性靠控制机制非互盯）；第一性非实例修复＝单一真值源＋投影映射＋补齐机制＋协同维度。消费载体＝abstraction_lattice --check（拓扑体检·陈旧/量纲缺口/孤岛）＋skeleton_reconciliation（协同维度对账）",
+   "consumer_script": "abstraction_lattice.py",
+   "consumer_exists": true,
+   "consumer_check": "--check",
+   "consumer_script_resolved": "scripts\\abstraction_lattice.py",
+   "consumer_literal_root_exists": false,
+   "consumer_compiles": true,
+   "version": "v1"
+  }
+ ],
+ "essence": [
+  {
+   "id": "E1",
+   "name": "Progressive disclosure",
+   "definition": "至少两层：有界摘要 + 可追溯细节；摘要有长度上限，细节可定位。",
+   "criterion": "check_references_budget / SINK 分卷 / SKILL.md 载荷下沉指针"
+  },
+  {
+   "id": "E2",
+   "name": "Practice loop",
+   "definition": "每次实践同时产出认知与下一轮指引（practice→problem→cognition→verify→apply 五层）；无裸露实践、无孤儿认知。",
+   "criterion": "harvest.py（实践→认知）/ motif_mine.py（复现→母规则）/ growth-ledger 下一轮指引 / check_motif_carrier"
+  },
+  {
+   "id": "E3",
+   "name": "Cognition governance",
+   "definition": "认知有编号、有状态（candidate/formal）、有适用边界；合并/消解/剪枝/归档（归档是移动不是删除）。",
+   "criterion": "cogledger.py 分表 / registry.py / rotate_archive.py / .rules.json 状态 / check_retirement_edges"
+  },
+  {
+   "id": "E4",
+   "name": "Honest verification",
+   "definition": "claim→actuality→root-cause 三步带可复算证据；未验证项进 backlog、每轮先查；历史认知递归复验。",
+   "criterion": "references/32-已知缺口.md / rulings.py --pending / check_neg_forms（源哈希新鲜）/ M-05 复述回权威源"
+  },
+  {
+   "id": "E5",
+   "name": "Self-awareness instrument",
+   "definition": "有自我评估分级；元方法本身可被审视与修改，修改须留痕。",
+   "criterion": "self_awareness.py（S0–S3 三层对账：触发/送达/消费）/ AΩ 自我守护律 / layer_ops 留痕"
+  }
+ ],
+ "real_criterion_links": [
+  {
+   "essence_id": "E1",
+   "criterion": "check_references_budget / SINK 分卷 / SKILL.md 载荷下沉指针",
+   "resolved_crit_ids": [
+    "check_references_budget"
+   ]
+  },
+  {
+   "essence_id": "E2",
+   "criterion": "harvest.py（实践→认知）/ motif_mine.py（复现→母规则）/ growth-ledger 下一轮指引 / check_motif_carrier",
+   "resolved_crit_ids": [
+    "check_motif_carrier"
+   ]
+  },
+  {
+   "essence_id": "E3",
+   "criterion": "cogledger.py 分表 / registry.py / rotate_archive.py / .rules.json 状态 / check_retirement_edges",
+   "resolved_crit_ids": [
+    "check_retirement_edges"
+   ]
+  },
+  {
+   "essence_id": "E4",
+   "criterion": "references/32-已知缺口.md / rulings.py --pending / check_neg_forms（源哈希新鲜）/ M-05 复述回权威源",
+   "resolved_crit_ids": []
+  },
+  {
+   "essence_id": "E5",
+   "criterion": "self_awareness.py（S0–S3 三层对账：触发/送达/消费）/ AΩ 自我守护律 / layer_ops 留痕",
+   "resolved_crit_ids": []
+  }
+ ],
+ "cognitive_feedback": {
+  "reverse_actions": [
+   {
+    "path": "references/36-容量轮转SOP.md",
+    "anchor": "复验",
+    "change": "SOP 步骤补 ORDER 关系量纲：每步带轮号锚，跨步先后可复算",
+    "exists": true,
+    "anchor_ok": true
+   },
+   {
+    "path": "references/52-方法论loop与写作逻辑链.md",
+    "anchor": "回流",
+    "change": "四段 loop 的 ORDER 前向边与 FEEDBACK 回边分列，不再统称 loop",
+    "exists": true,
+    "anchor_ok": true
+   },
+   {
+    "path": "scripts/cognition_graph.py",
+    "anchor": "SAME_ROUND",
+    "change": "保留本模块不造 H-* 轮号的边界；ORDER 由 ledger 轮次锚在抽象层派生",
+    "exists": true,
+    "anchor_ok": true
+   }
+  ],
+  "cog_refs": [
+   {
+    "src": "COG:H-0223",
+    "dst": "CRIT:check_promoted_principles",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0312",
+    "dst": "CRIT:check_promoted_principles",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0295",
+    "dst": "CRIT:check_growth_escalation",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0650",
+    "dst": "CRIT:check_growth_escalation",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0456",
+    "dst": "CRIT:check_signal_consumption",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0682",
+    "dst": "CRIT:check_signal_consumption",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0223",
+    "dst": "CRIT:check_role_guard",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0312",
+    "dst": "CRIT:check_role_guard",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0054",
+    "dst": "CRIT:check_gap_injection_hard",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0085",
+    "dst": "CRIT:check_legacy_coverage",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0188",
+    "dst": "CRIT:check_legacy_coverage",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0101",
+    "dst": "CRIT:check_mu_nu",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0140",
+    "dst": "CRIT:check_scope",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0376",
+    "dst": "CRIT:check_scope",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0456",
+    "dst": "CRIT:check_scope",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0129",
+    "dst": "CRIT:check_specimens",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0456",
+    "dst": "CRIT:cogledger.py#check_consumption",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0682",
+    "dst": "CRIT:cogledger.py#check_consumption",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0225",
+    "dst": "CRIT:ledger_append.py#check_numbers",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0415",
+    "dst": "CRIT:ledger_append.py#check_numbers",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0386",
+    "dst": "CRIT:check_generated_block",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0425",
+    "dst": "CRIT:check_generated_block",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0191",
+    "dst": "CRIT:check_mechanism_map",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0400",
+    "dst": "CRIT:check_judge_quantum",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0480",
+    "dst": "CRIT:check_trigger_receipt",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0682",
+    "dst": "CRIT:check_trigger_receipt",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0165",
+    "dst": "CRIT:check_landing_link",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0482",
+    "dst": "CRIT:check_landing_link",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0483",
+    "dst": "CRIT:check_cell_gap_queue",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0481",
+    "dst": "CRIT:check_reduce_audit",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0131",
+    "dst": "CRIT:check_naming_lint",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0177",
+    "dst": "CRIT:check_write_points",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0177",
+    "dst": "CRIT:check_family_members",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0177",
+    "dst": "CRIT:check_landing_forms",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0177",
+    "dst": "CRIT:check_origin",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0386",
+    "dst": "CRIT:check_origin",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0425",
+    "dst": "CRIT:check_origin",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0477",
+    "dst": "CRIT:check_mech_attribution",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0218",
+    "dst": "CRIT:check_scope_split",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0236",
+    "dst": "CRIT:check_scope_split",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0261",
+    "dst": "CRIT:check_scope_split",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0263",
+    "dst": "CRIT:check_scope_split",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0304",
+    "dst": "CRIT:check_scope_split",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0402",
+    "dst": "CRIT:check_scope_split",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0496",
+    "dst": "CRIT:target_audit.py#check_target_selfproof",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0521",
+    "dst": "CRIT:check_mcp_dispatch",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0496",
+    "dst": "CRIT:check_verdict",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0477",
+    "dst": "CRIT:check_rulings",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0295",
+    "dst": "CRIT:check_budget_action",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0650",
+    "dst": "CRIT:check_budget_action",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0218",
+    "dst": "CRIT:check_motif_carrier",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0236",
+    "dst": "CRIT:check_motif_carrier",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0261",
+    "dst": "CRIT:check_motif_carrier",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0263",
+    "dst": "CRIT:check_motif_carrier",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0304",
+    "dst": "CRIT:check_motif_carrier",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0349",
+    "dst": "CRIT:check_motif_carrier",
+    "relation": "DEPEND"
+   },
+   {
+    "src": "COG:H-0674",
+    "dst": "CRIT:check_host_capability",
+    "relation": "DEPEND"
+   }
+  ],
+  "_verification": {
+   "cog_node_refs_in_reflow": 37,
+   "cog_node_refs_verified_in_cognition_graph": 37,
+   "cog_edges_touching": 57,
+   "cog_edges_verified": 57,
+   "cognition_graph_node_count": 43
+  }
+ },
+ "ascent_gap_note": "无机器可读的「母规则/模式→族（FAMILY:MM-xx）射程」正式治理映射源。勘察覆盖：archive 下全部 740 个 JSON（含点文件）中 MOTHER_RULE 仅出现 3 处——.abstraction-lattice.json 的 protocol.levels 层声明、.active-cognition-loop.json 的 protocol.mining_levels、.cognitive-bootstrap.json 的 N-304 台账文字——均非映射；.mechanism-map.json/.dimension-map.json/.motifs.json 亦无此映射。最接近的真实链接：.law-semantic-map.json 的 signatures[].aliases[].via='mechanism:MM-xx'，13 条 R-RULE 母规则挂到 MM 机制，13 个 MM id 全部在 mechanism-map 与格 FAMILY:MM-xx 节点中验证存在；但这是语义签名亲缘证据，不是射程声明，且本格 MOTHER_RULE 顶层节点仍为 0。上升覆盖只能测量＋缺口登记，不伪造边。",
+ "lattice_snapshot": {
+  "metrics": {
+   "n_nodes": 882,
+   "n_edges": 1999,
+   "n_key": 184,
+   "n_sop": 118,
+   "n_loop": 1
+  },
+  "level_counts": {
+   "INSTANCE": 75,
+   "MECHANISM": 653,
+   "FAMILY": 154,
+   "MOTHER_RULE": 0
+  }
+ },
+ "notes": "①consumer 脚本路径口径：manifest 的 consumer.script 是裸文件名，字面 os.path.exists 相对仓库根 13 条全为 False；但仓库自身约定（scripts/skeleton_reconciliation.py _script_resolves，L136-142）按 scripts/<script> 解析，该口径下 13/13 存在且全部语法可编译（consumer_compiles=true）。consumer_exists 按真实存在性（scripts/ 口径）记 true，另附 consumer_script_resolved/consumer_literal_root_exists/consumer_compiles 三个字段如实披露。②essence 判据 token 解析按任务规定口径（按 / 与空格切分后精确匹配 criteria-index 键，或 CRIT:+token）：E1→check_references_budget、E2→check_motif_carrier、E3→check_retirement_edges 真实可解析；E4/E5 按字面口径解析为空——但诚实观察：E4 的 criterion 原文含逐字串 'check_neg_forms'（因紧跟全角括注「（源哈希新鲜）」未被切出独立 token，而 check_neg_forms 确实是 criteria-index 真实键）；E5 引用 self_awareness.py，criteria-index 存在对应键 check_self_awareness（token 'self_awareness.py（S0–S3' 字面不匹配）。这两条是切分口径造成的假阴性，非链接不存在；未擅自计入 resolved_crit_ids。③MM 命名空间撞名警告：.motifs.json 的 MM-01..MM-05 是母题簇编号（如 MM-04「存在性主张无阈值可调」），与 mechanism-map/格的族编号（MM-01「家族上限」等）同名不同物，派生时不得混用；.motifs.json 中仅 MM-04 的成员 H-0434 落位 'rule:R-RULE-02'，其余成员落位 pending-rule 或 null。④reflow 认知级反馈实测：COG: 前缀节点 37 个，其 H-* id 全部（37/37）在 cognition-graph 43 节点中验证存在；触及 COG: 的边 57 条，关系全部为 DEPEND，且 57/57 至少一端 COG id 在 cognition-graph 中真实存在——这是「抽象回流到产生它的认知」的真实候选面。reflow 另有 CRIT: 节点 74 个（判据面，本任务未要求展开）。⑤reverse_actions 3 条全部 exists=true 且 anchor_ok=true（引用文件与锚点均真实在场）。⑥格四级模型 protocol.levels 声明 INSTANCE/MECHANISM/FAMILY/MOTHER_RULE 四层，实测节点仅三级有值：INSTANCE=75、MECHANISM=653、FAMILY=154、MOTHER_RULE=0（与任务背景所述根因一致：ACL 项全 EXECUTE 无 DECISION）。⑦R-RULE 母规则载体另见 .law-cultivation-map.json（R-RULE→criteria-index impl 映射，无 MM 链接）；motif_mine.py 提供母题升母规则机制（--rid R-RULE-NN），为上升边的产生器，但当前格内无 MOTHER_RULE 节点承接。"
+}
