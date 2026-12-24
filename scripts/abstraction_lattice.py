@@ -262,6 +262,108 @@ def _r454_round_order_edges(nodes, seen, edges):
             n += 1
     return n
 
+def _r455_provenance_edges(idx, nodes, seen, edges):
+    """R455 联动·溯源边：判据 derived_by/origin 轮号 → ROUND 节点（真实出处·ORDER 时序）。
+    构建时验证 ROUND 节点存在才落；无则不落（假设被证伪·诚实）。"""
+    n = 0
+    for cid, c in (idx.get("criteria") or {}).items():
+        if not isinstance(c, dict):
+            continue
+        src_ref = c.get("derived_by")
+        if isinstance(src_ref, dict):
+            src_ref = src_ref.get("by") or src_ref.get("round")
+        m = re.search(r"R(\d+)", str(src_ref or ""))
+        if not m:
+            org = c.get("origin")
+            if isinstance(org, dict):
+                m = re.search(r"R(\d+)", str(org.get("at") or org.get("round") or ""))
+        if not m:
+            continue
+        rid = "ROUND:R" + m.group(1)
+        dst = "CRIT:" + str(cid)
+        if rid in nodes and dst in nodes and (rid, dst, "ORDER") not in seen:
+            seen.add((rid, dst, "ORDER"))
+            edges.append({"src": rid, "dst": dst, "relation": "ORDER",
+                          "evidence": {"derived_by": str(src_ref)},
+                          "granularity_bridge": "轮次→判据：derived_by 真实出处时序"})
+            n += 1
+    return n
+
+
+def _r455_guidance(nodes, edges):
+    """R455 自顶向下指导：母规则经 CONTAIN 下降指导的覆盖率＋最大深度。
+    联动≠指导——母规则须真正向下指导（有下降）才算指导；测的好须可判别。"""
+    cadj = defaultdict(set)
+    for e in edges:
+        if e.get("relation") == "CONTAIN":
+            cadj[e["src"]].add(e["dst"])
+    mothers = [i for i in nodes if nodes[i]["level"] == "MOTHER_RULE"]
+    guided = 0
+    max_depth = 0
+    for m in mothers:
+        seen_m = {m}
+        stack = [(m, 0)]
+        d = 0
+        while stack:
+            x, dd = stack.pop()
+            d = max(d, dd)
+            for y in cadj.get(x, ()):
+                if y not in seen_m:
+                    seen_m.add(y)
+                    stack.append((y, dd + 1))
+        if len(seen_m) > 1:
+            guided += 1
+        max_depth = max(max_depth, d)
+    cov = round(guided / len(mothers), 3) if mothers else None
+    return cov, max_depth
+
+
+def _r455_hypotheses(cm, mm, idx, nodes, edges):
+    """R455 假设验证登记：联动候选＝假设（源→目标）；构建时验证＝实验；
+    confirmed＝边实落（假设成立）；falsified＝目标不存在（假设被证伪·不伪造）。"""
+    eset = {(e["src"], e["dst"], e["relation"]) for e in edges}
+    tested = confirmed = falsified = 0
+    for p in (cm.get("patterns") or []):
+        pid = str(p.get("id") or "")
+        msrc = "META:pattern:" + pid
+        if not pid or msrc not in nodes:
+            continue
+        script = str((p.get("consumer") or {}).get("script") or "")
+        base = script[:-3] if script.endswith(".py") else script
+        tested += 1
+        if base and (msrc, "CRIT:check_" + base, "CONTAIN") in eset:
+            confirmed += 1
+        else:
+            falsified += 1
+    for e in (mm.get("entries") or []):
+        fid = e.get("id")
+        cell = e.get("cell") or []
+        if not fid or len(cell) < 2:
+            continue
+        msrc = "FAMILY:" + str(fid)
+        if msrc not in nodes:
+            continue
+        tested += 1
+        cn = "CELL:" + "/".join(str(x) for x in cell[:2])
+        if (msrc, cn, "CONTAIN") in eset:
+            confirmed += 1
+        else:
+            falsified += 1
+    for cid, c in (idx.get("criteria") or {}).items():
+        if not isinstance(c, dict):
+            continue
+        src_ref = c.get("derived_by")
+        m = re.search(r"R(\d+)", str(src_ref or "")) if src_ref else None
+        if not m:
+            continue
+        tested += 1
+        rid = "ROUND:R" + m.group(1)
+        if (rid, "CRIT:" + str(cid), "ORDER") in eset:
+            confirmed += 1
+        else:
+            falsified += 1
+    return {"tested": tested, "confirmed": confirmed, "falsified": falsified}
+
 def build(root=None):
     """从既有权威派生件构建抽象格；所有节点/边可复算，不手填。"""
     g = _load(GRAPH_REL, {}) or {}
@@ -542,6 +644,7 @@ def build(root=None):
     _r454_pattern_crit_edges(cm, nodes, seen, edges)
     _r454_family_cell_edges(mm, nodes, seen, edges)
     _r454_round_order_edges(nodes, seen, edges)
+    _r455_provenance_edges(idx, nodes, seen, edges)
     # 拓扑主次量纲：度数、割点、介数（不把 support 计数当主次）
     adj = defaultdict(set)
     for e in edges:
@@ -710,6 +813,8 @@ def build(root=None):
             _h_nodes.add(e["dst"])
     horizontal_penetration = round(len(_h_nodes) / len(nodes), 3) if nodes else None
     penetration = round(len(_reach & _h_nodes) / len(nodes), 3) if nodes else None
+    _g_cov, _g_depth = _r455_guidance(nodes, edges)
+    _hyp = _r455_hypotheses(cm, mm, idx, nodes, edges)
     hunger = {
         "concrete_per_abstract": round(inst / max(1, abstract), 2),
         "abstract_starvation": inst > 3 * max(1, abstract),
@@ -725,6 +830,9 @@ def build(root=None):
         "mother_rule_count": len(mother_ids),
         "apex_survival": bool(mother_ids),
         "ascent_coverage": ascent_cov,
+        "guidance_coverage": _g_cov,
+        "guidance_depth": _g_depth,
+        "hypotheses": _hyp,
         "cognitive_feedback": {
             "cog_linked_edges": cog_linked,
             "reverse_actions": len(ra_real),
@@ -865,6 +973,9 @@ def validate(plan):
     # 全用 .get 守卫——hunger 缺纵轴读数（合成正例/分发包）时整体跳过，不误报。
     if h.get("mother_rule_count") == 0:
         warnings.append("纵轴饥饿：MOTHER_RULE 顶层 0 节点（生长路径在 FAMILY 断；查母规则源接入 carrier-manifest/essence）")
+    _gc = h.get("guidance_coverage")
+    if h.get("mother_rule_count", 0) > 0 and _gc is not None and _gc < 0.5:
+        warnings.append("自顶向下指导缺口：母规则联动但指导覆盖 <0.5（联动≠指导·测得好须母规则真正向下指导）")
     _ac = h.get("ascent_coverage")
     if h.get("mother_rule_count", 0) > 0 and _ac == 0:
         warnings.append("纵轴饥饿：上升覆盖 0（顶层节点全悬空；登记治理映射缺口，勿伪造边）")
@@ -1010,6 +1121,25 @@ def selftest():
     _r454_round_order_edges(nodes_r, seen_r, edges_r)
     rep(len(edges_r) == 1 and edges_r[0]["src"] == "ROUND:R1" and edges_r[0]["dst"] == "ROUND:R2",
         "H3 正案：连续轮号落 ORDER；负案：号断（R2→R4）不落")
+    # R455 联动溯源＋自顶向下指导＋假设验证判别案（合成·不触真实工件）。
+    seen_p, edges_p = set(), []
+    idx_p = {"criteria": {"check_x": {"derived_by": "R5"}, "check_y": {"derived_by": "R9"}}}
+    nodes_p = {"ROUND:R5": {}, "CRIT:check_x": {}, "CRIT:check_y": {}}
+    _r455_provenance_edges(idx_p, nodes_p, seen_p, edges_p)
+    rep(len(edges_p) == 1 and edges_p[0]["src"] == "ROUND:R5" and edges_p[0]["dst"] == "CRIT:check_x",
+        "溯源正案：derived_by 轮号有 ROUND 节点→落 ORDER；负案：无 ROUND 节点不落")
+    nodes_g = {"M1": {"level": "MOTHER_RULE"}, "M2": {"level": "MOTHER_RULE"},
+               "C1": {"level": "MECHANISM"}}
+    edges_g = [{"src": "M1", "dst": "C1", "relation": "CONTAIN"}]
+    cov_g, dep_g = _r455_guidance(nodes_g, edges_g)
+    rep(cov_g == 0.5 and dep_g == 1, "指导正案：M1 有下降 M2 无→coverage 0.5·depth 1（联动≠指导可判别）")
+    cm_h = {"patterns": [{"id": "p1", "consumer": {"script": "foo.py"}}]}
+    mm_h = {"entries": []}
+    idx_h = {"criteria": {}}
+    nodes_h2 = {"META:pattern:p1": {}, "CRIT:check_foo": {}}
+    edges_h2 = [{"src": "META:pattern:p1", "dst": "CRIT:check_foo", "relation": "CONTAIN"}]
+    hyp = _r455_hypotheses(cm_h, mm_h, idx_h, nodes_h2, edges_h2)
+    rep(hyp == {"tested": 1, "confirmed": 1, "falsified": 0}, "假设验证正案：consumer 映射实落→confirmed（负案见 R454 V1 负案）")
     return ok, rows
 
 
