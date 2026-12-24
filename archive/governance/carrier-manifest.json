@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "R446",
+ "version": "R448",
  "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。R443 元骨架 SOP 化：机制/模式/范式三层（骨架对账律/对账三角/借骨不借结论）入护照为版本化模式，各绑定真实消费载体（见各 desc），防死骨架。",
  "patterns": [
   {
@@ -53,7 +53,7 @@
   },
   {
    "id": "reconciliation-triangle-v1",
-   "desc": "对账三角（元骨架模式层）：跨域同构的『期望声明→实际比较→偏差纠正』；同构实例＝控制论 say_do/规格漂移/DbC 前后置条件/PDCA 之 Check/outline-first/脚手架泄漏；识别法＝同构映射；消费载体＝say_do_alignment.py",
+   "desc": "对账三角（元骨架模式层）：跨域同构的『期望声明→实际比较→偏差纠正』；偏差腿纪律（R448）：偏差量须保留认知地位，代理量（如两计数器之差）不得升格为直接量（如欠账数），真值不可测时诚实报代理及其界（上/下界）不谎称；同构实例＝控制论 say_do/规格漂移/DbC 前后置条件/PDCA 之 Check/outline-first/脚手架泄漏；识别法＝同构映射；消费载体＝say_do_alignment.py",
    "version": "v1",
    "consumer": {"script": "say_do_alignment.py", "check": "--check"}
   },
@@ -65,7 +65,7 @@
   },
   {
    "id": "round-alignment-v1",
-   "desc": "轮次对账（元机制·R445）：工作轮（提交标签）×台账登记轮（alloc_round）对账三角实例——期望声明＝工作轮 git 客观读取，实际比较＝台账轮 ledger_paths 真值，偏差＝缺口>0 报回流欠账 WARN；只测量不改台账（append-only＋链锚），补登走 ledger_append 正门。reconciliation-triangle-v1 在轮次治理域的实例（R446 SOP 推广入护照）",
+   "desc": "轮次对账（元机制·R445）：工作轮（提交标签）×台账登记轮（alloc_round）对账三角实例——期望声明＝工作轮 git 客观读取，实际比较＝台账轮 ledger_paths 真值，偏差＝缺口>0 报登记滞后 WARN。R448 判据消解（类别错误纠正）：工作轮与台账轮是两种独立的计数器、台账登记是工作的真子集（非每轮都产登记级认知），缺口是欠账上界（覆盖缺口）而非欠账本身；真欠账＝已产未登记认知，需逐轮认知信号方能测（现无信号）——判据诚实报滞后、不把滞后数谎称欠账数。只测量不改台账（append-only＋链锚），补登走 ledger_append 正门。reconciliation-triangle-v1 在轮次治理域的实例",
    "version": "v1",
    "consumer": {"script": "round_alignment.py", "check": "--check"}
   }

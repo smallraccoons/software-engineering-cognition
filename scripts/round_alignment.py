@@ -10,7 +10,14 @@
 对账三角（循 skeleton_reconciliation 范式）：
   期望声明＝工作轮：最新一条带 R 标签的提交之轮号（git log 客观读取，非自报）
   实际比较＝台账登记轮：ledger_paths.latest_titles['L']（台账真值，经 _lp.resolve 定位）
-  偏差纠正＝缺口＝工作轮−台账轮；缺口>0 即回流欠账，WARN 报出并指向回流正门
+  偏差纠正＝缺口＝工作轮−台账轮＝登记滞后（覆盖缺口）；缺口>0 报登记滞后 WARN 并指向回流正门
+
+R448 判据消解（类别错误纠正——计数差≠欠账数）：
+  工作轮（git 计数器，每工作增量＋1）与台账轮（alloc_round 计数器，仅认知登记时＋1）
+  是两种粒度的独立计数器，台账登记是工作的真子集——并非每轮工作都产登记级认知。
+  故缺口只是欠账的上界（覆盖缺口），非欠账本身；真欠账＝已产未登记的认知，需逐轮
+  认知信号方能测（现无信号）。判据诚实报滞后，不把滞后数谎称欠账数，避免误指回流
+  射程（代理量≠直接测量量，偏差纠正腿须保留代理的认知地位）。
 
 诚实边界（fail-closed，不假装对齐）：
   · 本判据只测量＋报出分叉，绝不改台账——growth-ledger 是 append-only＋链锚完整性
@@ -52,15 +59,22 @@ def parse_work_round(subjects):
 def reconcile(work, ledger):
     """对账裁定（纯函数）。返回 (status, gap, note)。
 
-    status ∈ {aligned, debt, undetermined}：
-      undetermined＝任一侧不可读（None）；debt＝工作轮>台账轮（回流欠账）；
+    status ∈ {aligned, lag, undetermined}：
+      undetermined＝任一侧不可读（None）；
+      lag＝工作轮>台账轮（登记滞后/覆盖缺口＝欠账上界）；
       aligned＝缺口≤0（台账不落后，登记先行属正常）。
+
+    R448 判据消解：旧版把缺口>0 判为 debt（回流欠账），将两条独立计数器之差当作
+    欠账数。但工作轮（git 计数器）与台账轮（alloc_round 计数器）粒度不同，台账登记
+    是工作的真子集——并非每轮工作都产登记级认知。故缺口只是欠账上界，非欠账本身；
+    真欠账＝已产未登记的认知，需逐轮认知信号方能测（现无信号）。裁定诚实报 lag，
+    不谎称欠账（类别错误消解）。
     """
     if work is None or ledger is None:
         return "undetermined", None, "工作轮=%r 台账轮=%r 任一不可读" % (work, ledger)
     gap = work - ledger
     if gap > 0:
-        return "debt", gap, "工作轮 R%d 领先台账登记轮 R%d：%d 轮未经 alloc_round 取号登记（回流欠账）" % (work, ledger, gap)
+        return "lag", gap, "登记滞后：工作轮 R%d，台账登记轮 R%d，滞后 %d 轮（覆盖缺口＝欠账上界；真欠账＝已产未登记认知，需逐轮认知信号方能测，此处诚实报滞差不谎称欠账数）" % (work, ledger, gap)
     return "aligned", gap, "工作轮 R%d，台账登记轮 R%d：缺口 %d（台账不落后）" % (work, ledger, gap)
 
 
@@ -102,7 +116,7 @@ def ledger_round(root):
 
 
 def check(root):
-    """轮次对账体检。返回 (errors, warnings, rows)。缺口>0 → WARN（回流欠账）。"""
+    """轮次对账体检。返回 (errors, warnings, rows)。缺口>0 → WARN（登记滞后·欠账上界）。"""
     errors, warnings, rows = [], [], []
     w, w_src = work_round_from_git(root)
     l, l_src = ledger_round(root)
@@ -113,12 +127,12 @@ def check(root):
                      "guard": "WARN（工作轮/台账轮任一不可读，不假装对齐）",
                      "note": "工作轮 %s｜台账轮 %s" % (w, l)})
         return errors, warnings, rows
-    if status == "debt":
-        warnings.append("轮次分叉（回流欠账）：工作轮 R%d（提交标签），台账认知登记仅至 R%d，%d 轮未经 alloc_round 取号登记——补登走 ledger_append 正门（append-only，勿就地改写）"
+    if status == "lag":
+        warnings.append("轮次分叉（登记滞后·欠账上界）：工作轮 R%d（提交标签），台账认知登记仅至 R%d，滞后 %d 轮——滞后是覆盖缺口（欠账上界）非必为欠账；真欠账＝已产未登记认知；补登走 ledger_append 正门（append-only，勿就地改写）"
                         % (w, l, gap))
         rows.append({"item": "RA", "level": "体检位", "doc": "未通过",
-                     "guard": "WARN（工作轮>台账轮＝回流欠账分叉）",
-                     "note": "工作轮 R%d(%s)｜台账登记轮 R%d(%s)｜缺口 %d 轮" % (w, w_src, l, l_src, gap)})
+                     "guard": "WARN（工作轮>台账轮＝登记滞后方叉·欠账上界）",
+                     "note": "工作轮 R%d(%s)｜台账登记轮 R%d(%s)｜滞后 %d 轮" % (w, w_src, l, l_src, gap)})
     else:
         rows.append({"item": "RA", "level": "体检位", "doc": "通过",
                      "guard": "WARN（工作轮>台账轮＝回流欠账分叉）",
@@ -146,10 +160,14 @@ def selftest():
     if parse_work_round(["R443 元骨架 SOP 化：patterns 7→10，R410→R443"]) != 443:
         fails.append("案4 应取标题首个 R443，非正文 R410/max")
 
-    # 案5 对账裁定·欠账：工作轮>台账轮 → debt＋缺口
-    st, gap, _ = reconcile(444, 425)
-    if st != "debt" or gap != 19:
-        fails.append("案5 (444,425) 应 debt 缺口19，实得 %s/%r" % (st, gap))
+    # 案5 对账裁定·滞后：工作轮>台账轮 → lag＋缺口（R448：非 debt）
+    st, gap, note5 = reconcile(444, 425)
+    if st != "lag" or gap != 19:
+        fails.append("案5 (444,425) 应 lag 缺口19，实得 %s/%r" % (st, gap))
+    # 案5b 判据消解判别案（R448 核心）：lag 的 note 须含「上界」诚实框定——
+    # 若回退为谎称滞后数＝欠账数（类别错误）或丢失代理认知地位标注，本案抓住
+    if "上界" not in note5:
+        fails.append("案5b lag note 应含「欠账上界」诚实框定（代理≠直接测量）")
 
     # 案6 对账裁定·对齐：缺口≤0 → aligned（台账领先属正常）
     st2, gap2, _ = reconcile(425, 425)
