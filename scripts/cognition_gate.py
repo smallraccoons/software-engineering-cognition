@@ -3972,6 +3972,37 @@ def check_round_alignment(root):
     return errors, warnings, rows
 
 
+def check_carrier_kernel(root):
+    """R447 manifest 驱动载体内核体检位：审「载体护照描述符是否完备、对象源是否可解析」（元机制被门禁消费，防死机制）。
+
+    第一性：R395 元 SOP——好机制应成为载体默认继承的契约，而「manifest 驱动内核」
+    （一条通用检查读载体护照对每载体统一体检、而非每载体各写一行门禁）是真正的元机制
+    落地。carrier_kernel（R446）是其首个可复算实现——但建成不被门禁消费＝死机制（与
+    骨架对账律 M-278/M-279 同族）。本检位消费 carrier_kernel，对每载体审三面：描述符
+    完备（黄金路径四项＋治理字段）／对象源可解析（文件或 glob 命中≥1）／字段有效。
+    判别力退化（selftest 负例未抓出）判 ERROR，不得静默通过。本检位不审载体内容质量、
+    不裁定载体退场，只保证护照描述符完备、对象源可解析、可被他人消费。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import carrier_kernel as _ck
+        e, w, r = _ck.check(str(root))
+        ok_s, _rows_s = _ck.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("载体内核体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "CK", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("载体内核自证未通过（判别力退化：注入坏样本未被抓出）")
+    return errors, warnings, rows
+
+
 def check_active_cognition_loop(root):
     """R318 主动认知闭环体检位：审「执行层收据 + 执行回流 + 主动挖掘防重造」。
 
@@ -7600,6 +7631,10 @@ def main():
     errors.extend(_ra_err)
     warnings.extend(_ra_warn)
     rows.extend(_ra_rows)
+    _ck_err, _ck_warn, _ck_rows = check_carrier_kernel(root)
+    errors.extend(_ck_err)
+    warnings.extend(_ck_warn)
+    rows.extend(_ck_rows)
     _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root)
     errors.extend(_acl_err)
     warnings.extend(_acl_warn)
