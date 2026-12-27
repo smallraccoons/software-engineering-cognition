@@ -270,9 +270,11 @@ def check_redemption(root=None, entries=None, before_entries=None):
     """
     errors, warnings, matrix_rows, detail_rows = [], [], [], []
     if entries is None:
-        # SS 作用域＋fresh：harvest-queue 是 state（项目流水），先认 state 根；
-        # 不在再回落引擎内置副本；两者皆无按空队列论（「尚未生成」≠缺陷，
-        # 不以裸 Errno 崩溃——旧实现 or 回退只在 _P.get 返回 None 时生效）。
+        # SS 作用域＋fresh（R492 sim4 教训）：harvest-queue 是 state（项目流水），
+        # 只认 state 根；**缺省不得回落引擎内置副本**——那是作者的历史队列，
+        # 拷给新用户＝把作者的 71 条处置当他的数据判（sim4 实测 71 假红）。
+        # state 缺＝「尚未生成」≠缺陷：按空队列计并记 fresh 观察项；
+        # ENG 回落仅在 _P 未配置（旧形态）时生效。
         qp = None
         if _P:
             try:
@@ -281,14 +283,15 @@ def check_redemption(root=None, entries=None, before_entries=None):
                     qp = Path(cand)
             except Exception:
                 qp = None
-        if qp is None:
+            if qp is None:
+                entries = []
+                warnings.append("兑现完整性：harvest-queue 尚未生成（按空队列计；"
+                                "fresh 观察项，写首条即消失）")
+                qp = None
+        if qp is None and not _P:
             cand = ENG / "references" / "harvest-queue.json"
             qp = cand if cand.exists() else None
-        if qp is None:
-            entries = []
-            warnings.append("兑现完整性：harvest-queue 尚未生成（按空队列计；"
-                            "fresh 观察项，写首条即消失）")
-        else:
+        if qp is not None:
             entries = json.loads(Path(qp).read_text(encoding="utf-8")).get("entries", [])
     before = {}
     if before_entries:

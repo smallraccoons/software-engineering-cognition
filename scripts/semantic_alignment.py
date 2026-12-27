@@ -58,6 +58,16 @@ FALSIFIER_REL = "archive/.law-falsifier-map.json"
 LAW_MAP_REL = "archive/.law-cultivation-map.json"
 MM_REL = "archive/.mechanism-map.json"
 QUEUE_REL = "references/harvest-queue.json"
+
+
+def _queue_entries(root=None):
+    """harvest-queue 读取（R492）：state 缺失（fresh/尚未生成）按空队列计，
+    不以裸 OSError 上抛——meta_gap fail-closed 会把「尚未生成」误判成
+    「执行失败」判红；JSON 损坏仍上抛（真破损不得静默吞掉）。"""
+    qp = _resolve(QUEUE_REL, root)
+    if not qp.exists():
+        return []
+    return json.loads(qp.read_text(encoding="utf-8")).get("entries", [])
 PENDING = "pending-rule:"
 
 
@@ -237,8 +247,7 @@ def validate_signatures(root=None, mp=None, law_map=None, mm=None, qtext=None):
         # 别名必须有出处（机制族 alias 或实践认知原文），不许凭空扩词表。
         mm = mm or json.loads(_resolve(MM_REL, root).read_text(encoding="utf-8"))
         qtext = qtext if qtext is not None else " ".join(
-            str(e.get("text", "")) for e in json.loads(
-                _resolve(QUEUE_REL, root).read_text(encoding="utf-8")).get("entries", []))
+            str(e.get("text", "")) for e in _queue_entries(root))
         for al in sig.get("aliases", []):
             term, via = str(al.get("t", "")).lower(), str(al.get("via", ""))
             if via.startswith("mechanism:MM-"):
@@ -271,8 +280,7 @@ def _coord_via_ok(via, term, root=None, mp=None, mm=None, qtext=None, law_map=No
         return False
     if via.startswith("practice:H-"):
         qt = qtext if qtext is not None else " ".join(
-            str(x.get("text", "")) for x in json.loads(
-                _resolve(QUEUE_REL, root).read_text(encoding="utf-8")).get("entries", []))
+            str(x.get("text", "")) for x in _queue_entries(root))
         return term in qt.lower()
     if via.startswith("law:R-RULE-"):
         rid = via.split(":", 1)[1]
@@ -667,8 +675,7 @@ def audit_alignment(root=None, mp=None, entries=None):
             errors.append("认知对齐·签名脱钩[%s] %s" % (r["id"], r["why"]))
         return errors, warnings, [{"kind": "signature_reject", "rows": rejects}]
     if entries is None:
-        q = json.loads(_resolve(QUEUE_REL, root).read_text(encoding="utf-8"))
-        entries = q.get("entries", [])
+        entries = _queue_entries(root)
     res = scan(entries, mp=mp, root=root, coord=coord)
     rows = res["rows"]
     eligible = [r for r in rows if r["ok"]]

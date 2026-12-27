@@ -21,15 +21,18 @@ GATE = "scripts/cognition_gate.py"
 OUT = "archive/.gate-sections.json"
 
 
-def _mod(root):
-    # SS 作用域：分区地图描述的是**本引擎**的 gate 文件（引擎资产），锚定本脚本
+def _mod(root, gate_path=None):
+    # SS 作用域：分区地图描述的是**本引擎**的 gate 文件（引擎资产），缺省锚定本脚本
     # 邻位解析，不用 root 拼（发布后陌生项目 root 无 scripts/，root 拼即假红）。
-    return (ENG_ROOT / GATE).read_text(encoding="utf-8", errors="ignore")
+    # gate_path 显式注入仅供 selftest（合成 gate 须被测到，否则判别力自证退化）。
+    gp = Path(gate_path) if gate_path else (ENG_ROOT / GATE)
+    return gp.read_text(encoding="utf-8", errors="ignore")
 
 
-def _families(root):
+def _families(root, map_path=None):
     try:
-        mm = json.loads((ENG_ROOT / "archive" / ".mechanism-map.json").read_text(encoding="utf-8"))
+        mp = Path(map_path) if map_path else (ENG_ROOT / "archive" / ".mechanism-map.json")
+        mm = json.loads(mp.read_text(encoding="utf-8"))
     except Exception:
         return {}
     out = {}
@@ -39,10 +42,10 @@ def _families(root):
     return out
 
 
-def scan(root=None):
+def scan(root=None, gate_path=None, map_path=None):
     root = Path(root or DEFAULT_ROOT)
-    t = _mod(root)
-    fam = _families(root)
+    t = _mod(root, gate_path)
+    fam = _families(root, map_path)
     funcs = []
     for m in re.finditer(r"^def ([A-Za-z_]\w*)\s*\(", t, re.M):
         name = m.group(1)
@@ -94,7 +97,8 @@ def selftest():
             "def check_a():\n    pass\ndef helper():\n    pass\n", encoding="utf-8")
         (tmp / "archive" / ".mechanism-map.json").write_text(
             json.dumps({"entries": [{"id": "MM-01", "family": "甲", "members": ["check_a"]}]}), encoding="utf-8")
-        d = scan(tmp)
+        d = scan(tmp, gate_path=tmp / "scripts" / "cognition_gate.py",
+                 map_path=tmp / "archive" / ".mechanism-map.json")
         ok = ok and d["n_funcs"] == 2 and any(x["family"] == "甲" for x in d["funcs"])
     except Exception:
         ok = False
