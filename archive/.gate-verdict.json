@@ -1,18 +1,38 @@
 {
-  "source_hash": "fd86ddc43e8dd2e90dcae3794229f1af85a0afe7ce193664cd10606c30c16461",
+  "source_hash": "7da7da4231a589f6c397023da8542d842f1cf06922cff9ea63335fc694284924",
   "n_sources": 607,
   "status": "FAIL",
-  "at": "2026-12-28 00:33:46",
+  "at": "2026-12-28 00:47:32",
   "exit_code": 1,
-  "n_err": 111,
+  "n_err": 54,
   "n_warn": 84,
-  "n_matrix": 186,
-  "elapsed_ms": 157848,
+  "n_matrix": 170,
+  "elapsed_ms": 42193,
   "errs": [
     {
-      "h": "f633f0db4571",
-      "k": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
-      "m": "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装"
+      "h": "1f9fcdee4052",
+      "k": "JQ：判据索引不可读（[Errno #] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\archive\\\\.criteria-",
+      "m": "JQ：判据索引不可读（[Errno 2] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\archive\\\\.criteria-index.json'）"
+    },
+    {
+      "h": "ff1365c5daec",
+      "k": "MM 真值集不可读/缺失：真值集缺失：archive/.mechanism-cases.json（无 case 则召回率不可测＝自证）",
+      "m": "MM 真值集不可读/缺失：真值集缺失：archive/.mechanism-cases.json（无 case 则召回率不可测＝自证）"
+    },
+    {
+      "h": "3b41405ce009",
+      "k": "派生层漂移：gate-spec 不可读，渲染源缺失（派生层无从校验）（处置：改 spec 后跑 scripts/skill_gen.py，不得直接改 SKILL 的 GEN 区块）",
+      "m": "派生层漂移：gate-spec 不可读，渲染源缺失（派生层无从校验）（处置：改 spec 后跑 scripts/skill_gen.py，不得直接改 SKILL 的 GEN 区块）"
+    },
+    {
+      "h": "22063f3d0cf9",
+      "k": "LL：落位链接表缺失：archive/.landing-map.json（LC 只能回落散文匹配＝措辞即契约）",
+      "m": "LL：落位链接表缺失：archive/.landing-map.json（LC 只能回落散文匹配＝措辞即契约）"
+    },
+    {
+      "h": "8a61a47a541e",
+      "k": "CGQ：裁定队列缺失：archive/.cell-candidates.json（缺口只能被测量，无产出边）",
+      "m": "CGQ：裁定队列缺失：archive/.cell-candidates.json（缺口只能被测量，无产出边）"
     },
     {
       "h": "02230ca004a6",
@@ -20,39 +40,29 @@
       "m": "SS 作用域错配：scripts/growth_operators.py:307 用 root 拼引擎资产 'scripts'——引擎资产不在目标项目里，发布后在陌生项目必崩（实测 UnboundLocalError: skill）。须改 ENG / paths.eng('scripts')"
     },
     {
-      "h": "e5e791c53087",
-      "k": "PORT P# 隔离副本门禁未通过：SS 作用域错配：scripts/growth_operators.py:# 用 root 拼引擎资产 'scripts'——引擎资产不在目标项目里，发布后在陌生项目必崩（实测 UnboundLocalE",
-      "m": "PORT P1 隔离副本门禁未通过：SS 作用域错配：scripts/growth_operators.py:307 用 root 拼引擎资产 'scripts'——引擎资产不在目标项目里，发布后在陌生项目必崩（实测 UnboundLocalError: skill）。须改 ENG / paths.eng('scrip"
+      "h": "3c66e4ff295b",
+      "k": "archive/.gate-spec.json 不存在：判据输入仍在 SKILL.md 正文（硬引用），正文改写/下沉即断判据。须迁入 spec 后此处静默。",
+      "m": "archive/.gate-spec.json 不存在：判据输入仍在 SKILL.md 正文（硬引用），正文改写/下沉即断判据。须迁入 spec 后此处静默。"
     },
     {
-      "h": "cfa7fe12fe65",
-      "k": "PORT P# 隔离副本门禁未通过：references 总量 # > 硬线 #（AI 可读性与检索精度已失效，fail-closed）",
-      "m": "PORT P1 隔离副本门禁未通过：references 总量 577706 > 硬线 500000（AI 可读性与检索精度已失效，fail-closed）"
+      "h": "1fd12236ae80",
+      "k": "状态轴：判据输入 undefined（spec.status_axis 缺失）",
+      "m": "状态轴：判据输入 undefined（spec.status_axis 缺失）"
     },
     {
-      "h": "00888e70a8b5",
-      "k": "PORT P# 隔离副本门禁未通过：认知台账：# 条落位不可解析（H-# 落位不可解析：文档中无该小节）",
-      "m": "PORT P1 隔离副本门禁未通过：认知台账：1 条落位不可解析（H-0173 落位不可解析：文档中无该小节）"
+      "h": "4323fd2548f7",
+      "k": "gate-spec.general_layer：缺少 A# 声明",
+      "m": "gate-spec.general_layer：缺少 A1 声明"
     },
     {
-      "h": "ec1e17d70053",
-      "k": "PORT P# 隔离副本门禁未通过：兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "PORT P1 隔离副本门禁未通过：兑现完整性·裁定[H-0012] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+      "h": "6e3caf773118",
+      "k": "gate-spec.general_layer：缺少 A# 声明",
+      "m": "gate-spec.general_layer：缺少 A2 声明"
     },
     {
-      "h": "0fbc39efe885",
-      "k": "PORT P# 隔离副本门禁未通过：兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "PORT P1 隔离副本门禁未通过：兑现完整性·裁定[H-0037] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "e059189886fa",
-      "k": "PORT 隔离副本另有 # 项缺口",
-      "m": "PORT 隔离副本另有 98 项缺口"
-    },
-    {
-      "h": "5570159101ad",
-      "k": "PKA K# 初始化后仍有缺口：rc=# err=#（首条：SS 作用域错配：scripts/growth_operators.py:# 用 root 拼引擎资产 'scripts'——引擎资产不在目标项目里，发布后在陌生项目必崩（实测 U",
-      "m": "PKA K1 初始化后仍有缺口：rc=1 err=3（首条：SS 作用域错配：scripts/growth_operators.py:307 用 root 拼引擎资产 'scripts'——引擎资产不在目标项目里，发布后在陌生项目必崩（实测 UnboundLocalError: skill）。须改 ENG / path"
+      "h": "061addc1b3d0",
+      "k": "gate-spec.general_layer：缺少 A# 声明",
+      "m": "gate-spec.general_layer：缺少 A3 声明"
     },
     {
       "h": "a45017e95e12",
@@ -60,369 +70,34 @@
       "m": "references 总量 577706 > 硬线 500000（AI 可读性与检索精度已失效，fail-closed）"
     },
     {
+      "h": "3817cc73487c",
+      "k": "进化信号硬护栏失效：入口缺失或 AUTO→formal 穿透（R#）",
+      "m": "进化信号硬护栏失效：入口缺失或 AUTO→formal 穿透（R51）"
+    },
+    {
       "h": "5e0c908d55ee",
       "k": "认知台账：# 条落位不可解析（H-# 落位不可解析：文档中无该小节）",
       "m": "认知台账：1 条落位不可解析（H-0173 落位不可解析：文档中无该小节）"
     },
     {
-      "h": "5cd58853cc71",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0012] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+      "h": "79d65488e1c9",
+      "k": "兑现完整性体检位不可执行：[Errno #] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fr",
+      "m": "兑现完整性体检位不可执行：[Errno 2] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fr"
     },
     {
-      "h": "d45b2e476539",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0037] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "6bfcf91cdedd",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0044] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "f619cc1f46b9",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0082] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "31cb98847b59",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0115] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "22cac5cc4947",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0123] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "d8ff358b795e",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0135] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "666ead15e6e8",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0136] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "b7d141b059e6",
-      "k": "兑现完整性·币种[H-#] 币种错配：H-#承诺建律却兑付为落位(waive:R#裁定unmapped不造律，转显式豁免待覆盖率提升@#skill:bid-tech-proposal/references/#-认知)——欠提级还落位",
-      "m": "兑现完整性·币种[H-0165] 币种错配：H-0165承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/26-认知)——欠提级还落位"
-    },
-    {
-      "h": "215c64714351",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0222] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "068da09033a3",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0235] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "9d56439e808f",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0251] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "538507bb2df8",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0253] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "2e017bb7f0e7",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0254] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "4c9916c6a241",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0259] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "60796dffb0da",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0262] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "11b4004e69b0",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0266] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "ec044dd76599",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0268] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "445453a05948",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0275] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "535998ec0637",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0280] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "d608ecabf961",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0298] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "0b8575b500b7",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0307] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "165e42b32b81",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0313] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "0da450e2ab65",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0322] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "0a7dba467f57",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0335] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "5d91725210f0",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0342] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "d9bf50d08980",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0387] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "5578a4883014",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0389] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "2fd1857bfde0",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0390] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "270436699d22",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0398] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "80c578df81dd",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0409] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "3223ac61e774",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0426] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "25f7476c0117",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0432] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "e93161a78844",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0433] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "b71fc796fa1c",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0435] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "69055b320c0b",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0443] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "a1fb20322ee3",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0444] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "db2f2171a3ec",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0470] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "ab58cea7f256",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0480] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "7cc28e03545c",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0485] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "5aee4c0c9fa0",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0487] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "c59fe9d957d5",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0501] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "fbf3f920d3fb",
-      "k": "兑现完整性·币种[H-#] 币种错配：H-#承诺建律却兑付为落位(waive:R#裁定unmapped不造律，转显式豁免待覆盖率提升@#skill:bid-tech-proposal/scripts/splituni)——欠提级还落位",
-      "m": "兑现完整性·币种[H-0503] 币种错配：H-0503承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/scripts/splituni)——欠提级还落位"
-    },
-    {
-      "h": "d03f78b5eaaf",
-      "k": "兑现完整性·币种[H-#] 币种错配：H-#承诺建律却兑付为落位(waive:R#裁定unmapped不造律，转显式豁免待覆盖率提升@#skill:bid-tech-proposal/scripts/req.py)——欠提级还落位",
-      "m": "兑现完整性·币种[H-0504] 币种错配：H-0504承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/scripts/req.py)——欠提级还落位"
-    },
-    {
-      "h": "cd08e8c93085",
-      "k": "兑现完整性·币种[H-#] 币种错配：H-#承诺建律却兑付为落位(waive:R#裁定unmapped不造律，转显式豁免待覆盖率提升@#skill:bid-tech-proposal/references/#-大体)——欠提级还落位",
-      "m": "兑现完整性·币种[H-0506] 币种错配：H-0506承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/17-大体)——欠提级还落位"
-    },
-    {
-      "h": "c4ed3a76b557",
-      "k": "兑现完整性·币种[H-#] 币种错配：H-#承诺建律却兑付为落位(waive:R#裁定unmapped不造律，转显式豁免待覆盖率提升@#skill:bid-tech-proposal/SKILL.md)——欠提级还落位",
-      "m": "兑现完整性·币种[H-0512] 币种错配：H-0512承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/SKILL.md)——欠提级还落位"
-    },
-    {
-      "h": "8435fa527309",
-      "k": "兑现完整性·币种[H-#] 币种错配：H-#承诺建律却兑付为落位(waive:R#裁定unmapped不造律，转显式豁免待覆盖率提升@#skill:bid-tech-proposal/references/#-实践)——欠提级还落位",
-      "m": "兑现完整性·币种[H-0514] 币种错配：H-0514承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/22-实践)——欠提级还落位"
-    },
-    {
-      "h": "9bafde343820",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0539] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "7d5695d8339b",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0570] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "7531a69ea993",
-      "k": "兑现完整性·币种[H-#] 币种错配：H-#承诺建律却兑付为落位(waive:R#裁定unmapped不造律，转显式豁免待覆盖率提升@#doc:software-engineering-cognition/refer)——欠提级还落位",
-      "m": "兑现完整性·币种[H-0575] 币种错配：H-0575承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,doc:software-engineering-cognition/refer)——欠提级还落位"
-    },
-    {
-      "h": "c4986011749f",
-      "k": "兑现完整性·币种[H-#] 币种错配：H-#承诺建律却兑付为落位(waive:R#裁定unmapped不造律，转显式豁免待覆盖率提升@#skill:bid-tech-proposal/scripts/md#docx.)——欠提级还落位",
-      "m": "兑现完整性·币种[H-0583] 币种错配：H-0583承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/scripts/md2docx.)——欠提级还落位"
-    },
-    {
-      "h": "38062ebb822d",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0584] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "ae74b800cc6c",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0585] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "cd77be148f8e",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0586] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "57372c77a6ec",
-      "k": "兑现完整性·币种[H-#] 币种错配：H-#承诺建律却兑付为落位(waive:R#裁定unmapped不造律，转显式豁免待覆盖率提升@#skill:bid-tech-proposal/references/#-do)——欠提级还落位",
-      "m": "兑现完整性·币种[H-0588] 币种错配：H-0588承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/04-do)——欠提级还落位"
-    },
-    {
-      "h": "1449715fcfcd",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0589] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "1f7edadecd33",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0591] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "05ed3ed0193b",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0592] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "a22f8fe8447a",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0636] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "ccdff24d9502",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0700] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "382cf13ce7bc",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0707] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "2f3fc420555c",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0733] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "3b77dc5be8f1",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0741] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "0e79a0414bfd",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0749] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "ced49df8fe14",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0751] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "98f92ba4b16f",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0757] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "e9a86f704f04",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0765] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "dbbf27265176",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0782] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "079591fe2389",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0784] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "f7e5d8e5a654",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0785] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
-    },
-    {
-      "h": "1520fb9e284b",
-      "k": "兑现完整性·裁定[H-#] 裁定外推：waive 引用 R# 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
-      "m": "兑现完整性·裁定[H-0789] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+      "h": "f5b6e5838606",
+      "k": "认知对齐·执行失败（fail-closed）：[Errno #] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\referen",
+      "m": "认知对齐·执行失败（fail-closed）：[Errno 2] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\references\\\\harvest-queue.json'"
     },
     {
       "h": "d33c9504483e",
       "k": "寻址律：# 处按字面形式寻址（AD-# 序号当身份 ｜ self:scripts/repair_history.py:#  \"event-%d\" % (idx）",
       "m": "寻址律：1 处按字面形式寻址（AD-1 序号当身份 ｜ self:scripts/repair_history.py:406  \"event-%d\" % (idx）"
+    },
+    {
+      "h": "2e92708be373",
+      "k": "模式护照不可解析：archive/governance/carrier-manifest.json",
+      "m": "模式护照不可解析：archive/governance/carrier-manifest.json"
     },
     {
       "h": "08c43cfce603",
@@ -510,16 +185,6 @@
       "m": "新认知传递清单陈旧：src_hash 不等于现行权威源"
     },
     {
-      "h": "e9b2446b28e0",
-      "k": "生长验证视图陈旧：src_hash 不等于现行注册表/吸收审计（须 --write）",
-      "m": "生长验证视图陈旧：src_hash 不等于现行注册表/吸收审计（须 --write）"
-    },
-    {
-      "h": "b3f2b6b0025a",
-      "k": "注意力遥测：当前轮 R# 未登记 telemetry_round_turns 映射（无法确认本轮成本）",
-      "m": "注意力遥测：当前轮 R480 未登记 telemetry_round_turns 映射（无法确认本轮成本）"
-    },
-    {
       "h": "c8e908cf2c7e",
       "k": "认知关系网清单陈旧：src_hash 不等于现行语料",
       "m": "认知关系网清单陈旧：src_hash 不等于现行语料"
@@ -535,41 +200,101 @@
       "m": "自身健康视图陈旧：src_hash 不等于现行读数"
     },
     {
-      "h": "cdd82b4cddce",
-      "k": "reference生命周期视图陈旧：src_hash!=现行（须 ref_lifecycle.py --write-view）",
-      "m": "reference生命周期视图陈旧：src_hash!=现行（须 ref_lifecycle.py --write-view）"
+      "h": "f7f4488e3337",
+      "k": "大文件分区体检位不可执行：[Errno #] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\scripts\\\\c",
+      "m": "大文件分区体检位不可执行：[Errno 2] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\scripts\\\\c"
     },
     {
-      "h": "76afe1a31dc4",
-      "k": "reference未登记生命周期（准入缺口）：#-Git提交SOP.md（跑 ref_lifecycle.py --register）",
-      "m": "reference未登记生命周期（准入缺口）：129-Git提交SOP.md（跑 ref_lifecycle.py --register）"
+      "h": "a035e5d43ee3",
+      "k": "J.C(语料) 载体指称落空：文件不存在:archive/.criteria-index.json",
+      "m": "J.C(语料) 载体指称落空：文件不存在:archive/.criteria-index.json"
     },
     {
-      "h": "24af1a8a2d07",
-      "k": "reference未登记生命周期（准入缺口）：#-逢十轮认知网络挖掘与消融SOP.md（跑 ref_lifecycle.py --register）",
-      "m": "reference未登记生命周期（准入缺口）：130-逢十轮认知网络挖掘与消融SOP.md（跑 ref_lifecycle.py --register）"
+      "h": "7f6cc7436494",
+      "k": "J.Omega(算子集) 载体指称落空：文件不存在:scripts/mu_nu.py",
+      "m": "J.Omega(算子集) 载体指称落空：文件不存在:scripts/mu_nu.py"
     },
     {
-      "h": "65d3aa588cd6",
-      "k": "载体对象未登记生命周期：# 个（如 growth:C-#、growth:N-#、growth:N-#、growth:N-#）——跑 carrier_lifecycle.py --register/--baseline",
-      "m": "载体对象未登记生命周期：6 个（如 growth:C-379、growth:N-373、growth:N-374、growth:N-375）——跑 carrier_lifecycle.py --register/--baseline"
+      "h": "876ee996370f",
+      "k": "J.Phi(性质类) 载体指称落空：文件不存在:archive/.criteria-index.json",
+      "m": "J.Phi(性质类) 载体指称落空：文件不存在:archive/.criteria-index.json"
     },
     {
-      "h": "20bd58d24622",
-      "k": "模式治理：references声明golden-path但登记不全(#/#)",
-      "m": "模式治理：references声明golden-path但登记不全(112/113)"
+      "h": "1657bcebb929",
+      "k": "J.models(求值语义⊨) 载体指称落空：文件不存在:scripts/criteria_sv.py",
+      "m": "J.models(求值语义⊨) 载体指称落空：文件不存在:scripts/criteria_sv.py"
+    },
+    {
+      "h": "80f96581de06",
+      "k": "A.Omega(算子集) 载体指称落空：文件不存在:scripts/ledger_append.py",
+      "m": "A.Omega(算子集) 载体指称落空：文件不存在:scripts/ledger_append.py"
+    },
+    {
+      "h": "75e9ad7b15dc",
+      "k": "A.models(求值语义⊨) 载体指称落空：文件不存在:archive/.criteria-index.json",
+      "m": "A.models(求值语义⊨) 载体指称落空：文件不存在:archive/.criteria-index.json"
+    },
+    {
+      "h": "3a8de6a35f5b",
+      "k": "P.Omega(算子集) 载体指称落空：文件不存在:scripts/mu_nu.py",
+      "m": "P.Omega(算子集) 载体指称落空：文件不存在:scripts/mu_nu.py"
+    },
+    {
+      "h": "bf6bf31a376e",
+      "k": "P.Phi(性质类) 载体指称落空：文件不存在:scripts/mu_nu.py",
+      "m": "P.Phi(性质类) 载体指称落空：文件不存在:scripts/mu_nu.py"
+    },
+    {
+      "h": "fc3ac5a4eba8",
+      "k": "P.models(求值语义⊨) 载体指称落空：文件不存在:scripts/mu_nu.py",
+      "m": "P.models(求值语义⊨) 载体指称落空：文件不存在:scripts/mu_nu.py"
+    },
+    {
+      "h": "c4fb2cfacfc4",
+      "k": "契约文件缺失：archive/.essence-contract.json",
+      "m": "契约文件缺失：archive/.essence-contract.json"
+    },
+    {
+      "h": "2781e6adb98d",
+      "k": "SYNC-SRC：源缺 SKILL.md（无可投影的知识入口）",
+      "m": "SYNC-SRC：源缺 SKILL.md（无可投影的知识入口）"
     },
     {
       "h": "d7ecd75730ed",
       "k": "红形态清单陈旧：清单 src_hash # ≠ 现行 #——改了判据未重扫，清单成了第二真相",
       "m": "红形态清单陈旧：清单 src_hash 10a7241978aebc7c ≠ 现行 fc9c32eebd8f320d——改了判据未重扫，清单成了第二真相"
+    },
+    {
+      "h": "2ae4e57996a4",
+      "k": "射程自检[R#] check_scope（依据=delegated）：委托全集指称落空：模块不存在 scope_check",
+      "m": "射程自检[R3] check_scope（依据=delegated）：委托全集指称落空：模块不存在 scope_check"
+    },
+    {
+      "h": "33a9880794f1",
+      "k": "射程自检[R#] check_specimens（依据=delegated）：委托全集指称落空：JSON 文件不存在 archive/.specimens.json",
+      "m": "射程自检[R3] check_specimens（依据=delegated）：委托全集指称落空：JSON 文件不存在 archive/.specimens.json"
+    },
+    {
+      "h": "0fd699da7760",
+      "k": "欠账处置律：WD-# 标记已处置但证据不可核（evidence 路径不存在：references/harvest-queue.json（作用域根=state））——处置须留痕，声明不算处置",
+      "m": "欠账处置律：WD-30 标记已处置但证据不可核（evidence 路径不存在：references/harvest-queue.json（作用域根=state））——处置须留痕，声明不算处置"
     }
   ],
   "warns": [
     {
-      "h": "d1ef135d2b57",
-      "k": "WO 未声明角色 # 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
-      "m": "WO 未声明角色 9 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严"
+      "h": "ccf8f97b5017",
+      "k": "XD 本轮无新增条目，凭据义务未被触发——判据空转不等于合规",
+      "m": "XD 本轮无新增条目，凭据义务未被触发——判据空转不等于合规"
+    },
+    {
+      "h": "0ba05ca4f807",
+      "k": "RA 不可测：台账为空：跨轮差不可测（run 内差看不见手工编辑，用它会得出 readable_delta=# 的假结论）",
+      "m": "RA 不可测：台账为空：跨轮差不可测（run 内差看不见手工编辑，用它会得出 readable_delta=0 的假结论）"
+    },
+    {
+      "h": "2db823dcaa58",
+      "k": "NL 机制表为空：规范无对象可判（空转不等于合规）",
+      "m": "NL 机制表为空：规范无对象可判（空转不等于合规）"
     },
     {
       "h": "9c0f1c581baf",
@@ -577,119 +302,69 @@
       "m": "NPM profile r217-isolated 分发快照落后（非执行载体）：缺 13 份判据本体[references/126-R482-修复轨迹史.md, references/127-R482-回流复用机制.md, references/128-R482-生长算子统一入口.md, references/129-"
     },
     {
+      "h": "be7a001158c8",
+      "k": "状态成熟度：fresh（台账只有 schema、尚无登记条目）——内容类判据转观察项，写第一条台账登记即恢复硬判",
+      "m": "状态成熟度：fresh（台账只有 schema、尚无登记条目）——内容类判据转观察项，写第一条台账登记即恢复硬判"
+    },
+    {
+      "h": "7669baefae66",
+      "k": "A# 生长出口律·SKILL.md：下沉账本为空（sinks=[]）（fresh 态观察项，首次下沉后消失）",
+      "m": "A3 生长出口律·SKILL.md：下沉账本为空（sinks=[]）（fresh 态观察项，首次下沉后消失）"
+    },
+    {
+      "h": "f60766f388ba",
+      "k": "audit-log：尚无 R# 条目（fresh 态观察项，写第一条审计即消失）",
+      "m": "audit-log：尚无 R1 条目（fresh 态观察项，写第一条审计即消失）"
+    },
+    {
+      "h": "983ae4027ca9",
+      "k": "audit-log：历史 MANUAL 标记缺 R#R#R#R#R#名义（fresh 态观察项）",
+      "m": "audit-log：历史 MANUAL 标记缺 R3,R4,R7,R8,R9,名义（fresh 态观察项）"
+    },
+    {
+      "h": "f76f14d51348",
+      "k": "cases：案例数 # < #",
+      "m": "cases：案例数 0 < 3"
+    },
+    {
+      "h": "d7cf99284aaf",
+      "k": "joint-reviews：无任何 JR 记录（fresh 态观察项）",
+      "m": "joint-reviews：无任何 JR 记录（fresh 态观察项）"
+    },
+    {
+      "h": "4da9bf8b8259",
+      "k": "state.json：objects 为空，状态不可观（fresh 态：尚未积累认知对象）",
+      "m": "state.json：objects 为空，状态不可观（fresh 态：尚未积累认知对象）"
+    },
+    {
+      "h": "44f036f9ab85",
+      "k": "自激结构体检位：台账目录 ⊂ 容量统计域，治理写入必然推高被治理总量（R# floor(B/g)=# 结构根因；外置守恒后本项自动归零）【R# 开关未开，仅 WARN】",
+      "m": "自激结构体检位：台账目录 ⊂ 容量统计域，治理写入必然推高被治理总量（R43 floor(B/g)=0 结构根因；外置守恒后本项自动归零）【R50 开关未开，仅 WARN】"
+    },
+    {
+      "h": "fbe3df0c1e5e",
+      "k": "层间操作体检位：LayerOps 账本为空（统一契约未接入任何写入点；R#）",
+      "m": "层间操作体检位：LayerOps 账本为空（统一契约未接入任何写入点；R46）"
+    },
+    {
+      "h": "e273fc1ddb56",
+      "k": "A# 消费守卫：state.json 无 A# 对象（fresh 态：机制对象尚未登记）",
+      "m": "A4 消费守卫：state.json 无 A4 对象（fresh 态：机制对象尚未登记）"
+    },
+    {
       "h": "e64717be90e2",
       "k": "认知台账：# 条落位未证明（文件在 ≠ 认知在，须补锚点）",
       "m": "认知台账：112 条落位未证明（文件在 ≠ 认知在，须补锚点）"
     },
     {
-      "h": "8f31b47430b6",
-      "k": "养律完整性·批量哨兵：rule:R-RULE-# 回填 # 条 >#，且证据异质/缺margin，须复核是否批量套章：H-#H-#H-#H-#H-#H-#H-#H-#",
-      "m": "养律完整性·批量哨兵：rule:R-RULE-10 回填 13 条 >8，且证据异质/缺margin，须复核是否批量套章：H-0006,H-0218,H-0231,H-0236,H-0261,H-0263,H-0304,H-0402"
+      "h": "496d5b0e4c60",
+      "k": "容量控制器未运行：缺 scripts/.budget-ledger.jsonl（CAP 判据无从判读；跑 budget_governor.py --auto 生成）",
+      "m": "容量控制器未运行：缺 scripts/.budget-ledger.jsonl（CAP 判据无从判读；跑 budget_governor.py --auto 生成）"
     },
     {
-      "h": "098216f70724",
-      "k": "容量治理台账落后当前轮 # 轮（台账 R# / 当前 R#）——控制器未按轮运行",
-      "m": "容量治理台账落后当前轮 6 轮（台账 R474 / 当前 R480）——控制器未按轮运行"
-    },
-    {
-      "h": "47abd0e91f56",
-      "k": "格局体检：散乱备份 .workbuddy\\backups\\spiral-#-#\\cognition_topology.py.bak——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 .workbuddy\\backups\\spiral-20261225-0930\\cognition_topology.py.bak——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "aac1227fc61e",
-      "k": "格局体检：散乱备份 SKILL.md.bak_sink_#_#——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 SKILL.md.bak_sink_20261225_153503——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "66a3d4cfdf00",
-      "k": "格局体检：散乱备份 archive\\.criteria-index.json.bak-R#-lc-reg——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 archive\\.criteria-index.json.bak-R475-lc-reg——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "8e268c03e777",
-      "k": "格局体检：散乱备份 archive\\.criteria-index.json.bak-R#-universe-fix——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 archive\\.criteria-index.json.bak-R475-universe-fix——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "6a943fe5e20f",
-      "k": "格局体检：散乱备份 archive\\.criteria-index.json.bak-spiral-#-#——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 archive\\.criteria-index.json.bak-spiral-20261224-0922——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "bc3a875ab397",
-      "k": "格局体检：散乱备份 archive\\.mechanism-map.json.bak-R#-lc-reg——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 archive\\.mechanism-map.json.bak-R475-lc-reg——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "b702346c3cdc",
-      "k": "格局体检：散乱备份 archive\\.rules.json.bak-r#-lawcult——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 archive\\.rules.json.bak-r475-lawcult——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "c5ce6237c989",
-      "k": "格局体检：散乱备份 archive\\governance\\growth-ledger.md.bak-r#-fmtfix——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 archive\\governance\\growth-ledger.md.bak-r474-fmtfix——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "babb9138102b",
-      "k": "格局体检：散乱备份 archive\\governance\\internal-verification.json.bak-r#——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 archive\\governance\\internal-verification.json.bak-r474——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "4be52b5219aa",
-      "k": "格局体检：散乱备份 dist\\npm-plugin\\software-engineering-cognition\\client.js.preR#bak——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 dist\\npm-plugin\\software-engineering-cognition\\client.js.preR488.bak——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "b1b5f974a22c",
-      "k": "格局体检：散乱备份 references\\harvest-queue.json.bak-r#-lawcult——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 references\\harvest-queue.json.bak-r475-lawcult——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "643156ac6fde",
-      "k": "格局体检：散乱备份 references\\harvest-queue.json.bak-r#-topology——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 references\\harvest-queue.json.bak-r475-topology——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "d7dfda11051c",
-      "k": "格局体检：散乱备份 scripts\\cognition_gate.py.bak-R#-disposition-gate——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 scripts\\cognition_gate.py.bak-R475-disposition-gate——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "17ad15dbc232",
-      "k": "格局体检：散乱备份 scripts\\cognition_gate.py.bak-spiral-#-#——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 scripts\\cognition_gate.py.bak-spiral-20261224-0910——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "90351e743829",
-      "k": "格局体检：散乱备份 scripts\\cognition_gate.py.bak-spiral-#-#——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 scripts\\cognition_gate.py.bak-spiral-20261224-0940——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "be353a0242c7",
-      "k": "格局体检：散乱备份 scripts\\cognition_topology.py.bak-spiral-#-#——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 scripts\\cognition_topology.py.bak-spiral-20261224-0910——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "943bdffa435a",
-      "k": "格局体检：散乱备份 scripts\\loop_closure.py.bak-R#-disposition——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 scripts\\loop_closure.py.bak-R475-disposition——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "bcc02dcf6079",
-      "k": "格局体检：散乱备份 scripts\\pattern_governance.py.bak-r#-pga——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 scripts\\pattern_governance.py.bak-r475-pga——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "935f7251b834",
-      "k": "格局体检：散乱备份 scripts\\reflow_guard.py.pre-f#bak——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 scripts\\reflow_guard.py.pre-f1.bak——应 gitignore（防跟踪）或由 gc 超期回收"
-    },
-    {
-      "h": "bf43806799cb",
-      "k": "格局体检：散乱备份 scripts\\round_alignment.py.bak-spiral-#-#——应 gitignore（防跟踪）或由 gc 超期回收",
-      "m": "格局体检：散乱备份 scripts\\round_alignment.py.bak-spiral-20261224-0940——应 gitignore（防跟踪）或由 gc 超期回收"
+      "h": "a529b428f2b6",
+      "k": "格局体检：git index 维度不可判（git 不可用或非仓库）——缺陷 A 未报，非判通过",
+      "m": "格局体检：git index 维度不可判（git 不可用或非仓库）——缺陷 A 未报，非判通过"
     },
     {
       "h": "0c29185e50fa",
@@ -697,9 +372,29 @@
       "m": "尚无运行时动作声明（正常初始态）：须 --record 登记检索/摄入动作"
     },
     {
-      "h": "86f06db78f7d",
-      "k": "轮次分叉（登记滞后·欠账上界）：工作轮 R#（提交标签），台账认知登记仅至 R#，滞后 # 轮——滞后是覆盖缺口（欠账上界）非必为欠账；真欠账＝已产未登记认知；补登走 ledger_append 正门（append-only，勿就地改写）",
-      "m": "轮次分叉（登记滞后·欠账上界）：工作轮 R482（提交标签），台账认知登记仅至 R480，滞后 2 轮——滞后是覆盖缺口（欠账上界）非必为欠账；真欠账＝已产未登记认知；补登走 ledger_append 正门（append-only，勿就地改写）"
+      "h": "f782018b54b8",
+      "k": "无框架对账声明（正常态：尚未发生改动锚定声明）",
+      "m": "无框架对账声明（正常态：尚未发生改动锚定声明）"
+    },
+    {
+      "h": "1efc512aaf1b",
+      "k": "层模型对照锚不可判：references/ 目录不可读（[WinError #] 系统找不到指定的路径。: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\）——测量失败≠声明违规",
+      "m": "层模型对照锚不可判：references/ 目录不可读（[WinError 3] 系统找不到指定的路径。: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\）——测量失败≠声明违规"
+    },
+    {
+      "h": "11faa65f9c9d",
+      "k": "SOP锚不可判：references/ 目录不可读（[WinError #] 系统找不到指定的路径。: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\）——测量失败≠声明违规",
+      "m": "SOP锚不可判：references/ 目录不可读（[WinError 3] 系统找不到指定的路径。: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\）——测量失败≠声明违规"
+    },
+    {
+      "h": "1f260236ace8",
+      "k": "轮次对账不可判：工作轮=None 台账轮=None 任一不可读（工作轮依据：git log 不可读（非 git 仓或 git 缺失）；台账轮依据：台账无 R 轮标题或不可读）",
+      "m": "轮次对账不可判：工作轮=None 台账轮=None 任一不可读（工作轮依据：git log 不可读（非 git 仓或 git 缺失）；台账轮依据：台账无 R 轮标题或不可读）"
+    },
+    {
+      "h": "b957d99b0fec",
+      "k": "载体内核不可判：护照不存在（archive/governance/carrier-manifest.json）——正常态：尚未登记载体",
+      "m": "载体内核不可判：护照不存在（archive/governance/carrier-manifest.json）——正常态：尚未登记载体"
     },
     {
       "h": "c20d64b8b799",
@@ -842,9 +537,9 @@
       "m": "执行未登记：CONSUME-N-371 创作裁定无 decision_ref 且无显式豁免（X19）"
     },
     {
-      "h": "a7367d6036ab",
-      "k": "生长验证孤儿 # 条（登记了但承重清单无此子机理，须复核注册表）：reuse_semantic_feedback/typed_edges_from_explicit_refs、reuse_semantic_feedback/cross_ro",
-      "m": "生长验证孤儿 121 条（登记了但承重清单无此子机理，须复核注册表）：reuse_semantic_feedback/typed_edges_from_explicit_refs、reuse_semantic_feedback/cross_round_explicit_citation、caller_scope_con"
+      "h": "fee9147c73ca",
+      "k": "生长验证视图未生成：须 python scripts/growth_verification.py --write",
+      "m": "生长验证视图未生成：须 python scripts/growth_verification.py --write"
     },
     {
       "h": "675b438890b9",
@@ -867,64 +562,59 @@
       "m": "飞轮转率 0.00 < 0.30（五段齐全轮次不足：滑点 19 轮，如 [457, 458, 459, 460, 461]）"
     },
     {
-      "h": "b2e5171b7711",
-      "k": "载体复审到期未审：growth:C-#",
-      "m": "载体复审到期未审：growth:C-378"
+      "h": "6e95b9ab5fff",
+      "k": "成长飞轮未生成：须 python scripts/growth_loop.py --write",
+      "m": "成长飞轮未生成：须 python scripts/growth_loop.py --write"
     },
     {
-      "h": "6c7a544d5daa",
-      "k": "规模红线：# 文件超软线 # 无白名单（scripts/abstraction_lattice.py, scripts/cognition_topology.py, scripts/landing_link.py, scripts/mcp_",
-      "m": "规模红线：4 文件超软线 1000 无白名单（scripts/abstraction_lattice.py, scripts/cognition_topology.py, scripts/landing_link.py, scripts/mcp_server.py）"
+      "h": "50b037ac1cff",
+      "k": "总情简报/方向契约未生成（fresh运行态）：按 R# 定义方向后运行 executive_brief.py --write",
+      "m": "总情简报/方向契约未生成（fresh运行态）：按 R373 定义方向后运行 executive_brief.py --write"
     },
     {
-      "h": "e01ea5d2c139",
-      "k": "规模红线：# 白名单文件行数较登记只增不减（cognition_gate.py+# harvest.py+#）——进度条未走",
-      "m": "规模红线：2 白名单文件行数较登记只增不减（cognition_gate.py+203, harvest.py+121）——进度条未走"
+      "h": "34c547cd1bc8",
+      "k": "维度地图体检位不可执行：[Errno #] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\archive\\\\.",
+      "m": "维度地图体检位不可执行：[Errno 2] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\archive\\\\."
     },
     {
-      "h": "c034946b198e",
-      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
-      "m": "四步闭环：R461 无任何「补正回流产生层」R 条（真缺步）"
+      "h": "f103e96932c3",
+      "k": "SELF_OUTPUTS 对账不可执行：[Errno #] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\archive\\\\.",
+      "m": "SELF_OUTPUTS 对账不可执行：[Errno 2] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\archive\\\\."
     },
     {
-      "h": "a39218ac8d54",
-      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
-      "m": "四步闭环：R462 无任何「补正回流产生层」R 条（真缺步）"
+      "h": "1d3f88d4a124",
+      "k": "剩余工作台账缺失（跑 remaining_work.py --write）",
+      "m": "剩余工作台账缺失（跑 remaining_work.py --write）"
     },
     {
-      "h": "290cb7538dad",
-      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
-      "m": "四步闭环：R463 无任何「补正回流产生层」R 条（真缺步）"
+      "h": "b94ec1751227",
+      "k": "运行时数据依赖观测不可执行/缺失：[Errno #] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fr",
+      "m": "运行时数据依赖观测不可执行/缺失：[Errno 2] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fr"
     },
     {
-      "h": "0841274be64d",
-      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
-      "m": "四步闭环：R464 无任何「补正回流产生层」R 条（真缺步）"
+      "h": "7b9e30aeca88",
+      "k": "观测处置：# 个观测读数未入册（无 owner/去向）：dep_observe, meta_domain, remaining_work, scale_waivers",
+      "m": "观测处置：4 个观测读数未入册（无 owner/去向）：dep_observe, meta_domain, remaining_work, scale_waivers"
     },
     {
-      "h": "a2c74d451786",
-      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
-      "m": "四步闭环：R467 无任何「补正回流产生层」R 条（真缺步）"
-    },
-    {
-      "h": "02cf0f4ad9b8",
-      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
-      "m": "四步闭环：R468 无任何「补正回流产生层」R 条（真缺步）"
-    },
-    {
-      "h": "c052c087c9c5",
-      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
-      "m": "四步闭环：R469 无任何「补正回流产生层」R 条（真缺步）"
-    },
-    {
-      "h": "991847e04fde",
-      "k": "四步闭环：R# 无任何「补正回流产生层」R 条（真缺步）",
-      "m": "四步闭环：R470 无任何「补正回流产生层」R 条（真缺步）"
+      "h": "a94ad8ba6256",
+      "k": "机制族成员依据不可执行：[Errno #] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\archive\\\\.",
+      "m": "机制族成员依据不可执行：[Errno 2] No such file or directory: 'C:\\\\Users\\\\small\\\\AppData\\\\Local\\\\Temp\\\\fresh-boot\\\\archive\\\\."
     },
     {
       "h": "da7824e17fc2",
       "k": "阈值依据：#/# 无有效依据或未过期 waiver 未处置（unresolved # / expired # / invalid # / drift #）——如 absorption_depth.py.STALE_ROUNDS(unreso",
       "m": "阈值依据：3/69 无有效依据或未过期 waiver 未处置（unresolved 3 / expired 0 / invalid 0 / drift 0）——如 absorption_depth.py.STALE_ROUNDS(unresolved), reflow_guard.py.REFLOW_REQUIRED_"
+    },
+    {
+      "h": "9c11d4e44f53",
+      "k": "四套处置体系矛盾消融：waived 未统一（）",
+      "m": "四套处置体系矛盾消融：waived 未统一（）"
+    },
+    {
+      "h": "b268be00aba6",
+      "k": "A.C(语料) 载体内容未长出：# 处(需≥#)（fresh 态观察项）",
+      "m": "A.C(语料) 载体内容未长出：0 处(需≥1)（fresh 态观察项）"
     },
     {
       "h": "ad18fe57a251",
@@ -940,6 +630,31 @@
       "h": "3bb6f099c17c",
       "k": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
       "m": "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run"
+    },
+    {
+      "h": "c431bfeb5893",
+      "k": "裁定空转：RUL-#（obj=references.capacity.budget）当前无对应触发——阈值已失效或对象写错，须复判",
+      "m": "裁定空转：RUL-005（obj=references.capacity.budget）当前无对应触发——阈值已失效或对象写错，须复判"
+    },
+    {
+      "h": "cc910da78996",
+      "k": "裁定空转：RUL-#（obj=references.reachability.reader_path）当前无对应触发——阈值已失效或对象写错，须复判",
+      "m": "裁定空转：RUL-010（obj=references.reachability.reader_path）当前无对应触发——阈值已失效或对象写错，须复判"
+    },
+    {
+      "h": "e267d4bd940c",
+      "k": "裁定空转：RUL-#（obj=scripts.capacity.policy_soft_trigger）当前无对应触发——阈值已失效或对象写错，须复判",
+      "m": "裁定空转：RUL-012（obj=scripts.capacity.policy_soft_trigger）当前无对应触发——阈值已失效或对象写错，须复判"
+    },
+    {
+      "h": "82cbad66fc55",
+      "k": "裁定空转：RUL-#（obj=archive.capacity.policy_soft_trigger）当前无对应触发——阈值已失效或对象写错，须复判",
+      "m": "裁定空转：RUL-021（obj=archive.capacity.policy_soft_trigger）当前无对应触发——阈值已失效或对象写错，须复判"
+    },
+    {
+      "h": "f42b704510ed",
+      "k": "裁定空转：RUL-#（obj=cogledger.reflow.boundary）当前无对应触发——阈值已失效或对象写错，须复判",
+      "m": "裁定空转：RUL-026（obj=cogledger.reflow.boundary）当前无对应触发——阈值已失效或对象写错，须复判"
     },
     {
       "h": "7a4ead82e6c8",
@@ -982,15 +697,15 @@
       "m": "射程自检[R6] skeleton_reconciliation.py#check_pattern_consume（依据=derived）：声明 universe.kind=declared 与实测不符（实测 derived,other,param-inner-derived）——声明不得独立于机检"
     },
     {
-      "h": "97cb485aded1",
-      "k": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run",
-      "m": "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
+      "h": "7d887ac3a2b6",
+      "k": "收敛层体检位：回归集 .specimens.json 缺失（L# 无载体）",
+      "m": "收敛层体检位：回归集 .specimens.json 缺失（L3 无载体）"
     }
   ],
   "prev": {
-    "source_hash": "2a2d481e58db702e4c782eeab4054a5898cae74d9640106deecdaef94b96f9e1",
+    "source_hash": "fd86ddc43e8dd2e90dcae3794229f1af85a0afe7ce193664cd10606c30c16461",
     "status": "FAIL",
-    "at": "2026-12-28 00:23:31",
+    "at": "2026-12-28 00:33:46",
     "n_warn": 84,
     "warns": [
       {

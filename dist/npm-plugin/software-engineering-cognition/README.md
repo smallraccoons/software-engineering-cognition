@@ -27,7 +27,7 @@
 
 ### 它做什么（工具面）
 
-把「软件工程认知」判据体系从"人记得跑脚本"变成"协议保证可调用"。11 个工具：
+把「软件工程认知」判据体系从"人记得跑脚本"变成"协议保证可调用"。13 个工具：
 
 | 工具 | 作用 | 副作用 |
 |---|---|---|
@@ -42,6 +42,8 @@
 | `route_task` | 判域建议模板 v1：仅对显式 signals 做可解释规则查表，不自动抽取、不自动终裁 | 只读 |
 | `practice` | 真实实践闭环 intake/deliver/decide/list：登记须带来源/请求人/验收标准/owner/due | 写（显式） |
 | `selftest` | 跑 scope_check 反向自证（5 项）；工具名同源由 mcp_server --selftest 的 S6 守 | 只读 |
+| `cognition_map` | 认知语料多维聚合（骨架四层投影/判据格位/果实/网络/时间，只读） | 只读 |
+| `consume_candidates` | CONSUME 候选 surfacing（accumulate/generalize/dormant 三档，只读） | 只读 |
 
 工具名遵循**唯一口径**：所有宿主逐字同名，server 名不作前缀。包内 `scripts/selftest.mjs` 的 C5 位守这条。
 
