@@ -124,7 +124,7 @@ def _cell_of(idx):
     return out
 
 
-def build(root, by="R158"):
+def build(root, by="R158", dry=False):
     """生成链接：① landing 精确匹配 ② 族→格→同格判据（唯一时才成链）。
 
     有歧义的一律进 candidates 不写链接——"猜一条"会把对账变成自证。
@@ -293,7 +293,8 @@ def build(root, by="R158"):
            # R50: rejected must survive build (otherwise recompute wipes the verdict = verdict lost)
            "rejected": sorted(mp0.get("rejected") or [],
                               key=lambda x: (x.get("cog") or "", x.get("family") or ""))}
-    _save_map(root, out)
+    if not dry:  # dry-run 须真 dry：只算不落盘（build 原无条件 _save_map＝fail-open）
+        _save_map(root, out)
     return {"ok": True, "links": len(out["links"]),
             "suggested": len(out["suggested"]), "candidates": len(cands),
             "unresolved": len(unresolved), "denom": len(denom),
@@ -409,6 +410,84 @@ import cogledger as _ck
 KINDS = _ck.LANDING_PREFIXES
 
 
+def _read_first_existing(cands):
+    """读候选路径中第一个存在文件的内容；都不可读时返回空串。"""
+    for c in cands:
+        try:
+            return Path(c).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+    return ""
+
+
+def _anchor_resolves_to_heading(text, anchor, cold_root=None):
+    """锚点能否在文本中解析为真实标题（位置引用，非散文）。
+
+    复核修复（实践是检验真理的唯一标准）：旧检查以 len>24/含标点为「散文」代理，
+    实测把合法章节标题（H-0575→57-集合量与基数.md:201、H-0757→121-R466报告.md:116）
+    误判为散文——标题是位置引用，不是说明文字。改为测真实属性：锚点以标题形态
+    出现于目标文本即非散文；解析不到标题者仍判散文（判别力不变，只去假阳性）。
+
+    R475：轮转把整节（含标题）迁入 `archive/cold/`，暖层只留 `## [已归档] …` +
+    `> [已归档] … → archive/cold/…` 桩。标题锚点的物理量是「它是某节的原标题」，
+    不是「它必须留在暖层」；只查暖层文字 ⇒ 迁出节的合法标题锚点被判散文，与
+    R169 锚点-轮转互斥同源。跟随冷存桩到真实存在的冷存原文查标题行；冷存缺失
+    或不含该标题仍判 False（判别力不降）。
+    """
+    if not anchor or not text:
+        return False
+
+    def _in_heads(t):
+        for line in (t or "").splitlines():
+            s = line.strip()
+            if s.startswith("#"):
+                h = s.lstrip("#").strip()
+                if h and anchor in h:
+                    return True
+        return False
+
+    if _in_heads(text):
+        return True
+    try:
+        import payload as _PL
+        for _m in _PL._ARCH_RE.finditer(text):
+            rel = _m.group(1).strip()
+            if os.path.isabs(rel):
+                q = Path(rel)
+            elif cold_root:
+                q = Path(cold_root) / rel
+            else:
+                continue
+            if q.is_file() and _in_heads(
+                    q.read_text(encoding="utf-8", errors="replace")):
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def _anchor_cold_selftest():
+    """R475 冷存链自证：迁出节标题锚点跟冷存桩可解析；冷存不含该标题仍判散文。"""
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "archive" / "cold").mkdir(parents=True)
+    (tmp / "references").mkdir()
+    (tmp / "archive" / "cold" / "x.md").write_text(
+        "## 16. 锚点示例（原标题）\n\n正文\n", encoding="utf-8")
+    warm = ("## [已归档] 16. 锚点示例（原标题）\n\n"
+            "> [已归档] 16. 锚点示例（原标题） · 30 B → archive/cold/x.md\n")
+    cases = (
+        (_anchor_resolves_to_heading(warm, "16. 锚点示例（原标题）", tmp), True,
+         "迁出节标题锚点跟冷存链可解析"),
+        (_anchor_resolves_to_heading(warm, "20. 不存在的标题：伪锚点", tmp), False,
+         "冷存无该标题仍判散文（不放水）"),
+    )
+    ok = all(c[0] == c[1] for c in cases)
+    return {"ok": ok, "n": len(cases),
+            "passed": sum(1 for c in cases if c[0] == c[1]),
+            "checks": [(c[0] == c[1], c[2]) for c in cases]}
+
+
 def landing_forms(root):
     """落位串的形态与可解析性。
 
@@ -494,8 +573,16 @@ def landing_forms(root):
                 if len(pref) == 2:
                     cands.append(root / pref[1])
                 ok = any(c.exists() for c in cands)
+                # 复核修复（实践是检验真理的唯一标准）：len/标点启发式把合法章节
+                # 锚点误判为散文——H-0575/H-0757 实测为真实章节标题（位置引用）。
+                # 改测真实属性：锚点能解析到目标文档标题即非散文；解析不到标题
+                # 才判散文。非实例修复：惠及全部 doc 锚点，非逐条补丁。
+                _doc = next((c for c in cands if c.exists()), None)
                 if ok and anchor and (len(anchor) > 24 or any(
-                        c in anchor for c in "—－，,；;。…")):
+                        c in anchor for c in "—－，,；;。…")) \
+                        and not _anchor_resolves_to_heading(
+                            _read_first_existing(cands), anchor,
+                            (_doc.parent.parent if _doc else root)):
                     prose.append({"id": e.get("id"), "landing": v,
                                   "why": "锚点位置是散文叙述（%r）" % anchor[:18]})
                     continue
@@ -631,6 +718,14 @@ def render(root):
 
     为什么派生而不手填：手填必然与链接表**双源**，双源必然漂移；
     MM-04 的处置是同一个——真相源一个，另一份由渲染产生。
+
+    派生权边界（2026-12-24 修复）：「真相源一个」只指本渲染器自己派生的字段——
+    仅当判据在落位表有链接、且 consumes_by 以 landing_link.render 开头时才覆写；
+    无链接/异源（body:/人写）的 consumes 原样保留。对齐 criteria_meta.py repair()
+    原则：「只清机器派生值，人写的一律不动——派生器没有资格判定人的判断错」。
+    教训（2026-12-24 18:03 实测）：旧版无条件全量覆盖，把 38 条锚点型载体声明
+    （state.json/*.md/mechanism_registry.json 等）压成 H- 挂载/空列 → 拓扑
+    CONSUMES=0 → cognition_topology selftest S14 判红（门禁「自证退化」抓的真实回归）。
     """
     root = Path(root)
     idx = _load(root / IDX_REL, None)
@@ -681,7 +776,16 @@ def render(root):
                 ",".join(sorted({fam_of.get(c) or "?" for c in cogs}))[:40])
     n = 0
     for name, v in (idx.get("criteria") or {}).items():
-        got = sorted(cons.get(name) or [])
+        # 仅当同时满足两条才覆写：①判据在落位表有链接（cons 有该判据）；
+        # ②现 consumes_by 以 landing_link.render 开头（该字段由本渲染器派生）。
+        # 无链接、或 consumes_by 为异源（body:/人写/author: 等）的判据一律不动——
+        # 见 render docstring「派生权边界」。双物理量（消费载体 vs 认知挂载）
+        # 不得被单一渲染器压平（trace_defect.py:300-307 同型警告）。
+        if name not in cons:
+            continue
+        if not str(v.get("consumes_by") or "").startswith("landing_link.render"):
+            continue
+        got = sorted(cons[name])
         if v.get("consumes") != got:
             v["consumes"] = got
             v["consumes_by"] = "landing_link.render:R158"
@@ -902,9 +1006,14 @@ def _cli():
               (r["passed"], r["n"], "PASS" if r["ok"] else "FAIL"))
         for ok, msg in r["checks"]:
             print("  %s %s" % ("✓" if ok else "✗", msg))
-        return 0 if r["ok"] else 1
+        c = _anchor_cold_selftest()
+        print("冷存链自证 %d/%d %s" %
+              (c["passed"], c["n"], "PASS" if c["ok"] else "FAIL"))
+        for ok, msg in c["checks"]:
+            print("  %s %s" % ("✓" if ok else "✗", msg))
+        return 0 if (r["ok"] and c["ok"]) else 1
     if a.build:
-        print(json.dumps(build(a.root), ensure_ascii=False, indent=1))
+        print(json.dumps(build(a.root, dry=a.dry_run), ensure_ascii=False, indent=1))
     elif a.render:
         print(json.dumps(render(a.root), ensure_ascii=False, indent=1))
     elif a.group:

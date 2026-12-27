@@ -60,7 +60,8 @@ CONTRA_REL = "archive/governance/contradictions.md"
 LEDGER_REL = "archive/governance/growth-ledger.md"
 
 MIN_SUPPORT = 3
-MAX_ACTIVE = 12  # R319：新增 dimension_reset 动作后 11 条，容量随职责增长显式上调
+MAX_ACTIVE = 21  # R319：新增 dimension_reset 动作后 11 条，容量随职责增长显式上调；R474：12→16 解 DECISION 饥饿；R474 消费接入：16→21——真实消费候选 surfacing（SOP-125）为第 5 工作来源，按 R319 先例「容量随职责增长显式上调」；实测 EXECUTE 池=16，旧容量 16 只容 12（4 条执行层被恒隐），21=16 执行＋5 决策双层零饥饿
+DECISION_FLOOR = 5  # R474：DECISION 候选保底槽位下限（挖掘层信号可见性·防 EXECUTE 洪峰吞掉全部 DECISION）；R474 消费接入：4→5——key 槽 2（X19/X20）＋多样来源 3（crosscut/ablation/消费）恰满，来源轮转不再按字母序截尾（reuse_engagement 曾被恒截不可见）
 ACTION_TIMEOUT = 900  # specimens --run 实测可超 300s；超时也写收据，不吞半途状态
 
 # R414 规模拆分：ACTION_SPECS 白名单（纯数据块 ~305 行）迁至 acl_actions.py；
@@ -106,6 +107,7 @@ def _source_hash():
         "archive/.cognitive-preflight.json",
         "archive/.meta-survey.json",
         CONTRA_REL,
+        "archive/governance/reuse-engagement.jsonl",  # R474：消费 surfacing 输入（--record 后须重派生视图才见新候选）
     ):
         try:
             h.update(rel.encode("utf-8"))
@@ -150,6 +152,56 @@ def _executed(item, receipts):
     item["receipt_id"] = r.get("id")
     item["executed_at"] = r.get("at")
     return True
+
+
+def _pick_consume(ad_rows, apos, disposition=None):
+    """纯函数（R474b·R485 首触修复）：吸收深度行 × 位置映射 → 最可吸收消费候选（不触盘）。
+
+    返回 (ref|None, kind, (一步池, 落地需二池, 推广段池, 首触池))。分档（M-227 引用≠吸收）：
+    reflowed∧count==1（一步·再真消费一次→stage2→absorbed）→ reflowed∧count==0
+    （需 2 个不同真决策）→ 非回流 count==1（推广段·复用梯真但不计 absorbed）
+    → 休眠海洋（首触评估·见下）。同档按年龄降序（最旧优先），年龄未知排最后（诚实不假装知龄）。
+
+    R484 C 机制：disposition（retire/waive 锚点集）中的候选被排除——已处置者不再
+    占轮转槽（surfacing 卫生·只影响候选选择·不动任何率分母）。缺省 None 向后兼容。
+
+    R485 首触率非实例修复（根因·非逐条实例）：前三档只覆盖「暖」子集（reflowed 或
+    reuse≥1），休眠海洋（position==dormant·未回流∧reuse=0·占全集约 81%）从不入池→从不
+    surfacing→从不可处置（C 护栏：仅 surfaced 者可处置）→首触率 touched/born 被结构性
+    锁死在暖子集内。本档把休眠海洋纳入 surface→(真消费|retire/waive) 管道·置最低优先
+    （暖档尽才 surfacing·不挤占最可吸收者）：surfacing 是「首触评估」提示·非假装即可
+    复用——真相关→应用并 --record 首触；诚实不相关→retire/waive 处置。消除 surfacing
+    域覆盖盲区（机制级·使 dormant 可被评估/处置·率分母不动）。
+    """
+    disposition = disposition or set()
+    adge = {r.get("ref"): r for r in ad_rows}
+
+    def _oldest(refs):
+        refs = [x for x in refs if x not in disposition]
+        return sorted(refs, key=lambda x: (adge.get(x, {}).get("age_rounds") is None,
+                                           -(adge.get(x, {}).get("age_rounds") or 0)))
+
+    one = _oldest([a for a, p in apos.items()
+                   if p.get("position") == "landed_not_reused" and int(p.get("count", 0)) == 1])
+    land0 = _oldest([a for a, p in apos.items()
+                     if p.get("position") == "landed_not_reused" and int(p.get("count", 0)) == 0])
+    acc = _oldest([x for x, r in adge.items()
+                   if int(r.get("count", 0)) == 1
+                   and apos.get(x, {}).get("position") != "landed_not_reused"])
+    warm = set(one) | set(land0) | set(acc)
+    dorm = [a for a in _oldest([a for a, p in apos.items()
+                                if p.get("position") == "dormant"]) if a not in warm]
+    pools = (len(one), len(land0), len(acc), len(dorm))
+    if one:
+        return one[0], "一步即吸收（reflowed∧reuse=1→再真消费一次→stage2→absorbed）", pools
+    if land0:
+        return land0[0], "落地需二（reflowed∧reuse=0→需 2 个不同真决策→absorbed）", pools
+    if acc:
+        return acc[0], "推广段（reuse=1→推≥2·非回流·复用梯真）", pools
+    if dorm:
+        return dorm[0], ("首触评估（休眠海洋·未回流未复用→真评估：真相关→应用并 --record 首触；"
+                          "诚实不相关→retire/waive·不假装即可复用）"), pools
+    return None, "", pools
 
 
 def mine(root=None):
@@ -270,15 +322,105 @@ def mine(root=None):
             "support": 1,
             "action": None,
             "outputs": [],
-            "note": "饥饿候选：须消费/退役/waive 三态之一",
-        })
+                "note": "饥饿候选：须消费/退役/waive 三态之一",
+            })
+
+    # R474b 回流优先 surfacing（一步即真吸收·SOP-125）：join absorption_engagement 位置
+    # 矩阵，只 surfacing 1 条＝最可吸收候选：reflowed∧reuse==1（一步）→ reflowed∧reuse==0
+    # （需二）→ 非回流 count==1（推广段）；同档最旧优先。为何只 1 条：quota 可见槽＝1，
+    # 多条会按 id 字母序占槽（C 先于 M·记录类恒占槽）。M-226 处置形态：复用权威位置矩阵
+    # （AE.evaluate）而非重implement判定；M-227 引用≠吸收：候选按吸收近远分档不 lump。
+    # 消费后 count+1·下轮自动 surface 下一条——轮转指针；多轮非真相关→retire/waive 三态
+    # （不强消费）。decision_required=False：消费是实践提示非创作裁定；真实消费经 --record
+    # 落 reuse-engagement.jsonl·本视图只读不写。失败诚实降级：不阻断主循环·不假造候选。
+    try:
+        import absorption_depth as AD
+        import absorption_engagement as AE
+        _adrows = AD.scan(_eng(".")).get("rows") or []
+        _apos = {r["anchor"]: r for r in (AE.evaluate(_eng(".")).get("rows") or [])}
+        _disp = AE.load_disposition(_eng("."))  # R484 C：retire/waive 处置集（fail-safe·缺省空集）
+        _cref, _ckind, _cpools = _pick_consume(_adrows, _apos, _disp)
+        if _cref:
+            _pr = next((r for r in _adrows if r.get("ref") == _cref), {})
+            items.append({
+                "id": "CONSUME-" + _cref,
+                "source": "reuse_engagement",
+                "trigger": "consume_candidate",
+                "object": _cref,
+                "mode": "DECISION",
+                "decision_required": False,
+                "blocking": False,
+                "decision_ref": "",
+                "level": "MECHANISM",
+                "role": "leaf",
+                "basis": "",
+                "support": 1,
+                "action": None,
+                "outputs": [],
+                "note": ("真实消费候选（%s·SOP-125）：读→真应用于本轮决策→--record 记录；"
+                         "本认知 reuse=%s·stage=%s·age=%s 轮｜池：一步=%d·落地需二=%d·推广段=%d·首触=%d "
+                         "（诚实报数·不凑数；多轮非真相关→retire/waive·不强消费）")
+                        % (_ckind, _pr.get("count"), _pr.get("stage"), _pr.get("age_rounds"),
+                           _cpools[0], _cpools[1], _cpools[2], _cpools[3]),
+            })
+            # R484 B 机制：surfacing 记账（append-only·同轮去重·fail-safe 永不抛）——
+            # 补上轮转指针缺失的「surfaced N 轮却从未真消费」可见性；转化读数见 AE --conversion
+            AE.record_surfacing(_cref, _ckind, _eng("."))
+    except Exception as _ce:  # 诚实降级：消费 surfacing 是增强层·失败不阻断主循环·不假造候选
+        print("消费候选 surfacing 失败（本轮不 surfacing 消费条目）：%s" % str(_ce)[:160],
+              file=sys.stderr)
 
     # 稳定排序 + 容量上限（先执行层，再关键决策，再普通决策）。
     order = {"EXECUTE": 0, "DECISION": 1}
     items.sort(key=lambda x: (order.get(x.get("mode"), 9),
                               0 if x.get("role") == "key" else 1,
                               x.get("id", "")))
-    items = items[:MAX_ACTIVE]
+    # R474 DECISION 饥饿修复：配额选择。旧逻辑 items[:MAX_ACTIVE] 在排序规则下
+    # EXECUTE(order 0) 恒排在 DECISION(order 1) 前，gate_gap EXECUTE 占满容量时全部
+    # DECISION 候选（contradiction/饥饿/crosscut/ablation）被尾部截断＝挖掘层信号全不可见
+    # （实测 n_items=12 全 EXECUTE·DECISION=0）。修复：DECISION 保底 DECISION_FLOOR 槽，
+    # 余归 EXECUTE；不足 MAX_ACTIVE 时按原排序回填（不饿死任一模式）。
+    if len(items) > MAX_ACTIVE:
+        _dec = [x for x in items if x.get("mode") == "DECISION"]
+        _exe = [x for x in items if x.get("mode") != "DECISION"]
+        # 来源多样 DECISION 选择（延伸 R474「不饿死任一模式」为「不饿死任一来源」）：
+        # R474 的 DECISION_FLOOR 防 EXECUTE 洪峰吞掉全部 DECISION，但 DECISION 内部仍会
+        # 被单一来源占满槽位——CONTRA(key)/ABL 按 id 排序在 CROSSCUT 之前，挖掘层跃迁候选
+        # （crosscut_miner·有效认知拓扑「认知金矿」）被系统性截断＝回流不可见
+        # （实测 .active-cognition-loop.json：CROSSCUT=0·DECISION=CONTRA×2＋ABL×2）。
+        # 修复：key/blocking 先占，余按来源轮转（round-robin），每挖掘源得公平槽位；
+        # 不截断 EXECUTE、不升 MAX_ACTIVE（容量分配仍守 R474 治理边界，只改 DECISION 内部公平性）。
+        _dec_key = [x for x in _dec if x.get("role") == "key" or x.get("blocking")]
+        _dec_rest = [x for x in _dec if not (x.get("role") == "key" or x.get("blocking"))]
+        _by_src = {}
+        for _x in _dec_rest:
+            _by_src.setdefault(_x.get("source", "?"), []).append(_x)
+        _dec_diverse = []
+        _srcs = sorted(_by_src)
+        _ri = 0
+        while len(_dec_diverse) < len(_dec_rest):
+            _progress = False
+            for _s in _srcs:
+                if _ri < len(_by_src[_s]):
+                    _dec_diverse.append(_by_src[_s][_ri])
+                    _progress = True
+            if not _progress:
+                break
+            _ri += 1
+        _dec_ordered = _dec_key + _dec_diverse
+        _n_dec = min(len(_dec_ordered), DECISION_FLOOR, MAX_ACTIVE)
+        _n_exe = min(len(_exe), MAX_ACTIVE - _n_dec)
+        _picked = _exe[:_n_exe] + _dec_ordered[:_n_dec]
+        _seen = {id(x) for x in _picked}
+        for _x in items:
+            if len(_picked) >= MAX_ACTIVE:
+                break
+            if id(_x) not in _seen:
+                _picked.append(_x)
+                _seen.add(id(_x))
+        items = _picked[:MAX_ACTIVE]
+    else:
+        items = items[:MAX_ACTIVE]
     for it in items:
         if it.get("mode") == "EXECUTE":
             it["executed"] = _executed(it, receipts)
@@ -296,7 +438,7 @@ def mine(root=None):
             "node_roles": {"key": "support>=3 且 basis 非空", "leaf": "单源候选，报数不判红"},
             "triggers": ["contradiction", "hunger", "gate_gap", "ablation_plan",
                          "abstraction_starvation", "relation_dimension_gap", "pseudo_loop",
-                         "crosscut_leap"],
+                         "crosscut_leap", "consume_candidate"],
             "boundary": "不自动重装/重启宿主；跨宿主同步走正规派生链",
             # R318 用户补充：修复前先查既有 loop/SOP，避免重造轮子。
             # 每一项都写明"复用什么 + 本机制只补什么缺口"，由 validate 真对账。
@@ -331,6 +473,9 @@ def mine(root=None):
                 {"path": "scripts/abstraction_lattice.py",
                  "role": "SOP/LOOP 关系量纲×粒度×层次×主次抽象格",
                  "gap_filled": "抽象饥饿/量纲缺口触发主动提炼，不重造 cognition_graph"},
+                {"path": "references/125-R474-真实认知消费落地SOP.md",
+                 "role": "surfacing→挑真相关→真应用→--record→追踪 reuse 1→2→3 消费五步",
+                 "gap_filled": "补主动闭环视图的真实消费候选 surfacing，使消费每轮可见（reuse_engagement 同源·不重造量具）"},
             ],
         },
         "src_hash": _source_hash(),
@@ -652,6 +797,50 @@ def selftest():
     b6["protocol"]["borrowed_loops"] = []
     e6, _ = validate(b6, reg)
     rep(any("防重造守卫" in x for x in e6), "注入不查既有 loop/SOP 被抓出")
+    b7 = json.loads(json.dumps(base))
+    b7["items"].append({"id": "CONSUME-M-900", "mode": "DECISION", "decision_required": False,
+                        "blocking": False, "role": "leaf", "level": "MECHANISM",
+                        "source": "reuse_engagement", "trigger": "consume_candidate"})
+    e7, _ = validate(b7, reg)
+    rep(not any("CONSUME-M-900" in x for x in e7),
+        "消费候选条目过 validate（decision_required=False 不索登记号·R474）")
+    # R474b 消费候选挑选纯函数判别力（不触盘·合成注入·M-227 分档）
+    _fad = [{"ref": "M-1", "count": 1, "age_rounds": 50},
+            {"ref": "N-2", "count": 0, "age_rounds": 30},
+            {"ref": "C-3", "count": 1, "age_rounds": 10},
+            {"ref": "M-4", "count": 0, "age_rounds": 40}]
+    _fpos = {"M-1": {"position": "landed_not_reused", "count": 1},
+             "N-2": {"position": "landed_not_reused", "count": 0},
+             "M-4": {"position": "dormant", "count": 0}}
+    _r1, _k1, _p1 = _pick_consume(_fad, _fpos)
+    rep(_r1 == "M-1" and _p1 == (1, 1, 1, 1), "一步池优先（reflowed∧reuse=1·最旧先）")
+    _fpos2 = {"N-2": {"position": "landed_not_reused", "count": 0},
+              "M-4": {"position": "dormant", "count": 0}}
+    _r2, _k2, _ = _pick_consume(_fad, _fpos2)
+    rep(_r2 == "N-2", "落地需二兜底（无一步池）")
+    _fad2 = [{"ref": "C-3", "count": 1, "age_rounds": 10},
+             {"ref": "N-2", "count": 0, "age_rounds": 30}]
+    _r3, _k3, _p3 = _pick_consume(_fad2, {})
+    rep(_r3 == "C-3" and _p3 == (0, 0, 1, 0), "推广段兜底（无回流池·C-3 reuse=1）")
+    # R484 C 机制：disposition 排除已处置候选（轮转槽释放·不动率分母）
+    _r4, _k4, _p4 = _pick_consume(_fad, _fpos, disposition={"M-1"})
+    rep(_r4 == "N-2" and _p4 == (0, 1, 1, 1), "disposition 排除一步候选 M-1→落 land0 N-2（轮转槽释放）")
+    # R485 首触率非实例修复：休眠海洋首触评估档（消除 surfacing 域覆盖盲区·最低优先）
+    _fad3 = [{"ref": "D-1", "count": 0, "age_rounds": 20},
+             {"ref": "D-2", "count": 0, "age_rounds": 5}]
+    _fpos3 = {"D-1": {"position": "dormant", "count": 0},
+              "D-2": {"position": "dormant", "count": 0}}
+    _r5, _k5, _p5 = _pick_consume(_fad3, _fpos3)
+    rep(_r5 == "D-1" and "首触评估" in _k5 and _p5 == (0, 0, 0, 2),
+        "休眠海洋首触档（暖档全空→surfacing 休眠·最旧先·消除首触盲区）")
+    _r6, _k6, _p6 = _pick_consume(_fad3, _fpos3, disposition={"D-1"})
+    rep(_r6 == "D-2" and _p6 == (0, 0, 0, 1), "首触档尊重 disposition（D-1 处置→D-2 顶替）")
+    _fpos4 = dict(_fpos3)
+    _fpos4["N-9"] = {"position": "landed_not_reused", "count": 0}
+    _fad4 = _fad3 + [{"ref": "N-9", "count": 0, "age_rounds": 99}]
+    _r7, _k7, _p7 = _pick_consume(_fad4, _fpos4)
+    rep(_r7 == "N-9" and "落地需二" in _k7 and _p7[3] == 2,
+        "暖档优先（land0 非空→surfacing 暖非休眠·首触档让位）")
     rep(all(int(s.get("support", 0)) >= 1 for s in ACTION_SPECS.values()),
         "动作规格自带 support（新增动作不再触发硬编码 KeyError）")
     return ok, rows

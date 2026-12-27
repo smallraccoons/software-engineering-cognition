@@ -197,7 +197,25 @@ def check(root=None):
             first_n = min(int(str(r)[1:]) for r in mapping)
         except ValueError:
             cur_n, first_n = 0, 0
-        if cur_n >= first_n and cur not in mapping:
+        # 复核修复（实践是检验真理的唯一标准）：writer-backfill 轮是 ledger_append
+        # 的兜底补录（note 显式标记、session=""、非正常轮开取号、无 DSH turn 可
+        # 映射）。「当前轮需映射」对它是逻辑不可能——属对非工作轮的过度适用，非真
+        # 缺口（R474 即此例：手写标题 ## R474 被兜底补录 alloc）。判别力不变：真
+        # 实工作轮（非 writer-backfill）仍须映射；检测失败时 wb_rounds 空＝不豁免
+        # ＝不弱化（fail-safe）。
+        wb_rounds = set()
+        try:
+            import alloc_round as _ar
+            for _ev in _ar.read_events(root or default_root):
+                if (_ev.get("event") == "alloc" and _ev.get("kind") == "round"
+                        and _ev.get("note") == "writer-backfill"):
+                    try:
+                        wb_rounds.add("R%d" % int(_ev["num"]))
+                    except (TypeError, ValueError):
+                        pass
+        except Exception:
+            pass
+        if cur_n >= first_n and cur not in mapping and cur not in wb_rounds:
             errors.append("当前轮 %s 未登记 telemetry_round_turns 映射（无法确认本轮成本）" % cur)
         elif cur in mapping and cur not in mapped:
             errors.append("注意力遥测缺少当前轮 %s 的成本（快照陈旧/轮次未映射）" % cur)

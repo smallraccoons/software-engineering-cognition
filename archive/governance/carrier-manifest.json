@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "R450",
- "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。R443 元骨架 SOP 化：机制/模式/范式三层（骨架对账律/对账三角/借骨不借结论）入护照为版本化模式，各绑定真实消费载体（见各 desc），防死骨架。R450 生长拓扑 SOP 化：growth-topology-sop-v1 入护照（实践→抽象＝生长拓扑·层模型＝粒度投影防第六套·协同＝联邦式拓扑·references/120），consumer＝abstraction_lattice --check。",
+ "version": "R465",
+ "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。R443 元骨架 SOP 化：机制/模式/范式三层（骨架对账律/对账三角/借骨不借结论）入护照为版本化模式，各绑定真实消费载体（见各 desc），防死骨架。R450 生长拓扑 SOP 化：growth-topology-sop-v1 入护照（实践→抽象＝生长拓扑·层模型＝粒度投影防第六套·协同＝联邦式拓扑·references/120），consumer＝abstraction_lattice --check。R465 元机制 SOP 化：meta-internalization-flow-v1 入护照（实践-认知深度内化闭环：挖掘→优先级→1-2-3内化→回流→螺旋观测·consumer＝spiral_run --selftest S24-S28）·防死骨架。",
  "patterns": [
   {
    "id": "lifecycle-v1",
@@ -80,6 +80,18 @@
    "desc": "实践认知生长拓扑 SOP（元机制·R450·两指令统一收束·references/120）：实践→抽象非固定流水线而是生长拓扑——认知作为节点生长（时间·轮次/会话 × 空间·层/族），由六类关系量纲（ORDER/DEPEND/RECONCILE/CONTAIN/EQUIV/FEEDBACK）连接；五套层模型（skill L1-L5／M8 L0-L3／抽象格四级／CG 五层／L0–L16 主脊）皆是同一拓扑的粒度投影，新模型须附投影映射（防第六套竞争真值源＝熵增）；按生长补齐时空拓扑关系（格重建纪律·饥饿触发指缺·不伪造边凑全）；协同生长拓扑＝联邦式多层网络（四类有限接口承诺/检验/异常/前馈·三段式只读并行→写隔离→门禁复验·交骨架不交结论·可靠性靠控制机制非互盯）；第一性非实例修复＝单一真值源＋投影映射＋补齐机制＋协同维度。消费载体＝abstraction_lattice --check（拓扑体检·陈旧/量纲缺口/孤岛）＋skeleton_reconciliation（协同维度对账）",
    "version": "v1",
    "consumer": {"script": "abstraction_lattice.py", "check": "--check"}
+  },
+  {
+   "id": "meta-internalization-flow-v1",
+   "desc": "实践-认知深度内化闭环元机制（R465·meta-internalization-flow-v1）：实践→获得认知→根据优先级深度内化（1-2-3）→回流产生层。五段渐进：①挖掘产认知（spiral_run.cognition_mining 调 active_cognition_loop.scan 挖四源候选：消融/机械动作/矛盾/crosscut）②优先级定级（_prioritize_mining：support×层级·key＝role=key 或 level=META_MECHANISM）③深度内化1-2-3（absorption_depth：stage1记下→stage2复用→stage3内化·stuck卡住预警）④回流产生层（reflow_guard：reflowed/weak/missing·认知须落判据/机制/SOP才算闭环）⑤螺旋观测（spiral_run.cognition_internalization 每轮消费③④·使两腿真被机制消费脱死骨架）。消费载体＝spiral_run.py --selftest S24-S28（挖掘优先级/空挖掘无误报/observe只读不回流/内化两腿齐/回流分档和＝总数）＋实跑。",
+   "version": "v1",
+   "consumer": {"script": "spiral_run.py", "check": "--selftest"}
+  },
+  {
+   "id": "multi-paradigm-absorption-depth-v1",
+   "desc": "多范式吸收深度·元框架（范式层·multi-paradigm-absorption-depth-v1）：认知体系＝实用主义奠基的二阶控制论；多范式＝神经伸张×骨骼肌肉强化。神经伸张：一认知经多范式透镜（判据形态/自证/口径/派生/作用域/载体/在场）接入·每透镜＝一复用机会·透镜越多reuse机会越多→吸收越深。骨骼肌肉强化：跨透镜不变者＝承重核·被多范式反复检验不塌＝牢·反常不塌→L3判据/L4元门禁承重。活体判据：骨骼无神经＝雕像（landed_not_reused·落了没人用）/神经无骨骼＝blob（formal_landing·用了没固化）/两者兼具＝活体。深度分级：单范式引用L0-1浅·多范式载体/判据L2-3深·多范式元门禁+回流+复用L4-5闭环。核心命题：提吸收的不是落更多，是让已落的被用起来（神经点火＝复用）——真吸收率低的根因＝系统偏雕像。消费载体＝absorption_audit.py（真吸收率＝absorbed/total·absorbed=reflowed∧(reuse≥2∨gv_practice)·operationalize 本范式核心命题『吸收＝被消费程度』·防死骨架）。",
+   "version": "v1",
+   "consumer": {"script": "absorption_audit.py", "check": "--check"}
   }
  ],
  "carriers": [

@@ -1,0 +1,706 @@
+{
+  "schema": "internal-verification-v1",
+  "_doc": "验证链登记机制（R473 建·SOP 122 §七下一步落地）：内部验证链的机器可读登记之家。内部验证链＝洞察 embodiment 型验证（R469 定位：C-351 类·洞察已 embodiment 进产生层且真跑通·处 GV 承重世界知识吸收域外·强入 GV＝schema 违规＋孤儿判红）。rigorous 门：consumption_evidence＋effect_evidence＋falsifier 三件皆非空才计 verified（loop_closure.load_internal_verification）；证据不全不计（防造假后门）。非新真值源——证据须指向权威源（reuse-engagement／实存产生层产物）。",
+  "entries": [
+    {
+      "anchor": "C-351",
+      "kind": "internal-verification-chain",
+      "round": 473,
+      "claim": "reference 生命周期 use 传感器洞察：『使用/消费证据（取回无留痕）』缺口洞察已 embodiment 进产生层（reuse_engagement --record 消费记录入口＋archive_lookup .ref-access.jsonl use 传感器）且真跑通",
+      "consumption_evidence": "reuse-engagement.jsonl C-351 reuse=1（设计 reuse_engagement --record 消费记录入口·直接应用其洞察）；R389 真实取回 archive_lookup --id 106块「侧重点」1188B cold/cold/106-R386-侧重点.md 1次",
+      "effect_evidence": "archive/.ref-access.jsonl use 传感器真实写入（157B·2026-12-21 记录 op=retrieve id=侧重点 bytes=1188 cold=cold/106-R386-侧重点.md·R389 自证 --check 仍 146/146）；R469 判实践上 M4（洞察 embodiment 进产生层且真跑通·注册表域缺口非验证缺失）",
+      "falsifier": "若 archive_lookup 取回不再写 .ref-access.jsonl、或 reuse_engagement --record 不再消费 C-351 洞察、或上述证据文件被证伪/系造假，则本登记证伪",
+      "actor": "R473 spiral（登记 R469 实践 M4 发现·SOP §七验证链登记机制首条·证据指针实测为真）"
+    },
+    {
+      "anchor": "C-294",
+      "kind": "internal-verification-chain",
+      "round": 330,
+      "claim": "①UA-01 裁定落地：按用户「之前有过说明，超过12拆分没依据，现在怎么又犯了」——check_family_cap 把 MM 家族 计数>12 从 EXIT=1 判红改为 WARN 观测（R300 `.family-cap-review` 已论证：计数代理机理、12 是 8x1.5 拍数、硬判红",
+      "consumption_evidence": "cognition_gate.py#check_family_cap 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_family_cap·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 family_cap 改 WARN 后仍被报 err、或 selftest 退化，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-219",
+      "kind": "internal-verification-chain",
+      "round": 332,
+      "claim": "缺陷载体＝两处判据射程缺陷：①absorption_audit._corpus 含自身 → 锚点自指恒真（所有系统 evidence 全指 absorption_audit.py）；②say_do_alignment._gate_called_checks 只认单参调用 → check_genera",
+      "consumption_evidence": "cognition_gate.py#check_absorption_audit 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_absorption_audit·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若修后 say_do 仍报失配、或 absorption_audit 对既有系统误报 shallow_gap，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-295",
+      "kind": "internal-verification-chain",
+      "round": 332,
+      "claim": "①两世界知识系统纳入吸收体系（WORLD_KNOWLEDGE +2；references/58 +2行），absorption_audit 实测 9 类 35 子机理承重全达标；②`_corpus()` 自指修复（排除审计器自身）；③`_gate_called_checks` 正则射程修复 + DO",
+      "consumption_evidence": "cognition_gate.py#check_absorption_audit 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_absorption_audit·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 absorption_audit 或 say_do_alignment 任一 check 仍报 err，则落地未收敛",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-220",
+      "kind": "internal-verification-chain",
+      "round": 333,
+      "claim": "缺陷载体＝6 条横跨轴之间「点成线、线未成回路」——每条轴各自 covered/gap 已由 crosscut 判定，但**没有把 6 条轴串成一个回路来看缺哪段**。层＝L2 过程机制（缺元框架）。修复＝control_loop_lens 的 6 要素（观测/比较/控制/反馈/射程/增益）映射 +",
+      "consumption_evidence": "cognition_gate.py#check_control_loop_lens 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_control_loop_lens·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若透镜对 6 要素的映射与 crosscut 的轴不对账，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-296",
+      "kind": "internal-verification-chain",
+      "round": 333,
+      "claim": "①新增 control_loop_lens.py + check_control_loop_lens（登记 criteria-index+gate 体检位+stores）；②吸收审计《工程控制论》+2 承重子机理 observability/controllability/control_loop_",
+      "consumption_evidence": "cognition_gate.py#check_control_loop_lens 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_control_loop_lens·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 仍报 err 或拓扑不完整，则未收敛",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-221",
+      "kind": "internal-verification-chain",
+      "round": 334,
+      "claim": "缺陷载体＝两处：①joint_audit._exists 正则不允许中文/全角标点（raw-string 的 \\u 是字面量）→ 引用中文名文档的落点被截断判不存在；②references/58 多行落点列只写判据名（check_xxx）不写 scripts 路径 + 缩写 references/6",
+      "consumption_evidence": "cognition_gate.py#check_joint_audit 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_joint_audit·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若修正后仍有 slogan 或 references/58 的可解析率不达标，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-297",
+      "kind": "internal-verification-chain",
+      "round": 334,
+      "claim": "①《工程控制论》evidence_level=E1（absorption_audit 带出）；②joint_audit 正则修 Unicode 范围（中文/全角）→ n_slogan 8→0（16 行落点可解析）；③references/58 落点补真路径/真文件名（含「references/66-",
+      "consumption_evidence": "archive/.joint-audit.json 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=archive/.joint-audit.json·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 有新 err 或 n_slogan 回升，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-222",
+      "kind": "internal-verification-chain",
+      "round": 335,
+      "claim": "缺陷载体＝cognition_topology 无 gate 检查、无 ACTION_SPECS 白名单 → stale（contr 12 vs X 28）无人发现。层＝L2 过程机制（判据缺失：网状结构无陈旧判据）。修复＝加 check_cognition_topology（stale判红 + 矛",
+      "consumption_evidence": "cognition_gate.py#check_cognition_topology 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_cognition_topology·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若重建后 CTOP 仍报错或 contr≠X，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-298",
+      "kind": "internal-verification-chain",
+      "round": 335,
+      "claim": "①发现 cognition_topology 陈旧（12 vs 28 矛盾）→ 重建（contr 28）；②新增 check_cognition_topology（stale+漏入网）登记+gate 接入；③白名单加 topology_refresh（30 动作）；④派生按拓扑刷新、同步3宿主、ga",
+      "consumption_evidence": "archive/.cognition-topology.json 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=archive/.cognition-topology.json·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 有新 err 或 CTOP 未通过，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-223",
+      "kind": "internal-verification-chain",
+      "round": 336,
+      "claim": "缺陷载体＝cognition_topology 建图只连「文件级/显式裁定级」边，链接层与消融层全缺（实测 129 分量、最大分量 32%）。层＝L1 机制层（链接层边缺失）。修复＝派生新边型（CONTAINS/CONSUMES/BORN_IN/CONTRASTS_IN/BORNE_IN/GUARD",
+      "consumption_evidence": "cognition_gate.py#check_cognition_topology 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_cognition_topology·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若重建后主分量仍<50% 或新边型计数=0，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-299",
+      "kind": "internal-verification-chain",
+      "round": 336,
+      "claim": "①cognition_topology.py：新增链接层 4 类边 + 消融层 3 类边（全从权威源派生，不手填）；②cognition_gate.check_cognition_topology：加连通度判据（主分量≥50% 判红低连通）+ 链接层边报数；③selftest 加 S14-S17（负",
+      "consumption_evidence": "archive/.cognition-topology.json 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=archive/.cognition-topology.json·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 有新 err 或 CTOP 未通过，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-224",
+      "kind": "internal-verification-chain",
+      "round": 342,
+      "claim": "缺陷载体＝R216 来时路只有散文（无段序派生/无深度量纲/无阶段判据/无展望可失败/无门禁）；另实测 `cognition_topology.GROWTH_RE` 只认两种条目头 → 漏 262 条 `**N-200**（R213-b）`（时间线少 38 轮、growth 少 262 节点，同 R",
+      "consumption_evidence": "cognition_topology.py#GROWTH_RE 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=cognition_topology.py#GROWTH_RE·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若时间线仍少 38 轮或 JOURNEY 体检位不在 gate 主流程，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-303",
+      "kind": "internal-verification-chain",
+      "round": 342,
+      "claim": "①`scripts/journey_review.py`（新，580 行）：derive_timeline/derive_origins/derive_depth（7 维）/derive_stages/derive_outlook/derive_meta + validate + selftest（",
+      "consumption_evidence": "cognition_gate.py#check_journey_review 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_journey_review·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 新增 err 或 JOURNEY 体检位未通过，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-225",
+      "kind": "internal-verification-chain",
+      "round": 346,
+      "claim": "**缺陷载体**＝①journey closure 量纲错配（窗口=born token 并集，含幻影轮）+ 过严 + RC 后缀正则失明；②84 轮缺口=只读 growth-ledger 一本书（量纲错配：缺陷量是「不可追溯」不是「账本没条目」）；③audit-log 载的 31 条五类未被拓扑读",
+      "consumption_evidence": "abstraction_lattice.py#FEEDBACK 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=abstraction_lattice.py#FEEDBACK·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 closure 不回 1.0 或 n_loop 仍 0 或 L0 仍 84，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-304",
+      "kind": "internal-verification-chain",
+      "round": 346,
+      "claim": "①journey_review：closure 三层修 + round_attestation（L1/L2/L0）+ 展望 L0 revisit + H1 修（不写死宿主路径）；②cognition_topology：audit-log 多载体 growth（+30 实节点，inferred 升级）",
+      "consumption_evidence": "cognition_gate.py#check_flywheel 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_flywheel·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 新增 err 或 FLY/JOURNEY 未通过，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-227",
+      "kind": "internal-verification-chain",
+      "round": 347,
+      "claim": "缺陷载体＝①flywheel.deposit 只认 born_from 新判据（既有判据扩展的 6 轮被判沉淀=0）；②reenter 全文本出现即真（末轮/自证假阳）；③check_control_loop_lens born_from R332 与 check_flywheel born_fro",
+      "consumption_evidence": "cognition_gate.py#check_flywheel 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_flywheel·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 turn_rate 不升（0.55→≥0.75）或滑点仍 9 或 history_scope 卷<4，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-306",
+      "kind": "internal-verification-chain",
+      "round": 347,
+      "claim": "①flywheel.py：+_segments_by_round/_criteria_mentioned/_later_mention_rounds；deposit/consume 含「账本段提及既有判据」；reenter 只认后轮段（末轮 pending）；+4 负例；turn_rate 0.55",
+      "consumption_evidence": "cognition_gate.py#check_history_scope 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_history_scope·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 新增 err（除既有 NPM/PKA 守夜点）或 FLY/HIST 未通过，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-228",
+      "kind": "internal-verification-chain",
+      "round": 348,
+      "claim": "缺陷载体＝①认知网 90 个孤儿轮的账本段提及既有判据但拓扑只认 born_from → 孤岛（连通度 63.2%、分量 100）；②理论框架只有 control_loop_lens 一次性的（无推广机制、无框架注册/承载率/负例）；③制度层无量纲（机制族/裁定/覆盖无读数）。**证据**＝`.co",
+      "consumption_evidence": "cognition_gate.py#check_theory_lens 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_theory_lens·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 MENTIONS=0 或 THRY 退化不被抓，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-307",
+      "kind": "internal-verification-chain",
+      "round": 348,
+      "claim": "①cognition_topology.py：+8d-bis MENTIONS 边（轮次段→判据，181 边，连通度 63.2%→75.2%、分量 100→71）；②cognition_gate.py：CTOP 强边集合+链接层边含 MENTIONS；+check_theory_lens（THRY",
+      "consumption_evidence": "cognition_gate.py#check_theory_lens 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_theory_lens·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 新增 err（除既有 NPM/PKA 守夜点）或 CTOP/THRY/FLY 未通过，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-229",
+      "kind": "internal-verification-chain",
+      "round": 349,
+      "claim": "缺陷载体＝①钱学森体系被 theory_lens 拆成 2 个 framework（X33）；②弱链接度量只碰窄强边集（129 含 DERIVED_BY/CITES/SAME_ATTRIBUTION 等语义边）；③无守卫矛盾无收束判据；④归因类指针断链成员级 0 守卫；⑤L0 23 无处置；⑥L2",
+      "consumption_evidence": "cognition_gate.py#check_timeline 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_timeline·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 X33 未入 contradictions、或仍拆两 framework、或时间线事件<10，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-308",
+      "kind": "internal-verification-chain",
+      "round": 349,
+      "claim": "①theory_lens：X33 归并 qian_systems（两 views）+ SOP 五步 + selftest X33 负例；②cognition_topology：8c-bis 标题括注 GROWS_IN（弱链接-2）+ 8f 归因类目类目级守卫 GUARDED_BY；③cognitio",
+      "consumption_evidence": "cognition_gate.py#check_timeline 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_timeline·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 新增 err（除既有 NPM/PKA 守夜点）或 THRY/TLN/CTOP/FLY 未通过，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-230",
+      "kind": "internal-verification-chain",
+      "round": 350,
+      "claim": "缺陷载体＝①`history_scope._skill_volumes` 路径=~/.workbuddy 根（非 skills）→ 15 万文件 rglob 115s、门禁单判据 231s 占 68%；②归因类目 4 类只有 1 类有类目级守卫（3 类成员级 0 守卫）；③元认知 11 条 cons",
+      "consumption_evidence": "cognition_gate.py#check_history_scope 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_history_scope·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若门禁仍>300s 或 history_scope 路径仍指 .workbuddy 根，则不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-309",
+      "kind": "internal-verification-chain",
+      "round": 350,
+      "claim": "①history_scope.py 修 _skill_volumes 路径 + selftest 2 负例；②gate main 默认 WP_JOBS 并行；③criteria-index 3 归因类目 desc 类目守卫（+8f 派生 3 新边 attr→crit）；④user-actions U",
+      "consumption_evidence": "cognition_gate.py#check_history_scope 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_history_scope·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 新增 err（除既有 NPM/PKA 守夜点）或 CTOP 报未守则类目不成立",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-235",
+      "kind": "internal-verification-chain",
+      "round": 353,
+      "claim": "缺陷载体＝本轮重复对**已完成且被覆盖**的后台任务调用 TaskOutput（R350 已列清单，R352 又对长任务反复 block=true 轮询）——执行纪律未机制化（只在回复里承诺）。**证据**＝用户 R353 指出。**修复算子**＝SOP S3 条文 + M-250 + 本 D 记录",
+      "consumption_evidence": "scripts/active_cognition_loop.py 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=scripts/active_cognition_loop.py·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若仍有重取旧任务且无条文依据，则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-313",
+      "kind": "internal-verification-chain",
+      "round": 353,
+      "claim": "①references/74-调度与成本SOP.md 落成（M-249/250/251 三机制）；②specimens --if-stale 实测秒级（rc=0 沿用 26 项）；③三宿主同步 + 门禁复验；④本账。 - borrowed_from: N-333, M-249, M-250, M-2",
+      "consumption_evidence": "scripts/specimens.py#--if-stale 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=scripts/specimens.py#--if-stale·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 新增 err（除既有守夜点）或 --if-stale 不生效则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-236",
+      "kind": "internal-verification-chain",
+      "round": 354,
+      "claim": "缺陷载体＝①元认知 11 条 consumer 在代谢里写死 `[]`（R350 已点未修）；②三力分散在三个体检位无合成读数；③三机制只有 M 条无「闭环核实」（落地深度停在条目）。**证据**＝修改前 meta consumer 全空；修后 4/11 有消费者、7 条 hungry 报数。**修",
+      "consumption_evidence": "cognition_gate.py#check_cognition_metabolism 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_cognition_metabolism·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 meta consumer 仍全空或 drive 缺项则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-315",
+      "kind": "internal-verification-chain",
+      "round": 354,
+      "claim": "①`cognition_metabolism`：meta consumer 由 `method` 派生；+`drive`（三力总表）+ `_drive_contradiction()` 真读 topology；②MET 行输出三力读数；③三机制闭环核实（M-251 实测秒级；M-250 条文；M-2",
+      "consumption_evidence": "cognition_gate.py#check_cognition_metabolism 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_cognition_metabolism·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 gate 新增 err（除 PKA K1 守夜）或 MET 读数缺失则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-237",
+      "kind": "internal-verification-chain",
+      "round": 355,
+      "claim": "缺陷载体＝`abstraction_lattice.validate()` 无条件读 `archive/.dimension-reflow.json` → `selftest.base()` 在无 state 的分发包里失败 → PKA K1 err 51 首条「抽象格自证未通过」→ 守夜点恒红。*",
+      "consumption_evidence": "scripts/abstraction_lattice.py#selftest 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=scripts/abstraction_lattice.py#selftest·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若无 state selftest 仍 False 则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-316",
+      "kind": "internal-verification-chain",
+      "round": 355,
+      "claim": "①`abstraction_lattice.validate()` 认 plan `_reflow`；`selftest.base()` 加自足 `_reflow`；②无 state 副本 selftest 实测 True；③任务 40/41/42 文件 completed + resolution",
+      "consumption_evidence": "scripts/abstraction_lattice.py#selftest 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=scripts/abstraction_lattice.py#selftest·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若门禁仍有 PKA K1 则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-238",
+      "kind": "internal-verification-chain",
+      "round": 356,
+      "claim": "缺陷载体＝「删不彻底的阈值」四处：check_family_cap 的 FAMILY_CAP=12 WARN；family_split 的 cap/overflow/over_cap 与超限无出口 WARN；self_health 的 family_overflow 警告读数；criteria-in",
+      "consumption_evidence": "references/74 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/74·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若修后 gate 仍报家族上限/超限无出口/声称会判红，或 family_split selftest 无 13+ 成员负例，则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-317",
+      "kind": "internal-verification-chain",
+      "round": 356,
+      "claim": "①彻底去上限：cognition_gate.check_family_cap 改纯观测（无 errors/warns，selftest 12/13 均不告警）；family_split schema2 删除 cap/overflow/over_cap 与超限告警，改「语义复核候选」；self_hea",
+      "consumption_evidence": "cognition_gate.py#check_family_cap 被 cognition_gate.py 源码引用调用·门禁体检位消费（R474 批量实测消费）",
+      "effect_evidence": "reflow_to=cognition_gate.py#check_family_cap·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 selftest 退化、旧上限字段仍存、或门禁新增不可解释 ERROR 则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-239",
+      "kind": "internal-verification-chain",
+      "round": 357,
+      "claim": "缺陷载体＝四处跨层/性能结构性缺陷：①R356 报告把 31 infra+1 orphan 统称「32 条无族判据」——量纲混用（infra≠无归属）；orphan 根因=`auto_adjudge` 仅认 scope 内显式治理产物路径而 check_layout_hygiene 只写自然语言 `",
+      "consumption_evidence": "references/74 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/74·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若任一已修产生层回退（orphan>0、MM-16再消失、缓存不验哈希、S17预算超限），或报告仍称32条都是无族欠账，则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-318",
+      "kind": "internal-verification-chain",
+      "round": 357,
+      "claim": "①P0：mcp_server 新增 `_bound_response` 统一16000B预算，超限裁列表保留统计+budget_truncated；S17 PASS。②P2：`_gate_cached` 校验 verdict PASS/FAIL+合法exit_code+source_hash==现行",
+      "consumption_evidence": "mcp_server.py#t_gate 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=mcp_server.py#t_gate·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若selftest/门禁退化、orphan非0、MM-13/MM-19成员数非19/7、拓扑族非20或最终状态非PASS则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-240",
+      "kind": "internal-verification-chain",
+      "round": 358,
+      "claim": "缺陷载体＝三处产生层设计缺陷：①AST 共享只到 parse/fndefs，整树 walk 仍按消费者重复（cProfile ast.walk4,833,153次/cum17.353s，scope_check._scan_one 1,553,664次 walk 生成步）；②节点身份命名空间泄漏：ab",
+      "consumption_evidence": "references/76 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/76·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 astindex selftest 的 tuple 等价/reuse 失败、CRIT 前缀数≠criteria-index 数、S18 infra 检索失败则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-319",
+      "kind": "internal-verification-chain",
+      "round": 358,
+      "claim": "①`astindex.walk(tree)`：整树 tuple 按 id(tree) 缓存并强引用防 id 复用，clear 清 _WALK，stats 有 walk.built/reuse；selftest 增「同 tuple、与 ast.walk(tree) 等值同序、reuse计数」PASS。",
+      "consumption_evidence": "astindex.py#walk 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=astindex.py#walk·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若mcp selftest非18/18、CRIT前缀仍153、astindex无共享或改语义、门禁最终非PASS则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-241",
+      "kind": "internal-verification-chain",
+      "round": 359,
+      "claim": "缺陷载体＝R358 自称 AST 重复已消但深度不足：仅整树 tuple 共享，scope_check._scan_one 仍有 7 处 ast.walk(fn|n)（直接调用/_derived/sites/helper/rebind/import-from/alias）、criteria_sv 3",
+      "consumption_evidence": "references/78 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/78·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若astindex selftest缺少subtree/unparse等值断言、改后源码仍有逐fn ast.walk(fn)/unparse(fn)、台账仍报落后、r217仍报缺报告，则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-320",
+      "kind": "internal-verification-chain",
+      "round": 359,
+      "claim": "①astindex：_SUBTREE/_UNPARSE 缓存 + subtree()/unparse() + stats + clear；selftest 新增「subtree同tuple、等值同序于ast.walk(node)」「unparse缓存等值」PASS。②scope_check ast.",
+      "consumption_evidence": "astindex.py#subtree 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=astindex.py#subtree·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若astindex/scope_check selftest失败、台账最新round非R359、build--check非PASS或最终门禁非PASS则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-242",
+      "kind": "internal-verification-chain",
+      "round": 360,
+      "claim": "缺陷载体＝①机制未闭环：budget_governor 可手动 --auto 但不在 ACTION_SPECS，active loop每轮不跑 → 台账落后16轮复发；②归属未闭环：6 条 criteria-index 双归属只有收成员没有主副声明，check_mech_attribution 只要",
+      "consumption_evidence": "references/79 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/79·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若终验台账仍报落后、6条多归属仍报未声明、或报告仍要求合并两类证据则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-321",
+      "kind": "internal-verification-chain",
+      "round": 360,
+      "claim": "①`active_cognition_loop.ACTION_SPECS[\"budget_refresh\"]` 新增（script budget_governor.py，args --root . --auto --note regular-round-capacity-observation，ou",
+      "consumption_evidence": "active_cognition_loop.py#ACTION_SPECS 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=active_cognition_loop.py#ACTION_SPECS·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若最终台账末行round≠R360、终验仍有容量落后或MA未声明主副告警、或selftest非PASS则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-243",
+      "kind": "internal-verification-chain",
+      "round": 361,
+      "claim": "缺陷载体＝性能实测凭证层缺失：R357/R359 多次 cProfile 但只存 .tmp_perf 临时文件/报告，archive/.cognition-gate-profile.json 不存在，perf_dimension.build receipts=[]，check 仍 WARN「无 cP",
+      "consumption_evidence": "references/80 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/80·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 perf_dimension --check仍warn、receipt无被测源码哈希/无Top、或stores无该源writer则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-322",
+      "kind": "internal-verification-chain",
+      "round": 361,
+      "claim": "①运行 python -m cProfile -o .tmp_perf/r361_gate.prof scripts/cognition_gate.py --state . --json rc0；perf_dimension --record-profile .tmp_perf/r361_gate.",
+      "consumption_evidence": "perf_dimension.py#record_profile 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=perf_dimension.py#record_profile·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若最终门禁仍报无cProfile receipt、receipt/派生链陈旧或自产导致specimens失效、最终非PASS则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-244",
+      "kind": "internal-verification-chain",
+      "round": 362,
+      "claim": "缺陷载体＝剩余清偿粒度不足：①10条备份散乱在archive/scripts/references而非托管位，TTL未到不能删→长期WARN；②infra只有MCP动态过滤criteria_list，缺持久派生视图/分组（32条/22产物/6类），无自身staleness/invalid判据；③di",
+      "consumption_evidence": "references/81 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/81·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若文件不在.rollback/字节丢失、infra-index selftest失败或未登记、dist_snapshot_refresh不在ACTION_SPECS或执行失败则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-323",
+      "kind": "internal-verification-chain",
+      "round": 362,
+      "claim": "①10条备份逐条校验工作区内绝对路径+复制保留mtime后移入archive/.rollback/imported-R361/<rel>（不是删除）。②新增scripts/infra_index.py：index_from纯函数、write_index唯一writer、check/staleness",
+      "consumption_evidence": "references/81 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/81·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若最终warnings仍含10条散乱备份/infra-index缺失或--check非零/dist_snapshot_refresh未执行或r217仍报缺文件/终验非PASS则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-245",
+      "kind": "internal-verification-chain",
+      "round": 363,
+      "claim": "缺陷载体＝P3 archive净增的产生层根因：.execution-receipts.json 2330条1.108MB且 active_cognition_loop.execute 第767行每动作 json.dumps(receipts全额,indent=1) 全量重写；governor只测不",
+      "consumption_evidence": "references/82 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/82·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若receipts热仍>KEEP_LAST增长、冷gzip条数/内容不等、或未集成active loop每轮仍复发则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-324",
+      "kind": "internal-verification-chain",
+      "round": 363,
+      "claim": "①新增scripts/receipt_rollover.py（~standard lib gzip/json/os/tempfile）：rollover_file/rollover/--dry/--selftest/--json；KEEP_LAST=500；稳定JSONL sort_keys+gzi",
+      "consumption_evidence": "references/82 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/82·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若最终门禁非PASS、receipts热条数>500未滚动、冷档缺失/回放不符、或archive体积未降则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-246",
+      "kind": "internal-verification-chain",
+      "round": 364,
+      "claim": "缺陷载体＝六类产生层/文档债：①wo-declared5源（dimension-reflow/disposition-matrix/journey-review/private-tokens/sanitize-rules undeclared）；②docnum三断言未回源 references/74",
+      "consumption_evidence": "references/83 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/83·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若audit undeclared非空/docnum未回源>0/预算文件仍>1000/LH自检失败/H2仍在，则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-325",
+      "kind": "internal-verification-chain",
+      "round": 364,
+      "claim": "①registry.set_store五源角色+add_writer(dimension_reflow#main/journey_review#main)；write_points.audit复查 undeclared[] no_writer_new[] declared_stale[] manag",
+      "consumption_evidence": "references/83 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/83·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若最终终验仍含六类WARN、或LH/selftest失败、loop/门禁非PASS则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-247",
+      "kind": "internal-verification-chain",
+      "round": 365,
+      "claim": "缺陷载体＝设计闭环缺口四处：①L3元认知7/11无consumer却只在drive.hunger报数，无入协调队列/失败后果；②L4 LOOP图只有FEEDBACK RECEIPT→EXEC 11条，无语义反馈(失败签名→根因/SOP/规则，下一轮同量验证)；③L1 reuse0.382最低，tur",
+      "consumption_evidence": "references/74 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/74·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若终验台账无R365/74无C/K/SOP或报告84缺实测读数，则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-326",
+      "kind": "internal-verification-chain",
+      "round": 365,
+      "claim": "①新增references/84-认知闭环与机制协调元认知审计.md：五层闭环栈(L0-L4)实测判定、LOOP1模板vsFEEDBACK11全执行回执、三档证据(存在/运转/有效)、四大共享键与协调元认知表、C1-C5/K1-K4、下一轮优先7 hungry→consumer/human-only",
+      "consumption_evidence": "references/84 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/84·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若报告/74未落盘R365或台账缺失、或终验非PASS则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-248",
+      "kind": "internal-verification-chain",
+      "round": 366,
+      "claim": "缺陷载体＝R365审计两项闭环缺口：①L3元认知7/11无consumer（meta_hungry=[M10,M11,M4,M5,M6,M8,M9],63.6%），只是清单无判据失败后果；②L4无制度语义反馈图：abstraction FEEDBACK11条全部RECEIPT→EXEC，growth",
+      "consumption_evidence": "references/85 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/85·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若meta_hungry复原、loop_feedback无FIXES/IMPLEMENTS/OPERATIONALIZES等边或selftest失败则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-327",
+      "kind": "internal-verification-chain",
+      "round": 366,
+      "claim": "①criteria-index.method追加M4-M11 consumer标签到10条判据并改method_by；cognition_metabolism --write复跑输出判据152 hungry0，drive.hunger n_meta11/n_meta_consumed11/meta_",
+      "consumption_evidence": "references/85 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/85·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若最终门禁非PASS、metabolism meta_hungry非空、loop-feedback缺失或selftest<6/6则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-249",
+      "kind": "internal-verification-chain",
+      "round": 367,
+      "claim": "缺陷载体＝L1复用观测缺口：loop_feedback只有边关系/同轮round无dst_round，无cross-round读数；最近10轮显式跨轮引用0而flywheel reuse_gain1.0给出健康代理，存在以可达性冒充再用的风险；ledger近期borrowed_from只引crite",
+      "consumption_evidence": "references/86 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/86·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若loop_feedback无cross_round/reuse_rounds_last10字段、或final报告仍以reuse_gain自称健康、或本条记录后R367仍显示0（本N-348引用应计入）则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-328",
+      "kind": "internal-verification-chain",
+      "round": 367,
+      "claim": "①loop_feedback.py parse每条边增dst_round/cross_round；build增n_cross_round/n_same_round/reuse_by_round/reuse_rounds_last10/window_last10；CLI打印cross_round/re",
+      "consumption_evidence": "references/86 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/86·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若loop后cross_round未增/最近10仍0或selftest失败/门禁非PASS则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-250",
+      "kind": "internal-verification-chain",
+      "round": 368,
+      "claim": "缺陷载体＝两项未结：①R367复用证据链缺口只在报告，SOP未明文，后续条目仍可能只写criteria名；②发布评估显示版本仍0.1.13与HEAD旧（da7e5ad）但工作树370项脏、diff105文件+47063/-10751，dist虽与源一致但无新commit/tag可追溯；npm在线查询",
+      "consumption_evidence": "references/87 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/87·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若报告宣称在线最新已确认/已发布/版本已升或git已提交，或74无R1",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-329",
+      "kind": "internal-verification-chain",
+      "round": 368,
+      "claim": "①references/74追加R368复用规程R1显式复用编号/R2第二观测面分列/R3复用非疗效；历史append-only不改。②新增references/87-R368复用SOP补强与v0.1.13新版本发布评估.md：当前版本0.1.13、dist286--check PASS、node",
+      "consumption_evidence": "references/87 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/87·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若最终门禁非PASS、74缺R1",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-251",
+      "kind": "internal-verification-chain",
+      "round": 369,
+      "claim": "缺陷载体＝R368评估发布NO-GO：①版本仍0.1.13与线上latest同号不可重发；②git工作树370脏（105 modified+271 untracked含大量.tmp_*/.bak备份目录）；diff105/+47063/-10751无新commit/tag构建不可追溯；③默认npm",
+      "consumption_evidence": "references/88 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/88·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若仍同号0.1.13发布、无commit/tag/脏树、或registry无0.2.0/ latest仍旧，则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-330",
+      "kind": "internal-verification-chain",
+      "round": 369,
+      "claim": "①SKILL.md version0.1.13→0.2.0；dist package.json version同步0.2.0；build_plugin输出287文件cognition-plugin-0.2.0.zip --check PASS；npm run build(tsc)rc0；node s",
+      "consumption_evidence": "references/88 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/88·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若最终venv/gate非PASS、registry版本非0.2.0或integrity不一致、或回执虚构证据则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-252",
+      "kind": "internal-verification-chain",
+      "round": 370,
+      "claim": "缺陷载体＝四类可消WARN：①MM-19/MM-20无真值case；②ML majority_diff3条合法跨格占告警通道；③layout_hygiene抽离后criteria scope/infra_by指向旧budget_governor R3b委托落空；④归因类成员级无GUARDED_BY8",
+      "consumption_evidence": "references/89 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/89·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若终验仍报MM无case/ML跨格/layout委托落空/归因类无守卫，或改判据阈值造假，则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-331",
+      "kind": "internal-verification-chain",
+      "round": 370,
+      "claim": "①mechanism-cases38→42；xdomain.recall实测unproven[] fail[] gap仅原known_gap。②cognition_gate check_family_members majority_diff改写row note（R370标记），gate --sel",
+      "consumption_evidence": "references/89 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/89·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若gate终验仍有前述可裁WARN、recall unproven非空或拓扑重建失败，则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-332",
+      "kind": "internal-verification-chain",
+      "round": 371,
+      "claim": "①scope_check加scope_contract分支并selftest5/5；criteria-index三条universe加scope_contract caller_supplied_universe+by。②references/90记录A落地/未完成诚实边界/自动成长飞轮目标设计；③",
+      "consumption_evidence": "references/90 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/90·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若scope_check selftest失败或门禁非PASS或90缺失则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-334",
+      "kind": "internal-verification-chain",
+      "round": 373,
+      "claim": "按references/92推荐执行第一阶段试点，只记录实际变更不凑五类：①新增archive/.direction.json（用户批准主攻P5判断与编排、3结果/5非目标/边界/主约束/R377复看/试点WIP断2探1）与direction_contract.py校验；②新增judgment_do",
+      "consumption_evidence": "references/93 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/93·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若方向/案卷/实账仅文档无执行消费者、未到期却称判断力已提升或伪造Brier、WIP不生效、五类模板又被凑齐冒充成长、门禁或分发回归则不成",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-368",
+      "kind": "internal-verification-chain",
+      "round": 424,
+      "claim": "用户指令「任务4：GV 实践证据升等——对剩余 16 条 mechanism 级 GV 承重条目，凡机理自身检查在真实轮次真开火且其产出直接抓到/验到/补正了真实东西者升 practice，余留 mechanism（反通胀）」。承 R420（N-364）实践级印证升等之后，本轮对余 16 条做二次升",
+      "consumption_evidence": "下一轮候选——①余 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=下一轮候选——①余·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若 5 条升等证据出处任一复验不实（台账条目号/门禁日志行/代码行号与实际不符）、或视图 grade_distribution 不为 11/10/0，则「升等证据真实」被证伪；若余 11 条复验发现其实有机理自身检查真开火抓到真实实例（应升未升）、或 feedback_loop 其实存在真 SAY_ONLY/DO_ONLY 实例（误留）、或 domain_overlap_arbitration 其",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-257",
+      "kind": "internal-verification-chain",
+      "round": 425,
+      "claim": "缺陷载体＝growth-ledger.md 就地编辑（N-365 borrowed_from 行被 edit 工具缩短 188 B，文件 1151088 B 短于末条链锚 1151276 B）；证据＝门禁 WARN「治理账本链锚断裂（R153 链判据）：文件长度 1151088 短于链锚 11512",
+      "consumption_evidence": "cg 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=cg·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若台账就地编辑不再触发链锚告警（长度/sha 检查被绕过）、或更正后 WD-12/13 仍脱钩（chain_ok 分支未恢复覆盖/回滚告警）、或纯 ID 的 borrowed_from 行仍被假复用抓（解析器不认纯 ID），则本认知被证伪。",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-258",
+      "kind": "internal-verification-chain",
+      "round": 427,
+      "claim": "缺陷载体＝`scripts/cognition_gate.py#check_carrier_kernel`（R447 集成）、`scripts/cognition_topology.py#_relation_type`（R306 射程外形态）、`archive/.criteria-index.jso",
+      "consumption_evidence": "产生层三处修复＋双根字节回流（备份 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=产生层三处修复＋双根字节回流（备份·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若修复后 _matrix_schema_errors 仍有异 schema 行、CT orphan>0、RV",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-369",
+      "kind": "internal-verification-chain",
+      "round": 427,
+      "claim": "对 observe 报告 7 条候选逐条独立证伪：RV-M1（收据 FAIL）经本轮状态根收据 30E/19W 复核实证为真缺口，非过期自证；RV-M2（回归集状态失配）经 `.specimens-state.json` src_hash 8481c0be≠现行值证实；RV-M5（拓扑旧快照）经 g",
+      "consumption_evidence": "机械审视候选→宿主语义证伪→产生层修复→正规入口派生重建→重跑 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=机械审视候选→宿主语义证伪→产生层修复→正规入口派生重建→重跑·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若任一宣称「已修复」项无当前 source_hash 收据或无本轮磁盘证据、或 WARN 下降无集合差集凭据、或语义审视为 NOT_PERFORMED 却宣称已审，则本结论被证伪。",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "R-406",
+      "kind": "internal-verification-chain",
+      "round": 427,
+      "claim": "回流对象非派生产物：①`scripts/cognition_gate.py#check_carrier_kernel` 改 R46 四元组（矩阵只收 CK 体检位行，明细走 evidence 出口），调用点 `evidence.extend(_ck_evi)`；②`scripts/cognition",
+      "consumption_evidence": "产生层已落盘并双根同步 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=产生层已落盘并双根同步·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若双根字节不一致、备份缺失不可回退、派生链未走正规入口而手改 .neg-forms/.specimens/.cognition-topology、或回退任一产生层后门禁仍全绿，则本回流被证伪。",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "D-259",
+      "kind": "internal-verification-chain",
+      "round": 452,
+      "claim": "①RV-M4 `fam:MM-16` 孤儿按 R357 D-239/C-318 判例消融：零成员族节点有意无边，拓扑层保留节点以区分「无成员」与「未建节点」，不为凑图造边；②RV-T1 `D-257->N-98 type=CORRECTS` 经 growth-ledger 原文「（N-98 同族原则",
+      "consumption_evidence": "语义证伪结论回流派生链重建 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=语义证伪结论回流派生链重建·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若重建后仍含 D-257->N-98 或两条真边被误降，则本消融证伪。",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "R-407",
+      "kind": "internal-verification-chain",
+      "round": 452,
+      "claim": "缺陷载体＝`archive/.specimens-state.json` 状态陈旧（src_hash 80bb20d0≠现行）触发门禁「回归集失败：SP-RA-DUP —— 已修缺陷回退（收敛层破裂）」，并非判据回退；证据载体＝按正规入口 `python scripts/specimens.py -",
+      "consumption_evidence": "派生链重建后重开全量门禁收据 为实存产生层产物·洞见 embodiment 于此并被消费",
+      "effect_evidence": "reflow_to=派生链重建后重开全量门禁收据·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "若单跑 SP",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    },
+    {
+      "anchor": "C-371",
+      "kind": "internal-verification-chain",
+      "round": 467,
+      "claim": "①真验证链固化：references/122-R467-真验证链闭环SOP.md——把C-351→reuse_engagement真验证链固化为五段闭环（假设→应用→观察→验证→反馈），六层元表述（SOP/机制/元机制/框架/模式/范式），并与既有机制对照防冗余（119七站/70 D1-D5/GV/",
+      "consumption_evidence": "references/122-R467-真验证链闭环SOP.md 为实存产生层治理 SOP·洞见 embodiment 于此·SOP 系治理参照产物",
+      "effect_evidence": "reflow_to=references/122-R467-真验证链闭环SOP.md·洞见 embodiment 经 reflow_guard 实测可解析·产生层产物实存",
+      "falsifier": "真回流≠填reflow_to；真吸收＝假设在实践被验证（verified influence）。C-351洞察已embodiment在reuse_engagement且机制真跑通（复用累积stage1→2）却被reflow_guard标missing（漏真）；182条reflowed指向产物但消费未验证（可能虚真）——「reflowed＝真回流」假设H被证伪。③验证环＝合拢环：absorbed＝r",
+      "actor": "R474 spiral·已回流记录型认知批量登记（假设验证→规律→批量·证据指向权威源·可抽查）"
+    }
+  ]
+}

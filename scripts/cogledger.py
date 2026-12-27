@@ -263,6 +263,21 @@ def _hit_anchor(path, anchor):
             return ok
         except Exception:
             return False
+    # R475：doc 锚点冷存链（R169「轮转与锚点互斥」同一母题第 2 次复现）。
+    # 轮转把整节（含标题）迁入 `archive/cold/` 后暖层只留 `[已归档]` 桩，直命必落空；
+    # 原实现只在 SKILL.md 走 payload 冷存链，知识卷 doc: 锚点迁出即判 BAD——等于
+    # 禁止轮转被任何认知指向的文档。解析跟冷存桩落到**真实存在的冷存原文**（只允许
+    # 一跳；冷存文件不存在或原文不含锚点仍判 False，判别力不降）。
+    try:
+        import payload as _PL
+        base = Path(path).resolve().parent.parent
+        for _m in _PL._ARCH_RE.finditer(txt):
+            rel = _m.group(1).strip()
+            q = Path(rel) if os.path.isabs(rel) else (base / rel)
+            if q.is_file() and n(anchor) in n(_read(q)):
+                return True
+    except Exception:
+        pass
     return False
 
 
@@ -1180,6 +1195,26 @@ def selftest():
         ok = got == want
         bad += 0 if ok else 1
         print('  %-18s → %-9s %s' % (label, got, 'OK' if ok else 'FAIL(应 %s：%s)' % (want, why)))
+
+    # R475：doc 锚点冷存链——迁出节锚点跟 `[已归档]` 桩落到冷存原文才算命中；
+    # 冷存不含该锚点/仅桩文字提及均判 False（防「桩文字冒充承载」假阳性）。
+    _sk = os.path.join(tmp, 'cold-skill')
+    os.makedirs(os.path.join(_sk, 'references'), exist_ok=True)
+    os.makedirs(os.path.join(_sk, 'archive', 'cold'), exist_ok=True)
+    io.open(os.path.join(_sk, 'archive', 'cold', 'x.md'), 'w',
+            encoding='utf-8').write('## 16. 锚点示例\n\n正文只剩这一段。\n')
+    _doc = os.path.join(_sk, 'references', 'd.md')
+    io.open(_doc, 'w', encoding='utf-8').write(
+        '## [已归档] 16. 锚点示例\n\n'
+        '> [已归档] 16. 锚点示例 · 24 B → archive/cold/x.md\n\n暖层无正文。\n')
+    for label, doc, anchor, want in (
+            ('冷存链命中', _doc, '16. 锚点示例', True),
+            ('冷存不含锚点', _doc, '量子完备性', False),
+            ('桩文字不冒充承载', _doc, '已归档', False)):
+        got = _hit_anchor(doc, anchor)
+        bad += 0 if got == want else 1
+        print('  %-18s → %-9s %s' % (label, '命中' if got else '未命中',
+                                      'OK' if got == want else 'FAIL(应 %s)' % want))
 
     # 状态机：合法边放行、非法边拦截
     ob = {'id': 'T-1', 'state': 'retired', 'since': TODAY}

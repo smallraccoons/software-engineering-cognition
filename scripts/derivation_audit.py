@@ -41,7 +41,9 @@ def _round_of(s):
 
 
 def load_index(root):
-    p = os.path.join(root, "archive", ".criteria-index.json")
+    # 引擎资产用 paths.eng（ENGINE_ROOT），不用 root 拼（SS 作用域：发布后陌生项目 root 无 archive/）
+    import paths as _P
+    p = str(_P.eng("archive", ".criteria-index.json"))
     with io.open(p, encoding="utf-8") as fh:
         return (json.load(fh).get("criteria") or {})
 

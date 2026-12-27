@@ -76,6 +76,13 @@ ENGINE_ARCHIVE_ASSETS = (
     ".scale-waivers.json",
     # R372：阈值逐项证据/到期限 waiver 册是规则输入，随包分发；与本册同判据「被判据读取且不含项目数据」。
     ".threshold-basis-evidence.json",
+    # R475：模式护照（carrier-manifest.json）被 skeleton_reconciliation.check_pattern_consume /
+    # carrier_kernel / carrier_lifecycle / abstraction_lattice 读取，内容为 patterns/consumer
+    # 声明（规则，不含项目数据）⇒ 按本清单判据属引擎。R465 把它落在 archive/governance/ 却
+    # 未登记，被 pack 的「archive/governance 属 state」规则整体排除 ⇒ PKA K1 隔离副本实测
+    # 「模式护照不可解析：archive/governance/carrier-manifest.json」判红（新增引擎资产忘了
+    # 登记清单第 N 次，R229/R239/R247 同族）。登记唯一声明源，pack.ENGINE_FILES 自动派生。
+    "governance/carrier-manifest.json",
     # R179：治理裁定表。缺了它，判据仍能跑，但「为什么这样定 / 什么时候该推翻」
     # 没有载体——换人接手时只能重裁。故属引擎（同 .gate-spec.json 的归属判据：
     # 换成空，裁定史即归零）。

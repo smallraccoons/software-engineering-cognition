@@ -120,9 +120,14 @@ def plan_doc(path, pol, current_round=None):
         cutoff = current_round - keep_recent + 1  # 保留当前轮与最近 keep_recent-1 轮
         if fn_round >= cutoff:
             return None  # 近窗口报告保持暖层可读
-        for b in blocks:
-            if b["round"] is None:
-                b["round"] = fn_round
+        # R466 外科修复：仅当全文没有任何显式轮号节（纯轮次报告）时才回填轮号；
+        # 已含显式轮号节的知识卷/活SOP，其无轮号节＝核心锚（定义/边界/纪律），
+        # 不得回填文件名轮号——否则核心节被当旧轮整篇迁出，把活SOP打碎
+        # （references/120 的一～八节险些因此全迁）。纯报告（R381）行为不变。
+        if not any(b["round"] is not None for b in blocks):
+            for b in blocks:
+                if b["round"] is None:
+                    b["round"] = fn_round
         rnd = [b for b in blocks if b["round"]]
         if not rnd:
             return None
@@ -648,6 +653,14 @@ def selftest():
     theory = refs / "77-纯理论.md"
     theory.write_text("## 概念\n\n不是轮次日志。\n", encoding="utf-8")
     rep(plan_doc(theory, pol, current_round=352) is None, "R382自证：无轮次来源的理论文档永不迁出（硬锚点）")
+    # R466自证：活SOP（无轮号核心节＋显式轮号节）——无轮号核心节是锚，不回填不迁
+    _NL = chr(10)
+    sop = refs / "120-R450活SOP.md"
+    sop.write_text(_NL.join(["# 120", "", "## 一、核心定义", "", "core one", "", "## 二、核心边界", "", "core two", "", "## 九、R452 追加", "", "update one", "", "## 二十、R466 追加", "", "update two", ""]), encoding="utf-8")
+    p_sop = plan_doc(sop, pol, current_round=466)
+    rep(bool(p_sop) and len(p_sop["move"]) == 1 and p_sop["move"][0]["round"] == 452
+        and len(p_sop["anchor"]) == 3,
+        "R466自证：活SOP无轮号核心节不回填不迁出（只迁早于cutoff的显式轮号节·核心与当前轮保留）")
     (tmp / "state.json").write_text('{"round":"R352"}', encoding="utf-8")
     plans = plan(tmp, 5)
     rep(len(plans) == 1 and plans[0]["fname"] == old.name, "R382自证：plan()按state.round只-plan旧报告、不含理论文档")

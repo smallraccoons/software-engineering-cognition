@@ -6182,6 +6182,8 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 
 **M-287（R452·四缺失补齐：生长路径纵轴建模——顶层源死锁＋上升边＋认知反馈＋顶层存活测量）** 用户指令 R452：「补齐，按照第一性原理，深度推进这四条缺失的内容，使用子智能体加速。全力推进补齐！！！，在过程中，推进SOP机制、元机制、框架、模式、范式的SOP」。第一性根因＝纵轴未建模未测量＋MOTHER_RULE 顶层源死锁（生产器只门控 ACL mode=DECISION，实测 12 项全 EXECUTE／0 DECISION → 顶层 0 节点，生长路径在 FAMILY 断），四缺失同根逐一补齐。①顶层源死锁消解＝MOTHER_RULE 从两个真实权威源派生（非手填非伪造）：carrier-manifest 13 模式（各带真实 consumer·scripts/ 口径 13/13 可解析）＋essence E1–E5（各带真实 criterion·E2=Practice loop 是认知环母规则声明）＝18 顶层节点；_src_hash 纳入 CM_REL/EC_REL（稳定治理件·无派生链反馈环·与 ACL 收据每轮追加只取 DECISION 不同）。②无上升边消解＝essence criterion→CRIT 构建时验证目标存在才落 CONTAIN＝4 条真上升边（E1→check_references_budget／E2→check_motif_carrier／E3→check_retirement_edges／E4→check_neg_forms·全角括号切分救回 E4 字面假阴性）；ascent_coverage=0.222 被测量；FAMILY→MOTHER_RULE 治理映射无机器可读源→登记 ascent_gap（law-semantic-map 13 条 R-RULE→MM 亲缘≠射程·不据此造边）。③认知级 FEEDBACK 未编码消解＝cognitive_feedback 编码双链——前向 cog_linked_edges=421（触及 COG 真实边）＋回向 reverse_actions=3（抽象→实践真实记录·端点为实践文件计证据不造边）＋execution_feedback=12＋E2 母规则声明；不伪造 FEEDBACK 边。④顶层存活＋上升路径检查盲点消解＝hunger 三态读数（mother_rule_count/apex_survival/ascent_coverage/cognitive_feedback）＋validate 三态 WARN（顶层 0／上升覆盖 0／LOOP 无环）＋check 行纵轴读数＋selftest 4 新案（21/21 绿）；堵「0E/0W 全绿掩盖路径不完整」盲点；顶层悬空归 ascent_coverage 精专测量·不入孤儿指标（度量归属修正·非消警）。关键增量（非平凡·可证伪）：(a) 顶层死锁根因是生产器单门控（ACL DECISION），修复＝多源派生（carrier-manifest＋essence）而非手填顶层；(b) 上升边须构建时验证（cand in nodes）才落·不伪造·全角括号切分救字面假阴性；(c) 「0E/0W 全绿」可掩盖生长路径不完整·纵轴三态读数＋WARN 堵此盲点；(d) 顶层悬空由 ascent_coverage 精专测量·不混入通用孤儿指标（度量归属修正）。可证伪性：selftest 4 新案抓纵轴三态回归（注入顶层 0／覆盖 0／FEEDBACK 全 0→WARN；真实读数→不误报）；--write 顶层 0→18·上升边 +4 可复算。证据级 E2（py_compile OK；selftest 21/21 PASS；--write 900 节点/2003 边/0E0W；4 上升边全真实·pattern-evidence 交叉核验 mismatch=0·reverse_actions=3 与证据文件一致·E2 在格；git a6a968a 可复算）。回流边界（诚实声明）：FAMILY→MOTHER_RULE 治理射程映射为欠账（无机器可读源·ascent_gap 登记·不伪造边）；E5 criterion 不解析到 CRIT（诚实无上升边）；cog_linked_edges=421 为格内触及 COG 全边（含 cognition-graph 自有·非仅 reflow 57 子集）。适用边界：仅抽象格派生面/生长拓扑 SOP 面；不裁定母规则内容优劣；不裁定协同对错；reflow_to：M-284 回流候选④（格陈旧）由本轮 --if-stale＋纵轴测量防复发；新欠账＝FAMILY→MOTHER_RULE 治理射程映射机器可读源。SOP 化：references/120 §九（纵轴五段纪律）＋§八两欠账（sop-scribe·99→126 行）；拓扑化即模式 SOP 化（13 模式＋5 本质＝真实节点被机制测量检查）·不新增 carrier-manifest 注册（机制已在 growth-topology-sop-v1 消费射程内）；认知回流 cg 节点 mem_1798080446477_87bcfe（CCG 六要素·ACCEPT）。
 
+## R453 认知登记（编号对齐补录）
+
 ## M-288 · R453 横纵轴贯通度量＋格搜索原语（非实例·产生层修复）
 
 **指令**：按照第一性原理推进缺口补齐的非实例修复，注意横轴和纵轴的贯通，以及思考搜索算法（深度/广度＋引入其它算法），推进 SOP 机制/元机制/框架/模式/范式的 SOP 化。
@@ -6197,22 +6199,361 @@ warn-disposition / obs-disposition）」**。**「复用 = 显式 import 已有 
 
 **诚实边界**：贯通缺口（vertical=0.302·格碎片化）**不可诚实补齐**——根＝ascent_gap（FAMILY→MOTHER_RULE 无机器可读源·亲缘≠射程·R452 已登记不造边）＋COG family 字段是族标签（判据形态/作用域/名词）与 FAMILY:MM-xx 节点 id 零映射（COG→FAMILY 造边亦无真实源）。诚实登记（WARN＋hunger＋§十）不伪造凑全（承§四补齐纪律）；搜索原语让缺口可导航可验证（ascend 测哪些节点上不达顶·components 定位碎片簇）。本交付＝贯通「度量＋搜索」落地（非实例·产生层），结构缺口诚实登记为待真实源。
 
+## R454 认知登记（编号对齐补录）
+
 M-289 R454 贯通收束加速环＋模式复用：纵 ascent 0.222→0.611（V1 pattern→判据·carrier-manifest consumer 脚本映射·7 边·7 母规则脱孤岛）横 0.589→0.747（H2 MM族→cell SAME_CELL＋H3 ROUND 时序链 ORDER）penetration 0.047→0.082·components 133→25 收束；vertical 0.302 诚实源阻塞（ascent_gap·不伪造）；selftest 25/25·--write 0E1W；三纯函数 _r454_* 构建时验证；SOP references/120 §十一；cg mem_1798081530828_4b3a18
+
+## R455 认知登记（编号对齐补录）
 
 M-290 R455 联动SOP化＋元认知提炼：溯源边（判据 derived_by 轮号→ROUND·+43）cascade 纵 vertical 0.302→0.892·penetration 0.082→0.66（真实出处·非伪造）；测的好三度量 guidance_coverage 0.611（联动≠指导）/guidance_depth 1（诚实暴露自顶向下尚浅）/hypotheses 193·70·123（假设验证科学登记 tested/confirmed/falsified）；自顶向下指导 11/18 母规则·depth1；元认知五条（度量先于联动/源先于边/联动改拓扑须重测/双向互为校验/证伪是资产）；selftest 28/28·--write 0E0W edges 2174；SOP references/120 §十二；cg mem_1798081899321_a70155
 
+## R456 认知登记（编号对齐补录）
+
 M-291 R456 搜索算法深度吸收＋成熟度自评：PageRank（世界知识·随机冲浪者·幂迭代＝不动点螺旋＝与螺旋上升同构·纯函数于格邻接·概率和守恒·73 迭代收敛 delta 8.5e-08）增益探索 top＝FAMILY:MM-13/CELL:CRITERION/JUDGE 等·entropy 0.975；成熟度自评 0.765 多维合成（结构贯通0.66×自顶向下0.611×假设验证0.363×螺旋收敛1.0×整合熵0.975×整合分量0.98·非黑箱）；最弱维指路 hypothesis_verification 0.363→下一螺旋补真实源；模式目录＋⑦世界知识深度吸收⑧成熟度自评；selftest 17/17；SOP references/120 §十三；cg mem_1798082177997_610a57
+
+## R457 认知登记（编号对齐补录）
 
 M-292 R457 自觉性＋可观测＋元SOP默认口径：自觉性（螺旋闭环成熟→自觉·成熟 0.765·最弱 hypothesis_verification 0.363→自觉行动补真实源·loop 度量→识别最弱→自觉行动→重测）；可观测标准化面（observe() schema cognition-observability-v1·八模式目录·外部对话标准化＋准确·非黑箱）；元SOP默认口径三则（(1)默认推进修复＝第一性非实例修复(2)过程思模式/范式 SOP＋复用加速贯通(3)推广优秀模式 SOP）；维度增益与补差（增益＝自觉性阶段·补差＝识别最弱维）；selftest 20/20；SOP references/120 §十四；cg mem_1798082545076_a05314
 
+## R458 认知登记（编号对齐补录）
+
 R458 下一螺旋·挖过往实践补真实源·从实践中来到实践中去（多智能体·改源不改派生）：mine-references 挖 references 真实引用（120→META:pattern·76/77→RECEIPT:execution 等）＋mine-ledger 挖台账溯源根因（117/160 falsified 全因 derived_by 轮号无 ROUND 节点·生成器正则过窄×锚点格式漂移）。产生层加两派生规则：reference-carrier（扫 references 节点 ID 引用·目标实存才落 REF→节点 DEPEND 边·3 节点 4 边）＋ledger-round（判据 derived_by ∩ 台账 ## Rxxx 证据 ∩ 缺 ROUND 节点→补 19 ROUND 节点→88 溯源边 confirmed）。螺旋闭环读数：hypothesis_verification 0.363→0.819（confirmed 70→158·最弱维翻转 topdown_guidance 0.611）·maturity 0.764→0.841·components 18→15·nodes 900→922·edges 2174→2273。selftest 31/31 PASS·--check 0E0W AL 通过。诚实边界：早轮 R151-R189 grounding＝判据元数据＋台账标题（非完整实践条目·后续扩 dimension_reflow 正则 cleaner fix）；不伪造边凑量纲。cg mem_1798083301278_fe6822·SOP references/120 §十五。
+
+## R459 认知登记（编号对齐补录）
 
 R459 螺旋自动推进·修正「价值取舍＝硬人裁边界」不可知论·假设验证收束 topdown_guidance。lattice_search.py 加 _ADVANCE_METHOD/spiral_advance_audit/CLI --spiral-advance＋5 判别案（selftest 25/25）；修正「价值取舍须停人裁边界」为不可知论（defeatism）·价值取舍可从过往实践经假设验证（提假设→演绎→检验→修正/推翻）收束；界重构＝过往实践有根据＋可回退可控（非停人裁·无根据则诚实缺口）；topdown_guidance 判为假设验证段·可自动推进（auto_advancable·非人裁硬停）；7 unguided 母规则治理关系经假设验证全可收束·目标节点缺口诚实登记不伪造边；SOP references/120 §十六；cg mem_1798084039159_c116d0；commit 2b52fca 已推送 origin/main
 
+## R460 认知登记（编号对齐补录）
+
 R460 产生层派生规则·落真 CONTAIN 治理边·topdown_guidance 0.611→1.0 升满·maturity 0.913。abstraction_lattice.py 加 _r460_consumer_nodes 产生层派生规则（carrier-manifest pattern＋consumer 脚本实存→建 CRIT:check_<base> 判据节点·source 诚实标 carrier-manifest:<pid>·consumer-verified·grounded 不伪造）＋E5 .py-token 归一（self_awareness.py→check_self_awareness）＋前向兼容（criteria-index 权威优先·nid 已存在不覆盖）＋selftest R460 正/负/前向兼容三判别案；topdown_guidance 0.611→1.0（18/18 母规则全 guided·guidance_coverage=1.0）·confirmed 158→164·falsified 35→29·tested 193；nodes 922→927(+5)·edges 2273→2283(+10)·--check 0 err/0 warn·纵轴 mother=18 apex=True ascent=1.0·maturity 0.841→0.913；新最弱维 structural_penetration 0.667（下一螺旋方向·诚实不粉饰）；selftest R460 三案全过；SOP references/120 §十七；cg mem_1798086010345_182803；commit b8d1329 已推送 origin/main
+
+## R461 认知登记（编号对齐补录）
 
 R461 structural_penetration 双路源猎皆否：横向236PRIME确无真实横向关系（consumes_by/guard_by皆纵向·同dimension是分类标签非方向关系）；纵向未达顶15轮（R228-R235等）criteria-index 0判据引用·轮号缺档真无数据·断开是数据真实状态非派生遗漏。达顶机制＝ROUND→CRIT判据派生边（path-trace印证）。0.667如实保留·不造边。元认知：抬指标诱惑是真实风险·grounded源猎宁报无源不伪造·诚实保留0.667是合格交付·直面自我。
 
+## R462 认知登记（编号对齐补录）
+
 R462 structural_penetration 第一性根源：遍寻来时路推翻 R461「真无数据」旧结论——15 缺口轮（R228-R235/R256/R258/R260-R262/R264/R330）台账实践记录俱全（五面证据：台账/audit/JR/磁盘产物/格节点），旧判误因＝正则 ^##\s*R 漏配 ###/列表式标题。真根源＝derived_by 归因链断裂：①批量误归因——R189 簇 20 条判据中 4 条经台账明载＋时间线证物理不可能（check_cognition_topology 明载 R230/N-216·JR-140 却归 R189=12-10；check_coordinate_authority 明载 R264/N-250 却归 R44=11-25 早三周；check_redemption 被审计对象 rule_redemption.py R256 首产却归 R189；check_meta_gap 明载 R261/N-248 却归 R189）②漏登——check_cultivation（N-247/R260）criteria-index 0 命中。grounded 修复已执行（可回退即尝试）：4 条按台账重归因（R189→R258/R261/R230·R44→R264）·字节级保真 round-trip＋断言保护；重派后实测 structural_penetration 0.667→0.725（vert 0.92→0.987）·maturity 0.913→0.924·components 12→8（4 孤岛并入主格）·nodes 927→926（R44 虚假节点随引用消失）·4 新溯源边落对轮·4 旧误归边已除·R189 保留 17 条；selftest 全 PASS·--check 0 err/0 warn。其余 11 轮产机制/执行器非登记判据·诚实报无不造边；CRIT 165 横向结构性无源（§18 仍立）。机制判断：derived_by 层与台账无对勘＝机制问题·提案产生层加时间不可能性检测（待用户裁定）；引用边（R330→R300·R256→R37·证据全格最完整）属规则变更不代裁。五类 SOP（实践/机制/框架/模式/范式·去哪找/找什么/怎么找）沉淀 references/120 §十九。元认知：「无源」结论本身也要被复核——指标死处的答案常在被忽略的实践记录里；来时路是真源。cg mem_1798089407160_88dcf1
 
+## R463 认知登记（编号对齐补录）
+
 **M-298（R463）** 出身伪戳清除＋台账引用挖掘（第一性非实例修复·改源不改派生·三推荐两成一缓·多智能体并行 root 收口）。推荐1（出身伪戳·实例级回修）：根因＝criteria_sv.py:278 --emit 覆写 derived_by 为固定戳 criteria_sv.py:R151（与同函数独家原则冲突）·已停写（criteria_sv.py:277-286 R463 注释·py_compile OK）。四源勘尽证真值不可恢复：①born_from 21/21 系 docstring:cognition_gate 解析噪声（check_cognition_topology born=R335 vs 台账核验真值 R230·证 born_from 非创建真值）②git 伪戳首现即文件最早 commit ca675d3（P0/R196）·盖戳前真值从未入库③台账「新增判据」硬证据仅 1/28④判据无其它接地 origin 字段。修复：四件套（字节级 round-trip 保真＋断言保护＋写盘＋验证）清 28 伪戳 derived_by→null（诚实「出身未登记」·宁报无不强归因）。推荐2（台账引用挖掘）：abstraction_lattice.py 加 _r463_ledger_dependency_edges 挖台账 DEPEND 边（非节点·两路：①borrowed_from 显式依赖解析被引条目锚轮→回指＋两端 ROUND 实存→DEPEND②引用动词（见/引/基于/参照/沿用/依据）＋反引号物证→回指）·剥条目自身锚防自家轮号桥接误捕·回指＋目标实存＋seen 去重·source=r463-ledger-deps。挖 18 DEPEND 边（目标边 R330→R300 反引号物证落地·R286→R230 证真非假阳·R267→R45 沿用动词）·selftest 4 判别案全 PASS（正案 3 边/负案目标不实存不落/前向引用不落）·structural_penetration both 0.725→0.732（vert 0.979→0.986 真依赖边增益非伪造）。推荐3（审计接 gate）缓：spiral WIP 活跃（cognition_gate.py/cognition_topology.py/round_alignment.py 均 M 未提交）·同文件混写冲突·按「在则缓接」原则缓待 spiral 收口。验证：--check 0E0W·nodes 926·edges 2261→2279·derivation_audit writer_stamped 归 0·R151 假 hub 边 31→3。诚实边界：出身真值不可恢复故宁报无不强归因；34 born↔derived 矛盾＋22 时间不可能系既存债（born_from docstring 噪声假信号·须逐条台账对勘不可批量·非本轮）。元认知：结论死处须回头来时路找依据（台账/审计/磁盘产物五面证据）·引用边属规则变更不代裁·宁报无不造边。cg mem_1798091073795_99052f
+
+## R464 认知登记（编号对齐补录）
+
+R464 三主题元深挖·编号分叉修复·三机制落地（自主螺旋·改源不改派生）：【根源修复】「重复要求用户裁定」根源＝R459 修正（推进之界非停人裁·过往实践有根据＋可回退即大胆尝试）未回流整合进「机制晋升须裁定」纪律·两认知并存未判别机械触发更宽者＝主题1死回流（触发≠消费）元层活实例；非实例修复三件——边界判别认知源落地（有根据＋可回退＋可实践验证→自主螺旋不defer·仅真价值取舍/外向不可逆/真弱判据→用户裁定·cg contextual）＋preflight自反性机器化（「将要defer」问题型自动检索边界判别＋R459·亲验生效）＋行为验证（回流守卫机制从缓做defer转自主螺旋）。【三机制·全落地亲验·门禁基线零新增err/warn】①吸收深度度量脚本（selftest rc=0·reuse_refs公式化16条线性链无≥2次复用→stage2/3全空＝主题2吸收不足内化实证）②记忆触发preflight增量152行（selftest21/21·检索面282条目2-gram fail-closed·defer特判实测返回边界判别）③产生层回流守卫脚本（selftest7/7·718条目已回流160·既往轮后真回流缺口128条＝主题1记下未回流实证）。【编号两线分叉修复·本轮核心】根因＝R453至R463各轮写成纯正文行或M前缀标题、缺##Rxxx标题·取号器round号只认标题正则·视野止于R452而正文标签已到R463·外键守卫（声称号≠实发号即拒）正确拦截R464强写；修复＝幂等补录11个##Rxxx标题（正文零改·git22增0删·可回退）·补录后取号器实发464验证通过·两线对齐。【三主题SOP·cg】meta-treatment-flow-v1·absorption-progression-v1·perf-meta-sop-v1。诚实边界：WARN通胀分母待收窄·回流分母待收窄既往轮后·defer特判与gram冗余待降·128回流缺口逐条修属大工程未启动。
+
+**声明补正·M-285（R467）**：append-only 声明补正补齐回流落点（原 true-debt·reflow_to 空·机制级形式化非实例回填，循 references/120:182「3 真债走 append-only 声明补正形式化」先例）。落点经磁盘实存核验：references/120 §五协同维度/§八欠账 + skeleton_reconciliation.py check_layer_model_anchor（SR-LMA 守卫）+ abstraction_lattice.py _rebuild_decision/--if-stale（抽象格生长即重建）。原条目正文不动。
+- reflow_to: references/120 + scripts/skeleton_reconciliation.py + scripts/abstraction_lattice.py
+
+**声明补正·M-287（R467）**：原 true-debt·reflow_to 空·append-only 声明补正补齐回流落点（机制级形式化·循 references/120:182 先例）。纵轴建模落点经磁盘实存核验：abstraction_lattice.py ascent_coverage/apex_survival 符号在场＋references/120 §九纵轴五段纪律＋check_abstraction_lattice 判据已登记。原条目正文不动。
+- reflow_to: scripts/abstraction_lattice.py#ascent_coverage + references/120 + check_abstraction_lattice
+
+**声明补正·M-298（R467）**：原 true-debt·reflow_to 空·append-only 声明补正补齐回流落点。四落点全实存：criteria_sv.py:278-286 derived_by 停写注释在场＋abstraction_lattice.py _r463_ledger_dependency_edges 定义在场＋derivation_audit.py 实存＋验收收据 PR-019 实存于 practice-loop.jsonl。原条目正文不动。
+- reflow_to: scripts/criteria_sv.py#derived_by + scripts/abstraction_lattice.py#_r463_ledger_dependency_edges + scripts/derivation_audit.py + archive/governance/practice-loop.jsonl
+
+**声明补正·N-333（R467）**：原 reflow_to 指幻影符号 cognition_gate.py#check_borrowed（cognition_gate.py 与判据索引均无 check_borrowed·不可核·判红）。借肩假引用核验的真实承载＝cognitive_bootstrap.py borrowed_from 真对账（可被引用标识集合·引用不存在 ID 不生效）＋check_cognitive_bootstrap 判据已登记。本补正更正回流落点·原 borrowed_from 更正正文不动。
+- reflow_to: scripts/cognitive_bootstrap.py + check_cognitive_bootstrap
+
+**声明补正·M-272（R467）**：原 reflow 提及 journey_review._stable 经实核不存在·真符号为 _src_hash（journey_review.py 哈希源）·本补正注记此纠正并给可解析落点。母规则两面现成产生层消费点：根来源声明面 check_scope_split＋自指污染面 check_self_outputs（判据均登记）＋执行根集中 spiral_run.py _exec_root＋哈希源集中 journey_review.py _src_hash（符号在场）。
+- reflow_to: check_scope_split + check_self_outputs + scripts/spiral_run.py#_exec_root + scripts/journey_review.py#_src_hash
+
+**声明补正·M-273（R467）**：原 reflow 纯协议描述·零可识别 token。生命周期事件协议的机制化载体＝carrier_lifecycle.py（review_at/supersede/retire 符号实存）＋事件台账 carrier-lifecycle.jsonl（实存）。原条目不动。
+- reflow_to: scripts/carrier_lifecycle.py + archive/governance/carrier-lifecycle.jsonl
+
+**声明补正·M-274（R467）**：原 reflow 零可识别 token。吸收深度五维的机制化载体＝absorption_depth.py（内化/推广/自动化/可恢复/跨轮关键词实存）＋references/113（跨载体生命周期推广·实存非 stub）。原条目不动。
+- reflow_to: scripts/absorption_depth.py + references/113
+
+**声明补正·M-275（R467）**：原 reflow 零可识别 token。manifest 内核已机制化＝carrier_kernel.py（三面无差别体检·selftest 8 案）＋check_carrier_kernel 判据登记（R447 门禁消费）＋载体护照 carrier-manifest.json（实存）。原条目不动。
+- reflow_to: check_carrier_kernel + scripts/carrier_kernel.py + archive/governance/carrier-manifest.json
+
+**声明补正·N-359（R467）**：原 reflow 三候选问句·零可识别 token。ACL 拆分落点 acl_actions.py（EXTRA_ACTIONS 符号在场·43 动作契约完好）＋生长验证 21/21 追踪契约 check_growth_verification 判据（登记）。原条目不动。
+- reflow_to: scripts/acl_actions.py + check_growth_verification
+
+**声明补正·N-360（R467）**：原 reflow 纯候选叙事·零可识别 token。裁定①双实验床落地物＝growth_verification.py docstring 实验方法节（关键词在场）＋裁定③分工契约文档化处 acl_actions.py（EXTRA_ACTIONS 在场）。裁定②无缺口不改属非改动裁定·无产物落点（不硬凑）。原条目不动。
+- reflow_to: scripts/growth_verification.py + scripts/acl_actions.py
+
+**声明补正·N-362（R467）**：原 reflow 观察/待裁叙事·零可识别 token。根因修复点＝ledger_append.py ITEM_ROUND 正则（符号实存·本批补正即经其落地·链锚符号在场）。原条目不动。
+- reflow_to: scripts/ledger_append.py#ITEM_ROUND
+
+**声明补正·N-364（R467）**：原 reflow 纯候选叙事·零可识别 token。实践升等落点＝growth-verification.json grade 字段（practice 在场·grade_distribution 实存）＋check_growth_verification 判据登记。外向部分（npm bump/GitHub/LICENSE/README 根文件）诚实排除不宜以 reflow 落地。原条目不动。
+- reflow_to: archive/governance/growth-verification.json + check_growth_verification
+
+**声明补正·C-368（R467）**：原 reflow 纯候选叙事·零可识别 token。本条裁定直接落点＝growth-verification.json（grade_distribution mechanism=11/practice=10 终态实存·arch token 可解析）。候选①②③全未来时·无当前产物·不硬凑。原条目不动。
+- reflow_to: archive/governance/growth-verification.json
+
+**声明补正·D-257（R467）**：原 reflow cg 节点＋候选叙事·零可识别 token。仓库侧落点实存：ledger_append.py（追加式更正唯一正门·链锚符号在场）＋cognition_gate.py（含链锚检查·「＋链锚，D-257 教训」注释在场·教训已被门禁消费）。cg structural 节点词表核验结论以核验者结论为准。原条目不动。
+- reflow_to: scripts/ledger_append.py + scripts/cognition_gate.py
+
+**声明补正·D-258（R467）**：原 reflow 备份路径与入口名非 token 形态。条目自述产生层三处修复全实存：cognition_gate.py check_carrier_kernel 改 R46 四元组＋cognition_topology.py _relation_type 语境排除（_unquoted 在场）＋registry.py add_criterion 唯一写入口。备份件为回退证据非消费落点·不入提议。原条目不动。
+- reflow_to: scripts/cognition_gate.py#check_carrier_kernel + scripts/cognition_topology.py#_relation_type + scripts/registry.py
+
+**声明补正·C-369（R467）**：原 reflow 纯过程记叙·零可识别 token。本条最硬结论（RV-T1 D-257→N-98 引用语境证伪）的产生层落点＝cognition_topology.py _relation_type _unquoted 语境排除（M-282 产生层修复·符号实存·D-259 追认）。原条目不动。
+- reflow_to: scripts/cognition_topology.py#_relation_type
+
+**声明补正·R-406（R467）**：原 reflow 落盘描述＋未来候选·零可识别 token。与 D-258 同族同源（D-258 记缺陷·R-406 记修复回流）·三处修复载体全实存（核验同上条）。候选三元契约收进 SOP 为未来动作·无当前产物·不硬凑。原条目不动。
+- reflow_to: scripts/cognition_gate.py#check_carrier_kernel + scripts/cognition_topology.py#_relation_type + scripts/registry.py
+
+**声明补正·D-259（R467）**：原 reflow 过程描述·零可识别 token。修复算子＝正规入口 cognition_topology.py --build 重算派生图（脚本实存）＋延续 M-282 产生层 _relation_type _unquoted 语境排除（符号实存）——消融执行者与假边产生层根治处均在 cognition_topology.py。原条目不动。
+- reflow_to: scripts/cognition_topology.py#_relation_type
+
+**声明补正·R-407（R467）**：原 reflow 过程描述·零可识别 token。修复算子两载体全实存：正规入口 specimens.py（--run 重放回归集之处）＋收敛层收据 .specimens-state.json（src_hash 更新即本条修复产物·arch token 可解析）。原条目不动。
+- reflow_to: scripts/specimens.py + archive/.specimens-state.json
+
+## R467 认知登记（写入器自动补标题）
+
+**C-371（R467·用户「继续，全力推进，你自己的选择，真验证链固化本就是实践的价值所在，SOP、机制、元机制、框架、模式、范式的SOP与元表述」）** ①真验证链固化：references/122-R467-真验证链闭环SOP.md——把C-351→reuse_engagement真验证链固化为五段闭环（假设→应用→观察→验证→反馈），六层元表述（SOP/机制/元机制/框架/模式/范式），并与既有机制对照防冗余（119七站/70 D1-D5/GV/absorption_depth/reflow_guard），不另立竞争真值源。②第一性＋reflow_to代理证伪：真回流≠填reflow_to；真吸收＝假设在实践被验证（verified influence）。C-351洞察已embodiment在reuse_engagement且机制真跑通（复用累积stage1→2）却被reflow_guard标missing（漏真）；182条reflowed指向产物但消费未验证（可能虚真）——「reflowed＝真回流」假设H被证伪。③验证环＝合拢环：absorbed＝reflowed∧reused量的是声明/引用代理；R419之GV 21条证据全mechanism级practice＝0；唯验证环真运转，真吸收率＞0才是诚实路径，非surface代理通胀。④本条为首条practice级验证链认知：证据＝archive/governance/reuse-engagement.jsonl 2条（C-351/C-355·R464）＋absorption_depth stage1→2·reused_not_landed 0→2实读。E2。
+- borrowed_from: C-351, C-355
+- reflow_to: references/122-R467-真验证链闭环SOP.md
+
+**声明补正·C-371（R467）**：原③「R419 的 GV 21 条证据全为 mechanism 级 practice＝0」系 R419 历史读数；经核验（archive/governance/growth-verification.json 分等分布）截至 R420 已有 10/21 条 verified 经印证强化升为 practice 级（现状 11 mechanism＋10 practice）。修正：真缺陷非「缺 practice 级验证」，而是「absorbed＝reflowed∧reused 并不消费 GV 的验证结果——验证环与吸收度量脱钩」，absorbed 靠 reflow_to＋引用代理仍可涨而从不参照认知是否被实践验证。C-371 核心论题（验证环＝合拢环·真吸收＝verified influence）不变，缺陷定位经此修正更精确。证据：growth-verification.json grade 分布＋本 SOP §一③已同步修正。
+
+## R468 认知登记（写入器自动补标题）
+
+**C-372（R468·用户「推进欠账修复·根据假设验证的实践思考真回流的成熟度」）** ①真回流成熟度五级模型（SOP 122 §七·实测读数）：M0 记下（missing 534/719）→M1 落点回流（reflowed 183·代理·C-351 漏真证其不完备）→M2 消费留痕（stage≥2＝2 条·engagement 消费）→M3 实践验证（gv_practice＝7 条·认知→GV 映射经 absorption_depth 消费·dangling 0）→M4 反馈合拢（⑤embodiment 产生层且真跑通·C-351 链唯一模板）。五级是五段验证链的成熟度投影（①②→M0/M1·②③→M2·④→M3·⑤→M4）；成熟度不替代五段自检，它量化认知在链上走到哪一段。②欠账修复落地（验证环合拢）：GV 注册表增 cognitions 字段（认知→GV 映射·modify 留痕·5 条 verified[practice] 播种 N-282/M-201/N-279/N-363/D-218/N-314/R-303·行首形态逐一核验）＋absorption_depth 消费 GV 验证（gv_verified/gv_practice 读数·实测 7/7/dangling 0·stage 语义不变·加性读数）＋skeleton_reconciliation 面 D（122 SOP 锚存活·死锚/空心/孤悬判红·selftest 16 案·实数据 0 错误 0 警告）。③成熟度自评（诚实）：体系主体仍在 M0/M1（代理层 ~99%）；M3 起步（7 条读数·全部来自 5 条映射）；M4 仅 C-351 链——**读数与实践的落差＝成熟度幻象**：C-351 实践上 M4 但读数上只 M2（无 GV 映射·其验证是机制自跑非 GV 裁定）；最弱级指路：M2→M3 为当前突破（新承重认知登记即附映射·存量引用按 grounding 语义续提）。E2。
+- borrowed_from: C-371, C-351
+- reflow_to: references/122-R467-真验证链闭环SOP.md
+
+
+## R469 认知登记（写入器自动补标题）
+
+**C-373（R469·用户「继续推进真回流」）** ①absorption 覆盖修复（基础层·非实例）：ENTRY_RE 容忍 `- `/`* ` 列表前缀——529 条早期列表形态条目（与旧全集零重叠·如 C-01@R5）从不可见转为被追踪，refs_total 728→1257（+73%）、stuck_warn 700→1013（诚实显形：早期认知记下但从未被消费＝M0 死亡群体可见）；判别案 6 新（列表前缀/星号弹头解析·引用行/缩进粗体防过配）·selftest 33 案全 PASS；reflow_guard 无同类盲区（其射程＝轮次≥321·列表前缀条目全在射程外·设计差异非缺陷）。②M2→M3 扩面执行（存量提取完毕）：21 条 verified 全扫——7 条映射（R468 5 条＋R469 2 条：critique_evidence_binding←C-293/D-217/R-301（证据出处行显式 grounding）·separation_of_concerns←D-165/C-165（R272 真实例＋台账自证·C-165 经覆盖修复后可映射）），1 条排除（module_cohesion 所引为世界知识机理号·非台账认知号·形态排除），13 条无引用；gv_practice 7→12·dangling 0。③范本域缺口定位（诚实·不造假）：C-351 链（M4 唯一模板）实践验证真实但不在 GV 注册表——GV 域＝承重世界知识吸收×可证伪生长假设，内部认知验证链在其 schema 外；强入＝schema 违规＋孤儿判红；补位须待未来世界知识吸收映射或验证链登记机制（候选·本轮不建）→ C-351 保持结构上 M4·读数上 M2，成熟度幻象诚实保留。④成熟度自评更新：M3 读数 12（7 条映射条目·全 practice 级）·M2 仍 2（C-351/C-355）·M4 仍仅结构声明；覆盖修复后 M0 群体读数诚实（1257 被追踪·早期 529 全 stage1）。⑤反馈：SOP §七 同步更新。E2。
+- borrowed_from: C-372, C-351
+- reflow_to: references/122-R467-真验证链闭环SOP.md
+
+
+## R470 认知登记（写入器自动补标题）
+
+**C-374（R470·用户「继续推进螺旋」·螺旋观测腿驱动机制合拢）** ①engagement-GV 接环（螺旋观测腿发现·非实例）：absorption_engagement 真吸收评价原＝reflowed∧stage≥2（复用代理），未消费 R468/R469 所建 GV 验证环——断环实证：reflowed 集（185）∩reused 集（2）＝0（落地与复用完全不相交），旧口径真吸收率恒 0 属结构断环非巧合。接环：position() 将 gv_practice 并入「真消费」信号——reflowed∧(stage≥2∨gv_practice)＝absorbed；weak 仍一律判红（GV 验证认知内容而非回流落点质量，不能洗白形式落地）。接环后真吸收率 0→0.4%（3 条：D-218/N-314/N-363·落地且实践验证·轮 330/330/419），selftest 23 案全 PASS。②可操作信号显形：gv_verified_not_landed＝8（实践验证但未落地）＝4 legacy 豁免（<321：D-165/M-201/N-279/N-282）＋**4 真债候选（≥321：C-293/D-217/R-301/R-303·轮 326-330·已验证却缺回流）**——后 4 条为下一螺旋真债落地候选（append-only 台账须走声明补正路径·本轮只显形不强落）。③螺旋观测腿透传：spiral_run engagement 腿新增 absorbed_practice_verified/gv_verified_not_landed 两键（观测腿显形可操作信号）。④诚实边界：position 矩阵仍二维（验证未落地仍 dormant·另列 actionable 不造第三维）；9 条 GV 验证为 N/M 型或 <321 不在回流 pop 评价域；gate rc=1（RV-M1/M2/M8）属 WIP 门禁/specimen 漂移与本轮改动无关（cognition_gate 属 WIP·勿动）。E2。
+- borrowed_from: C-373, C-351
+- reflow_to: references/122-R467-真验证链闭环SOP.md
+
+
+## R471 认知登记（写入器自动补标题）
+
+**N-369（R471·记录类豁免真回流核验·「4真债」误标诚实校正·账实Gap螺旋）**: ①诚实校正（第一性·实测非假设）：C-293(C)/D-217(D)/R-301(R)/R-303(R) 经 reflow_guard.boundary_of() 分诊为 record-exempt——kind∈RECORD_KINDS={R,C,D}·回流字段豁免·记录非命题，非真债；真债实测=0（534 missing＝409 legacy＋125 记录类豁免＋0 真债），上轮「4 真债候选」系误标，现按 boundary_of 实测校正，不以豁免项造假当真债回填刷绿。②但四条真回流均真实发生且现态成立（效果被观察到成立·非仅历史声称）：洞察被产生层消费——D-217/R-301 回流 check_say_do_alignment（cognition_gate.py:4331 真判据·L3/L4 锚点）＋say_do_alignment.py＋references/71 知行合一对账协议，R-303 回流 cognition_gate check_family_cap 超限降 WARN＋active_cognition_loop refresh 20 动作，C-293 X31/X32 矛盾裁定归 say_do_alignment 元判据；效果核验 archive/.say-do-alignment.json（role=derived）现态 n_units=38·四类失配 SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK 全零·declared/do 均 L5·met_target/closed_loop 全 true·decision_gaps=[]。③证命题：真回流＝「洞察被产生层消费、且其效果被观察到成立」，与「写没写 reflow_to」完全解耦——四条 record-exempt（回流字段豁免）而真回流成立；反之写 reflow_to 而无消费无效果不构成真回流（与 R470 engagement GV 接环同构：absorbed=reflowed∧(stage≥2∨gv_practice)）。④螺旋洞察：账实Gap（回流发生而未记录）是普遍现象，真回流判据应是「消费＋效果成立」而非「reflow_to 存在」；记录类豁免条目可经声明补正选填真回流（enrichment·非偿债·append-only 不手改原条目·更正语义覆盖）。
+- borrowed_from: check_say_do_alignment, check_active_cognition_loop, M-227, X28, MM-20
+- falsifier: 若四条的回流落点（check_say_do_alignment/references/71/say_do_alignment.py/check_family_cap/active_cognition_loop）在产生层不实存，或 .say-do-alignment.json 四类失配非全零或 n_units=0（效果不成立），或 boundary_of() 实际把 C/D/R 判为 true-debt（分诊错位），或真债实测非 0，则本认知被证伪
+- reverse_target: scripts/reflow_guard.py, scripts/absorption_engagement.py, scripts/cognitive_bootstrap.py
+- reflow_to: scripts/absorption_engagement.py, scripts/reflow_guard.py, archive/.say-do-alignment.json
+
+**声明补正·C-293（R326）**：append-only 声明后补（记录类豁免 enrichment·非偿债）：本条为 C 型记录（boundary_of 分诊 record-exempt·回流字段豁免·非真债）；但其 say-do 回流真实发生且现态成立（X31/X32 矛盾裁定归 say_do_alignment 元判据·.say-do-alignment.json 四类失配全零·L5/L5·closed_loop），本补正块如实记录实际回流落点，使账实对齐已核验事实，不手改原条目。
+- reflow_to: cognition_gate.py#check_say_do_alignment, criteria-index(check_say_do_alignment), references/71, archive/.say-do-alignment.json
+
+**声明补正·D-217（R326）**：append-only 声明后补（记录类豁免 enrichment·非偿债）：本条为 D 型记录（record-exempt·非真债）；其知行对账元判据回流真实发生（check_say_do_alignment 真判据＋say_do_alignment.py＋references/71 协议·absorption_audit L3→L5·四类失配归零·err0/warn0），本补正块如实记录，不手改原条目。
+- reflow_to: cognition_gate.py#check_say_do_alignment, scripts/say_do_alignment.py, references/71, archive/.say-do-alignment.json
+
+**声明补正·R-301（R326）**：append-only 声明后补（记录类豁免 enrichment·非偿债）：本条为 R 型记录（record-exempt·非真债）；其知行对账回流产生层真实发生（say_do_alignment 20 对账单元四类失配归零·counterexample_required 锚点归位 absorption_audit L3→L5·err0/warn0·check_say_do_alignment 经 registry 归 MM-20），本补正块如实记录，不手改原条目。
+- reflow_to: cognition_gate.py#check_say_do_alignment, criteria-index(check_say_do_alignment), references/71, references/66
+
+**声明补正·R-303（R330）**：append-only 声明后补（记录类豁免 enrichment·非偿债）：本条为 R 型记录（record-exempt·非真债）；其产生层回流真实发生（cognition_gate check_family_cap 超限降 WARN＋active_cognition_loop 加 refresh 动作 20 项·UA-01 落地），本补正块如实记录，不手改原条目。
+- reflow_to: cognition_gate.py#check_family_cap, scripts/active_cognition_loop.py, criteria-index(check_active_cognition_loop)
+
+
+## R472 认知登记（写入器自动补标题）
+
+**N-370（R472·端到端验证链合拢跟踪器·loop_closure·逐认知五段判定·合拢环＝验证∧回流）**: ①机制：补 SOP 122 §七最弱级「验证链登记机制」——给内部验证链以逐认知端到端状态可见性。五段各自独立可判（可证伪假设＝body 含证伪标记；实验/应用＝reuse-engagement 消费≥1；效果观察＝GV evidence 非空；验证＝GV state=verified；回流＝reflow_guard status=reflowed），合拢环 closed_loop＝验证∧回流。全派生自权威源（台账/reuse-engagement/growth-verification/reflow_guard），只读·不写状态·不另立真值源·不裁假设语义真伪。②实测读数（非假设）：723 认知·可证伪假设 218·实验/应用 2·效果观察/验证 11·回流 191·合拢环 7（占比 1.0%）；瓶颈分布：未立假设 496·仅假设 214·验证未回流 4·实验应用 2·合拢环 7。真端到端合拢率仅 1.0%，最大瓶颈＝假设立项（496 无证伪）与应用稀缺（仅 2 复用）。③交叉验证（非冗余）：合拢环集 {D-217,C-293,R-301,N-314,D-218,R-303,N-363} 与 absorption_engagement absorbed 集（7 条）完全一致——两独立路径同归·互为验证；与 flywheel（轮级产/沉/用/回/再投入）正交：flywheel 轮级·loop_closure 逐认知验证链·互补不冗余。④螺旋消费（脱死骨架）：接入 spiral_run.cognition_internalization 信息腿（不阻断 ok·fail-safe），合拢率成每轮被消费信号；selftest 12 判别案全过（含假合拢判别：回流未验证≠合拢环），spiral selftest 33/33 无碍。⑤定位：与 R468 GV cognitions 映射种子、R470 engagement GV 接环、R471 真回流（消费＋效果）同构共构端到端验证链。
+- borrowed_from: reflow_guard(parse/scan/boundary), absorption_engagement(absorbed 集交叉验证), growth_verification(R468 cognitions 映射), reuse_engagement(消费计数), flywheel(轮级五段·正交), SOP122§七(验证链登记机制)
+- falsifier: 若合拢环集与 absorption_engagement absorbed 集不一致（连接/键错位），或 selftest 抓不住假合拢（如回流未验证判为合拢环），或螺旋腿未消费（死骨架），或缺源文件时某段产假读数，或合拢环占比非 1.0%（7/723）仍声称端到端合拢，则本认知被证伪
+- reverse_target: scripts/loop_closure.py, scripts/spiral_run.py(cognition_internalization), scripts/absorption_engagement.py
+- reflow_to: scripts/spiral_run.py(cognition_internalization 每轮消费), references/122(§七验证链登记机制落地)
+
+**声明补正·C-351（R473）**：append-only 声明后补（记录类豁免 enrichment·非偿债）：本条为 C 型记录（boundary_of 分诊 record-exempt·回流字段豁免·非真债）；但其「使用/消费证据·取回无留痕」缺口洞察的回流真实发生且现态成立——该洞察已 embodiment 进产生层：reuse_engagement --record 消费记录入口直接应用之、archive_lookup 的 .ref-access.jsonl use 传感器取回真写入（R389 实测 op=retrieve·id=侧重点·bytes=1188·R469 判实践上 M4·注册表域缺口非验证缺失），本补正块如实记录实际回流落点，使账实对齐已核验事实，不手改原条目。
+- reflow_to: scripts/reuse_engagement.py, scripts/archive_lookup.py, archive/.ref-access.jsonl
+
+## R474 认知登记（写入器自动补标题）
+
+**M-299（R474 · 假设验证之批量修复方法口径·不造假≠不能推进·规律→批量→抽查）**
+
+修正「不造假＝不能推进」的防御性误解。假设验证方法论的真口径：探索规律→批量修复→抽查验证。假设认知是探索规律之后的验证，与非实例修复不对立且同向。规律找到（reflow 指向真实产生层产物＋可抽证伪条件）即可批量修复；修后随机抽查验真；缺规律/缺证伪条件者诚实留池不造假。
+
+- falsifier: 若未来「依规律批量修复」被证是造假（无真实证据的批量登记），或「抽查验证」被证无法抓住伪登记（抽查全过却含伪），或本口径被证鼓励造假、与「不造假」诚信红线冲突，则被证伪。
+- reverse_target: scripts/loop_closure.py
+- reflow_to: scripts/loop_closure.py, references/122
+- borrowed_from: R474 批量修复实践
+
+- 格式修复声明（M-299 锚点行原位修复·内容零改·非偿债）：原锚点行用半角括号，不符 reflow_guard.ANCHOR_RE／ledger_append.ITEM_ROUND 的全角（R数字全角闭）约定，后果：①parse_entries 不识别 M-299（全机制不可见）②写入器未识别 R474 归属未补标题③自反闭环审计无法计入 R474。修＝锚点行半角→全角＋补 R474 标题。链纪律：原位替换使旧末条前缀 sha 失效，本更正＋新链锚承接（对齐 ledger_sanitize「显式声明·不冒充链连续」）。根因＝台账写入口缺锚点格式校验；非实例修复：reflexivity_closure 自反闭环审计＋写入口格式守卫。
+
+**M-300（R474 · 自反闭环方法：上行回流须机制闭环而非自觉闭环·三态二分·写入口守卫）**
+
+修正「双向认知网络上行回流靠自觉」的结构盲区。真实任务（PIL）有强制回流（decide 须 cognition_ref），轮次工作（R 系）无强制·全靠自觉，且 mine() 五源全机制层，轮次工作产生的可推广认知不在挖掘面＝结构盲区非个体疏忽。M-299 半角括号事故更实证「写了等于没写」的写入口格式缺陷（半角括号锚点使 parse_entries/写入器/审计全不可见）。方法四层：①机制——reflexivity_closure.py 三态审计（reflowed/declared/gap·selftest 7/7）②制度化——spiral_run reflexivity 腿每轮被消费（脱死骨架·closure=0.535）③元机制——ledger_append.check_anchor_format fail-closed（半角锚点写前即拒·根因拦截）④实例修复——M-299 半角→全角＋补 R474 标题＋更正块链锚承接。
+
+- falsifier: 若未来某有认知锚点的轮被判 gap（判别失灵），或某无认知无声明的轮被判 reflowed/declared（盲区不可见），或全角锚点被误判半角阻断合法写入（误报），则本方法被证伪。
+- reverse_target: scripts/reflexivity_closure.py
+- reflow_to: scripts/reflexivity_closure.py, references/123-R474-自反闭环SOP.md
+
+**M-301（R474 · 实践回流飞轮：回流四通道分类学·死骨架脱除·建了须每轮被消费）**
+
+修正「建了回流通道却没人消费＝死骨架」的结构盲区。reflow_transport.py（504 行·R466 为 537 休眠认知建）grep 确认零消费（搬运提案机制从未被走＝死骨架）；实践回流（PR＋收割）同样不在螺旋消费面。方法四层：①审计——practice_reflow.py 双通道（PR 三态 reflowed/declared/gap＋收割落位 landed/pending·selftest 9/9·诚实校准：可行动欠账以 harvest.py H1 为真值、不造第二真相源）②脱死骨架——reflow_transport＋practice_reflow 作为两条信息腿接入 spiral_run.cognition_internalization（try/except·不阻断 ok·fail-safe·七腿全 ok·selftest 33/33·每轮被消费）③守恒——搬运只提案不执行（transport_executed=false·ledger_unchanged=true·不越权改台账）④诚实显形——mine() DECISION 候选（contradiction/metabolism/crosscut/ablation）全被 EXECUTE 洪峰 MAX_ACTIVE=12 截断，第六源（DECISION）同样会被截断＝死代码，故不加（不造假闭环），DECISION 饥饿是容量分配结构问题须专项处理。
+
+- falsifier: 若未来某螺旋消费腿使 cognition_internalization 不返回该腿（消费断）、或 reflow_transport transport_executed 变 true（越权改台账·守恒破）、或 MAX_ACTIVE 容量处理后 mine() DECISION 候选仍不能显形（容量误判）、或 practice_reflow PR 闭合率虚报（纪律失灵），则本方法被证伪。
+- reverse_target: scripts/spiral_run.py
+- reflow_to: scripts/practice_reflow.py, scripts/spiral_run.py, references/124-R474-实践回流飞轮SOP.md
+
+**M-302（R474 · DECISION饥饿修复：配额选择保挖掘层信号可见）**
+①根因：mine() 旧逻辑 items[:MAX_ACTIVE] 在排序规则下 EXECUTE(order 0) 恒排在 DECISION(order 1) 前，gate_gap EXECUTE 占满容量（MAX_ACTIVE=12）时全部 DECISION 候选被尾部截断＝挖掘层信号全不可见（实测 n_items=12 全 EXECUTE·DECISION=0·contradiction/ablation 候选全被截掉）。
+②修复：MAX_ACTIVE 12→16（循 R319「容量随职责增长显式上调」先例）＋DECISION_FLOOR=4 配额选择——DECISION 保底 4 槽·余归 EXECUTE·不足 MAX_ACTIVE 按原排序回填（不饿死任一模式）。
+③效果：DECISION 0→4（CONTRA-X19/X20 key·矛盾＋ABL-R1-MM-16/ABL-R2-ORDER leaf·消融）·EXECUTE 12 零损失（门禁覆盖不损）·validate 0 错·螺旋 selftest 33/33。
+④证伪条件：若修复后 DECISION 仍为 0（修复无效）·或 EXECUTE 覆盖受损（门禁动作被挤掉）·或螺旋 selftest 失判别力·则本修复被证伪；reverse_target=scripts/active_cognition_loop.py（mine 配额选择·MAX_ACTIVE/DECISION_FLOOR）。
+⑤关系：M-301 诊断 DECISION 饥饿（诚实未加第六源）·本条为其修复——第六源（practice_reflection） hereby 解锁（DECISION 槽已保底）·是否增设另裁。
+
+**M-303（R458）**：挖过往实践补真实源——产生层两派生规则：reference-carrier（扫 references 节点 ID 引用·目标实存才落 REF→DEPEND 边）＋ledger-round（判据 derived_by ∩ 台账 ## Rxxx 证据 ∩ 缺 ROUND 节点→补 19 ROUND 节点→88 溯源边 confirmed）；hypothesis_verification 0.363→0.819（confirmed 70→158·最弱维翻转 topdown_guidance 0.611）·maturity 0.764→0.841·components 18→15·nodes 900→922·edges 2174→2273·selftest 31/31 PASS·--check 0E0W。诚实边界：早轮 R151-R189 grounding＝判据元数据＋台账标题（非完整实践条目）·不伪造边凑量纲；证伪条件：若 REF→DEPEND 边或 19 ROUND 节点被证无 references/台账真实根据（凑量纲伪造边）·或 hypothesis_verification 0.819 被证系造边达成。
+- reflow_to: scripts/abstraction_lattice.py + references/120-R450-实践认知生长拓扑SOP.md + archive/cold/120-R458-R458-下一螺旋-挖过往实践补真实.md
+
+**N-371（R71）**：缺陷物理量对齐——markdown表格残留的根因是题注与表格之间的空行（转换器遇空行即截断表格、致残留），修复方向为转换器空行鲁棒＋残留0机检门禁。诚实边界：md2docx.py/tablecheck.py等转换器在外部投标工作区·本仓无实存·本条仅登记缺陷物理量与机检立场；证伪条件：若表格残留被证与题注空行无关（残留系他因）。
+- reflow_to: archive/2026-11-27-R71-题注空行致markdown表格残留.md + archive/governance/audit-log.md
+
+**N-372（R73）**：素材池口径错层——最终版素材池与全量素材池口径被混用、致合法率统计错层；口径厘清后最终版合法率87.5%（>50%阈值）。诚实边界：相关脚本与docx在外部投标工作区·本仓无实存；证伪条件：若87.5%合法率被证系口径算错或不可复现。
+- reflow_to: archive/2026-11-27-R73-第1章扩充与最终版本素材池口径.md + archive/governance/audit-log.md
+
+**C-375（R141）**：核验应从交付DOCX实测、不凭记忆；字数≠时长·时长按实报（裁定）。诚实边界：本轮认知薄·无磁盘落点（DOCX在外部工作区·archive无该轮次文件）·本条系循台账原文克制补登·无reflow_to；证伪条件：若核验方法被证可凭记忆替代实测。
+
+**R-408（R167）**：时间判据预算相对化——时间判据不应固定阈值·应取max(180s,4×冷跑基线)＋超时分型＋取尾·避免环境/机器抖动致误判。诚实边界：本轮内旧号R-112系纯幻影（仅轮内出现·无正式条目）·本条另发新号补登；证伪条件：若时间判据被证固定阈值更稳（相对化反引入噪声）。
+- reflow_to: scripts/specimens.py
+
+**C-376（R168）**：五态归因——归因状态必须显式声明（authoritative/ledger/derived/state/config/manual/retired）·未声明即红（fail-closed）；裁定对象是映射不是实例。诚实边界：本轮内旧号C-127已被R169正式占用（cold_blocks·不同认知）·本条避撞另发新号；证伪条件：若未声明归因被证可接受（五态强约束反阻真值）。
+- reflow_to: references/44-SKILL载荷下沉存档.md + scripts/registry.py
+
+**M-304（R459）**：修正「价值取舍＝硬人裁」不可知论为「假设验证可收束」——topdown_guidance可自动推进（_ADVANCE_METHOD/spiral_advance_audit）·价值取舍并非永远不可机器判定。诚实边界：收束前提是价值取舍可归约为可验证假设·非所有取舍皆可自动裁；证伪条件：若某价值取舍被证不可归约为假设（须真人在场裁定）。
+- reflow_to: scripts/lattice_search.py + references/120-R450-实践认知生长拓扑SOP.md + archive/cold/120-R459-R459-螺旋自动推进-修正-价值取.md
+
+**M-305（R460）**：落真CONTAIN治理边——_r460_consumer_nodes建判据消费者节点·topdown_guidance 0.611→1.0（最弱维达满分）。诚实边界：CONTAIN边须指向实存判据节点·不伪造边凑量纲；证伪条件：若CONTAIN边被证指向不存在节点（造边凑分）。
+- reflow_to: scripts/abstraction_lattice.py + references/120-R450-实践认知生长拓扑SOP.md + archive/cold/120-R460-R460-产生层派生规则-落真-CO.md + scripts/self_awareness.py
+
+**C-377（R461）**：诚实闸门立场——structural_penetration双路源猎皆否时宁报无不伪造（元认知）。重要限定：本轮「真无数据」数据面结论后被R462推翻（第一性根源＝derived_by归因链断裂·gap轮实有根据）·本条仅登记诚实闸门立场本身·不作终局数据认知。诚实边界：本条系立场登记非数据结论；证伪条件：无（立场性条目）。
+- reflow_to: archive/cold/120-R461-R461-structural_pe.md
+
+**M-306（R462）**：第一性根源＝derived_by归因链断裂——15缺口轮实有五面证据俱全·旧判误因正则漏配###标题致误判「无根据」；4条误归因重归因（R189→R258/R261/R230·R44→R264）·hypothesis_verification 0.667→0.725。诚实边界：「时间不可能性检测」系提案待裁·未作reflow落点；证伪条件：若4条重归因被证有误（目标轮无实存根据）。
+- reflow_to: archive/.criteria-index.json + references/120-R450-实践认知生长拓扑SOP.md + archive/cold/120-R462-R462-structural_pe.md
+
+**M-307（R464）**：三主题元深挖＋编号两线分叉修复——三机制落地（吸收深度度量absorption_depth.py／preflight defer特判cognitive_preflight.py／产生层回流守卫reflow_guard.py）；编号两线分叉根因＝取号器只认##Rxxx标题正则·幂等补录11轮次标题。诚实边界：meta-treatment-flow-v1/perf-meta-sop-v1无磁盘承载·不入reflow路径；证伪条件：若三机制被证无实存磁盘落点·或编号分叉根因系他因。
+- reflow_to: scripts/absorption_depth.py + scripts/cognitive_preflight.py + scripts/reflow_guard.py + scripts/alloc_round.py + archive/governance/growth-ledger.md
+**声明补正·M-285（R474）**
+- falsifier: 若删 references/118 文件、掏空其内容或删 references/120 引文后 SR-LMA 不再判红，或 --if-stale 五判别案（missing/stale/fresh/审计记录/审计落盘）失判别力，则本条『声明 active 须伴存活核验、纯派生件陈旧无第三态』的机制化主张被证伪。
+
+**声明补正·M-287（R474）**
+- falsifier: 若注入顶层 0、上升覆盖 0、FEEDBACK 全 0 不再触发纵轴三态 WARN，或 --write 顶层节点不由 0→18、上升边不由 +4（不可复算），则本条纵轴建模与 MOTHER_RULE 多源派生主张被证伪。
+
+**声明补正·M-298（R474）**
+- falsifier: 若被清 null 的 28 条 derived_by 中任一条被证其实有可恢复真出身（伪戳实为真源），或 18 条 DEPEND 边中任一条被证系伪造（目标轮不实存、引用动词与反引号物证不实在），则本条『宁报无不强归因、真依才挖边』被证伪。
+
+**声明补正·M-302（R474）**
+- falsifier: 若修复后 DECISION 仍为 0（修复无效）、或 EXECUTE 覆盖受损（门禁动作被挤掉）、或螺旋 selftest 失判别力，则本修复被证伪。
+- reflow_to: scripts/active_cognition_loop.py mine 配额选择（MAX_ACTIVE/DECISION_FLOOR）产生层机制
+
+**声明补正·M-303（R474）**
+- falsifier: 若 REF→DEPEND 边或 19 ROUND 节点被证无 references/台账真实根据（凑量纲伪造边），或 hypothesis_verification 0.819 被证系造边达成，则本条挖过往实践补真实源主张被证伪。
+
+**声明补正·M-304（R474）**
+- falsifier: 若某价值取舍被证不可归约为可验证假设（须真人在场裁定），则本条『价值取舍可经假设验证收束、topdown_guidance 可自动推进』被证伪。
+
+**声明补正·M-305（R474）**
+- falsifier: 若 CONTAIN 边被证指向不存在节点（造边凑量纲分），则本条『真 CONTAIN 治理边、实存判据消费者节点使 topdown_guidance 达满分』被证伪。
+
+**声明补正·M-306（R474）**
+- falsifier: 若 4 条重归因（R189→R258/R261/R230、R44→R264）被证有误（目标轮无实存根据），则本条 derived_by 归因链修复主张被证伪。
+
+**声明补正·M-307（R474）**
+- falsifier: 若三机制（absorption_depth 度量、cognitive_preflight defer 特判、reflow_guard 回流守卫）被证无实存磁盘落点，或编号两线分叉根因被证系取号器只认 ##Rxxx 标题正则之外者，则本条被证伪。
+
+**声明更正·N-370（R474）**：append-only 声明更正（BM3 覆盖式通道·专治填错），更正原条目 borrowed_from 用注释式机制名（非权威源可解析标识·真对账判「假复用」）。本更正块归位合法标识：growth_verification/flywheel 有现成判据 check_growth_verification/check_flywheel；共构轮次 R468/R470/R471 依⑤明载记录；reflow_guard/absorption_engagement/reuse_engagement/SOP122§七 为验证链脚本机制与SOP·无独立可解析标识·其消费关系由合拢环集与GV映射承接·不伪造引用。原值留痕如下·不手改原条目。
+- borrowed_from: check_growth_verification, check_flywheel, R468, R470, R471
+- borrowed_from_before: reflow_guard(parse/scan/boundary), absorption_engagement(absorbed 集交叉验证), growth_verification(R468 cognitions 映射), reuse_engagement(消费计数), flywheel(轮级五段·正交), SOP122§七(验证链登记机制)
+
+**声明更正·M-299（R474）**：append-only 声明更正（BM3 覆盖式通道·专治填错），更正原条目 borrowed_from 的散文尾巴（真对账判「假复用」）。归位合法标识 R474——批量修复实践为该轮实践内容·由 claim 叙述承接·不伪造先验引用。原值留痕如下·不手改原条目。
+- borrowed_from: R474
+- borrowed_from_before: R474 批量修复实践
+
+## R476 认知登记（记录类声明补正·真回流如实记录·非偿债）
+
+**声明补正·C-349（R476）**：append-only 声明后补（记录类豁免 enrichment·非偿债）：本条为 C 型记录（boundary_of 分诊 record-exempt·回流字段豁免·非真债）；但其「跨任务复用校验防假复用＋外部/内部验收分离计数」洞察的回流真实发生且现态成立——该洞察已 embodiment 进产生层：practice_loop.py 的 reuse_refs 校验（只允许既有认知或已验收PIL任务·不存在即拒·R387 注释明载跨任务复用证据）直接应用之、view 的 external_acceptance/assistant_acceptance/reused_decisions 分离计数（外部独立验收不与内部验收混报）落地之、selftest「假复用（未验收PIL任务）被拒」判别之，本补正块如实记录实际回流落点，使账实对齐已核验事实，不手改原条目。
+- reflow_to: scripts/practice_loop.py
+
+**声明补正·C-350（R476）**：append-only 声明后补（记录类豁免 enrichment·非偿债）：本条为 C 型记录（回流字段豁免·非真债）；但其「耦合量具纠偏：顶层/import-time 环与函数内延迟 import 环必须分开量，混算即把刻意断环设计误判为缺陷」洞察的回流真实发生且现态成立——该洞察已 embodiment 进产生层：self_health.py 的 cycles（顶层/import-time 环·有则 warn）与 lazy_cycles（函数/类体内延迟 import 环·仅观测）分离计算（R388 修正量具·注释明载「R385 初版把两者混算成循环依赖4组→对账发现顶层环=0」），本补正块如实记录实际回流落点，使账实对齐已核验事实，不手改原条目。
+- reflow_to: scripts/self_health.py
+
+**声明补正·C-355（R476）**：append-only 声明后补（记录类豁免 enrichment·非偿债）：本条为 C 型记录（回流字段豁免·非真债）；但其「载体生命周期跨载体推广：通用事件 register/review/retire＋载体覆盖表如实分载体登记复审退役事件」洞察的回流真实发生且现态成立——该洞察已 embodiment 进产生层：carrier_lifecycle.py 的 register/review/retire/baseline 通用事件机制（R393 注释明载「生命周期跨载体推广」）与 coverage 载体覆盖表（references 全自动样本／criteria+docket 登记 baseline 复审退役事件）落地之，本补正块如实记录实际回流落点，使账实对齐已核验事实，不手改原条目。
+- reflow_to: scripts/carrier_lifecycle.py
+
+## R477 认知登记（声明补正·真回流账实对齐·非偿债）
+
+**声明补正·N-279（R477）**：append-only 声明后补（账实对齐·非偿债·不另立条目号）。N-279（R294）洞察「判据依据缺失·先分类再处置：可派生字段走 criteria_meta backfill，mech_role 从 mechanism-map members 派生」已于 R294 落地 scripts/criteria_meta.py——该文件行378 注释「R294：mech_role 从 mechanism-map 的 members 派生（50 缺失全在 members → 应为 member）」与条目逐字对应，行500 def backfill 与行744 --backfill CLI 为 criteria-index 唯一写入口；growth_verification grades=[practice] 实践级验证（gv_practice=True）。原条目 reflow_to 未登记（reflow=missing）属账实脱节而非无回流。本补正登记真实文件落点；reflowed∧gv_practice 构成真吸收（不依赖 stage）。
+- reflow_to: scripts/criteria_meta.py
+
+**声明补正·M-280（R477）**：append-only 声明后补（账实对齐·非偿债·不另立条目号）。M-280 原 reflow_to 指向 cg 节点 mem_1798040984497_c0ffe5（认知记录·仍存图谱）加下一轮候选散文，无可核文件 token（mem_ 串自 R476 记忆解耦后不再解析为 token，reflow_guard 判 0 个可解析引用→formal_landing 红判假闭环）。M-280 正文明载洞察（manifest 驱动载体内核）实现于 scripts/carrier_kernel.py——行3「carrier_kernel · manifest 驱动载体内核 v1（元机制 SOP · R446）」、三面无差别体检、selftest 判别力回测，对应工作轮线 R446–R447；并经 check_carrier_kernel 接 cognition_gate 聚合消费（cognition_gate 行3975 def 在场）。原 reflow_to 指认知记录而非文件产物（载体错配）。本补正登记可核文件落点；cg 节点记录不变。
+- reflow_to: scripts/carrier_kernel.py, scripts/cognition_gate.py
+
+## R478 认知登记（声明补正·真回流账实对齐·非偿债）
+
+**声明补正·M-281（R478）**：append-only 声明后补（账实对齐·非偿债·不另立条目号）。M-281 原 reflow_to 指向 cg 节点 mem_1798074169754_6cf6ef（认知记录·仍存图谱）加下一轮候选散文，无可核文件 token（mem_ 串自 R476 记忆解耦后不再解析为 token，reflow_guard 判 0 个可解析引用→formal_landing 红判假闭环）。M-281 正文明载洞察（对账偏差腿代理认知地位·debt→lag 类别错误纠正·诚实报欠账上界）实现于 scripts/round_alignment.py——现态行62「status ∈ {aligned, lag, undetermined}」、行67「R448 判据消解：旧版把缺口>0 判为 debt（回流欠账）」、行77 note「覆盖缺口＝欠账上界…诚实报滞差不谎称欠账数」、行130-131 lag→WARN 全部在场（对应工作轮线 R448）。原 reflow_to 指认知记录而非文件产物（载体错配）。本补正登记可核文件落点；cg 节点记录不变。
+- reflow_to: scripts/round_alignment.py
+
+**声明补正·M-283（R478）**：append-only 声明后补（账实对齐·非偿债·不另立条目号）。M-283 原 reflow_to 指向 cg 节点 mem_1798075783310_3528d1（认知记录·仍存图谱）加下一轮候选散文，无可核文件 token（→formal_landing 红判假闭环）。M-283 正文明载洞察（矛盾消融五步法·三脚本非实例修复·偏差腿纪律跨实例同构）实现于 scripts/say_do_alignment.py、scripts/skeleton_reconciliation.py、scripts/carrier_kernel.py、scripts/budget_action.py——其中 skeleton_reconciliation.py 现态行71「import re」（缺 import re 修复）、行202「ledger_entry 改条目头结构匹配（M-27 命中 M-279 前缀误配根治）」与行240 def check_frame_anchor 三分（行201「测量失败被升格为声明违规·现三态分离」）均在场（对应工作轮线 R449）。原 reflow_to 指认知记录而非文件产物。本补正登记可核文件落点；cg 节点记录不变。
+- reflow_to: scripts/say_do_alignment.py, scripts/skeleton_reconciliation.py, scripts/carrier_kernel.py, scripts/budget_action.py
+
+**声明补正·M-284（R478）**：append-only 声明后补（账实对齐·非偿债·不另立条目号）。M-284 原 reflow_to 指向 cg 节点 mem_1798076930214_951e03（认知记录·仍存图谱）加下一轮候选散文，无可核文件 token（→formal_landing 红判假闭环）。M-284 正文明载洞察（生长拓扑 SOP·认知是生长出来的拓扑·思考具备拓扑先后）收束于 references/120-R450-实践认知生长拓扑SOP.md（统一 SOP·单一真值源·五套层模型降为粒度投影），并经 scripts/abstraction_lattice.py --write 按「生长即重建」补齐抽象格拓扑（876→882 节点/1988→1999 边·对应工作轮线 R450）。原 reflow_to 指认知记录而非文件产物。本补正登记可核文件落点；cg 节点记录不变。
+- reflow_to: references/120-R450-实践认知生长拓扑SOP.md, scripts/abstraction_lattice.py
+
+## R479 认知登记（声明补正·真回流账实对齐·非偿债）
+
+**声明补正·N-282（R479）**：append-only 声明后补（账实对齐·非偿债·不另立条目号）。N-282 原 reflow_to 缺失（dormant·gv_practice=True 却无可核回流记录）。N-282 洞察（安装状态要查全链路——profile deps／bundles／node_modules／dsh-market／版本一致／selftest——才能说「装没装好」）已物化于 archive/.dsh-status.json 的 correction_r297 字段——现态行48 facts.install_state 逐字记载全链路核查结果（desktop profile dependencies 有 @coco_water/dsh-plugin:file:...；dsh.profile.bundles 含它；node_modules/@coco_water/dsh-plugin 0.1.11 完整；dsh-market 未 disabled；mcp_server.py --selftest PASS(10/10)；与 dist 版本一致）。本补正登记可核文件落点（状态派生件·reflow_guard arch 类可解析·现态实存）。
+- reflow_to: archive/.dsh-status.json
+
+**声明补正·M-201（R479）**：append-only 声明后补（账实对齐·非偿债·不另立条目号）。M-201 原 reflow_to 缺失（dormant·gv_practice=True 却无可核回流记录）。M-201 洞察（mcp-calls 是 per-cwd 的：看「有没有被用」必须按会话根分开看，不得只看一个目录）已物化于 archive/.dsh-status.json 的 correction_r297 字段——现态行43 error 逐字记载「只看了 deepseek-harness 目录的 session（只有 1 条 selftest）→误判『未被使用』，漏看 DSH 在认知仓目录的会话」；行47 facts.mcp_calls_at_cognition_repo 记认知仓目录窗口 114 条；行50 conclusion「装好了，也用起来了…之前『没被用』的结论=错（看错了目录）」。本补正登记可核文件落点（状态派生件·reflow_guard arch 类可解析·现态实存）。
+- reflow_to: archive/.dsh-status.json
+
+## R480 认知登记（声明补正·真回流账实对齐·非偿债）
+
+**声明补正·D-165（R480）**：append-only 声明后补（账实对齐·非偿债·不另立条目号）。D-165 原 reflow_to 缺失（dormant·gv_practice=True 却无可核回流记录）。D-165 洞察（否决须带可复算依据＋防滥用——空拒／虚假依据／高重叠误否决皆判红）已物化于 scripts/landing_link.py——现态 :304 _rejected_issues(root,mp,idx) 逐字实装 basis 重算三查（:325-337：options 空→空拒、option_overlap 不可复算→虚假依据、max_overlap≥3→误否决/滥用判红），:917 def reject(…,basis=None) 带 basis 参，:924 注「rejected 必须带**可复算依据**＋防滥用」。D-165 跨三缺陷位（①rejected basis ②infra 命名 ③adjudicate root 拼），本补正登记位①之已核验物化载体（位②③见 R-248 同轮回流记录：criteria-index infra_name 28／cognition_gate LL rejected issues 判红）。归属注：landing_link reject 态注 R50（:918）、basis 机制注 R51（:305/:924）；D-165（R272）系 R272 对 R50 滥用否决之审计与撤回（C-239 同轮「R50 全部否决是滥用…本轮订正，撤回 26 条」）——轮号标签史不影响现态物化之实。本补正登记可核文件落点（现态实存·reflow_guard script 类可解析）。
+- reflow_to: scripts/landing_link.py
+
+**声明补正·C-348（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/practice_loop.py + references/106
+
+**声明补正·C-352（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/ref_lifecycle.py + references/110
+
+**声明补正·C-353（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/ref_lifecycle.py + references/111
+
+**声明补正·C-354（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/ref_lifecycle.py + scripts/rotate_archive.py
+
+**声明补正·C-356（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/carrier_lifecycle.py + references/114
+
+**声明补正·C-357（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: references/115 + M-275
+
+**声明补正·C-358（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/pattern_governance.py + archive/governance/carrier-manifest.json + references/116
+
+**声明补正·C-360（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: archive/governance/carrier-manifest.json + scripts/pattern_governance.py
+
+**声明补正·C-361（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/carrier_lifecycle.py + archive/governance/carrier-manifest.json
+
+**声明补正·C-362（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/carrier_lifecycle.py + scripts/ref_lifecycle.py
+
+**声明补正·C-363（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/flywheel.py + check_flywheel
+
+**声明补正·C-364（R481）**：append-only 声明补正补齐回流落点（复用层攻坚·cand18 深查线备妥：离线模拟全 token resolve=True＋落点磁盘实存逐一核验；原 missing 属 reflow_guard 边界 record-exempt 记录类，position 判定仍需 reflowed，故如实补正）。原条目正文不动。
+- reflow_to: scripts/journey_review.py + scripts/verdict.py + check_journey_review
+
+- **C-378**（R480）：真吸收率分母口径裁定——分母误锁严式锚点子集，更正为全集认知 population（非严式锚点子集）；落点＝吸收率分母口径。
+
+- **C-379**（R480）：级联刷新机制与幂等收敛修正——派生视图 ad-hoc 逐个刷新永不收敛（刷 A 顶下游读陈旧而成陈旧），更正为拓扑序全刷＋不动点迭代；三处根因修复＝cognition_graph 哈希乱序→PYTHONHASHSEED=0、history_scope 墙钟字节漂移→src_hash 幂等闸门、引擎资产自拼路径→paths.eng 锚定 ENGINE_ROOT；核心认知＝派生视图须字节级幂等方收敛，易变输出（哈希乱序／墙钟）是收敛天敌；落点＝scripts/refresh_all.py 新建＋scripts/history_scope.py 幂等闸门。
+
+- **N-373**（R481）：**推回裁定复现根因＝死回流＋口径陈旧——「留人裁定」是吸收病的活体实例；非实例修复＝边界判别回流产生层**：现象——反复把内部决策（跃迁候选固化、LC 处置、价值取舍）框为「留人裁定/属人裁」推回用户，用户已常设全授权并多次纠正。根因四层——①口径陈旧：治理文本写就于保守治理模型，滞后于用户已对内部决策全授权的现实授权态；②死回流：边界判别认知（ruling-boundary-discrimination-v1、责任边界与自裁律）已记录却未回流产生层、决策当口不激活＝记下未激活；③口径混同：把「外向不可逆」（用户唯一保留的人裁域）之谨慎误用到「内部机制/认知/拓扑/价值取舍」（已全授权域）；④怕担责任：怕错做拓扑决策而担责，用户明示可控失败可接受。自指结论——这正是 true_absorption_rate 欲治之病活的实例：认知被记下却未在决策当口被消费，同根两面。非实例修复——①边界判别回流产生层使决策当口可消费；②本轮自裁实证激活：LC 四条已 waive（owner=lead、未处置 4→0）、跃迁候选自裁（scope_cover 固化＝覆盖完整性同构为真，三实例：母题全集覆盖/check_scope 射程自洽/前置审计全射程证据；constrain_free 否决＝弱同构即原则通胀）。证伪条件——若某有过往实践根据＋可回退＋可验证之决策仍被推回用户（判别无效）、或某外向不可逆动作未裁自主执行（判别过宽），则本诊断被证伪；落点＝本条＋边界判别回流产生层。
+
+- **声明补正·N-373（R481）**：补边界判别的产生层回流落点——常设载体＝裁定收束机制 scripts/adjudicate.py（R50/R52）：「须人裁」非终点而是「缺机制」别名；可复算判定函数＋可逆＋可观测＋有期＝机裁（by=assistant），无判定函数＝产收束步骤而非留人。本轮自裁即此律实证（LC 四条 waive、跃迁候选 scope_cover 固化/constrain_free 否决皆依此律裁定、非推人）。实证：adjudicate.py --assess 现状「可机裁 10/35」。
+- reflow_to: scripts/adjudicate.py（裁定收束机制·边界判别常设消费点）
+
+- **N-374**（R481）：**边界判别被真消费：auto_adjudge（R52）机裁 10 条 MA orphan 为 infra——孤儿债 10→0、可机裁队列 10→0、零人裁**：执行——依 adjudicate.py 收束步骤处理 --assess  exposed 的 10 条可机裁项；皆 MA orphan（未归族、未判 infra 的门禁判据），scope 均指向 scripts/*.py 治理产物。裁定——用 auto_adjudge 可复算规则（scope 指治理产物＝infra）批量判 infra（mech_role=infra／infra_by／infra_name=INV_SCRIPT，writer=adjudicate.py#auto_adjudge），实测 infra 33→43、孤儿 10→0、可机裁 10→0（余 25 条＝收束步骤，非机裁，需收束判定依据）。第一性确认——10 条「须人裁」孤儿全由可复算规则机裁：「须人裁」确是「缺机制」别名，治理产物射程孤儿是「缺收束」问题而非「须人」问题；infra 裁定可逆（可升格为族成员），机裁风险可控。证伪条件——若某治理产物射程孤儿仍须人裁（判别无效）、或某非治理产物射程项被强判 infra（判别过宽），则本记录被证伪。
+- reflow_to: scripts/adjudicate.py（裁定收束机制·边界判别常设消费点·本条为其执行实证）
+
+- **N-375**（R481）：**git 提交实践零认知→缺口根因深挖＋SOP 129 落地＋成熟度自评≈0.24**：发现——本仓 128 部 SOP 治理认知行为（吸收／回流／裁定／成熟度／拓扑），无一治理 git 提交（最基本工程行为）；实测 17 轮认知工作未提交、428 文件滞留（源~63／派生~221／dist 96）、GitHub 停 R463（f44e758，12-24）、连续 3 天零提交；npm 构建树 0.3.0、registry 本机不可核、发布＝用户逐次裁定。根因（第一性·四）——①「提交债」是「缺提交机制／触发」的别名（同 adjudicate.py 边界判别：须人裁＝缺机制；缺口看似「需关注」实为「缺机制」）；②基础假设盲区——治理「关于认知的认知」却把「关于工程 fundamentals 的认知」（提交／持久化／版本）当作显然背景，治理边界画错圈；③好实践未机制化＝会失效——R448–R463 提交信息质量高（R 标＋实质）证能力存在，但未法典化 SOP，随注意力转移失效（12-23 burst 39 提交→其后 3 天 0），工程域版「记下未激活」；④对账机制对提交债结构性失明——round_alignment 只检 git>ledger（登记债），实际债反向 git(R463)＜认知(R480) 却报「通过」。落地——references/129-Git提交SOP.md（何时：轮次边界／欠账阈值／风险操作／可验证态四触发；如何：信息 R 标＋实质＋验证／粒度分组／一致性／卫生；质量六条；成熟度五维）。成熟度自评——触发常设 0.1／节奏规律 0.3／信息质量 0.5（R 标 100% 但验证仅 4/60）／欠账可见 0.2／滞留规模 0.1，合成≈0.24（低成熟），最弱＝触发常设／欠账可见（皆缺机制，同边界判别：补机制不留人）。非实例修复候选（待裁）——①扩展 check_round_alignment 双向（兼报提交债）消盲区；②门禁增欠账阈值检查（>50 文件且跨>1 轮→WARN）。证伪条件——若有常态触发节奏稳债仍累积（触发不足）、或 round_alignment 抓提交债却长期被无视（死回流）、或 428 文件无法按 SOP 粒度分组提交（SOP 不可执行），则本记录被证伪。
+- reflow_to: references/129-Git提交SOP.md（Git 提交 SOP·本条为其根因与成熟度评估落地）

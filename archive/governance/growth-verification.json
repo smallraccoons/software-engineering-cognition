@@ -28,7 +28,11 @@
    "state": "verified",
    "evidence": "机制级（R413 原裁定保留）：cognitive_bootstrap --selftest 全 PASS，不可证伪负例／空修正块被拒，RC=0。实践级（R420 印证强化）：R419 真实轮次中，存量 N-363 条目被 validate 以缺 falsifier（ERROR 规则）／缺 reverse_target 点名，申报补正强制补齐 FCA 四要素（ledger_append 追加式，archive/governance/growth-ledger.md）。证伪纪律在真实轮次抓住真实缺口并强制补正，非仅合成负例通过。",
    "at": "2026-12-23T02:00:51Z",
-   "evidence_grade": "practice"
+   "evidence_grade": "practice",
+   "cognitions": [
+    "N-363"
+   ],
+   "modified_at": "2026-12-24T11:35:38Z"
   },
   {
    "system": "software_architecture",
@@ -48,7 +52,11 @@
    "state": "verified",
    "evidence": "机制级（R414 原裁定保留）：selftest 12/12（假复用被拒）＋--check errors=0＋新轮 M/N 95 条 borrowed_from 假引用 0。实践级（R420 印证强化）：R419 真实轮次 N-363 申报补正的 borrowed_from（check_cognitive_bootstrap、R413、R418）通过权威源存在对账（真实轮次、真实引用，archive/governance/growth-ledger.md）；assembly_depth 逐轮可复算。复用链在真实轮次承压。",
    "at": "2026-12-23T02:00:51Z",
-   "evidence_grade": "practice"
+   "evidence_grade": "practice",
+   "cognitions": [
+    "N-363"
+   ],
+   "modified_at": "2026-12-24T11:35:38Z"
   },
   {
    "system": "conceptual_bootstrapping",
@@ -76,7 +84,11 @@
    "state": "verified",
    "evidence": "机制级（R414 原裁定保留）：selftest 12/12（断链逆向优化注入被拒）＋--check errors=0＋新轮 M/N 95 条 reverse_target 声明 95／锚可达 95（100%）。实践级（R420 印证强化）：R419 真实轮次 N-363 申报补正的 reverse_target（scripts/growth_verification.py#build、archive/governance/r419-audit/_r419_absorption_practice.json）双锚 exists=True 通过可达对账——『用新认知回看旧实践』在真实轮次有可达锚。",
    "at": "2026-12-23T02:00:51Z",
-   "evidence_grade": "practice"
+   "evidence_grade": "practice",
+   "cognitions": [
+    "N-363"
+   ],
+   "modified_at": "2026-12-24T11:35:38Z"
   },
   {
    "system": "chain_structured_knowledge",
@@ -106,8 +118,13 @@
    "state": "verified",
    "evidence": "机制级（R414 原裁定保留）：R414 实测 mcp_server --selftest 自证 PASS（21/21），协议五项 S1 回协议版本/S2 tools-list 同源/S3 未知工具 fail-closed/S4 未知方法 fail-closed/S6 工具名逐字同源无宿主前缀全 PASS；S21 确认自测不写 mcp-calls 使用日志（只读自证）RC=0。实践级（R424 印证强化）：真实宿主真实会话真实 MCP 调用——R297 DSH 在认知仓目录会话调用认知插件工具 114 次（criteria_list 28/jr_latest 27/disposition_list 26/rulings_pending 26/gate 4），裁定「装好了、用起来了」，纠正 R296/R294「没被用」误判（该误判只看 deepseek-harness 目录的 mcp-calls；N-282:3879-3889/M-201:3891 迁移律「mcp-calls 是 per-cwd 的，只看一个目录=盲人摸象」）；R294 WorkBuddy 宿主 1809 条（N-279:3760）；R383 8 条只读为 R378 自测隔离后首次非自测 MCP 流量（.workbuddy/mcp-calls.jsonl 8 条实核）。M+N 解耦在真实跨宿主流量中成立、工具名逐字无宿主前缀（S6 真实流量中保持）。诚实边界：114/1809 系台账记录（会话级原始日志部分失盘、per-cwd 现日志不能干净隔离自测流量）；R383 8 条只读来源会话不可核且未延续；项目自裁「不冒充 P5 价值」——P5/外部采用仍 0，本条证 MCP 解耦机理被真实宿主真实行使，非价值采用。出处：growth-ledger.md N-282:3879-3889/M-201:3891/N-279:3760；.workbuddy/mcp-calls.jsonl。",
    "at": "2026-12-23T04:20:12Z",
-   "modified_at": "2026-12-22T14:32:57Z",
-   "evidence_grade": "practice"
+   "modified_at": "2026-12-24T11:35:01Z",
+   "evidence_grade": "practice",
+   "cognitions": [
+    "N-282",
+    "M-201",
+    "N-279"
+   ]
   },
   {
    "system": "protocol_decoupling_lsp_mcp",
@@ -127,8 +144,13 @@
    "state": "verified",
    "evidence": "机制级（R414 原裁定保留）：R414 实测 say_do_alignment --selftest 13/13 PASS（含文案锚点/断言文案/判据不守claim 三类锚点负例被抓）；真实绑定：check_say_do_alignment（guard 真在 gate 主流程接入）=False 放行，假文案「无反例被抓」=True、错挂 check_prerequisite=True 均判弱 RC=0。实践级（R424 印证强化）：R326 真实轮次 say_do_alignment 对账 20 真实单元锁定唯一 ANCHOR_WEAK——counterexample_required 的 L4 锚点为 selftest 断言文案「无反例被抓」（真实注册表中的真实假锚点，致 absorption_audit 实测该单元 L3 未闭环、say 报低于 do），对账抓住后锚点真实归位判据名 check_cognitive_bootstrap＋三向对账（真锚点放行/文案锚点判红/do 侧判据真在 index+gate 双接入）证明非改串刷绿，重跑 absorption_audit L3→L5、closed_loop=True、四失配归零（D-217:4480/R-301:4484，X32 状态轴错位裁定 C-293:4482）；R328 本机理自身 L4 锚点初挂 check_mech_attribution（归属态判据、错量纲=改串刷绿），对账 surfaced SAY_ONLY/ANCHOR_WEAK 回流 check_say_do_alignment（真锚点、真守该 claim）DO_GUARDS 映射收敛（growth-ledger.md:4530/4534）。机理自身检查（source_anchor_weak/ANCHOR_WEAK）在真实轮次抓真实假锚点、强制真实归位。诚实边界：机理与首次真实捕获同轮 built（R326）；R419 复跑 38 单元四类全 0 为监控态（无新抓取）。出处：growth-ledger.md D-217:4480/R-301:4484/C-293:4482/R328:4526-4538。",
    "at": "2026-12-23T04:20:12Z",
-   "modified_at": "2026-12-22T14:32:57Z",
-   "evidence_grade": "practice"
+   "modified_at": "2026-12-24T11:50:27Z",
+   "evidence_grade": "practice",
+   "cognitions": [
+    "C-293",
+    "D-217",
+    "R-301"
+   ]
   },
   {
    "system": "engineering_cybernetics_qian",
@@ -138,8 +160,13 @@
    "state": "verified",
    "evidence": "机制级（R414 原裁定保留）：R414 实测 actions=43 deps_nonempty=16 dep_edges=31 topo_errors=0（真实依赖集非空且 after 声明全覆盖，无「ACTION 拓扑不完整」错误输出）RC=0。实践级（R424 印证强化）：R329-R330 真实轮次，_topo_complete_errors（scripts/active_cognition_loop.py:542 定义/:569 接入门禁）从各动作脚本 _src_hash 自动推导真实输入依赖、与手写 after 声明对账，真抓 R329 漏声明 3 处（cognition_graph/multiround_ablation/acl_refresh，D-218:4553）＋扩射程后再抓 6 处漏声明（metabolism/dimension_reset/lattice/crosscut/say_do/deep_absorption，补正·N-314:4570）＋暴露真环 1 处并破除（补正·N-314·二:4571），全部真实补齐；终态 21 动作拓扑 0 err 无环 rc=0（R-303:4565）。机理自身检查在真实轮次抓真实漏声明与真环、强制真实补正，非合成负例。出处：growth-ledger.md D-218:4553/补正·N-314:4570/补正·N-314·二:4571/R-303:4565。",
    "at": "2026-12-23T04:20:11Z",
-   "modified_at": "2026-12-22T14:32:57Z",
-   "evidence_grade": "practice"
+   "modified_at": "2026-12-24T11:35:38Z",
+   "evidence_grade": "practice",
+   "cognitions": [
+    "D-218",
+    "N-314",
+    "R-303"
+   ]
   },
   {
    "system": "engineering_cybernetics_qian",
@@ -181,8 +208,12 @@
    "state": "verified",
    "evidence": "机制级（R414 原裁定保留）：R414 实测 scope_split.py AST 审计 scanned=166、engine_hits=1 且 errors=1 点名 scripts/_r414_aggregate.py:13 用 root 拼引擎资产 scripts（作用域错配判 ERROR，发布后必崩的缺陷形态被机检抓住）；state_hits=130 只报数不判（未混淆作用域）；io_closure.ok=38 err=[]（paths.py 载体有真实消费边）RC=0。实践级（R424 印证强化）：R197 check_scope_split（SS 作用域审计）真抓 host_capability.py:28 用 root 拼引擎资产——模块级 SRC=ROOT/archive/... 在 mode=target 下指向目标项目必崩，修＝paths.eng() 函数内解析、复验 SS 错误归零；台账自证「这三处正是插件价值实证：它检出了我自己引入的、我未预料的三类缺陷」（C-165:2064）。另 R272 D-165:2978「③adjudicate 引擎资产用 root 拼（SS 作用域错配，实测门禁判红）」——真实门禁判红同族；与 R182/R301/R302 等轮次（见台账）构成「root 拼引擎资产」作用域错配缺陷的反复真实抓取链，均机检抓住并强制真实修复。出处：growth-ledger.md C-165:2064/D-165:2977-2978。",
    "at": "2026-12-23T04:20:11Z",
-   "modified_at": "2026-12-22T14:32:57Z",
-   "evidence_grade": "practice"
+   "modified_at": "2026-12-24T11:52:05Z",
+   "evidence_grade": "practice",
+   "cognitions": [
+    "D-165",
+    "C-165"
+   ]
   },
   {
    "system": "software_architecture",
@@ -213,6 +244,1579 @@
    "evidence": "R414 实测：--selftest 12/12 PASS（假复用/无反例/断链反向优化/无回流/SOP 缺步/复用件断锚/空更正块负例全被抓）；--json build n_items=699、n_transitions=162，逐轮 assembly_depth 与从 items 的 borrowed_from 最大链长复算交叉核对 mismatch=0（读数非硬编码）；末 6 轮 assembly_depth 在 1–3 间变化（R407=3/R408=2/R410=3/R411=1/R412=1/R413=1），bad_ref=0 RC=0",
    "at": "2026-12-22T13:50:48Z",
    "modified_at": "2026-12-22T14:32:57Z"
+  },
+  {
+   "system": "reuse_semantic_feedback",
+   "sub": "typed_edges_from_explicit_refs",
+   "hypothesis": "若「元认知只登记不落到 consumer＝声明非机制；L4 学习闭环的边只从显式编号引用派生，无引用不成边」真承重，则 loop_feedback 的自证须全 PASS（含「未知引用不入边」判别案）且实跑边读数须全部来自显式 borrowed_from 编号。若自证出现 FAIL、或边来源含非显式引用，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/loop_feedback.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/loop_feedback.py --json`",
+   "state": "verified",
+   "evidence": "selftest 6/6 PASS（D→M 操作化／C→D 修复／C→M 实现元机制／R 回流／未知引用不入边），RC=0。--json 实录：n_entries=733，n_edges=580，by_type BORROWED_FROM=252、IMPLEMENTS_META=49、GENERALIZES_FROM=43 等，boundary 明写「只证台账显式借鉴/修复/落地关系；不直接证明下一轮 gate 同签名消失；跨轮复用是可复核引用读数，非疗效」。",
+   "at": "2026-12-26T01:59:51Z",
+   "cognitions": [
+    "M-265"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "reuse_semantic_feedback",
+   "sub": "cross_round_explicit_citation",
+   "hypothesis": "若「可复核的复用至少要求显式引用更早轮沉淀编号（borrowed_from cross-round）」真承重，则 loop_feedback 实跑须给出 n_cross_round 逐轮读数（复用＝可复核引用，非疗效代理）。若 n_cross_round 恒 0 而仍宣称复用健康、或读数混入非显式引用，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/loop_feedback.py --json`",
+   "state": "verified",
+   "evidence": "实录 n_cross_round=272、n_same_round=308；reuse_by_round 逐轮列值（R322:3、R326:7、R332:4…R372:4 等）；selftest 同跑 6/6 PASS 含「未知引用不入边」。",
+   "at": "2026-12-26T02:00:28Z",
+   "cognitions": [
+    "M-266"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "caller_scope_contract",
+   "sub": "explicit_scope_contract_exempts_r4",
+   "hypothesis": "若「纯谓词由调用方供全集不是缺陷，但必须显式契约（scope_contract）才可免 R4 告警，未声明仍报警」真承重，则 scope_check 自证须全 PASS 且「声明与实测不符须报 R6」判别案须抓得住。若未声明仍免警或声明不符不报，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/scope_check.py --selftest`",
+   "state": "verified",
+   "evidence": "实录 5/5：「PASS N1 纯入参判据须落 param 档／N2 别名委托须被识别为 delegated#fn／N3 委托落空须判 False、真枚举判 True／N4 同模块辅助函数一跳须算 derived／N5 声明与实测不符须报 R6」，「自证：PASS（5/5 抓得住）」，RC=0。",
+   "at": "2026-12-26T02:00:29Z",
+   "cognitions": [
+    "M-270"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "absorption_depth_lifecycle",
+   "sub": "five_dimension_absorption_metric",
+   "hypothesis": "若「认知真正吸收是五维协议跨载体推广，且吸收深度度量机制真承重」真成立，则 absorption_depth 自证须全 PASS 且 --view 实跑须给出 stage 分布与 GV 消费映射读数（验证环合拢）。若自证 FAIL 或 --view 无 GV 消费读数，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/absorption_depth.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/absorption_depth.py --view`",
+   "state": "verified",
+   "evidence": "selftest 33 PASS / 0 FAIL，RC=0（含「端到端：无 GV 注册表→映射空（诚实不冒充消费）」「自测只写临时根」等判别案）。--view 实录：当前轮 R480；认知全集 1276 条｜有复用 18｜stage1=1270 stage2=6 stage3=0｜卡住WARN=1026；「GV验证消费（R468·认知→GV映射·验证环合拢）：verified=12｜practice级=12｜dangling=0」。",
+   "at": "2026-12-26T02:00:29Z",
+   "cognitions": [
+    "M-274"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "carrier_manifest_kernel",
+   "sub": "guardrail_as_code_kernel",
+   "hypothesis": "若「新载体＝加一条声明继承内核，不是逐载体写脚本/逐项检查」真承重，则 carrier_kernel --check 须对全部已登记载体解析对象源并 0E/0W，--selftest 须全 PASS。若任一载体对象源不可解析或自证 FAIL，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/carrier_kernel.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/carrier_kernel.py --check`",
+   "state": "verified",
+   "evidence": "--selftest 实录「selftest: PASS」RC=0。--check 实录：references glob 109 命中／criteria 实存／docket 实存／mechanism 实存／growth 实存／pil 实存；「[CK] 6 载体 / 6 对象源可解析 / 0 有议题」「check: 0 errors / 0 warnings」RC=0。",
+   "at": "2026-12-26T02:00:29Z",
+   "cognitions": [
+    "M-275"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_node_existence",
+   "sub": "edge_endpoints_preexistence",
+   "hypothesis": "若「任何从权威源派生边的路径都须目标节点先存在——有权威源标题则先建节点，无源则跳过」真承重，则 cognition_topology 自证须全 PASS 且第三形态（**N**（Rnn））growth/round 节点前置建点判别案须抓得住。若自证 FAIL 或节点基线不达标，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest`",
+   "state": "verified",
+   "evidence": "实录「selftest 25/25」RC=0。关键案：S16「矛盾落点守卫边真落盘（contr GUARDED_BY 判据，非零）｜n=55」；S20「生长条目第三形态被识别｜n=264」；S21「growth 节点数含第三形态（>546 基线）｜growth=1094」；S22「round 节点数含第三形态轮次（>111 基线）｜round=254」。",
+   "at": "2026-12-26T02:00:29Z",
+   "cognitions": [
+    "M-276"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "negative_assertion_probe",
+   "sub": "dual_probe_falsification_protocol",
+   "hypothesis": "若「断言 X 不存在前须枚举 ≥2 独立探针面并逐面留 evidence；至少一面须为真目标阳性探针」真承重，则 cognitive_preflight 自证须全 PASS 且 R410 原型判别案（注入单探针否定断言/无阳性探针/凭证未掩码）须全部抓出。若任一注入案漏抓，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognitive_preflight.py --selftest`",
+   "state": "verified",
+   "evidence": "实录 21 PASS，RC=0。R410 判别案逐条：「PASS 注入单探针否定断言被抓出（R410 原型案）／PASS 注入探针面自填被抓出／PASS 注入无阳性探针否定断言被抓出／PASS 注入凭证未掩码被抓出」。",
+   "at": "2026-12-26T02:00:30Z",
+   "cognitions": [
+    "M-277"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "skeleton_reconciliation",
+   "sub": "dead_skeleton_detection",
+   "hypothesis": "若「改动须锚定既定骨架并受其真对账；未被对账环消费的骨架＝死骨架＝等于无骨架」真承重，则 skeleton_reconciliation 自证须全 PASS 且 --check 实跑须报 0 死骨架/0 伪锚定。若自证 FAIL 或实跑出现死骨架/伪锚定，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/skeleton_reconciliation.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/skeleton_reconciliation.py --check`",
+   "state": "verified",
+   "evidence": "--selftest 实录 16 案全「抓住」（负例1 死骨架／负例2 伪锚定／负例3 criterion伪锚定／负例4 不可判不判伪锚定／负例5 状态损坏判不可判／负例6 台账引用非条目…），「selftest PASS」RC=0。--check 实录：「[SR-PC] 通过 — 15 模式 / 15 声明消费载体 / 0 死骨架 / 0 未声明」「[SR-FA] 通过 — 6 框架对账声明 / 0 伪锚定 / 0 不可判」「check: 0 errors / 0 warnings」。",
+   "at": "2026-12-26T02:00:30Z",
+   "cognitions": [
+    "M-278"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "essence_contract_anchor",
+   "sub": "plugin_self_anchor_e1_e5",
+   "hypothesis": "若「认知插件自身的修正须锚定 E1–E5 本质契约并受其真对账；每条 E 须同时有声明与现插件消费载体，缺任一项即 UNPROVEN」真承重，则 essence_contract --audit 实跑须 E1–E5 全通过（EXIT=0）且 --selftest 须 0 failed。若任一 E 缺消费载体或 audit FAIL，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/essence_contract.py --audit` ；`PYTHONIOENCODING=utf-8 python scripts/essence_contract.py --selftest`",
+   "state": "verified",
+   "evidence": "--audit 实录：「[ESS] 通过 E2 Practice loop｜机检=partial｜载体=可解析 — EXIT=0（已满足）」E3/E4/E5 同式通过，A2 三源 declared，「[ESS-IF] 通过 宿主编译单元=skill 目录… — EXIT=0」，RC=0。--selftest 实录「essence_contract selftest: 9 checks, 0 failed」RC=0。",
+   "at": "2026-12-26T02:00:30Z",
+   "cognitions": [
+    "M-279"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "carrier_manifest_kernel",
+   "sub": "manifest_driven_gate_integration",
+   "hypothesis": "若「载体护照从『每载体各写一行门禁』升为『manifest 驱动统一体检』，元机制被门禁消费防死机制」真承重，则 carrier_kernel 自证/check 须全 PASS 且骨架对账 SR-PC 须 0 死骨架（护照全部被消费）。若体检不可跑或出现死骨架，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/carrier_kernel.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/carrier_kernel.py --check` ；`PYTHONIOENCODING=utf-8 python scripts/skeleton_reconciliation.py --check`",
+   "state": "verified",
+   "evidence": "CK「6 载体 / 6 对象源可解析 / 0 有议题」「0 errors / 0 warnings」；selftest「PASS」。SR-PC「15 模式 / 15 声明消费载体 / 0 死骨架 / 0 未声明」「0 errors / 0 warnings」。边界（诚实）：门禁聚合点 check_carrier_kernel 在 cognition_gate.py（WIP 只读线），本线未跑门禁全量，仅静态核对其存在（M-283 台账记「cognition_gate L3975 已接入」）——门禁消费腿未实跑。",
+   "at": "2026-12-26T02:00:30Z",
+   "cognitions": [
+    "M-280"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "round_alignment_discipline",
+   "sub": "proxy_gap_is_upper_bound",
+   "hypothesis": "若「工作轮与台账轮是独立计数器，缺口只是欠账上界而非欠账本身；判据须诚实报滞差不谎称欠账数」真承重，则 round_alignment 自证（含案 5b 判别案：lag note 须含「上界」诚实框定）须 PASS，且实跑 check 须 0E/0W 并给出诚实框定读数。若案 5b 失守或 check 把缺口谎报为欠账，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/round_alignment.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/round_alignment.py`",
+   "state": "verified",
+   "evidence": "--selftest 实录「selftest: PASS」RC=0（源码案 5b 在位：L167「lag 的 note 须含『上界』诚实框定——」）。默认 check 实录：「[RND] 通过 — 工作轮 R463(最新带 R 标签提交标题)｜台账登记轮 R480(ledger_paths.latest_titles['L'])｜工作轮 R463，台账登记轮 R480：缺口 -17（台账不落后）」「check: 0 errors / 0 warnings」RC=0。源码 note 模板实读：「…诚实报滞差不谎称欠账数」。",
+   "at": "2026-12-26T02:00:31Z",
+   "cognitions": [
+    "M-281"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_edge_typing",
+   "sub": "two_stage_reference_demotion",
+   "hypothesis": "若「命中引用语境即降 REFERENCES；排除域限定目标号紧后 8 字符窗口；selftest 同时保留真修正正例与同族反例实现双向自证」真承重，则 cognition_topology 自证 S11–S14（引文内修正不冒充自述修正→REFERENCES）与 S11f/S11g（跨句读点/否定式负例）须全 PASS。若引文内修正被误升强边或反例漏抓，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest`",
+   "state": "verified",
+   "evidence": "实录 25/25 PASS，含：「PASS S11 引文内修正不冒充自述修正 | - **C-195（R226）**：修正 R225 → CORRECTS（期望 CORRECTS）」「PASS S12 …→ REFERENCES（期望 REFERENCES）」「PASS S13 …→ REFERENCES」「PASS S14 …→ REFERENCES」「PASS S11f 跨句读点的修正关键词不冒充本条自述修正（D-259→M-282）」「PASS S11g 否定式『并非修正』不冒充自述修正（双向自证负例）」。",
+   "at": "2026-12-26T02:00:31Z",
+   "cognitions": [
+    "M-282"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "contradiction_dissolution",
+   "sub": "five_step_non_instance_fix",
+   "hypothesis": "若「矛盾消融是可复用五步过程；类别错误根因统一为『判据将代理量升格为直接量』；修复须非实例且有判别力」真承重，则被修复的六脚本自证须全 PASS（say_do 18 案／carrier_kernel／budget_action 17 断言／skeleton 16 案）且 --check 类实跑 0E/0W。任一自证 FAIL 即证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/say_do_alignment.py --selftest` ；`... python scripts/budget_action.py --selftest` ；`... python scripts/carrier_kernel.py --selftest` ＋ `--check` ；`... python scripts/skeleton_reconciliation.py --selftest` ＋ `--check` ；`... python scripts/pattern_governance.py --selftest`",
+   "state": "verified",
+   "evidence": "say_do「selftest PASS」18 条 PASS（含「负例 ANCHOR_WEAK 框为结构失配·不断言动机」「负例 基底缺失判不可判（fail-closed）」）；budget_action「PASS（17 条断言，失败 0）」；carrier_kernel selftest PASS＋check「0 errors / 0 warnings」；skeleton selftest 16 案全抓住＋check 0E/0W；pattern_governance「PASS breadth评估／PASS 未迁载体WARN而非ERROR／PASS golden-path登记不全被判错」「selftest PASS」。全 RC=0。",
+   "at": "2026-12-26T02:00:31Z",
+   "cognitions": [
+    "M-283"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "growth_topology_sop",
+   "sub": "single_truth_source_projection",
+   "hypothesis": "若「认知是生长出来的拓扑，抽象格是统一 SOP 的消费载体（abstraction_lattice --check 为 consumer）」真承重，则 lattice 自证须全 PASS、--check 结构判别案（ROW AL）须 0 err/0 warn 且给出 SOP/LOOP/纵轴读数。若结构判别案 FAIL，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --check`",
+   "state": "verified",
+   "evidence": "selftest 42 条 PASS，RC=0。--check 实录：「ERR 抽象格清单陈旧：src_hash 不等于现行语料」（诚实预期态——语料自上次 --write 后已增长；「生长即重建」纪律下陈旧＝须从源重算，本线按红线不跑 --write）；结构面「ROW AL … 节点 975 / 边 2400 / key 607 / SOP 18 / LOOP 1，实跑 0 err / 0 warn | 纵轴 mother=25 apex=True ascent=0.8 cog_fb(cog=562,ra=3,exec=16) | 贯通 vert=0.96 horiz=0.722 both=0.699」RC=0。骨架对账 --check 同跑 0E/0W（见 B-08）。",
+   "at": "2026-12-26T02:00:32Z",
+   "cognitions": [
+    "M-284"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "skeleton_reconciliation",
+   "sub": "anchor_survival_and_rebuild_discipline",
+   "hypothesis": "若 (a)「声明 active 必须伴随存活核验，否则与死文档同族」(b)「纯派生件『陈旧』无第三态，机制化＝按需重建＋审计留痕」真承重，则 skeleton 自证须含对照锚/SOP 锚死/孤悬/空心判别案且全 PASS，lattice 自证须含「重建判定 stale」判别案。任一判别案漏抓，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/skeleton_reconciliation.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest`",
+   "state": "verified",
+   "evidence": "skeleton 实录：「负例7 死对照锚=抓住；负例8 孤悬对照锚=抓住；负例9 空心对照锚=抓住；正例3 对照锚存活通过=抓住；负例10 死SOP锚=抓住；负例11 孤悬SOP锚=抓住；负例12 空心SOP锚=抓住；正例4 SOP锚存活通过=抓住」，selftest PASS RC=0；--check「[SR-LMA] 通过 — 对照锚 118-R411-…md / 声明面 120-R450-…md / 0 违规」。lattice 实录：「PASS 重建判定：src_hash 不等→须重建（stale）」。边界（诚实）：force 重建端到端与审计落盘属 --write 面，本线未跑。",
+   "at": "2026-12-26T02:00:32Z",
+   "cognitions": [
+    "M-285"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "lattice_vertical_axis",
+   "sub": "mother_rule_apex_measurement",
+   "hypothesis": "若「MOTHER_RULE 顶层从真实权威源派生（非手填）＋纵轴三态读数堵『0E/0W 全绿掩盖路径不完整』盲点」真承重，则 lattice 自证须含纵轴判别案（注入顶层 0 节点被抓出／真实读数不误报）且 --check 实跑须给出 mother/ascent/cog_fb 纵轴读数。若注入案漏抓或纵轴读数为空，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --check`",
+   "state": "verified",
+   "evidence": "selftest 实录：「PASS 注入顶层 0 节点被抓出（纵轴饥饿 WARN）」「PASS 真实纵轴读数（顶层有/覆盖>0/反馈有）不误报」。--check 实录纵轴读数：「mother=25 apex=True ascent=0.8 cog_fb(cog=562,ra=3,exec=16)」（R452 注册时 mother=18，现 25＝格生长后读数，机制持续产出）。",
+   "at": "2026-12-26T02:00:32Z",
+   "cognitions": [
+    "M-287"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "provenance_purification",
+   "sub": "ledger_dependency_mining",
+   "hypothesis": "若「台账 DEPEND 边挖掘须『剥条目自身锚防误捕＋回指目标实存才落边＋前向引用不落』」真承重，则 lattice 自证 R463 正负案须全 PASS（正案 borrowed_from/引用动词落边；负案目标不实存不落/前向引用不落），且 criteria_sv --check 实跑须 S/V 导出正常。若伪戳案或负案漏抓，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/criteria_sv.py --check`",
+   "state": "verified",
+   "evidence": "lattice 实录：「PASS R463 正案细查：R20→R10（borrowed_from）·R30→R20（见/已论证）落边」「PASS R463 挖掘负案：目标 ROUND 节点不实存→不落边（不伪造）」「PASS R463 挖掘负案：前向引用（R10 见 R20）不落·依赖只指向既往」。criteria_sv --check 实录：「判据 131 条…满足关系 S(三态/实跑): 成立｜{'sat': 165, 'unsat': 165, 'registered': 165}」「S 未定: 0 条 []」RC=0。",
+   "at": "2026-12-26T02:00:32Z",
+   "cognitions": [
+    "M-298"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "reflexivity_closure",
+   "sub": "three_state_round_audit",
+   "hypothesis": "若「轮次上行回流有强制机制闭环：reflexivity_closure 三态审计（reflowed/declared/gap）＋ledger_append 写入口锚点格式 fail-closed」真承重，则 reflexivity_closure 自证须全 PASS 且含判别力案（无锚点仅描述引用判 gap 防假归属／扩展声明判 declared）。若三态判别失灵，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/reflexivity_closure.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/reflow_guard.py --selftest`",
+   "state": "verified",
+   "evidence": "reflexivity 实录「16/16 ALL PASS」RC=0，含「PASS R167（无锚点·仅描述引用）判 gap·防假归属判别力」「PASS 扩展声明（显式记零成长）判 declared·A 型口径有效」「PASS C1d 标题式（## M-288 · R453）归属 R453·不误作轮次标题」。写入口守卫静态核对：ledger_append.py L315 `def check_anchor_format(text)` 实存（L336 写路径调用）；reflow_guard selftest「ALL PASS（12 案）」RC=0。",
+   "at": "2026-12-26T02:00:33Z",
+   "cognitions": [
+    "M-300"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "practice_reflow_flywheel",
+   "sub": "dual_channel_reflow_audit",
+   "hypothesis": "若「实践回流有双通道审计（PR 三态＋收割 landed/pending）且搬运只提案不执行（守恒）」真承重，则 practice_reflow 自证须全 PASS 且含判别力案（收割全未落位判 pending·欠账显形）。若审计机制不可跑或守恒案失守，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/practice_reflow.py --selftest`",
+   "state": "verified",
+   "evidence": "实录「9/9 ALL PASS」RC=0，含「PASS 收割全未落位判 pending·欠账显形（判别力）」「PASS 收割坏 JSON 不崩·返回空」「PASS PR 坏行不崩·跳过」「PASS 未落位 status 分解正确（open 2/baseline 1）」。边界（诚实）：spiral_run 消费腿属 WIP 只读线，本线未跑（按「不确定不跑」纪律）；transport_executed=false 守恒案未独立实跑。",
+   "at": "2026-12-26T02:00:33Z",
+   "cognitions": [
+    "M-301"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "decision_quota_fairness",
+   "sub": "decision_floor_visibility",
+   "hypothesis": "若「DECISION_FLOOR 保底槽＋余归 EXECUTE 回填」修复真承重，则 active_cognition_loop 实跑须 DECISION 候选非 0（≥floor）、EXECUTE 覆盖不损（收据齐）、自证全 PASS。若 DECISION 仍为 0 或 EXECUTE 收据缺，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/active_cognition_loop.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/active_cognition_loop.py --check`",
+   "state": "verified",
+   "evidence": "selftest 13 条 PASS，RC=0。--check 实录：「[通过] ERROR（无执行收据/收据陈旧/任意命令/裁定无登记/key 无 support 或 basis/自证退化）｜主动闭环：21 条（执行 16/16 已回执，决策 5，key 5），实跑 0 err / 2 warn」——决策 5 ≥ 保底、EXECUTE 16/16 回执齐（2 warn 为 CROSSCUT-a602eb13/ABL-R1-MM-16 创作裁定未登记，与容量无关）。静态核对（非实跑证据，仅辅证）：源码 L63-64 MAX_ACTIVE=21／DECISION_FLOOR=5，注释记 R474 12→16→21、floor 4→5 演进。",
+   "at": "2026-12-26T02:00:33Z",
+   "cognitions": [
+    "M-302"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "lattice_provenance_mining",
+   "sub": "reference_carrier_ledger_round",
+   "hypothesis": "若「判据 derived_by ∩ 台账证据 ∩ 缺 ROUND 节点→补节点补边，且『无引用则空／无台账实践证据不补节点（不凑数）』」真承重，则 lattice 自证 R458 扫描正负案与 ledger-round 负案须全 PASS，且 --maturity 实跑 hypothesis_verification 读数须不低于修复后值（0.819 量级）。若负案漏抓或读数系造边达成，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/lattice_search.py --maturity`",
+   "state": "verified",
+   "evidence": "selftest 实录：「PASS R458 扫描正案：引用且实存节点入·不存在节点不入（验证不伪造）」「PASS R458 扫描负案：无引用则空」「PASS R458 ledger-round 负案：derived_by 轮号无台账实践证据→不补节点（不凑数）」「PASS 溯源正案：derived_by 轮号有 ROUND 节点→落 ORDER；负案：无 ROUND 节点不落」。--maturity 实录：hypothesis_verification=0.83（≥ 注册时 0.819 量级；maturity=0.881）。",
+   "at": "2026-12-26T02:00:33Z",
+   "cognitions": [
+    "M-303"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "lattice_auto_advance",
+   "sub": "hypothesis_convergence_not_human_ruling",
+   "hypothesis": "若「topdown_guidance 可自动推进（有根据＋可回退即自动推进，收敛/诊断才停人裁）」真承重，则 lattice_search 自证须全 PASS 且含「topdown_guidance 价值取舍→假设验证段（非硬人裁边界）」判别案。若推进判别案漏抓或仍硬停人裁，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/lattice_search.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/lattice_search.py --maturity`",
+   "state": "verified",
+   "evidence": "selftest 25 条 PASS，RC=0，含「PASS 螺旋推进修正：topdown_guidance 价值取舍→假设验证段（从过往实践收束·非硬人裁边界）」「PASS 螺旋推进判别：有根据＋可回退即自动推进（派生/假设验证段）或收束/诊断停（界＝可回退可控）」「PASS 螺旋推进判别：界＝过往实践有根据＋可回退可控（非『停人裁』·非不可知·无根据则诚实缺口）」。--maturity 实录：spiral_convergence=1.0，topdown_guidance=0.8，weakest=structural_penetration 0.699（诚实不粉饰）。",
+   "at": "2026-12-26T02:00:34Z",
+   "cognitions": [
+    "M-304"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "lattice_contain_edges",
+   "sub": "consumer_node_real_existence",
+   "hypothesis": "若「CONTAIN 边须指向实存判据节点，不伪造边凑量纲」真承重，则 lattice 自证 R460 案须 PASS（consumer 脚本实存→建 CRIT 节点；missing 脚本不实存→不建）。若不实存也建边，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/lattice_search.py --maturity`",
+   "state": "verified",
+   "evidence": "selftest 实录：「PASS R460 正案：consumer 脚本实存→建 CRIT:check_foo（source 诚实标 carrier-manifest）；负案：missing.py 不实存→不建（不伪造）」「PASS R460 前向兼容案：CRIT:check_bar 已存在（criteria-index 权威）→不覆盖·source 保持 criteria-index」。--maturity 实录 topdown_guidance=0.8（诚实边界：R460 注册时读数 1.0，现格已生长、维度构成变化，本实验只证机制判别力，不逐位复核历史读数）。",
+   "at": "2026-12-26T02:00:34Z",
+   "cognitions": [
+    "M-305"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "criteria_derived_by_chain",
+   "sub": "attribution_chain_repair",
+   "hypothesis": "若「derived_by 归因链机制真承重（derived_by 轮号有 ROUND 节点→落 ORDER；无→不落；不伪造）」真成立，则 lattice 自证溯源判别案须 PASS 且 hypothesis_verification 现读数不低于修复后值（0.725 量级）。若溯源案漏抓，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/lattice_search.py --maturity`",
+   "state": "verified",
+   "evidence": "selftest 实录：「PASS 溯源正案：derived_by 轮号有 ROUND 节点→落 ORDER；负案：无 ROUND 节点不落」。--maturity 实录 hypothesis_verification=0.83（≥ 修复后 0.725）。诚实边界：4 条具体重归因（R189→R258/R261/R230·R44→R264）系历史台账操作，本实验验的是 derived_by 归因机制判别力与当前 hv 读数，未逐条复核该 4 条的目标轮根据。",
+   "at": "2026-12-26T02:00:34Z",
+   "cognitions": [
+    "M-306"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "r464_tri_mechanism",
+   "sub": "depth_preflight_guard_trio",
+   "hypothesis": "若三机制（①吸收深度度量 absorption_depth ②preflight defer 特判 ③产生层回流守卫 reflow_guard）真落地，则三脚本自证须全 PASS、preflight 自证须含 defer 特判案、reflow_guard --view 实跑须认得 M-307 条目（解析 5/5 已回流）。任一机制不可跑或不可见，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/absorption_depth.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/cognitive_preflight.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/reflow_guard.py --selftest` ；`PYTHONIOENCODING=utf-8 python scripts/reflow_guard.py --view`",
+   "state": "verified",
+   "evidence": "absorption_depth 33 PASS/0 FAIL RC=0；preflight 21 PASS RC=0 含「PASS 记忆触发：defer 型问题型提示特判检索项（自反性修复）」；reflow_guard「selftest: ALL PASS（12 案）」RC=0；--view 实录「[OK ] M-307 (R464 ) 已回流 解析 5/5」，汇总「认知条目 739｜已回流 214｜缺回流记录 523｜回流弱/不可核 2」「解析覆盖率：381/384 token = 99.2%」。",
+   "at": "2026-12-26T02:00:34Z",
+   "cognitions": [
+    "M-307"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "deep_absorption_promotion",
+   "sub": "promoter_detect_land_selfproof",
+   "hypothesis": "若 D1-D5 推进器（det→savepoint→land→verify→commit/rollback）真承重，则 `deep_absorption --selftest` 须抓得住判据未登记/未接gate/判别力退化/SOP缺步负例，且 `--check` 须从真源报出缺口配方与逐级落地读数；若负例漏判或 check 不报真源态，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/deep_absorption.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/deep_absorption.py --check`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 13/13 PASS（「判据未登记被抓」「未接gate被抓」「判别力退化报WARN」「SOP缺步被抓」「自依赖成环被抓」「互依赖成环被抓」等），RC=0；--check 体检位 note 实录「缺口配方 3；已落地(L3+L4) 3；savepoint 已变（推进后正常）」，RC=0。边界：体检位当前 doc=未通过＝savepoint 陈旧为「推进后正常」信号（推进器陈旧侦测在流），检测→落地链读数齐。",
+   "at": "2026-12-26T02:14:46Z",
+   "cognitions": [
+    "M-228"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "say_do_mother_rule",
+   "sub": "claim_execution_dual_reconciliation",
+   "hypothesis": "若知行合一母规则（任一认知声明须有执行证据，反之亦然）真承重，则 say_do_alignment selftest 须判红「声明无执行」「锚点造假」并抓「selftest 文案冒充锚点」，且真实 say-do 对账须对真实语料在流（单元>0、四类失配读数可复算）；若负例漏判或对账空转，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/say_do_alignment.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/say_do_alignment.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 17/17 PASS（含「声明无执行判红」「锚点造假判红」「判据不守该claim被抓」「selftest 文案锚点被抓」「基底缺失判不可判（fail-closed）」「SAY_ONLY 框为覆盖缺口（不断言缺席）」），RC=0；--json 实读：n_units=38，gap_counts{SAY_ONLY:0, DO_ONLY:0, SAY_GT_DO:0, ANCHOR_WEAK:0}，src_hash=6de3e826cf560657，decision_gaps 3 条（1 条 exempt）。",
+   "at": "2026-12-26T02:14:46Z",
+   "cognitions": [
+    "M-229"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "crosscut_mining",
+   "sub": "leap_node_derivation_from_corpus",
+   "hypothesis": "若挖掘能力（点→线跃迁节点由全量语料机械派生，不靠人 grep）真承重，则 crosscut_miner selftest 须抓得住「同族单点线/covered无对账/已知案例退化/单线冒充面/平行线冒充面」负例，且真实语料挖掘须产出跨族跃迁候选；若负例漏判或挖掘空转，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/crosscut_miner.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/crosscut_miner.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 15/15 PASS（「同族单点线被抓」「covered无对账被抓」「已知案例退化被抓」「gap无回流被抓」「单线冒充面被抓」「平行线冒充面被抓」「面covered无对账被抓」「单轴射程缺陷被抓」等），RC=0；--json 实读：schema=2，跃迁候选实录 kind=line axis=scope_cover support=2 members=[check_cognitive_preflight, check_scope] families=[MM-08, MM-13] why=「横跨线无元机制覆盖——点成线的跃迁节点候选」，known_case_covered=true，src_hash=058de1ec0758488c。",
+   "at": "2026-12-26T02:14:47Z",
+   "cognitions": [
+    "M-230"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "action_topo_integrity",
+   "sub": "derived_deps_after_reconciliation",
+   "hypothesis": "若「从真实输入自动推导依赖、与手写 after 声明对账」判据真承重，则真实数据推导依赖集须非空（非空转）且当前 topo_errors=0，且内存注入漏声明后判据须判红抓出；若推导集为空或注入漏判，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python -`（只读内存探针：`import active_cognition_loop as acl; deps=acl._declared_output_deps(); errs=acl._topo_complete_errors()`；随后内存删 `ACTION_SPECS['metabolism_refresh']['after']` 中 `meta_distill_refresh` 再调 `_topo_complete_errors()`，验毕即弃，不落盘）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：actions=43 deps_nonempty=16 dep_edges=31 topo_errors=0；注入负例（删 metabolism_refresh 对 meta_distill_refresh 的 after 声明）→ errors=1 caught=True，报文实录「ACTION 拓扑不完整：metabolism_refresh 的 _src_hash 依赖 meta_distill_refresh 的产物，但 after 未声明（漏声明→按拓扑跑完仍陈旧、手动逐个补无底洞）」。",
+   "at": "2026-12-26T02:14:47Z",
+   "cognitions": [
+    "M-231"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "audit_corpus_hygiene",
+   "sub": "corpus_self_exclusion_argtable_regex",
+   "hypothesis": "若「审计语料排除审计器自身文本」与「gate 调用点匹配任意参数表」两修复真承重，则 `absorption_audit._corpus()` 语料段不得含审计器自身，且 `_gate_called_checks()` 须含多参调用形 check_generated_block（旧正则只认单参形会漏）；若自指回归或多参仍漏，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python -`（只读内存探针：`import absorption_audit as aa; corpus=aa._corpus()` 查自身段；`import say_do_alignment as sda; gc=sda._gate_called_checks()` 查 check_generated_block）; `PYTHONIOENCODING=utf-8 python scripts/say_do_alignment.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：_corpus() 186 段，自身段命中=0（absorption_audit.py 已排除——自指修复在流）；_gate_called_checks() 126 项，check_generated_block=True（多参调用形匹配——正则射程修复在流）且 check_say_do_alignment=True；say_do --json 实读 gap_counts 全 0、anchor_weak=false（dependency_direction 不再误报 SAY_ONLY/ANCHOR_WEAK）。",
+   "at": "2026-12-26T02:14:47Z",
+   "cognitions": [
+    "M-232"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "world_knowledge_skeleton",
+   "sub": "six_element_six_axis_isomorphism",
+   "hypothesis": "若「用书的 6 要素骨架串已有 6 轴发现缺段」真承重，则 control_loop_lens 要素映射须六要素↔六轴同构、每要素有承载判据簇、gaps 可复算，且 say_do=比较器同构在流；若映射缺要素或要素无承载，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/control_loop_lens.py --selftest` ; `PYTHONIOENCODING=utf-8 python -`（只读内存探针：`import control_loop_lens as cll; cll.CONTROL_ELEMENTS; d=cll.build()` 查 compare 要素承载）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 3/3 PASS（缺要素判红/无承载判据记 gap），RC=0；探针实读：CONTROL_ELEMENTS 六要素↔六轴 {observe:presence_consume, compare:say_do, actuate:trigger_dispose, feedback:source_derived, coverage:scope_cover, gain:constrain_free}；compare 要素 meaning=「比较/误差检测：期望↔实际之差（声明↔执行=误差信号）」members=17 carried_by_index=[check_absorption_audit, check_active_cognition_loop, check_ast_op_sem, …]；gaps=[]。say_do 轴即 say_do_alignment 比较域（DO_GUARDS 同构域）——骨架作结构、非贴标签，读数在流。",
+   "at": "2026-12-26T02:14:47Z",
+   "cognitions": [
+    "M-233"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "criterion_self_range",
+   "sub": "exists_regex_unicode_chinese_path",
+   "hypothesis": "若「判据的判据（联合审计 _exists 正则的 Unicode 射程）真被修并受审」，则 `_exists` 对中文路径须完整解析（exists=true），且旧 raw-string 字面 \\u 范围正则须可复现截断（references/30-）；若中文路径仍被截断，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python -`（只读内存探针：`import joint_audit as ja; ja._exists('references/30-三条非法反向边软件域.md')`；另以旧正则 `(?:scripts/|archive/|references/)[A-Za-z0-9_./\\\\u4e00-\\\\u9fff-]+` 对同串做截断对照）; `PYTHONIOENCODING=utf-8 python scripts/joint_audit.py --selftest` ; `--json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：_exists 实录 `[{'path': 'references/30-三条非法反向边软件域.md', 'exists': True}]`；旧正则对照实录 match=`['references/30-']`（截断复现——缺陷类确曾存在且已修）；--selftest 2/2 PASS（吸收表可解析≥1行/落点存在性判定可复算），RC=0；--json 实读 n_rows=16，landing_paths exists=true，RC=0。",
+   "at": "2026-12-26T02:14:48Z",
+   "cognitions": [
+    "M-234"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "staleness_and_completeness_criteria",
+   "hypothesis": "若「陈旧性判据＋入网完整性判据＋承载级对账」真承重，则权威源变化时 --stats 须报旧快照（不得静默以旧快照过网），且守卫边/归因类目须有真落点非零读数；若陈旧静默或守卫边为零，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --stats` ; `PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--stats 实录「提醒：权威源已变（566b0e194366→90d301b06d13），当前图为旧快照；请 --build」（陈旧判据真开火）＋n_stale=0/n_duplicate=0；--selftest 25/25 PASS（S6 断链边判红量可观测/S7 同一源哈希稳定/S16 矛盾落点守卫边真落盘 n=55/S18 归因类目节点四类 edges=29），RC=0。",
+   "at": "2026-12-26T02:14:48Z",
+   "cognitions": [
+    "M-235"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "connectivity_largest_component",
+   "hypothesis": "若连通性判据真承重，则当前图最大连通分量占比须≥50%（内存可复算）且判据有判红实现；若占比<50% 或无判红实现，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python -`（只读内存 build：`import cognition_topology as ct; d=ct.build()` 后 union-find 复算最大分量占比，不落盘）; `PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --stats` ; `--selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：内存复算 nodes=2129 edges=3879 n_components=90 largest=1680 ratio=0.789 ≥ 0.50；--stats 实读 n_components=90/n_nodes=2129；判红实现静态确认 cognition_gate.py:4619-4642「大分量必须 ≥ 50% 节点…_ratio<0.5 → errors 认知拓扑网碎片化」（WIP 文件未运行）；--selftest 25/25（S4 孤儿节点负例形态/S5 hub 按载体种类数）。边界：gate 主流程实跑未执行（WIP 红线），判红实现为静态确认＋占比为内存复算。",
+   "at": "2026-12-26T02:14:48Z",
+   "cognitions": [
+    "M-236"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "guard_dual_carrier_forms",
+   "hypothesis": "若「落点守卫两合法形态（check_* 名＋载具 token）对账」真承重，则守卫边须有真落点非零读数（n>0）且无守卫矛盾可枚举（负例形态存在，非恒真）；若守卫边为零或无守卫不可枚举，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest`（S16/S17 断言）＋静态读 scripts/cognition_topology.py:339-355（GUARDED_BY 载具解析实现）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：S16 实录「矛盾落点守卫边真落盘（contr GUARDED_BY 判据，非零）n=55」PASS；S17 实录「无守卫矛盾可被枚举（负例形态存在，非恒真）无守卫 0/32；例 []」PASS；载具 token 对账实现静态确认（cognition_topology.py:339-343「段内不出现 check_* 名…按载具 token ↔ 判据 scope/desc/universe 文本对账，唯一命中才连」＋355 R341 token 集扩展）。",
+   "at": "2026-12-26T02:14:48Z",
+   "cognitions": [
+    "M-237"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "attribution_class_honest_entry",
+   "hypothesis": "若「外域孤岛以归因类目节点＋弱链依据修复键诚实入网」真承重，则归因类目节点与 SAME_ATTRIBUTION 边须实存、一条矛盾只属一个类目、且类目守卫率可复算；若类目节点缺失或多类目串连，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest`（S18/S19）; `PYTHONIOENCODING=utf-8 python scripts/cognition_metabolism.py --json`（drive 块归因类目读数）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：S18 实录「归因类目节点（四类）与 SAME_ATTRIBUTION 边存在 nodes=4 edges=29」PASS；S19 实录「一条矛盾只属一个归因类（无多类目串连）[]」PASS；metabolism --json drive 实读 contradiction{n_contradictions:32, n_guarded:32, n_no_guard:0, n_attr_classes:4, n_attr_class_guarded:4, attr_class_guard_rate:1.0}。",
+   "at": "2026-12-26T02:14:48Z",
+   "cognitions": [
+    "M-238"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "health_criterion_self_health_call",
+   "hypothesis": "若「健康判据自身要健康」真承重，则 topology selftest 须真实可调用且负例全过（判别力自证在流），且 gate 须真消费之（静态可确认）；若 selftest 不可调或 gate 无消费点，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest` ＋静态 grep scripts/cognition_gate.py 消费点（WIP 文件不运行）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 25/25 全 PASS（S1 路径可复算…S22 轮次节点含第三形态；自证机制真实可调用且具判别力），RC=0；消费点静态确认 cognition_gate.py:4739「R341 元机制：健康判据自身要健康——①topology 自证（selftest 负例全过）须被 gate 调…」。边界：gate 消费为静态确认（WIP 红线不运行）；selftest 实跑 25/25。",
+   "at": "2026-12-26T02:14:49Z",
+   "cognitions": [
+    "M-239"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "journey_review",
+   "sub": "history_mechanization_m1_m4",
+   "hypothesis": "若「来时路机制化（M1 历史量≠当前量/M2 执行深度量纲/M3 展望可失败/M4 自指健康）」真承重，则 journey_review selftest 须抓得住「展望无 falsifier/深度维不足七维/展望无回流点（悬空）/元机制缺位」负例且自指可去除（gate-verdict 不污染哈希源）；若负例漏判，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/journey_review.py --selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：11/11 PASS（「正例：当前派生通过（0 err 0 warn）」「深度七维齐全（覆盖/复用/回流/证据/自检/门禁卫生/闭环完成率）」「负例：展望无 falsifier 被抓（不可失败=口号）」「负例：深度维不足七维被抓（'深度不够'无法度量）」「负例：阶段谓词不足被抓」「负例：元机制缺位被抓」「负例：展望无回流点被抓（悬空）」「S7 growth 源变化仍使哈希源改变（判据可失败）」「S6 gate-verdict n_warn/n_err 不污染哈希源（去除自指）」），RC=0。",
+   "at": "2026-12-26T02:14:49Z",
+   "cognitions": [
+    "M-240"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "flywheel",
+   "sub": "five_stage_falsifiable_readings",
+   "hypothesis": "若飞轮五段（产/沉/用/回/再投入）可失败量真承重，则 selftest 须抓得住「五段不足/窗口为空/读数缺失/打滑表缺失」负例且当前派生须过（0 err）；若负例漏判或当前派生不过，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/flywheel.py --selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：11/11 PASS（「正例：当前飞轮派生通过（0 err）」「五段齐全（产/沉/用/回/再投入）」「窗口有近 N 轮」「负例：五段不足被抓」「负例：窗口为空被抓」「负例：读数缺失被抓」「负例：打滑表缺失被抓」「R347：deposit 为真须有 born/触及判据证据（非恒真）」等），RC=0。",
+   "at": "2026-12-26T02:14:49Z",
+   "cognitions": [
+    "M-241"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "flywheel",
+   "sub": "multi_evidence_reinvestment_forms",
+   "hypothesis": "若「飞轮每段有多证据形态＋判据的判据以负例自证」真承重，则 deposit 段多证据形态须具判别力（born/触及判据/判据名命中/后轮提及各为独立证据），且「同轮出现不算再投入」负例须被抓；若负例漏判或证据形态恒真，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/flywheel.py --selftest`（R347 断言组）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：「R347：deposit 为真须有 born/触及判据证据（非恒真）」PASS；「R347：_criteria_mentioned 命中判据名」PASS；「R347：_later_mention_rounds 只认后轮（同轮→后轮）」PASS；「R347：同轮出现不算再投入（负例）」PASS；RC=0。多证据形态（born/触及判据/判据名/后轮提及）各自可复算，同轮负例被抓——单抽屉缺陷已修。",
+   "at": "2026-12-26T02:14:49Z",
+   "cognitions": [
+    "M-243"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "theory_lens",
+   "sub": "framework_element_carrier_chain",
+   "hypothesis": "若「框架≥2×每要素有落点×承载=判据实存+gate 真调用」推广真承重，则 theory_lens selftest 须抓得住「框架不足2/要素不足3/要素无落点」负例，且真实读数承载率须可复算；若负例漏判或承载率不可复算，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/theory_lens.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/theory_lens.py --check`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 5/5 PASS（「负例：框架不足 2 被抓」「负例：要素不足 3 被抓」「负例：要素无落点被抓」「X33：钱学森体系是一个 framework（两 views），不拆两框架」），RC=0；--check 实读 errors=[] warnings=[] note=「框架 3（view 4）｜要素 18｜承载 18（1.00）」，RC=0。",
+   "at": "2026-12-26T02:14:50Z",
+   "cognitions": [
+    "M-244"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "closure_channels",
+   "sub": "unclosed_item_channel_enumeration",
+   "hypothesis": "若「凡未收口项必有收口通道（UA/观测册/类目守卫/时间线）」真承重，则无守卫项须可枚举（负例形态存在非恒真）、守卫边须有真落点、UA 收敛通道须实存在用；若无守卫不可枚举或 UA 通道不存在，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest`（S16/S17）＋实读 archive/.user-actions.json",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：S16「矛盾落点守卫边真落盘 n=55」PASS；S17「无守卫矛盾可被枚举（负例形态存在，非恒真）无守卫 0/32；例 []」PASS；archive/.user-actions.json 实读：schema/version/why/actions 结构，actions=15 条（UA 通道实存且在使用）。边界：本实验验证通道存在性与可用性，未逐条审计 32 条矛盾收口状态。",
+   "at": "2026-12-26T02:14:50Z",
+   "cognitions": [
+    "M-245"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "history_scope",
+   "sub": "traversal_category_assertion",
+   "hypothesis": "若「遍历射程须断言对象类别（缺卷=射程错误判红）」真承重，则缺卷负例须被抓（卷不足四/缺引擎卷/缺游戏卷）且技能卷路径断言须指向技能根而非宿主根；若负例漏判或路径指向根目录，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/history_scope.py --selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：6/6 PASS（「负例：卷不足四被抓（史不独卷）」「负例：缺 opencode 引擎卷被抓」「负例：缺游戏卷被抓（上百轮实践）」「R350：技能卷路径为 ~/.workbuddy/skills（防误扫 .workbuddy 根）」「R350：技能卷路径不指向 .workbuddy 根」「正例：全史盘点通过（0 err）」），RC=0。边界：耗时份额观测面（gate GATE_TRACE 块，WIP 不运行）与三力总表（见 A-20 M-252）不在本实验覆盖。",
+   "at": "2026-12-26T02:14:50Z",
+   "cognitions": [
+    "M-246"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "specimens_cache",
+   "sub": "source_hash_keyed_negative_bed",
+   "hypothesis": "若「按需回归集＝缓存（键含源内容哈希）＋判据的判据含负例床」真承重，则负例床须实存（≥1 样本且带期望判级）、状态须有 src_hash 与全过读数、增量 affected/changed 须可复算；若负例床不存在或缓存键无源哈希，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/specimens.py --list --json` ＋实读 archive/.specimens-state.json（只读；未跑 --if-stale——条件重建类旗标）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--list --json 实录「负例回归集：26 个样本」（SP-L2-DUAL/SP-IN-NOFORM/SP-SP-BROKEN/…各带期望 ERROR/WARN 与 R151-R170 实测出处），RC=0；状态文件实读：at=2026-12-25T16:37:14 src_hash=473870cb21396ea0 total=26 passed=26 failed=[] incremental={used:True, full:False, affected:[SP-L3-FAILED, SP-RA-DUP], changed:[references/120, references/121, references/122, references/36 等 7 文件]}——缓存键含源哈希、床全过、增量射程（R352 修复类）读数在流。边界：--if-stale 秒级沿用未复跑（条件重建类旗标，红线所限），证据以状态文件当轮读数＋list 视图实跑为准。",
+   "at": "2026-12-26T02:14:50Z",
+   "cognitions": [
+    "M-251"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "cognition_metabolism",
+   "sub": "three_forces_drive_block",
+   "hypothesis": "若「三力总表（饥饿/矛盾/生命周期）drive 块」真承重，则 drive 须输出三力读数且各力读数可复算（判据 consumers 列表/守卫率）；若 drive 块缺失或读数硬编码，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_metabolism.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/cognition_metabolism.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 3/3 PASS（「判据可读（>0）」「每条判据有 consumers 列表（可复算）」「hungry ≤ 判据总数」），RC=0；--json drive 块实读：hunger{n_criteria:165, n_hungry:0, n_meta:11, n_meta_consumed:10, meta_hungry:[M5]}｜contradiction{n_contradictions:32, n_guarded:32, n_no_guard:0, n_attr_classes:4, n_attr_class_guard_rate:1.0}｜lifecycle{has_admission:true, has_lifecycle_29:true, absorption_l5:true}——三力读数齐且可复算。",
+   "at": "2026-12-26T02:14:51Z",
+   "cognitions": [
+    "M-252"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "abstraction_lattice",
+   "sub": "reflow_entry_sample_decoupling",
+   "hypothesis": "若「合成样本自足（_reflow 入口解耦磁盘态）」真承重，则合成样本套件须经 _reflow 路径全过（selftest 即该套件的实跑）；若合成样本必须依赖真实磁盘态才能过，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest` ＋源码路径只读（validate() 1111-1112 行「缺该字段时才读磁盘存档」；selftest base() 1219-1222 行「合成正例自足态（无 state 的分发包里 selftest 不依赖磁盘 dimension-reflow）」plan 自带 _reflow）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 26/26 PASS（「重建判定：格缺失→须重建」「src_hash 不等→须重建」「新鲜→跳过（免改写防 churn）」「R458 扫描正案/负案」「R463 挖掘正案/负案」「R460 正案/负案：CRIT:check_foo 建/不建（不伪造）」等），RC=0；_reflow 解耦入口经源码路径确认且 selftest base() 实走该路径。边界：空根差分探针（validate 对 _reflow 有无 × 空磁盘）因 _load 未被根 patch 隔离（读到真实根存档）未能复跑——如实报告未及；「分发态零 I/O」读数本实验未直接复跑，证据以 selftest 26/26＋源码路径为准。",
+   "at": "2026-12-26T02:14:51Z",
+   "cognitions": [
+    "M-253"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "family_threshold_withdrawal",
+   "sub": "proxy_threshold_residual_scan",
+   "hypothesis": "若「代理阈值撤回撤到产生层」真承重，则输出契约须无上限类字段（cap/overflow/over_cap 不得换名复活）、大族（≥13 成员）须无超限标记、且 AST 扫描须抓得住「私有 12 阈值/超上限输出复活」负例；若负例漏判或超限标记复活，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/family_split.py --selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：6/6 PASS（「输出契约无 cap/overflow/over_cap（数值上限不得换名复活）」「语义复核候选带 member+cell（可复算）」「≥13 成员族仍无超限标记（3 个实测大族）」「check() 不再产出超限类错误/告警」「R414 反复活负例：私有 12 阈值/超上限输出被 AST 扫描抓出」「R414 反复活正例：无阈值的分布读取不误报」），RC=0——旧阈值残留扫描（产生层）＋复活负例自证双双在流。",
+   "at": "2026-12-26T02:14:51Z",
+   "cognitions": [
+    "M-254"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "performance_first_principles",
+   "sub": "immutable_work_single_computation",
+   "hypothesis": "若「同一不可变做功只算一次（同源收据命中不启动子进程）＋响应包预算统一边界（超预算截尾保统计）」真承重，则 mcp_server selftest 的 S16/S17 须 PASS，且纯函数片段缓存须命中复用（lru_cache 同输入同对象）；若命中不复用或预算无边界，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/mcp_server.py --selftest` ; `PYTHONIOENCODING=utf-8 python -`（只读探针：`import xdomain; r1=xdomain._frags('认知闭环'); r2=xdomain._frags('认知闭环'); print(r1 is r2, xdomain._frags.cache_info())`）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 21/21 PASS（S16「gate 同源收据命中不启动子进程（增量复用）」/S17「任意工具回包超预算自动截尾并保留统计」/S21「自测不写 mcp-calls 使用日志（不污染采用证据）」），RC=0；xdomain 探针实读：_frags 为 @lru_cache(maxsize=8192)，同 term 两次调用 identity=True、tuple=True、cache_info(hits=1, misses=1, currsize=1)——纯函数缓存命中在流（①xdomain 片段缓存／②同源收据复用／③预算边界三段全验）。",
+   "at": "2026-12-26T02:14:51Z",
+   "cognitions": [
+    "M-255"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "retrieval_role_coverage",
+   "sub": "mech_role_second_surface",
+   "hypothesis": "若「语义欠账先按角色（member/infra/orphan）分类、检索面覆盖全部归属角色」真承重，则三角色第二检索面须真实可查（infra 按治理产物可检索）且 orphan 诚实报数；若角色过滤不存在或 infra 不可检，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/mcp_server.py --selftest`（S18）＋criteria_list 实查（mech_role=member/infra/orphan 三角，limit=0 只要统计）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：S18「infra 第二检索面：mech_role=infra 可按治理产物检索」PASS；criteria_list 实查实录：mech_role=infra matched=33／mech_role=orphan matched=0／mech_role=member matched=122（total=165）。边界：三角色合计 155 与 total 165 差 10 条，如实报口径差（该 10 条判据或无角色声明，未逐条裁定）；G-SEM 条文与 cognition_topology#8a/members_link#rehome 落点未单独覆盖本实验。",
+   "at": "2026-12-26T02:14:52Z",
+   "cognitions": [
+    "M-256"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "ast_shared_intermediates",
+   "sub": "tree_identity_cache_closed_namespace",
+   "hypothesis": "若「全树节点全集按对象身份缓存只读复用」与「CRIT 类型命名空间封闭（只由实存载具生成，防 typo 孤儿）」真承重，则 astindex walk 须共享同一 tuple 且等值于原生 ast.walk，且 lattice 的 CRIT 构建须抓得住「载具不存在仍建节点」负例；若不共享或伪造，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/astindex.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest`（R460 断言组）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：astindex 9/9 PASS（「同文件两次 get → 同一棵树（命中缓存）」「缓存命中被计数」「walk(tree) 共享同一 tuple 且节点/顺序等于 ast.walk(tree)」「walk 复用被计数」「改文件后签名变 → 重新 parse」），RC=0；abstraction_lattice「R460 正案：consumer 脚本实存→建 CRIT:check_foo（source 诚实标 carrier-manifest）；负案：missing.py 不实存→不建（不伪造）」PASS——封闭命名空间负例在流。",
+   "at": "2026-12-26T02:14:52Z",
+   "cognitions": [
+    "M-257"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "ast_substructure_cache",
+   "sub": "subtree_unparse_equivalence",
+   "hypothesis": "若「缓存钻到自然子结构（subtree/unparse 按 id(node) 强引用）且与原生等价同序」真承重，则 subtree/unparse 缓存须等值同序于原生 ast.walk/ast.unparse，且改文件后签名变须强制重 parse（非旧树）、失败缓存不抛；若不等价或复用旧树，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/astindex.py --selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：9/9 PASS（「subtree 同 tuple、等值同序于 ast.walk(node)」「unparse 缓存等值于 ast.unparse」「改文件后签名变 → 重新 parse（不是旧树）」「语法错误 → 返回 None（失败缓存不抛）」「不存在文件 → None」），RC=0。边界：强引用防 id 复用/clear 经源码路径确认，selftest 未单独断言该两点。",
+   "at": "2026-12-26T02:14:52Z",
+   "cognitions": [
+    "M-258"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "clearing_action_chain",
+   "sub": "whitelist_receipt_closure",
+   "hypothesis": "若「清偿写进常规动作链＝动作在白名单、按轮执行有留痕」真承重，则清偿/预算类动作须在 ACTION_SPECS 白名单内，且执行收据须有 before/after 源哈希留痕；若白名单缺动作或无留痕，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python -`（只读探针：`import active_cognition_loop as acl; sorted(acl.ACTION_SPECS)`；实读 archive/.execution-receipts.json 与 state.json）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：ACTION_SPECS=43 动作，清偿/预算类实在白名单＝[budget_refresh, dist_snapshot_refresh, infra_index_refresh, meta_distill_refresh, specimens_refresh]；收据实读 receipts_n=501，末条 EX-acl_refresh-20261225T181602Z 带 before/after 源哈希（07e2ee4291d07d84→be2e4801d3bf0053）与 src_hash；state.json round=R480。边界：收据为动作级（无 round 字段），「末条 round==当前轮」条款不可直接机检——本实验以动作级留痕＋src_hash 新鲜度口径验证，不冒充轮次级读数。",
+   "at": "2026-12-26T02:14:52Z",
+   "cognitions": [
+    "M-259"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "perf_receipt_governance",
+   "sub": "managed_derived_perf_receipt",
+   "hypothesis": "若「性能/实测收据＝受管派生件（SELF_OUTPUTS 防自指＋带被测源码哈希陈旧可辨＋量纲自证）」真承重，则 perf_dimension selftest 须抓得住「自指缓存键复发/逐调用 walk 复发/量纲射程不全/量纲无判据」负例且无实测证据时报 WARN，派生协议须声明哈希/陈旧边界；若负例漏判或边界不可声明，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/perf_dimension.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/perf_dimension.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 6/6 PASS（「负例 逐调用walk复发被抓」「负例 自指缓存键复发被抓」「负例 量纲射程不全被抓」「负例 量纲无判据被抓」「负例 无实测证据报 WARN」「正例 0 error」），RC=0；--json 实读 role=derived，mother_rules 含「R322：自产收据不得进消费它的缓存键（verdict/port-state 排除）」，boundary=「只读源码判量纲；耗时 receipts 带哈希但陈旧只报数，不冒充当前性能」，dimensions 读数 ok=true（AST_SHARED_INDEX/FN_WALK_BASE）。",
+   "at": "2026-12-26T02:14:53Z",
+   "cognitions": [
+    "M-260"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "receipt_rollover",
+   "sub": "cold_hot_tiered_evidence",
+   "hypothesis": "若「证据冷热分层（最近 K 热、更旧压缩冷存、只迁不删、冷指针可回放、幂等）」真承重，则热文件须只保 K 条且与原文相同、冷存 gzip 须完整还原被迁出原文、未超阈值须幂等；若证据丢失或冷存不可回放，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/receipt_rollover.py --selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：6/6 PASS（「热文件只保最近5条且与原文相同」「total/cold.rotated 记账正确」「冷存 gzip 完整还原被迁出的7条原文」「冷存压缩后小于原JSON」「未超阈值幂等：不再迁出、不重复写冷档」「cold.files 指针存在」），RC=0——只迁不删＋冷指针可回放＋幂等三件全验。边界：原子替换/增长≈7% 未由 selftest 单独断言。",
+   "at": "2026-12-26T02:14:53Z",
+   "cognitions": [
+    "M-262"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "absorption_audit",
+   "sub": "bearing_grading_audit",
+   "hypothesis": "若吸收审计（系统×claim 承重分级＋浅吸收点名＋自指排除＋正则射程修复）真承重，则 absorption_audit --selftest 须抓得住未拆子机理/吸收跳级/深度量纲缺级/分级SOP缺步/承重未达标报浅吸收等判别案，且 --json 须给出系统/claim/承重/浅吸收/未闭合的可复算读数；若判别案漏判或承重读数缺失，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/absorption_audit.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/absorption_audit.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 判别案全 PASS 0 fail（「正例 0 err」「未拆子机理被抓」「吸收跳级被抓」「深度量纲缺级被抓」「分级SOP缺步被抓」「承重未达标报浅吸收」），RC=0；--json 实读：9 系统 / 38 claims / bearing 21/21 / shallow_gaps 全 [] / unclosed 0——R332「9 类 35 子机理承重全达标」读数已增长至 38 claims，承重全达标读数仍在流。边界：② _corpus() 自指排除与已注册 M-232（audit_corpus_hygiene）形近但落点不同（absorption_audit._corpus 排除审计器自身），不作独立判别面；④⑤ 白名单/派生＝M-259 族＋时点读数；证伪条件之 gate check（check_absorption_audit/check_say_do_alignment）＝WIP 未运行。",
+   "at": "2026-12-26T03:58:13Z",
+   "cognitions": [
+    "C-295"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "link_ablation_edges_authoritative_derivation",
+   "hypothesis": "若链接层边（CONTAINS/CONSUMES 由机理族与判据消费派生；BORN_IN/CONTRASTS_IN 由 born_from 与矛盾引用派生）真全由权威源派生（非手补），则 cognition_topology --selftest S14/S15 须给出逐边类实数且 --json 边类计数与之精确一致；若边手补或计数不一致，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest`（S14/S15）; 实读 archive/.cognition-topology.json 边类计数; `--stats`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：S14「链接层边存在（CONTAINS/CONSUMES 由机理族与判据消费派生）| CONTAINS=128 CONSUMES=102」PASS，S15「轮次链接边存在（cognition born_from / 矛盾 R 引用）| BORN_IN=74 CONTRASTS_IN=29」PASS；json 实读边类计数 CONTAINS=128 / CONSUMES=102 / BORN_IN=74 / CONTRASTS_IN=29 与 selftest 逐字一致（n_edges=3799 全类：GROWS_IN 1090, BORNE_IN 1058, MENTIONS 362, REFERENCES 267, GUARDED_BY 210, DERIVED_BY 136, CONTAINS 128, CONSUMES 102, IMPLEMENTS 75, BORN_IN 74, CITES 71, DECIDES/REVERTS_AT/REVISIT_IF/BASIS 各 30, SAME_ATTRIBUTION 29, CONTRASTS_IN 29, EVIDENCES 22, INSTANTIATES 17, RECONCILED_BY 4, ERRATA_OF 3, CORRECTS 2）；--stats：n_nodes=2059 / n_edges=3799 / n_stale=0 / orphans=[fam:MM-16] / n_components=90。边界：② gate 连通性判据＝M-236 注册族（A-09）且 WIP 不跑；④ backfill 垃圾键 / ⑤ execute-all＝时点读数；证伪条件「gate 新 err / CTOP 未过」＝WIP 不跑。",
+   "at": "2026-12-26T03:59:07Z",
+   "cognitions": [
+    "C-299"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "history_timeline_layer",
+   "sub": "multi_engine_event_chronology",
+   "hypothesis": "若全历史时间线真承重（多引擎会话＋游戏版本＋本插件轮次合并为单一可复算编年；事件不足/无日期/缺源点名），则 history_timeline --selftest 负例须全 PASS 且 --json 须给出事件数/源分布/无日期读数；若负例漏判或事件为空，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/history_timeline.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/history_timeline.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 4/4 PASS（「事件不足<10被抓」「无日期被抓」「缺源WARN点名」「正例：时间线通过（0 err, 12 events）」），RC=0；--json 实读：n_events=503，by_source{game:floating_mirror:271, engine:workbuddy:103, plugin:software-engineering-cognition:87, engine:opencode:42, engine:deepseek-harness:7}，n_undated=7，first=2026-03-10，last=2026-12-25——R349「495 事件」已增长至 503，五源合并读数仍在流。边界：① X33 归并＝M-244 注册条（A-16 逐字引 X33 负例）；② 类目级守卫＝M-238 注册条（A-11 逐字引 S18/S19），GROWS_IN 括注派生＝静态确认（json GROWS_IN=1090 边在流）；③⑤ gate check_timeline / criteria-index＝WIP/数据侧；⑥⑦⑧＝文档/数据；证伪条件之 gate 部分＝WIP 不跑。",
+   "at": "2026-12-26T03:59:08Z",
+   "cognitions": [
+    "C-308"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "infra_snapshot_governance",
+   "sub": "second_index_and_dist_snapshot_dry",
+   "hypothesis": "若 infra 第二检索面（index_from 纯函数＋write_index 唯一 writer＋check/staleness/count/invalid）与 dist 兜底快照同步（dry 可定位、无 profile SKIP、不冒充 publish）真承重，则 infra_index --selftest 须 5/5 且 --check err[] warn[]，状态文件须给出 by_artifact/by_name/by_role/count/invalid 可复算读数，dist --dry 须定位 profile 并给诚实 synced=false；若 selftest 失败或 dry 冒充同步，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/infra_index.py --selftest` ; `--check` ; 实读 archive/.infra-index.json ; `PYTHONIOENCODING=utf-8 python scripts/dist_snapshot_sync.py --dry`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：infra --selftest 5/5 PASS（「按治理产物分组正确」「按 infra_name 分组正确」「count 只数带 infra 的」「orphan 与 invalid 分列不混入 infra」「member 不进 infra 索引」），RC=0；--check 实读 {\"errors\": [], \"warnings\": []}；状态文件实读：count=33，by_artifact 23 产物/33 条，by_name 6，by_role{infra:33}，invalid=[]；dist --dry 实读：定位到 profile、synced=false、note=\"dry: 将覆盖同步 dist python 载荷\"，RC=1（退出语义＝「profile 存在但未同步」，源码 dist_snapshot_sync.py:76-90 `return 0 if (synced or not profile or not profile.is_dir()) else 1`；C-323「rc0」为 R362 时点 profile 状态读数，漂移不证伪——「可定位＋不冒充同步」机制两读均成立）。边界：① 10 条备份移入 archive/.rollback/imported-R361/＝一次性 R362 动作，该目录现不存在（漂移），不取；orphans 现非空（新治理产物被诚实点名——R362 orphan0 为时点读数，机制判别力在点名不在全绿）；④ references/81＝条款；证伪条件「最终 warnings 仍含 10 条散乱备份」＝时点读数。",
+   "at": "2026-12-26T03:59:08Z",
+   "cognitions": [
+    "C-323"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "write_point_governance",
+   "sub": "audit_and_layout_hygiene",
+   "hypothesis": "若写点治理审计（undeclared/no_writer_new/declared_stale 点名＋managed 率可复算）与布局体检（跟踪备份=ERROR/散乱备份=WARN/.rollback 不误报/gc 保锚）真承重，且时间线默认候选为相对路径＋env 注入，则 write_points --json 须给出可复算读数并点名真实对象，budget --selftest LH 须 10/10 且 --layout 给出 scanned/tracked_bad/scattered 读数，history_timeline 源码须无绝对宿主路径；若审计空转或自证失败或绝对路径复发，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/write_points.py --json` ; `PYTHONIOENCODING=utf-8 python scripts/budget_governor.py --selftest` ; `--layout` ; 静态 grep scripts/history_timeline.py",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：write_points --json 实读 total=123 / managed=112 / rate=91.1 / declared_role=117，undeclared=6 条真点名（archive/.abstraction-lattice-rebuilds.jsonl、.gap-receipts.json、.growth-path-evidence.json、.loop-untested-disposition.json、.skeleton-reconciliation.json、.transport-registry.json），no_writer_new=[]，declared_stale=[]——审计真在流且点名（R364「undeclared[]」已漂移至 6：R364 后新增写点被点名，判别力在点名不在全绿）；budget --selftest LH 10/10 PASS（谓词 .bak/_bak_/.orig 族/_bak_ 不误伤/散乱备份须抓出/.rollback 不误报/跟踪备份须 ERROR/git 维度激活/散乱目录回收保锚/gc 记账含散乱目录）；--layout 实读 RC=0：scanned=3039 / git=True / tracked_bad=0 / scattered=18（18 条散乱备份点名 WARN，含 loop_closure.py.bak-R475、pattern_governance.py.bak-r475-pga 等 R475 时代新备份——R364「scattered0」已漂移，机制在点名）；history_timeline.py 静态 grep：无绝对宿主路径（C:\\、/home/、/Users/、D:/ 均零命中），env 注入 2 处——C-325④「默认候选改相对引擎根兄弟目录＋env A/B 注入、无绝对宿主路径」成立。边界：② docnum/@quote＝文档腿；③ gate WP_JOBS＝WIP 不跑；① registry.set_store 五源角色＝校验内嵌写函数（红线不跑；ROLE_OK 七态静态确认 registry.py:38，读侧治理面归 C-376 同判不宜）；⑥ references/83＝条款。",
+   "at": "2026-12-26T03:59:08Z",
+   "cognitions": [
+    "C-325"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "growth_loop_v2_quartet",
+   "sub": "pilot_contract_guards",
+   "hypothesis": "若 R373 试点四件套真承重（WIP/模式非法判红、Brier 到期带证据才计分、未到期 pending 不冒充已校准、注意力是实账不是五类模板凑数、探针失败 INCONCLUSIVE 不冒充 RESOLVED），则四模块 selftest 须全 PASS（含这些判别案）且 growth_loop --check 可跑 0 错；若判别案漏判或 --check 不可跑，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/direction_contract.py --selftest` ; `scripts/judgment_docket.py --selftest` ; `scripts/attention_ledger.py --selftest` ; `scripts/growth_loop.py --selftest` ; `scripts/growth_loop.py --check`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：direction 7/7、judgment 47/47、attention 17/17、growth_loop 27/27 全 PASS，RC=0；growth_loop --check 实读 errors=[] warnings=[] note=\"growth-flywheel-v2: gaps21(人工1,机器18,测量2) | 模式探2 炼19 | 桶探2 撑19 | WIP{断:0,探:0,撑:0} | 探针12/12\"。判别案逐字：「负例: WIP非法被抓」「负例: 模式非法被抓」「负例: 伪称秒被抓」「负例: 负投入被抓」「Brier 手算: 0.8→1 得 .04; 0.3→0 得 .09」「未到期预测保持 pending, 不冒充已校准」「负例: 未到期预测禁止提前结算」「非校准/护栏预测不计入 Brier, 不得冒充校准分」「R379负例: 不显式声明可校准(沉默)不进Brier」「R379负例: 缺 observer 不进 Brier」「R376 HIGH-1 负例: 探针失败致缺口消失→INCONCLUSIVE, 不冒充 RESOLVED/IMPROVED」。边界：案数自 R373 的 direction6/judgment15/attention8/growth15 已增长；「真实评价仍待 R377 预测到期」＝条目内诚实边界（不冒充判别力已提升）；⑤ gate check_growth_loop 消费＝WIP 静态；①②③ 状态文件＝数据侧。",
+   "at": "2026-12-26T03:59:08Z",
+   "cognitions": [
+    "C-334"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "ref_lifecycle_governance",
+   "sub": "orphan_auto_retire_recoverable",
+   "hypothesis": "若 reference 生命周期自动化真承重（orphan cold 自动退役到 .retired 可恢复非硬删＋gc_plan 只报候选不删除＋review 无 note 被拒＋守夜人可改判），则 ref_lifecycle --selftest 判别案须全 PASS 且 archive/.retired 须有真实退役件（首跑 5 orphan 仍在盘可恢复）；若自证失败或退役件被硬删，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/ref_lifecycle.py --selftest` ; 实读 archive/.retired",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 13 行全 PASS 0 fail，判别案逐字：「auto_apply：orphan自动退役到.retired（可恢复，非硬删）」「gc_plan只报候选不删除」「gc_plan未删冷存」「review无note被拒」「真未修正坏登记仍判红（要求未放松）」「新增未登记文档被check判错」等；archive/.retired 实读 5 件（45-附录…/R158…/R159…/R160…/R161…——恰为 C-353 首跑 5 orphan，首跑消费读数仍在盘上可恢复）。边界：台账条目无 falsifier/reflow_to 字段（假设由正文机制主张构造）；promote 侧 promote-vs-rotation 冲突已由 R392（C-354）修复，本条判别面以退役侧＋review 侧为主；Wave-1 skip 理由（「条件性候选·无真消费语境」）独立复判——首跑消费读数（.retired 5 件）仍可核＋判别自证在流，R391 后无新消费事件（机制为事件驱动），维持成立。",
+   "at": "2026-12-26T03:59:09Z",
+   "cognitions": [
+    "C-353"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "growth_verification_registry",
+   "sub": "promotion_discipline_anti_inflation",
+   "hypothesis": "若 GV 晋级纪律真承重（晋级须机制自身 check 在真实轮次触发且输出直接抓住/验证/修正过真东西；不可证伪假设拒收；裁而无证判 ERROR；认知映射须真认知号；只 verified 计验证；证据分等只报数不判红），则 growth_verification --selftest 判别案须全 PASS 且当前 registry grade_distribution 须为 mechanism 11/practice 10/external 0、五条晋级条 evidence_grade=practice、feedback_loop/domain_overlap_arbitration 保持机制级；若任一晋级证据复核不过或分布通胀，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/growth_verification.py --selftest` ; `--check` ; `--json` ; 实读 archive/governance/growth-verification.json",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 27/27 PASS（「负例: 不可证伪假设拒收」「负例: 裁而无证判ERROR」「负例: 内容篡改判红（关造假面）」「负例: 非法认知号被拒（映射种子须真认知号）」「负例: cognition_map 不计 pending（唯 verified 算验证）」「负例: 孤儿记录被抓」「负例: 非法 evidence_grade 被拒」等），RC=0；--check 实读 note=\"growth-verification: 承重21/verified21/待裁0/证伪0/缺登记0/孤儿54; 证据分等 mechanism=11/practice=10/external=0（R419 诚实分等: 只报数不判红）\"——C-368「11/10/0」主张仍成立；--json 实读 broken=[] dead_refs=[]；registry 实读：loop_stability[D-218,N-314,R-303] / separation_of_concerns[D-165,C-165] / protocol_decoupling[N-282,M-201,N-279] / critique_evidence_binding[C-293,D-217,R-301] 四条 evidence_grade=practice＋cognitions 真认知号，controllability 为 practice 但无 cognitions 登记（如实报）；feedback_loop/domain_overlap_arbitration 无 evidence_grade（机制级保留）。边界：②「feedback_loop 证据改写为 selftest 9/9」措辞细节与现 registry 文本不一致（registry 后续演化），本条只断言分等状态不断言措辞；孤儿 54＝Wave-1 注册未入承重清单（check 诚实报 WARN 不判红，与「只报数不判红」一致）。",
+   "at": "2026-12-26T03:59:09Z",
+   "cognitions": [
+    "C-368"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "absorption_depth_lifecycle",
+   "sub": "entry_re_list_prefix_coverage",
+   "hypothesis": "若 ENTRY_RE 条目覆盖修复真承重（列表前缀/星号弹头/缩进粗体/引用行各有判别案，防过配也防漏配），则 absorption_depth --selftest 须 PASS R469 覆盖修复判别案且 --view 全集读数可复算；若判别案漏判或过配，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/absorption_depth.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/absorption_depth.py --view`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 33/33 PASS，其中 R469 判别 6 案逐字：「列表前缀(- )条目解析(R469覆盖修复)」「星号弹头(*)条目解析」「列表引用行不算条目(防过配)」「缩进粗体不容忍(保守·与旧契约一致)」「borrowed_from引用行不入全集(全集=3条)」「全集=行首条目4」；--view 实读：当前轮 R480，认知全集 1276 条 | 有复用 18 | stage1=1260 stage2=11 stage3=5 | 卡住WARN=1026，GV验证消费（R468·认知→GV映射·验证环合拢）verified=66 / practice级=66 / dangling=0。边界：refs_total 728→1257 为 R469 时点读数（现全集 1276 已增长）；SOP 122 五段闭环/六层元表述＝文档条款；成熟度模型＝C-372 面（该条判不宜）。",
+   "at": "2026-12-26T03:59:09Z",
+   "cognitions": [
+    "C-373"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "engagement_gv_ring",
+   "sub": "gv_practice_in_absorbed_position",
+   "hypothesis": "若 engagement-GV 环合拢真承重（gv_practice 并入 absorbed 判定；弱一律判红；两轴互斥不混淆；真吸收率不再恒 0），则 absorption_engagement --selftest 判别案须全 PASS（含 position(reflowed,stage1,gv=True)=absorbed 环接案/absorbed_practice_verified/gv_verified_not_landed/两轴互斥），且 --json 须显示 absorbed_practice_verified 非空、五位置之和＝总数；若环接案漏判或两轴混淆，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/absorption_engagement.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/absorption_engagement.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 26/26 PASS 0 fail，环接判别案逐字：「position(reflowed,stage1,gv=True)=absorbed want=absorbed」「absorbed_practice_verified==[G-1]」「gv_verified_not_landed==[H-1]」「真吸收率==2/8」「两轴互斥(不混淆)」「red_formal==[B-1]」「red_dormant_stuck==[C-1]（F/H 不卡住）」；--json 实读：total=739，positions{absorbed:81, landed_not_reused:145, formal_landing:2, reused_not_landed:0, dormant:511} 五位置之和=739，absorbed_practice_verified 非空（实读 65 条：D-165/N-279/N-282/M-201/M-228… 等），gv_verified_not_landed=[]（R467「8 条」已漂移至全落地——含 Wave-1 注册效应）。边界：案数自 C-374「23 案」已增长至 26；「真吸收率 0→0.4%（3 条）」为 R470 时点读数（现 absorbed=81≈11%，Wave-1 GV 注册点亮）；spiral_run engagement 腿＝WIP 不跑。",
+   "at": "2026-12-26T03:59:09Z",
+   "cognitions": [
+    "C-374"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "flywheel",
+   "sub": "deposit_mention_reenter_later_only",
+   "hypothesis": "若「deposit 须认 born-or-mention 且 reenter 只认后轮（同轮出现不算再投入）＋历史盘点须全史射程」真承重，则 flywheel selftest R347 断言组须全 PASS（含同轮负例），history_scope selftest 须全 PASS；若负例漏判，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/flywheel.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/history_scope.py --selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：flywheel selftest PASS RC=0，含「R347：_later_mention_rounds 只认后轮（同轮→后轮）」「R347：同轮出现不算再投入（负例）」；history_scope selftest PASS RC=0（全史盘点 0 err＋卷不足四/缺引擎卷/缺游戏卷负例全抓）。现态读数：.flywheel.json turn_rate=0.0（近窗 R457-480 未收口轮）、reuse_gain=0.794、n_slip=19、institution.mech_cover_rate=0.739——机制在流，读数为近期窗口实值。",
+   "at": "2026-12-26T04:03:07Z",
+   "cognitions": [
+    "D-227"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "theory_lens",
+   "sub": "x33_merge_timeline_guard_rate",
+   "hypothesis": "若「钱学森体系并单一 framework（不拆两框架）＋时间线事件须可复算＋归因类目级守卫率须 1.0」真承重，则 theory_lens X33 断言须 PASS、时间线事件须非空、attr_class_guard_rate 须=1.0；若框架被拆或守卫率<1.0，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/theory_lens.py --selftest`（X33）＋读 archive/.history-timeline.json events ＋ `python cognition_metabolism.py --json` drive.contradiction",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：X33「钱学森体系是一个 framework（两 views），不拆两框架」PASS；--check errors=[] warnings=[]；.history-timeline.json events=503（n_events≥10，台账「<10 证伪」不触发）；metabolism drive.contradiction：n_attr_classes=4，attr_class_guard_rate=1.0（S18 nodes=4 edges=29 同证）。",
+   "at": "2026-12-26T04:03:07Z",
+   "cognitions": [
+    "D-229"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "history_scope",
+   "sub": "skills_root_path_assertion",
+   "hypothesis": "若「技能卷路径须指 ~/.workbuddy/skills 而非宿主根（否则全盘扫描误判）＋类目守卫率须 1.0」真承重，则 history_scope selftest R350 路径断言须 PASS、metabolism 类目守卫率须 1.0；若路径指根或守卫率<1.0，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/history_scope.py --selftest`（R350 断言组）＋ `python cognition_metabolism.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：history_scope selftest 实录「PASS R350：技能卷路径为 ~/.workbuddy/skills（防误扫 .workbuddy 根）」「PASS R350：技能卷路径不指向 .workbuddy 根」，全过 RC=0；metabolism drive.contradiction attr_class_guard_rate=1.0（4/4 类目）。",
+   "at": "2026-12-26T04:03:07Z",
+   "cognitions": [
+    "D-230"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "cognition_metabolism",
+   "sub": "meta_consumer_drive_block",
+   "hypothesis": "若「meta consumer 须从推导（不再全空）＋metabolism 须有 drive 三力块＋MET 须可合成」真承重，则 selftest 须全 PASS（含 hungry≤判据总数），drive.hunger 须报 n_meta_consumed>0；若 consumer 仍全空或 drive 块缺位，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_metabolism.py --selftest` ; `python scripts/cognition_metabolism.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest 3/3 PASS（「判据可读（>0）」「每条判据有 consumers 列表（可复算）」「hungry ≤ 判据总数」），RC=0；drive 实录 keys=[hunger, contradiction, lifecycle]，hunger：n_criteria=165，n_meta=11，n_meta_consumed=10，meta_hungry=[\"M5\"]（consumer 不再全空，台账 4/11→现 10/11）。",
+   "at": "2026-12-26T04:03:08Z",
+   "cognitions": [
+    "D-236"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "abstraction_lattice",
+   "sub": "selftest_state_decoupling",
+   "hypothesis": "若「selftest 须在无盘上状态时仍自足（plan 携 _reflow，不依赖盘）＋样本与判据解耦」真承重，则 abstraction_lattice selftest 须全 PASS 且 plan 构造路径须携 _reflow 自足态；若 selftest 依赖盘上 reflow 或缺 _reflow 构造，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/abstraction_lattice.py --selftest`（统计 PASS 数与 FAIL 数）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest 42 PASS / 0 FAIL，RC=0（含「R460 正案：consumer 脚本实存→建 CRIT:check_foo；负案：missing.py 不实存→不建（不伪造）」「R463 挖掘负案：目标节点不实存→不落边（不伪造）」等解耦/不伪造断言）。边界：空根差分探针未复跑（同 batch-a M-253 口径：_load 未被根 patch 隔离），证据以 selftest 全过＋plan 构造源码路径为准。",
+   "at": "2026-12-26T04:03:08Z",
+   "cognitions": [
+    "D-237"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "family_threshold_withdrawal",
+   "sub": "cap_removal_generation_layer",
+   "hypothesis": "若「数值上限须从产生层彻底撤掉（输出契约无 cap/overflow/over_cap，schema2 无三键）＋selftest 须抓得住阈值复活负例」真承重，则 family_split selftest 须全 PASS 且 .family-split.json schema=2 无禁用键；若三键复活或负例漏判，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/family_split.py --selftest` ＋读 archive/.family-split.json schema 与键集",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest 6/6 PASS（「输出契约无 cap/overflow/over_cap（数值上限不得换名复活）」「≥13 成员族仍无超限标记」「check() 不再产出超限类错误/告警」「R414 反复活负例：私有 12 阈值/超上限输出被 AST 扫描抓出」），RC=0；.family-split.json 实读 schema=2，禁用键 cap/overflow/over_cap present=[]。",
+   "at": "2026-12-26T04:03:08Z",
+   "cognitions": [
+    "D-238"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "ast_substructure_cache",
+   "sub": "subtree_shared_traversal",
+   "hypothesis": "若「subtree/unparse 须共享等价于逐 fn walk（不再重复遍历）＋dry 须逐轮留痕＋dist 快照须同步」真承重，则 astindex selftest 须含 subtree/unparse 等价断言全 PASS；若等价断言 FAIL 或共享符号缺位，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/astindex.py --selftest`（subtree/unparse 断言组）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：astindex selftest 9/9 PASS RC=0，含「PASS subtree 同 tuple、等值同序于 ast.walk(node)」「PASS unparse 缓存等值于 ast.unparse」「PASS 改文件后签名变 → 重新 parse（不是旧树）」——共享等价断言全过；astindex.py 实存（落点真实性）。",
+   "at": "2026-12-26T04:03:09Z",
+   "cognitions": [
+    "D-241"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "perf_receipt_governance",
+   "sub": "record_profile_writer_registration",
+   "hypothesis": "若「性能收据须 cProfile 实测＋带被测量源码哈希＋stores 须登记该源 writer（否则收据不可核）」真承重，则 perf_dimension selftest 须全 PASS、收据须含 tool/elapsed/calls/src_sha、.stores.json 须有 record_profile writer 登记；若收据无哈希或 stores 无 writer，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/perf_dimension.py --selftest` ＋读 archive/.cognition-gate-profile.json receipts ＋读 archive/.stores.json 该源条目",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest 6/6 PASS（「正例 0 error」「负例 逐调用walk复发被抓」「负例 自指缓存键复发被抓」「负例 无实测证据报 WARN」），RC=0；收据实录 tool=cProfile，elapsed_s=109.216，n_function_calls=86464835，gate_source_sha=d33e9527175e73…（带被测量源码哈希）；.stores.json 实读 writers={\"scripts/perf_dimension.py#record_profile\": [\"receipts\",\"src_hash\"]}（writer 登记实存）。",
+   "at": "2026-12-26T04:03:09Z",
+   "cognitions": [
+    "D-243"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "receipt_rollover",
+   "sub": "hot_cold_tier_active_loop_integration",
+   "hypothesis": "若「收据须热 K 条＋旧 gzip 冷存＋冷指针＋原子写＋active loop 整合（否则每轮复发膨胀）」真承重，则 receipt_rollover selftest 须全 PASS 且 active_cognition_loop 须真 import 调用 rollover；若 selftest FAIL 或无整合点，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/receipt_rollover.py --selftest` ＋静态 grep active_cognition_loop.py rollover 调用点",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest 6/6 PASS（「热文件只保最近5条且与原文相同」「total/cold.rotated 记账正确」「冷存 gzip 完整还原被迁出的7条原文」「冷存压缩后小于原JSON」「未超阈值幂等」「cold.files 指针存在」），RC=0；整合点实存：active_cognition_loop.py:558-559「import receipt_rollover as _rr; _rr.rollover(root=None, keep_last=_rr.KEEP_LAST)」、:610 reconcile_self_output（失败降级保留原热收据）。",
+   "at": "2026-12-26T04:03:09Z",
+   "cognitions": [
+    "D-245"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "generation_layer_debt_detection",
+   "sub": "six_category_carriers",
+   "hypothesis": "若「六类产生层/文档债各有在流检测载体（write_points 角色登记／docnum @quote 回源／gate _swallow_trace／history_timeline 相对路径＋env／budget 规模红线／layout_hygiene 提取）」真承重，则各载体须实存且当前读数可复算（undeclared 空、规模≤1000、无宿主绝对路径默认）；若任一载体缺位或红线仍破，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/write_points.py --json`（undeclared）＋ `python docnum.py --scan` ＋ `python write_points.py --selftest` ＋读 budget_governor.py 行数 ＋静态 grep cognition_gate.py _swallow_trace/except:pass ＋读 history_timeline.py 路径默认",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：write_points --json undeclared=[]（ok=True，5 未声明源→0；selftest「识别层自证：7 条，全过」RC=0）；docnum --scan「断言式读数 10 处，未回源 4 处」——原 3 处（references/74:12、76:39、77:9）现均显示「（已声明）」，现 4 处未回源全为 R467/R474 后新文件（references/122:63、124:19 等，检测机制在流可抓）；budget_governor.py=943 行≤1000；cognition_gate.py:49 _swallow_trace 实存、无裸 except:pass（grep 0 命中）；history_timeline.py:88-91 R364 注释「去掉作者机器绝对路径默认值」＋env A/B 注入（无 C:\\Users 硬编码）。边界：docnum 现 4 处未回源为 R364 后新增债（机制在流检测中），非原修复失效。",
+   "at": "2026-12-26T04:03:10Z",
+   "cognitions": [
+    "D-246"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "reuse_semantic_feedback",
+   "sub": "meta_consumer_typed_feedback_edges",
+   "hypothesis": "若「元认知 consumer 须闭环（M 系可被 D 系消费）＋loop_feedback 须派生 FIXES/IMPLEMENTS_META/OPERATIONALIZES_META typed 边（未知引用不入边）」真承重，则 loop_feedback selftest 须全 PASS、by_type 须含上述边型、metabolism meta_consumed 须>0；若边型缺位或 consumer 仍空，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/loop_feedback.py --selftest` ; `python scripts/loop_feedback.py --json` ＋ `python scripts/cognition_metabolism.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest 6/6 PASS（「显式编号成边」「D→M 操作化」「C→D 修复」「C→M 实现元机制」「R 回流」「未知引用不入边」），RC=0；--json by_type 实录 IMPLEMENTS_META=49、OPERATIONALIZES_META=36、FIXES=34、BORROWED_FROM=252（n_edges=580）；metabolism n_meta_consumed=10/11（meta_hungry=[\"M5\"]）——consumer 闭环在流。",
+   "at": "2026-12-26T04:03:10Z",
+   "cognitions": [
+    "D-248"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "reuse_semantic_feedback",
+   "sub": "cross_round_dst_round_readings",
+   "hypothesis": "若「复用须可核（borrowed_from 跨轮须报 cross_round/same_round/reuse_by_round 逐轮读数，观测缺口修复）」真承重，则 loop_feedback --json 须含上述字段且读数为真（非恒 0 不可判）；若字段缺位或读数空转，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/loop_feedback.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--json 实录 n_cross_round=272、n_same_round=308、reuse_by_round 逐轮列值（R322:3、R323:5、R324:3、R326:7、R332:4…）、window_last10=[462,463,464,467,468,469,470,471,472,474]——dst_round→cross_round 口径字段与逐轮读数实存可复算。",
+   "at": "2026-12-26T04:03:10Z",
+   "cognitions": [
+    "D-249"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "guarded_by_member_truth_cases",
+   "hypothesis": "若「MM-19/MM-20 须有真值案（可召回率非自证）＋矛盾守卫须到成员级（GUARDED_BY 28→55）＋layout scope 须指 layout_hygiene.py」真承重，则 .mechanism-cases.json 须含 MM-19/MM-20 案、S16 GUARDED_BY 须>28、scope 指向须可查；若真值案缺失或守卫未达成员级，则证伪。",
+   "experiment": "读 archive/.mechanism-cases.json（MM-19/MM-20 计数）＋ `PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest`（S16/S17/S18）＋ criteria-index 检索 layout_hygiene.py",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：.mechanism-cases.json n_cases=42，MM-19 命中 2、MM-20 命中 2（真值案实存，_law 明写「验证集须与别名集同步增长…不得删」）；topology selftest S16「矛盾落点守卫边真落盘 n=55」（28→55 达成员级）、S17「无守卫矛盾可被枚举 无守卫 0/32」、S18「归因类目节点（四类）nodes=4 edges=29」全 PASS（25/25 RC=0）；criteria-index layout_hygiene.py scope 命中 2（指向在流；余 1 处 budget_governor.layout_hygiene 字样为 why 留痕非 scope 本体）。",
+   "at": "2026-12-26T04:03:11Z",
+   "cognitions": [
+    "D-252"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "meta_contract_integration",
+   "sub": "quadruple_context_exclusion_orphan_zero",
+   "hypothesis": "若「新机制接入须消费既有元契约出口（check_carrier_kernel R46 四元组／_relation_type 引用语境排除／criteria 唯一登记入口），而非另写 bypass」真承重，则 carrier_kernel check 须 0E/0W、_unquoted 符号须实存、引用语境案须判 REFERENCES（不冒充 CORRECTS）；若任一出口被绕过，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/carrier_kernel.py --check` ＋静态 grep cognition_topology.py _unquoted/_relation_type ＋ `python cognition_topology.py --selftest`（S11-S14 语境案）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：carrier_kernel --check 实录「6 载体 / 6 对象源可解析 / 0 有议题」「check: 0 errors / 0 warnings」RC=0；cognition_topology.py:100 def _unquoted、:110 def _relation_type 实存（落点真实性）；selftest S11-S14「引文内修正不冒充自述修正」全 PASS（含 D-257 案：「更正通道唯一——追加 → REFERENCES（期望 REFERENCES）」）、S11f/S11g 跨句读点/否定式负例 PASS。边界：_matrix_schema_errors 残留行属 gate 内部（WIP 静态面，未运行）。",
+   "at": "2026-12-26T04:03:11Z",
+   "cognitions": [
+    "D-258"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "release_governance_flow",
+   "sub": "version_commit_tag_readback",
+   "hypothesis": "若「发布须显式升号（非同数复用）＋commit/tag 落地＋发布回执留痕（否则治理断言不可核）」真承重，则 SKILL 版本须≠0.1.13、tag 须含 v0.2.0、commit efa6a7e 须实存、回执文档须在场；若仍同数 0.1.13 或无 commit/tag，则证伪。",
+   "experiment": "读 SKILL.md/dist package.json version ＋ `git tag` ＋ `git cat-file -t efa6a7e` ＋读 references/88-R369-v0.2.0发布回执.md",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：SKILL.md version=0.2.0（≠0.1.13）；dist package version=0.3.0（后续已再升号）；git tag 含 v0.2.0/v0.2.1/v0.2.2；git cat-file -t efa6a7e → commit（对象实存）；references/88-R369-v0.2.0发布回执.md 实存（含版本与构建章节，已归档冷存）。边界：npm 在线读回本环境不可复跑（npm 命令 RC=126 不可用），registry latest 未在线确认——证伪条「registry 无 0.2.0/latest 仍旧」在线面不可判，本地 commit/tag/版本证据成立。",
+   "at": "2026-12-26T04:03:55Z",
+   "cognitions": [
+    "D-251"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "link_layer_edge_types_connectivity_floor",
+   "hypothesis": "若「拓扑须派生链接层新边型（CONTAINS/CONSUMES/BORN_IN/CONTRASTS_IN 等）且最大连通分量≥50%」真承重，则内存 build 须产出非零新边型计数与连通度≥0.50，selftest S14/S15 须抓得住边缺失负例；若新边型计数=0 或连通度<50%，则证伪。",
+   "experiment": "PROBE_ONLY：`ct=cognition_topology; d=ct.build()` 内存并查集算最大分量＋按 type 计数；`python scripts/cognition_topology.py --selftest`（S14/S15）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：build 实录 CONTAINS=128、CONSUMES=102、BORN_IN=74、CONTRASTS_IN=29、GUARDED_BY=210、MENTIONS=362（n_edges=3799）；并查集：components=90，largest=1610，ratio=0.782≥0.50；selftest S14「链接层边存在」PASS、S15「轮次链接边存在」PASS，25/25 全过 RC=0。",
+   "at": "2026-12-26T04:06:43Z",
+   "cognitions": [
+    "D-223"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "journey_review",
+   "sub": "growth_regex_second_branch",
+   "hypothesis": "若「GROWTH_RE 须加第二分支认 `**N-nnn**（Rnnn-b）` 头（否则时间线少轮、growth 少节点）」真承重，则正则须对第三形态样例命中、selftest S20-S22 须过、JOURNEY 体检位须被 gate 调用；若正则漏判或 gate 无消费点，则证伪。",
+   "experiment": "PROBE_ONLY：`re.search(p, '**N-200**（R213-b）')` 对 ct.GROWTH_RE 各分支 ＋ `python scripts/journey_review.py --selftest` ＋静态 grep cognition_gate.py",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：GROWTH_RE 为双分支正则（`**ID（Rnn…）**`｜`**ID**（Rnn…）`），对 `**N-200**（R213-b）` 实测命中第二分支；selftest S20「生长条目第三形态被识别 n=264」/S21「growth=1094」/S22「round=254」全 PASS（25/25 RC=0）；journey_review --selftest PASS RC=0；静态确认 cognition_gate.py:4531 def check_journey_review、:7751 主流程调用。落点真实性（cognition_topology.py#GROWTH_RE 代码符号）：实存。",
+   "at": "2026-12-26T04:06:44Z",
+   "cognitions": [
+    "D-224"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "theory_lens",
+   "sub": "mentions_derivation_institution_dimension",
+   "hypothesis": "若「拓扑须派生 MENTIONS 边（认知提及判据）＋theory_lens 须登记框架承载＋飞轮须 institution 维度」真承重，则 build 须 MENTIONS>0、theory_lens selftest/check 须过、institution 读数须可复算；若任一空转，则证伪。",
+   "experiment": "PROBE_ONLY：`ct.build()` 按 type 计数 MENTIONS ＋ `python scripts/theory_lens.py --selftest` ; `--check` ＋读 archive/.flywheel.json institution",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：build MENTIONS=362（>0，派生在流）；theory_lens --selftest PASS（X33 等断言）RC=0、--check errors=[] warnings=[] RC=0；.flywheel.json institution 实录 n_mech_families=20/n_criteria_covered=122/mech_cover_rate=0.739。",
+   "at": "2026-12-26T04:06:45Z",
+   "cognitions": [
+    "D-228"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "semantic_edge_ablation",
+   "sub": "quoted_false_edge_orphan_rebuild",
+   "hypothesis": "若「假边 D-257→N-98 CORRECTS 经 _unquoted 语境排除后须消失（降级 REFERENCES）、真边 C-154→C-153/C-195→C-194 须保留、零成员族 MM-16 须有意无边保留节点」真承重，则内存 build 须满足三态且 --stats stale=0；若假边仍在或真边被误删，则证伪。",
+   "experiment": "PROBE_ONLY：`ct.build()` 内存图筛 D-257/N-98 边型＋CORRECTS 全边清单＋fam:MM-16 节点 ＋ `python scripts/cognition_topology.py --stats`（stale/orphans）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：build 实录 D-257→N-98 仅 1 边且 type=REFERENCES（假 CORRECTS 边已消失，_unquoted 语境排除生效）；CORRECTS 全边恰为 [(C-154→C-153), (C-195→C-194)]（真边保留）；fam:MM-16 节点实存（kind=family，name=方法论逆向归因），--stats orphans=[\"fam:MM-16\"]（零成员族有意无边，区分「无成员」与「未建节点」）；--stats n_stale=0/n_duplicate=0。声明补正·D-259（R467）落点真实性：正规入口 cognition_topology.py --build 脚本实存＋M-282 _relation_type _unquoted 符号实存（C-28 同证）。",
+   "at": "2026-12-26T04:06:46Z",
+   "cognitions": [
+    "D-259"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "world_knowledge_skeleton",
+   "sub": "loop_element_axis_mapping_gap",
+   "hypothesis": "若「6 条横跨轴须用控制论回路 6 要素（观测/比较/控制/反馈/射程/增益）串起来看缺哪段」真承重，则 control_loop_lens selftest 须判得住「缺要素判红」「无承载判据记 gap」，且 build() 须产出 6 要素↔6 轴映射与 gap 读数；若负例漏判或映射空转，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/control_loop_lens.py --selftest` ＋ PROBE_ONLY：`cll.build()` 读 elements/gaps",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 3/3 PASS（「正例 完整回路 0 error」「负例 缺要素判红」「负例 无承载判据记 gap」），RC=0。build() 实录：elements=6（observe↔presence_consume/compare↔say_do/actuate↔trigger_dispose/feedback↔source_derived/coverage↔scope_cover/gain↔constrain_free），gaps=[]（全要素有承载）。",
+   "at": "2026-12-26T04:11:27Z",
+   "cognitions": [
+    "D-220"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "criterion_self_range",
+   "sub": "chinese_path_exists_and_slogan_purge",
+   "hypothesis": "若「_exists 正则须容中文/全角标点（否则中文落点被截断判不存在）＋落点列须写真路径全名（否则 slogan 假阳性）」真承重，则 _exists 对中文路径须判 exists=True、selftest 须全 PASS、n_slogan 须为 0；若中文路径判不存在或 slogan>0，则证伪。",
+   "experiment": "PROBE_ONLY：`ja._exists('references/30-三条非法反向边软件域.md')` ＋ `python joint_audit.py --selftest` ＋ `python joint_audit.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：_exists 中文路径（含「三条非法反向边」全角字符）→ exists=True；--selftest 2/2 PASS（「吸收表可解析（≥1 行）」「落点存在性判定可复算」），RC=0；--json：n_rows=16，n_slogan=0（台账 8→0 主张在现态成立）。",
+   "at": "2026-12-26T04:11:28Z",
+   "cognitions": [
+    "D-221"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "stale_detection_whitelist_refresh",
+   "hypothesis": "若「拓扑 stale 须有 gate 判红检查＋ACTION_SPECS 白名单刷新入口（否则陈旧无人发现）」真承重，则 check_cognition_topology 须被 gate 真调用、topology_refresh 须在册、--stats 须报 stale 读数；若 gate 无消费点或白名单缺位，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --stats` ＋ PROBE_ONLY：`'topology_refresh' in active_cognition_loop.ACTION_SPECS` ＋静态 grep scripts/cognition_gate.py 消费点（WIP 不运行）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--stats 实录 n_nodes=2059，n_edges=3799，n_stale=0，n_duplicate=0，RC=0；ACTION_SPECS（n=43）含 topology_refresh=True；静态确认 cognition_gate.py:4582 def check_cognition_topology、:7749 主流程调用。边界：gate 消费为静态确认（WIP 红线不运行）。",
+   "at": "2026-12-26T04:11:28Z",
+   "cognitions": [
+    "D-222"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "performance_first_principles",
+   "sub": "role_tristate_node_existence_receipt_reuse",
+   "hypothesis": "若「infra≠无归属（角色三态可分）＋零成员族节点须保留（不删）＋MCP gate 须同源收据复用（不重复做功）＋xdomain _frags 须 lru_cache」真承重，则角色计数须 orphan=0 且 infra 独立成态、MM-16 节点须实存、mcp selftest S16/S17 须 PASS、_frags 重复调用须同对象命中；若 orphan>0 或 MM-16 消失或收据不复用，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/mcp_server.py --selftest` ＋ PROBE_ONLY：criteria-index 角色计数；`xdomain._frags('认知闭环')` 两次调用比 identity；cognition_topology --stats 读 MM-16",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：mcp selftest 21/21 PASS（含 S17 预算截尾、S18 infra 第二检索面），RC=0；角色计数实录 infra=33/member=122/required=10（total=165），orphan=0（infra 独立成态非混入）；--stats orphans=[\"fam:MM-16\"]（零成员族节点有意无边，保留不删）；xdomain _frags identity=True，cache_info hits=1（同源收据复用）。",
+   "at": "2026-12-26T04:11:28Z",
+   "cognitions": [
+    "D-239"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "ast_shared_intermediates",
+   "sub": "whole_tree_sharing_namespace_isolation",
+   "hypothesis": "若「同文件两次 get 须同一棵树（tuple 共享）＋RECEIPT 类边须独立命名空间（不混入 CRIT）＋criteria_list 须输出 mech_role/infra_by（检索盲区修复）」真承重，则 astindex selftest 须全 PASS（含 tuple 等价断言）、lattice CRIT 集须无 receipt 泄漏、S18 须可检 infra；若树不共享或 receipt 混入 CRIT，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/astindex.py --selftest` ＋ PROBE_ONLY：lattice CRIT 节点 source 分布与 criteria-index 差集核查",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：astindex selftest 9/9 PASS（「同文件两次 get → 同一棵树（命中缓存）」「walk(tree) 共享同一 tuple 且节点/顺序等于 ast.walk(tree)」「subtree 同 tuple、等值同序」「unparse 缓存等值」），RC=0；lattice CRIT 节点 171＝criteria-index 165＋6 carrier-manifest（全部 consumer-verified 合法新增），CRIT:receipt present=False（命名空间隔离生效，无泄漏）；mcp S18 infra 第二检索面 PASS。",
+   "at": "2026-12-26T04:11:29Z",
+   "cognitions": [
+    "D-240"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "closure_channels",
+   "sub": "clearing_granularity_channels",
+   "hypothesis": "若「清理须分粒度（受控回位 .rollback＋infra 持久索引＋dist 快照同步）且各动作入 ACTION_SPECS」真承重，则 .rollback 须实存有条目、infra_index selftest 须过、dist_snapshot_refresh 须在册；若回位不可用或动作缺位，则证伪。",
+   "experiment": "ls archive/.rollback/ ＋ `PYTHONIOENCODING=utf-8 python scripts/infra_index.py --selftest` ＋ PROBE_ONLY：ACTION_SPECS dist_snapshot_refresh/infra_index_refresh",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：archive/.rollback/ 实存（条目 2026-12-23、2026-12-25、45.pre-R158.md、growth-ledger.r471-pre-reflow.md——受控回位在用）；infra_index --selftest 4/4 PASS（「orphan 与 invalid 分列且不混入 infra」「member 不进 infra 索引」），RC=0；ACTION_SPECS 含 dist_snapshot_refresh=True、infra_index_refresh 实存。",
+   "at": "2026-12-26T04:11:29Z",
+   "cognitions": [
+    "D-244"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "audit_corpus_hygiene",
+   "sub": "corpus_self_exclusion_and_do_guards",
+   "hypothesis": "若「审计语料须排除审计器自身（否则锚点恒真）＋调用点正则须匹配任意参数表（多参调用不漏判）＋claim→判据守卫映射须入 DO_GUARDS」真承重，则 _corpus() 须零自指命中、_gate_called_checks() 须认 check_generated_block 多参形、台账所列 7 条 claim 映射须可复算；若自指命中或映射缺失，则证伪。",
+   "experiment": "PROBE_ONLY 内存探针（cd scripts && python stdin）：`aa=absorption_audit; corpus=aa._corpus(); hits=[k for k in corpus if 'absorption_audit' in k]`；`sda=say_do_alignment; 'check_generated_block' in sda._gate_called_checks()`；反转 sda.DO_GUARDS（check→claims）逐条核对台账 7 映射。＋`python say_do_alignment.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：corpus_segments=186，self_hits=0（自指排除生效）；gate_checks=126，check_generated_block=True（多参形命中）；DO_GUARDS 反转核对 7 映射：6/7 精确命中（loop_stability/fault_tolerance/separation_of_concerns/single_source_of_truth/dependency_direction/feedback_loop），module_cohesion→check_family_split（check_family_cap 的修复后载体，D-238 去上限；check_family_cap 仍实存 cognition_gate.py:3293）——载体演进非映射缺失。say_do --json：n_units=38，gap_counts{SAY_ONLY:0,DO_ONLY:0,SAY_GT_DO:0,ANCHOR_WEAK:0}，RC=0。",
+   "at": "2026-12-26T04:11:54Z",
+   "cognitions": [
+    "D-219"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "perf_receipt_governance",
+   "sub": "managed_receipt_fields_writer_selfoutputs",
+   "hypothesis": "若「cProfile 实测收据聚合入受管 derived 件（elapsed/Top＋gate_source_sha，唯一 writer，SELF_OUTPUTS 登记防自指）且性能量纲检查真消费收据」真承重，则 `perf_dimension --check` 须报达标（无「无 cProfile 实测 receipt」告警），收据文件须含 elapsed_s/n_function_calls/Top/gate_source_sha，stores 须有该源 role=derived＋writer=perf_dimension.py#record_profile，SELF_OUTPUTS 须含该文件；若收据缺失/字段缺/writer 未登记/--check 仍报缺，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/perf_dimension.py --check < /dev/null` ；`PYTHONIOENCODING=utf-8 python -`（PROBE_ONLY 只读内存探针：读 archive/.cognition-gate-profile.json 收据字段、archive/.stores.json 该源 writers、verdict.SELF_OUTPUTS 含档性，不落盘）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--check RC=0「性能量纲 3 项达标 3」；探针实读 receipt_fields=[at,boundary,elapsed_s,gate_source_sha,n_function_calls,top_cumtime,top_tottime,…]，elapsed=109.216s/calls=86464835/sha=d33e9527175e73f5（与 R361 台账读数逐项一致）；stores 实读 role=derived、fields=[receipts,src_hash]、writers={scripts/perf_dimension.py#record_profile}；SELF_OUTPUTS 含 profile 档=True。边界：与 M-260（元机制，另条已注册 perf_receipt_governance/managed_derived_perf_receipt）同落点共载，本条按 N-342 原文证伪条件（收据字段/writer/SELF_OUTPUTS/--check 无缺）逐项复跑。",
+   "at": "2026-12-26T04:16:57Z",
+   "cognitions": [
+    "N-342"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "infra_index_second_surface",
+   "sub": "pure_function_derivation_managed_registration",
+   "hypothesis": "若「infra 第二检索面从 criteria-index 纯函数派生（by_artifact/by_name/by_role/count/orphans/invalid 分列）且受管登记（derived＋唯一 writer＋SELF_OUTPUTS）」真承重，则 infra_index --selftest 须全 PASS（含 orphan/invalid 分列不混入、member 不进索引判别案），实索引须非空读数且 stores 有 writer=infra_index.py#write_index、SELF_OUTPUTS 含该视图；若自证 FAIL/实索引空转/未受管，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/infra_index.py --selftest < /dev/null` ；`PYTHONIOENCODING=utf-8 python -`（PROBE_ONLY 只读内存探针：读 archive/.infra-index.json 各列读数、archive/.stores.json writer、verdict.SELF_OUTPUTS，不落盘）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 5/5 PASS RC=0（「按治理产物分组正确」「按 infra_name 分组正确」「count 只数与 infra」「orphan 与 invalid 分列且不混入 infra」「member 不进 infra 索引」）；实读 count=33/by_artifact=23/by_name=6/invalid=[]/orphans 分列 10 条（未入网治理产物，设计性分列读数非缺陷）；stores 实读 role=derived、writers={scripts/infra_index.py#write_index}；SELF_OUTPUTS 含 infra 档=True。边界：R362 时点读数（32 条/orphan0）已随纯函数派生演进（现 count=33），机制判别力与受管态俱在；①备份归位/③dist 同步面不属本条验证面（dist_snapshot_sync 落点属 D-242/C-321 族，reflow_to 双载具中本条取 infra 载具）。",
+   "at": "2026-12-26T04:16:58Z",
+   "cognitions": [
+    "N-343"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "receipt_rollover",
+   "sub": "hot_cold_conservation_and_replay",
+   "hypothesis": "若「收据超 KEEP_LAST 时最旧条稳定 JSONL→gzip 冷存、热仅留最近、原子写＋幂等不覆写、不删证据」真承重，则 receipt_rollover --selftest 须全 PASS（热只保最近且与原文相同/记账正确/冷 gzip 完整还原/压缩后更小/幂等/指针存在），真实冷热双档须实存且冷档可完整回放；若丢收据/冷档不可回放/幂等破坏，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/receipt_rollover.py --selftest < /dev/null` ；`PYTHONIOENCODING=utf-8 python -`（PROBE_ONLY 只读内存探针：读 archive/.execution-receipts.json 热条数＋cold 指针、遍历 archive/cold/execution-receipts/*.gz 全量回放行数求和，不落盘）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 6/6 PASS RC=0（「热文件只保最近5条且与原文相同」「total/cold.rotated 记账正确」「冷存 gzip 完整还原被迁出的7条原文」「冷存压缩后小于原JSON」「未超阈值幂等」「cold.files 指针存在」）；真实态实读：hot=542、total_receipts=10163、冷档 267 个 .gz、全量回放行数 9658、最近档回放 42 行非空——hot+cold=10200 ≥ total=10163，无丢收据证据（差 37 为计数口径滞后，见边界）。边界（诚实注记）：total 计数器与 hot+cold 实读差 37（append 未递增类口径失真，R363 补记同族，疑在非 active-loop 追加路径复发）——属记账口径观察点，非 rollover 丢证据；「记账正确」判别仅在合成床恒真，真实态守恒非恒等，如实报。",
+   "at": "2026-12-26T04:16:58Z",
+   "cognitions": [
+    "N-344"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "reuse_semantic_feedback",
+   "sub": "cross_round_window_as_is_disclosure",
+   "hypothesis": "若「复用度量须分列跨轮显式引用与同轮（cross_round=dst_round<src_round），近窗读数如实暴露（含 0），且边界明写引用非疗效、不与 reuse_gain 合数」真承重，则 loop_feedback --json 须给出 n_cross_round/n_same_round＋reuse_rounds_last10/window_last10/reuse_by_round 逐轮三元组，boundary 字段须明写「可复核引用读数，非疗效」，selftest 须抓未知引用不入边；若窗口读数缺失或边界混同引用与疗效，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/loop_feedback.py --selftest < /dev/null` ；`PYTHONIOENCODING=utf-8 python scripts/loop_feedback.py --json < /dev/null`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 6/6 PASS RC=0（「显式编号成边」「D→M 操作化」「C→D 修复」「C→M 实现元机制」「R 回流」「未知引用不入边」）；--json 实读 n_entries=733/n_edges=580/by_type 八类全非零（BORROWED_FROM=252、IMPLEMENTS_META=49、GENERALIZES_FROM=43…）/n_cross_round=272/n_same_round=308/reuse_rounds_last10=5/window_last10=[462,463,464,467,468,469,470,471,472,474]/reuse_by_round 73 轮（R322..R471）；boundary 实读「跨轮复用是可复核引用读数，非疗效」。边界：N-348 时点读数（R357–R366=0）已随窗口演进滚出——现近 10 轮（R462-R474）=5，缺口填补（后轮显式引用旧沉淀）属机制正常演进，本条验度量面＋纪律面，非时点 0 本身；与 M-266（总量读数，已注册）之分野在 window_last10/last10 字段与如实暴露纪律。",
+   "at": "2026-12-26T04:16:58Z",
+   "cognitions": [
+    "N-348"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "member_level_guard_inheritance",
+   "hypothesis": "若「归因类目守卫须实例化到成员级（attr→crit 继承为 contr→crit GUARDED_BY note inherited_from=attr:X，desc 声明类目守卫不等于成员守卫）」真承重，则 topology selftest S16 须报守卫边非零且与继承后读数一致、S17 须可枚举无守卫矛盾（负例形态非恒真）、S19 单类目，且内存复算继承边计数非零（27）／总 55；若继承边为零或无守卫成员非零，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest < /dev/null`（S16/S17/S19）；`PYTHONIOENCODING=utf-8 python -`（PROBE_ONLY：内存 ct.build() 复算 contr GUARDED_BY 总边数与 inherited_from 计数，不落盘）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 25/25 RC=0，S16「矛盾落点守卫边真落盘 n=55」、S17「无守卫 0/32；例 []」、S19「一条矛盾只属一个归因类 []」；探针实读 contr_GUARDED_BY_total=55／inherited_from_attr=27——与 N-351 R370 读数 28→55（+27）精确一致。边界：①召回 case/②ML 跨格/③infra_by 委托面各属他条落点（xdomain/family 检查/registry），不入本条验证面；S16 n=55 与 M-237/M-238 已注册面同日同读数，本条增量＝继承边 27 的独立复算与成员级证伪条件映射。",
+   "at": "2026-12-26T04:16:59Z",
+   "cognitions": [
+    "N-351"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "caller_scope_contract",
+   "sub": "three_curriculum_checks_contract_declared",
+   "hypothesis": "若「caller-scope 契约显式声明是 R4 豁免前提（未声明仍 WARN），且 curriculum_order/garden_path/prerequisite 三条纯入参判据须在 criteria-index 登记 scope_contract（用户批准留痕）」真承重，则 scope_check --selftest 须全 PASS（含 N5 声明与实测不符报 R6、N3 委托落空判 False 判别），且 criteria-index 三条判据须全部带 scope_contract 声明；若未声明仍免警或三条无声明，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/scope_check.py --selftest < /dev/null` ；`PYTHONIOENCODING=utf-8 python -`（PROBE_ONLY：读 archive/.criteria-index.json 三条判据 scope_contract 字段，不落盘）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 5/5 PASS RC=0（N1 纯入参判据须落 param 档／N2 别名委托须被识别为 delegated#fn／N3 委托落空须判 False、真枚举判 True／N4 同模块辅助函数一跳须算 derived／N5 声明与实测不符须报 R6）；探针实读：check_curriculum_order/check_garden_path/check_prerequisite 均 has_scope_contract=True（criteria-index /criteria/<alias> 实录），scope_contract 全文出现 6 次。边界：飞轮设计部分（references/90）系设计记录非机检面，不入验证面；机制面与 M-270（已注册）共落点，本条增量＝三条契约登记态的独立复跑。",
+   "at": "2026-12-26T04:16:59Z",
+   "cognitions": [
+    "N-352"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "growth_loop_unified_queue",
+   "sub": "threshold_waiver_and_tri_state_recheck",
+   "hypothesis": "若「阈值 waiver 须逐项证据、值漂移不继承（到期自动失效），且生长缺口有统一队列调度＋同量复核三态（resolved/persisted/new，非 rc 自证）」真承重，则 threshold_basis --selftest 须抓得住证据锚点落空→invalid_entry／值变旧 waiver 不继承→value_drift／非阈值常量分列，growth_loop --selftest 须抓得住探针失败→INCONCLUSIVE 不冒充 RESOLVED／缺口仍在→NO_IMPROVEMENT／复核三态；若判别缺失或复核只用 rc，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/threshold_basis.py --selftest < /dev/null` ；`PYTHONIOENCODING=utf-8 python scripts/growth_loop.py --selftest < /dev/null`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：threshold_basis 5/5 PASS RC=0（「证据路径存在且 anchor 原文命中→evidence」「证据路径/锚点落空→invalid_entry」「值变了旧 waiver 不继承→value_drift」「有证据的非阈值常量单独归类」「原粗筛已绑定的 code/doc 仍保留」）；growth_loop selftest PASS RC=0（R376 HIGH-1 负例「探针失败致缺口消失→INCONCLUSIVE，不冒充 RESOLVED/IMPROVED」＋正例「探针全成功且 after 真为空→RESOLVED」＋负例「缺口仍在→NO_IMPROVEMENT」＋复核三态「消失=resolved/仍在=persisted/新增=new」＋R379 注意力失衡/主攻漂移判别）。边界：②UA 分流/admission 面属 criteria_admission 条，③三文件拆系历史行数事件（ratchet 时点态），④基线 51 缺口→4 human 时点读数已演进；本条取阈值证据＋队列复核两判别面为主。",
+   "at": "2026-12-26T04:16:59Z",
+   "cognitions": [
+    "N-353"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "self_reference_hash_isolation",
+   "sub": "verdict_counts_excluded_from_hash_source",
+   "hypothesis": "若「journey_review 哈希源须隔离 gate-verdict 自指（verdict 的 n_warn/n_err 皆不入哈希源，防自身 WARNING 污染自身输入），且五源（growth/criteria/topo/essence/rulings/history）变化仍须改变哈希（判据可失败非恒真）」真承重，则 journey_review --selftest 之 S6（verdict 计数变→哈希不变）与 S7（growth 源变→哈希变）判别案须全 PASS；若 S6/S7 缺失或哈希恒变/恒不变，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/journey_review.py --selftest < /dev/null`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest PASS RC=0——S6 实录「gate-verdict n_warn/n_err 不污染哈希源（去除自指）」（实现 journey_review.py:745：n_err+1 且 n_warn+7 → _src_hash() 不变），S7 实录「growth 源变化仍使哈希源改变（判据可失败）」（:737）；另七维齐全＋展望无 falsifier/深度维不足/阶段谓词不足/元机制缺位/回流点悬空等负例全抓。边界（诚实注记）：N-354 原文「n_err 变化仍进」与现实现不一致——S6 对 n_warn/n_err 皆排除出哈希，可失败性由五源承载（S7），本条以现实现断言为准、原文措辞如实注记；①执行根判例（EXEC=STATE/ENG 回落＋S23）判别面属 gate/WIP 文件（红线不运行），仅静态确认。",
+   "at": "2026-12-26T04:16:59Z",
+   "cognitions": [
+    "N-354"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "growth_verification_contract",
+   "sub": "g1_g6_sop_registry_view_selfproof",
+   "hypothesis": "若「承重吸收接显式生长验证契约（登记可证伪假设＋实验→实跑→按读数裁 verified/falsified 附 evidence→门禁对账→falsified 回流复审；注册表＋派生视图＋受管登记防互踩）」真承重，则 growth_verification --selftest 负例（裁而无证/不可证伪假设/孤儿/缺登）须全被抓，派生视图须实存＋stores role=derived＋SELF_OUTPUTS 登记；若负例漏判或视图漏出 SELF_OUTPUTS 致 specimens 互踩，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/growth_verification.py --selftest < /dev/null` ；`PYTHONIOENCODING=utf-8 python -`（PROBE_ONLY：读 archive/.growth-verification.json 视图键、stores 登记、verdict.SELF_OUTPUTS，不落盘）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest 全 PASS RC=0，头段 9 案实录「裁而无证判 ERROR」「不可证伪假设拒收」「孤儿记录被抓」「缺登报 WARN」「0 error（c1 裁而有证）」「missing=1（c2）」；探针实读 view keys=[bearing_total,broken,coverage,dead_refs,falsified,grade_distribution,missing,orphan,…]，stores role=derived（fields 含 bearing_total/coverage/verified/pending/falsified/…），SELF_OUTPUTS 含 GV 视图=True。边界：「4 条 verified 复测实验转 FAIL」属各条 experiment 字段独立复跑面，本条未穷举复跑；视图由 execute-all growth_verification_refresh 每轮刷新（动作面未跑）。",
+   "at": "2026-12-26T04:17:00Z",
+   "cognitions": [
+    "N-358"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "growth_verification_contract",
+   "sub": "modify_lifecycle_view_hardening_dead_ref_tripwire",
+   "hypothesis": "若「GV CLI --modify 生命周期补全（误登记有合法修正路径，state 不可改写，modified_at 留痕）、视图一致性加固（损坏视图判红不降级 WARN、内容篡改判红关造假面）、死引用 WARN 绊线」三点加固真有效且机制无回退，则 selftest 加固负例（损坏视图判红/内容篡改判红/死引用被抓/modify 不存在条目被拒/state 不可改写）须全被抓；若任一加固致 selftest 回退红或绊线对合法引用误报，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/growth_verification.py --selftest < /dev/null`（加固负例段）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest 全 PASS RC=0，加固段实录「负例 损坏视图判红（不降级 WARN）」「负例 内容篡改判红（关造假面）」「负例 死引用被抓」「负例 modify 不存在条目被拒」「正例 --modify 修正 experiment 成功」「正例 modify 落盘且 state 不可改写」——三点加固负例全被抓且机制无回退；另 grade/cognitions/cognition_map 段判别案全过（「cognition_map：verified[practice] 映射计入」「不计 pending」）。边界：G5 falsified 回流隔离实测（surfaced 不静默）属回流面未复跑；「绊线对合法引用误报」负例未独立构造（以 selftest 内置死引用案为判别）。",
+   "at": "2026-12-26T04:17:00Z",
+   "cognitions": [
+    "N-361"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_edge_typing",
+   "sub": "context_exclusion_bidirectional_selfproof",
+   "hypothesis": "若「新机制接入须复用既有元契约出口，语义边定型须做引文语境/同族/参照语境排除＋同句/否定射程，且真修正仍判 CORRECTS（双向自证，不因语境排除误伤）」真承重，则 cognition_topology --selftest 语境排除判别案须全 PASS：引文内修正不冒充自述修正（→REFERENCES）、跨句读点不冒充（S11f）、否定式『并非修正』不冒充（S11g）、真修正例（C-195→C-194 等）仍判 CORRECTS（S8/S10/S11）；若引文/否定/跨句语境被误升或真修正被误降，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --selftest < /dev/null`（S8/S10/S11/S11f/S11g/S12/S13/S14 判别案段）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：selftest 25/25 PASS RC=0——S8「强语义边产窄候选」（C-195→C-194 type=CORRECTS，evidence 带逐字原文）、S10「强语义边 evidence 带逐字原文（非空转）」、S11「引文内修正不冒充自述修正（期望 CORRECTS）」、S11f「跨句读点的修正关键词不冒充本条自述修正（D-259→M-282）」、S11g「否定式『并非修正』不冒充自述修正（双向自证负例）」、S12/S13/S14 引文内修正→REFERENCES（期望 REFERENCES，含 D-257 案）；源实现 cognition_topology.py:111-122「五类生长关系的唯一定型实现（R306 引用剥离＋同族/参照语境排除＋同句/否定射程）…真修正（C-154→C-153、C-195→C-194）仍判 CORRECTS（双向自证）」。边界：①载体 kernel 四元组 gate 消费面＝cognition_gate WIP 未运行（静态确认），carrier_kernel --check 面属 M-275 已注册面未复跑；③CT 唯一登记（orphan=0）面属 gate/registry 未复跑；与 M-282（two_stage_reference_demotion，已注册）有覆盖重叠——本条增量＝S11f/S11g 否定/跨句射程＋S8/S10/S11 真修正双向自证＋证伪条件级映射（N-367 falsifier「D-257 仍判 CORRECTS」由 S12-S14 承载、「真修正被误降为 REFERENCES」由 S8/S11 承载）。",
+   "at": "2026-12-26T04:17:00Z",
+   "cognitions": [
+    "N-367"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "absorption_grading_audit",
+   "sub": "l0_l5_implication_and_c1_c6_closure",
+   "hypothesis": "若世界知识子机理独立定级（L0-L5：引用→声明→载体→判据→元门禁→回流逐级蕴涵不跳级、承重分级反通胀）与决策收束六要素（默认行为 fail-safe、可复算、人只核查不决策）真承重，则 absorption_audit/decision_closure selftest 须抓得住吸收跳级/未拆子机理/深度量纲缺级/分级SOP缺步/承重未达标与缺默认行为（伪阻断）/高影响面非fail-safe/非法收束态负例，且 --json 报 shallow_gaps=[] 与 guard_scope_evidence undeclared_scope=[]；若负例漏判或出现跳级/伪阻断态，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/absorption_audit.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/decision_closure.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/absorption_audit.py --json` ; `PYTHONIOENCODING=utf-8 python scripts/decision_closure.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：absorption_audit --selftest 6 案 PASS（「负例 吸收跳级被抓」「负例 未拆子机理被抓」「负例 深度量纲缺级被抓」「负例 分级SOP缺步被抓」「负例 承重未达标报浅吸收」），RC=0；decision_closure --selftest 6 案 PASS（「负例 缺默认行为被抓（伪阻断）」「负例 高影响面非fail-safe被抓」「负例 escalated无默认被抓」「负例 非法收束态被抓」「负例 核查点退化成决策报WARN」），RC=0；absorption_audit --json 实录 shallow_gaps=[]；decision_closure --json 实录 guard_scope_evidence{n_active:24, n_criteria_scoped:19, undeclared_scope:[]}（与台账「24样本/19判据/0未声明」一致）。边界：证伪条件「引用冒充吸收」selftest 无独立命名案，等级链判别由缺级/未拆子机理案承载，如实报告。",
+   "at": "2026-12-26T04:29:29Z",
+   "cognitions": [
+    "N-310"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "conceptual_bootstrapping",
+   "sub": "transmission_six_step_and_perf_dimension",
+   "hypothesis": "若新认知传递闭环（borrowed_from 复用链真对账×falsifier 反例强制×reverse_target×reflow_to×B1-B6 六步SOP＋BM 元SOP）与性能量纲元门禁（共享AST函数索引＋缓存键作用域，防 R277/R320 母规则复发）真承重，则 cognitive_bootstrap/perf_dimension selftest 须抓得住 SOP缺步/复用件断锚/空补正块 与 逐调用walk/自指缓存键/量纲缺项 负例，--check 须从真源报出 assembly_depth/domain_coverage 与量纲达标读数；若负例漏判或 N-308 自身 borrowed_from（N-304/N-305/M-161/R277）在权威源不存在，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognitive_bootstrap.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/perf_dimension.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/cognitive_bootstrap.py --check` ; `PYTHONIOENCODING=utf-8 python scripts/perf_dimension.py --check` ; PROBE_ONLY 内存探针 `import cognitive_bootstrap as cb; cb._borrowed()`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：cognitive_bootstrap --selftest PASS（「负例 SOP 缺步被抓」「负例 复用件断锚被抓」「补正块按ID归位声明」「补正块不存在ID不伪造归属」「负例 空更正块判红」等），RC=0；perf_dimension --selftest 6 案 PASS（「负例 逐调用walk复发被抓」「负例 自指缓存键复发被抓」「负例 量纲射程不全被抓」「负例 量纲无判据被抓」「负例 无实测证据报 WARN」），RC=0；cognitive_bootstrap --check 体检位 doc=通过，note 实录「认知条目 747；末轮 R474 assembly_depth=1 domain=0 abstract=1.0；假引用 3」（假引用 3 为语料级检出读数＝机制判别在流；未逐条定位归属，如实报告）；perf_dimension --check 实录「性能量纲 3 项达标 3；AST_SHARED_INDEX=True, FN_WALK_BASE=True, CACHE_KEY_SCOPE=True」doc=通过，RC=0。N-308 自身 borrowed_from 逐一实读在场：N-304（台账 4350·active_cognition_loop）/N-305（4362·abstraction_lattice）/M-161（R254 claim 行实存）/R277（## R277@3165 轮次标题）；PROBE_ONLY：_borrowed() 592 项不含 N-308。判据登记实读：check_cognitive_bootstrap/check_perf_dimension 均在 .criteria-index.json（5896/5952 行）＋carrier-lifecycle.jsonl register/keep 事件。",
+   "at": "2026-12-26T04:29:29Z",
+   "cognitions": [
+    "N-308"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "deep_absorption_promotion",
+   "sub": "gap_landing_not_registration_with_savepoint",
+   "hypothesis": "若深度吸收推进机制真承重——承重浅吸收缺口不得停在 L2 审计/收束态、必须 D1-D5 真落地到 L3/L4、配 savepoint/rollback 试错安全网、判据量对齐缺陷量（测缺口是否真落地而非是否登记）——则 deep_absorption --selftest 须抓得住判据未登记/未接gate/判别力退化/SOP缺步/课程顺序倒挂/依赖成环负例，--check 须从真源报「缺口配方/已落地(L3+L4)/savepoint 态」读数，savepoint 快照须确定性且 savepoint_ok 对账稳定幂等；若负例漏判或 check 不报真落地态，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/deep_absorption.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/deep_absorption.py --check` ; PROBE_ONLY 内存探针 `import deep_absorption as da; sp1=da.savepoint(); sp2=da.savepoint(); sp1==sp2; da.savepoint_ok(sp1); da.savepoint_ok(sp2)`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 13/13 PASS（「负例 判据未登记被抓」「负例 未接gate被抓」「负例 判别力退化报WARN」「负例 SOP缺步被抓」「负例 课程顺序倒挂被抓」「负例 花园路径补正断链被抓」「负例 花园路径无重审痕迹被抓」「负例 自依赖成环被抓」「负例 互依赖成环被抓」等），RC=0；--check 体检位实录「缺口配方 3；已落地(L3+L4) 3；savepoint 有效」doc=通过，RC=0——真落地读数（非登记读数）在流；PROBE_ONLY：savepoint() 两调确定性（sp1==sp2 True）、savepoint_ok 两调均 True（rollback 判别力对账稳定）、n_rels=3。边界：rollback 执行体在 --write 面（红线未跑），savepoint/savepoint_ok 只读面（源码自注「只读，不落盘到自产状态」）＋selftest＋check 体检位读数齐；证伪条件「只改锚点不改判据却报缺口消失」selftest 无独立命名案，由「判据未登记/未接gate」案承载「登记≠落地」判别。三判据登记面实读：check_absorption_audit/check_decision_closure/check_deep_absorption 均在 .criteria-index.json（6007/6066/6289 行）。",
+   "at": "2026-12-26T04:29:29Z",
+   "cognitions": [
+    "N-311"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "say_do_mother_rule",
+   "sub": "four_mismatch_bidirectional_source_anchor",
+   "hypothesis": "若知行合一对账元机制真承重——四类失配 SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK × 双向对账（say→do 须执行证据、do→say 须声明或显式豁免）× 源锚点合法性元判据（L3 须 criteria-index 真登记、L4 须 gate 真 check_* 且真守该 claim，防改串刷绿）——则 say_do_alignment selftest 须抓得住 gate未接入/文案锚点/判据不守该claim/锚点造假/声明无执行/说高于做/元SOP缺步/无豁免裁定负例，--json 四类失配须可复算（n_units>0、gap_counts 可读）；若任一可失败条件被绕过或锚点只审产出不审源，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/say_do_alignment.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/say_do_alignment.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 17/17 PASS（「负例 gate 未接入被抓」「负例 selftest 文案锚点被抓」「负例 判据不守该claim被抓」「负例 说高于做判红」「负例 锚点造假判红」「负例 声明无执行判红」「负例 元SOP缺步被抓」「负例 无豁免裁定报 WARN」「负例 基底缺失判不可判（fail-closed）」「正例 DO_ONLY只WARN不判红」「负例 SAY_ONLY 框为覆盖缺口（不断言缺席）」「负例 ANCHOR_WEAK 框为结构失配·不断言动机」等），RC=0；--json 实录 n_units=38、gap_counts{SAY_ONLY:0, DO_ONLY:0, SAY_GT_DO:0, ANCHOR_WEAK:0}、src_hash=19ab36d1b02021d9、anchor_weak=false——双向对账在流（SAY/DO 双向框均不越界断言），源锚点判别（gate未接入/判据不守该claim/锚点造假）全抓住。",
+   "at": "2026-12-26T04:29:30Z",
+   "cognitions": [
+    "N-312"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "crosscut_mining",
+   "sub": "lexical_signature_not_hardcoded_criteria",
+   "hypothesis": "若横跨母题挖掘器真承重——X1 方向签名（词表是对账方向维度的保守代理非判据名实例集）→X2 收敛（同签名跨≥2 MM 族且 support≥2 才成簇）→X3 判定（scope 交叉覆盖→covered/gap）→X4 回流（gap 簇作跃迁候选进 MINE）——则 crosscut_miner selftest 须抓得住无对偶词/单侧词/同族单点/covered无对账/已知案例退化/gap无回流/SOP缺步负例，且方向签名不得硬编码判据名、已知 say-do 簇须挖得出；若任一支成立，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/crosscut_miner.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/crosscut_miner.py --json` ; PROBE_ONLY 词表探针 `import crosscut_miner as cm; cm.SAY_FAMILIES; cm.DO_FAMILIES`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 15/15 PASS（「正例 say-do 方向签名可抽」「负例 无对偶词不签名」「负例 单侧词不签名」「负例 同族单点线被抓」「负例 covered无对账被抓」「负例 已知案例退化被抓」「负例 gap无回流被抓」「负例 SOP缺步被抓」「负例 单线冒充面被抓」「负例 平行线冒充面被抓」等），RC=0；--json 实录 schema=2，axis 簇含 say_do×3/presence_consume×6/source_derived/trigger_dispose/scope_cover/constrain_free；PROBE_ONLY 实读：SAY_FAMILIES={'声明':(声明,声称,宣称,断言,口径,断言),'计划':(计划,规划,提议,预案),'登记':(登记,记录,台账,声明载体),'引用':(引用,引用冒充,名,规格)}、DO_FAMILIES={'执行':(执行,真跑,receipt,收据),'实测':(实测,实证,复算,实测级),'回源':(回源,真对账,落地,可复算,回流,闭环),'实现':(实现,行为,实现体)}——词表为词族词汇项非判据名硬编码（证伪条件支1不成立）；direction_signature/axis_signatures/criteria_families 均为函数可复算。判据登记：check_crosscut_miner 在 .criteria-index.json（6404 行）。",
+   "at": "2026-12-26T04:29:30Z",
+   "cognitions": [
+    "N-313"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "world_knowledge_skeleton",
+   "sub": "six_axis_reconciled_with_crosscut_axes",
+   "hypothesis": "若控制论透镜真承重——6 条各自为政母题串成一条控制回路的 6 要素（observe=presence_consume/compare=say_do/actuate=trigger_dispose/feedback=source_derived/coverage=scope_cover/gain=constrain_free），判据量对齐缺陷量（每要素须有判据承载、缺要素判红、缺段报 gap）——则 control_loop_lens selftest 须抓得住缺要素判红/无承载记 gap 负例，且 6 要素轴集须与 crosscut_miner 方向轴对账一致；若不对账或某要素缺判据却仍判 covered，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/control_loop_lens.py --selftest` ; PROBE_ONLY 对账探针 `import control_loop_lens as cll, crosscut_miner; 比较 cll.CONTROL_ELEMENTS 轴集与 crosscut_miner --json 的 axis 集`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest 3/3 PASS（「正例 完整回路 0 error」「负例 缺要素判红」「负例 无承载判据记 gap（或全有承载）」），RC=0；PROBE_ONLY 对账实读：LENS AXES={presence_consume, say_do, trigger_dispose, source_derived, scope_cover, constrain_free} 与 crosscut_miner --json axis 集 equal=True——6 要素映射与横跨方向轴全对账（证伪条件支1不成立）；CONTROL_ELEMENTS 实读每要素带 axis+meaning+jy 承载字段（observe.axis=presence_consume/compare.axis=say_do/actuate.axis=trigger_dispose/feedback.axis=source_derived/coverage.axis=scope_cover）。",
+   "at": "2026-12-26T04:29:30Z",
+   "cognitions": [
+    "N-316"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "provenance_purification",
+   "sub": "e1_evidence_level_and_slogan_zero",
+   "hypothesis": "若世界知识证据级真定级（E1=公共已证知识=引用即用，本域适用性才是 E2 判读）与吸收表落点可解析性审计（joint_audit 判「落点可解析?」，从 landing 列抽路径查存在，slogan 清零）真承重，则 joint_audit --json 须 n_slogan=0（全行落点可解析）且 absorption_audit 产物 .absorption-audit.json 中 engineering_cybernetics_qian 须带出 evidence_level=\"E1\"；若仍有 slogan 或 evidence_level 未带出，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/joint_audit.py --json` ; 实读 archive/.absorption-audit.json（engineering_cybernetics_qian 块）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：joint_audit --json 实录 n_rows=16、n_slogan=0（slogan 8→0 在流——证伪条件支1不成立）；archive/.absorption-audit.json 实读（834-838 行）：engineering_cybernetics_qian{name, source=钱学森《工程控制论》（Engineering Cybernetics, 1954）, evidence_level=\"E1\", breadth=8}——evidence_level 带出在流（证伪条件支2不成立）；software_architecture 块 evidence_level=\"\"（breadth=4）——本条主张仅涉钱学森体系 E1 澄清，如实报告不扩大。",
+   "at": "2026-12-26T04:29:31Z",
+   "cognitions": [
+    "N-317"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "absorption_grading_audit",
+   "sub": "two_systems_bearing_reach",
+   "hypothesis": "若《工程控制论》（钱学森）与软件架构（Parnas/Clean）两世界知识系统真被纳入吸收审计体系并升到承重达标，则 absorption_audit 产物两系统块须 bearing_met=bearing_total（承重子机理全达标）、承重子机理定级达 L3/L4、shallow_gaps=[]，且 say_do 对其锚点判据不判 ANCHOR_WEAK；若任一锚点不真守该 claim 或定级不到 L3/L4，则吸收未成立。",
+   "experiment": "实读 archive/.absorption-audit.json 两系统块 ; `PYTHONIOENCODING=utf-8 python scripts/absorption_audit.py --json` ; `PYTHONIOENCODING=utf-8 python scripts/say_do_alignment.py --json`（anchor_weak 面）",
+   "state": "verified",
+   "evidence": "2026-12-26 实读：.absorption-audit.json engineering_cybernetics_qian 块（834-850 行）{evidence_level:E1, breadth:8, depth_distribution{L2:2, L5:6}, bearing_met:6, bearing_total:6, shallow_gaps:[], unclosed:[]}——feedback_loop claim 实读 {bearing:true, target:L3+, level:L5, L3 证据=criteria-index:check_say_do_alignment/check_active_cognition_loop, L4=gate:check_say_do_alignment}（与台账锚点主张一致）；software_architecture 块（1071-1087 行）{breadth:4, depth_distribution{L5:4}, bearing_met:4, bearing_total:4, shallow_gaps:[], unclosed:[]}——separation_of_concerns claim 实读 {level:L5, L3=criteria-index:check_scope_split, L4=gate:check_scope_split}（与台账锚点一致）；absorption_audit --json shallow_gaps=[]；say_do --json anchor_weak=false——证伪条件两支均不成立。边界：台账历史读数「9 类 35 子机理、3/3+4/4」为 R332 状态，当前 qian breadth=8（承重 6＋背景 2 居 L2）、software_architecture breadth=4 全承重 L5——子机理数随后续轮增长，承重达标读数一致。",
+   "at": "2026-12-26T04:29:31Z",
+   "cognitions": [
+    "N-315"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "topology_governance",
+   "sub": "contr_x_bijection_and_source_hash_sync",
+   "hypothesis": "若认知网矛盾入网完整机制真承重（contr 节点与矛盾册 X 一一对账、无 X 漏入网、source_hash 与权威源一致），则内存重建拓扑（ct.build() 从权威源派生）后 contr X-id 集与矛盾册 CONTR_RE 提取的 X 集须双向差为空，且 build source_hash 与 --stats 持久快照 source_hash 一致；若 contr≠X 或 source_hash 不一致，则不成立。",
+   "experiment": "PROBE_ONLY 内存探针 `import cognition_topology as ct; d=ct.build(); ct.CONTR_RE` 对 contradictions.md 提取 X 集与 contr: 节点 X-id 集双向差分＋并查集分量 ; `PYTHONIOENCODING=utf-8 python scripts/cognition_topology.py --stats`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：PROBE_ONLY 实录 n_nodes=2059/n_edges=3799，contr 节点 32（含 3 个非 X\\\\d+ 形态节点）、contr X-id 29、矛盾册 X 29——「X ledger 无 contr 节点: []」「contr 有但 ledger 无: []」双向差为空（X 级双射成立）；contr_in_main=32/32（矛盾全入主分量）；build source_hash=514f5aa1…cecde 与 --stats 持久快照 source_hash 逐字一致（图与权威源同步，非陈旧）。判据登记：check_cognition_topology 在 .criteria-index.json（6517 行）。边界：台账历史读数「contr 12→28、节点 970→1131」为 R355 状态，当前矛盾册已增至 X 29＋X-E 类，双射关系持续成立；陈旧判据的负例判别面（stale 判红）归 M-235/A-08 已登记 sub，本条不重复其实验。",
+   "at": "2026-12-26T04:29:31Z",
+   "cognitions": [
+    "N-318"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "journey_review",
+   "sub": "four_quantities_timeline_derivation",
+   "hypothesis": "若「来时路」真机制化（四问→四量全从权威源派生：FROM 段序／DEPTH 七维／STAGE 阶段谓词／OUTLOOK 可失败展望；第三 growth 形态 **N-200（R213-b）** 识别）真承重，则 journey_review 时间线须从账本派生（非手填）且深度维读数须随权威源变（判据可失败）；若时间线不能从账本派生或读数不随源变，则不成立。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/journey_review.py --selftest` ; `PYTHONIOENCODING=utf-8 python scripts/journey_review.py --json`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest PASS（「负例：元机制缺位被抓」「负例：展望无回流点被抓（悬空）」「PASS S7 growth 源变化仍使哈希源改变（判据可失败）」「PASS S6 gate-verdict n_warn/n_err 不污染哈希源（去除自指）」），RC=0；--json 实录含 timeline 键（从账本派生）＋depth 七维读数（coverage 0.758/reuse 0.467/reflow 0.754/evidence 0.964/selftest 0.824/hygiene 0.088/closure 0.0）。静态实读 journey_review.py:181「R342：growth 条目头有三种合法形态（含 `**N-200**（R213-b）`），用与拓扑同一条正则」＋GROWTH_REL=archive/governance/growth-ledger.md（72 行）——第三 growth 形态识别在流、时间线从权威源派生。证伪条件两支（时间线手填／读数不随源变）均不成立——S7 案证明哈希源随 growth 源变（判据可失败）。边界：当前 DEPTH 读数 hygiene/closure 浅（脚本自报 shallow=[\"hygiene\",\"closure\"]）——本条证伪条件不要求深度具体值，只要求可派生与随源变；深度读数主张归 N-324（该条证伪触发见不宜清单）。",
+   "at": "2026-12-26T04:29:32Z",
+   "cognitions": [
+    "N-323"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "flywheel",
+   "sub": "deposit_reenter_caliber_and_slip_membership",
+   "hypothesis": "若飞轮口径修正（deposit 从「只认 born_from 新判据」扩为「born_from 新判据 OR 该轮账本段提及既有判据」；reenter 从「全文出现即真」改为「只认后轮段落」，末轮无后轮→pending 不计打滑）与全史盘点（history_scope 10 卷）真承重，则 328/330/333/336/339/340 六轮须不在当前滑点清单、9 轮（328/330/333/334/336/339/340/341/346）须非全为 slip、history_scope 卷须 ≥4；若任一仍打滑或卷 <4，则不成立。",
+   "experiment": "PROBE_ONLY 成员资格探针 `flywheel.py --json` slip 轮集合 × {328,330,333,336,339,340}／9 轮成员资格 ; `PYTHONIOENCODING=utf-8 python scripts/history_scope.py --json`（n_volumes）; `PYTHONIOENCODING=utf-8 python scripts/flywheel.py --selftest`",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：PROBE_ONLY 实录 slip total=19（轮 457–479），「six still slipping: []」「nine still slipping: []」——六轮与九轮均不在当前滑点（证伪条件前两支不成立）；history_scope --json 实录 n_volumes=10 ≥4（第三支不成立）；flywheel --selftest PASS（「R347：_criteria_mentioned 命中判据名」「R347：_later_mention_rounds 只认后轮（同轮→后轮）」「R347：同轮出现不算再投入（负例）」），RC=0——口径修正判别案在流。边界：当前 turn_rate=0.0（顶层实读；0.3/0.5 为 M-241 阈值读数），近期轮窗（457–479）全打滑为状态漂移读数（近期语料为修正/UA 轮，不产新判据），不在本条证伪条件分支内；台账 R347 读数 turn_rate 0.75／滑点 4 为历史状态。",
+   "at": "2026-12-26T04:29:32Z",
+   "cognitions": [
+    "N-326"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "theory_lens",
+   "sub": "mentions_edge_and_institution_reading",
+   "hypothesis": "若认知网完善 MENTIONS 边（轮次段提及 criteria-index 判据名→MENTIONS 边，只认已登记判据不猜不造）与理论框架透镜（框架≥2/要素≥3/每要素有落点/承载=criteria-index 真存在＋gate 真调）与制度飞轮读数（flywheel.institution）真承重，则 MENTIONS 边须 >0、连通度 ≥50%、theory_lens 框架 ≥2 且要素有落点、institution 读数须在场；若 MENTIONS 边为 0 或连通度 <50% 或框架 <2/要素无落点或 institution 读数缺，则不成立。",
+   "experiment": "PROBE_ONLY 拓扑探针 MENTIONS 边计数＋主分量占比 ; `PYTHONIOENCODING=utf-8 python scripts/theory_lens.py --selftest`＋`--json` ; `PYTHONIOENCODING=utf-8 python scripts/flywheel.py --json`（institution 块）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：PROBE_ONLY 实录 MENTIONS 边=362（>0；台账 R348 读数 +181 为历史状态，现为语料增长）、最大分量占比 0.782 ≥50%；theory_lens --selftest PASS（「负例：要素不足 3 被抓」「负例：要素无落点被抓」「X33：钱学森体系是一个 framework（两 views），不拆两框架」），RC=0，--json 实录 frameworks=3（≥2）且 elements 带落点（element/coverage 字段在流）；flywheel --json institution 块实录 {n_mech_families:20, n_mechanism_members:122, n_criteria_covered:122, mech_cover_rate:0.739, n_rulings:30, n_rulings_active:30}——institution 读数在场（证伪条件四支均不成立）。边界：theory_lens 承载面（框架→要素→承载）归 M-244 已登记条目，本条聚焦 MENTIONS 边与 institution 读数；台账读数 institution 20/119/0.793/24 为 R348 状态，现 20/122/0.739/30 为增长读数。",
+   "at": "2026-12-26T04:29:32Z",
+   "cognitions": [
+    "N-327"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "theory_lens",
+   "sub": "x33_merge_and_remaining_convergence",
+   "hypothesis": "若 X33 矛盾消融（《工程控制论》与《系统工程》拆两 framework＝同一体系拆两源，消融裁定归并为一个 framework qian_systems 两 views、框架数 4→3）与剩余项收束（弱链接收束/无守卫矛盾 UA 挂账/归因类类目守卫/L2 时间线→history_timeline.py）真承重，则 theory_lens 须不再把钱学森体系拆两框架（frameworks=3 且 X33 负例在流）且 TLP/TLN 体检位须登记并接 gate；若仍拆两框架或体检位未登记，则不成立。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/theory_lens.py --selftest`（X33 案）＋`--json`（框架计数）; `PYTHONIOENCODING=utf-8 python scripts/history_timeline.py --selftest`＋`--json`; 静态只读 grep criteria-index 登记＋gate 调用点",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：theory_lens --selftest PASS 含「X33：钱学森体系是一个 framework（两 views），不拆两框架」，RC=0；--json 实录 frameworks=3（grep -c '\"framework\":'=3，归并在流——证伪条件支1不成立）；history_timeline --selftest PASS（「负例：无日期被抓」「负例：缺源 WARN 点名」），--json 实录 n_events=503（台账 R349 读数 495，语料增长）；登记面实读：check_theory_lens（6696 行）/check_timeline（6726 行）均在 .criteria-index.json，gate 静态实读 cognition_gate.py:7757 `check_theory_lens(root)`＋7759 `check_timeline(root)` 均真调（TLN/TLP 体检位接入——证伪条件支3登记＋接入场面不成立）。边界：弱链接 ≤50 读数不可得（cognition_topology --stats 不报弱链接字段，本批实读 grep 无匹配），红线内不含弱链接重算——如实报边界；gate 运行面 WIP 不可跑，仅静态确认接入。",
+   "at": "2026-12-26T04:29:33Z",
+   "cognitions": [
+    "N-328"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "scope_path_fix_and_category_guard",
+   "sub": "r350_path_assertion_and_attr_guard_4of4",
+   "hypothesis": "若时延第一性修复（history_scope._skill_volumes 路径少一级 `_home()/\".workbuddy\"` 而不是 `~/.workbuddy/skills`→rglob 15 万文件 115s；修后 3.6s 32×）与归因 4 类目全有类目级守卫（口径漂移→semantic_alignment.py#check_coordinate_authority、域混用→check_scope_split、状态轴错位→check_status_axis、指针断链→check_addr_law，8f 自动派生 attr→crit GUARDED_BY）真承重，则 history_scope selftest 须抓得住「技能卷路径不指向 .workbuddy 根」负例、当前运行须 ≤60s、4 归因类目须全有类目级守卫；若 history_scope 仍 >60s 或任一类目未守，则不成立。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/history_scope.py --selftest`＋`--json`（time 计时）; PROBE_ONLY 拓扑探针 attr: GUARDED_BY 边成员资格",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：history_scope --selftest PASS（「R350：技能卷路径为 ~/.workbuddy/skills（防误扫 .workbuddy 根）」「R350：技能卷路径不指向 .workbuddy 根」），RC=0——路径断言判别案在流；--json 实录 n_volumes=10，time 实测 real 0m1.398s ≤60s（第二支不成立）；PROBE_ONLY 实录 attr: GUARDED_BY=4——attr:域混用→check_scope_split、attr:口径漂移→semantic_alignment.py#check_coordinate_authority、attr:状态轴错位→check_status_axis、attr:指针断链→check_addr_law，「attr nodes: 4 guarded: 4/4」与台账主张逐字一致（第三支不成立）。边界：gate >300s 支——cognition_gate.py WIP 红线不可跑，仅静态确认 check_history_scope（6664 行）/check_cognition_topology（6517 行）登记且 gate 真调（7749/7750 行）；①UA 清单为记录类；④自驱三力自审读数归 cognition_metabolism drive 块（见 N-334）。",
+   "at": "2026-12-26T04:29:33Z",
+   "cognitions": [
+    "N-329"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "cognition_metabolism",
+   "sub": "meta_consumer_derivation_and_drive_block",
+   "hypothesis": "若三力总表（drive 块：饥饿/矛盾/生命周期合成读数＋MET 体检位输出一行）与元认知消费者建模（不再写死 `[]`，从 criteria-index 的 method 派生——M1 被 68 判据 method 引用即消费）真承重，则 drive 读数须非空非写死、元认知 consumer 须非全空（派生实现在流）且 selftest 须证「每条判据有 consumers 列表（可复算）」；若 drive 读数为空/写死或元认知 consumer 仍全空，则不成立。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/cognition_metabolism.py --selftest`＋`--json`（drive 块）; 静态只读 cognition_metabolism.py consumer 派生代码",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：--selftest PASS（「判据可读（>0）」「每条判据有 consumers 列表（可复算）」「hungry ≤ 判据总数」），RC=0；--json drive 块实录 hunger{n_criteria:165, n_hungry:0, n_meta:11}、contradiction{n_guarded:32}、lifecycle 块在流——drive 读数非空（第一支不成立）；静态实读 cognition_metabolism.py:144-150「R354 落地：元认知的消费者不再写死 [] —— 从 criteria-index 的 method 引用派生（判据的 method 数组含 \"M1\" 即该元认知被这条判据消费）」＋`if _k in (v.get(\"method\") or [])`——派生实现在流、--json consumers 列表非空（第二支不成立）。边界：第三支「--if-stale 不秒级」归 specimens --if-stale（红线禁跑，见 N-333）；M-250 调度 SOP 为人查项（D-235，工具调用不可机检，诚实边界）；台账读数「消费 4/11、7 条无消费者」为 R354 状态，现 n_meta=11 且派生面在流。",
+   "at": "2026-12-26T04:29:33Z",
+   "cognitions": [
+    "N-334"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "task_queue_signoff",
+   "sub": "signed_off_persistence_and_empty_ask_auto",
+   "hypothesis": "若签收落盘（task-queue.json 22/22 done 全部添 signed_off＋顶层 signed_off_note）与 task_priority 复跑（无效任务不再出现在未完成列表）真承重，则 task_priority ask/auto 须为 0 且 signed_off 须落盘；若 task_priority 仍列 ask/auto 或 signed_off 未落盘，则不成立。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/task_priority.py --json`（只读）; grep task-queue.json signed_off 计数",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：task_priority --json 实录 summary{n:22, n_done:22, n_auto:0, n_ask:0, ask_ids:[]}——ask/auto=0（第一支不成立）；task-queue.json 实读 signed_off 计数=22（22/22 done 全落盘，第二支不成立）。台账读数「工作区任务文件 50/50 completed；.remaining-work.json n=0」为 R354 状态，本条以 task-queue.json 与 task_priority 当前读数为准。",
+   "at": "2026-12-26T04:29:34Z",
+   "cognitions": [
+    "N-335"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "family_threshold_withdrawal",
+   "sub": "cap_removal_wholesale_residual_scan",
+   "hypothesis": "若撤两产生层（gate 与 family_split）数值上限彻底（规模只报分布、无 ERROR/WARN；归属改以「是否共享同一失败机理」为唯一判据）且无残留（FAMILY_CAP/over_cap/overflow 判局不得在代码/派生件再现），则 family_split selftest 须抓得住「私有 12 阈值/超上限输出」复活负例并证「check() 不再产出超限类错误/告警」，且全库扫描须无活体 FAMILY_CAP 常量；若代码/派生件仍出现 FAMILY_CAP/over_cap/overflow 判局或任意 13+ 成员族仍产生超限类 ERROR/WARN，则不成立。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python scripts/family_split.py --selftest`; 全库 `grep -rn \"FAMILY_CAP|over_cap|family_overflow\" scripts/`; 静态读 cognition_gate.py:3289 撤除注释＋members_link/recurrence_sop 一致性",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：family_split --selftest PASS（「check() 不再产出超限类错误/告警」「R414 反复活负例：私有 12 阈值/超上限输出被 AST 扫描抓出」「R414 反复活正例：无阈值的分布读取不误报」），RC=0——超限类判局已撤且复活被 selftest 抓出；全库 grep 实录：FAMILY_CAP/over_cap/family_overflow 在 scripts/ 仅现于撤除注释（cognition_gate.py:3289「R356：FAMILY_CAP=12 已撤除。族规模不是缺陷量——不设上限，也不以 WARN 保留阈值」、family_split.py:46-47「R356：FAMILY_CAP 已撤除」＋SCHEMA=2 输出契约）、selftest 判别案（family_split.py:252-265 输出契约无 cap/overflow/over_cap）与历史注释（family_split.py:8、threshold_basis.py:27）及备份件（.bak-*），无活体常量/判局（第一支不成立）；一致性面：members_link.py:169「数量不参与任何条件——R356 已撤 FAMILY_CAP」、recurrence_sop.py:95-97「R356：FAMILY_CAP 数值上限撤除（不是 waive/降级）；check_family_cap 仅观测」——撤除全库一致。边界：第二支「13+ 成员族仍产生超限类 ERROR/WARN」——family_split check() 不再产出（selftest 实读）＋gate 侧撤除注释在场；台账「self_health 仍以 family_overflow 判警告」为 R356 诊断态，本条以当前代码撤除面为准（self_health --selftest PASS，coupling 读数在流）。M-254 已登记 family_split selftest 面，本条增全库残留＋gate 侧撤除一致性＋输出契约防复活判别。",
+   "at": "2026-12-26T04:29:34Z",
+   "cognitions": [
+    "N-337"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "clearing_action_chain",
+   "sub": "budget_refresh_dual_attribution",
+   "hypothesis": "若「budget_refresh 须入 ACTION_SPECS 白名单（每轮真可跑）＋多归属判据须声明 mech_primary/mech_secondary（不再报未声明）」真承重，则白名单须含 budget_refresh、criteria-index 须有 primary/secondary 声明；若白名单缺位或双归属声明为空，则证伪。",
+   "experiment": "PROBE_ONLY：`'budget_refresh' in active_cognition_loop.ACTION_SPECS` ＋ criteria-index 全文检索 mech_primary/mech_secondary 计数",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：ACTION_SPECS（n=43）含 budget_refresh=True；criteria-index 实读 mech_primary 命中 6、mech_secondary 命中 6（双归属主副声明实存；样例 check_joint_reviews：mech_primary=\"全集对账\"，mech_secondary=[\"补正覆盖\"]，mech_roles_by 留痕）。",
+   "at": "2026-12-26T04:29:58Z",
+   "cognitions": [
+    "D-242"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "gv_practice_protocol_sync",
+   "sub": "practice_grades_durable_license_four_place",
+   "hypothesis": "若「GV practice 级升等只升真有证据者（fault_tolerance/single_source_of_truth/counterexample_required/reprocessing/cache_and_reuse 五条升等且现态成立，余留 mechanism 反通胀），且协议切换 MIT→Apache-2.0 四处（LICENSE/NOTICE/package.json/README）一致」真承重，则注册表五条实读须 grade=practice/state=verified，四处 license 实读须一致 Apache-2.0；若五条任一降等、升等条目缺真实实践证据源、或四处不一致，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python -`（PROBE_ONLY：读 archive/governance/growth-verification.json 五条 grade/state＋grade 分布，不落盘）；`grep -l \"Apache\" LICENSE NOTICE README.md`；读 package.json license 字段",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：五条实读 grade=practice/state=verified 全成立（counterexample_required/single_source_of_truth/cache_and_reuse/reprocessing/fault_tolerance）；LICENSE/NOTICE/README.md 均含 Apache，package.json license=Apache-2.0（version 已演进 0.3.0）；注册表现态 85 条 practice=74/mechanism(None)=11。边界：R420 时点分布（mechanism=16/practice=5）已演进（现 bearing 视图 mechanism=11/practice=10，后续轮持续升等——升等纪律非一次性事件）；「历史版本 0.2.0/0.2.1 保持 MIT」系历史态不可复跑；升等裁定事件本身一次性，本条以现态读数为准。",
+   "at": "2026-12-26T04:29:58Z",
+   "cognitions": [
+    "N-364"
+   ],
+   "evidence_grade": "practice"
+  },
+  {
+   "system": "growth_verification_contract",
+   "sub": "coverage_zero_gap_and_acl_data_block_split",
+   "hypothesis": "若「17 条缺登承重吸收经实跑读数补齐致覆盖四零缺口（pending/missing/falsified），且 ACL 规模拆分（纯数据块迁出＋import 再导出保外部契约）不破坏 acl.ACTION_SPECS 消费」真承重，则视图 coverage 实读须 pending/missing/falsified=0 且注册表 evidence 全非空，acl.ACTION_SPECS 须与 acl_actions 数据块同一（43 动作），ACL 主文件行数不超软线；若覆盖有缺口/evidence 编造/拆分破坏外部消费，则证伪。",
+   "experiment": "`PYTHONIOENCODING=utf-8 python -`（PROBE_ONLY：读 archive/.growth-verification.json coverage 四列＋governance 注册表 evidence 非空计数＋import active_cognition_loop/acl_actions 对账 ACTION_SPECS 同一性与行数，不落盘）",
+   "state": "verified",
+   "evidence": "2026-12-26 实跑：视图实读 coverage={verified:21, pending:0, falsified:0, missing:0}，broken=[]/falsified=[]；注册表实读 85 条 evidence_empty_count=0（全有读数）；探针实读 ACTION_SPECS_len=43、acl.ACTION_SPECS is acl_actions.ACTION_SPECS=True（再导出同一，外部契约完好）、acl_actions.py=326 行独立数据块、ACL 主文件=854 行（<1000 软线）。边界：R414 时点「orphan 0/ACL 707 行」已演进——orphan=54 为 R414 后注册表增长的结构读数（波次注册条目在原 21 承重清单外，分列机制正常），ACL 854 行为后续轮增长（仍低于软线）；17 条清单不可隔离（注册表演进至 85 条），取全量 evidence 非空＋覆盖四列为口径；各条 experiment 可复跑性未穷举复跑。",
+   "at": "2026-12-26T04:30:29Z",
+   "cognitions": [
+    "N-359"
+   ],
+   "evidence_grade": "practice"
   }
  ]
 }

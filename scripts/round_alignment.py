@@ -123,19 +123,19 @@ def check(root):
     status, gap, note = reconcile(w, l)
     if status == "undetermined":
         warnings.append("轮次对账不可判：%s（工作轮依据：%s；台账轮依据：%s）" % (note, w_src, l_src))
-        rows.append({"item": "RA", "level": "体检位", "doc": "不可判",
+        rows.append({"item": "RND", "level": "体检位", "doc": "不可判",
                      "guard": "WARN（工作轮/台账轮任一不可读，不假装对齐）",
                      "note": "工作轮 %s｜台账轮 %s" % (w, l)})
         return errors, warnings, rows
     if status == "lag":
         warnings.append("轮次分叉（登记滞后·欠账上界）：工作轮 R%d（提交标签），台账认知登记仅至 R%d，滞后 %d 轮——滞后是覆盖缺口（欠账上界）非必为欠账；真欠账＝已产未登记认知；补登走 ledger_append 正门（append-only，勿就地改写）"
                         % (w, l, gap))
-        rows.append({"item": "RA", "level": "体检位", "doc": "未通过",
+        rows.append({"item": "RND", "level": "体检位", "doc": "未通过",
                      "guard": "WARN（工作轮>台账轮＝登记滞后方叉·欠账上界）",
                      "note": "工作轮 R%d(%s)｜台账登记轮 R%d(%s)｜滞后 %d 轮" % (w, w_src, l, l_src, gap)})
     else:
-        rows.append({"item": "RA", "level": "体检位", "doc": "通过",
-                     "guard": "WARN（工作轮>台账轮＝回流欠账分叉）",
+        rows.append({"item": "RND", "level": "体检位", "doc": "通过",
+                     "guard": "WARN（工作轮>台账轮＝登记滞后·欠账上界）",
                      "note": "工作轮 R%d(%s)｜台账登记轮 R%d(%s)｜%s" % (w, w_src, l, l_src, note)})
     return errors, warnings, rows
 
@@ -181,6 +181,13 @@ def selftest():
     if st4 != "undetermined" or st5 != "undetermined":
         fails.append("案7 任一侧 None 应 undetermined")
 
+    # 案8 矩阵 item 唯一性（R427 回归 SP-RA-DUP）：本检位用 RND，
+    # 不得占用 reduce_audit 的 RA（specimens 按 item 索引，重名即覆盖旧样本期望）
+    _root = Path(__file__).resolve().parent.parent
+    _, _, _rows = check(_root)
+    if not _rows or any(r.get("item") != "RND" for r in _rows):
+        fails.append("案8 轮次对账矩阵行 item 应为 RND（不占 RA）")
+
     if fails:
         return False, "；".join(fails)
     return True, ""
@@ -197,7 +204,7 @@ def main(argv):
         root = Path(argv[argv.index("--root") + 1])
     errors, warnings, rows = check(root)
     for r in rows:
-        print("[RA]", r["doc"], "—", r["note"])
+        print("[RND]", r["doc"], "—", r["note"])
     for w in warnings:
         print("WARN:", w)
     for e in errors:

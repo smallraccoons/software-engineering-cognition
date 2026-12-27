@@ -43,6 +43,7 @@
   python cognitive_preflight.py --record --kind intake --spec-json '{...}'
   python cognitive_preflight.py --check                 # 体检
   python cognitive_preflight.py --selftest              # 判别力回测
+  python cognitive_preflight.py --trigger --query "问题描述或问题型"  # 记忆触发检索（R464 机制②）
   python cognitive_preflight.py --json                  # 打印全量
 输出 archive/.cognitive-preflight.json（可复算、hash 封存）。
 """
@@ -449,6 +450,122 @@ def check(root=None):
     return errors, warnings, rows
 
 
+# ---- R464 机制②：记忆触发 preflight（问题型 → 主动检索既往认知）--------------
+# 认知原理：问题发生时，「遍寻来时路」的记忆检索应被**主动触发**（而非被动事后查）
+# ——补「下无记忆触发」之失守。本节是 preflight 流程的**附加步骤**：
+#   · 不改 PROTOCOL / validate / check 三态（src_hash 稳定，既有声明→对账→回测不受扰）；
+#   · 只读检索、不落盘；检索面＝growth-ledger 条目（N/M/D/C/R 锚点＋轮次，最可靠机检面）；
+#   · 映射＝朴素 2-gram 重合（不上重型 NLP）；无命中诚实报空，不伪造。
+
+MEM_LEDGER_REL = "archive/governance/growth-ledger.md"
+_MIN_HIT_GRAMS = 2
+
+# 特判检索项（R464 补充指令·自反性修复）：「将要 defer 给用户／重复要求用户裁定／
+# 机制晋升待裁／是否该推回用户」这一动作本身须被边界判别提醒。该问题型的两条权威
+# 认知不在检索面内（cg 认知图 contextual 层节点无台账/references 镜像），故按指令
+# 硬编码节点 id＋一句判别要点；输出中诚实标注「特判项」，不冒充检索命中。
+DEFER_TRIGGER_KEYWORDS = ("defer", "用户裁定", "推回用户", "待裁", "晋升待裁", "是否该推回")
+DEFER_FIXED_ITEMS = (
+    {"anchor": "mem_1798092133423_a601aa",
+     "title": "ruling-boundary-discrimination-v1（cg contextual 层）",
+     "point": "机制变更若「有根据＋可回退＋可实践验证」→自主螺旋不 defer；"
+              "仅真价值取舍／外向不可逆动作／真弱判据→用户裁定。"},
+    {"anchor": "R459",
+     "title": "螺旋自动推进·价值取舍可从过往实践收束",
+     "point": "推进之界非「停人裁」而是「过往实践有根据＋可回退可控」；"
+              "有根据＋可回退即大胆尝试；无根据则诚实登记缺口。"},
+)
+
+_ENTRY_RE = re.compile(r"(?m)^-\s+\*\*([NMDCR]-\d+)\*\*（(R\d+)）[：:](.*)$")
+_ROUND_RE = re.compile(r"(?m)^(?:(M-\d+)\s+)?(R\d+)\s+(\S.*)$")
+_BARE_RE = re.compile(r"(?m)^-\s+([NMDCR]-\d+)\s+(\S.*)$")
+
+
+def load_ledger_entries():
+    """读 growth-ledger 条目 → [{anchor, round, text}]。
+
+    三种格式都收：标准条目「- **N-01**（R1）：…」、轮次摘要行「R459 …」／「M-289 R454 …」、
+    旧式裸行「- R-67 …」／「- C-79 …」（轮次不可考 → round=""，诚实不猜）。
+    文件缺失/不可读 → []（诚实空，fail-closed，不伪造）。
+    """
+    try:
+        txt = Path(str(_eng(MEM_LEDGER_REL))).read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        return []
+    entries = []
+    for m in _ENTRY_RE.finditer(txt):
+        entries.append({"anchor": m.group(1), "round": m.group(2),
+                        "text": m.group(3).strip()})
+    seen = {e["anchor"] for e in entries}
+    for m in _ROUND_RE.finditer(txt):
+        anchor = m.group(1) or m.group(2)
+        if anchor in seen:
+            continue
+        seen.add(anchor)
+        entries.append({"anchor": anchor, "round": m.group(2),
+                        "text": m.group(3).strip()})
+    for m in _BARE_RE.finditer(txt):
+        anchor = m.group(1)
+        if anchor in seen:
+            continue
+        seen.add(anchor)
+        entries.append({"anchor": anchor, "round": "",
+                        "text": m.group(2).strip()})
+    return entries
+
+
+def _grams(text):
+    """朴素切词：中文段取 2 字 gram＋字母数字词（小写）。不上重型 NLP。"""
+    grams = set(re.findall(r"[A-Za-z0-9_.#-]{2,}", text.lower()))
+    for seg in re.findall(r"[\u4e00-\u9fff]{2,}", text):
+        grams.update(seg[i:i + 2] for i in range(len(seg) - 1))
+    return grams
+
+
+def memory_trigger(query, entries=None, limit=5):
+    """问题描述/问题型 → 主动检索既往认知（R464 机制②·附加步骤，三态不变）。
+
+    返回 {"query", "special", "fixed_items", "hits", "honest_empty"}：
+    · defer 型问题型 → 先列特判检索项（诚实标注 special=True，非检索命中）；
+    · 命中＝查询 2-gram 与条目 2-gram 重合 ≥ _MIN_HIT_GRAMS 个不同 gram；
+    · 无命中且无特判项 → honest_empty=True，不硬凑不伪造。
+    """
+    q = (query or "").strip()
+    out = {"query": q, "special": False, "fixed_items": [], "hits": [],
+           "honest_empty": True}
+    if not q:
+        return out
+    ql = q.lower()
+    if any(k.lower() in ql for k in DEFER_TRIGGER_KEYWORDS):
+        out["special"] = True
+        out["fixed_items"] = copy.deepcopy(list(DEFER_FIXED_ITEMS))
+    if entries is None:
+        entries = load_ledger_entries()
+    qg = _grams(q)
+    scored = []
+    for e in entries:
+        matched = sorted(qg & _grams(e["anchor"] + " " + e["text"]))
+        if len(matched) >= _MIN_HIT_GRAMS:
+            scored.append((-len(matched), e["anchor"], e, matched))
+    scored.sort(key=lambda t: (t[0], t[1]))
+    for _, _, e, matched in scored[:limit]:
+        out["hits"].append({"anchor": e["anchor"], "round": e["round"],
+                            "text": e["text"][:100], "matched_grams": matched})
+    out["honest_empty"] = not out["hits"] and not out["special"]
+    return out
+
+
+def preflight_with_memory(query, limit=5):
+    """preflight 流程的附加步骤编排：记忆触发检索（新）与既有三态体检并列。
+
+    两者独立：附加步骤不改声明→对账→回测三态及其判定，也不写盘。
+    """
+    mem = memory_trigger(query, limit=limit)
+    e, w, rows = check()
+    return {"memory_trigger": mem, "preflight_errors": e,
+            "preflight_warnings": w, "preflight_rows": rows}
+
+
 # ---- 判别力回测：负例注入必须被抓 --------------------------------------------
 def selftest():
     ok = True
@@ -622,6 +739,33 @@ def selftest():
     e15, _ = validate({**base, "declarations": [b15]}, reg)
     rep(any("未掩码凭证" in x for x in e15), "注入凭证未掩码被抓出")
 
+    # ---- R464 记忆触发判别案（内存假数据，不碰真实台账）------------------------
+    fake_entries = [
+        {"anchor": "M-901", "round": "R901",
+         "text": "归因链断裂须回流产生层：反馈先回需求/契约再重派生"},
+        {"anchor": "D-902", "round": "R902", "text": "判据过慢拖垮门禁：改增量扫描"},
+        {"anchor": "C-903", "round": "R903", "text": "复用≥3 未转正的判据须晋升母规则"},
+    ]
+    # 判别案①：注入某问题型 → 命中相关既往认知
+    ra = memory_trigger("归因链断裂", entries=fake_entries)
+    rep(any(h["anchor"] == "M-901" for h in ra["hits"]),
+        "记忆触发：问题型命中相关既往认知（假台账）")
+    # 判别案②：无相关认知 → 诚实空（不伪造）
+    rb = memory_trigger("量子隧穿效应", entries=fake_entries)
+    rep(not rb["hits"] and rb["honest_empty"],
+        "记忆触发：无相关认知诚实报空（不伪造）")
+    # 判别案③：defer 型问题型 → 特判检索项被提示（自反性修复）
+    rc = memory_trigger("是否该 defer 给用户", entries=fake_entries)
+    rep(rc["special"] and len(rc["fixed_items"]) == 2
+        and rc["fixed_items"][0]["anchor"] == "mem_1798092133423_a601aa"
+        and rc["fixed_items"][1]["anchor"] == "R459",
+        "记忆触发：defer 型问题型提示特判检索项（自反性修复）")
+    # 判别案④（回归）：记忆触发增量不改既有三态（协议三面＋缺骨架判别仍有效）
+    rep(all(PROTOCOL.get(f) for f in ("recall", "intake", "probe"))
+        and any("协议骨架缺" in x
+                for x in validate({"protocol": {}, "declarations": []})[0]),
+        "记忆触发增量不改既有三态（回归）")
+
     # 幂等
     rep(json.dumps(mine(), ensure_ascii=False, sort_keys=True) ==
         json.dumps(mine(), ensure_ascii=False, sort_keys=True), "mine 幂等")
@@ -635,6 +779,8 @@ def main():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--trigger", action="store_true")
+    ap.add_argument("--query", default=None)
     ap.add_argument("--record", action="store_true")
     ap.add_argument("--kind", choices=("recall", "intake", "probe"))
     ap.add_argument("--spec-json", default=None)
@@ -646,6 +792,12 @@ def main():
             print(("PASS" if c else "FAIL"), m)
         print("selftest %s" % ("PASS" if ok else "FAIL"))
         return 0 if ok else 1
+    if a.trigger:
+        if not a.query:
+            print("trigger 须 --query <问题描述或问题型>", file=sys.stderr)
+            return 2
+        print(json.dumps(memory_trigger(a.query), ensure_ascii=False, indent=1))
+        return 0
     if a.record:
         if not a.kind or not a.spec_json:
             print("record 须 --kind recall|intake 且 --spec-json", file=sys.stderr)

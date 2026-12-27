@@ -141,7 +141,7 @@ def _tools():
         },
         {
             "name": "harvest_status",
-            "description": "认知队列现状：总条目、未落位、可定域/不可判、外源待裁定。",
+            "description": "认知队列现状：总条目、未落位、可定域/不可判。（外源待裁定见 gate SC 检查，非本工具）",
             "inputSchema": {"type": "object", "properties": {
                 "root": {"type": "string"}}},
         },

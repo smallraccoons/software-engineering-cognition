@@ -546,6 +546,17 @@ def _r460_consumer_nodes(cm, nodes, script_exists):
     return n
 
 
+def _is_leaf_candidate(it):
+    """R-UNCAT 活动环 leaf 候选判定：role=leaf ∧ 非阻断 ∧ 无 decision_ref 权威源。
+    第一性非实例修复（120-R450 §六）：这类 DECISION 项由 active_cognition_loop 设计为
+    「报数不判红·留人裁定」（CROSSCUT 横跨跃迁候选／CONSUME 消费候选），非可归位孤岛——
+    格遍历计为 candidates（诚实报数），不误判为须接回的缺陷。真裁定（role=key 或有
+    decision_ref 权威源）非候选，未解析仍判红（保留判别力·§六.4）。"""
+    return (str(it.get("role") or "") == "leaf"
+            and not it.get("blocking")
+            and not str(it.get("decision_ref") or ""))
+
+
 def build(root=None):
     """从既有权威派生件构建抽象格；所有节点/边可复算，不手填。"""
     g = _load(GRAPH_REL, {}) or {}
@@ -632,13 +643,18 @@ def build(root=None):
 
     # 母规则层候选：主动闭环的 DECISION 项（有 X/D 登记号才是真裁定）。
     # R320：basis 空时递归到权威源补齐，不再让空 basis 节点入格制造伪孤岛。
-    traverse = {"visited": 0, "resolved": 0, "unresolved": [], "max_depth": MAX_TRAVERSE_DEPTH}
+    traverse = {"visited": 0, "resolved": 0, "candidates": 0, "unresolved": [], "max_depth": MAX_TRAVERSE_DEPTH}
     for it in (acl.get("items") or []):
         if it.get("mode") == "DECISION":
             basis, dim, origin = resolve_decision(it)
             traverse["visited"] += 1
             if origin == "unresolved" or origin == "depth_limit":
-                traverse["unresolved"].append(str(it.get("id")))
+                # R-UNCAT：递归解析不了的 leaf 候选计 candidates（报数不判红·留人），
+                # 不入 unresolved 免误判；有权威源的真裁定解析不了仍入 unresolved 判红。
+                if _is_leaf_candidate(it):
+                    traverse["candidates"] += 1
+                else:
+                    traverse["unresolved"].append(str(it.get("id")))
             else:
                 traverse["resolved"] += 1
             node("DEC:" + str(it.get("id")), "MOTHER_RULE", "裁定",
@@ -1062,7 +1078,7 @@ def build(root=None):
             "reflow_sop": "D1 detect→D2 locate→D3 construct→D4 verify→D5 reflow→D6 reverse（见 references/64）",
             "reflow_meta_sop": "M1 反例定位→M2 接口升级→M3 重放收束→M4 认知回流",
             "reflow_state": "archive/.dimension-reflow.json",
-            "traverse_rule": "R320：格坐标/决策/回边端点皆一等节点；决策 basis 递归到 MRA/contradictions，有界深度 %d；可归位孤岛残留判红，真空缺只报数" % MAX_TRAVERSE_DEPTH,
+            "traverse_rule": "R320：格坐标/决策/回边端点皆一等节点；决策 basis 递归到 MRA/contradictions，有界深度 %d；可归位孤岛残留判红，真空缺与 leaf 候选（报数不判红·留人）只报数" % MAX_TRAVERSE_DEPTH,
             "traverse": traverse,
         },
         "nodes": list(nodes.values()),
@@ -1163,8 +1179,9 @@ def validate(plan):
     if tv.get("unresolved"):
         errors.append("递归补齐未解析的决策节点（basis 空且无权威源）：%s"
                       % tv["unresolved"][:3])
-    if tv.get("resolved", 0) + len(tv.get("unresolved") or []) != tv.get("visited", 0):
-        errors.append("遍历对账不平：resolved+unresolved≠visited")
+    if (tv.get("resolved", 0) + len(tv.get("unresolved") or [])
+            + tv.get("candidates", 0) != tv.get("visited", 0)):
+        errors.append("遍历对账不平：resolved+unresolved+candidates≠visited")
     if h.get("isolated_components", 0) > 10:
         warnings.append("抽象饥饿：孤岛 %d 个，其中格空缺 %d 个（观测，不造族凑边；可归位未归位已判红）"
                         % (h["isolated_components"], h.get("cell_gap_isolated", 0)))
@@ -1264,6 +1281,20 @@ def selftest():
     b = base(); b["hunger"] = {"traverse": {"visited": 3, "resolved": 1, "unresolved": [], "max_depth": 5}}
     e, _ = validate(b)
     rep(any("遍历对账不平" in x for x in e), "注入遍历对账不平被抓出")
+    # R-UNCAT 第一性非实例修复判别案：leaf 候选（报数不判红）vs 真裁定（未解析判红），§六.4 判别力锚定。
+    rep(_is_leaf_candidate({"role": "leaf", "blocking": False, "decision_ref": ""}) is True,
+        "leaf候选判定：CROSSCUT/CONSUME型（leaf·非阻断·无ref）→候选（报数不判红）")
+    rep(_is_leaf_candidate({"role": "key", "blocking": True, "decision_ref": "X19"}) is False,
+        "真裁定判定：key＋权威源ref→非候选（未解析仍判红）")
+    rep(_is_leaf_candidate({"role": "leaf", "blocking": True, "decision_ref": ""}) is False,
+        "leaf但阻断→非候选（阻断裁定须接回）")
+    b = base(); b["hunger"] = {"traverse": {"visited": 5, "resolved": 3, "candidates": 2, "unresolved": [], "max_depth": 5}}
+    e, _ = validate(b)
+    rep(not any("未解析" in x or "遍历对账不平" in x for x in e),
+        "leaf候选计入（resolved3+candidates2=visited5）：不误判红·对账平")
+    b = base(); b["hunger"] = {"traverse": {"visited": 5, "resolved": 3, "candidates": 1, "unresolved": [], "max_depth": 5}}
+    e, _ = validate(b)
+    rep(any("遍历对账不平" in x for x in e), "candidates未计入对账（3+1≠5）被抓出")
     # R451 生长即重建机制化判别案：判定/审计记录/审计落盘（不触真实工件）
     needs, trig = _rebuild_decision(None, "h1")
     rep(needs and trig == "missing", "重建判定：格缺失→须重建（missing）")

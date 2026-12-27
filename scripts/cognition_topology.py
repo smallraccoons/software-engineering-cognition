@@ -108,14 +108,28 @@ def _unquoted(line):
 
 
 def _relation_type(line, tok, other):
-    """五类生长关系的唯一定型实现（R306：引用剥离后判，不手改派生图）。"""
+    """五类生长关系的唯一定型实现（R306 引用剥离 + 同族/参照语境排除 + 同句/否定射程）。
+
+    缺陷量＝「同族原则/参见」这类引用性语境被关键词误升为强语义边
+    （D-257→N-98 实测：『更正记录而非改写（N-98 同族原则）』并非更正 N-98）；
+    以及跨句/否定语境被误升（D-259→M-282 实测：『…证为引用语境而非自述修正，M-282
+    已在产生层…』——「修正」属前句且被「而非」否定，并非本条修正 M-282）。
+    判据量＝仅在**同一句内**（关键词与目标号之间无句读边界）且关键词**非否定**时
+    成立；目标号紧后为引用性标记时排除。不增删关键词集，真自述修正
+    （C-154→C-153、C-195→C-194）仍判 CORRECTS（双向自证）。
+    """
     s = _unquoted(line)
-    if re.search(r"(修正|勘误|更正)\s*[^\n]{0,12}" + re.escape(other), s):
-        return "CORRECTS"
-    if re.search(r"(消融|推翻|退役)\s*[^\n]{0,12}" + re.escape(other), s):
-        return "SUPERSEDES"
-    if re.search(r"(归并到|归并为)\s*[^\n]{0,12}" + re.escape(other), s):
-        return "MERGES_INTO"
+    for pat, typ in (((r"(修正|勘误|更正)", "CORRECTS"),
+                      (r"(消融|推翻|退役)", "SUPERSEDES"),
+                      (r"(归并到|归并为)", "MERGES_INTO"))):
+        for m in re.finditer(pat + r"\s*[^\n，。；;！？,]{0,12}" + re.escape(other), s):
+            before = s[max(0, m.start() - 4):m.start()]
+            if re.search(r"(?:而非|并非|不是|未|非|不)$|(?:而非|并非|不是)", before):
+                continue
+            after = s[m.end():m.end() + 8]
+            if re.match(r"^\s*(的)?(同族|参见|参照|沿用|援引|继承|类比|原则)", after):
+                continue
+            return typ
     return "REFERENCES"
 
 
@@ -798,11 +812,23 @@ def _selftest():
         ("- **C-195（R226）**：修正 R225 C-194 中「外部理论只作交叉验证」", "C-194", "CORRECTS"),
         ("**C-246（R278）**：②诚实缺口（C-195 明写\"修正 C-194\"）", "C-194", "REFERENCES"),
         ("**C-272（R306）**：`growth:C-195->growth:C-194 type=CORRECTS`；明写「修正 R225 C-194」", "C-194", "REFERENCES"),
+        ("**D-257（R425）**：更正通道唯一——追加更正记录而非改写（N-98 同族原则）。", "N-98", "REFERENCES"),
     ]
     for _i, (_line, _other, _want) in enumerate(_cases, 11):
         _got = _relation_type(_line, "C-self", _other)
         rep(_got == _want, "S%d 引文内修正不冒充自述修正" % _i,
             "%s → %s（期望 %s）" % (_line[:26], _got, _want))
+    # S11f/S11g（R475 语义边射程修正）：跨句读点与否定语境不得冒充本条自述修正。
+    # 实测锚 D-259→M-282：『…证为引用语境而非自述修正，M-282 已在产生层…』——「修正」
+    # 属前句且被「而非」否定，旧 12 字符窗跨逗号命中，误升 CORRECTS。
+    rep(_relation_type(
+        "**D-259（R452）**：②RV-T1 `D-257->N-98 type=CORRECTS` 经原文证为引用语境而非自述修正，M-282 已在产生层 `_relation_type` 排除。",
+        "D-259", "M-282") == "REFERENCES",
+        "S11f 跨句读点的修正关键词不冒充本条自述修正（D-259→M-282）")
+    rep(_relation_type(
+        "**C-999（R999）**：并非修正 C-194 的分类，仅引用其分类。",
+        "C-999", "C-194") == "REFERENCES",
+        "S11g 否定式『并非修正』不冒充自述修正（双向自证负例）")
     # S14–S17（R336 链接层/矛盾消融层）：新边型确实落盘且与权威源同源；负例判别力。
     _bg = build()
     _et = {}

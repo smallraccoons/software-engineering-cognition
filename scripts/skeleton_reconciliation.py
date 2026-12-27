@@ -22,8 +22,12 @@
       是否实存、不空心且被 120 生长拓扑 SOP 引用（120 §三声明其为 active 对照锚）。
       锚缺失/空心/孤悬＝声明-消费脱节＝ERROR；源不可读＝不可判＝WARN。
       ——这是面 A 死骨架律在「文档锚」上的同构泛化：声明 active 而不被核验＝仍是死文档。
+  面 D SOP-ANCHOR（真验证链 SOP 锚存活·R468）：审 references/122 五段验证链 SOP
+      是否实存、不空心且被 growth-ledger reflow_to 引用（防声明回流实死文档）。
+      锚缺失/空心/孤悬＝声明-消费脱节＝ERROR；源不可读＝不可判＝WARN。
+      ——这是面 C 对照锚律在「SOP 锚」上的同构推广：声明回流而不被核验＝仍是死文档。
 
-三面具同一骨架：**声明(derived) → 真对账(非自填) → 判别力回测(selftest)**。
+四面具同一骨架：**声明(derived) → 真对账(非自填) → 判别力回测(selftest)**。
 被 cognition_gate.check_skeleton_reconciliation 消费（与 check_cognitive_preflight 同构）。
 
 ## 诚实边界（不造假达标）
@@ -35,6 +39,8 @@
   · 面 B 声明初始为空＝「尚无框架对账声明」的正常态，报 WARN 不判红；协议骨架须完整。
   · 面 C 只保锚存活（实存＋被引用＋不空心），不裁层模型内容优劣；「新层模型须附投影映射」
     的机制化需层模型注册表（前置未备，登记为欠账·见 120 §八），本机制不冒充已机制化。
+  · 面 D 只保 SOP 锚存活（实存＋不空心＋被台账 reflow_to 引用），不裁 SOP 内容优劣；
+    「五段自检须过才能登记承重认知」的机制化属登记流程改造（另轮·不冒充已机制化）。
 
 ## 改动锚定工作流（面 B 与改动流程的接合）
 
@@ -327,9 +333,84 @@ def check_layer_model_anchor(root):
     return errors, warnings, rows
 
 
+# ---- 面 D：真验证链 SOP 锚存活（R468）------------------------------------------
+SOP_ANCHOR_PREFIX = "122"  # references/122-R467-真验证链闭环SOP.md（真验证链 SOP 锚）
+SOP_ANCHOR_KEYWORD = "五段"  # 不空心判别：五段真验证链（假设→应用→观察→验证→反馈）是锚的核心职能
+LEDGER_CANDIDATES = (os.path.join("archive", "governance", "growth-ledger.md"),
+                     os.path.join("archive", "growth-ledger.md"))
+
+
+def check_sop_anchor(root):
+    """返回 (errors, warnings, rows)。面 D（R468）：真验证链 SOP 锚须存活——防「声明回流实死文档」。
+
+    第一性：台账 C-371/C-372 的 reflow_to 声明 references/122 为真验证链 SOP 落点
+    （SOP §六自声明消费载体），但若无机制核验其实存/不空心/被引用，声明-消费脱节
+    会静默复发（与面 C 死锚同族·骨架对账律：不被对账环消费的声明＝死声明）。
+    三态分离（承 R449/R451 纪律）：锚缺失/空心/孤悬＝声明违规＝ERROR；源不可读＝不可判＝WARN。
+    本检只保锚存活与声明-消费链通，不裁 SOP 内容语义优劣（同面 C 边界）。
+    """
+    errors, warnings, rows = [], [], []
+    ref_dir = os.path.join(root, "references")
+    try:
+        names = os.listdir(ref_dir)
+    except OSError as e:
+        warnings.append("SOP锚不可判：references/ 目录不可读（%s）——测量失败≠声明违规" % str(e)[:60])
+        rows.append({"item": "SR-SOP-A", "level": "体检位", "doc": "不可判",
+                     "guard": "WARN（源不可读＝不可判，非违规）", "note": "references/ 目录不可读"})
+        return errors, warnings, rows
+    anchor = next((n for n in names if n.startswith(SOP_ANCHOR_PREFIX + "-")
+                   and n.endswith(".md")), None)
+    # 1) 锚文件实存（声明回流落点而不存在＝死锚＝声明违规）
+    if anchor is None:
+        errors.append("死SOP锚：台账 reflow_to 声明 %s-R* 为真验证链 SOP 落点，但文件不存在（声明-消费脱节）" % SOP_ANCHOR_PREFIX)
+    else:
+        # 2) 锚不空心（内容不可读＝不可判已 WARN；内容无「五段」＝验证链职能被掏空）
+        try:
+            txt = Path(os.path.join(ref_dir, anchor)).read_text(encoding="utf-8", errors="ignore")
+        except OSError as e:
+            warnings.append("SOP锚不可判：%s 不可读（%s）" % (anchor, str(e)[:60]))
+            txt = ""
+        if txt and SOP_ANCHOR_KEYWORD not in txt:
+            errors.append("空心SOP锚：%s 内容无「五段」（五段验证链被掏空＝SOP 职能丧失）" % anchor)
+    # 3) 声明面（growth-ledger 的 reflow_to）须指向锚（孤悬锚＝声明面断链＝死锚同族）
+    ledger_txt, ledger_p = None, None
+    for rel in LEDGER_CANDIDATES:
+        cand = os.path.join(root, rel)
+        if os.path.exists(cand):
+            ledger_p = cand
+            break
+    if ledger_p is None:
+        warnings.append("SOP锚不可判：growth-ledger 缺失/不可读——声明面不可判（非违规）")
+    else:
+        try:
+            ledger_txt = Path(ledger_p).read_text(encoding="utf-8", errors="ignore")
+        except OSError as e:
+            warnings.append("SOP锚不可判：%s 不可读（%s）" % (ledger_p, str(e)[:60]))
+    if ledger_txt is not None and (SOP_ANCHOR_PREFIX + "-R") not in ledger_txt:
+        # R475 非实例修复：包内 bootstrap 生成的台账骨架只含格式/五类定义/空表头，零记录
+        # （零 [CNMDR]-数字 条目）——「能力不带历史」（bootstrap.py:50 刻意不伪造记录）。
+        # 空骨架无声明面可言，SOP 锚引用缺席是预期观察态而非声明-消费脱节；判其「孤悬」会让
+        # 包安装必红（PKA K1 恒红，同 bootstrap.py:57「新装必全红→用户学会忽略门禁」之病）。
+        # 故仅当台账真有记录条目（声明面已生长）却缺 122-R 引用才判「孤悬」；空骨架降为观察项。
+        _ledger_has_records = bool(re.search(r"[CNMDR]-\d", ledger_txt))
+        if _ledger_has_records:
+            errors.append("孤悬SOP锚：growth-ledger 无 reflow_to 引用 %s-R*（声明面断链＝锚死）" % SOP_ANCHOR_PREFIX)
+        else:
+            warnings.append("SOP锚观察项：台账为空骨架（仅格式无记录/能力不带历史），SOP 锚引用尚未生长（非声明违规）")
+    rows.append({
+        "item": "SR-SOP-A", "level": "体检位",
+        "doc": "通过" if not errors else "未通过",
+        "guard": "ERROR（死锚/空心锚/孤悬锚＝声明-消费脱节）；WARN（源不可读＝不可判，非违规）",
+        "note": "SOP锚 %s / 声明面 %s / %d 违规" % (anchor or "缺失",
+                                          "growth-ledger" if ledger_txt is not None else "缺失",
+                                          len(errors)),
+    })
+    return errors, warnings, rows
+
+
 # ---- 体检位（被 gate 消费）---------------------------------------------------
 def check(root=None):
-    """体检位：死骨架检测＋框架对账声明对账＋层模型对照锚存活。返回 (errors, warnings, rows)。"""
+    """体检位：死骨架检测＋框架对账声明对账＋层模型对照锚存活＋SOP锚存活。返回 (errors, warnings, rows)。"""
     root = root or DEFAULT_ROOT
     errors, warnings, rows = [], [], []
     e, w, r = check_pattern_consume(root)
@@ -337,6 +418,8 @@ def check(root=None):
     e, w, r = check_frame_anchor(root)
     errors.extend(e); warnings.extend(w); rows.extend(r)
     e, w, r = check_layer_model_anchor(root)
+    errors.extend(e); warnings.extend(w); rows.extend(r)
+    e, w, r = check_sop_anchor(root)
     errors.extend(e); warnings.extend(w); rows.extend(r)
     return errors, warnings, rows
 
@@ -525,6 +608,54 @@ def selftest():
         e, w, r = check_layer_model_anchor(td)
         passed = not e
         results.append(("正例3 对照锚存活通过", passed)); ok_all = ok_all and passed
+
+    # 负例10（R468 面D 判别）：死 SOP 锚（台账 reflow_to 声明 122 但文件不存在）→ 须抓
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "archive", "governance"), exist_ok=True)
+        os.makedirs(os.path.join(td, "references"), exist_ok=True)
+        Path(os.path.join(td, "archive", "governance", "growth-ledger.md")).write_text(
+            "**C-371（R467）**：正文\n- reflow_to: references/122-R467-真验证链闭环SOP.md\n",
+            encoding="utf-8")
+        e, w, r = check_sop_anchor(td)
+        caught = any("死SOP锚" in x for x in e)
+        results.append(("负例10 死SOP锚", caught)); ok_all = ok_all and caught
+
+    # 负例11（R468 面D 判别）：孤悬锚（122 实存但台账 reflow_to 未引用）→ 须抓
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "archive", "governance"), exist_ok=True)
+        os.makedirs(os.path.join(td, "references"), exist_ok=True)
+        Path(os.path.join(td, "references", "122-R467-test.md")).write_text(
+            "# 122\n五段真验证链正文", encoding="utf-8")
+        Path(os.path.join(td, "archive", "governance", "growth-ledger.md")).write_text(
+            "**C-370（R466）**：正文（无 reflow_to）\n", encoding="utf-8")
+        e, w, r = check_sop_anchor(td)
+        caught = any("孤悬SOP锚" in x for x in e)
+        results.append(("负例11 孤悬SOP锚", caught)); ok_all = ok_all and caught
+
+    # 负例12（R468 面D 判别）：空心锚（122 实存但内容无「五段」）→ 须抓
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "archive", "governance"), exist_ok=True)
+        os.makedirs(os.path.join(td, "references"), exist_ok=True)
+        Path(os.path.join(td, "references", "122-R467-test.md")).write_text(
+            "# 122\n目录页（正文被掏空）", encoding="utf-8")
+        Path(os.path.join(td, "archive", "governance", "growth-ledger.md")).write_text(
+            "**C-371（R467）**：正文\n- reflow_to: references/122-R467-test.md\n", encoding="utf-8")
+        e, w, r = check_sop_anchor(td)
+        caught = any("空心SOP锚" in x for x in e)
+        results.append(("负例12 空心SOP锚", caught)); ok_all = ok_all and caught
+
+    # 正例4（R468 面D）：锚存活（122 实存含五段＋台账 reflow_to 引用）→ 须通过
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "archive", "governance"), exist_ok=True)
+        os.makedirs(os.path.join(td, "references"), exist_ok=True)
+        Path(os.path.join(td, "references", "122-R467-test.md")).write_text(
+            "# 122\n五段真验证链闭环SOP正文", encoding="utf-8")
+        Path(os.path.join(td, "archive", "governance", "growth-ledger.md")).write_text(
+            "**C-371（R467）**：正文\n- reflow_to: references/122-R467-真验证链闭环SOP.md\n",
+            encoding="utf-8")
+        e, w, r = check_sop_anchor(td)
+        passed = not e
+        results.append(("正例4 SOP锚存活通过", passed)); ok_all = ok_all and passed
 
     rows = [{"item": "SR-selftest", "level": "回测", "doc": "PASS" if ok_all else "FAIL",
              "note": "；".join("%s=%s" % (n, "抓住" if c else "未抓住") for n, c in results)}]

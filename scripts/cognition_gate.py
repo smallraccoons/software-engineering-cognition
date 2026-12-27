@@ -3961,7 +3961,7 @@ def check_round_alignment(root):
         sys.path.remove(str(Path(__file__).resolve().parent))
     except Exception as _e:  # noqa: BLE001
         errors.append("轮次对账体检位不可执行：%s" % str(_e)[:100])
-        rows.append({"item": "RA", "level": "体检位", "doc": "未通过",
+        rows.append({"item": "RND", "level": "体检位", "doc": "未通过",
                      "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
         return errors, warnings, rows
     errors.extend(e)
@@ -3983,7 +3983,8 @@ def check_carrier_kernel(root):
     判别力退化（selftest 负例未抓出）判 ERROR，不得静默通过。本检位不审载体内容质量、
     不裁定载体退场，只保证护照描述符完备、对象源可解析、可被他人消费。
     """
-    errors, warnings, rows = [], [], []
+    # R46 四元组：矩阵只收 5 字段体检位行，每载体对象源解析明细走 evidence 出口。
+    errors, warnings, rows, evidence = [], [], [], []
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import carrier_kernel as _ck
@@ -3994,13 +3995,21 @@ def check_carrier_kernel(root):
         errors.append("载体内核体检位不可执行：%s" % str(_e)[:100])
         rows.append({"item": "CK", "level": "体检位", "doc": "未通过",
                      "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
-        return errors, warnings, rows
+        return errors, warnings, rows, evidence
     errors.extend(e)
     warnings.extend(w)
-    rows.extend(r)
+    # R447 集成时直接 rows.extend(r) 把 8 行异 schema 明细混入覆盖矩阵，
+    # 触发 _matrix_schema_errors 硬判红（缺陷量＝矩阵/证据两出口混用，非载体本身）。
+    evidence.extend(r)
+    _summary = next((str(x.get("detail", "")) for x in r
+                     if isinstance(x, dict) and x.get("carrier") == "__summary__"), "")
     if not ok_s:
         errors.append("载体内核自证未通过（判别力退化：注入坏样本未被抓出）")
-    return errors, warnings, rows
+    rows.append({"item": "CK", "level": "体检位",
+                 "doc": "未通过" if not ok_s else ("通过" if not (e or w) else "有缺口"),
+                 "guard": "ERROR（不可执行/自证退化）；WARN（描述符缺字段/对象源不可解析/字段非法）",
+                 "note": _summary or ("%d 条明细走 evidence 出口" % len(r))})
+    return errors, warnings, rows, evidence
 
 
 def check_active_cognition_loop(root):
@@ -6898,6 +6907,46 @@ def _refresh_state_round(root):
         _swallow_trace("_refresh_state_round", 5638, _exc)
 
 
+def check_loop_disposition(root):
+    """LC「假设→应用」处置位（R475）：把反馈通道从「建议」焊成「门禁强制」。
+
+    缺陷实证（R475）：117 条带可证伪假设的陈旧认知搁置 75-150+ 轮无应用——机制存在
+    （loop_closure 能算 untested_pool），但触发靠「想起来去跑 --disposition」，于是
+    永远不跑。触发可靠性是闭环命门：本判据把处置核查绑进本来就必须过的门禁裁定面，
+    陈旧有假设未应用且无处置 → EXIT=1，不处置过不了门。
+
+    真值源唯一：与 loop_closure --disposition 同吃 archive/.loop-untested-disposition.json，
+    同阈值 stale_before=450，不另立第二真相。三态纪律沿用：apply 可逆默认 / waive 挂账 /
+    retire 外向不可逆只登记不代删。
+    """
+    try:
+        lc = _mod("loop_closure")
+        rep = lc.evaluate(root)
+        disp_rel = Path(root) / "archive" / ".loop-untested-disposition.json"
+        ud = lc.untested_disposition(rep, disp_rel=disp_rel)
+    except Exception as exc:
+        return (["LC 异常：%s" % exc], [], [])
+
+    stale = ud.get("stale_untested", 0)
+    unhandled = ud.get("unhandled") or []
+    disposed = len(ud.get("dispositions") or {})
+
+    if unhandled:
+        errors = ["LC 处置位：陈旧有假设未应用 %d 条，其中 %d 条无处置（例 %s）——「假设→应用」反馈通道开环，须对每条给 apply/waive/retire 处置（登记 archive/.loop-untested-disposition.json）后方能过门"
+                  % (stale, len(unhandled), "、".join(unhandled[:6]))]
+        doc = "未通过"
+    else:
+        errors = []
+        doc = "通过"
+
+    rows = [{"item": "LC", "level": "硬门禁",
+             "doc": doc,
+             "guard": "陈旧有假设未应用且无处置 → EXIT=1",
+             "note": "陈旧有假设未应用 %d / 已处置 %d / 无处置 %d（阈值 round<%d）"
+                     % (stale, disposed, len(unhandled), ud.get("stale_threshold", 450))}]
+    return (errors, rows, [])
+
+
 def main():
     global _T0
     _T0 = _time.perf_counter()
@@ -7146,6 +7195,13 @@ def main():
             _e, _rows, _w = check_origin(root)
         except Exception as _exc:            # 判据自身异常不得静默通过
             _e, _rows, _w = (["OI 异常：%s" % _exc], [], [])
+        errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
+        # R475 触发可靠性：「假设→应用」反馈通道的硬触发——把 loop_closure --disposition
+        # 从「建议」焊进本来就必须过的门禁裁定面。陈旧有假设未应用且无处置 → EXIT=1。
+        try:
+            _e, _rows, _w = check_loop_disposition(root)
+        except Exception as _exc:            # 判据自身异常不得静默通过
+            _e, _rows, _w = (["LC 异常：%s" % _exc], [], [])
         errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
         # R160 分发边：知识态派生件的源/目标两侧对账（此前 verify 只测一侧）。
         try:
@@ -7631,10 +7687,11 @@ def main():
     errors.extend(_ra_err)
     warnings.extend(_ra_warn)
     rows.extend(_ra_rows)
-    _ck_err, _ck_warn, _ck_rows = check_carrier_kernel(root)
+    _ck_err, _ck_warn, _ck_rows, _ck_evi = check_carrier_kernel(root)
     errors.extend(_ck_err)
     warnings.extend(_ck_warn)
     rows.extend(_ck_rows)
+    evidence.extend(_ck_evi)
     _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root)
     errors.extend(_acl_err)
     warnings.extend(_acl_warn)
