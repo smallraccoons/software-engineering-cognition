@@ -1,13 +1,15 @@
 {
- "key": "e96a3cc861e1bf71",
- "errors": [],
+ "key": "152929fff1245195",
+ "errors": [
+  "PKA K1 初始化后仍有缺口：rc=1 err=3（首条：SS 作用域错配：scripts/growth_operators.py:307 用 root 拼引擎资产 'scripts'——引擎资产不在目标项目里，发布后在陌生项目必崩（实测 UnboundLocalError: skill）。须改 ENG / paths.eng('scripts')）"
+ ],
  "rows": [
   {
    "item": "PKA",
    "level": "体检位",
-   "doc": "通过",
+   "doc": "未通过",
    "guard": "包内含状态 / 首接不干净 / 知识丢条 / 冷存断链 / 超期不转红 → EXIT=1",
-   "note": "包 519 文件·2215175 B｜首接 rc=2 err=0｜初始化后 rc=1 err=6｜投影 774/774｜冷存 200/200｜超期30天 rc=1 err=38"
+   "note": "包 593 文件·2611527 B｜首接 rc=2 err=0｜初始化后 rc=1 err=10｜投影 809/809｜冷存 236/236｜超期30天 rc=1 err=42"
   }
  ],
  "warns": []

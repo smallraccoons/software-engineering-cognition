@@ -680,7 +680,20 @@
    "kinds": []
   }
  ],
- "decision_gaps": [],
+ "decision_gaps": [
+  {
+   "id": "CROSSCUT-a602eb13",
+   "exempt": true
+  },
+  {
+   "id": "ABL-R1-MM-16",
+   "exempt": false
+  },
+  {
+   "id": "CONSUME-N-371",
+   "exempt": false
+  }
+ ],
  "gap_counts": {
   "SAY_ONLY": 0,
   "DO_ONLY": 0,
@@ -688,5 +701,5 @@
   "ANCHOR_WEAK": 0
  },
  "n_units": 38,
- "src_hash": "5961c3e2c45e5370"
+ "src_hash": "1e3057802604fa19"
 }

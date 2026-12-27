@@ -396,12 +396,16 @@
   }
  ],
  "attention": {
-  "n_gaps": 7,
+  "n_gaps": 37,
   "by_mode": {
-   "炼": 7
+   "守": 15,
+   "炼": 19,
+   "探": 3
   },
   "by_bucket": {
-   "support": 7
+   "maintenance": 15,
+   "support": 19,
+   "explore": 3
   },
   "wip": {
    "limits": {
@@ -427,67 +431,76 @@
   },
   "queue": [
    {
-    "mode": "炼",
-    "bucket": "support",
+    "mode": "守",
+    "bucket": "maintenance",
     "priority": "p0",
-    "owner": "user",
-    "due": "2027-03-31",
-    "title": "方向契约到复看轮 R409：对照结果/假设决定续/改/停/退役",
-    "recommendation": "复盘结果与预测，续用/改主攻/换方向；不允许默认无限延期"
-   },
-   {
-    "mode": "炼",
-    "bucket": "support",
-    "priority": "p1",
     "owner": "assistant",
     "due": "2027-03-31",
-    "title": "R418 无任何补正回流 R 条（四步闭环真缺步）",
-    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
+    "title": "白名单动作待执行或产物陈旧：absorption_audit_refresh",
+    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
    },
    {
-    "mode": "炼",
-    "bucket": "support",
-    "priority": "p1",
+    "mode": "守",
+    "bucket": "maintenance",
+    "priority": "p0",
     "owner": "assistant",
     "due": "2027-03-31",
-    "title": "R419 无任何补正回流 R 条（四步闭环真缺步）",
-    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
+    "title": "白名单动作待执行或产物陈旧：acl_refresh",
+    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
    },
    {
-    "mode": "炼",
-    "bucket": "support",
-    "priority": "p1",
+    "mode": "守",
+    "bucket": "maintenance",
+    "priority": "p0",
     "owner": "assistant",
     "due": "2027-03-31",
-    "title": "R420 无任何补正回流 R 条（四步闭环真缺步）",
-    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
+    "title": "白名单动作待执行或产物陈旧：ast_op_sem_refresh",
+    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
    },
    {
-    "mode": "炼",
-    "bucket": "support",
-    "priority": "p1",
+    "mode": "守",
+    "bucket": "maintenance",
+    "priority": "p0",
     "owner": "assistant",
     "due": "2027-03-31",
-    "title": "R424 无任何补正回流 R 条（四步闭环真缺步）",
-    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
+    "title": "白名单动作待执行或产物陈旧：carrier_lifecycle_refresh",
+    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
    },
    {
-    "mode": "炼",
-    "bucket": "support",
-    "priority": "p1",
+    "mode": "守",
+    "bucket": "maintenance",
+    "priority": "p0",
     "owner": "assistant",
     "due": "2027-03-31",
-    "title": "R425 无任何补正回流 R 条（四步闭环真缺步）",
-    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据"
+    "title": "白名单动作待执行或产物陈旧：cognition_ablation_refresh",
+    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
    },
    {
-    "mode": "炼",
-    "bucket": "support",
-    "priority": "p1",
+    "mode": "守",
+    "bucket": "maintenance",
+    "priority": "p0",
     "owner": "assistant",
     "due": "2027-03-31",
-    "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +38",
-    "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单"
+    "title": "白名单动作待执行或产物陈旧：cognition_graph_refresh",
+    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
+   },
+   {
+    "mode": "守",
+    "bucket": "maintenance",
+    "priority": "p0",
+    "owner": "assistant",
+    "due": "2027-03-31",
+    "title": "白名单动作待执行或产物陈旧：cognitive_bootstrap_refresh",
+    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
+   },
+   {
+    "mode": "守",
+    "bucket": "maintenance",
+    "priority": "p0",
+    "owner": "assistant",
+    "due": "2027-03-31",
+    "title": "白名单动作待执行或产物陈旧：control_loop_lens_refresh",
+    "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希"
    }
   ],
   "actual": {
@@ -572,8 +585,8 @@
   "note": "Brier=(p-y)^2，0完美/1最坏；n<5只报原始分与样本数，不排等级、不当能力结论"
  },
  "maintenance_signals": {
-  "turn_rate": 0.25,
-  "reuse_gain": 0.825,
+  "turn_rate": 0.0,
+  "reuse_gain": 0.794,
   "n_born_win": 0,
   "n_slip": 19
  },
@@ -666,7 +679,7 @@
  "telemetry_hash": "ced810b31c3ba54b",
  "schema": 1,
  "role": "derived",
- "generated_at": "2026-12-23T07:35:21+00:00",
- "src_hash": "fbfbe4dba8d202a6",
+ "generated_at": "2026-12-27T04:19:58+00:00",
+ "src_hash": "54ada078f96a6c01",
  "note": "总情简报是方向/案卷/成长队列的只读投影，不是新真相源；不用于替代证据或确定性门禁。"
 }

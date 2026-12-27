@@ -15,11 +15,55 @@
 //   L3 单项下钻：列表项行内展开字段 kv（不弹窗、不跳转）；形态漂移回落 renderData。
 //   量纲修正：数据时间本地时区化＋相对时间；verdict_at 相对化＋缓存命中标注；
 //   截断一律显式「…／Top-N」声明，字符预算不冒充数据完整。
+// 工作台重构（本次）：恒定框架＋stale-while-revalidate——框架恒在（侧栏/头部/指标条），
+//   主区只换内容体；刷新不清屏（reloading 在途位保旧数据；staleError＝刷新失败留旧数据＋横幅）；
+//   首载骨架屏（shimmer）替代单行文字；新增三视图：认知网络/固化结构/能力·工具。
+// R488 设计收敛：9 视图→6 视图（闭环/方向/实践/认知/治理/能力）；锚点＝archive/工作台前端设计收敛_v1.md。
+// R489 神经深挖·形式承直觉：内容形式天然携带其量纲激起的交互（图→点节点查看、指标→拆解来源）；
+//   神经须闭环（drill-in 可 drill-out），源数据缺则诚实不显。HubNodeItem＝关系巡迹神经第一实例。
 window.__ModuleLoader__.load({
   id: '@coco_water/dsh-plugin',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
+    // R491e 长列表分页＋检索：条目超 pageSize 默认收首页，顶部检索框（大小写不敏感
+    // 子串·整条 JSON 匹配）＋底部展开/收起。须以 h(LongList, …) 组件引用：含 hooks，
+    // 需独立挂载态，不得直接函数调用（否则 hooks 挂到父组件）。
+    function LongList(props) {
+      const items = Array.isArray(props.items) ? props.items : [];
+      const pageSize = props.pageSize || 8;
+      const [open, setOpen] = React.useState(false);
+      const [q, setQ] = React.useState('');
+      const needle = String(q || '').trim().toLowerCase();
+      const searching = needle !== '';
+      let list = items;
+      if (searching) {
+        list = items.filter(function (it) {
+          try { return JSON.stringify(it).toLowerCase().indexOf(needle) >= 0; }
+          catch (e) { return String(it).toLowerCase().indexOf(needle) >= 0; }
+        });
+      }
+      const shown = (searching || open) ? list : list.slice(0, pageSize);
+      const footStyle = { display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 };
+      const metaStyle = { fontSize: 11, color: 'var(--dsw-alias-label-tertiary, gray)' };
+      return h('div', null,
+        items.length > pageSize ? h('input', {
+          value: q, placeholder: props.searchPh || 'search…',
+          onChange: function (e) { setQ(e.target.value); },
+          'aria-label': props.searchPh || 'search',
+          style: { width: '100%', boxSizing: 'border-box', margin: '2px 0 6px', padding: '3px 8px', fontSize: 11.5, borderRadius: 6, border: '1px solid var(--dsw-alias-border-primary, rgba(128,128,128,0.35))', background: 'transparent', color: 'inherit', outline: 'none' },
+        }) : null,
+        props.renderList(shown),
+        items.length > pageSize ? h('div', { key: 'ft', style: footStyle },
+          h('button', {
+            onClick: function () { setOpen(!open); },
+            style: { fontSize: 11, cursor: 'pointer', border: 'none', background: 'transparent', color: 'var(--dsw-alias-accent, #0a84ff)', padding: 0 },
+          }, open ? (props.collapseTxt || 'collapse') : ((props.expandTxt || 'expand all') + ' (' + items.length + ')')),
+          h('span', { key: 'mt', style: metaStyle }, searching
+            ? ((props.hitTxt || 'hit') + ' ' + list.length + '/' + items.length)
+            : ((props.showingTxt || 'showing') + ' ' + shown.length + '/' + items.length))
+        ) : null);
+    }
 
     const I18N = {
       zh: {
@@ -35,6 +79,13 @@ window.__ModuleLoader__.load({
         brief: '当下 · 总情（含目标）',
         pending: '待办 · 待裁决',
         tasks: '任务 · 实践闭环',
+        consumption: '消费 · 真实落地',
+        candidates: '复用候选 · 消费契机',
+        candCurrentRound: '当前轮次',
+        candAccumulate: '累积·待消费',
+        candGeneralize: '泛化·待提炼',
+        candDormant: '休眠存量',
+        candRounds: '轮',
         criteria: '判据 · 清单',
         jr: '联审 · 最近',
         harvest: '认知队列',
@@ -119,7 +170,7 @@ window.__ModuleLoader__.load({
         viewDirection: '方向',
         viewTaglineSpiral: '问渠——真闭环七站生长认知，靠回流闭合；果实挂于四层投影骨架。',
         viewTaglinePractice: '螺旋源头——真实任务流入处；验收即认知回流的入口。',
-        viewTaglineCognition: '螺旋实质——学到什么：洞见、教训、五类账与收割队列。',
+        viewTaglineCognition: '认知网络与实质——拓扑结构＋学到什么：洞见、教训、五类账与收割队列。',
         viewTaglineGovernance: '螺旋压舱石——内环是否健全：门禁、判据、欠账、联审。',
         viewTaglineDirection: '螺旋方向盘——外环舵：主攻、主约束、待裁定、预测。',
         spiralValueRing: '价值环 · 源头活水',
@@ -160,7 +211,12 @@ window.__ModuleLoader__.load({
         unitsSlots: '槽',
         unitsNodes: '节点',
         unitsEdges: '边',
-        ironNote: '别把邻接边当承重——数字是线索，不是承重证明。',
+
+        listSearchPh: '检索…',
+        listExpand: '展开全部',
+        listCollapse: '收起',
+        listShowing: '显示',
+        listHit: '命中',
         reconLanded: '落地率',
         reconBearing: '承重族',
         reconConnect: '连通',
@@ -196,6 +252,11 @@ window.__ModuleLoader__.load({
         netComponents: '连通分量',
         netIsolated: '孤立节点',
         netKeyNodesLabel: '关键节点 · 枢纽',
+        netAssocDeg: '关联',
+        netAssocNone: '无邻接条目 · 孤立 hub 或端点未供 assoc',
+        netAssocMorePre: '…及其余 ',
+        netAssocMorePost: ' 条关联未显（端点截断 · 源可复算）',
+        netJumpTo: '横跳至 ',
         skelTitle: '骨架深层 · 层次与承重',
         skelLayersLabel: '四层骨架',
         skelCellsLabel: '顶格 · 判据角色',
@@ -280,12 +341,14 @@ window.__ModuleLoader__.load({
         cardGuideBrief: '当下主攻与主约束；开工或换向前先看',
         cardGuidePending: '待你裁决的事项与期限；被打断或收口时看',
         cardGuideTasks: '实践任务的闭环进度；验收或复盘时看',
+        cardGuideConsumption: '真实消费的登记状态（已捕获条数＋最近几笔＋按认知分布）；消费是认知落地的证据，不是认知文本',
+        cardGuideCandidates: '复用候选三档显影（累积/泛化/休眠）——该消费什么的直接答案；消费是认知落地的正门，入队≠消费',
         cardGuideCriteria: '已登记判据清单；定规则、查射程时看',
         cardGuideJr: '最近联审的决策差异与收敛；复盘时看',
         cardGuideHarvest: '认知队列待落位情况；收获之后看',
         guideOtherEyebrow: '其他（未分组）',
         viewLoops: '闭环总览',
-        viewTaglineLoops: '问渠——骨架为底，十三环生长其上；上栏者已上面板可下钻，未上栏者载体存于仓库。',
+        viewTaglineLoops: '问渠——骨架为底，十三环靠回流闭合成真闭环；上栏者已上面板可下钻，未上栏者载体存于仓库。',
         loopsSkeletonTitle: '骨架 · 恒久抽象阶梯',
         loopsDashTitle: '闭环仪表盘 · 十三环',
         loopsLayersTitle: '层级速览 · 六套',
@@ -312,6 +375,45 @@ window.__ModuleLoader__.load({
         loopsLayObs: '观察层次 · INSTANCE / MECHANISM / FAMILY / MOTHER_RULE',
         loopsLayLifecycle: '生命周期六态 · candidate→evaluation→formal→retired',
         loopsLayFruits: '果实五态 · baseline / landed / open / retired / waived',
+        // —— 工作台重构：刷新态文案（stale-while-revalidate）＋三新视图＋cognition_map 工具导览＋视图静态文案。
+        // zh/en 对称，键序与 en 一致；列表型文案以 \n 分行，渲染时 split（可见文本全走 I18N）。
+        staleWarn: '数据刷新失败，当前显示上次数据',
+        cachedWarn: '实时数据未就绪，显示最近一次完整快照',
+        reloading: '刷新中',
+        viewNetwork: '认知网络',
+        viewTaglineNetwork: '认知如何被提取与生长为网络：四层骨干投影＋节点边＋承重流向＋落地率。',
+        viewStructure: '固化结构',
+        viewTaglineStructure: '沉淀下来的有效认知结构：机制族·判据格阵·五类账·承重族与 SOP 范式。',
+        viewCapabilities: '能力·工具',
+        viewTaglineCapabilities: '插件能做什么、固化了什么：对话工具面＋记忆机制＋更新机制＋沉淀结构。',
+        guideIntroCogMap: '认知地图一屏：骨干四层＋五类账＋果实网络＋落地率',
+        guideUseCogMap: '「认知地图」「骨架与果实」',
+        netOverviewTitle: '网络总览 · 节点与边',
+        netFlowTitle: '提取 → 落地流 · 策展流程',
+        netFlowPractice: '实践',
+        netFlowDPractice: '真实任务流入，登记＋验收',
+        netFlowHarvest: '收割',
+        netFlowDHarvest: '队列暂存，外源待裁定',
+        netFlowAbsorb: '吸收',
+        netFlowDAbsorb: '晋升并入主队列',
+        netFlowGeneralize: ' generalize',
+        netFlowDGeneralize: '提炼洞见/教训，挂抽象格',
+        netFlowSop: 'SOP 化',
+        netFlowDSop: '框架·模式·范式固化为 SOP',
+        netFlowReflow: '回流',
+        netFlowDReflow: '回流产生层，闭合回路',
+        structBearingTitle: '承重族 · 成员×边度双前四分位',
+        structLatticeTitle: '格阵与格位 · 判据层',
+        structSopTitle: 'SOP 范式 · 已固化载体',
+        structSopList: '成长拓扑 SOP 化 · references/120\n复发史固化 · references/65 复发错误分析 SOP\n框架·模式·范式 SOP 化 · references/115–117',
+        capToolsTitle: '对话工具目录',
+        capMemoryTitle: '记忆机制 · 自有基础设施',
+        capMemoryList: 'references 判据库——判据登记与射程\ngrowth-ledger 台账——实践记录与认知回流\nabstraction_lattice 抽象格——层级抽象与观察层次\ncognition_topology 拓扑——治理拓扑与判据角色\nharvest-queue 采集队列——外源收获暂存与晋升',
+        capMemoryNote: '插件自有记忆基础设施自足——不依赖外部记忆服务。',
+        capUpdateTitle: '更新机制',
+        capUpdateList: 'execute-all——34 刷新器按拓扑级联（ACTION_SPECS 单一真相源）\nrescan——级联自动重扫，迭代至派生层对齐\nselftest——自检判据本身还抓不抓得住缺陷\n热载——disable→enable 免重启注入',
+        capChannelTitle: '数据通道',
+        capChannelList: '端点 /plugins/sec-cognition/status——与 agent 工具共用 McpBridge\n每段独立 try/catch——单段失败不塌整板\nroot 解析——状态根未定时如实呈现，不假装有数据',
       },
       en: {
         label: 'Cognition',
@@ -326,6 +428,13 @@ window.__ModuleLoader__.load({
         brief: 'Now · brief (incl. goals)',
         pending: 'Todo · pending rulings',
         tasks: 'Tasks · practice loop',
+        consumption: 'Consumption · real grounding',
+        candidates: 'Reuse Candidates · Opportunities',
+        candCurrentRound: 'Current round',
+        candAccumulate: 'Accumulate · to consume',
+        candGeneralize: 'Generalize · to distill',
+        candDormant: 'Dormant stock',
+        candRounds: ' rounds',
         criteria: 'Criteria · list',
         jr: 'JR · latest',
         harvest: 'Harvest queue',
@@ -410,7 +519,7 @@ window.__ModuleLoader__.load({
         viewDirection: 'Direction',
         viewTaglineSpiral: 'The canal — a true seven-stage loop grows cognition, closed by feedback; fruits hang on the four-layer backbone.',
         viewTaglinePractice: 'Source of the spiral — where real tasks flow in; acceptance is the entry for feedback.',
-        viewTaglineCognition: 'Substance of the spiral — what was learned: insights, lessons, five ledgers, harvest.',
+        viewTaglineCognition: 'Cognition network and substance — topology, plus what was learned: insights, lessons, five ledgers, harvest.',
         viewTaglineGovernance: 'Ballast of the spiral — is the inner ring sound: gate, criteria, debts, review.',
         viewTaglineDirection: 'Steering of the spiral — outer rudder: main bet, constraint, rulings, predictions.',
         spiralValueRing: 'Value ring · living water',
@@ -451,7 +560,12 @@ window.__ModuleLoader__.load({
         unitsSlots: 'slot',
         unitsNodes: 'nodes',
         unitsEdges: 'edges',
-        ironNote: 'Adjacency edges ≠ load-bearing — numbers are clues, not proof.',
+
+        listSearchPh: 'search…',
+        listExpand: 'show all',
+        listCollapse: 'collapse',
+        listShowing: 'showing',
+        listHit: 'hit',
         reconLanded: 'landed',
         reconBearing: 'bearing fams',
         reconConnect: 'connectivity',
@@ -487,6 +601,11 @@ window.__ModuleLoader__.load({
         netComponents: 'components',
         netIsolated: 'isolated',
         netKeyNodesLabel: 'Key nodes · hubs',
+        netAssocDeg: 'assoc',
+        netAssocNone: 'No adjacency · isolated hub or endpoint supplied none',
+        netAssocMorePre: '…and ',
+        netAssocMorePost: ' more not shown (endpoint-truncated · recomputable from source)',
+        netJumpTo: 'jump to ',
         skelTitle: 'Skeleton deep structure',
         skelLayersLabel: 'Four layers',
         skelCellsLabel: 'Top cells · criterion roles',
@@ -569,12 +688,14 @@ window.__ModuleLoader__.load({
         cardGuideBrief: 'Current focus and constraint; read before starting.',
         cardGuidePending: 'Rulings awaiting you; check when pausing or wrapping.',
         cardGuideTasks: 'Practice task loop progress; check at acceptance.',
+        cardGuideConsumption: 'Consumption capture state (recorded count + recent entries + by cognition); consumption is evidence of cognition landing, not cognition text',
+        cardGuideCandidates: 'Reuse candidate surfacing (accumulate/generalize/dormant) — the direct answer to what to consume; consumption is the front door of cognition landing, enqueue ≠ consume',
         cardGuideCriteria: 'Registered criteria; check when setting rules.',
         cardGuideJr: 'Latest JR decision deltas; read during retrospection.',
         cardGuideHarvest: 'Harvest queue status; check after harvesting.',
         guideOtherEyebrow: 'Other (ungrouped)',
         viewLoops: 'Loops',
-        viewTaglineLoops: 'The canal — the skeleton is the base; thirteen loops grow on it. Surfaced loops have a panel to drill into; the rest live in the repo.',
+        viewTaglineLoops: 'The canal — the skeleton is the base; thirteen loops close into a true loop via feedback. Surfaced loops have a panel to drill into; the rest live in the repo.',
         loopsSkeletonTitle: 'Skeleton · permanent abstraction ladder',
         loopsDashTitle: 'Loop dashboard · thirteen loops',
         loopsLayersTitle: 'Layer quick view · six sets',
@@ -601,6 +722,45 @@ window.__ModuleLoader__.load({
         loopsLayObs: 'Observation layers · INSTANCE / MECHANISM / FAMILY / MOTHER_RULE',
         loopsLayLifecycle: 'Lifecycle 6 states · candidate → evaluation → formal → retired',
         loopsLayFruits: 'Fruit 5 states · baseline / landed / open / retired / waived',
+        // —— Workbench refactor: refresh-state copy (stale-while-revalidate) + three new views + cognition_map tool guide + view static copy.
+        // zh/en symmetric, key order matches zh; list copy newline-separated by \n, split at render (all visible text goes through I18N).
+        staleWarn: 'Refresh failed — showing last data',
+        cachedWarn: 'Live data not ready — showing last complete snapshot',
+        reloading: 'Refreshing',
+        viewNetwork: 'Cognition network',
+        viewTaglineNetwork: 'How cognition is extracted and grows into a network: four-layer backbone projection, nodes & edges, bearing flow, landed rate.',
+        viewStructure: 'Solidified structure',
+        viewTaglineStructure: 'Solidified effective cognitive structure: mechanism families, criterion lattice, five ledgers, bearing families & SOP paradigms.',
+        viewCapabilities: 'Capabilities · tools',
+        viewTaglineCapabilities: 'What the plugin can do and has solidified: chat tool surface, memory mechanisms, update mechanisms, solidified structure.',
+        guideIntroCogMap: 'One-screen cognition map: four-layer backbone, five ledgers, fruit network, landed rate.',
+        guideUseCogMap: '"cognition map" / "skeleton & fruits"',
+        netOverviewTitle: 'Network overview · nodes & edges',
+        netFlowTitle: 'Extract → land flow · curated pipeline',
+        netFlowPractice: 'Practice',
+        netFlowDPractice: 'Real tasks flow in; intake + acceptance',
+        netFlowHarvest: 'Harvest',
+        netFlowDHarvest: 'Queue staging; external items await ruling',
+        netFlowAbsorb: 'Absorb',
+        netFlowDAbsorb: 'Promote and merge into the main queue',
+        netFlowGeneralize: 'Generalize',
+        netFlowDGeneralize: 'Distill insights/lessons onto the abstraction lattice',
+        netFlowSop: 'SOP-ify',
+        netFlowDSop: 'Frameworks, patterns, paradigms solidified as SOP',
+        netFlowReflow: 'Reflow',
+        netFlowDReflow: 'Reflow to the generation layer; close the loop',
+        structBearingTitle: 'Bearing families · members × edge-degree top quartiles',
+        structLatticeTitle: 'Lattice & cells · criterion layer',
+        structSopTitle: 'SOP paradigms · solidified carriers',
+        structSopList: 'Growth-topology SOP · references/120\nRecurrence solidification · references/65 recurrence-error SOP\nFramework / pattern / paradigm → SOP · references/115–117',
+        capToolsTitle: 'Chat tool directory',
+        capMemoryTitle: 'Memory mechanisms · own infrastructure',
+        capMemoryList: 'references criteria library — registered criteria and scope\ngrowth-ledger ledger — practice records and cognition reflow\nabstraction_lattice — layered abstraction and observation levels\ncognition_topology — governance topology and criterion roles\nharvest-queue — external harvest staging and promotion',
+        capMemoryNote: 'The plugin\'s own memory infrastructure is self-sufficient — no external memory service.',
+        capUpdateTitle: 'Update mechanisms',
+        capUpdateList: 'execute-all — 34 refreshers cascade by topology (ACTION_SPECS single source)\nrescan — cascade auto-rescan, iterates until derived layers align\nselftest — check whether criteria still catch defects\nhot reload — disable→enable, injected without restart',
+        capChannelTitle: 'Data channel',
+        capChannelList: 'Endpoint /plugins/sec-cognition/status — shares McpBridge with agent tools\nEach section try/catch — one section failing does not collapse the board\nRoot resolution — undetermined root is shown honestly, never faked',
       },
     };
 
@@ -647,16 +807,17 @@ window.__ModuleLoader__.load({
       { key: 'practice', labelKey: 'guideGroupPractice' },
       { key: 'meta', labelKey: 'guideGroupMeta' },
     ];
-    // R435 闭环重组：侧栏＝认知的自我闭环（螺旋双环），类别即环本身——从闭环推导，不盲从举例。
-    // 闭环骨架锚定已验证认知（实践—认知螺旋 · 内环治理＋外环价值 · 回流闭合）。每视图一句策展定位（显式骨架）。
+    // R488 设计收敛：九视图收束为六视图，每视图锚定三问（状态/行动/生长）之一，叙事流收束。
+    // 叙事流：闭环（总览）→ 方向（焦点）→ 实践（行动）→ 认知（状态）→ 治理（健康）→ 能力（边界）。
+    // 合并：spiral（环）并入 loops＝同环经纬；network（拓扑）并入 cognition＝结构与产出；structure（固化）并入 capabilities＝能力两时间截面。
     // iconKey→SC_ICON_SVG；labelKey/taglineKey→I18N。工具面（TOOL_GROUPS/TOOL_META）与此解耦，原样不动。
     const PANEL_VIEWS = [
       { key: 'loops', labelKey: 'viewLoops', taglineKey: 'viewTaglineLoops', iconKey: 'loops' },
-      { key: 'spiral', labelKey: 'viewSpiral', taglineKey: 'viewTaglineSpiral', iconKey: 'spiral' },
+      { key: 'direction', labelKey: 'viewDirection', taglineKey: 'viewTaglineDirection', iconKey: 'direction' },
       { key: 'practice', labelKey: 'viewPractice', taglineKey: 'viewTaglinePractice', iconKey: 'practice' },
       { key: 'cognition', labelKey: 'viewCognition', taglineKey: 'viewTaglineCognition', iconKey: 'cognition' },
       { key: 'governance', labelKey: 'viewGovernance', taglineKey: 'viewTaglineGovernance', iconKey: 'governance' },
-      { key: 'direction', labelKey: 'viewDirection', taglineKey: 'viewTaglineDirection', iconKey: 'direction' },
+      { key: 'capabilities', labelKey: 'viewCapabilities', taglineKey: 'viewTaglineCapabilities', iconKey: 'capabilities' },
     ];
     const PANEL_GROUP_ORDER = PANEL_VIEWS.map(function (v) { return v.key; });
     // 数组序＝_tools() 声明序；组内渲染按组过滤后保持数组序。
@@ -667,6 +828,9 @@ window.__ModuleLoader__.load({
       { name: 'harvest_status', group: 'queue', introKey: 'guideIntroHarvestStatus', useKey: 'guideUseHarvestStatus' },
       { name: 'harvest_promote', group: 'queue', introKey: 'guideIntroHarvestPromote', useKey: 'guideUseHarvestPromote' },
       { name: 'criteria_list', group: 'ledger', introKey: 'guideIntroCriteria', useKey: 'guideUseCriteria' },
+      // 工作台重构 B3：cognition_map＝第 12 个工具（_tools() 声明序：criteria_list 后）；
+      // 此前 TOOL_META 缺位会落「其他」组——补入 meta 组，导览完整。
+      { name: 'cognition_map', group: 'meta', introKey: 'guideIntroCogMap', useKey: 'guideUseCogMap' },
       { name: 'disposition_list', group: 'ledger', introKey: 'guideIntroDisposition', useKey: 'guideUseDisposition' },
       { name: 'rulings_pending', group: 'queue', introKey: 'guideIntroRulings', useKey: 'guideUseRulings' },
       { name: 'jr_latest', group: 'meta', introKey: 'guideIntroJr', useKey: 'guideUseJr' },
@@ -729,6 +893,11 @@ window.__ModuleLoader__.load({
       '.sc-root :focus-visible{outline:2px solid var(--dsw-alias-accent,#0071e3);outline-offset:2px}',
       '.sc-crumb{color:var(--dsw-alias-label-tertiary,gray);cursor:pointer;transition:color .16s ease}',
       '.sc-crumb:hover{color:var(--dsw-alias-accent,#0071e3)}',
+      // 工作台重构 A3：首载骨架屏 shimmer——尺寸模拟磁贴行＋卡片，避免布局跳变；
+      // reduced-motion 下静止（无障碍：动效不是读数的唯一通道）。
+      '.sc-skel{background:linear-gradient(90deg,rgba(120,120,128,.10) 25%,rgba(120,120,128,.20) 37%,rgba(120,120,128,.10) 63%);background-size:400% 100%;animation:sc-shimmer 1.4s ease infinite}',
+      '@keyframes sc-shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}',
+      '@media (prefers-reduced-motion:reduce){.sc-skel{animation:none}}',
     ].join('\n');
 
     // R434 侧边栏图标：SF Symbols 风格线性图标（Feather 笔画节奏，24 viewBox，stroke=currentColor 随文字色）。
@@ -749,6 +918,12 @@ window.__ModuleLoader__.load({
 
     // R440 闭环总览图标：四格仪表盘（主地图·总览），与螺旋循环箭头区分。
     SC_ICON_SVG.loops = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>';
+
+    // 工作台重构 B：三新视图图标（SF Symbols 风格线性，24 viewBox、stroke=currentColor、stroke-width 1.8）：
+    // network＝节点连线（三角拓扑），structure＝层叠块（三层），capabilities＝扳手（工具面）。
+    SC_ICON_SVG.network = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.2 6 L16.8 6"/><path d="M6.1 7.9 L10.9 16.1"/><path d="M17.9 7.9 L13.1 16.1"/></svg>';
+    SC_ICON_SVG.structure = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L21 7.5 L12 12 L3 7.5 Z"/><path d="M3 12 L12 16.5 L21 12"/><path d="M3 16.5 L12 21 L21 16.5"/></svg>';
+    SC_ICON_SVG.capabilities = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
 
     const TOKEN = {
       card: {
@@ -934,7 +1109,7 @@ window.__ModuleLoader__.load({
         textAlign: 'left', fontSize: 12.5, lineHeight: 1.4,
       },
       // R432 灵枢外壳：shell grid＋sidebar 索引＋brand＋workspace（借灵枢 .shell/.sidebar/.brand/.workspace 骨）。
-      shell: { display: 'grid', gridTemplateColumns: '180px 1fr', height: '100%', boxSizing: 'border-box' },
+      shell: { display: 'grid', gridTemplateColumns: '180px 1fr', gridTemplateRows: 'minmax(0, 1fr)', height: '100%', boxSizing: 'border-box' },
       sidebar: {
         borderRight: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.18))',
         background: 'var(--dsw-alias-sidebar-fill, rgba(120,120,128,0.05))',
@@ -1357,9 +1532,77 @@ window.__ModuleLoader__.load({
     }
     function DrillList(items, t, metaSpec) {
       if (!Array.isArray(items) || !items.length) return h('div', { style: TOKEN.empty }, t.none);
-      return h('div', null, items.map(function (item, i) {
-        return h(DrillItem, { key: i, item: item, t: t, metaSpec: metaSpec || null });
-      }));
+      // R491e 下钻长列表分页＋检索：默认收首页，防单卡无限拉长。
+      return h(LongList, {
+        items: items, pageSize: 10,
+        searchPh: t.listSearchPh, expandTxt: t.listExpand, collapseTxt: t.listCollapse,
+        showingTxt: t.listShowing, hitTxt: t.listHit,
+        renderList: function (shown) {
+          return shown.map(function (item, i) {
+            return h(DrillItem, { key: i, item: item, t: t, metaSpec: metaSpec || null });
+          });
+        },
+      });
+    }
+
+    // R489 神经深挖·形式承直觉：hub 节点＝可下钻项。图长出节点，人自然想点开查看——
+    // 点击展开＝节点全短语；再点收起（各项独立态，键盘 Enter/Space 可达，不弹窗不跳转）。
+    // 巡迹之「关联」横跳须端点供 per-node 边数据，现缺→诚实不显（不造假关联）。
+    function HubNodeItem(props) {
+      const [open, setOpen] = React.useState(false);
+      const [openNb, setOpenNb] = React.useState('');
+      const t = props.t || {};
+      const id = props.id == null ? '' : String(props.id);
+      const desc = props.desc == null ? '' : String(props.desc);
+      const deg = (props.deg == null || props.deg === '') ? null : props.deg;
+      const assoc = Array.isArray(props.assoc) ? props.assoc : [];
+      return h('div', { style: TOKEN.drillItem },
+        h('div', {
+          style: Object.assign({}, TOKEN.drillHead, { display: 'flex', alignItems: 'flex-start', gap: 8 }),
+          role: 'button', tabIndex: 0, 'aria-expanded': open ? 'true' : 'false',
+          onClick: function () { setOpen(!open); },
+          onKeyDown: function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); }
+          },
+        }, [
+          h('span', { key: 'b', style: TOKEN.badge }, id),
+          deg != null ? h('span', { key: 'd', style: TOKEN.badge, title: '关联数＝邻接边数（指标）· 展开见其拆解' }, (t.netAssocDeg || '关联') + ' ' + deg) : null,
+          h('span', { key: 'x', style: Object.assign({}, TOKEN.sampleText, { flex: 1, minWidth: 0 }) }, (open ? '▾ ' : '▸ ') + cut(desc, 72)),
+        ]),
+        open ? h('div', { style: TOKEN.drillBody },
+          h('div', { style: TOKEN.sampleText }, desc),
+          assoc.length
+            ? h('div', { style: { marginTop: 8, display: 'flex', flexDirection: 'column', gap: 4 } },
+                assoc.map(function (nb, j) {
+                  const nbId = nb && nb[0] != null ? String(nb[0]) : '';
+                  const nbType = nb && nb[1] != null ? String(nb[1]) : '';
+                  const nbText = nb && nb[2] != null ? String(nb[2]) : '';
+                  const nbKey = nbId + '#' + j;
+                  const nbOpen = openNb === nbKey;
+                  return h('div', { key: nbKey },
+                    h('div', {
+                      style: Object.assign({}, TOKEN.drillHead, { display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 12 }),
+                      role: 'button', tabIndex: 0, 'aria-expanded': nbOpen ? 'true' : 'false',
+                      onClick: function () { setOpenNb(nbOpen ? '' : nbKey); },
+                      onKeyDown: function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenNb(nbOpen ? '' : nbKey); }
+                      },
+                    }, [
+                      nbType ? h('span', { key: 't', style: TOKEN.badge }, nbType) : null,
+                      h('span', { key: 'i', style: TOKEN.badge }, nbId),
+                      h('span', { key: 'x', style: Object.assign({}, TOKEN.sampleText, { flex: 1, minWidth: 0 }) }, (nbOpen ? '▾ ' : '▸ ') + cut(nbText, 40)),
+                    ]),
+                    nbOpen ? h('div', { style: Object.assign({}, TOKEN.drillBody, { marginLeft: 12 }) },
+                      h('div', { style: TOKEN.sampleText }, nbText || t.none || '—'),
+                      h('div', { style: Object.assign({}, TOKEN.machineHead, { marginTop: 4 }) },
+                        (nbType ? nbType + ' · ' : '') + (t.netJumpTo || '横跳至 ') + nbId)) : null);
+                }))
+            : h('div', { style: TOKEN.empty }, t.netAssocNone || '—'),
+          deg != null && Number(deg) > assoc.length
+            ? h('div', { style: Object.assign({}, TOKEN.machineHead, { marginTop: 6 }) },
+                (t.netAssocMorePre || '…') + (Number(deg) - assoc.length) + (t.netAssocMorePost || ''))
+            : null)
+          : null);
     }
 
     // 通用对象体：键值行；已知键经 labelMap 白话化（普通层屏蔽原始字段名，
@@ -1654,10 +1897,81 @@ window.__ModuleLoader__.load({
           : h('div', { style: TOKEN.preview }, preview));
     }
 
+    // —— 工作台重构 A3：首载骨架屏（零钩子普通函数——R427 钩子顺序教训同源：
+    // throwing component 会 blank 整个槽位，骨架必须绝对惰性）。shimmer 占位模拟
+    // 「磁贴行＋卡片栈」，尺寸贴近真实布局（TOKEN.metricTile/card），避免「一行文字→整板」跳变。
+    function skelBar(key, w, hpx, gapTop) {
+      return h('div', {
+        key: key, className: 'sc-skel',
+        style: { width: w, height: hpx, borderRadius: 6, marginTop: gapTop || 0 },
+      });
+    }
+    // 首载主区骨架：三张卡片占位（每卡标题条＋体条，高度贴近真实卡）。
+    function skeletonMain(t) {
+      const cardLines = [
+        [['32%', 13], ['70%', 11], ['48%', 11]],
+        [['26%', 13], ['62%', 11], ['55%', 11]],
+        [['38%', 13], ['44%', 11]],
+      ];
+      return h('div', { style: TOKEN.groupBlock, role: 'status', 'aria-busy': 'true', 'aria-label': t.loading },
+        cardLines.map(function (lines, ci) {
+          return h('div', { key: 'c' + ci, className: 'sc-card', style: TOKEN.card },
+            lines.map(function (l, li) {
+              return skelBar('b' + ci + '_' + li, l[0], l[1], li > 0 ? 8 : 0);
+            }));
+        }));
+    }
+    // 首载指标条骨架：动作带占位＋五磁贴占位（宽度贴近 TOKEN.metricTile）。
+    function skeletonStrip(t) {
+      return h('div', { style: TOKEN.strip, role: 'status', 'aria-busy': 'true', 'aria-label': t.loading }, [
+        skelBar('band', '100%', 38, 0),
+        h('div', { key: 'row', style: TOKEN.metricsRow }, [0, 1, 2, 3, 4].map(function (i) {
+          return h('div', { key: i, style: TOKEN.metricTile }, [
+            skelBar('n' + i, 44, 22, 0),
+            skelBar('l' + i, '58%', 10, 6),
+          ]);
+        })),
+      ]);
+    }
+
     function Panel() {
       // 卸载守卫（UX 审查 nit）：fetch 在途时组件卸载 → setState 告警；alive ref 拦截。
       const alive = React.useRef(true);
       React.useEffect(() => () => { alive.current = false; }, []);
+      // R491b 滚动健壮（修「视图页无自适应滑动条」· viewport-based）：
+      // 宿主容器为 auto 高度（R436 实证），量 parent.clientHeight＝量内容高→no-op，根高仍 100vh、面板矮于视口时溢出被裁。
+      // 改用视口基准：可用高＝innerHeight－根顶视口偏移（rect.top）。rect.top 与根高无关→无自激；
+      // 根高恒等于「自顶至视口底」的可见空间→主区（flex:1 minHeight:0 overflowY:auto）必得确定高度而内滚。
+      // 不依赖父级高度模式（auto/定高皆适用）；window resize＋父级尺寸变化皆重算。
+      const rootRef = React.useRef(null);
+
+      React.useEffect(() => {
+        const el = rootRef.current;
+        if (!el) return undefined;
+        let raf = 0;
+        const fit = () => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            const top = el.getBoundingClientRect().top;
+            const avail = window.innerHeight - top;
+            if (avail > 120 && Math.abs(el.offsetHeight - avail) > 1) el.style.height = avail + 'px';
+
+          });
+        };
+        fit();
+        window.addEventListener('resize', fit);
+        let ro = null;
+        if (typeof ResizeObserver !== 'undefined' && el.parentElement) {
+          ro = new ResizeObserver(fit);
+          ro.observe(el.parentElement);
+        }
+        return () => {
+          if (raf) cancelAnimationFrame(raf);
+          window.removeEventListener('resize', fit);
+          if (ro) ro.disconnect();
+        };
+      }, []);
       // locale 响应性：订阅 locale 服务（切换语言/字典注册即通知），卸载清理——
       // verification.md：验证所添资源的 disposal。服务缺失时不订阅（内联字典静态）。
       const [, bumpLocale] = React.useState(0);
@@ -1669,10 +1983,20 @@ window.__ModuleLoader__.load({
         return () => { live = false; if (typeof unsub === 'function') { try { unsub(); } catch (e) { /* 幂等 */ } } };
       }, []);
       const t = makeT();
+      // 工作台重构 A1：恒定框架＋stale-while-revalidate 状态模型——
+      // phase 只描述「首载」（loading＝首载无数据 / ready＝有数据 / error＝无数据失败）；
+      // 后台刷新不动 phase，只挂 reloading（在途位，保旧数据）与 staleError（刷新失败但仍有旧数据＋横幅）。
+      // 由此消除「刷新即清屏」结构缺陷：旧数据永不丢弃，框架不塌后重建。
       const [state, setState] = React.useState({ phase: 'loading' });
 
       const load = React.useCallback(async () => {
-        setState({ phase: 'loading' });
+        // A2 入口：已有数据 → 后台刷新（保旧数据，只挂在途位）；首载 → loading。
+        // 函数式更新读最新 state——useCallback 无依赖闭包不会读到陈旧 state。
+        setState(function (prev) {
+          return (prev && prev.data)
+            ? Object.assign({}, prev, { reloading: true, staleError: null })
+            : { phase: 'loading' };
+        });
         try {
           const r = await fetch('/plugins/sec-cognition/status', {
             credentials: 'same-origin',
@@ -1684,11 +2008,17 @@ window.__ModuleLoader__.load({
           // 不得显「暂无数据」冒充就绪（违背本面板「不假绿」自身纪律）。
           if (j && j.ok === false) throw new Error(String(j.error || 'endpoint reported failure'));
           if (!alive.current) return;
-          setState({ phase: 'ready', data: j });
+          setState({ phase: 'ready', data: j, reloading: false, staleError: null });
           updateBadge(j);   // ← R429 侧栏徽标：徽标仓同步（挂载/刷新/retry 三路 load 皆经此；数据回调，非渲染体）
         } catch (e) {
           if (!alive.current) return;
-          setState({ phase: 'error', error: String((e && e.message) || e) });
+          const msg = String((e && e.message) || e);
+          // A2 失败：已有数据 → 保旧数据＋stale 横幅（刷新失败≠整板失败）；首载 → error 态。
+          setState(function (prev) {
+            return (prev && prev.data)
+              ? Object.assign({}, prev, { reloading: false, staleError: msg })
+              : { phase: 'error', error: msg };
+          });
         }
       }, []);
 
@@ -1734,6 +2064,9 @@ window.__ModuleLoader__.load({
       // R436 认知骨架与果实：cognition_map 聚合段（骨干四层投影＋五类＋分族＋时带＋量纲）；缺席→optional 卡隐藏。
       const cognitionMapData = (sections.cognitionMap && sections.cognitionMap.data && typeof sections.cognitionMap.data === 'object' && !Array.isArray(sections.cognitionMap.data))
         ? sections.cognitionMap.data : null;
+      // R487 复用候选三档显影：consume_candidates 聚合段（累积/泛化/休眠）；缺席→optional 卡隐藏。
+      const candidatesData = (sections.candidates && sections.candidates.data && typeof sections.candidates.data === 'object' && !Array.isArray(sections.candidates.data))
+        ? sections.candidates.data : null;
 
       // L2 卡展开态受控（磁贴点击→展开并定位）。
       const [openMap, setOpenMap] = React.useState({
@@ -1843,6 +2176,8 @@ window.__ModuleLoader__.load({
         { key: 'brief', group: 'direction', title: t.brief, mono: false, guideKey: 'cardGuideBrief' },
         { key: 'pending', group: 'direction', title: t.pending, mono: true, guideKey: 'cardGuidePending' },
         { key: 'tasks', group: 'practice', title: t.tasks, mono: false, guideKey: 'cardGuideTasks' },
+        { key: 'consumption', group: 'practice', title: t.consumption, mono: false, guideKey: 'cardGuideConsumption' },
+        { key: 'candidates', group: 'practice', title: t.candidates, mono: false, optional: true, guideKey: 'cardGuideCandidates' },
         // R436 认知骨架与果实：认知视图主卡——果实挂四层投影骨架（cognition_map 聚合）。
         { key: 'cognitionMap', group: 'cognition', title: t.cogMapTitle, mono: false, optional: true },
         { key: 'harvest', group: 'cognition', title: t.harvest, mono: false, optional: true, guideKey: 'cardGuideHarvest' },
@@ -1865,30 +2200,97 @@ window.__ModuleLoader__.load({
         external_acceptance: t.tExternalAcceptance, assistant_acceptance: t.tAssistantAcceptance,
         reused_decisions: t.tReused, items: t.tItems,
       };
+      // R491d 最小安全 markdown 渲染：纯 h() 节点（无 innerHTML，文本自动转义），仅解析
+      // 标题/无序列表/**粗**/*斜*/`行内代码`/[链接](http(s))；用于洞察 content 与教训 lesson 等 prose 字段。
+      function mdInline(text, kb) {
+        var out = [];
+        var re = /(`([^`]+)`)|(\*\*([^*]+)\*\*)|(\[([^\]]+)\]\((https?:\/\/[^)\s]+)\))|((?<!\*)\*([^*\n]+)\*(?!\*))/g;
+        var last = 0, m, i = 0;
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > last) out.push(h('span', { key: kb + 't' + i }, text.slice(last, m.index)));
+          if (m[2] != null) out.push(h('code', { key: kb + 'c' + i, style: { fontFamily: 'ui-monospace, Consolas, monospace', fontSize: '0.92em', background: 'rgba(128,128,128,0.16)', borderRadius: 3, padding: '0 4px' } }, m[2]));
+          else if (m[4] != null) out.push(h('strong', { key: kb + 'b' + i }, m[4]));
+          else if (m[6] != null) out.push(h('a', { key: kb + 'a' + i, href: m[7], target: '_blank', rel: 'noreferrer', style: { color: 'var(--dsw-alias-accent, #0a84ff)', textDecoration: 'none' } }, m[6]));
+          else if (m[9] != null) out.push(h('em', { key: kb + 'i' + i }, m[9]));
+          last = re.lastIndex;
+          i += 1;
+        }
+        if (last < text.length) out.push(h('span', { key: kb + 't' + i }, text.slice(last)));
+        return out;
+      }
+      function mdBlock(text, kb) {
+        var lines = String(text == null ? '' : text).split(/\r?\n/);
+        var nodes = [];
+        var list = null;
+        function flush() {
+          if (list && list.length) {
+            var items = list.map(function (item, j) {
+              return h('li', { key: kb + 'li' + j, style: { margin: '2px 0' } }, mdInline(item, kb + 'li' + j));
+            });
+            nodes.push(h('ul', { key: kb + 'ul' + nodes.length, style: { margin: '4px 0', paddingLeft: 18 } }, items));
+          }
+          list = null;
+        }
+        lines.forEach(function (line, idx) {
+          var k = kb + 'L' + idx;
+          var hm = /^(#{1,6})\s+(.*)$/.exec(line);
+          var lm = /^\s*[-*+]\s+(.*)$/.exec(line);
+          if (hm) {
+            flush();
+            var lvl = hm[1].length;
+            nodes.push(h('div', { key: k, style: { fontWeight: 700, fontSize: lvl <= 2 ? 13 : 12.5, margin: '6px 0 3px' } }, mdInline(hm[2], k)));
+          } else if (lm) {
+            if (!list) list = [];
+            list.push(lm[1]);
+          } else {
+            flush();
+            if (line.trim() === '') nodes.push(h('div', { key: k, style: { height: 4 } }, ''));
+            else nodes.push(h('div', { key: k }, mdInline(line, k)));
+          }
+        });
+        flush();
+        return nodes;
+      }
       // R435 认知提炼卡体渲染器（防御式：无数据/空列表→null，卡自动隐藏）。
       const renderInsightList = function (data) {
         if (!data || !Array.isArray(data.items) || !data.items.length) return null;
-        return h('div', null, data.items.map(function (it, i) {
-          const meta = [it.layer, Array.isArray(it.tags) ? it.tags.slice(0, 3).join('·') : '',
-            it.verification_state, it.created_at ? String(it.created_at).slice(0, 10) : ''].filter(Boolean).join(' · ');
-          return h('div', { key: it.id || i, style: TOKEN.itemBlock }, [
-            h('div', { key: 'c', style: TOKEN.pre }, String(it.content == null ? '' : it.content).slice(0, 600)),
-            meta ? h('div', { key: 'm', style: TOKEN.itemMeta }, meta) : null,
-          ]);
-        }));
+        // R491e 分页＋检索：长洞察列表默认收首页。
+        return h(LongList, {
+          items: data.items, pageSize: 6,
+          searchPh: t.listSearchPh, expandTxt: t.listExpand, collapseTxt: t.listCollapse,
+          showingTxt: t.listShowing, hitTxt: t.listHit,
+          renderList: function (shown) {
+            return shown.map(function (it, i) {
+              const meta = [it.layer, Array.isArray(it.tags) ? it.tags.slice(0, 3).join('·') : '',
+                it.verification_state, it.created_at ? String(it.created_at).slice(0, 10) : ''].filter(Boolean).join(' · ');
+              return h('div', { key: it.id || i, style: TOKEN.itemBlock }, [
+                h('div', { key: 'c', style: Object.assign({}, TOKEN.pre, { whiteSpace: 'normal' }) }, mdBlock(String(it.content == null ? '' : it.content).slice(0, 600), 'ins' + i)),
+                meta ? h('div', { key: 'm', style: TOKEN.itemMeta }, meta) : null,
+              ]);
+            });
+          },
+        });
       };
       const renderLessonList = function (data) {
         if (!data || !Array.isArray(data.items) || !data.items.length) return null;
-        return h('div', null, data.items.map(function (it, i) {
-          const refs = Array.isArray(it.reuse_refs) ? it.reuse_refs.length : 0;
-          const meta = [it.cognition_ref, refs ? 'reuse×' + refs : '', it.outcome,
-            it.at ? String(it.at).slice(0, 10) : ''].filter(Boolean).join(' · ');
-          return h('div', { key: it.id || i, style: TOKEN.itemBlock }, [
-            h('div', { key: 'ti', style: TOKEN.itemTitle }, String(it.title || it.id || '')),
-            h('div', { key: 'l', style: TOKEN.pre }, String(it.lesson == null ? '' : it.lesson).slice(0, 400)),
-            meta ? h('div', { key: 'm', style: TOKEN.itemMeta }, meta) : null,
-          ]);
-        }));
+        // R491e 分页＋检索：长教训列表默认收首页。
+        return h(LongList, {
+          items: data.items, pageSize: 6,
+          searchPh: t.listSearchPh, expandTxt: t.listExpand, collapseTxt: t.listCollapse,
+          showingTxt: t.listShowing, hitTxt: t.listHit,
+          renderList: function (shown) {
+            return shown.map(function (it, i) {
+              const refs = Array.isArray(it.reuse_refs) ? it.reuse_refs.length : 0;
+              const meta = [it.cognition_ref, refs ? 'reuse×' + refs : '', it.outcome,
+                it.at ? String(it.at).slice(0, 10) : ''].filter(Boolean).join(' · ');
+              return h('div', { key: it.id || i, style: TOKEN.itemBlock }, [
+                h('div', { key: 'ti', style: TOKEN.itemTitle }, String(it.title || it.id || '')),
+                h('div', { key: 'l', style: Object.assign({}, TOKEN.pre, { whiteSpace: 'normal' }) }, mdBlock(String(it.lesson == null ? '' : it.lesson).slice(0, 400), 'les' + i)),
+                meta ? h('div', { key: 'm', style: TOKEN.itemMeta }, meta) : null,
+              ]);
+            });
+          },
+        });
       };
       const renderStatsBody = function (data) {
         if (!data || typeof data !== 'object') return null;
@@ -1959,7 +2361,7 @@ window.__ModuleLoader__.load({
             t.reconBearing + ': ' + bearing.map(function (row) {
               return Array.isArray(row) ? (String(row[0]) + ' ' + row[1] + '/' + row[2]) : String(row);
             }).join(' · ')) : null,
-          h('div', { key: 'iron', style: TOKEN.ironNote }, t.ironNote),
+          null,
         ]));
         // ② 五类生长（N/M/D/C/R——果实分类学）。
         const gDefs = [
@@ -2241,6 +2643,66 @@ window.__ModuleLoader__.load({
         }
         return out.length ? h('div', null, out) : null;
       };
+      // R487 复用候选三档显影：累积（待消费）/泛化（待提炼）/休眠（存量）——该消费什么的直接答案。
+      // 灵枢铁律：零图；数字是线索不是承重证明；缺数显「—」或整段隐藏，不造假、不硬凑。
+      const renderCandidatesBody = function (cd, t) {
+        if (!cd || typeof cd !== 'object') return null;
+        if (cd.available === false) return null;
+        const isNum = function (x) { return (typeof x === 'number' && isFinite(x)); };
+        const acc = Array.isArray(cd.accumulate) ? cd.accumulate : [];
+        const gen = Array.isArray(cd.generalize) ? cd.generalize : [];
+        const out = [];
+        // ⓪ 总览：当前轮次＋三档计数。
+        out.push(h('div', { key: 'ov', style: { marginBottom: 10 } }, [
+          h('div', { key: 'rd', style: TOKEN.statRow }, [
+            h('span', { key: 'k', style: TOKEN.statKey }, t.candCurrentRound),
+            h('span', { key: 'v', style: TOKEN.statVal }, isNum(cd.current_round) ? String(cd.current_round) : '—'),
+          ]),
+          h('div', { key: 'ac', style: TOKEN.statRow }, [
+            h('span', { key: 'k', style: TOKEN.statKey }, t.candAccumulate),
+            h('span', { key: 'v', style: TOKEN.statVal }, isNum(cd.accumulate_total) ? String(cd.accumulate_total) : '—'),
+          ]),
+          h('div', { key: 'gn', style: TOKEN.statRow }, [
+            h('span', { key: 'k', style: TOKEN.statKey }, t.candGeneralize),
+            h('span', { key: 'v', style: TOKEN.statVal }, isNum(cd.generalize_total) ? String(cd.generalize_total) : '—'),
+          ]),
+          h('div', { key: 'dm', style: TOKEN.statRow }, [
+            h('span', { key: 'k', style: TOKEN.statKey }, t.candDormant),
+            h('span', { key: 'v', style: TOKEN.statVal }, isNum(cd.dormant_total) ? String(cd.dormant_total) : '—'),
+          ]),
+        ]));
+        // ① 累积·待消费（可直接复用消费）。
+        if (acc.length) {
+          const accKids = [h('div', { key: 'hd', style: TOKEN.label }, t.candAccumulate)];
+          acc.slice(0, 10).forEach(function (c, i) {
+            accKids.push(h('div', { key: 'a' + i, style: TOKEN.sampleRow }, [
+              h('span', { key: 'b', style: Object.assign({}, TOKEN.badge, { color: 'var(--dsw-alias-accent, #0071e3)' }) }, String(c.ref || '—')),
+              h('span', { key: 'x', style: TOKEN.sampleText, title: JSON.stringify(c) },
+                (isNum(c.stage) ? 'S' + c.stage : '—') + ' · ' + (isNum(c.age_rounds) ? c.age_rounds + (t.candRounds || '') : '—')
+                + (c.gv_verified ? ' ✓GV' : '') + (c.gv_practice ? ' ✓P' : '') + (c.stuck ? ' ⚠' : '')),
+            ]));
+          });
+          out.push(h('div', { key: 'acc', style: { marginBottom: 10 } }, accKids));
+        }
+        // ② 泛化·待提炼（高复用计数，可泛化为判据/模式）。
+        if (gen.length) {
+          const genKids = [h('div', { key: 'hd', style: TOKEN.label }, t.candGeneralize)];
+          gen.slice(0, 10).forEach(function (c, i) {
+            genKids.push(h('div', { key: 'g' + i, style: TOKEN.sampleRow }, [
+              h('span', { key: 'b', style: Object.assign({}, TOKEN.badge, { color: 'var(--dsw-alias-state-success-primary, #2da44e)' }) }, String(c.ref || '—')),
+              h('span', { key: 'x', style: TOKEN.sampleText, title: JSON.stringify(c) },
+                (isNum(c.count) ? '×' + c.count : '—') + ' · ' + (isNum(c.stage) ? 'S' + c.stage : '—')
+                + (c.gv_verified ? ' ✓GV' : '') + (c.gv_practice ? ' ✓P' : '')),
+            ]));
+          });
+          out.push(h('div', { key: 'gen', style: { marginBottom: 10 } }, genKids));
+        }
+        // ③ 休眠存量（不逐条列——只报总数）。
+        if (isNum(cd.dormant_total) && cd.dormant_total > 0) {
+          out.push(h('div', { key: 'dmt', style: TOKEN.ironNote }, t.candDormant + ': ' + cd.dormant_total));
+        }
+        return out.length ? h('div', null, out) : null;
+      };
       const cardBodies = {
         gate: gateReadable ? renderGateBody(gateDataRaw, t) : null,
         brief: briefData ? renderBriefBody(briefData, t) : null,
@@ -2252,13 +2714,16 @@ window.__ModuleLoader__.load({
         lessons: renderLessonList(lessonsData),
         insightStats: renderStatsBody(statsData),
         cognitionMap: cognitionMapData ? renderCognitionMapBody(cognitionMapData, t) : null,
+        candidates: candidatesData ? renderCandidatesBody(candidatesData, t) : null,
       };
 
       // R432 灵枢外壳：sidebar 索引＋点击切视图＋breadcrumb 头（借灵枢 .shell/.sidebar/.brand/.workspace 骨）。
       // 视图切换非分页、非页内滚动——main 只渲染当前分区；指标/动作带为恒显状态条（保 R429 L0 动作层恒显）。
       // R431 自述性元文字排除：hero 副题行＋「怎么用」指南卡已移除——面板呈现数据与导航，不叙述自身。
       // L0 动作带：err/pending/overdue 聚合＋chip 点击切视图定位（恒显状态条顶层）。
-      const bandNode = (state.phase === 'ready')
+      // 工作台重构 A5：gating 改 state.data 真值——ready 或 stale（保旧数据）都渲染；
+      // 首载无数据不渲染（strip 走骨架占位，不假带）。
+      const bandNode = state.data
         ? renderActionBand(t, {
             err: gateReadable ? gateDataRaw.n_err : null,
             pending: pendingCount,
@@ -2339,18 +2804,29 @@ window.__ModuleLoader__.load({
                 title: d.bridgeReady ? t.channelOk : t.channelBad,
               })
             : null,
+          // 工作台重构 A6：刷新在途指示——按钮旁小 shimmer 点（弱在场、不抢戏；
+          // title/aria 与 t.reloading 同源；sc-skel 类借 shimmer 动画，reduced-motion 下静止）。
+          state.reloading
+            ? h('span', {
+                key: 'rl', className: 'sc-skel',
+                style: Object.assign({}, TOKEN.dot),
+                role: 'img', 'aria-label': t.reloading, title: t.reloading,
+              })
+            : null,
           h('button', {
             type: 'button',
             // UX 审查（low）：loading 期禁用，防快速连点并发 fetch 竞态（旧响应后到覆盖新响应）。
-            disabled: state.phase === 'loading',
-            style: Object.assign({}, TOKEN.button, state.phase === 'loading' ? { opacity: 0.5, cursor: 'default' } : {}),
+            // 工作台重构 A6：条件扩为 loading||reloading——后台刷新在途同样禁连点（同根因）。
+            disabled: (state.phase === 'loading' || !!state.reloading),
+            style: Object.assign({}, TOKEN.button, (state.phase === 'loading' || !!state.reloading) ? { opacity: 0.5, cursor: 'default' } : {}),
             onClick: function () { load(); },
           }, t.refresh)));
 
-      // 恒显状态条：L0 动作带＋L1 指标＋当下行（保 R429「动作层恒显」；loading/error 期隐去）。
-      const strip = (state.phase === 'ready')
+      // 工作台重构 A5：恒定框架——state.data 存在即渲染真实 strip（ready 或 stale 都渲染）；
+      // 首载无数据 → 骨架占位条（shimmer 磁贴），不塌成 null 致布局跳变。
+      const strip = state.data
         ? h('div', { style: TOKEN.strip }, bandNode, metricsRow, nowRow)
-        : null;
+        : skeletonStrip(t);
 
       // R435 视图定位句（策展·显式骨架）：每视图一句，置于主区顶。
       const taglineNode = (function () {
@@ -2427,7 +2903,7 @@ window.__ModuleLoader__.load({
           h('div', { key: 'bb', style: TOKEN.spiralRing }, [
             h('div', { key: 'rt', style: TOKEN.spiralRingTitle }, t.backboneTitle),
             h('div', { key: 'row', style: TOKEN.backboneRow }, backboneChips),
-            h('div', { key: 'iron', style: TOKEN.ironNote }, t.ironNote),
+            null,
           ]),
           h('div', { key: 'recon', style: TOKEN.spiralCanal }, reconParts.length ? reconParts.join(' · ') : '—'),
         ]);
@@ -2475,14 +2951,14 @@ window.__ModuleLoader__.load({
                   : null,
               ]);
             })),
-            h('div', { key: 'iron', style: TOKEN.ironNote }, t.ironNote),
+            null,
           ]));
         }
         // ② 闭环仪表盘：十三闭环。每环＝上栏徽标＋环名＋载体＋读数＋下钻（切对应视图）。
         // 上栏＝有面板载体（registry/视图事实）；未上栏＝载体存于仓库尚未面板化。读数取 cognition_map，缺显「—」。
         const loops = [
           { nameKey: 'loopPractice', carrier: 'practice', on: true, drill: 'practice', read: num(fr.total) },
-          { nameKey: 'loopSpiral', carrier: 'spiral', on: true, drill: 'spiral', read: pct(ver.landed_rate) },
+          { nameKey: 'loopSpiral', carrier: 'spiral', on: true, drill: 'loops', read: pct(ver.landed_rate) },
           { nameKey: 'loopGovernance', carrier: 'gate · disposition', on: true, drill: 'governance', read: num(src.criteria) },
           { nameKey: 'loopHarvest', carrier: 'harvest-queue', on: true, drill: 'cognition', read: '—' },
           { nameKey: 'loopCogGrowth', carrier: 'growth-ledger', on: true, drill: 'cognition', read: (growthTotal == null) ? '—' : String(growthTotal) },
@@ -2506,7 +2982,12 @@ window.__ModuleLoader__.load({
             }, L.on ? t.loopOnPanel : t.loopOffPanel),
             h('span', { key: 'nm', style: Object.assign({}, TOKEN.bandLabel, { flex: '0 0 100px', fontSize: 12 }) }, t[L.nameKey] || L.nameKey),
             h('span', { key: 'cr', style: Object.assign({}, TOKEN.caption, { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }), title: L.carrier }, L.carrier),
-            h('span', { key: 'rd', style: Object.assign({}, TOKEN.bandCount, { minWidth: 44 }) }, L.read),
+            h('span', Object.assign({ key: 'rd', style: Object.assign({}, TOKEN.bandCount, { minWidth: 44 }) }, L.drill ? {
+              role: 'button', tabIndex: 0, cursor: 'pointer', textDecoration: 'underline dotted',
+              title: t.loopDrill || '',
+              onClick: function () { setActiveView(L.drill); },
+              onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveView(L.drill); } },
+            } : {}), L.read),
           ];
           if (L.drill) {
             rowKids.push(h('button', {
@@ -2567,11 +3048,246 @@ window.__ModuleLoader__.load({
         return out.length ? h('div', { style: TOKEN.spiralWrap }, out) : null;
       })();
 
-      // main：当前分区视图（只渲染 activeView 的卡）；loading/error 态占位。
+      // —— 工作台重构 B1：认知网络视图（零 SVG 铁律：卡＋横档＋徽标＋流程条，
+      // 与 renderCognitionMapBody 纪律同源）。数据全取 cognition_map 聚合（cognitionMapData）；
+      // 缺数显引导卡，不假绿。字段名对齐端点实况：network 段＝kinds_top/edge_types_top/
+      // components/isolated/key_nodes（无节点/边总数字样——节点/边计数取 sources.graph，缺即「—」，不造假）。
+      const networkNode = (function () {
+        if (!cognitionMapData) {
+          return h('div', { className: 'sc-card', style: TOKEN.card },
+            h('div', { style: Object.assign({}, TOKEN.caption, { lineHeight: 1.8 }) }, t.noSection));
+        }
+        const cm = cognitionMapData;
+        const bb = cm.backbone || {};
+        const nw = cm.network || {};
+        const src = cm.sources || {};
+        const ver = cm.verification || {};
+        const fr = cm.fruits || {};
+        const isNum = function (x) { return (typeof x === 'number' && isFinite(x)); };
+        const num = function (x) { return isNum(x) ? String(x) : '—'; };
+        const pct = function (x) { return isNum(x) ? (x * 100).toFixed(1) + '%' : '—'; };
+        const out = [];
+        // ① 骨干四层投影（机制族/拓扑/格阵/认知图；缺数显「—」）。
+        const layerDefs = [
+          { name: t.layerMechMap, d: bb.mechanism_map, aKey: 'families', bKey: 'slots', aUnit: t.unitsFamilies, bUnit: t.unitsSlots },
+          { name: t.layerTopology, d: bb.topology, aKey: 'nodes', bKey: 'edges', aUnit: t.unitsNodes, bUnit: t.unitsEdges },
+          { name: t.layerLattice, d: bb.lattice, aKey: 'nodes', bKey: 'edges', aUnit: t.unitsNodes, bUnit: t.unitsEdges },
+          { name: t.layerCogGraph, d: bb.cognition_graph, aKey: 'nodes', bKey: 'edges', aUnit: t.unitsNodes, bUnit: t.unitsEdges },
+        ];
+        out.push(h('div', { key: 'bb', style: TOKEN.spiralRing }, [
+          h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.backboneTitle),
+          h('div', { key: 'row', style: TOKEN.backboneRow }, layerDefs.map(function (L, i) {
+            const ld = L.d || {};
+            const a = ld[L.aKey], b = ld[L.bKey];
+            const val = (L.d == null) ? '—'
+              : ((isNum(a) ? a + ' ' + L.aUnit : '—') + (isNum(b) ? ' / ' + b + ' ' + L.bUnit : ''));
+            return h('div', { key: i, style: TOKEN.backboneChip }, [
+              h('div', { key: 'n', style: TOKEN.backboneChipName }, L.name),
+              h('div', { key: 'v', style: TOKEN.backboneChipVal }, val),
+            ]);
+          })),
+        ]));
+        // ② 网络总览：节点/边计数取 sources.graph（认知图）；components/isolated 取 network 段；缺显「—」。
+        const gsrc = (src.graph && typeof src.graph === 'object') ? src.graph : {};
+        out.push(h('div', { key: 'ov', style: TOKEN.spiralRing }, [
+          h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.netOverviewTitle),
+          h('div', { key: 'row', style: TOKEN.badgeRow }, [
+            h('span', { key: 'nd', style: TOKEN.badge }, t.unitsNodes + ' ' + num(gsrc.nodes)),
+            h('span', { key: 'ed', style: TOKEN.badge }, t.unitsEdges + ' ' + num(gsrc.edges)),
+            h('span', { key: 'cp', style: TOKEN.badge }, t.netComponents + ' ' + num(nw.components)),
+            h('span', { key: 'is', style: TOKEN.badge }, t.netIsolated + ' ' + num(nw.isolated)),
+          ]),
+        ]));
+        // ③ hub 短句列表（key_nodes＝[[id, 短句≤60字, deg, assoc],…]；R490 hub 携关联数 deg 与邻接条目 assoc——指标＋拆解，详见 HubNodeItem）。
+        const hubs = Array.isArray(nw.key_nodes)
+          ? nw.key_nodes.filter(function (r) { return Array.isArray(r) && r[0] != null; })
+          : [];
+        if (hubs.length) {
+          out.push(h('div', { key: 'hubs', style: TOKEN.spiralRing }, [
+            h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.netKeyNodesLabel),
+            // R489 神经深挖：hub 节点＝可下钻项；R490 喂饱关联横跳＋指标拆解（deg＝关联数指标，assoc＝邻接条目＝指标之源）。
+            hubs.map(function (r, i) {
+              return h(HubNodeItem, { key: 'h' + i, id: r[0], desc: r[1], deg: r[2], assoc: r[3], t: t });
+            }),
+          ]));
+        }
+        // ④ 提取→落地流（策展流程条：实践→收割→吸收→ generalize→SOP 化→回流；
+        // 复用 spiralNode stage/arrow 样式骨架；静态策展文案，不造数字）。
+        const flowStages = [
+          { k: 'f1', label: t.netFlowPractice, desc: t.netFlowDPractice },
+          { k: 'f2', label: t.netFlowHarvest, desc: t.netFlowDHarvest },
+          { k: 'f3', label: t.netFlowAbsorb, desc: t.netFlowDAbsorb },
+          { k: 'f4', label: t.netFlowGeneralize, desc: t.netFlowDGeneralize },
+          { k: 'f5', label: t.netFlowSop, desc: t.netFlowDSop },
+          { k: 'f6', label: t.netFlowReflow, desc: t.netFlowDReflow },
+        ];
+        const flowKids = [h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.netFlowTitle)];
+        const flowRow = [];
+        flowStages.forEach(function (s, i) {
+          if (i > 0) flowRow.push(h('span', { key: 'a' + i, 'aria-hidden': true, style: TOKEN.spiralArrow }, '→'));
+          flowRow.push(h('div', { key: s.k, style: TOKEN.spiralStage }, [
+            h('div', { key: 'l', style: TOKEN.spiralStageLabel }, s.label),
+            s.desc ? h('div', { key: 's', style: TOKEN.spiralStageSub }, s.desc) : null,
+          ]));
+        });
+        flowKids.push(h('div', { key: 'rs', style: TOKEN.spiralStages }, flowRow));
+        out.push(h('div', { key: 'flow', style: TOKEN.spiralRing }, flowKids));
+        // ⑤ 落地率（verification.landed_rate → 百分比；fruits 落地/总数为佐证；
+        // 比率缺失不假绿——徽标回落中性色显「—」）。
+        out.push(h('div', { key: 'lr', style: TOKEN.spiralRing }, [
+          h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.dimLandRate),
+          h('div', { key: 'row', style: TOKEN.badgeRow }, [
+            h('span', {
+              key: 'p',
+              style: Object.assign({}, TOKEN.badge, isNum(ver.landed_rate)
+                ? { color: 'var(--dsw-alias-state-success-primary, #2da44e)' } : {}),
+            }, t.reconLanded + ' ' + pct(ver.landed_rate)),
+            h('span', { key: 'c', style: TOKEN.badge },
+              (isNum(fr.landed) ? fr.landed : '—') + ' / ' + (isNum(fr.total) ? fr.total : '—')),
+          ]),
+        ]));
+        return h('div', { style: TOKEN.spiralWrap }, out);
+      })();
+
+      // —— 工作台重构 B2：固化结构视图——沉淀下来的有效认知结构载体：
+      // ①五类账 ②承重族 ③格阵与格位（判据层统计）④SOP 范式策展卡
+      //（静态 truthful 文案：描述插件已固化的结构载体，不造数字）。cognitionMapData 缺→引导卡。
+      const structureNode = (function () {
+        if (!cognitionMapData) {
+          return h('div', { className: 'sc-card', style: TOKEN.card },
+            h('div', { style: Object.assign({}, TOKEN.caption, { lineHeight: 1.8 }) }, t.noSection));
+        }
+        const cm = cognitionMapData;
+        const sk = cm.skeleton || {};
+        const bb = cm.backbone || {};
+        const gr = sk.growth_classes || {};
+        const isNum = function (x) { return (typeof x === 'number' && isFinite(x)); };
+        const num = function (x) { return isNum(x) ? String(x) : '—'; };
+        const out = [];
+        // ① 五类账（N/M/D/C/R——果实分类学；计数，缺显「—」）。
+        const gDefs = [
+          { k: 'N', label: t.gN, color: 'var(--dsw-alias-accent, #0071e3)' },
+          { k: 'M', label: t.gM, color: 'var(--dsw-alias-accent, #0071e3)' },
+          { k: 'D', label: t.gD, color: 'var(--dsw-alias-label-secondary, inherit)' },
+          { k: 'C', label: t.gC, color: 'var(--dsw-alias-accent, #0071e3)' },
+          { k: 'R', label: t.gR, color: 'var(--dsw-alias-negative, #ff453a)' },
+        ];
+        out.push(h('div', { key: 'gr', style: TOKEN.spiralRing }, [
+          h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.growthTitle),
+          h('div', { key: 'row', style: TOKEN.badgeRow }, gDefs.map(function (g, i) {
+            const v = gr[g.k];
+            return h('span', { key: i, style: Object.assign({}, TOKEN.badge, { color: g.color }) },
+              g.label + ' ' + (isNum(v) ? v : '—'));
+          })),
+        ]));
+        // ② 承重族（families_bearing＝[[名,成员,边度],…]；双前四分位才标——判不出承重显「—」，不造承重）。
+        const bearing = Array.isArray(sk.families_bearing) ? sk.families_bearing : [];
+        out.push(h('div', { key: 'brg', style: TOKEN.spiralRing }, [
+          h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.structBearingTitle),
+          bearing.length
+            ? h('div', { key: 'row', style: TOKEN.badgeRow }, bearing.map(function (row, i) {
+                const name = Array.isArray(row) ? String(row[0]) : String(row);
+                const sub = (Array.isArray(row) && isNum(row[1]) && isNum(row[2]))
+                  ? ' ' + row[1] + '/' + row[2] : '';
+                return h('span', { key: i, style: Object.assign({}, TOKEN.badge, { color: 'var(--dsw-alias-accent, #0071e3)' }) },
+                  name + sub);
+              }))
+            : h('div', { key: 'empty', style: TOKEN.bandCount }, '—'),
+        ]));
+        // ③ 格阵与格位：lattice nodes/edges＋skeleton layers＋顶格＋机制角色＋族/方法计数（判据层统计）。
+        const lat = bb.lattice || {};
+        const skLay = (sk.layers && typeof sk.layers === 'object') ? sk.layers : {};
+        const skLayKeys = Object.keys(skLay).filter(function (k) { return skLay[k] != null; });
+        const skCell = Array.isArray(sk.cells_top)
+          ? sk.cells_top.filter(function (r) { return Array.isArray(r) && isNum(r[1]); }) : [];
+        const skMr = (sk.mech_role && typeof sk.mech_role === 'object') ? sk.mech_role : {};
+        const skMrKeys = Object.keys(skMr).filter(function (k) { return isNum(skMr[k]); });
+        const mrLabel = { infra: t.roleInfra, member: t.roleMember };
+        const latKids = [
+          h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.structLatticeTitle),
+          h('div', { key: 'row', style: TOKEN.badgeRow }, [
+            h('span', { key: 'ln', style: TOKEN.badge }, t.unitsNodes + ' ' + num(lat.nodes)),
+            h('span', { key: 'le', style: TOKEN.badge }, t.unitsEdges + ' ' + num(lat.edges)),
+            isNum(sk.families) ? h('span', { key: 'lf', style: TOKEN.badge }, t.absFamily + ' ' + sk.families) : null,
+            isNum(sk.methods) ? h('span', { key: 'lm', style: TOKEN.badge }, t.skelMethodsLabel + ' ' + sk.methods) : null,
+          ]),
+        ];
+        if (skLayKeys.length) {
+          latKids.push(h('div', { key: 'ly', style: Object.assign({}, TOKEN.caption, { margin: '6px 0 2px' }) }, t.skelLayersLabel));
+          latKids.push(h('div', { key: 'lyb', style: TOKEN.badgeRow }, skLayKeys.map(function (lk) {
+            return h('span', { key: lk, style: TOKEN.badge }, String(lk) + ' ' + skLay[lk]);
+          })));
+        }
+        if (skCell.length) {
+          latKids.push(h('div', { key: 'cl', style: Object.assign({}, TOKEN.caption, { margin: '6px 0 2px' }) }, t.skelCellsLabel));
+          latKids.push(h('div', { key: 'clb', style: TOKEN.badgeRow }, skCell.map(function (r, i) {
+            return h('span', { key: i, style: TOKEN.badge, title: String(r[0]) }, String(r[0]) + ' ' + r[1]);
+          })));
+        }
+        if (skMrKeys.length) {
+          latKids.push(h('div', { key: 'mr', style: Object.assign({}, TOKEN.caption, { marginTop: 6 }) },
+            t.skelMechRoleLabel + ': ' + skMrKeys.map(function (k) {
+              return (mrLabel[k] || String(k)) + ' ' + skMr[k];
+            }).join(' · ')));
+        }
+        out.push(h('div', { key: 'lat', style: TOKEN.spiralRing }, latKids));
+        // ④ SOP 范式策展卡（静态 truthful 文案：描述插件已固化的结构载体；不造数字）。
+        const sopLines = String(t.structSopList || '').split('\n').filter(function (s) { return s.trim(); });
+        out.push(h('div', { key: 'sop', style: TOKEN.spiralRing }, [
+          h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.structSopTitle),
+          sopLines.length
+            ? h('div', null, sopLines.map(function (s, i) {
+                return h('div', { key: i, style: Object.assign({}, TOKEN.caption, { padding: '2px 0', lineHeight: 1.6 }) }, '· ' + s.trim());
+              }))
+            : h('div', { key: 'e', style: TOKEN.bandCount }, '—'),
+        ]));
+        return h('div', { style: TOKEN.spiralWrap }, out);
+      })();
+
+      // —— 工作台重构 B3：能力·工具视图——插件能做什么：
+      // ①对话工具目录（复用 renderToolGuide；数据＝d.tools 端点供数）
+      // ②记忆机制卡 ③更新机制卡 ④数据通道卡（②③④静态 truthful 文案，不造数字）。
+      const capabilitiesNode = (function () {
+        // 静态列表卡：标题＋I18N 分行行＋可选脚注（可见文本全走 I18N，zh/en 对称）。
+        const listCard = function (k, titleKey, listKey, noteKey) {
+          const lines = String(t[listKey] || '').split('\n').filter(function (s) { return s.trim(); });
+          const kids = [h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t[titleKey])];
+          kids.push(lines.length
+            ? h('div', { key: 'ls' }, lines.map(function (s, i) {
+                return h('div', { key: i, style: Object.assign({}, TOKEN.caption, { padding: '2px 0', lineHeight: 1.6 }) }, '· ' + s.trim());
+              }))
+            : h('div', { key: 'e', style: TOKEN.bandCount }, '—'));
+          if (noteKey && t[noteKey]) {
+            kids.push(h('div', { key: 'nt', style: Object.assign({}, TOKEN.caption, { marginTop: 6, opacity: 0.85 }) }, t[noteKey]));
+          }
+          return h('div', { key: k, style: TOKEN.spiralRing }, kids);
+        };
+        const out = [];
+        // ① 对话工具目录：renderToolGuide(t, d.tools||[])——端点供工具名数组；
+        // 未供数时 renderToolGuide 返回 null → 引导文案回落（不造假目录）。
+        const guide = renderToolGuide(t, (d && Array.isArray(d.tools)) ? d.tools : []);
+        out.push(h('div', { key: 'tools', style: TOKEN.spiralRing }, [
+          h('div', { key: 'hd', style: TOKEN.spiralRingTitle }, t.capToolsTitle),
+          guide != null ? guide : h('div', { style: Object.assign({}, TOKEN.caption, { lineHeight: 1.7 }) }, t.noSection),
+        ]));
+        // ② 记忆机制（自有基础设施自足——不依赖外部记忆服务）。
+        out.push(listCard('mem', 'capMemoryTitle', 'capMemoryList', 'capMemoryNote'));
+        // ③ 更新机制（execute-all / rescan / selftest / 热载）。
+        out.push(listCard('upd', 'capUpdateTitle', 'capUpdateList', null));
+        // ④ 数据通道（端点＋段级容错＋root 解析）。
+        out.push(listCard('chan', 'capChannelTitle', 'capChannelList', null));
+        return h('div', { style: TOKEN.spiralWrap }, out);
+      })();
+
+      // 工作台重构 A4：渲染门控重写——恒定框架（侧栏/header/指标条恒在，本就在 mainContent 外），
+      // 主区只换「内容体」：
+      //   首载无数据 → 骨架屏（不再是一行文字）；
+      //   首载失败无数据 → 错误卡（errTitle/errHint/retry 文案逐字保留，仍在框架内）；
+      //   ready 或 stale 数据 → 内容体；刷新失败但仍有旧数据 → 顶部 stale 横幅（warn 边框＋数据时间＋重试）。
       let mainContent;
-      if (state.phase === 'loading') {
-        mainContent = h('div', { style: Object.assign({}, TOKEN.pre, { color: 'var(--dsw-alias-label-secondary, inherit)' }) }, t.loading);
-      } else if (state.phase === 'error') {
+      if (!state.data && state.phase === 'loading') {
+        mainContent = skeletonMain(t);
+      } else if (!state.data && state.phase === 'error') {
         mainContent = h('div', { className: 'sc-card', style: TOKEN.card },
           h('div', { style: Object.assign({}, TOKEN.error, { marginBottom: 6, fontWeight: 600 }) }, t.errTitle),
           h('div', { style: Object.assign({}, TOKEN.pre, { fontFamily: 'inherit', fontSize: 12, lineHeight: 1.6 }) }, t.errHint),
@@ -2604,26 +3320,66 @@ window.__ModuleLoader__.load({
             guide: c.guideKey ? (t[c.guideKey] || null) : null,
           });
         });
-        // R435/R440：闭环总览渲主地图；螺旋视图渲双环总览；其余视图渲卡栈；定位句恒置主区顶。
+        // R488 设计收敛：loops＝环（spiral）＋骨架阶梯（loops）两段堆叠；cognition＝拓扑（network）＋卡栈；capabilities＝能力＋固化结构（structure）堆叠。
+        // 定位句恒置主区顶（R435/R440 纪律不变）。
+        let viewKids;
+        if (activeView === 'loops') viewKids = [taglineNode, spiralNode, loopsNode];
+        else if (activeView === 'cognition') viewKids = [taglineNode, networkNode].concat(cardNodes.length ? cardNodes : [h('div', { style: TOKEN.empty }, t.none)]);
+        else if (activeView === 'capabilities') viewKids = [taglineNode, capabilitiesNode, structureNode];
+        else viewKids = [taglineNode].concat(cardNodes.length ? cardNodes : [h('div', { style: TOKEN.empty }, t.none)]);
+        // 工作台重构 A4：stale 横幅——刷新失败但仍有旧数据（warn 色边框＋数据时间＋重试；onClick=load）。
+        const staleBanner = state.staleError
+          ? h('div', {
+              className: 'sc-card',
+              style: Object.assign({}, TOKEN.card, { borderColor: 'var(--dsw-alias-state-warn-primary, #bf8700)' }),
+            },
+              h('div', {
+                style: Object.assign({}, TOKEN.pre, {
+                  fontFamily: 'inherit', fontSize: 12, lineHeight: 1.6, fontWeight: 600,
+                  color: 'var(--dsw-alias-state-warn-primary, #bf8700)',
+                }),
+              }, t.staleWarn + (d.at ? '（' + t.dataAt + ' ' + fmtStamp(d.at, t) + '）' : '')),
+              h('div', { style: Object.assign({}, TOKEN.caption, { marginTop: 4 }) }, String(state.staleError || '')),
+              h('div', { style: { marginTop: 8 } },
+                h('button', { type: 'button', style: TOKEN.button, onClick: function () { load(); } }, t.retry)))
+          : null;
+        // R491 缓存横幅：端点回落磁盘缓存（root 未定/桥未就绪）时诚实标注「显示最近完整快照」＋生成时刻＋原因＋重试。
+        // 与 staleBanner 同 warn 色系；缓存数据是补呈现、非假新鲜——时刻与原因皆真实。
+        const cachedBanner = (d.cached && d.degraded)
+          ? h('div', {
+              className: 'sc-card',
+              style: Object.assign({}, TOKEN.card, { borderColor: 'var(--dsw-alias-state-warn-primary, #bf8700)' }),
+            },
+              h('div', {
+                style: Object.assign({}, TOKEN.pre, {
+                  fontFamily: 'inherit', fontSize: 12, lineHeight: 1.6, fontWeight: 600,
+                  color: 'var(--dsw-alias-state-warn-primary, #bf8700)',
+                }),
+              }, t.cachedWarn + (d.cachedAt ? '（' + t.dataAt + ' ' + fmtStamp(d.cachedAt, t) + '）' : '')),
+              h('div', { style: Object.assign({}, TOKEN.caption, { marginTop: 4 }) }, String(d.degraded.reason || '')),
+              h('div', { style: { marginTop: 8 } },
+                h('button', { type: 'button', style: TOKEN.button, onClick: function () { load(); } }, t.retry)))
+          : null;
+        const banners = [staleBanner, cachedBanner].filter(Boolean);
         mainContent = h('div', { style: TOKEN.groupBlock },
-          (activeView === 'loops')
-            ? [taglineNode, loopsNode]
-            : (activeView === 'spiral')
-              ? [taglineNode, spiralNode]
-              : [taglineNode].concat(cardNodes.length ? cardNodes : [h('div', { style: TOKEN.empty }, t.none)]));
+          banners.length ? banners.concat(viewKids) : viewKids);
       }
       const main = h('main', { style: TOKEN.main }, mainContent);
 
       // R436 滚动修复：宿主容器若为 auto 高度，height:100% 链塌陷→主区被内容撑开无内滚动。
       // 改 100vh 给确定高度，主区（flex:1 minHeight:0 overflowY:auto）得以内滚动、侧栏恒固定。
       const rootStyle = {
-        height: '100vh', boxSizing: 'border-box',
+        // R490 滚动健壮：100vh 在「宿主面板矮于视口」时把主区滚动条顶出可视区被裁（展开内容够不着）。
+        // maxHeight:100% 令根高被宿主面板封顶（面板有定高→取面板高·面板 auto→不受限仍 100vh），
+        // 主区（flex:1 minHeight:0 overflowY:auto）任一情形都内滚、滚动条可见可拖。
+        height: '100vh', maxHeight: '100%', boxSizing: 'border-box',
         color: 'var(--dsw-alias-label-primary, inherit)',
         fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif",
       };
       // R433 苹果风格：.sc-root 作用域样式（字体栈/细滚动条/悬浮/焦点环）随面板注入；类名前缀防泄漏宿主。
-      return h('div', { className: 'sc-root', style: rootStyle },
+      return h('div', { ref: rootRef, className: 'sc-root', style: rootStyle },
         h('style', { dangerouslySetInnerHTML: { __html: SC_CSS } }),
+
         h('div', { style: TOKEN.shell },
           sidebar,
           h('div', { style: TOKEN.workspace }, wsHeader, strip, main)));

@@ -51,7 +51,10 @@ ACTION_SPECS = {
     },
     "lattice_refresh": {
         "script": "scripts/abstraction_lattice.py",
-        "args": ["--write"],
+        # R451 生长即重建机制化：--if-stale 仅在缺失/陈旧时改写（审计留痕 rebuilds.jsonl），
+        # 新鲜则跳过防 churn；与 specimens --run --if-stale 同语。execute-all 终态不变
+        # （上游刷新必使 AL 输入变陈旧→仍重建）。
+        "args": ["--write", "--if-stale"],
         "outputs": ["archive/.abstraction-lattice.json"],
         "support": 3,
         "trigger": "抽象饥饿/关系量纲缺口/伪 LOOP：重建 SOP-LOOP 抽象格",

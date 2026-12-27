@@ -1,0 +1,2 @@
+## 3. 取证纪律自declare
+全程只读（未改/建/删任何文件）；所有「活」判定基于 scripts/gate/queue 现状实测（placement_fallback harvest.py:554、_open_split :677、reflow_guard.py、journey_review.py、method_index gate:7968 fail-closed、gate 130 个 check_ 函数、disposition 册 51 条 obs9/waived9/closed30/debt3 零逾期）；「409 条」现台账未见字面，以 R464 实测分母（718/160/128）为现基线并诚实标注差异；未给低价值条目伪造价值（见 2.1 诚实放弃节）。

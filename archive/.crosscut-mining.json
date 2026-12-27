@@ -417,6 +417,46 @@
     "say_do"
    ],
    "family": null
+  },
+  {
+   "criterion": "check_skeleton_reconciliation",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "check_carrier_kernel",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "skeleton_reconciliation.py#check_pattern_consume",
+   "axis": "presence_consume",
+   "signature": [
+    "presence_consume"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "disposition_chain.py#check_dispositions",
+   "axis": "say_do",
+   "signature": [
+    "say_do"
+   ],
+   "family": null
+  },
+  {
+   "criterion": "disposition_chain.py#check_dispositions",
+   "axis": "trigger_dispose",
+   "signature": [
+    "trigger_dispose"
+   ],
+   "family": null
   }
  ],
  "clusters": [
@@ -443,6 +483,7 @@
     "check_say_do_alignment",
     "check_trigger_receipt",
     "check_verdict",
+    "disposition_chain.py#check_dispositions",
     "index_audit.py#check_operators"
    ],
    "families": [
@@ -454,7 +495,7 @@
     "MM-19",
     "MM-20"
    ],
-   "support": 16,
+   "support": 17,
    "crosscut": true,
    "covered": true,
    "covered_by": [
@@ -776,6 +817,132 @@
  ],
  "axis_clusters": [
   {
+   "axis": "presence_consume",
+   "signature": [
+    [
+     "presence_consume"
+    ]
+   ],
+   "members": [
+    "check_a4_self_audit",
+    "check_absorption_audit",
+    "check_carrier_kernel",
+    "check_cognition_topology",
+    "check_cognitive_preflight",
+    "check_essence_contract",
+    "check_multiround_ablation",
+    "check_process_gates",
+    "check_scope_split",
+    "check_signal_consumption",
+    "check_skeleton_reconciliation",
+    "check_source_coverage",
+    "check_status_axis",
+    "check_token_cost_governance",
+    "cogledger.py#check_consumption",
+    "index_audit.py#check_cross_project_reflow",
+    "semantic_alignment.py#check_coordinate_authority",
+    "skeleton_reconciliation.py#check_pattern_consume"
+   ],
+   "families": [
+    "MM-06",
+    "MM-09",
+    "MM-10",
+    "MM-11",
+    "MM-13",
+    "MM-18",
+    "MM-20"
+   ],
+   "support": 18,
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_scope",
+     "covers": [
+      "check_carrier_kernel",
+      "check_skeleton_reconciliation",
+      "check_token_cost_governance"
+     ]
+    },
+    {
+     "criterion": "check_silence_and_fail_open",
+     "covers": [
+      "check_carrier_kernel",
+      "check_skeleton_reconciliation",
+      "check_token_cost_governance"
+     ]
+    },
+    {
+     "criterion": "check_gate_sections",
+     "covers": [
+      "check_carrier_kernel",
+      "check_skeleton_reconciliation",
+      "check_token_cost_governance"
+     ]
+    },
+    {
+     "criterion": "check_flywheel",
+     "covers": [
+      "check_carrier_kernel",
+      "check_skeleton_reconciliation",
+      "check_token_cost_governance"
+     ]
+    },
+    {
+     "criterion": "check_token_cost_governance",
+     "covers": [
+      "check_carrier_kernel",
+      "check_skeleton_reconciliation"
+     ]
+    },
+    {
+     "criterion": "check_skeleton_reconciliation",
+     "covers": [
+      "check_carrier_kernel",
+      "check_token_cost_governance",
+      "skeleton_reconciliation.py#check_pattern_consume"
+     ]
+    },
+    {
+     "criterion": "check_round_alignment",
+     "covers": [
+      "check_carrier_kernel",
+      "check_skeleton_reconciliation",
+      "check_token_cost_governance"
+     ]
+    },
+    {
+     "criterion": "check_carrier_kernel",
+     "covers": [
+      "check_skeleton_reconciliation",
+      "check_token_cost_governance"
+     ]
+    },
+    {
+     "criterion": "skeleton_reconciliation.py#check_frame_anchor",
+     "covers": [
+      "check_skeleton_reconciliation",
+      "skeleton_reconciliation.py#check_pattern_consume"
+     ]
+    },
+    {
+     "criterion": "skeleton_reconciliation.py#check_layer_model_anchor",
+     "covers": [
+      "check_skeleton_reconciliation",
+      "skeleton_reconciliation.py#check_pattern_consume"
+     ]
+    },
+    {
+     "criterion": "skeleton_reconciliation.py#check_sop_anchor",
+     "covers": [
+      "check_skeleton_reconciliation",
+      "skeleton_reconciliation.py#check_pattern_consume"
+     ]
+    }
+   ],
+   "status": "covered"
+  },
+  {
    "axis": "say_do",
    "signature": [
     [
@@ -798,6 +965,7 @@
     "check_say_do_alignment",
     "check_trigger_receipt",
     "check_verdict",
+    "disposition_chain.py#check_dispositions",
     "index_audit.py#check_operators"
    ],
    "families": [
@@ -809,7 +977,7 @@
     "MM-19",
     "MM-20"
    ],
-   "support": 16,
+   "support": 17,
    "crosscut": true,
    "covered": true,
    "covered_by": [
@@ -1129,79 +1297,6 @@
    "status": "covered"
   },
   {
-   "axis": "presence_consume",
-   "signature": [
-    [
-     "presence_consume"
-    ]
-   ],
-   "members": [
-    "check_a4_self_audit",
-    "check_absorption_audit",
-    "check_cognition_topology",
-    "check_cognitive_preflight",
-    "check_essence_contract",
-    "check_multiround_ablation",
-    "check_process_gates",
-    "check_scope_split",
-    "check_signal_consumption",
-    "check_source_coverage",
-    "check_status_axis",
-    "check_token_cost_governance",
-    "cogledger.py#check_consumption",
-    "index_audit.py#check_cross_project_reflow",
-    "semantic_alignment.py#check_coordinate_authority"
-   ],
-   "families": [
-    "MM-06",
-    "MM-09",
-    "MM-10",
-    "MM-11",
-    "MM-13",
-    "MM-18",
-    "MM-20"
-   ],
-   "support": 15,
-   "crosscut": true,
-   "covered": false,
-   "covered_by": [],
-   "status": "gap"
-  },
-  {
-   "axis": "source_derived",
-   "signature": [
-    [
-     "source_derived"
-    ]
-   ],
-   "members": [
-    "check_dimension_reflow",
-    "check_host_sync",
-    "check_neg_forms",
-    "check_npm_install_freshness",
-    "check_skill_distribution",
-    "index_audit.py#check_cross_project_reflow"
-   ],
-   "families": [
-    "MM-04",
-    "MM-09",
-    "MM-13"
-   ],
-   "support": 6,
-   "crosscut": true,
-   "covered": true,
-   "covered_by": [
-    {
-     "criterion": "check_curriculum_order",
-     "covers": [
-      "check_dimension_reflow",
-      "check_neg_forms"
-     ]
-    }
-   ],
-   "status": "covered"
-  },
-  {
    "axis": "trigger_dispose",
    "signature": [
     [
@@ -1214,7 +1309,8 @@
     "check_disposition_matrix",
     "check_obs_disposition",
     "check_operator_adopt",
-    "check_round_closure"
+    "check_round_closure",
+    "disposition_chain.py#check_dispositions"
    ],
    "families": [
     "MM-04",
@@ -1222,7 +1318,7 @@
     "MM-13",
     "MM-19"
    ],
-   "support": 6,
+   "support": 7,
    "crosscut": true,
    "covered": true,
    "covered_by": [
@@ -1458,6 +1554,47 @@
       "check_operator_adopt",
       "check_round_closure"
      ]
+    },
+    {
+     "criterion": "check_round_alignment",
+     "covers": [
+      "check_dimension_reflow",
+      "check_round_closure"
+     ]
+    }
+   ],
+   "status": "covered"
+  },
+  {
+   "axis": "source_derived",
+   "signature": [
+    [
+     "source_derived"
+    ]
+   ],
+   "members": [
+    "check_dimension_reflow",
+    "check_host_sync",
+    "check_neg_forms",
+    "check_npm_install_freshness",
+    "check_skill_distribution",
+    "index_audit.py#check_cross_project_reflow"
+   ],
+   "families": [
+    "MM-04",
+    "MM-09",
+    "MM-13"
+   ],
+   "support": 6,
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_curriculum_order",
+     "covers": [
+      "check_dimension_reflow",
+      "check_neg_forms"
+     ]
     }
    ],
    "status": "covered"
@@ -1520,6 +1657,7 @@
     "check_absorption_audit",
     "check_active_cognition_loop",
     "check_ast_op_sem",
+    "check_carrier_kernel",
     "check_closure_domains",
     "check_cognition_topology",
     "check_cognitive_preflight",
@@ -1536,15 +1674,18 @@
     "check_say_do_alignment",
     "check_scope_split",
     "check_signal_consumption",
+    "check_skeleton_reconciliation",
     "check_source_coverage",
     "check_status_axis",
     "check_token_cost_governance",
     "check_trigger_receipt",
     "check_verdict",
     "cogledger.py#check_consumption",
+    "disposition_chain.py#check_dispositions",
     "index_audit.py#check_cross_project_reflow",
     "index_audit.py#check_operators",
-    "semantic_alignment.py#check_coordinate_authority"
+    "semantic_alignment.py#check_coordinate_authority",
+    "skeleton_reconciliation.py#check_pattern_consume"
    ],
    "families": [
     "MM-01",
@@ -1560,8 +1701,8 @@
     "MM-20"
    ],
    "line_support": [
-    16,
-    15
+    18,
+    17
    ],
    "crosscut": true,
    "covered": true,
@@ -1810,6 +1951,241 @@
       "presence_consume",
       "say_do"
      ]
+    },
+    {
+     "criterion": "check_round_alignment",
+     "axes": [
+      "presence_consume",
+      "say_do"
+     ]
+    }
+   ],
+   "status": "covered"
+  },
+  {
+   "axes": [
+    "presence_consume",
+    "source_derived"
+   ],
+   "shared_members": [
+    "index_audit.py#check_cross_project_reflow"
+   ],
+   "members": [
+    "check_a4_self_audit",
+    "check_absorption_audit",
+    "check_carrier_kernel",
+    "check_cognition_topology",
+    "check_cognitive_preflight",
+    "check_dimension_reflow",
+    "check_essence_contract",
+    "check_host_sync",
+    "check_multiround_ablation",
+    "check_neg_forms",
+    "check_npm_install_freshness",
+    "check_process_gates",
+    "check_scope_split",
+    "check_signal_consumption",
+    "check_skeleton_reconciliation",
+    "check_skill_distribution",
+    "check_source_coverage",
+    "check_status_axis",
+    "check_token_cost_governance",
+    "cogledger.py#check_consumption",
+    "index_audit.py#check_cross_project_reflow",
+    "semantic_alignment.py#check_coordinate_authority",
+    "skeleton_reconciliation.py#check_pattern_consume"
+   ],
+   "families": [
+    "MM-04",
+    "MM-06",
+    "MM-09",
+    "MM-10",
+    "MM-11",
+    "MM-13",
+    "MM-18",
+    "MM-20"
+   ],
+   "line_support": [
+    18,
+    6
+   ],
+   "crosscut": true,
+   "covered": true,
+   "covered_by": [
+    {
+     "criterion": "check_spaces",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_landing_consume",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_operators",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_domain_meta_ratio",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_judge_quantum",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_trigger_receipt",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_naming_lint",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_family_members",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_origin",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_mech_attribution",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "index_audit.py#check_satisfaction_relation",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_lattice",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_operator_mine",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_operator_adopt",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_criterion_synth",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_cognition_ablation",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_ast_op_sem",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_cognition_metabolism",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_family_split",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_round_closure",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_error_traverse",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_curriculum_order",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_crosscut_miner",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_control_loop_lens",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
+    },
+    {
+     "criterion": "check_round_alignment",
+     "axes": [
+      "presence_consume",
+      "source_derived"
+     ]
     }
    ],
    "status": "covered"
@@ -1820,7 +2196,8 @@
     "trigger_dispose"
    ],
    "shared_members": [
-    "check_round_closure"
+    "check_round_closure",
+    "disposition_chain.py#check_dispositions"
    ],
    "members": [
     "check_absorption_audit",
@@ -1843,6 +2220,7 @@
     "check_say_do_alignment",
     "check_trigger_receipt",
     "check_verdict",
+    "disposition_chain.py#check_dispositions",
     "index_audit.py#check_operators"
    ],
    "families": [
@@ -1856,8 +2234,8 @@
     "MM-20"
    ],
    "line_support": [
-    16,
-    6
+    17,
+    7
    ],
    "crosscut": true,
    "covered": true,
@@ -1891,6 +2269,13 @@
      ]
     },
     {
+     "criterion": "check_capacity_governance",
+     "axes": [
+      "say_do",
+      "trigger_dispose"
+     ]
+    },
+    {
      "criterion": "check_judge_quantum",
      "axes": [
       "say_do",
@@ -1899,6 +2284,13 @@
     },
     {
      "criterion": "check_trigger_receipt",
+     "axes": [
+      "say_do",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_reduce_audit",
      "axes": [
       "say_do",
       "trigger_dispose"
@@ -1927,6 +2319,13 @@
     },
     {
      "criterion": "check_mech_attribution",
+     "axes": [
+      "say_do",
+      "trigger_dispose"
+     ]
+    },
+    {
+     "criterion": "check_capacity_rate",
      "axes": [
       "say_do",
       "trigger_dispose"
@@ -2071,6 +2470,13 @@
       "say_do",
       "trigger_dispose"
      ]
+    },
+    {
+     "criterion": "check_round_alignment",
+     "axes": [
+      "say_do",
+      "trigger_dispose"
+     ]
     }
    ],
    "status": "covered"
@@ -2078,36 +2484,35 @@
   {
    "axes": [
     "presence_consume",
-    "source_derived"
+    "scope_cover"
    ],
    "shared_members": [
-    "index_audit.py#check_cross_project_reflow"
+    "check_cognitive_preflight"
    ],
    "members": [
     "check_a4_self_audit",
     "check_absorption_audit",
+    "check_carrier_kernel",
     "check_cognition_topology",
     "check_cognitive_preflight",
-    "check_dimension_reflow",
     "check_essence_contract",
-    "check_host_sync",
     "check_multiround_ablation",
-    "check_neg_forms",
-    "check_npm_install_freshness",
     "check_process_gates",
+    "check_scope",
     "check_scope_split",
     "check_signal_consumption",
-    "check_skill_distribution",
+    "check_skeleton_reconciliation",
     "check_source_coverage",
     "check_status_axis",
     "check_token_cost_governance",
     "cogledger.py#check_consumption",
     "index_audit.py#check_cross_project_reflow",
-    "semantic_alignment.py#check_coordinate_authority"
+    "semantic_alignment.py#check_coordinate_authority",
+    "skeleton_reconciliation.py#check_pattern_consume"
    ],
    "families": [
-    "MM-04",
     "MM-06",
+    "MM-08",
     "MM-09",
     "MM-10",
     "MM-11",
@@ -2116,178 +2521,59 @@
     "MM-20"
    ],
    "line_support": [
-    15,
-    6
+    18,
+    2
    ],
    "crosscut": true,
    "covered": true,
    "covered_by": [
     {
-     "criterion": "check_spaces",
+     "criterion": "check_silence_and_fail_open",
      "axes": [
       "presence_consume",
-      "source_derived"
+      "scope_cover"
      ]
     },
     {
-     "criterion": "index_audit.py#check_landing_consume",
+     "criterion": "check_gate_sections",
      "axes": [
       "presence_consume",
-      "source_derived"
+      "scope_cover"
      ]
     },
     {
-     "criterion": "index_audit.py#check_operators",
+     "criterion": "check_flywheel",
      "axes": [
       "presence_consume",
-      "source_derived"
+      "scope_cover"
      ]
     },
     {
-     "criterion": "index_audit.py#check_domain_meta_ratio",
+     "criterion": "check_token_cost_governance",
      "axes": [
       "presence_consume",
-      "source_derived"
+      "scope_cover"
      ]
     },
     {
-     "criterion": "check_judge_quantum",
+     "criterion": "check_skeleton_reconciliation",
      "axes": [
       "presence_consume",
-      "source_derived"
+      "scope_cover"
      ]
     },
     {
-     "criterion": "check_trigger_receipt",
+     "criterion": "check_round_alignment",
      "axes": [
       "presence_consume",
-      "source_derived"
+      "scope_cover"
      ]
     },
     {
-     "criterion": "check_naming_lint",
+     "criterion": "check_carrier_kernel",
      "axes": [
       "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_family_members",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_origin",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_mech_attribution",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "index_audit.py#check_satisfaction_relation",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_lattice",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_operator_mine",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_operator_adopt",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_criterion_synth",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_cognition_ablation",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_ast_op_sem",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_cognition_metabolism",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_family_split",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_round_closure",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_error_traverse",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_curriculum_order",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_crosscut_miner",
-     "axes": [
-      "presence_consume",
-      "source_derived"
-     ]
-    },
-    {
-     "criterion": "check_control_loop_lens",
-     "axes": [
-      "presence_consume",
-      "source_derived"
+      "scope_cover"
      ]
     }
    ],
@@ -2318,6 +2604,7 @@
     "check_scope",
     "check_trigger_receipt",
     "check_verdict",
+    "disposition_chain.py#check_dispositions",
     "index_audit.py#check_operators"
    ],
    "families": [
@@ -2330,75 +2617,16 @@
     "MM-20"
    ],
    "line_support": [
-    16,
-    2
-   ],
-   "crosscut": true,
-   "covered": false,
-   "covered_by": [],
-   "status": "gap"
-  },
-  {
-   "axes": [
-    "presence_consume",
-    "scope_cover"
-   ],
-   "shared_members": [
-    "check_cognitive_preflight"
-   ],
-   "members": [
-    "check_a4_self_audit",
-    "check_absorption_audit",
-    "check_cognition_topology",
-    "check_cognitive_preflight",
-    "check_essence_contract",
-    "check_multiround_ablation",
-    "check_process_gates",
-    "check_scope",
-    "check_scope_split",
-    "check_signal_consumption",
-    "check_source_coverage",
-    "check_status_axis",
-    "check_token_cost_governance",
-    "cogledger.py#check_consumption",
-    "index_audit.py#check_cross_project_reflow",
-    "semantic_alignment.py#check_coordinate_authority"
-   ],
-   "families": [
-    "MM-06",
-    "MM-08",
-    "MM-09",
-    "MM-10",
-    "MM-11",
-    "MM-13",
-    "MM-18",
-    "MM-20"
-   ],
-   "line_support": [
-    15,
+    17,
     2
    ],
    "crosscut": true,
    "covered": true,
    "covered_by": [
     {
-     "criterion": "check_silence_and_fail_open",
+     "criterion": "check_round_alignment",
      "axes": [
-      "presence_consume",
-      "scope_cover"
-     ]
-    },
-    {
-     "criterion": "check_gate_sections",
-     "axes": [
-      "presence_consume",
-      "scope_cover"
-     ]
-    },
-    {
-     "criterion": "check_flywheel",
-     "axes": [
-      "presence_consume",
+      "say_do",
       "scope_cover"
      ]
     }
@@ -2424,6 +2652,7 @@
     "check_operator_adopt",
     "check_round_closure",
     "check_skill_distribution",
+    "disposition_chain.py#check_dispositions",
     "index_audit.py#check_cross_project_reflow"
    ],
    "families": [
@@ -2434,7 +2663,7 @@
     "MM-19"
    ],
    "line_support": [
-    6,
+    7,
     6
    ],
    "crosscut": true,
@@ -2642,49 +2871,19 @@
       "source_derived",
       "trigger_dispose"
      ]
+    },
+    {
+     "criterion": "check_round_alignment",
+     "axes": [
+      "source_derived",
+      "trigger_dispose"
+     ]
     }
    ],
    "status": "covered"
   }
  ],
  "leap_candidates": [
-  {
-   "kind": "line",
-   "axis": "presence_consume",
-   "signature": [
-    [
-     "presence_consume"
-    ]
-   ],
-   "support": 15,
-   "members": [
-    "check_a4_self_audit",
-    "check_absorption_audit",
-    "check_cognition_topology",
-    "check_cognitive_preflight",
-    "check_essence_contract",
-    "check_multiround_ablation",
-    "check_process_gates",
-    "check_scope_split",
-    "check_signal_consumption",
-    "check_source_coverage",
-    "check_status_axis",
-    "check_token_cost_governance",
-    "cogledger.py#check_consumption",
-    "index_audit.py#check_cross_project_reflow",
-    "semantic_alignment.py#check_coordinate_authority"
-   ],
-   "families": [
-    "MM-06",
-    "MM-09",
-    "MM-10",
-    "MM-11",
-    "MM-13",
-    "MM-18",
-    "MM-20"
-   ],
-   "why": "横跨线无元机制覆盖——点成线的跃迁节点候选"
-  },
   {
    "kind": "line",
    "axis": "constrain_free",
@@ -2722,56 +2921,8 @@
     "MM-13"
    ],
    "why": "横跨线无元机制覆盖——点成线的跃迁节点候选"
-  },
-  {
-   "kind": "surface",
-   "axes": [
-    "say_do",
-    "scope_cover"
-   ],
-   "signature": [
-    [
-     "say_do"
-    ],
-    [
-     "scope_cover"
-    ]
-   ],
-   "support": 1,
-   "shared_members": [
-    "check_cognitive_preflight"
-   ],
-   "members": [
-    "check_absorption_audit",
-    "check_active_cognition_loop",
-    "check_ast_op_sem",
-    "check_closure_domains",
-    "check_cognitive_preflight",
-    "check_collision_selftest",
-    "check_docnum",
-    "check_family_exclusive",
-    "check_growth_loop",
-    "check_lattice",
-    "check_mechanism_map",
-    "check_round_closure",
-    "check_say_do_alignment",
-    "check_scope",
-    "check_trigger_receipt",
-    "check_verdict",
-    "index_audit.py#check_operators"
-   ],
-   "families": [
-    "MM-01",
-    "MM-07",
-    "MM-08",
-    "MM-10",
-    "MM-13",
-    "MM-19",
-    "MM-20"
-   ],
-   "why": "多线在共享判据上交汇却无面级元机制——线成面的跃迁节点候选"
   }
  ],
  "known_case_covered": true,
- "src_hash": "1570b6ef20d7bc6a"
+ "src_hash": "68a62333b488c841"
 }

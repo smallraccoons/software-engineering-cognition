@@ -47,9 +47,9 @@
   },
   "x-06dca756:1": {
    "name": "x-06dca756:1",
-   "n": 54,
+   "n": 60,
    "law_like": 0,
-   "lesson_like": 14
+   "lesson_like": 18
   },
   "x-8b8e93f0:1": {
    "name": "x-8b8e93f0:1",
@@ -65,9 +65,9 @@
   },
   "cognition:1": {
    "name": "cognition:1",
-   "n": 44,
+   "n": 53,
    "law_like": 0,
-   "lesson_like": 26
+   "lesson_like": 28
   },
   "x-ecfbcfff:1": {
    "name": "x-ecfbcfff:1",
@@ -80,6 +80,12 @@
    "n": 7,
    "law_like": 0,
    "lesson_like": 2
+  },
+  "x-cdb4ee2a:1": {
+   "name": "x-cdb4ee2a:1",
+   "n": 15,
+   "law_like": 0,
+   "lesson_like": 5
   }
  },
  "candidates": [
@@ -781,14 +787,64 @@
     "正交"
    ],
    "text": "*结论修正**：不是同一个工程缺陷，而是「**元层同源、工程层正交**」。上一轮「同一缺陷的两个投影」把元层同源误说成工程层同缺陷，精度不够。二者同源于「以有穷实例集覆盖开放集合」，但一个是扫描对象集合（射程/分母，失效=漏扫），一个是判定规则集合（判据/分子，失效=漏判），修复量纲与验证方式均不同。"
+  },
+  {
+   "domain": "x-cdb4ee2a:1",
+   "domain_name": "x-cdb4ee2a:1",
+   "kind": "lesson_like",
+   "id": "H-0787",
+   "matched_cues": [
+    "根因"
+   ],
+   "text": "机制间关联拓扑是根因级、别的手段难获得的认知：读代码只见单个机制，死锁与缺陷的根因只在机制真实交互时涌现；个体事实腐化（references 总量每轮变）而拓扑不变（自指前置死锁模式跨实例复现）；知拓扑可预判死锁并设计机制规避——这是认知金矿"
+  },
+  {
+   "domain": "x-cdb4ee2a:1",
+   "domain_name": "x-cdb4ee2a:1",
+   "kind": "lesson_like",
+   "id": "H-0788",
+   "matched_cues": [
+    "教训"
+   ],
+   "text": "处置轨迹口径教训（升维）：缺口无法自动修复（死锁）时处置轨迹不终止而升维为「诊断为什么没有机制能修它」——机制拓扑诊断产物即处置轨迹本身，比修复结果更持久；教训是「修不了」不是挂账，是已验证的结构诊断，不得据此推卸"
+  },
+  {
+   "domain": "x-cdb4ee2a:1",
+   "domain_name": "x-cdb4ee2a:1",
+   "kind": "lesson_like",
+   "id": "H-0789",
+   "matched_cues": [
+    "根因"
+   ],
+   "text": "references 总量死锁的根因（自指前置缺陷）：fail-closed 执行器（rotate_archive：gate 绿才迁）的前置条件，被它要修的问题本身否定（references 总量>500000 正是把 gate 判红的东西）→ 修复机制失效、永不能执行"
+  },
+  {
+   "domain": "x-cdb4ee2a:1",
+   "domain_name": "x-cdb4ee2a:1",
+   "kind": "lesson_like",
+   "id": "H-0790",
+   "matched_cues": [
+    "根因"
+   ],
+   "text": "该死锁叠加控制器被裁定置 observe_only（budget_governor/RUL-005）也不动，「闭环处置机制」由此暴露无机制作用的开放区——这是闭环的结构缺陷，非执行疏漏；references 红修不了的根因即此自指前置"
+  },
+  {
+   "domain": "x-cdb4ee2a:1",
+   "domain_name": "x-cdb4ee2a:1",
+   "kind": "lesson_like",
+   "id": "H-0794",
+   "matched_cues": [
+    "根因"
+   ],
+   "text": "症状计数远小于真实停摆规模：表面「3 篇到期」，普查实测 108/109 文档 review_at=R407＜cur 且 last_reviewed≥review_at→review_due 永假＝僵尸；根因是旧排程硬编码已过期窗口"
   }
  ],
  "uniformity": {
-  "n_domains": 13,
-  "domains_with_candidates": 13,
+  "n_domains": 14,
+  "domains_with_candidates": 14,
   "missing": [],
   "sample_missing": {},
   "note": "有语料且有显式迁移/反思线索的域应有候选；无线索=盲区（观测报数，不注水）"
  },
- "src_hash": "733feb8ff1a2dc88"
+ "src_hash": "1359f17d594743ef"
 }

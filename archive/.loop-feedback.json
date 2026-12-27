@@ -3,20 +3,20 @@
  "role": "derived",
  "why": "L4 语义反馈图：从 growth-ledger 显式 borrowed_from 编号派生打字边；含跨轮真实复用读数",
  "boundary": "只证台账显式借鉴/修复/落地关系；不直接证明下一轮 gate 同签名消失；跨轮复用是可复核引用读数，非疗效",
- "n_entries": 696,
- "n_edges": 537,
+ "n_entries": 733,
+ "n_edges": 580,
  "by_type": {
-  "OPERATIONALIZES_META": 34,
+  "OPERATIONALIZES_META": 36,
   "DERIVED_FROM_COGNITION": 34,
-  "BORROWED_FROM": 217,
-  "REFLOWS_TO": 94,
-  "GENERALIZES_FROM": 42,
+  "BORROWED_FROM": 252,
+  "REFLOWS_TO": 98,
+  "GENERALIZES_FROM": 43,
   "FIXES": 34,
-  "IMPLEMENTS_META": 48,
+  "IMPLEMENTS_META": 49,
   "GROUNDED_IN": 34
  },
- "n_cross_round": 236,
- "n_same_round": 301,
+ "n_cross_round": 272,
+ "n_same_round": 308,
  "reuse_by_round": {
   "322": 3,
   "323": 5,
@@ -80,20 +80,30 @@
   "418": 2,
   "420": 1,
   "424": 3,
-  "425": 2
+  "425": 2,
+  "426": 2,
+  "427": 9,
+  "428": 4,
+  "450": 4,
+  "452": 8,
+  "467": 2,
+  "468": 2,
+  "469": 2,
+  "470": 2,
+  "471": 1
  },
- "reuse_rounds_last10": 9,
+ "reuse_rounds_last10": 5,
  "window_last10": [
-  412,
-  413,
-  414,
-  415,
-  416,
-  418,
-  419,
-  420,
-  424,
-  425
+  462,
+  463,
+  464,
+  467,
+  468,
+  469,
+  470,
+  471,
+  472,
+  474
  ],
  "edges": [
   {
@@ -4391,7 +4401,351 @@
    "round": 425,
    "dst_round": 425,
    "cross_round": false
+  },
+  {
+   "src": "M-280",
+   "dst": "M-278",
+   "relation": "BORROWED_FROM",
+   "round": 426,
+   "dst_round": 424,
+   "cross_round": true
+  },
+  {
+   "src": "M-280",
+   "dst": "M-279",
+   "relation": "BORROWED_FROM",
+   "round": 426,
+   "dst_round": 425,
+   "cross_round": true
+  },
+  {
+   "src": "M-281",
+   "dst": "M-278",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 424,
+   "cross_round": true
+  },
+  {
+   "src": "M-281",
+   "dst": "M-279",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 425,
+   "cross_round": true
+  },
+  {
+   "src": "M-281",
+   "dst": "M-280",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 426,
+   "cross_round": true
+  },
+  {
+   "src": "N-367",
+   "dst": "M-278",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 424,
+   "cross_round": true
+  },
+  {
+   "src": "N-367",
+   "dst": "M-279",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 425,
+   "cross_round": true
+  },
+  {
+   "src": "N-367",
+   "dst": "M-280",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 426,
+   "cross_round": true
+  },
+  {
+   "src": "N-367",
+   "dst": "M-281",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 427,
+   "cross_round": false
+  },
+  {
+   "src": "M-282",
+   "dst": "D-257",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 425,
+   "cross_round": true
+  },
+  {
+   "src": "D-258",
+   "dst": "D-239",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 357,
+   "cross_round": true
+  },
+  {
+   "src": "D-258",
+   "dst": "M-282",
+   "relation": "OPERATIONALIZES_META",
+   "round": 427,
+   "dst_round": 427,
+   "cross_round": false
+  },
+  {
+   "src": "C-369",
+   "dst": "C-366",
+   "relation": "BORROWED_FROM",
+   "round": 427,
+   "dst_round": 407,
+   "cross_round": true
+  },
+  {
+   "src": "C-369",
+   "dst": "M-282",
+   "relation": "IMPLEMENTS_META",
+   "round": 427,
+   "dst_round": 427,
+   "cross_round": false
+  },
+  {
+   "src": "R-406",
+   "dst": "D-258",
+   "relation": "REFLOWS_TO",
+   "round": 427,
+   "dst_round": 427,
+   "cross_round": false
+  },
+  {
+   "src": "R-406",
+   "dst": "M-282",
+   "relation": "REFLOWS_TO",
+   "round": 427,
+   "dst_round": 427,
+   "cross_round": false
+  },
+  {
+   "src": "M-283",
+   "dst": "M-278",
+   "relation": "BORROWED_FROM",
+   "round": 428,
+   "dst_round": 424,
+   "cross_round": true
+  },
+  {
+   "src": "M-283",
+   "dst": "M-279",
+   "relation": "BORROWED_FROM",
+   "round": 428,
+   "dst_round": 425,
+   "cross_round": true
+  },
+  {
+   "src": "M-283",
+   "dst": "M-280",
+   "relation": "BORROWED_FROM",
+   "round": 428,
+   "dst_round": 426,
+   "cross_round": true
+  },
+  {
+   "src": "M-283",
+   "dst": "M-281",
+   "relation": "BORROWED_FROM",
+   "round": 428,
+   "dst_round": 427,
+   "cross_round": true
+  },
+  {
+   "src": "M-284",
+   "dst": "M-278",
+   "relation": "BORROWED_FROM",
+   "round": 450,
+   "dst_round": 424,
+   "cross_round": true
+  },
+  {
+   "src": "M-284",
+   "dst": "M-279",
+   "relation": "BORROWED_FROM",
+   "round": 450,
+   "dst_round": 425,
+   "cross_round": true
+  },
+  {
+   "src": "M-284",
+   "dst": "M-281",
+   "relation": "BORROWED_FROM",
+   "round": 450,
+   "dst_round": 427,
+   "cross_round": true
+  },
+  {
+   "src": "M-284",
+   "dst": "M-283",
+   "relation": "BORROWED_FROM",
+   "round": 450,
+   "dst_round": 428,
+   "cross_round": true
+  },
+  {
+   "src": "M-286",
+   "dst": "C-272",
+   "relation": "BORROWED_FROM",
+   "round": 452,
+   "dst_round": 306,
+   "cross_round": true
+  },
+  {
+   "src": "M-286",
+   "dst": "C-369",
+   "relation": "BORROWED_FROM",
+   "round": 452,
+   "dst_round": 427,
+   "cross_round": true
+  },
+  {
+   "src": "M-286",
+   "dst": "N-367",
+   "relation": "GENERALIZES_FROM",
+   "round": 452,
+   "dst_round": 427,
+   "cross_round": true
+  },
+  {
+   "src": "D-259",
+   "dst": "C-369",
+   "relation": "BORROWED_FROM",
+   "round": 452,
+   "dst_round": 427,
+   "cross_round": true
+  },
+  {
+   "src": "D-259",
+   "dst": "D-239",
+   "relation": "BORROWED_FROM",
+   "round": 452,
+   "dst_round": 357,
+   "cross_round": true
+  },
+  {
+   "src": "D-259",
+   "dst": "M-282",
+   "relation": "OPERATIONALIZES_META",
+   "round": 452,
+   "dst_round": 427,
+   "cross_round": true
+  },
+  {
+   "src": "C-370",
+   "dst": "C-318",
+   "relation": "BORROWED_FROM",
+   "round": 452,
+   "dst_round": 357,
+   "cross_round": true
+  },
+  {
+   "src": "C-370",
+   "dst": "C-369",
+   "relation": "BORROWED_FROM",
+   "round": 452,
+   "dst_round": 427,
+   "cross_round": true
+  },
+  {
+   "src": "R-407",
+   "dst": "D-259",
+   "relation": "REFLOWS_TO",
+   "round": 452,
+   "dst_round": 452,
+   "cross_round": false
+  },
+  {
+   "src": "R-407",
+   "dst": "M-286",
+   "relation": "REFLOWS_TO",
+   "round": 452,
+   "dst_round": 452,
+   "cross_round": false
+  },
+  {
+   "src": "C-371",
+   "dst": "C-351",
+   "relation": "BORROWED_FROM",
+   "round": 467,
+   "dst_round": 389,
+   "cross_round": true
+  },
+  {
+   "src": "C-371",
+   "dst": "C-355",
+   "relation": "BORROWED_FROM",
+   "round": 467,
+   "dst_round": 393,
+   "cross_round": true
+  },
+  {
+   "src": "C-372",
+   "dst": "C-351",
+   "relation": "BORROWED_FROM",
+   "round": 468,
+   "dst_round": 389,
+   "cross_round": true
+  },
+  {
+   "src": "C-372",
+   "dst": "C-371",
+   "relation": "BORROWED_FROM",
+   "round": 468,
+   "dst_round": 467,
+   "cross_round": true
+  },
+  {
+   "src": "C-373",
+   "dst": "C-351",
+   "relation": "BORROWED_FROM",
+   "round": 469,
+   "dst_round": 389,
+   "cross_round": true
+  },
+  {
+   "src": "C-373",
+   "dst": "C-372",
+   "relation": "BORROWED_FROM",
+   "round": 469,
+   "dst_round": 468,
+   "cross_round": true
+  },
+  {
+   "src": "C-374",
+   "dst": "C-351",
+   "relation": "BORROWED_FROM",
+   "round": 470,
+   "dst_round": 389,
+   "cross_round": true
+  },
+  {
+   "src": "C-374",
+   "dst": "C-373",
+   "relation": "BORROWED_FROM",
+   "round": 470,
+   "dst_round": 469,
+   "cross_round": true
+  },
+  {
+   "src": "N-369",
+   "dst": "M-227",
+   "relation": "BORROWED_FROM",
+   "round": 471,
+   "dst_round": 323,
+   "cross_round": true
   }
  ],
- "src_hash": "6ad0ffce2899a98a"
+ "src_hash": "9202a1ff38f6538a"
 }

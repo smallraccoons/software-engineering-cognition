@@ -3907,6 +3907,111 @@ def check_cognitive_preflight(root):
     return errors, warnings, rows
 
 
+def check_skeleton_reconciliation(root):
+    """R443 框架对账机制体检位：审「骨架对账律是否被对账环消费」（防死骨架）。
+
+    第一性：骨架对账律（M-278/M-279）——骨架若只声明而不被对账环（gate/selftest）
+    消费＝死骨架＝等于无骨架。该律此前只存在于认知登记（growth-ledger）与护照声明
+    （skeleton-reconciliation-v1），无独立可复算检查——正是「只声明不被消费」的
+    自我违背。本检位消费 skeleton_reconciliation，验两面：面A 死骨架检测——护照每个
+    模式是否声明消费载体且载体脚本可解析（声明 consumer 但脚本缺失/不可编译＝死骨架
+    ＝ERROR）；面B 框架对账声明——改动锚定的骨架节点（skeleton_type＋skeleton_id）在
+    对应源中实存（真对账非自填，指向不存在节点＝伪锚定/漂移＝ERROR）。判别力退化
+    （selftest 负例未抓出）判 ERROR，不得静默通过。本检位不裁定改动对错，只保证骨架
+    锚定被声明且可解析、可换人执行。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import skeleton_reconciliation as _sr
+        e, w, r = _sr.check(str(root))
+        ok_s, _rows_s = _sr.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("框架对账机制体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "SR", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("框架对账机制自证未通过（判别力退化：注入坏样本未被抓出）")
+    return errors, warnings, rows
+
+
+def check_round_alignment(root):
+    """R445 轮次对账体检位：审「工作轮（提交标签）与台账登记轮分叉」（登记滞后可见化·欠账上界）。
+
+    第一性：工作轮计数器（提交标签，每增量＋1）与台账认知登记轮（alloc_round 取号，
+    仅认知登记时＋1）是两种粒度的独立计数器，台账登记是工作的真子集（非每轮都产登记级认知），
+    分叉静默增长＝登记滞后不可见（与 alloc_round.py R39 同族；R448 判据消解：缺口是欠账上界非欠账本身）。
+    本检位消费 round_alignment 做对账三角：期望声明＝工作轮（git log 客观读最新带
+    R 标签提交），实际比较＝台账登记轮（ledger_paths.latest_titles['L'] 真值），偏差＝
+    缺口（工作轮−台账轮）>0 即登记滞后（欠账上界）报 WARN。诚实边界：只测量不改台账（append-only
+    ＋链锚，D-257 教训）；补登走 ledger_append 正门＋alloc_round 取号属回流任务射程。
+    判别力退化（selftest 负例未抓出）判 ERROR，不得静默通过。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import round_alignment as _ra
+        e, w, r = _ra.check(str(root))
+        ok_s, _rows_s = _ra.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("轮次对账体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "RND", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("轮次对账自证未通过（判别力退化：注入坏样本未被抓出）")
+    return errors, warnings, rows
+
+
+def check_carrier_kernel(root):
+    """R447 manifest 驱动载体内核体检位：审「载体护照描述符是否完备、对象源是否可解析」（元机制被门禁消费，防死机制）。
+
+    第一性：R395 元 SOP——好机制应成为载体默认继承的契约，而「manifest 驱动内核」
+    （一条通用检查读载体护照对每载体统一体检、而非每载体各写一行门禁）是真正的元机制
+    落地。carrier_kernel（R446）是其首个可复算实现——但建成不被门禁消费＝死机制（与
+    骨架对账律 M-278/M-279 同族）。本检位消费 carrier_kernel，对每载体审三面：描述符
+    完备（黄金路径四项＋治理字段）／对象源可解析（文件或 glob 命中≥1）／字段有效。
+    判别力退化（selftest 负例未抓出）判 ERROR，不得静默通过。本检位不审载体内容质量、
+    不裁定载体退场，只保证护照描述符完备、对象源可解析、可被他人消费。
+    """
+    # R46 四元组：矩阵只收 5 字段体检位行，每载体对象源解析明细走 evidence 出口。
+    errors, warnings, rows, evidence = [], [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import carrier_kernel as _ck
+        e, w, r = _ck.check(str(root))
+        ok_s, _rows_s = _ck.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("载体内核体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "CK", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows, evidence
+    errors.extend(e)
+    warnings.extend(w)
+    # R447 集成时直接 rows.extend(r) 把 8 行异 schema 明细混入覆盖矩阵，
+    # 触发 _matrix_schema_errors 硬判红（缺陷量＝矩阵/证据两出口混用，非载体本身）。
+    evidence.extend(r)
+    _summary = next((str(x.get("detail", "")) for x in r
+                     if isinstance(x, dict) and x.get("carrier") == "__summary__"), "")
+    if not ok_s:
+        errors.append("载体内核自证未通过（判别力退化：注入坏样本未被抓出）")
+    rows.append({"item": "CK", "level": "体检位",
+                 "doc": "未通过" if not ok_s else ("通过" if not (e or w) else "有缺口"),
+                 "guard": "ERROR（不可执行/自证退化）；WARN（描述符缺字段/对象源不可解析/字段非法）",
+                 "note": _summary or ("%d 条明细走 evidence 出口" % len(r))})
+    return errors, warnings, rows, evidence
+
+
 def check_active_cognition_loop(root):
     """R318 主动认知闭环体检位：审「执行层收据 + 执行回流 + 主动挖掘防重造」。
 
@@ -6802,6 +6907,46 @@ def _refresh_state_round(root):
         _swallow_trace("_refresh_state_round", 5638, _exc)
 
 
+def check_loop_disposition(root):
+    """LC「假设→应用」处置位（R475）：把反馈通道从「建议」焊成「门禁强制」。
+
+    缺陷实证（R475）：117 条带可证伪假设的陈旧认知搁置 75-150+ 轮无应用——机制存在
+    （loop_closure 能算 untested_pool），但触发靠「想起来去跑 --disposition」，于是
+    永远不跑。触发可靠性是闭环命门：本判据把处置核查绑进本来就必须过的门禁裁定面，
+    陈旧有假设未应用且无处置 → EXIT=1，不处置过不了门。
+
+    真值源唯一：与 loop_closure --disposition 同吃 archive/.loop-untested-disposition.json，
+    同阈值 stale_before=450，不另立第二真相。三态纪律沿用：apply 可逆默认 / waive 挂账 /
+    retire 外向不可逆只登记不代删。
+    """
+    try:
+        lc = _mod("loop_closure")
+        rep = lc.evaluate(root)
+        disp_rel = Path(root) / "archive" / ".loop-untested-disposition.json"
+        ud = lc.untested_disposition(rep, disp_rel=disp_rel)
+    except Exception as exc:
+        return (["LC 异常：%s" % exc], [], [])
+
+    stale = ud.get("stale_untested", 0)
+    unhandled = ud.get("unhandled") or []
+    disposed = len(ud.get("dispositions") or {})
+
+    if unhandled:
+        errors = ["LC 处置位：陈旧有假设未应用 %d 条，其中 %d 条无处置（例 %s）——「假设→应用」反馈通道开环，须对每条给 apply/waive/retire 处置（登记 archive/.loop-untested-disposition.json）后方能过门"
+                  % (stale, len(unhandled), "、".join(unhandled[:6]))]
+        doc = "未通过"
+    else:
+        errors = []
+        doc = "通过"
+
+    rows = [{"item": "LC", "level": "硬门禁",
+             "doc": doc,
+             "guard": "陈旧有假设未应用且无处置 → EXIT=1",
+             "note": "陈旧有假设未应用 %d / 已处置 %d / 无处置 %d（阈值 round<%d）"
+                     % (stale, disposed, len(unhandled), ud.get("stale_threshold", 450))}]
+    return (errors, rows, [])
+
+
 def main():
     global _T0
     _T0 = _time.perf_counter()
@@ -7050,6 +7195,13 @@ def main():
             _e, _rows, _w = check_origin(root)
         except Exception as _exc:            # 判据自身异常不得静默通过
             _e, _rows, _w = (["OI 异常：%s" % _exc], [], [])
+        errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
+        # R475 触发可靠性：「假设→应用」反馈通道的硬触发——把 loop_closure --disposition
+        # 从「建议」焊进本来就必须过的门禁裁定面。陈旧有假设未应用且无处置 → EXIT=1。
+        try:
+            _e, _rows, _w = check_loop_disposition(root)
+        except Exception as _exc:            # 判据自身异常不得静默通过
+            _e, _rows, _w = (["LC 异常：%s" % _exc], [], [])
         errors.extend(_e); rows.extend(_rows); warnings.extend(_w)
         # R160 分发边：知识态派生件的源/目标两侧对账（此前 verify 只测一侧）。
         try:
@@ -7527,6 +7679,19 @@ def main():
     errors.extend(_cpf_err)
     warnings.extend(_cpf_warn)
     rows.extend(_cpf_rows)
+    _sr_err, _sr_warn, _sr_rows = check_skeleton_reconciliation(root)
+    errors.extend(_sr_err)
+    warnings.extend(_sr_warn)
+    rows.extend(_sr_rows)
+    _ra_err, _ra_warn, _ra_rows = check_round_alignment(root)
+    errors.extend(_ra_err)
+    warnings.extend(_ra_warn)
+    rows.extend(_ra_rows)
+    _ck_err, _ck_warn, _ck_rows, _ck_evi = check_carrier_kernel(root)
+    errors.extend(_ck_err)
+    warnings.extend(_ck_warn)
+    rows.extend(_ck_rows)
+    evidence.extend(_ck_evi)
     _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root)
     errors.extend(_acl_err)
     warnings.extend(_acl_warn)

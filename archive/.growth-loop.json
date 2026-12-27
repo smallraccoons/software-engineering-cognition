@@ -1,8 +1,8 @@
 {
  "schema": 2,
  "role": "derived",
- "at": "2026-12-23T07:35:20+00:00",
- "today": "2026-12-23",
+ "at": "2026-12-27T04:19:57+00:00",
+ "today": "2026-12-27",
  "why": "R373 主动成长飞轮 v2：方向契约→P5判断/校准探针→统一队列→五模一观/注意力桶分格→白名单调度→同量复核",
  "boundary": "缺口是待处置候选，不是已证缺陷；模式/桶是注意力路由不是价值正确性证明；waiver是期限欠账；机器不代裁取向与外部归属。",
  "protocol": {
@@ -80,8 +80,353 @@
   ],
   "review": "只认同口径重算：消失才 resolved；仍在=past ineffective；新增单列"
  },
- "src_hash": "52e945f4376321f1",
+ "src_hash": "3064de2663411a37",
  "queue": [
+  {
+   "id": "G-81897173c4",
+   "key": "active_cognition_loop:stale_action_output:absorption_audit_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "absorption_audit_refresh",
+   "title": "白名单动作待执行或产物陈旧：absorption_audit_refresh",
+   "evidence": {
+    "action": "absorption_audit_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.absorption-audit.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "absorption_audit_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-23636e28b3",
+   "key": "active_cognition_loop:stale_action_output:acl_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "acl_refresh",
+   "title": "白名单动作待执行或产物陈旧：acl_refresh",
+   "evidence": {
+    "action": "acl_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.active-cognition-loop.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "acl_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-28c4ba4da1",
+   "key": "active_cognition_loop:stale_action_output:ast_op_sem_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "ast_op_sem_refresh",
+   "title": "白名单动作待执行或产物陈旧：ast_op_sem_refresh",
+   "evidence": {
+    "action": "ast_op_sem_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.ast-op-sem.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "ast_op_sem_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-002027a39b",
+   "key": "active_cognition_loop:stale_action_output:carrier_lifecycle_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "carrier_lifecycle_refresh",
+   "title": "白名单动作待执行或产物陈旧：carrier_lifecycle_refresh",
+   "evidence": {
+    "action": "carrier_lifecycle_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.carrier-lifecycle.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "carrier_lifecycle_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-e2084dc153",
+   "key": "active_cognition_loop:stale_action_output:cognition_ablation_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "cognition_ablation_refresh",
+   "title": "白名单动作待执行或产物陈旧：cognition_ablation_refresh",
+   "evidence": {
+    "action": "cognition_ablation_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.cognition-ablation.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "cognition_ablation_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-1a6177f242",
+   "key": "active_cognition_loop:stale_action_output:cognition_graph_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "cognition_graph_refresh",
+   "title": "白名单动作待执行或产物陈旧：cognition_graph_refresh",
+   "evidence": {
+    "action": "cognition_graph_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.cognition-graph.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "cognition_graph_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-92b3c6b29d",
+   "key": "active_cognition_loop:stale_action_output:cognitive_bootstrap_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "cognitive_bootstrap_refresh",
+   "title": "白名单动作待执行或产物陈旧：cognitive_bootstrap_refresh",
+   "evidence": {
+    "action": "cognitive_bootstrap_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.cognitive-bootstrap.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "cognitive_bootstrap_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-12c6b3e06e",
+   "key": "active_cognition_loop:stale_action_output:control_loop_lens_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "control_loop_lens_refresh",
+   "title": "白名单动作待执行或产物陈旧：control_loop_lens_refresh",
+   "evidence": {
+    "action": "control_loop_lens_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.control-loop-lens.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "control_loop_lens_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-b7747817a3",
+   "key": "active_cognition_loop:stale_action_output:criterion_synth_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "criterion_synth_refresh",
+   "title": "白名单动作待执行或产物陈旧：criterion_synth_refresh",
+   "evidence": {
+    "action": "criterion_synth_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.criterion-candidates.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "criterion_synth_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-91fcfb6b9a",
+   "key": "active_cognition_loop:stale_action_output:crosscut_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "crosscut_refresh",
+   "title": "白名单动作待执行或产物陈旧：crosscut_refresh",
+   "evidence": {
+    "action": "crosscut_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.crosscut-mining.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "crosscut_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-7c62c4d13c",
+   "key": "active_cognition_loop:stale_action_output:decision_closure_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "decision_closure_refresh",
+   "title": "白名单动作待执行或产物陈旧：decision_closure_refresh",
+   "evidence": {
+    "action": "decision_closure_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.decision-closure.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "decision_closure_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-f20ee16a8b",
+   "key": "active_cognition_loop:stale_action_output:deep_absorption_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "deep_absorption_refresh",
+   "title": "白名单动作待执行或产物陈旧：deep_absorption_refresh",
+   "evidence": {
+    "action": "deep_absorption_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.deep-absorption.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "deep_absorption_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-ea672c63a4",
+   "key": "active_cognition_loop:stale_action_output:dimension_reset",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "dimension_reset",
+   "title": "白名单动作待执行或产物陈旧：dimension_reset",
+   "evidence": {
+    "action": "dimension_reset",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.dimension-reflow.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "dimension_reset",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-042f820447",
+   "key": "active_cognition_loop:stale_action_output:lattice_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "lattice_refresh",
+   "title": "白名单动作待执行或产物陈旧：lattice_refresh",
+   "evidence": {
+    "action": "lattice_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.abstraction-lattice.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "lattice_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-cb8ce6b2d1",
+   "key": "active_cognition_loop:stale_action_output:metabolism_refresh",
+   "source": "active_cognition_loop",
+   "kind": "stale_action_output",
+   "subject": "metabolism_refresh",
+   "title": "白名单动作待执行或产物陈旧：metabolism_refresh",
+   "evidence": {
+    "action": "metabolism_refresh",
+    "receipt_id": null,
+    "outputs": [
+     "archive/.cognition-metabolism.json"
+    ]
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "action": "metabolism_refresh",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
   {
    "id": "G-d12118246a",
    "key": "direction_contract:direction_review_due:R409",
@@ -91,7 +436,7 @@
    "title": "方向契约到复看轮 R409：对照结果/假设决定续/改/停/退役",
    "evidence": {
     "review_at_round": "R409",
-    "current_round": 425,
+    "current_round": 480,
     "primary_bet": "R386用户定向：外部真实实践入口与验收闭环（Practice Intake Loop）——让来自用户/外部会话/项目的真实任务经MCP/CLI登记（带来源+可验收标准+owner/due），走完交付→验收→认知/教训回流；P5判断试点保持关闭、不重开；不新增P5工具/仪表。"
    },
    "decidability": "human",
@@ -104,14 +449,14 @@
    "bucket": "support"
   },
   {
-   "id": "G-dee25a11bf",
-   "key": "round_closure:round_without_reflow:R418",
+   "id": "G-5edd80208d",
+   "key": "round_closure:round_without_reflow:R461",
    "source": "round_closure",
    "kind": "round_without_reflow",
-   "subject": "R418",
-   "title": "R418 无任何补正回流 R 条（四步闭环真缺步）",
+   "subject": "R461",
+   "title": "R461 无任何补正回流 R 条（四步闭环真缺步）",
    "evidence": {
-    "round": 418
+    "round": 461
    },
    "decidability": "machine",
    "owner": "assistant",
@@ -123,14 +468,14 @@
    "bucket": null
   },
   {
-   "id": "G-c6b94f3ddb",
-   "key": "round_closure:round_without_reflow:R419",
+   "id": "G-43ac22e6d1",
+   "key": "round_closure:round_without_reflow:R462",
    "source": "round_closure",
    "kind": "round_without_reflow",
-   "subject": "R419",
-   "title": "R419 无任何补正回流 R 条（四步闭环真缺步）",
+   "subject": "R462",
+   "title": "R462 无任何补正回流 R 条（四步闭环真缺步）",
    "evidence": {
-    "round": 419
+    "round": 462
    },
    "decidability": "machine",
    "owner": "assistant",
@@ -142,14 +487,14 @@
    "bucket": null
   },
   {
-   "id": "G-efd49b2914",
-   "key": "round_closure:round_without_reflow:R420",
+   "id": "G-a7979e6882",
+   "key": "round_closure:round_without_reflow:R463",
    "source": "round_closure",
    "kind": "round_without_reflow",
-   "subject": "R420",
-   "title": "R420 无任何补正回流 R 条（四步闭环真缺步）",
+   "subject": "R463",
+   "title": "R463 无任何补正回流 R 条（四步闭环真缺步）",
    "evidence": {
-    "round": 420
+    "round": 463
    },
    "decidability": "machine",
    "owner": "assistant",
@@ -161,14 +506,14 @@
    "bucket": null
   },
   {
-   "id": "G-50ca078032",
-   "key": "round_closure:round_without_reflow:R424",
+   "id": "G-ddd37e01cb",
+   "key": "round_closure:round_without_reflow:R464",
    "source": "round_closure",
    "kind": "round_without_reflow",
-   "subject": "R424",
-   "title": "R424 无任何补正回流 R 条（四步闭环真缺步）",
+   "subject": "R464",
+   "title": "R464 无任何补正回流 R 条（四步闭环真缺步）",
    "evidence": {
-    "round": 424
+    "round": 464
    },
    "decidability": "machine",
    "owner": "assistant",
@@ -180,14 +525,223 @@
    "bucket": null
   },
   {
-   "id": "G-d202e81e89",
-   "key": "round_closure:round_without_reflow:R425",
+   "id": "G-5fa1018de8",
+   "key": "round_closure:round_without_reflow:R467",
    "source": "round_closure",
    "kind": "round_without_reflow",
-   "subject": "R425",
-   "title": "R425 无任何补正回流 R 条（四步闭环真缺步）",
+   "subject": "R467",
+   "title": "R467 无任何补正回流 R 条（四步闭环真缺步）",
    "evidence": {
-    "round": 425
+    "round": 467
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-2a944e113b",
+   "key": "round_closure:round_without_reflow:R468",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R468",
+   "title": "R468 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 468
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-656b12825c",
+   "key": "round_closure:round_without_reflow:R469",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R469",
+   "title": "R469 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 469
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-654fcd7daa",
+   "key": "round_closure:round_without_reflow:R470",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R470",
+   "title": "R470 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 470
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-9f468dcd95",
+   "key": "round_closure:round_without_reflow:R471",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R471",
+   "title": "R471 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 471
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-5af11e7bf3",
+   "key": "round_closure:round_without_reflow:R472",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R472",
+   "title": "R472 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 472
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-77e1ce661c",
+   "key": "round_closure:round_without_reflow:R474",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R474",
+   "title": "R474 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 474
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-6fbbe4d61f",
+   "key": "round_closure:round_without_reflow:R476",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R476",
+   "title": "R476 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 476
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-fa7a903a30",
+   "key": "round_closure:round_without_reflow:R477",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R477",
+   "title": "R477 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 477
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-08900b2ded",
+   "key": "round_closure:round_without_reflow:R478",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R478",
+   "title": "R478 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 478
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-4420670284",
+   "key": "round_closure:round_without_reflow:R479",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R479",
+   "title": "R479 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 479
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-31a0891988",
+   "key": "round_closure:round_without_reflow:R480",
+   "source": "round_closure",
+   "kind": "round_without_reflow",
+   "subject": "R480",
+   "title": "R480 无任何补正回流 R 条（四步闭环真缺步）",
+   "evidence": {
+    "round": 480
    },
    "decidability": "machine",
    "owner": "assistant",
@@ -204,12 +758,12 @@
    "source": "scale_redline",
    "kind": "waived_file_growth",
    "subject": "scripts/cognition_gate.py",
-   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +38",
+   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +203",
    "evidence": {
     "file": "scripts/cognition_gate.py",
-    "lines": 8042,
+    "lines": 8207,
     "base": 8004,
-    "delta": 38
+    "delta": 203
    },
    "decidability": "machine",
    "owner": "assistant",
@@ -219,9 +773,292 @@
    "due": "2027-03-31",
    "mode": null,
    "bucket": null
+  },
+  {
+   "id": "G-b4b5fd1021",
+   "key": "scale_redline:waived_file_growth:scripts/harvest.py",
+   "source": "scale_redline",
+   "kind": "waived_file_growth",
+   "subject": "scripts/harvest.py",
+   "title": "白名单文件较登记基线增长：scripts/harvest.py +121",
+   "evidence": {
+    "file": "scripts/harvest.py",
+    "lines": 1861,
+    "base": 1740,
+    "delta": 121
+   },
+   "decidability": "machine",
+   "owner": "assistant",
+   "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-35e23df2ba",
+   "key": "threshold_basis:threshold_unresolved:absorption_depth.py:STALE_ROUNDS",
+   "source": "threshold_basis",
+   "kind": "threshold_unresolved",
+   "subject": "absorption_depth.py:STALE_ROUNDS",
+   "title": "阈值 absorption_depth.py.STALE_ROUNDS=20 无依据/waiver 已失效",
+   "evidence": {
+    "file": "absorption_depth.py",
+    "name": "STALE_ROUNDS",
+    "value": "20",
+    "why": "尚无逐项证据或 waiver 登记"
+   },
+   "decidability": "measurement",
+   "owner": "assistant",
+   "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-6b14522d50",
+   "key": "threshold_basis:threshold_unresolved:reflow_guard.py:REFLOW_REQUIRED_FROM_ROUND",
+   "source": "threshold_basis",
+   "kind": "threshold_unresolved",
+   "subject": "reflow_guard.py:REFLOW_REQUIRED_FROM_ROUND",
+   "title": "阈值 reflow_guard.py.REFLOW_REQUIRED_FROM_ROUND=321 无依据/waiver 已失效",
+   "evidence": {
+    "file": "reflow_guard.py",
+    "name": "REFLOW_REQUIRED_FROM_ROUND",
+    "value": "321",
+    "why": "尚无逐项证据或 waiver 登记"
+   },
+   "decidability": "measurement",
+   "owner": "assistant",
+   "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
+  },
+  {
+   "id": "G-3a8357d56e",
+   "key": "threshold_basis:threshold_unresolved:reflow_transport.py:REGISTRY_VERSION",
+   "source": "threshold_basis",
+   "kind": "threshold_unresolved",
+   "subject": "reflow_transport.py:REGISTRY_VERSION",
+   "title": "阈值 reflow_transport.py.REGISTRY_VERSION=1 无依据/waiver 已失效",
+   "evidence": {
+    "file": "reflow_transport.py",
+    "name": "REGISTRY_VERSION",
+    "value": "1",
+    "why": "尚无逐项证据或 waiver 登记"
+   },
+   "decidability": "measurement",
+   "owner": "assistant",
+   "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+   "action": null,
+   "priority": "p1",
+   "due": "2027-03-31",
+   "mode": null,
+   "bucket": null
   }
  ],
  "schedule": [
+  {
+   "gap_id": "G-81897173c4",
+   "key": "active_cognition_loop:stale_action_output:absorption_audit_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：absorption_audit_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "absorption_audit_refresh"
+  },
+  {
+   "gap_id": "G-23636e28b3",
+   "key": "active_cognition_loop:stale_action_output:acl_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：acl_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "acl_refresh"
+  },
+  {
+   "gap_id": "G-28c4ba4da1",
+   "key": "active_cognition_loop:stale_action_output:ast_op_sem_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：ast_op_sem_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "ast_op_sem_refresh"
+  },
+  {
+   "gap_id": "G-002027a39b",
+   "key": "active_cognition_loop:stale_action_output:carrier_lifecycle_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：carrier_lifecycle_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "carrier_lifecycle_refresh"
+  },
+  {
+   "gap_id": "G-e2084dc153",
+   "key": "active_cognition_loop:stale_action_output:cognition_ablation_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：cognition_ablation_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "cognition_ablation_refresh"
+  },
+  {
+   "gap_id": "G-1a6177f242",
+   "key": "active_cognition_loop:stale_action_output:cognition_graph_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：cognition_graph_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "cognition_graph_refresh"
+  },
+  {
+   "gap_id": "G-92b3c6b29d",
+   "key": "active_cognition_loop:stale_action_output:cognitive_bootstrap_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：cognitive_bootstrap_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "cognitive_bootstrap_refresh"
+  },
+  {
+   "gap_id": "G-12c6b3e06e",
+   "key": "active_cognition_loop:stale_action_output:control_loop_lens_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：control_loop_lens_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "control_loop_lens_refresh"
+  },
+  {
+   "gap_id": "G-b7747817a3",
+   "key": "active_cognition_loop:stale_action_output:criterion_synth_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：criterion_synth_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "criterion_synth_refresh"
+  },
+  {
+   "gap_id": "G-91fcfb6b9a",
+   "key": "active_cognition_loop:stale_action_output:crosscut_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：crosscut_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "crosscut_refresh"
+  },
+  {
+   "gap_id": "G-7c62c4d13c",
+   "key": "active_cognition_loop:stale_action_output:decision_closure_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：decision_closure_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "decision_closure_refresh"
+  },
+  {
+   "gap_id": "G-f20ee16a8b",
+   "key": "active_cognition_loop:stale_action_output:deep_absorption_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：deep_absorption_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "deep_absorption_refresh"
+  },
+  {
+   "gap_id": "G-ea672c63a4",
+   "key": "active_cognition_loop:stale_action_output:dimension_reset",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：dimension_reset",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "dimension_reset"
+  },
+  {
+   "gap_id": "G-042f820447",
+   "key": "active_cognition_loop:stale_action_output:lattice_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：lattice_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "lattice_refresh"
+  },
+  {
+   "gap_id": "G-cb8ce6b2d1",
+   "key": "active_cognition_loop:stale_action_output:metabolism_refresh",
+   "lane": "auto_exec",
+   "mode": "守",
+   "bucket": "maintenance",
+   "title": "白名单动作待执行或产物陈旧：metabolism_refresh",
+   "recommendation": "经 active_cognition_loop 白名单执行并写执行收据，复核输出哈希",
+   "owner": "assistant",
+   "priority": "p0",
+   "due": "2027-03-31",
+   "action": "metabolism_refresh"
+  },
   {
    "gap_id": "G-d12118246a",
    "key": "direction_contract:direction_review_due:R409",
@@ -236,12 +1073,12 @@
    "action": null
   },
   {
-   "gap_id": "G-dee25a11bf",
-   "key": "round_closure:round_without_reflow:R418",
+   "gap_id": "G-5edd80208d",
+   "key": "round_closure:round_without_reflow:R461",
    "lane": "agent_patch",
    "mode": "炼",
    "bucket": "support",
-   "title": "R418 无任何补正回流 R 条（四步闭环真缺步）",
+   "title": "R461 无任何补正回流 R 条（四步闭环真缺步）",
    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
    "owner": "assistant",
    "priority": "p1",
@@ -249,12 +1086,12 @@
    "action": null
   },
   {
-   "gap_id": "G-c6b94f3ddb",
-   "key": "round_closure:round_without_reflow:R419",
+   "gap_id": "G-43ac22e6d1",
+   "key": "round_closure:round_without_reflow:R462",
    "lane": "agent_patch",
    "mode": "炼",
    "bucket": "support",
-   "title": "R419 无任何补正回流 R 条（四步闭环真缺步）",
+   "title": "R462 无任何补正回流 R 条（四步闭环真缺步）",
    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
    "owner": "assistant",
    "priority": "p1",
@@ -262,12 +1099,12 @@
    "action": null
   },
   {
-   "gap_id": "G-efd49b2914",
-   "key": "round_closure:round_without_reflow:R420",
+   "gap_id": "G-a7979e6882",
+   "key": "round_closure:round_without_reflow:R463",
    "lane": "agent_patch",
    "mode": "炼",
    "bucket": "support",
-   "title": "R420 无任何补正回流 R 条（四步闭环真缺步）",
+   "title": "R463 无任何补正回流 R 条（四步闭环真缺步）",
    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
    "owner": "assistant",
    "priority": "p1",
@@ -275,12 +1112,12 @@
    "action": null
   },
   {
-   "gap_id": "G-50ca078032",
-   "key": "round_closure:round_without_reflow:R424",
+   "gap_id": "G-ddd37e01cb",
+   "key": "round_closure:round_without_reflow:R464",
    "lane": "agent_patch",
    "mode": "炼",
    "bucket": "support",
-   "title": "R424 无任何补正回流 R 条（四步闭环真缺步）",
+   "title": "R464 无任何补正回流 R 条（四步闭环真缺步）",
    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
    "owner": "assistant",
    "priority": "p1",
@@ -288,12 +1125,155 @@
    "action": null
   },
   {
-   "gap_id": "G-d202e81e89",
-   "key": "round_closure:round_without_reflow:R425",
+   "gap_id": "G-5fa1018de8",
+   "key": "round_closure:round_without_reflow:R467",
    "lane": "agent_patch",
    "mode": "炼",
    "bucket": "support",
-   "title": "R425 无任何补正回流 R 条（四步闭环真缺步）",
+   "title": "R467 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-2a944e113b",
+   "key": "round_closure:round_without_reflow:R468",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R468 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-656b12825c",
+   "key": "round_closure:round_without_reflow:R469",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R469 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-654fcd7daa",
+   "key": "round_closure:round_without_reflow:R470",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R470 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-9f468dcd95",
+   "key": "round_closure:round_without_reflow:R471",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R471 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-5af11e7bf3",
+   "key": "round_closure:round_without_reflow:R472",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R472 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-77e1ce661c",
+   "key": "round_closure:round_without_reflow:R474",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R474 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-6fbbe4d61f",
+   "key": "round_closure:round_without_reflow:R476",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R476 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-fa7a903a30",
+   "key": "round_closure:round_without_reflow:R477",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R477 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-08900b2ded",
+   "key": "round_closure:round_without_reflow:R478",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R478 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-4420670284",
+   "key": "round_closure:round_without_reflow:R479",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R479 无任何补正回流 R 条（四步闭环真缺步）",
+   "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-31a0891988",
+   "key": "round_closure:round_without_reflow:R480",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "R480 无任何补正回流 R 条（四步闭环真缺步）",
    "recommendation": "补产生层修复/判据或如实说明本轮无变更；不逼造 born_from 新判据",
    "owner": "assistant",
    "priority": "p1",
@@ -306,8 +1286,60 @@
    "lane": "agent_patch",
    "mode": "炼",
    "bucket": "support",
-   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +38",
+   "title": "白名单文件较登记基线增长：scripts/cognition_gate.py +203",
    "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-b4b5fd1021",
+   "key": "scale_redline:waived_file_growth:scripts/harvest.py",
+   "lane": "agent_patch",
+   "mode": "炼",
+   "bucket": "support",
+   "title": "白名单文件较登记基线增长：scripts/harvest.py +121",
+   "recommendation": "真实拆分低耦合职责并下调登记基线；禁止仅上调基线条目或删除白名单",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-35e23df2ba",
+   "key": "threshold_basis:threshold_unresolved:absorption_depth.py:STALE_ROUNDS",
+   "lane": "measurement",
+   "mode": "探",
+   "bucket": "explore",
+   "title": "阈值 absorption_depth.py.STALE_ROUNDS=20 无依据/waiver 已失效",
+   "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-6b14522d50",
+   "key": "threshold_basis:threshold_unresolved:reflow_guard.py:REFLOW_REQUIRED_FROM_ROUND",
+   "lane": "measurement",
+   "mode": "探",
+   "bucket": "explore",
+   "title": "阈值 reflow_guard.py.REFLOW_REQUIRED_FROM_ROUND=321 无依据/waiver 已失效",
+   "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
+   "owner": "assistant",
+   "priority": "p1",
+   "due": "2027-03-31",
+   "action": null
+  },
+  {
+   "gap_id": "G-3a8357d56e",
+   "key": "threshold_basis:threshold_unresolved:reflow_transport.py:REGISTRY_VERSION",
+   "lane": "measurement",
+   "mode": "探",
+   "bucket": "explore",
+   "title": "阈值 reflow_transport.py.REGISTRY_VERSION=1 无依据/waiver 已失效",
+   "recommendation": "补可复核的世界依据/实测依据；补不到则登记带 owner/due/action 的逐项 waiver",
    "owner": "assistant",
    "priority": "p1",
    "due": "2027-03-31",
@@ -315,25 +1347,34 @@
   }
  ],
  "summary": {
-  "n_gaps": 7,
+  "n_gaps": 37,
   "by_source": {
+   "active_cognition_loop": 15,
    "direction_contract": 1,
-   "round_closure": 5,
-   "scale_redline": 1
+   "round_closure": 16,
+   "scale_redline": 2,
+   "threshold_basis": 3
   },
   "by_decidability": {
+   "machine": 33,
    "human": 1,
-   "machine": 6
+   "measurement": 3
   },
   "by_lane": {
+   "auto_exec": 15,
    "user_decision": 1,
-   "agent_patch": 6
+   "agent_patch": 18,
+   "measurement": 3
   },
   "by_mode": {
-   "炼": 7
+   "守": 15,
+   "炼": 19,
+   "探": 3
   },
   "by_bucket": {
-   "support": 7
+   "maintenance": 15,
+   "support": 19,
+   "explore": 3
   },
   "probes_ok": 12,
   "probes_total": 12
@@ -352,7 +1393,7 @@
   {
    "probe": "threshold_basis",
    "ok": true,
-   "n": 0
+   "n": 3
   },
   {
    "probe": "dimension_map",
@@ -372,12 +1413,12 @@
   {
    "probe": "scale_redline",
    "ok": true,
-   "n": 1
+   "n": 2
   },
   {
    "probe": "round_closure",
    "ok": true,
-   "n": 5
+   "n": 16
   },
   {
    "probe": "user_actions",
@@ -387,7 +1428,7 @@
   {
    "probe": "active_cognition_loop",
    "ok": true,
-   "n": 0
+   "n": 15
   },
   {
    "probe": "attention_ledger",
@@ -1841,14 +2882,14 @@
  "recurrence": {
   "G-23636e28b3": {
    "first_seen": "2026-12-20T02:42:57+00:00",
-   "observed_runs": 22,
-   "last_seen": "2026-12-23T01:17:05+00:00",
+   "observed_runs": 63,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "active_cognition_loop:stale_action_output:acl_refresh"
   },
   "G-bfc7855967": {
    "first_seen": "2026-12-20T02:42:57+00:00",
-   "observed_runs": 69,
-   "last_seen": "2026-12-23T07:35:20+00:00",
+   "observed_runs": 161,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "scale_redline:waived_file_growth:scripts/cognition_gate.py"
   },
   "G-d29517c52b": {
@@ -1883,20 +2924,20 @@
   },
   "G-1a6177f242": {
    "first_seen": "2026-12-21T00:48:56+00:00",
-   "observed_runs": 2,
-   "last_seen": "2026-12-22T05:08:36+00:00",
+   "observed_runs": 48,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "active_cognition_loop:stale_action_output:cognition_graph_refresh"
   },
   "G-ea672c63a4": {
    "first_seen": "2026-12-21T00:48:56+00:00",
-   "observed_runs": 1,
-   "last_seen": "2026-12-21T00:48:56+00:00",
+   "observed_runs": 39,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "active_cognition_loop:stale_action_output:dimension_reset"
   },
   "G-042f820447": {
    "first_seen": "2026-12-21T00:48:56+00:00",
-   "observed_runs": 3,
-   "last_seen": "2026-12-22T06:13:16+00:00",
+   "observed_runs": 47,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "active_cognition_loop:stale_action_output:lattice_refresh"
   },
   "G-e5de48fad7": {
@@ -1913,8 +2954,8 @@
   },
   "G-002027a39b": {
    "first_seen": "2026-12-21T12:11:34+00:00",
-   "observed_runs": 14,
-   "last_seen": "2026-12-23T07:23:30+00:00",
+   "observed_runs": 59,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "active_cognition_loop:stale_action_output:carrier_lifecycle_refresh"
   },
   "G-74661cc6da": {
@@ -1937,26 +2978,26 @@
   },
   "G-92b3c6b29d": {
    "first_seen": "2026-12-22T01:42:19+00:00",
-   "observed_runs": 7,
-   "last_seen": "2026-12-23T04:38:29+00:00",
+   "observed_runs": 51,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "active_cognition_loop:stale_action_output:cognitive_bootstrap_refresh"
   },
   "G-cb8ce6b2d1": {
    "first_seen": "2026-12-22T01:45:57+00:00",
-   "observed_runs": 2,
-   "last_seen": "2026-12-22T09:13:14+00:00",
+   "observed_runs": 44,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "active_cognition_loop:stale_action_output:metabolism_refresh"
   },
   "G-81897173c4": {
    "first_seen": "2026-12-22T09:06:35+00:00",
-   "observed_runs": 2,
-   "last_seen": "2026-12-22T09:13:14+00:00",
+   "observed_runs": 15,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "active_cognition_loop:stale_action_output:absorption_audit_refresh"
   },
   "G-d12118246a": {
    "first_seen": "2026-12-22T23:25:18+00:00",
-   "observed_runs": 39,
-   "last_seen": "2026-12-23T07:35:20+00:00",
+   "observed_runs": 131,
+   "last_seen": "2026-12-27T04:19:57+00:00",
    "key": "direction_contract:direction_review_due:R409"
   },
   "G-dee25a11bf": {
@@ -1988,6 +3029,234 @@
    "observed_runs": 15,
    "last_seen": "2026-12-23T07:35:20+00:00",
    "key": "round_closure:round_without_reflow:R425"
+  },
+  "G-00cf656534": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 1,
+   "last_seen": "2026-12-24T10:20:37+00:00",
+   "key": "round_closure:round_without_reflow:R450"
+  },
+  "G-d57af53da6": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 1,
+   "last_seen": "2026-12-24T10:20:37+00:00",
+   "key": "round_closure:round_without_reflow:R451"
+  },
+  "G-961d841461": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 1,
+   "last_seen": "2026-12-24T10:20:37+00:00",
+   "key": "round_closure:round_without_reflow:R453"
+  },
+  "G-40c82bb3d0": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 1,
+   "last_seen": "2026-12-24T10:20:37+00:00",
+   "key": "round_closure:round_without_reflow:R454"
+  },
+  "G-ecd38d4c31": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 49,
+   "last_seen": "2026-12-25T08:37:52+00:00",
+   "key": "round_closure:round_without_reflow:R455"
+  },
+  "G-361bc4c7b6": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 49,
+   "last_seen": "2026-12-25T08:37:52+00:00",
+   "key": "round_closure:round_without_reflow:R456"
+  },
+  "G-8e748c60fe": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 49,
+   "last_seen": "2026-12-25T08:37:52+00:00",
+   "key": "round_closure:round_without_reflow:R457"
+  },
+  "G-742482ced5": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 49,
+   "last_seen": "2026-12-25T08:37:52+00:00",
+   "key": "round_closure:round_without_reflow:R458"
+  },
+  "G-9b79bc5df2": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 49,
+   "last_seen": "2026-12-25T08:37:52+00:00",
+   "key": "round_closure:round_without_reflow:R459"
+  },
+  "G-d38609aba7": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 49,
+   "last_seen": "2026-12-25T08:37:52+00:00",
+   "key": "round_closure:round_without_reflow:R460"
+  },
+  "G-5edd80208d": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 92,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R461"
+  },
+  "G-43ac22e6d1": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 92,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R462"
+  },
+  "G-a7979e6882": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 92,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R463"
+  },
+  "G-ddd37e01cb": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 92,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R464"
+  },
+  "G-b4b5fd1021": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 92,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "scale_redline:waived_file_growth:scripts/harvest.py"
+  },
+  "G-6b14522d50": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 92,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "threshold_basis:threshold_unresolved:reflow_guard.py:REFLOW_REQUIRED_FROM_ROUND"
+  },
+  "G-3a8357d56e": {
+   "first_seen": "2026-12-24T10:20:37+00:00",
+   "observed_runs": 92,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "threshold_basis:threshold_unresolved:reflow_transport.py:REGISTRY_VERSION"
+  },
+  "G-5fa1018de8": {
+   "first_seen": "2026-12-24T15:22:06+00:00",
+   "observed_runs": 91,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R467"
+  },
+  "G-2a944e113b": {
+   "first_seen": "2026-12-24T15:22:06+00:00",
+   "observed_runs": 91,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R468"
+  },
+  "G-656b12825c": {
+   "first_seen": "2026-12-24T15:22:06+00:00",
+   "observed_runs": 91,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R469"
+  },
+  "G-654fcd7daa": {
+   "first_seen": "2026-12-24T15:22:06+00:00",
+   "observed_runs": 91,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R470"
+  },
+  "G-9f468dcd95": {
+   "first_seen": "2026-12-24T15:22:06+00:00",
+   "observed_runs": 91,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R471"
+  },
+  "G-5af11e7bf3": {
+   "first_seen": "2026-12-24T15:22:06+00:00",
+   "observed_runs": 91,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R472"
+  },
+  "G-77e1ce661c": {
+   "first_seen": "2026-12-24T15:22:06+00:00",
+   "observed_runs": 91,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R474"
+  },
+  "G-bbb7d4950b": {
+   "first_seen": "2026-12-24T15:22:06+00:00",
+   "observed_runs": 48,
+   "last_seen": "2026-12-25T08:37:52+00:00",
+   "key": "threshold_basis:threshold_unresolved:active_cognition_loop.py:DECISION_FLOOR"
+  },
+  "G-6fbbe4d61f": {
+   "first_seen": "2026-12-26T02:09:43+00:00",
+   "observed_runs": 43,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R476"
+  },
+  "G-fa7a903a30": {
+   "first_seen": "2026-12-26T02:09:43+00:00",
+   "observed_runs": 43,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R477"
+  },
+  "G-08900b2ded": {
+   "first_seen": "2026-12-26T02:09:43+00:00",
+   "observed_runs": 43,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R478"
+  },
+  "G-4420670284": {
+   "first_seen": "2026-12-26T02:09:43+00:00",
+   "observed_runs": 43,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R479"
+  },
+  "G-31a0891988": {
+   "first_seen": "2026-12-26T02:09:43+00:00",
+   "observed_runs": 43,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "round_closure:round_without_reflow:R480"
+  },
+  "G-35e23df2ba": {
+   "first_seen": "2026-12-26T08:58:03+00:00",
+   "observed_runs": 40,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "threshold_basis:threshold_unresolved:absorption_depth.py:STALE_ROUNDS"
+  },
+  "G-7c62c4d13c": {
+   "first_seen": "2026-12-26T13:37:22+00:00",
+   "observed_runs": 12,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:decision_closure_refresh"
+  },
+  "G-f20ee16a8b": {
+   "first_seen": "2026-12-26T13:37:22+00:00",
+   "observed_runs": 12,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:deep_absorption_refresh"
+  },
+  "G-28c4ba4da1": {
+   "first_seen": "2026-12-27T04:18:55+00:00",
+   "observed_runs": 3,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:ast_op_sem_refresh"
+  },
+  "G-e2084dc153": {
+   "first_seen": "2026-12-27T04:18:55+00:00",
+   "observed_runs": 3,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:cognition_ablation_refresh"
+  },
+  "G-b7747817a3": {
+   "first_seen": "2026-12-27T04:18:55+00:00",
+   "observed_runs": 3,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:criterion_synth_refresh"
+  },
+  "G-91fcfb6b9a": {
+   "first_seen": "2026-12-27T04:18:55+00:00",
+   "observed_runs": 3,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:crosscut_refresh"
+  },
+  "G-12c6b3e06e": {
+   "first_seen": "2026-12-27T04:19:32+00:00",
+   "observed_runs": 2,
+   "last_seen": "2026-12-27T04:19:57+00:00",
+   "key": "active_cognition_loop:stale_action_output:control_loop_lens_refresh"
   }
  },
  "last_review": "RV-20261220T030350Z",

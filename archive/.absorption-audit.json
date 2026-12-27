@@ -74,7 +74,7 @@
       ],
       "L2": [
        "scripts\\acl_actions.py#scripts/cognitive_bootstrap.py",
-       "scripts\\cognition_gate.py#borrowed_from"
+       "scripts\\.r463-cite-proto.py#borrowed_from"
       ],
       "L3": [
        "criteria-index:check_cognitive_bootstrap"
@@ -240,7 +240,7 @@
        "scripts\\say_do_alignment.py#audit_trail_accepted"
       ],
       "L2": [
-       "scripts\\cognitive_bootstrap.py#accepted"
+       "scripts\\absorption_depth.py#accepted"
       ]
      },
      "broke_at": "L3",
@@ -307,7 +307,7 @@
       ],
       "L2": [
        "scripts\\cognition_gate.py#correction",
-       "scripts\\bootstrap.py#补正"
+       "scripts\\absorption_depth.py#补正"
       ]
      },
      "broke_at": "L3",
@@ -811,7 +811,7 @@
        "scripts\\say_do_alignment.py#over_editing_guard"
       ],
       "L2": [
-       "scripts\\archive_lookup.py#幂等",
+       "scripts\\absorption_engagement.py#幂等",
        "scripts\\migrate_governance.py#修复器"
       ],
       "L3": [
@@ -821,7 +821,7 @@
        "gate:check_say_do_alignment"
       ],
       "L5": [
-       "scripts\\archive_lookup.py#幂等"
+       "scripts\\absorption_engagement.py#幂等"
       ]
      },
      "broke_at": null,
@@ -921,8 +921,8 @@
        "scripts\\say_do_alignment.py#fault_tolerance"
       ],
       "L2": [
-       "scripts\\active_cognition_loop.py#fail-closed",
-       "scripts\\abstraction_lattice.py#selftest"
+       "scripts\\absorption_depth.py#fail-closed",
+       "scripts\\.r463-apply-stamp-removal.py#selftest"
       ],
       "L3": [
        "criteria-index:check_silence_and_fail_open"
@@ -931,7 +931,7 @@
        "gate:check_silence_and_fail_open"
       ],
       "L5": [
-       "scripts\\active_cognition_loop.py#fail-closed"
+       "scripts\\absorption_depth.py#fail-closed"
       ]
      },
      "broke_at": null,
@@ -1127,8 +1127,8 @@
        "scripts\\say_do_alignment.py#single_source_of_truth"
       ],
       "L2": [
-       "scripts\\registry.py#registry.py",
-       "scripts\\adjudicate.py#writer"
+       "scripts\\growth_operators.py#registry.py",
+       "scripts\\.r463-apply-stamp-removal.py#writer"
       ],
       "L3": [
        "criteria-index:check_skill_distribution"
@@ -1206,5 +1206,5 @@
    ]
   }
  ],
- "src_hash": "ce4eed2edf10d44b"
+ "src_hash": "4615b4824fc5e45a"
 }

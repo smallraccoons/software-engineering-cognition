@@ -2721,7 +2721,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/landing_link.py",
    "amended": null,
    "amendment_noop": false
   },
@@ -4191,7 +4191,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/criteria_meta.py",
    "amended": null,
    "amendment_noop": false
   },
@@ -4416,7 +4416,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "archive/.dsh-status.json",
    "amended": null,
    "amendment_noop": false
   },
@@ -4431,7 +4431,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "archive/.dsh-status.json",
    "amended": null,
    "amendment_noop": false
   },
@@ -6420,34 +6420,12 @@
    "round": 322,
    "claim": "**D-214（R322）**：①**缺陷载体**＝`ast_op_sem._find_fn` 逐调用 `ast.walk` 全树（134 判据×全树=1133 万次）+ `port_audit._derived_sig` 把 gate 自写 .gate-verdict.json/.port-state.json 纳入",
    "effective": true,
-   "borrowed_from": [
-    "N-304",
-    "N-305",
-    "M-161",
-    "R277"
-   ],
+   "borrowed_from": [],
    "borrowed_bad": [],
-   "falsifier": "若 borrowed_from 引用在权威源不存在、或 perf 量纲负例未被抓出，则本认知不成立",
-   "reverse_target": [
-    "scripts/cognitive_bootstrap.py",
-    "scripts/perf_dimension.py",
-    "references/58-算子归纳与业界同构吸收.md"
-   ],
-   "reverse_ok": [
-    {
-     "raw": "scripts/cognitive_bootstrap.py",
-     "exists": true
-    },
-    {
-     "raw": "scripts/perf_dimension.py",
-     "exists": true
-    },
-    {
-     "raw": "references/58-算子归纳与业界同构吸收.md",
-     "exists": true
-    }
-   ],
-   "reflow_to": "criteria-index(check_cognitive_bootstrap/check_perf_dimension) + MM-19 + gate 元门禁",
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "",
    "amended": null,
    "amendment_noop": false
   },
@@ -6843,7 +6821,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "cognition_gate.py#check_say_do_alignment, scripts/say_do_alignment.py, references/71, archive/.say-do-alignment.json",
    "amended": null,
    "amendment_noop": false
   },
@@ -6858,7 +6836,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "cognition_gate.py#check_say_do_alignment, criteria-index(check_say_do_alignment), references/71, archive/.say-do-alignment.json",
    "amended": null,
    "amendment_noop": false
   },
@@ -6868,41 +6846,12 @@
    "round": 326,
    "claim": "**R-301（R326）**：①知行对账回流产生层：say_do_alignment 20 对账单元四类失配归零（SAY_ONLY/DO_ONLY/SAY_GT_DO/ANCHOR_WEAK 全 0），counterexample_required 锚点归位后 absorption_audit L3→L5、承重 4/",
    "effective": true,
-   "borrowed_from": [
-    "M-227",
-    "M-224",
-    "X28",
-    "check_absorption_audit",
-    "check_active_cognition_loop",
-    "MM-20"
-   ],
+   "borrowed_from": [],
    "borrowed_bad": [],
-   "falsifier": "若四类失配可失败条件被绕过、锚点合法性只审产出不审源、只扫 say→do 不扫 do→say、或改锚点无 do 侧 gate/index 真接入仍判绿，则本机制不成立",
-   "reverse_target": [
-    "scripts/absorption_audit.py",
-    "scripts/active_cognition_loop.py",
-    "scripts/docnum.py",
-    "scripts/scope_check.py"
-   ],
-   "reverse_ok": [
-    {
-     "raw": "scripts/absorption_audit.py",
-     "exists": true
-    },
-    {
-     "raw": "scripts/active_cognition_loop.py",
-     "exists": true
-    },
-    {
-     "raw": "scripts/docnum.py",
-     "exists": true
-    },
-    {
-     "raw": "scripts/scope_check.py",
-     "exists": true
-    }
-   ],
-   "reflow_to": "cognition_gate.py#check_say_do_alignment, criteria-index(check_say_do_alignment), references/71, archive/.say-do-alignment.json",
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "cognition_gate.py#check_say_do_alignment, criteria-index(check_say_do_alignment), references/71, references/66",
    "amended": null,
    "amendment_noop": false
   },
@@ -7159,17 +7108,12 @@
    "round": 330,
    "claim": "**R-303（R330）**：回流产生层——①cognition_gate.py check_family_cap 超限降 WARN（UA-01 落地）；②active_cognition_loop.py 加 `_topo_complete_errors` + acl_refresh 补 after + 新增 abs",
    "effective": true,
-   "borrowed_from": [
-    "C-294",
-    "M-231",
-    "check_active_cognition_loop",
-    "MM-20"
-   ],
+   "borrowed_from": [],
    "borrowed_bad": [],
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "cognition_gate.py#check_family_cap, scripts/active_cognition_loop.py, criteria-index(check_active_cognition_loop)",
    "amended": null,
    "amendment_noop": false
   },
@@ -7361,33 +7305,11 @@
    "round": 332,
    "claim": "**R-304（R332·用户深度吸收回流）**：回流产生层——①absorption_audit.py：WORLD_KNOWLEDGE +2 系统（engineering_cybernetics_qian 5 claims + software_architecture 4 claims）；_corpus() 排除自",
    "effective": true,
-   "borrowed_from": [
-    "check_absorption_audit",
-    "check_deep_absorption",
-    "check_say_do_alignment",
-    "N-314"
-   ],
+   "borrowed_from": [],
    "borrowed_bad": [],
    "falsifier": "",
-   "reverse_target": [
-    "scripts/absorption_audit.py",
-    "scripts/say_do_alignment.py",
-    "references/58"
-   ],
-   "reverse_ok": [
-    {
-     "raw": "scripts/absorption_audit.py",
-     "exists": true
-    },
-    {
-     "raw": "scripts/say_do_alignment.py",
-     "exists": true
-    },
-    {
-     "raw": "references/58",
-     "exists": false
-    }
-   ],
+   "reverse_target": [],
+   "reverse_ok": [],
    "reflow_to": "",
    "amended": null,
    "amendment_noop": false
@@ -7677,16 +7599,9 @@
    "borrowed_from": [],
    "borrowed_bad": [],
    "falsifier": "",
-   "reverse_target": [
-    "scripts/joint_audit.py"
-   ],
-   "reverse_ok": [
-    {
-     "raw": "scripts/joint_audit.py",
-     "exists": true
-    }
-   ],
-   "reflow_to": "cognition_gate.py#check_joint_audit",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "",
    "amended": null,
    "amendment_noop": false
   },
@@ -9191,27 +9106,17 @@
     "check_history_scope"
    ],
    "borrowed_bad": [],
-   "falsifier": "若 specimens --if-stale 仍全量跑 26 样本 / 或 M 条目未入账 / 则不成",
+   "falsifier": "若 gate 仍报借肩假引用则不成立",
    "reverse_target": [
-    "scripts/specimens.py",
-    "scripts/active_cognition_loop.py",
-    "references/74-调度与成本SOP.md"
+    "archive/governance/growth-ledger.md"
    ],
    "reverse_ok": [
     {
-     "raw": "scripts/specimens.py",
-     "exists": true
-    },
-    {
-     "raw": "scripts/active_cognition_loop.py",
-     "exists": true
-    },
-    {
-     "raw": "references/74-调度与成本SOP.md",
+     "raw": "archive/governance/growth-ledger.md",
      "exists": true
     }
    ],
-   "reflow_to": "scripts/specimens.py#--if-stale",
+   "reflow_to": "cognition_gate.py#check_borrowed",
    "amended": [
     {
      "field": "borrowed_from",
@@ -9226,6 +9131,27 @@
       "check_journey_review",
       "check_history_scope"
      ]
+    },
+    {
+     "field": "falsifier",
+     "before": "若 specimens --if-stale 仍全量跑 26 样本 / 或 M 条目未入账 / 则不成",
+     "after": "若 gate 仍报借肩假引用则不成立"
+    },
+    {
+     "field": "reverse_target",
+     "before": [
+      "scripts/specimens.py",
+      "scripts/active_cognition_loop.py",
+      "references/74-调度与成本SOP.md"
+     ],
+     "after": [
+      "archive/governance/growth-ledger.md"
+     ]
+    },
+    {
+     "field": "reflow_to",
+     "before": "scripts/specimens.py#--if-stale",
+     "after": "cognition_gate.py#check_borrowed"
     }
    ],
    "amendment_noop": false
@@ -13401,22 +13327,10 @@
     "N-354"
    ],
    "borrowed_bad": [],
-   "falsifier": "若回执 source_root 可达且含完整引擎载荷时，子进程仍改用脚本位置/ENG 根执行，或 n_warn 变动仍改变 journey_review 的源哈希，则本条被证伪。",
-   "reverse_target": [
-    "scripts/spiral_run.py",
-    "scripts/journey_review.py"
-   ],
-   "reverse_ok": [
-    {
-     "raw": "scripts/spiral_run.py",
-     "exists": true
-    },
-    {
-     "raw": "scripts/journey_review.py",
-     "exists": true
-    }
-   ],
-   "reflow_to": "执行根单一入口 scripts/spiral_run.py::_exec_root；哈希稳定字段单一入口 scripts/journey_review.py::_stable；S23/S6/S7 自证",
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "",
    "amended": null,
    "amendment_noop": false
   },
@@ -13515,7 +13429,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/practice_loop.py + references/106",
    "amended": null,
    "amendment_noop": false
   },
@@ -13553,7 +13467,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/practice_loop.py",
    "amended": null,
    "amendment_noop": false
   },
@@ -13591,7 +13505,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/self_health.py",
    "amended": null,
    "amendment_noop": false
   },
@@ -13629,7 +13543,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/reuse_engagement.py, scripts/archive_lookup.py, archive/.ref-access.jsonl",
    "amended": null,
    "amendment_noop": false
   },
@@ -13667,7 +13581,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/ref_lifecycle.py + references/110",
    "amended": null,
    "amendment_noop": false
   },
@@ -13705,7 +13619,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/ref_lifecycle.py + references/111",
    "amended": null,
    "amendment_noop": false
   },
@@ -13774,7 +13688,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/ref_lifecycle.py + scripts/rotate_archive.py",
    "amended": null,
    "amendment_noop": false
   },
@@ -13843,7 +13757,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/carrier_lifecycle.py",
    "amended": null,
    "amendment_noop": false
   },
@@ -13881,7 +13795,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/carrier_lifecycle.py + references/114",
    "amended": null,
    "amendment_noop": false
   },
@@ -13955,7 +13869,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "references/115 + M-275",
    "amended": null,
    "amendment_noop": false
   },
@@ -13993,7 +13907,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/pattern_governance.py + archive/governance/carrier-manifest.json + references/116",
    "amended": null,
    "amendment_noop": false
   },
@@ -14069,7 +13983,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "archive/governance/carrier-manifest.json + scripts/pattern_governance.py",
    "amended": null,
    "amendment_noop": false
   },
@@ -14088,7 +14002,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/carrier_lifecycle.py + archive/governance/carrier-manifest.json",
    "amended": null,
    "amendment_noop": false
   },
@@ -14126,7 +14040,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/carrier_lifecycle.py + scripts/ref_lifecycle.py",
    "amended": null,
    "amendment_noop": false
   },
@@ -14164,7 +14078,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/flywheel.py + check_flywheel",
    "amended": null,
    "amendment_noop": false
   },
@@ -14202,7 +14116,7 @@
    "falsifier": "",
    "reverse_target": [],
    "reverse_ok": [],
-   "reflow_to": "",
+   "reflow_to": "scripts/journey_review.py + scripts/verdict.py + check_journey_review",
    "amended": null,
    "amendment_noop": false
   },
@@ -14405,22 +14319,10 @@
     "C-366"
    ],
    "borrowed_bad": [],
-   "falsifier": "若标题括注轮次补建节点后 build 的 stale 回弹 >0，或 8c-bis 再出现无节点先连边，则本新增机制不成立。",
-   "reverse_target": [
-    "scripts/cognition_topology.py",
-    "references/76-四层图与语义债第一性治理.md"
-   ],
-   "reverse_ok": [
-    {
-     "raw": "scripts/cognition_topology.py",
-     "exists": true
-    },
-    {
-     "raw": "references/76-四层图与语义债第一性治理.md",
-     "exists": true
-    }
-   ],
-   "reflow_to": "scripts/cognition_topology.py#8c-bis 权威源轮次节点前置建点",
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "",
    "amended": null,
    "amendment_noop": false
   },
@@ -14958,9 +14860,994 @@
    "reflow_to": "cg structural 节点（链锚更正通道）；下一轮候选——①台账写入口是否加「就地编辑防护」（只读钩子/哈希预检）；②括号说明的解析器容缺持保留（纯 ID 纪律不变）。",
    "amended": null,
    "amendment_noop": false
+  },
+  {
+   "id": "M-280",
+   "kind": "M",
+   "round": 426,
+   "claim": "**M-280（R426·回流补登：元机制 SOP 化与 manifest 驱动载体内核门禁集成——工作轮线 R443–R447）** 用户指令「1、专项轮推进 2、按照第一性原理继续推进回流」。本条为认知插件元 SOP 推进轮（git 工作轮 R446–R447，提交 5b24171/15ec2dc/753a886）",
+   "effective": true,
+   "borrowed_from": [
+    "M-279",
+    "M-278"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若载体护照「只声明不被消费」仍能运转（carrier_kernel 不被门禁消费却不报死机制）、或 manifest 驱动体检漏掉手写行能抓的描述符缺口／对象源不可解析案（内核判别力弱于手写行）、或新载体仍须手写门禁行才被消费（manifest 驱动非必要）、或本回流条被 round_alignment/collision_scan 解析为异常（正门路径错），则本认知被证伪。",
+   "reverse_target": [
+    "scripts/carrier_kernel.py",
+    "scripts/cognition_gate.py",
+    "archive/governance/carrier-manifest.json"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/carrier_kernel.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    },
+    {
+     "raw": "archive/governance/carrier-manifest.json",
+     "exists": true
+    }
+   ],
+   "reflow_to": "cg contextual 节点 mem_1798040984497_c0ffe5（manifest 驱动载体内核 carrier_kernel，CCG 六要素）；下一轮候选——①RL/CL 手写门禁行全量统一进 manifest 驱动（专项轮后续，需全量 gate 验证）；②循 R395 优先级全景登记新载体（mechanism→growth→PIL）；③两线分叉的结构性消解：非每一工作轮必产台账登记，round_alignment 缺口判据或许须区分「未登记认知」与「该轮无认知」以免把纯实现轮误报为回流欠账。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-281",
+   "kind": "M",
+   "round": 427,
+   "claim": "**M-281（R427·判据消解：对账偏差腿代理认知地位——round_alignment 类别错误纠正）** 用户指令「1、主攻两线分叉的判据消解，按照第一性原理推进非实例修复，注意SOP机制、元机制、框架、模式和范式的抽取，抽取过程尽量SOP，这样便于复用和推广。」本条为 git 工作轮 R448 判据消解的回流",
+   "effective": true,
+   "borrowed_from": [
+    "M-278",
+    "M-279",
+    "M-280"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若①缺口>0 仍被判为 debt 且门禁/selftest 未抓出（判据回归不可检）、或②「诚实报滞差不谎称欠账」判据被证实际导致回流欠账漏检（代理框定有害）、或③对账三角偏差腿能把代理量升格为直接量而不误指射程（偏差腿纪律非必要）、或④护照 desc 消解后语义与 round_alignment 实际行为分叉（骨架对账断裂·死骨架），则本认知被证伪。",
+   "reverse_target": [
+    "scripts/round_alignment.py",
+    "archive/governance/carrier-manifest.json",
+    "scripts/cognition_gate.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/round_alignment.py",
+     "exists": true
+    },
+    {
+     "raw": "archive/governance/carrier-manifest.json",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "cg contextual 节点 mem_1798074169754_6cf6ef（判据消解·对账偏差腿代理认知地位，CCG 六要素；问题侧见两线分叉结构认知 mem_1798073624765_5420cf）；下一轮候选——①真欠账测量（逐轮认知信号）是否值得建（需每工作轮增认知信号采集，成本效益待裁）；②偏差腿纪律是否升独立模式条目（proxy-status-v1）或留 reconciliation-triangle-v1 内；③其他对账实例（say_do_alignment 等）是否共用同一偏差腿纪律。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "N-367",
+   "kind": "N",
+   "round": 427,
+   "claim": "**N-367（R427·自动体检：新机制接入必须复用既有元契约出口）** 本轮 observe 档体检（无 AI 触发器）与语义审视归纳出同一复发族：R443–R447 新增的骨架对账、轮次对账、manifest 驱动载体内核，在接入门禁/拓扑/判据索引时各自绕过了既有元契约——载体内核把每载体对象源明细直接 `ro",
+   "effective": true,
+   "borrowed_from": [
+    "M-278",
+    "M-279",
+    "M-280",
+    "M-281"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若载体内核明细仍混入矩阵、D-257→N-98 仍判 CORRECTS、CT orphan>0 却门禁全绿，或真修正例 C-154→C-153/C-195→C-194 被误降为 REFERENCES，则本认知被证伪。",
+   "reverse_target": [
+    "scripts/cognition_gate.py",
+    "scripts/cognition_topology.py",
+    "archive/.criteria-index.json"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_topology.py",
+     "exists": true
+    },
+    {
+     "raw": "archive/.criteria-index.json",
+     "exists": true
+    }
+   ],
+   "reflow_to": "产生层双根同步（cognition_gate.py#check_carrier_kernel 四元组、cognition_topology.py#_relation_type 语境排除＋S18、registry.add_criterion 六条登记）；下一轮候选——把「新判据接入必过 CT 登记＋出口 schema 自证」固化为接入清单 SOP。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-282",
+   "kind": "M",
+   "round": 427,
+   "claim": "**M-282（R427·方法：强语义边两阶段定型与双向判别力自证）** 对五类生长关系定型采用「先剥引文/代码跨度（R306 `_unquoted`），再查目标号紧后的引用性标记（同族/参见/参照/沿用/援引/继承/类比/原则）」两阶段法；命中引用语境即降 REFERENCES，不增删关键词集。判据量对齐缺陷量：缺陷",
+   "effective": true,
+   "borrowed_from": [
+    "N-366",
+    "C-154",
+    "C-195",
+    "D-257"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若真修正例（C-154→C-153、C-195→C-194）被误降、或 D-257→N-98 仍判 CORRECTS、或 selftest 少于 23 案通过，则本方法被证伪。",
+   "reverse_target": [
+    "scripts/cognition_topology.py",
+    "scripts/cognition_gate.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/cognition_topology.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "scripts/cognition_topology.py#_relation_type（唯一关系定型入口）＋ selftest 新增 S18；派生图经 `cognition_topology.py --build` 重算，禁手改 .cognition-topology。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "D-258",
+   "kind": "D",
+   "round": 427,
+   "claim": "**D-258（R427·缺陷：R443–R447 新机制接入绕过既有元契约出口）** 缺陷载体＝`scripts/cognition_gate.py#check_carrier_kernel`（R447 集成）、`scripts/cognition_topology.py#_relation_type`（R306 射",
+   "effective": true,
+   "borrowed_from": [
+    "N-366",
+    "M-282",
+    "D-239"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若修复后 _matrix_schema_errors 仍有异 schema 行、CT orphan>0、RV-T1 仍含 D-257→N-98 假边，或上述三处产生层回退却门禁全绿，则本缺陷归因被证伪。",
+   "reverse_target": [
+    "scripts/cognition_gate.py",
+    "scripts/cognition_topology.py",
+    "scripts/registry.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_topology.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/registry.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "产生层三处修复＋双根字节回流（备份 .bak-spiral-20261224-0910 / .criteria-index.json.bak-spiral-20261224-0922）；正规入口重跑 negderived --scan / specimens --run / cognition_topology --build。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-369",
+   "kind": "C",
+   "round": 427,
+   "claim": "**C-369（R427·自动体检语义审视结论与诚实边界）** 对 observe 报告 7 条候选逐条独立证伪：RV-M1（收据 FAIL）经本轮状态根收据 30E/19W 复核实证为真缺口，非过期自证；RV-M2（回归集状态失配）经 `.specimens-state.json` src_hash 8481c0be",
+   "effective": true,
+   "borrowed_from": [
+    "C-366",
+    "N-366",
+    "M-282"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若任一宣称「已修复」项无当前 source_hash 收据或无本轮磁盘证据、或 WARN 下降无集合差集凭据、或语义审视为 NOT_PERFORMED 却宣称已审，则本结论被证伪。",
+   "reverse_target": [
+    "scripts/spiral_run.py",
+    "scripts/cognition_gate.py",
+    "scripts/cognition_topology.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/spiral_run.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_topology.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "机械审视候选→宿主语义证伪→产生层修复→正规入口派生重建→重跑 observe 对齐收据；脚本 semantic_review=NOT_PERFORMED 边界如实保留。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "R-406",
+   "kind": "R",
+   "round": 427,
+   "claim": "**R-406（R427·失败回流：新机制接入绕过元契约，回流产生层与唯一登记入口）** 回流对象非派生产物：①`scripts/cognition_gate.py#check_carrier_kernel` 改 R46 四元组（矩阵只收 CK 体检位行，明细走 evidence 出口），调用点 `evidence.e",
+   "effective": true,
+   "borrowed_from": [
+    "D-258",
+    "M-282",
+    "N-366"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若双根字节不一致、备份缺失不可回退、派生链未走正规入口而手改 .neg-forms/.specimens/.cognition-topology、或回退任一产生层后门禁仍全绿，则本回流被证伪。",
+   "reverse_target": [
+    "scripts/cognition_gate.py",
+    "scripts/cognition_topology.py",
+    "scripts/registry.py",
+    "archive/.criteria-index.json"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_topology.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/registry.py",
+     "exists": true
+    },
+    {
+     "raw": "archive/.criteria-index.json",
+     "exists": true
+    }
+   ],
+   "reflow_to": "产生层已落盘并双根同步；下一轮候选——把 R46/R160/R306 三条元契约收进新判据接入 SOP，减少跨轮复发。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-283",
+   "kind": "M",
+   "round": 428,
+   "claim": "**M-283（R428·判据消解：矛盾深度消解与SOP抽取——三脚本非实例修复＋矛盾消融五步法）** 用户指令「1、继续推进矛盾深度消解，可以使用多智能体加速 2、思考解决矛盾消融的过程是否可以提取SOP机制、元机制、模式和范式？更具备推广价值」。本条为 git 工作轮 R449 矛盾深度消解的回流登记：①多智能体审",
+   "effective": true,
+   "borrowed_from": [
+    "M-278",
+    "M-279",
+    "M-280",
+    "M-281"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若①修复后三脚本 selftest 判别案抓不住原类别错误回归（修复无判别力）、或②contradiction-dissolution-sop-v1 模式 consumer 为死骨架（say_do --selftest 不可解析）而门禁全绿、或③偏差腿纪律四升格族在任何对账实例有反例（代理量可升格为直接量而不误指射程）、或④SOP 五步法被证不可推广（仅适用 say_do 单案·不能覆盖 skeleton/carrier 修复），则本认知被证伪。",
+   "reverse_target": [
+    "scripts/say_do_alignment.py",
+    "scripts/skeleton_reconciliation.py",
+    "scripts/carrier_kernel.py",
+    "scripts/budget_action.py",
+    "archive/governance/carrier-manifest.json"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/say_do_alignment.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/skeleton_reconciliation.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/carrier_kernel.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/budget_action.py",
+     "exists": true
+    },
+    {
+     "raw": "archive/governance/carrier-manifest.json",
+     "exists": true
+    }
+   ],
+   "reflow_to": "cg contextual 节点 mem_1798075783310_3528d1（矛盾消融五步法·CCG 六要素）；下一轮候选——①偏差腿纪律四升格族是否升独立模式条目（proxy-status-v1）或留 contradiction-dissolution-sop-v1 内；②其他对账实例（collision_scan/gap_probe 等）是否共用同一五步法；③真欠账测量（逐轮认知信号）是否值得建（成本效益待裁）。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-284",
+   "kind": "M",
+   "round": 450,
+   "claim": "**M-284（R450·生长拓扑SOP化：实践-抽象路径明晰与协同机制强化——两指令统一收束）** 用户指令 R450：「1、思考 L16 层参考的实践-抽象路径与自身对照。自身路径明晰吗？辨析这是骨架吗？这算什么？需将自身实践定义 SOP 化·避免复杂工程的实践冲突与熵增·推进第一性非实例修复·明晰自身。2、强化多",
+   "effective": true,
+   "borrowed_from": [
+    "M-278",
+    "M-279",
+    "M-281",
+    "M-283"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若①growth-topology-sop-v1 模式 consumer 为死骨架（abstraction_lattice --check 不可解析/不可编译）而门禁全绿、或②references/120 SOP 与既有机制（抽象格/护照/skill/CG 层）构成双真值源（另立竞争系统而非统一视图）、或③抽象格重建伪造边凑全量纲（出现无真实证据的边）、或④协同 SOP 被证不可推广（仅适用本项目单案·不能覆盖其他多智能体场景）、或⑤抽象格重建后仍报陈旧 ERR（拓扑未追上生长）、或⑥M-284 取号与台账实际轮次/号码不一致（号漂移），则本认知被证伪。",
+   "reverse_target": [
+    "references/120-R450-实践认知生长拓扑SOP.md",
+    "archive/governance/carrier-manifest.json",
+    "archive/.abstraction-lattice.json",
+    "scripts/abstraction_lattice.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "references/120-R450-实践认知生长拓扑SOP.md",
+     "exists": true
+    },
+    {
+     "raw": "archive/governance/carrier-manifest.json",
+     "exists": true
+    },
+    {
+     "raw": "archive/.abstraction-lattice.json",
+     "exists": true
+    },
+    {
+     "raw": "scripts/abstraction_lattice.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "cg contextual 节点 mem_1798076930214_951e03（生长拓扑 SOP·CCG 六要素·ACCEPT 无冲突）；下一轮候选——①协同维度（协同组/计划骨架数据模型）是否落 skeleton_reconciliation 面B；②118 层模型映射表是否升 active 锚＋门禁查「新层模型须附投影映射」防第六套；③抽象格「生长即重建」是否机制化为自动触发（免手动 --write 滞后）。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-285",
+   "kind": "M",
+   "round": 451,
+   "claim": "**M-285（R451·第一性非实例修复三候选消解：协同维度设计固化＋锚存活守卫＋生长即重建机制化）** 用户指令 R451：「按推荐顺序推进三回流候选·第一性非实例修复·SOP 积累·回流＋ship」。本条为 M-284 回流边界所留三候选的消解登记，逐一以第一性非实例修复处置。①协同维度（面B 扩展）＝设计先行＋",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若删 references/118 文件、掏空其内容或删 references/120 引文后 SR-LMA 不再判红，或 --if-stale 五判别案（missing/stale/fresh/审计记录/审计落盘）失判别力，则本条『声明 active 须伴存活核验、纯派生件陈旧无第三态』的机制化主张被证伪。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "references/120 + scripts/skeleton_reconciliation.py + scripts/abstraction_lattice.py",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-286",
+   "kind": "M",
+   "round": 452,
+   "claim": "**M-286（R452·自动体检：门禁 ERR 按产生载体归并为三族）** 本轮 observe 权威执行根全量门禁 35 ERR/28 WARN，按载体层归并而非逐条补丁：①宿主授权边界族（DS 知识态过期、PORT P1 隔离副本、PKA K1 模式护照）——C-272/R408 判例已定性为宿主显式 reins",
+   "effective": true,
+   "borrowed_from": [
+    "C-369",
+    "C-272",
+    "N-367"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若三族中任一真缺口被当作授权边界或派生陈旧放过、或合并后 ERR 反升，则本归并证伪。",
+   "reverse_target": [
+    "archive/.gate-verdict.json",
+    "scripts/cognition_gate.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "archive/.gate-verdict.json",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "后续自动体检沿用载体族归并口径，先跑正规入口再判残留真错。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "D-259",
+   "kind": "D",
+   "round": 452,
+   "claim": "**D-259（R452·自动体检：孤儿与假语义边消融）** ①RV-M4 `fam:MM-16` 孤儿按 R357 D-239/C-318 判例消融：零成员族节点有意无边，拓扑层保留节点以区分「无成员」与「未建节点」，不为凑图造边；②RV-T1 `D-257->N-98 type=CORRECTS` 经 growth",
+   "effective": true,
+   "borrowed_from": [
+    "D-239",
+    "M-282",
+    "C-369"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若重建后仍含 D-257->N-98 或两条真边被误降，则本消融证伪。",
+   "reverse_target": [
+    "scripts/cognition_topology.py",
+    "archive/.cognition-topology.json"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/cognition_topology.py",
+     "exists": true
+    },
+    {
+     "raw": "archive/.cognition-topology.json",
+     "exists": true
+    }
+   ],
+   "reflow_to": "语义证伪结论回流派生链重建，不改派生图字节。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-370",
+   "kind": "C",
+   "round": 452,
+   "claim": "**C-370（R452·自动体检：双根执行根读数量纲修正与镜像字节回流）** 以本轮磁盘证据修正审视口径：镜像 ENG 执行根直跑门禁报 16 ERR/51 WARN（多数是 C: 无派生产物的「未生成」），权威 STATE 执行根（R384 判例）报 35 ERR/28 WARN；两者作用域不同，禁止跨根比数值或伪",
+   "effective": true,
+   "borrowed_from": [
+    "C-369",
+    "C-318",
+    "N-366"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若跨根比数得出假收敛、或回流脚本编译失败、或 state.json 与账本最新 R 再脱钩，则本修正证伪。",
+   "reverse_target": [
+    "scripts/cognition_gate.py",
+    "scripts/spiral_run.py",
+    "state.json"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/cognition_gate.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/spiral_run.py",
+     "exists": true
+    },
+    {
+     "raw": "state.json",
+     "exists": true
+    }
+   ],
+   "reflow_to": "后续体检一律以 STATE 执行根为权威读数，镜像仅做字节同步。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "R-407",
+   "kind": "R",
+   "round": 452,
+   "claim": "**R-407（R452·失败回流：SP-RA-DUP 门禁假回退收敛层破裂）** 缺陷载体＝`archive/.specimens-state.json` 状态陈旧（src_hash 80bb20d0≠现行）触发门禁「回归集失败：SP-RA-DUP —— 已修缺陷回退（收敛层破裂）」，并非判据回退；证据载体＝按正规入",
+   "effective": true,
+   "borrowed_from": [
+    "D-259",
+    "M-286",
+    "R-102"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若单跑 SP-RA-DUP 不命中或 26 项中任一项失败而门禁仍报通过，则本回流证伪。",
+   "reverse_target": [
+    "scripts/specimens.py",
+    "archive/.specimens-state.json"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/specimens.py",
+     "exists": true
+    },
+    {
+     "raw": "archive/.specimens-state.json",
+     "exists": true
+    }
+   ],
+   "reflow_to": "派生链重建后重开全量门禁收据，不预称全绿。",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-287",
+   "kind": "M",
+   "round": 452,
+   "claim": "**M-287（R452·四缺失补齐：生长路径纵轴建模——顶层源死锁＋上升边＋认知反馈＋顶层存活测量）** 用户指令 R452：「补齐，按照第一性原理，深度推进这四条缺失的内容，使用子智能体加速。全力推进补齐！！！，在过程中，推进SOP机制、元机制、框架、模式、范式的SOP」。第一性根因＝纵轴未建模未测量＋MOTHER",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若注入顶层 0、上升覆盖 0、FEEDBACK 全 0 不再触发纵轴三态 WARN，或 --write 顶层节点不由 0→18、上升边不由 +4（不可复算），则本条纵轴建模与 MOTHER_RULE 多源派生主张被证伪。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "scripts/abstraction_lattice.py#ascent_coverage + references/120 + check_abstraction_lattice",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-298",
+   "kind": "M",
+   "round": 463,
+   "claim": "**M-298（R463）** 出身伪戳清除＋台账引用挖掘（第一性非实例修复·改源不改派生·三推荐两成一缓·多智能体并行 root 收口）。推荐1（出身伪戳·实例级回修）：根因＝criteria_sv.py:278 --emit 覆写 derived_by 为固定戳 criteria_sv.py:R151（与同函数独家",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若被清 null 的 28 条 derived_by 中任一条被证其实有可恢复真出身（伪戳实为真源），或 18 条 DEPEND 边中任一条被证系伪造（目标轮不实存、引用动词与反引号物证不实在），则本条『宁报无不强归因、真依才挖边』被证伪。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "scripts/criteria_sv.py#derived_by + scripts/abstraction_lattice.py#_r463_ledger_dependency_edges + scripts/derivation_audit.py + archive/governance/practice-loop.jsonl",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-371",
+   "kind": "C",
+   "round": 467,
+   "claim": "**C-371（R467·用户「继续，全力推进，你自己的选择，真验证链固化本就是实践的价值所在，SOP、机制、元机制、框架、模式、范式的SOP与元表述」）** ①真验证链固化：references/122-R467-真验证链闭环SOP.md——把C-351→reuse_engagement真验证链固化为五段闭环（假设→",
+   "effective": true,
+   "borrowed_from": [
+    "C-351",
+    "C-355"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "references/122-R467-真验证链闭环SOP.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-372",
+   "kind": "C",
+   "round": 468,
+   "claim": "**C-372（R468·用户「推进欠账修复·根据假设验证的实践思考真回流的成熟度」）** ①真回流成熟度五级模型（SOP 122 §七·实测读数）：M0 记下（missing 534/719）→M1 落点回流（reflowed 183·代理·C-351 漏真证其不完备）→M2 消费留痕（stage≥2＝2 条·eng",
+   "effective": true,
+   "borrowed_from": [
+    "C-371",
+    "C-351"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "references/122-R467-真验证链闭环SOP.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-373",
+   "kind": "C",
+   "round": 469,
+   "claim": "**C-373（R469·用户「继续推进真回流」）** ①absorption 覆盖修复（基础层·非实例）：ENTRY_RE 容忍 `- `/`* ` 列表前缀——529 条早期列表形态条目（与旧全集零重叠·如 C-01@R5）从不可见转为被追踪，refs_total 728→1257（+73%）、stuck_warn",
+   "effective": true,
+   "borrowed_from": [
+    "C-372",
+    "C-351"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "references/122-R467-真验证链闭环SOP.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-374",
+   "kind": "C",
+   "round": 470,
+   "claim": "**C-374（R470·用户「继续推进螺旋」·螺旋观测腿驱动机制合拢）** ①engagement-GV 接环（螺旋观测腿发现·非实例）：absorption_engagement 真吸收评价原＝reflowed∧stage≥2（复用代理），未消费 R468/R469 所建 GV 验证环——断环实证：reflowed",
+   "effective": true,
+   "borrowed_from": [
+    "C-373",
+    "C-351"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "references/122-R467-真验证链闭环SOP.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "N-369",
+   "kind": "N",
+   "round": 471,
+   "claim": "**N-369（R471·记录类豁免真回流核验·「4真债」误标诚实校正·账实Gap螺旋）**: ①诚实校正（第一性·实测非假设）：C-293(C)/D-217(D)/R-301(R)/R-303(R) 经 reflow_guard.boundary_of() 分诊为 record-exempt——kind∈RECORD",
+   "effective": true,
+   "borrowed_from": [
+    "check_say_do_alignment",
+    "check_active_cognition_loop",
+    "M-227",
+    "X28",
+    "MM-20"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若四条的回流落点（check_say_do_alignment/references/71/say_do_alignment.py/check_family_cap/active_cognition_loop）在产生层不实存，或 .say-do-alignment.json 四类失配非全零或 n_units=0（效果不成立），或 boundary_of() 实际把 C/D/R 判为 true-debt（分诊错位），或真债实测非 0，则本认知被证伪",
+   "reverse_target": [
+    "scripts/reflow_guard.py",
+    "scripts/absorption_engagement.py",
+    "scripts/cognitive_bootstrap.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/reflow_guard.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/absorption_engagement.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/cognitive_bootstrap.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "scripts/absorption_engagement.py, scripts/reflow_guard.py, archive/.say-do-alignment.json",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "N-370",
+   "kind": "N",
+   "round": 472,
+   "claim": "**N-370（R472·端到端验证链合拢跟踪器·loop_closure·逐认知五段判定·合拢环＝验证∧回流）**: ①机制：补 SOP 122 §七最弱级「验证链登记机制」——给内部验证链以逐认知端到端状态可见性。五段各自独立可判（可证伪假设＝body 含证伪标记；实验/应用＝reuse-engagement 消费",
+   "effective": true,
+   "borrowed_from": [
+    "check_growth_verification",
+    "check_flywheel",
+    "R468",
+    "R470",
+    "R471"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若合拢环集与 absorption_engagement absorbed 集不一致（连接/键错位），或 selftest 抓不住假合拢（如回流未验证判为合拢环），或螺旋腿未消费（死骨架），或缺源文件时某段产假读数，或合拢环占比非 1.0%（7/723）仍声称端到端合拢，则本认知被证伪",
+   "reverse_target": [
+    "scripts/loop_closure.py",
+    "scripts/spiral_run.py(cognition_internalization)",
+    "scripts/absorption_engagement.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/loop_closure.py",
+     "exists": true
+    },
+    {
+     "raw": "scripts/spiral_run.py(cognition_internalization)",
+     "exists": false
+    },
+    {
+     "raw": "scripts/absorption_engagement.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "scripts/spiral_run.py(cognition_internalization 每轮消费), references/122(§七验证链登记机制落地)",
+   "amended": [
+    {
+     "field": "borrowed_from",
+     "before": [
+      "reflow_guard(parse/scan/boundary)",
+      "absorption_engagement(absorbed",
+      "集交叉验证)",
+      "growth_verification(R468",
+      "cognitions",
+      "映射)",
+      "reuse_engagement(消费计数)",
+      "flywheel(轮级五段·正交)",
+      "SOP122§七(验证链登记机制)"
+     ],
+     "after": [
+      "check_growth_verification",
+      "check_flywheel",
+      "R468",
+      "R470",
+      "R471"
+     ]
+    }
+   ],
+   "amendment_noop": false
+  },
+  {
+   "id": "M-299",
+   "kind": "M",
+   "round": 474,
+   "claim": "**M-299（R474 · 假设验证之批量修复方法口径·不造假≠不能推进·规律→批量→抽查）**",
+   "effective": true,
+   "borrowed_from": [
+    "R474"
+   ],
+   "borrowed_bad": [],
+   "falsifier": "若未来「依规律批量修复」被证是造假（无真实证据的批量登记），或「抽查验证」被证无法抓住伪登记（抽查全过却含伪），或本口径被证鼓励造假、与「不造假」诚信红线冲突，则被证伪。",
+   "reverse_target": [
+    "scripts/loop_closure.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/loop_closure.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "scripts/loop_closure.py, references/122",
+   "amended": [
+    {
+     "field": "borrowed_from",
+     "before": [
+      "R474",
+      "批量修复实践"
+     ],
+     "after": [
+      "R474"
+     ]
+    }
+   ],
+   "amendment_noop": false
+  },
+  {
+   "id": "M-300",
+   "kind": "M",
+   "round": 474,
+   "claim": "**M-300（R474 · 自反闭环方法：上行回流须机制闭环而非自觉闭环·三态二分·写入口守卫）**",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若未来某有认知锚点的轮被判 gap（判别失灵），或某无认知无声明的轮被判 reflowed/declared（盲区不可见），或全角锚点被误判半角阻断合法写入（误报），则本方法被证伪。",
+   "reverse_target": [
+    "scripts/reflexivity_closure.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/reflexivity_closure.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "scripts/reflexivity_closure.py, references/123-R474-自反闭环SOP.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-301",
+   "kind": "M",
+   "round": 474,
+   "claim": "**M-301（R474 · 实践回流飞轮：回流四通道分类学·死骨架脱除·建了须每轮被消费）**",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若未来某螺旋消费腿使 cognition_internalization 不返回该腿（消费断）、或 reflow_transport transport_executed 变 true（越权改台账·守恒破）、或 MAX_ACTIVE 容量处理后 mine() DECISION 候选仍不能显形（容量误判）、或 practice_reflow PR 闭合率虚报（纪律失灵），则本方法被证伪。",
+   "reverse_target": [
+    "scripts/spiral_run.py"
+   ],
+   "reverse_ok": [
+    {
+     "raw": "scripts/spiral_run.py",
+     "exists": true
+    }
+   ],
+   "reflow_to": "scripts/practice_reflow.py, scripts/spiral_run.py, references/124-R474-实践回流飞轮SOP.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-302",
+   "kind": "M",
+   "round": 474,
+   "claim": "**M-302（R474 · DECISION饥饿修复：配额选择保挖掘层信号可见）**",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若修复后 DECISION 仍为 0（修复无效）、或 EXECUTE 覆盖受损（门禁动作被挤掉）、或螺旋 selftest 失判别力，则本修复被证伪。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "scripts/active_cognition_loop.py mine 配额选择（MAX_ACTIVE/DECISION_FLOOR）产生层机制",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-303",
+   "kind": "M",
+   "round": 458,
+   "claim": "**M-303（R458）**：挖过往实践补真实源——产生层两派生规则：reference-carrier（扫 references 节点 ID 引用·目标实存才落 REF→DEPEND 边）＋ledger-round（判据 derived_by ∩ 台账 ## Rxxx 证据 ∩ 缺 ROUND 节点→补 19 RO",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若 REF→DEPEND 边或 19 ROUND 节点被证无 references/台账真实根据（凑量纲伪造边），或 hypothesis_verification 0.819 被证系造边达成，则本条挖过往实践补真实源主张被证伪。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "scripts/abstraction_lattice.py + references/120-R450-实践认知生长拓扑SOP.md + archive/cold/120-R458-R458-下一螺旋-挖过往实践补真实.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "N-371",
+   "kind": "N",
+   "round": 71,
+   "claim": "**N-371（R71）**：缺陷物理量对齐——markdown表格残留的根因是题注与表格之间的空行（转换器遇空行即截断表格、致残留），修复方向为转换器空行鲁棒＋残留0机检门禁。诚实边界：md2docx.py/tablecheck.py等转换器在外部投标工作区·本仓无实存·本条仅登记缺陷物理量与机检立场；证伪条件：若表",
+   "effective": false,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "archive/2026-11-27-R71-题注空行致markdown表格残留.md + archive/governance/audit-log.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "N-372",
+   "kind": "N",
+   "round": 73,
+   "claim": "**N-372（R73）**：素材池口径错层——最终版素材池与全量素材池口径被混用、致合法率统计错层；口径厘清后最终版合法率87.5%（>50%阈值）。诚实边界：相关脚本与docx在外部投标工作区·本仓无实存；证伪条件：若87.5%合法率被证系口径算错或不可复现。",
+   "effective": false,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "archive/2026-11-27-R73-第1章扩充与最终版本素材池口径.md + archive/governance/audit-log.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-375",
+   "kind": "C",
+   "round": 141,
+   "claim": "**C-375（R141）**：核验应从交付DOCX实测、不凭记忆；字数≠时长·时长按实报（裁定）。诚实边界：本轮认知薄·无磁盘落点（DOCX在外部工作区·archive无该轮次文件）·本条系循台账原文克制补登·无reflow_to；证伪条件：若核验方法被证可凭记忆替代实测。",
+   "effective": false,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "R-408",
+   "kind": "R",
+   "round": 167,
+   "claim": "**R-408（R167）**：时间判据预算相对化——时间判据不应固定阈值·应取max(180s,4×冷跑基线)＋超时分型＋取尾·避免环境/机器抖动致误判。诚实边界：本轮内旧号R-112系纯幻影（仅轮内出现·无正式条目）·本条另发新号补登；证伪条件：若时间判据被证固定阈值更稳（相对化反引入噪声）。",
+   "effective": false,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "scripts/specimens.py",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-376",
+   "kind": "C",
+   "round": 168,
+   "claim": "**C-376（R168）**：五态归因——归因状态必须显式声明（authoritative/ledger/derived/state/config/manual/retired）·未声明即红（fail-closed）；裁定对象是映射不是实例。诚实边界：本轮内旧号C-127已被R169正式占用（cold_blocks·",
+   "effective": false,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "references/44-SKILL载荷下沉存档.md + scripts/registry.py",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-304",
+   "kind": "M",
+   "round": 459,
+   "claim": "**M-304（R459）**：修正「价值取舍＝硬人裁」不可知论为「假设验证可收束」——topdown_guidance可自动推进（_ADVANCE_METHOD/spiral_advance_audit）·价值取舍并非永远不可机器判定。诚实边界：收束前提是价值取舍可归约为可验证假设·非所有取舍皆可自动裁；证伪条件：若",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若某价值取舍被证不可归约为可验证假设（须真人在场裁定），则本条『价值取舍可经假设验证收束、topdown_guidance 可自动推进』被证伪。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "scripts/lattice_search.py + references/120-R450-实践认知生长拓扑SOP.md + archive/cold/120-R459-R459-螺旋自动推进-修正-价值取.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-305",
+   "kind": "M",
+   "round": 460,
+   "claim": "**M-305（R460）**：落真CONTAIN治理边——_r460_consumer_nodes建判据消费者节点·topdown_guidance 0.611→1.0（最弱维达满分）。诚实边界：CONTAIN边须指向实存判据节点·不伪造边凑量纲；证伪条件：若CONTAIN边被证指向不存在节点（造边凑分）。",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若 CONTAIN 边被证指向不存在节点（造边凑量纲分），则本条『真 CONTAIN 治理边、实存判据消费者节点使 topdown_guidance 达满分』被证伪。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "scripts/abstraction_lattice.py + references/120-R450-实践认知生长拓扑SOP.md + archive/cold/120-R460-R460-产生层派生规则-落真-CO.md + scripts/self_awareness.py",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "C-377",
+   "kind": "C",
+   "round": 461,
+   "claim": "**C-377（R461）**：诚实闸门立场——structural_penetration双路源猎皆否时宁报无不伪造（元认知）。重要限定：本轮「真无数据」数据面结论后被R462推翻（第一性根源＝derived_by归因链断裂·gap轮实有根据）·本条仅登记诚实闸门立场本身·不作终局数据认知。诚实边界：本条系立场登记非",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "archive/cold/120-R461-R461-structural_pe.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-306",
+   "kind": "M",
+   "round": 462,
+   "claim": "**M-306（R462）**：第一性根源＝derived_by归因链断裂——15缺口轮实有五面证据俱全·旧判误因正则漏配###标题致误判「无根据」；4条误归因重归因（R189→R258/R261/R230·R44→R264）·hypothesis_verification 0.667→0.725。诚实边界：「时间不可",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若 4 条重归因（R189→R258/R261/R230、R44→R264）被证有误（目标轮无实存根据），则本条 derived_by 归因链修复主张被证伪。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "archive/.criteria-index.json + references/120-R450-实践认知生长拓扑SOP.md + archive/cold/120-R462-R462-structural_pe.md",
+   "amended": null,
+   "amendment_noop": false
+  },
+  {
+   "id": "M-307",
+   "kind": "M",
+   "round": 464,
+   "claim": "**M-307（R464）**：三主题元深挖＋编号两线分叉修复——三机制落地（吸收深度度量absorption_depth.py／preflight defer特判cognitive_preflight.py／产生层回流守卫reflow_guard.py）；编号两线分叉根因＝取号器只认##Rxxx标题正则·幂等补录11",
+   "effective": true,
+   "borrowed_from": [],
+   "borrowed_bad": [],
+   "falsifier": "若三机制（absorption_depth 度量、cognitive_preflight defer 特判、reflow_guard 回流守卫）被证无实存磁盘落点，或编号两线分叉根因被证系取号器只认 ##Rxxx 标题正则之外者，则本条被证伪。",
+   "reverse_target": [],
+   "reverse_ok": [],
+   "reflow_to": "scripts/absorption_depth.py + scripts/cognitive_preflight.py + scripts/reflow_guard.py + scripts/alloc_round.py + archive/governance/growth-ledger.md",
+   "amended": null,
+   "amendment_noop": false
   }
  ],
  "transitions": [
+  {
+   "round": 71,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 73,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 141,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 167,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 168,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
   {
    "round": 228,
    "items": 5,
@@ -16320,7 +17207,167 @@
    "domain_coverage": 0,
    "abstract_ratio": 0.333,
    "bad_ref": 0
+  },
+  {
+   "round": 426,
+   "items": 1,
+   "assembly_depth": 2,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 427,
+   "items": 6,
+   "assembly_depth": 4,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.333,
+   "bad_ref": 0
+  },
+  {
+   "round": 428,
+   "items": 1,
+   "assembly_depth": 4,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 450,
+   "items": 1,
+   "assembly_depth": 4,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 451,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 452,
+   "items": 5,
+   "assembly_depth": 3,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.4,
+   "bad_ref": 0
+  },
+  {
+   "round": 458,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 459,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 460,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 461,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 462,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 463,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 464,
+   "items": 1,
+   "assembly_depth": 0,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 467,
+   "items": 1,
+   "assembly_depth": 2,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 468,
+   "items": 1,
+   "assembly_depth": 2,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 469,
+   "items": 1,
+   "assembly_depth": 2,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 470,
+   "items": 1,
+   "assembly_depth": 2,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 471,
+   "items": 1,
+   "assembly_depth": 5,
+   "domain_coverage": 1,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 472,
+   "items": 1,
+   "assembly_depth": 5,
+   "domain_coverage": 0,
+   "abstract_ratio": 0.0,
+   "bad_ref": 0
+  },
+  {
+   "round": 474,
+   "items": 4,
+   "assembly_depth": 1,
+   "domain_coverage": 0,
+   "abstract_ratio": 1.0,
+   "bad_ref": 0
   }
  ],
- "src_hash": "10b054428397fd24"
+ "src_hash": "e56b7b9f42c956f6"
 }

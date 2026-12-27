@@ -1,0 +1,1098 @@
+{
+ "meta": {
+  "generated_at": "2026-12-26T01:44+08:00",
+  "task": "R485 H7 族条目 DRY-RUN 落地清单（只读构建，供用户审阅后再执行；未执行任何 apply/落地）",
+  "source_queue": {
+   "file": "references/harvest-queue.json",
+   "sha256_16": "0b981e6274e55b9a",
+   "bytes": 809595
+  },
+  "reports": [
+   "archive/r485-lines/h7-pandform.md",
+   "archive/r485-lines/h7-misc.md",
+   "archive/r485-lines/h7-scope.md"
+  ],
+  "counts": {
+   "land": 39,
+   "skip_landed": 55,
+   "exclude_doubt": 2,
+   "defer_b": 12,
+   "ledger_c": 30,
+   "total": 138
+  },
+  "redline": "除本文件与 dryrun-h7-landing.md 外只读；未修改 harvest-queue.json/references/scripts/archive 任何既有文件；10 条 C 键条目另案不在本清单",
+  "limitations": [
+   "peer 仓锚点不可核验：skill:bid-tech-proposal/... 共 22 条 landing 无法在本工作区开卷核验（bid-tech-proposal/ 仅含 archive/.project-alias.json）",
+   "H-0038 承载律 A11 为候选律（L0→候选 1/3）未转正——文本锚可解析但落地前需用户裁定 A11 地位",
+   "判定依据＝队列 text 字段；evidence 指向外部原始源（.workbuddy/memory/*.md）不在本工作区，未回溯核验",
+   "(b) 类 12 条建律/并簇/权威源指定均待用户与 root 裁定",
+   "近重复对未合并（H-0131↔H-0132 等 8 组），去重决策属 root"
+  ]
+ },
+ "land": [
+  {
+   "id": "H-0014",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0026",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1+A1（显式点名两锚）",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0033",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0036",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true,
+   "note": "注：缺陷载体是工具实现，判据形态关联属条目自主张"
+  },
+  {
+   "id": "H-0042",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/28-通用认知律.md#A1",
+   "law": "A1+M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0048",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1+M3+M10",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0074",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0132",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true,
+   "note": "⚠️疑与 H-0131（已 landed 至 skill 25 号文）同源重复，落地时建议并条"
+  },
+  {
+   "id": "H-0214",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0243",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true,
+   "note": "直接点名 M1"
+  },
+  {
+   "id": "H-0270",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1（仅①属本族）",
+   "anchor_resolved": true,
+   "note": "复合条目仅①属本族"
+  },
+  {
+   "id": "H-0281",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0284",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true,
+   "note": "未点名 M1，量纲错（量错区域）"
+  },
+  {
+   "id": "H-0329",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0344",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0353",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1（应用投影）",
+   "anchor_resolved": true,
+   "note": "链路架构，属应用投影非缺陷实例"
+  },
+  {
+   "id": "H-0354",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1+族why",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0401",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1（F2 更直接属 A6，邻接）",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0442",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0484",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/28-通用认知律.md#A2",
+   "law": "A2（probe check_trigger_receipt）",
+   "anchor_resolved": true,
+   "note": "批量登记记录"
+  },
+  {
+   "id": "H-0486",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M2",
+   "law": "M2（类比关联）",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0498",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/45-最小问题基J与六套定义投影表.md#三、坐标变换",
+   "law": "J",
+   "anchor_resolved": true,
+   "note": "未点名 J；运行时不可判⇒换时机"
+  },
+  {
+   "id": "H-0532",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true,
+   "note": "口径纠正：把设计判成缺陷"
+  },
+  {
+   "id": "H-0641",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1（之否的诊断读法）",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0651",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true,
+   "note": "显式点名母题"
+  },
+  {
+   "id": "H-0669",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0670",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/45-最小问题基J与六套定义投影表.md#三、坐标变换",
+   "law": "J",
+   "anchor_resolved": true,
+   "note": "条目自声明非新机制"
+  },
+  {
+   "id": "H-0673",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0684",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1+M2（邻接）",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0689",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0697",
+   "family": "判据形态",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M1",
+   "law": "M1+J（同条点名，最典型实例化）",
+   "anchor_resolved": true
+  },
+  {
+   "id": "H-0323",
+   "family": "自证",
+   "proposed_landing": "doc:references/41-自我守护律与角色塌缩检测.md#2.2",
+   "law": "M7／四类塌缩",
+   "anchor_resolved": true,
+   "note": "条目自述六要素身份契约已写入 references/41；41§2.2 逐字同构（报告载体已核验）"
+  },
+  {
+   "id": "H-0368",
+   "family": "自证",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M7",
+   "law": "M7",
+   "anchor_resolved": true,
+   "note": "族锚直接命中"
+  },
+  {
+   "id": "H-0038",
+   "family": "口径",
+   "proposed_landing": "doc:references/28-通用认知律.md#A11",
+   "law": "A11（候选律，未转正）",
+   "anchor_resolved": true,
+   "note": "⚠️A11 当前为 L0→候选（1/3）非转正律；报告注：若 A11 最终不转正本条归宿须重判——落地前需用户裁定 A11 地位"
+  },
+  {
+   "id": "H-0141",
+   "family": "口径",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M5",
+   "law": "M5+M1",
+   "anchor_resolved": true,
+   "note": "M5 准入测试完整闭环（23/27 误报→否决精化→5 处全真）"
+  },
+  {
+   "id": "H-0460",
+   "family": "派生",
+   "proposed_landing": "doc:references/44-SKILL载荷下沉存档.md#M3",
+   "law": "M3",
+   "anchor_resolved": true,
+   "note": "族锚直接命中；后半工具 API 细节为项目专属，不构成律增量"
+  },
+  {
+   "id": "H-0726",
+   "family": "派生",
+   "proposed_landing": "doc:references/28-通用认知律.md#A2",
+   "law": "A2 跨域实例2+M6",
+   "anchor_resolved": true,
+   "note": "族锚 M2/M3 不精确覆盖——命中 A2（注册于自证族）+M6"
+  },
+  {
+   "id": "H-0140",
+   "family": "作用域",
+   "proposed_landing": "rule:R-RULE-02",
+   "law": "R-RULE-02（+A1 有效作用域）",
+   "anchor_resolved": true,
+   "note": "典型射程缺陷→漏报"
+  },
+  {
+   "id": "H-0516",
+   "family": "作用域",
+   "proposed_landing": "rule:R-RULE-01",
+   "law": "R-RULE-01（+R166 机制记录）",
+   "anchor_resolved": true,
+   "note": "「名字不是身份」＝R-RULE-01 字面表述；44:258（R166）已登记机制"
+  }
+ ],
+ "skip_landed": [
+  {
+   "id": "H-0019",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/patterns.json#图题/图内标题来源自述曾 88 条穿门"
+   ],
+   "mismatch": "consistent",
+   "note": "报告将落地段 tie 至 A1（88 条穿门）；peer skill 锚未独立核验（报告局限①）"
+  },
+  {
+   "id": "H-0101",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/13-判据演化与失败形态.md#结构⇔内容双向对账"
+   ],
+   "mismatch": "consistent",
+   "note": "报告：落点＝13-判据演化（回流台账，关联经落点+内容）；peer 未独立核验"
+  },
+  {
+   "id": "H-0129",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/25-闭环物理量与判据拓扑.md"
+   ],
+   "mismatch": "consistent",
+   "note": "报告：落点＝25-闭环物理量与判据拓扑；peer 未独立核验"
+  },
+  {
+   "id": "H-0302",
+   "family": "判据形态",
+   "current_landing": [
+    "rule:R-RULE-10"
+   ],
+   "mismatch": "consistent",
+   "note": "显式落地 rule:R-RULE-10＝报告承载 M1/R-RULE-10"
+  },
+  {
+   "id": "H-0381",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/SKILL.md#恒真或恒无解 ⇒ 判别力 0 ⇒ 判据是装饰"
+   ],
+   "mismatch": "consistent",
+   "note": "报告显式引落地锚「恒真或恒无解⇒判别力0⇒判据是装饰」→M1+J；peer 未独立核验"
+  },
+  {
+   "id": "H-0411",
+   "family": "判据形态",
+   "current_landing": [
+    "rule:R-RULE-18"
+   ],
+   "mismatch": "consistent",
+   "note": "显式落地 rule:R-RULE-18＝报告承载"
+  },
+  {
+   "id": "H-0427",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/scripts/imgfix.py#看起来有",
+    "rule:R-RULE-18"
+   ],
+   "mismatch": "consistent",
+   "note": "rule:R-RULE-18 可核验一致；imgfix.py peer 不可核验；与 H-0411 疑同源重复"
+  },
+  {
+   "id": "H-0478",
+   "family": "判据形态",
+   "current_landing": [
+    "rule:R-RULE-10"
+   ],
+   "mismatch": "consistent",
+   "note": "显式落地 rule:R-RULE-10＝报告承载 M1/R-RULE-10"
+  },
+  {
+   "id": "H-0511",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/19-元层-认知分层与共性抽取.md#换项目即不成立"
+   ],
+   "mismatch": "consistent",
+   "note": "落地节题「换项目即不成立」即报告引语（J：换域只换 O）；peer 未独立核验"
+  },
+  {
+   "id": "H-0520",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/SKILL.md#判据真源唯一"
+   ],
+   "mismatch": "consistent",
+   "note": "报告显式引落地锚「判据真源唯一」→M8；peer 未独立核验"
+  },
+  {
+   "id": "H-0545",
+   "family": "判据形态",
+   "current_landing": [
+    "rule:R-RULE-06"
+   ],
+   "mismatch": "consistent",
+   "note": "显式落地 rule:R-RULE-06＝报告承载 A3/R-RULE-06"
+  },
+  {
+   "id": "H-0626",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/SKILL.md#要得到非零漏报率必须有一份集合不来自被审对象"
+   ],
+   "mismatch": "consistent",
+   "note": "报告显式引落地锚「要得到非零漏报率必须有一份集合不来自被审对象」→C59/M5；peer 未独立核验"
+  },
+  {
+   "id": "H-0746",
+   "family": "判据形态",
+   "current_landing": [
+    "rule:R-RULE-10"
+   ],
+   "mismatch": "consistent",
+   "note": "显式落地 rule:R-RULE-10＝报告承载 M1/R-RULE-10"
+  },
+  {
+   "id": "H-0759",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/13-判据演化与失败形态.md#判据的物理量必须对齐缺陷的物理量"
+   ],
+   "mismatch": "consistent",
+   "note": "落地节题＝M1 标题，报告显式引；peer 未独立核验"
+  },
+  {
+   "id": "H-0039",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/16-约束可执行化.md"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝M1+M10（判据挂错层）"
+  },
+  {
+   "id": "H-0054",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/16-约束可执行化.md"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝M1（判据落点形态实证·正向）"
+  },
+  {
+   "id": "H-0131",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/25-闭环物理量与判据拓扑.md"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝M1（实例与机制分界）"
+  },
+  {
+   "id": "H-0255",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/21-插图版式递归核查与判据分层.md#会命中设计性贴边标注"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝A1（盲区＝穿透，结构关联）"
+  },
+  {
+   "id": "H-0396",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/23-零信息句的语法谱系与判据分层.md"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝J+M1（四粒度）"
+  },
+  {
+   "id": "H-0471",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/25-闭环物理量与判据拓扑.md#不依赖自动判死的准确性"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝M9（非本族两锚，既有律关联）"
+  },
+  {
+   "id": "H-0476",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/19-元层-认知分层与共性抽取.md"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝M3（反向回填结构化）"
+  },
+  {
+   "id": "H-0635",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/SKILL.md"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝M-05（参考值须回权威源，第4次复发）"
+  },
+  {
+   "id": "H-0640",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/19-元层-认知分层与共性抽取.md#查错载体造出来的"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝M-05（与 H-0635 同源重复）"
+  },
+  {
+   "id": "H-0665",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/SKILL.md#有样本使它报出、也有样本使它不报"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝C59（负例自证）"
+  },
+  {
+   "id": "H-0752",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/19-元层-认知分层与共性抽取.md#已失效但残留"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝M1（入网完整判据）"
+  },
+  {
+   "id": "H-0756",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/19-元层-认知分层与共性抽取.md#同一骨架一处改坏必须被杀"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝C59（守门层自身须被独立验证）"
+  },
+  {
+   "id": "H-0771",
+   "family": "判据形态",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/patterns.json#元话语·信息对象总族"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告逐条承载＝M10+A1（信息对象三问扫全载体）"
+  },
+  {
+   "id": "H-0052",
+   "family": "自证",
+   "current_landing": [
+    "rule:R-RULE-13"
+   ],
+   "mismatch": "consistent",
+   "note": "rule:R-RULE-13＝M4 同文；报告：M4 机制化形态+M7 部分命中（族锚 M7 部分）"
+  },
+  {
+   "id": "H-0225",
+   "family": "自证",
+   "current_landing": [
+    "rule:R-RULE-07"
+   ],
+   "mismatch": "consistent",
+   "note": "rule:R-RULE-07＝M-05 同文；报告：旧序页码误当现序＝复述漂移"
+  },
+  {
+   "id": "H-0711",
+   "family": "自证",
+   "current_landing": [
+    "rule:R-RULE-07"
+   ],
+   "mismatch": "consistent",
+   "note": "rule:R-RULE-07＝M-05；报告：磁盘新鲜证据复核（+A2 部分）"
+  },
+  {
+   "id": "H-0738",
+   "family": "自证",
+   "current_landing": [
+    "skill:software-engineering-cognition/scripts/cognitive_bootstrap.py#append-only 声明更正块"
+   ],
+   "mismatch": "consistent",
+   "note": "本地已核：_amendment_blocks 在 scripts/cognitive_bootstrap.py L213/L235/L450 在场；报告承载＝A7 同母题+M6 同向"
+  },
+  {
+   "id": "H-0758",
+   "family": "自证",
+   "current_landing": [
+    "skill:software-engineering-cognition/scripts/journey_review.py#R343 轮次迹证分级"
+   ],
+   "mismatch": "consistent",
+   "note": "本地已核：journey_review.py L245「R343 轮次迹证分级…缺陷量=轮次不可追溯」在场；报告承载＝M1+M6"
+  },
+  {
+   "id": "H-0301",
+   "family": "口径",
+   "current_landing": [
+    "rule:R-RULE-02"
+   ],
+   "mismatch": "mismatch待复核",
+   "note": "报告实际承载＝M1（判据口径向缺陷量对齐，+A11 作用域）；当前 landing＝rule:R-RULE-02（作用域对齐，另一条律）"
+  },
+  {
+   "id": "H-0391",
+   "family": "口径",
+   "current_landing": [
+    "rule:R-RULE-02"
+   ],
+   "mismatch": "mismatch待复核",
+   "note": "报告实际承载＝M-05/R-RULE-07（汇总数对明细求和）；当前 landing＝rule:R-RULE-02"
+  },
+  {
+   "id": "H-0482",
+   "family": "口径",
+   "current_landing": [
+    "rule:R-RULE-02"
+   ],
+   "mismatch": "mismatch待复核",
+   "note": "报告实际承载＝M1/M-05 双命中（+A1 同型，词表污染分母）；当前 landing＝rule:R-RULE-02"
+  },
+  {
+   "id": "H-0534",
+   "family": "口径",
+   "current_landing": [
+    "skill:software-engineering-cognition/references/44-SKILL载荷下沉存档.md#真相源五态"
+   ],
+   "mismatch": "consistent",
+   "note": "本地已核：44:L262「真相源五态（R168）」在场；报告判近同构（+M-05 分母纪律/M2 邻接）"
+  },
+  {
+   "id": "H-0598",
+   "family": "口径",
+   "current_landing": [
+    "rule:R-RULE-02"
+   ],
+   "mismatch": "consistent",
+   "note": "报告承载含 R-RULE-02（命中 A1/R-RULE-02：穷举窗口内对象）"
+  },
+  {
+   "id": "H-0725",
+   "family": "派生",
+   "current_landing": [
+    "skill:software-engineering-cognition/references/62-主动认知闭环：执行回流与元机制主动挖掘.md#执行回流与元机制主动挖掘"
+   ],
+   "mismatch": "consistent",
+   "note": "本地已核：references/62 文件在场；报告：载体已核验；承载＝M3+A2"
+  },
+  {
+   "id": "H-0739",
+   "family": "派生",
+   "current_landing": [
+    "skill:software-engineering-cognition/scripts/addr_probe.py#AD-1 序号当身份"
+   ],
+   "mismatch": "consistent",
+   "note": "本地已核：addr_probe.py L24/L50「AD-1 序号当身份」在场；44:L235 AD 位登记；承载＝M2+A7+AD-1"
+  },
+  {
+   "id": "H-0085",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/13-判据演化与失败形态.md#结构变更必须做回指闭包"
+   ],
+   "mismatch": "consistent",
+   "note": "条目自述 13.10 节已承载「作用域按物理量收窄」；报告以此判 landed；peer 未独立核验"
+  },
+  {
+   "id": "H-0473",
+   "family": "作用域",
+   "current_landing": [
+    "gate:check_cell_gap_queue#缺口从来没有产出边"
+   ],
+   "mismatch": "consistent",
+   "note": "R467 裁定「确认→check_cell_gap_queue」；本地已核：check_cell_gap_queue 在 scripts/cognition_gate.py 等 3 文件在场；承载＝A2+A1/R-RULE-02"
+  },
+  {
+   "id": "H-0495",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/19-元层-认知分层与共性抽取.md#谁在射程外"
+   ],
+   "mismatch": "待复核",
+   "note": "报告/R467 承载＝48号文（archive/cold/references/48-target审计与判据作用域.md）+cogledger.py#check_scope（L65「L6 射程」本地已核）；当前 landing＝bid 19#谁在射程外（peer 不可核验），名实是否相符待复核"
+  },
+  {
+   "id": "H-0523",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/13-判据演化与失败形态.md#位置不是身份"
+   ],
+   "mismatch": "待复核",
+   "note": "R467 裁定「确认→改议 cogledger.py#check_scope」（射程须自证＝check_scope L6 字面主题）；承载＝R-RULE-01+C59；当前 landing＝bid 13#位置不是身份（peer 不可核验）"
+  },
+  {
+   "id": "H-0541",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/19-元层-认知分层与共性抽取.md#已判不存在"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告承载＝J（族锚 why 文本逐字同旨，「锚点即承载」）；报告未引 landing"
+  },
+  {
+   "id": "H-0549",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/25-闭环物理量与判据拓扑.md#没有分母的计数不是物理量"
+   ],
+   "mismatch": "待复核",
+   "note": "R467 裁定「确认→改议 cogledger.py#check_scope」（射程外全绿＝check_scope L6 字面对应）；承载＝R-RULE-02；当前 landing＝bid 25#没有分母的计数不是物理量（peer 不可核验）"
+  },
+  {
+   "id": "H-0632",
+   "family": "作用域",
+   "current_landing": [
+    "rule:R-RULE-10"
+   ],
+   "mismatch": "consistent",
+   "note": "R44 已按用户裁定并入 R-RULE-10，landing 已带 rule:R-RULE-10；状态 pending_coordinate_alias（已裁定待坐标重投影，勿重复处理）"
+  },
+  {
+   "id": "H-0638",
+   "family": "作用域",
+   "current_landing": [
+    "rule:R-RULE-10"
+   ],
+   "mismatch": "consistent",
+   "note": "同 H-0632（重复记录，收口应并条）；landing 已带 rule:R-RULE-10"
+  },
+  {
+   "id": "H-0674",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/24-项目开荒与目录规范.md#避免跨项目污染"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告承载＝44:109 三层分离+44:275 宿主无关原则（均本地在场）+R154"
+  },
+  {
+   "id": "H-0675",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/19-元层-认知分层与共性抽取.md#恒真或恒假"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；R467 曾驳回其判据链接（判据链接未落≠律层承载存在）；机制 check_silence_and_fail_open 本地已核 cognition_gate.py:3149 在场"
+  },
+  {
+   "id": "H-0698",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/SKILL.md#权威源必须可机读"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；R467 驳回判据链接；承载＝M-05+E4（44:106，本地在场）"
+  },
+  {
+   "id": "H-0750",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/19-元层-认知分层与共性抽取.md#样本侧的同义反复"
+   ],
+   "mismatch": "待复核",
+   "note": "R467 裁定「确认→改议 check_scope」仅覆盖②（置信度 low）；报告承载①check_self_outputs/③check_landing_forms（本地已核在场）；当前 landing＝bid 19#样本侧的同义反复（peer 不可核验）"
+  },
+  {
+   "id": "H-0754",
+   "family": "作用域",
+   "current_landing": [
+    "skill:bid-tech-proposal/references/13-判据演化与失败形态.md#重编号必须回写到产生层"
+   ],
+   "mismatch": "unverifiable",
+   "note": "peer skill 锚不在本工作区；报告承载②M8/R-RULE-02、③R160；①连通度＝机制增量建议挂账非建律"
+  },
+  {
+   "id": "H-0766",
+   "family": "作用域",
+   "current_landing": [
+    "rule:R-RULE-11"
+   ],
+   "mismatch": "consistent",
+   "note": "landing 已带 rule:R-RULE-11＝报告承载（R-RULE-11/R-RULE-12/R-RULE-02）；R467 驳回判据链接（链接未落≠律层无承载）"
+  },
+  {
+   "id": "H-0150",
+   "family": "载体",
+   "current_landing": [
+    "skill:bid-tech-proposal/scripts/facttrace.py#该表就是该数值的首次载体"
+   ],
+   "mismatch": "unverifiable",
+   "note": "报告明示 peer 仓（facttrace.py）不可验证；承载＝M-05 逐项形态+A2"
+  },
+  {
+   "id": "H-0521",
+   "family": "载体",
+   "current_landing": [
+    "rule:R-RULE-15"
+   ],
+   "mismatch": "consistent",
+   "note": "landing 已带 rule:R-RULE-15；报告：实际承载 M6/R-RULE-15+C59/R-RULE-19——族锚 A2/A7 映射错位，但当前 landing 与实际承载相符"
+  }
+ ],
+ "exclude_doubt": [
+  {
+   "id": "H-0120",
+   "family": "自证",
+   "status": "landed",
+   "current_landing": [
+    "rule:R-RULE-03"
+   ],
+   "reason": "报告判 (a) 但标【存疑：文本截断】：条目以「——」截断，「假阳性 1/3」的确切含义无法确认，否决的数字证据不完整。律关联方向（R-RULE-03 重复判据射程+M5 准入测试）与当前 landing（rule:R-RULE-03）一致，但证据不完整——不作为干净样本，收口前建议人工复核原文。"
+  },
+  {
+   "id": "H-0137",
+   "family": "派生",
+   "status": "open",
+   "current_landing": null,
+   "reason": "报告判 (a) 但标【重大存疑：回流落点在场性核验失败】：条目声称「references/25 新增 §12」，实读 25 仅有 §1–§5（本轮复核确认无 §12），且声称内容关键词全库零命中。若回流从未兑现，本条自身就是 M11 落点缺失/M3 回流失效的实例而非 M3 的实例。不落地；建议 root 核查轮转档案或 R 轮次记录后定归属。"
+  }
+ ],
+ "defer_b": [
+  {
+   "id": "H-0374",
+   "family": "自证",
+   "theme": "上界不等式对账形态：max(合法实测) <= declared，越界＝主张被推翻；边界登记须带 falsifier+derivation",
+   "note": "与 H-0415 近重复对（本条多 R131 归属号）；兑现时须定一条为权威源"
+  },
+  {
+   "id": "H-0415",
+   "family": "自证",
+   "theme": "上界不等式对账形态（同 H-0374，措辞压缩版）",
+   "note": "近重复对；并存即 M-05 复述漂移风险"
+  },
+  {
+   "id": "H-0377",
+   "family": "自证",
+   "theme": "矛盾处理管线+成长完成判据：检测→分类→归层→归因→裁决→机械化→双向自证→退役；只有「机械化+换人可复现」才算成长",
+   "note": "与 H-0418 近重复对（本条多「停在前段一律记负债」半句）"
+  },
+  {
+   "id": "H-0418",
+   "family": "自证",
+   "theme": "矛盾处理管线（同 H-0377，压缩版）",
+   "note": "近重复对"
+  },
+  {
+   "id": "H-0788",
+   "family": "口径",
+   "theme": "处置轨迹升维：无法自动修复（死锁）时轨迹升维为「诊断为什么没有机制能修它」，机制拓扑诊断产物即处置轨迹本身",
+   "note": "最近既有律 M9 方向相同机制不同；建律与否属 root"
+  },
+  {
+   "id": "H-0510",
+   "family": "派生",
+   "theme": "通用机制去项目耦合：通用引擎须参数化（--project）、不得含项目专有假设",
+   "note": "第二落点 escalation-ledger.json 属 bid peer 仓，本工作区不可核验（报告已标存疑，不影响 (b) 判定）"
+  },
+  {
+   "id": "H-0526",
+   "family": "派生",
+   "theme": "派生缓存键维度完备：键须含影响结果的全部维度（例：改 (id(node), path_name)）",
+   "note": "增量薄且特定于单次修复；是否成文属 root 决策"
+  },
+  {
+   "id": "H-0139",
+   "family": "作用域",
+   "theme": "自证独立性簇（循环自证/证据不独立）：边界由被审对象自身给出→缺陷自证合法",
+   "note": "未被 R44 预留捕获（缺口）：候选「自证独立性律」evidence_ids=[H-0626,H-0634,H-0639] 不含本条；是否并入证据链（复现 3→4）属 root 裁定；裁定前禁止借既有律换皮"
+  },
+  {
+   "id": "H-0612",
+   "family": "作用域",
+   "theme": "端到端阳性对照：组件对≠链路对",
+   "note": "独立增量但与候选簇不同格；复现数存疑（队列内仅此一例，<3 门槛）——不宜单独建律"
+  },
+  {
+   "id": "H-0634",
+   "family": "作用域",
+   "theme": "自证独立性律预留候选实例（R44 reserved_pending_ruling，recurrence=3，needs_user_ruling）",
+   "note": "收口路径＝R301 三阶段核验+用户裁定；不得回填既有律。与 H-0639 重复应并条"
+  },
+  {
+   "id": "H-0639",
+   "family": "作用域",
+   "theme": "同 H-0634（另一文件记录：MEMORY.md）",
+   "note": "R467 判「存疑（置信度 low）」；与 H-0634 并条"
+  },
+  {
+   "id": "H-0679",
+   "family": "作用域",
+   "theme": "读者分层母规则：创作源唯一+交付件净化+执行点不可绕过（读者是信息的\"作用域\"）",
+   "note": "真增量但复现<3（locus=undecidable；R44 pending_coordinate_alias j_incomplete:V）——建议作候选观察项挂账；第二落点 deliverable_sanitizer.py 属 peer 仓不可核验"
+  }
+ ],
+ "ledger_c": [
+  {
+   "id": "H-0311",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "阈值参数设计决策记录（T1-T5 intentional 变动），非判据形态缺陷实例"
+  },
+  {
+   "id": "H-0318",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "存疑：实现缺陷清单 D1-D5，仅 D2 触及判据弱但未给可判别形态；证据不足"
+  },
+  {
+   "id": "H-0319",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "幂等键实现缺陷与修复纪律；主体是实现修复非判据形态实例"
+  },
+  {
+   "id": "H-0375",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "存疑：M11 分诊 SOP 属处置流程；若 root 认 M11 为方法锚可改判 (a)（与 H-0416 疑似同源重复）"
+  },
+  {
+   "id": "H-0404",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "内容守恒判据被正确执行并抓到缺陷，不构成「判据写错形态」"
+  },
+  {
+   "id": "H-0408",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "P13 审查执行结果记录，证判据有效而非形态缺陷"
+  },
+  {
+   "id": "H-0416",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "存疑：同 H-0375（M11 分诊 SOP），疑同源重复"
+  },
+  {
+   "id": "H-0483",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "聚族门槛 n≥2 治理规则，属台账治理（本条可作「单例不立律」依据）"
+  },
+  {
+   "id": "H-0488",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "终态指标记录（状态台账），无判据形态内容"
+  },
+  {
+   "id": "H-0509",
+   "family": "判据形态",
+   "status": "landed",
+   "reason": "存疑：与落地锚「19#根不是入参」关系不明。status=landed——弱关联落地，建议收口复核名实"
+  },
+  {
+   "id": "H-0537",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "存疑：landing_link 工具入口台账，属执行器建设；与 A1 同型但无名单穿透"
+  },
+  {
+   "id": "H-0542",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "存疑：条目文本不完整（以冒号截断无正文），证据不足"
+  },
+  {
+   "id": "H-0645",
+   "family": "判据形态",
+   "status": "landed",
+   "reason": "存疑：检测脚本实现教训（grep 排除自身进程），属检测实现。status=landed——弱关联落地，建议复核"
+  },
+  {
+   "id": "H-0692",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "存疑：元机制建设台账（check_cultivation 合入 check_redemption），属执行器建设结果"
+  },
+  {
+   "id": "H-0694",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "存疑：元机制辨析记录，辨析非判据形态实例"
+  },
+  {
+   "id": "H-0696",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "存疑：gate 修复台账（5缺陷 fail-closed 修复），属执行器修复结果"
+  },
+  {
+   "id": "H-0728",
+   "family": "判据形态",
+   "status": "landed",
+   "reason": "存疑：用户指令与纠正台账，与 J 同型弱。status=landed——弱关联落地，建议复核"
+  },
+  {
+   "id": "H-0783",
+   "family": "判据形态",
+   "status": "open",
+   "reason": "存疑：记忆架构三性判据，域专用单例；按 H-0483 聚族门槛 n≥2 单例不立律；是否立律属治理决策"
+  },
+  {
+   "id": "H-0008",
+   "family": "口径",
+   "status": "landed",
+   "reason": "项目专属裁定快照（海南项目一次性决定），无可迁移口径方法增量。注：既有第二落点 R-RULE-02 与条目内容不对应，疑为词表驱动归类噪声（family_by=backfill:vocab:指标）——已 landed，建议复核"
+  },
+  {
+   "id": "H-0587",
+   "family": "口径",
+   "status": "open",
+   "reason": "存疑：对具体交付物（docx）的结构事实描述；文本以「；」结尾疑为截断片段，证据不支持 (a)/(b)"
+  },
+  {
+   "id": "H-0680",
+   "family": "口径",
+   "status": "landed",
+   "reason": "存疑/边界：呈报稿口吻转换记录（文档写作模板非判据律）；locus=undecidable。若 root 认为值得成文属 root 决策"
+  },
+  {
+   "id": "H-0283",
+   "family": "派生",
+   "status": "open",
+   "reason": "项目专属布局/审美反馈；③「是否自动回流」是疑问句非认知声称"
+  },
+  {
+   "id": "H-0667",
+   "family": "派生",
+   "status": "open",
+   "reason": "存疑：项目专属大纲修复记录；M2 前提（存在真相源 S 与 generated-by 头）未证——若大纲为手写件则 M2 不适用"
+  },
+  {
+   "id": "H-0160",
+   "family": "作用域",
+   "status": "landed",
+   "reason": "债清单记录（R467 存疑：非机制主张）；「作用域缝隙」点在 R-RULE-02 射程内，其余为实现待办——走欠账处置（debt ledger）"
+  },
+  {
+   "id": "H-0239",
+   "family": "作用域",
+   "status": "open",
+   "reason": "待用户决策队列项（内核存放位置），无律内容；family_by 与 landing 族不一致（词表回填猜测）"
+  },
+  {
+   "id": "H-0462",
+   "family": "作用域",
+   "status": "open",
+   "reason": "纯挂账记录（容量字节数/存量数/待改项），无新律内容"
+  },
+  {
+   "id": "H-0502",
+   "family": "作用域",
+   "status": "landed",
+   "reason": "跨项目复用观察+待办（须参数化契约）；R44 no_strong_hit"
+  },
+  {
+   "id": "H-0652",
+   "family": "作用域",
+   "status": "open",
+   "reason": "澄清记录（设计裁剪≠版本退化），无规范增量；R44 no_strong_hit；如需保留可并入 H-0674 族记录"
+  },
+  {
+   "id": "H-0687",
+   "family": "作用域",
+   "status": "open",
+   "reason": "元记录——本条记录的就是「H7 待建律族级归纳」任务过程本身，属过程台账"
+  },
+  {
+   "id": "H-0767",
+   "family": "作用域",
+   "status": "open",
+   "reason": "实例层规格（docx 段距三角色落盘参数）；R467 驳回「类比不是消费关系——不硬确认」。条目所引「母规则按作用域分别声明」在律库未检索到独立律文，若 root 认为独立增量应另走窄问"
+  }
+ ]
+}

@@ -301,6 +301,26 @@ def check_jr_blocks(text):
     return (not errs), list(errs)
 
 
+# R474 非实例修复：锚点格式校验（M-299 半角括号事故根因）。
+# 锚点行必须全角（R数字）：reflow_guard.ANCHOR_RE／ledger_append.ITEM_ROUND／
+# 自反闭环审计都认全角。半角 ( 写进去则 parse_entries 不可见、写入器不识别
+# 归属轮次不补标题、审计无法计入——「写了等于没写」（R137 同构）。
+# 靶向判别：锚点号后紧跟半角 (R数字 必错（正确态全角（·旧式 **N-200**（R 中间
+# 隔 ** 不误报·(重要) 等正常引用无 R数字 不误报）。
+BAD_ANCHOR_RE = re.compile(
+    r'^[ \t]*(?:[-*][ \t]*)?\*\*(?:声明补正·|声明更正·)?[NMDCR]-\d+[ \t]*\(R\d'
+)
+
+
+def check_anchor_format(text):
+    """校验锚点行用全角（R数字）。返回 (ok, issues)。fail-closed：写前即拒。"""
+    issues = []
+    for ln in text.splitlines():
+        if BAD_ANCHOR_RE.match(ln):
+            issues.append("锚点行用半角括号（应全角（R数字））：%s — "                          "半角使 parse_entries/审计全不可见，拒写" % ln.strip()[:60])
+    return (not issues), issues
+
+
 def append(root, book, text, token, actor="ledger_append", root_layer="L2",
            auto_claim=True):
     """经 LayerOps 鉴权 + 号码外键后 append-only 追加台账。返回 (是否写入, rec)。"""
@@ -311,6 +331,11 @@ def append(root, book, text, token, actor="ledger_append", root_layer="L2",
     _attr_ok, _attr_issues = check_attribution(text)
     if not _attr_ok:
         return False, {"issues": _attr_issues}
+    # R474：锚点格式校验（M-299 半角括号事故根因）——fail-closed 写前即拒，
+    # 不等门禁事后报（半角锚点全机制不可见＝写了等于没写）。
+    _fmt_ok, _fmt_issues = check_anchor_format(text)
+    if not _fmt_ok:
+        return False, {"status": "REJECTED", "issues": _fmt_issues}
     # R37：JR 块与 D 类同构——内容齐全性在写入口强制（委托 gate 判据，零双源）。
     # 缺「螺旋判定/收敛判定」或三问未逐条作答的块在入口即拒，不等下一轮 gate 报 E3。
     if book == "joint-reviews.md":

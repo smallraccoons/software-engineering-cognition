@@ -65,6 +65,17 @@
    "check_cognition_ledger",
    "cogledger.py#check_exit"
   ],
+  "scripts/carrier_kernel.py": [
+   "carrier_kernel.py#check_carrier"
+  ],
+  "scripts/cognition_gate.py": [
+   "check_carrier_kernel",
+   "check_round_alignment",
+   "check_skeleton_reconciliation"
+  ],
+  "scripts/disposition_chain.py": [
+   "disposition_chain.py#check_dispositions"
+  ],
   "scripts/growth_loop.py": [
    "check_growth_loop"
   ],
@@ -74,8 +85,17 @@
   "scripts/layout_hygiene.py": [
    "check_layout_hygiene"
   ],
+  "scripts/ledger_append.py": [
+   "ledger_append.py#check_anchor_format"
+  ],
   "scripts/rotate_archive.py": [
    "check_bak_recursion"
+  ],
+  "scripts/skeleton_reconciliation.py": [
+   "skeleton_reconciliation.py#check_frame_anchor",
+   "skeleton_reconciliation.py#check_layer_model_anchor",
+   "skeleton_reconciliation.py#check_pattern_consume",
+   "skeleton_reconciliation.py#check_sop_anchor"
   ],
   "scripts/spaces.py": [
    "check_spaces"
@@ -113,12 +133,22 @@
    "cogledger.py#check_exit"
   ],
   "INV_SCRIPT": [
+   "carrier_kernel.py#check_carrier",
    "check_bak_recursion",
+   "check_carrier_kernel",
    "check_growth_loop",
    "check_layout_hygiene",
+   "check_round_alignment",
+   "check_skeleton_reconciliation",
    "check_spaces",
    "check_trajectory",
-   "index_audit.py#check_satisfaction_relation"
+   "disposition_chain.py#check_dispositions",
+   "index_audit.py#check_satisfaction_relation",
+   "ledger_append.py#check_anchor_format",
+   "skeleton_reconciliation.py#check_frame_anchor",
+   "skeleton_reconciliation.py#check_layer_model_anchor",
+   "skeleton_reconciliation.py#check_pattern_consume",
+   "skeleton_reconciliation.py#check_sop_anchor"
   ],
   "INV_SKILL": [
    "check_docnum",
@@ -133,7 +163,9 @@
  },
  "by_role": {
   "infra": [
+   "carrier_kernel.py#check_carrier",
    "check_bak_recursion",
+   "check_carrier_kernel",
    "check_cases",
    "check_cognition_ledger",
    "check_cognition_topology",
@@ -151,25 +183,33 @@
    "check_mech_attribution",
    "check_metacognitions",
    "check_process_gates",
+   "check_round_alignment",
    "check_rulings",
    "check_self_awareness",
+   "check_skeleton_reconciliation",
    "check_spaces",
    "check_status_axis",
    "check_token_cost_governance",
    "check_trajectory",
    "check_verdict",
    "cogledger.py#check_exit",
+   "disposition_chain.py#check_dispositions",
    "index_audit.py#check_domain_meta_ratio",
    "index_audit.py#check_satisfaction_relation",
+   "ledger_append.py#check_anchor_format",
    "ledger_paths.py#check_ledger_class",
    "method_index.py#check_methods",
    "pack_audit.py#check_pack",
    "redemption_integrity.py#check_redemption",
-   "semantic_alignment.py#check_struct_alignment"
+   "semantic_alignment.py#check_struct_alignment",
+   "skeleton_reconciliation.py#check_frame_anchor",
+   "skeleton_reconciliation.py#check_layer_model_anchor",
+   "skeleton_reconciliation.py#check_pattern_consume",
+   "skeleton_reconciliation.py#check_sop_anchor"
   ]
  },
  "orphans": [],
  "invalid": [],
- "count": 33,
- "src_hash": "7af976044a97c592"
+ "count": 43,
+ "src_hash": "bdba0dd358544a88"
 }

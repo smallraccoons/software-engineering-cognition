@@ -22,7 +22,8 @@
    "abstraction_starvation",
    "relation_dimension_gap",
    "pseudo_loop",
-   "crosscut_leap"
+   "crosscut_leap",
+   "consume_candidate"
   ],
   "boundary": "不自动重装/重启宿主；跨宿主同步走正规派生链",
   "borrowed_loops": [
@@ -75,10 +76,15 @@
     "path": "scripts/abstraction_lattice.py",
     "role": "SOP/LOOP 关系量纲×粒度×层次×主次抽象格",
     "gap_filled": "抽象饥饿/量纲缺口触发主动提炼，不重造 cognition_graph"
+   },
+   {
+    "path": "references/125-R474-真实认知消费落地SOP.md",
+    "role": "surfacing→挑真相关→真应用→--record→追踪 reuse 1→2→3 消费五步",
+    "gap_filled": "补主动闭环视图的真实消费候选 surfacing，使消费每轮可见（reuse_engagement 同源·不重造量具）"
    }
   ]
  },
- "src_hash": "45bda194f6391f2f",
+ "src_hash": "ec972df6feb95f37",
  "items": [
   {
    "id": "EXEC-dimension_reset",
@@ -98,9 +104,7 @@
     "archive/.dimension-reflow.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-dimension_reset-20261223T073508Z",
-   "executed_at": "2026-12-23T07:35:08.741811+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-lattice_refresh",
@@ -120,9 +124,7 @@
     "archive/.abstraction-lattice.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-lattice_refresh-20261223T073511Z",
-   "executed_at": "2026-12-23T07:35:11.270878+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-metabolism_refresh",
@@ -142,9 +144,7 @@
     "archive/.cognition-metabolism.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-metabolism_refresh-20261223T073507Z",
-   "executed_at": "2026-12-23T07:35:07.413210+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-absorption_audit_refresh",
@@ -164,9 +164,7 @@
     "archive/.absorption-audit.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-absorption_audit_refresh-20261223T073501Z",
-   "executed_at": "2026-12-23T07:35:01.181422+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-acl_refresh",
@@ -186,9 +184,7 @@
     "archive/.active-cognition-loop.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-acl_refresh-20261223T073509Z",
-   "executed_at": "2026-12-23T07:35:09.432869+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-ast_op_sem_refresh",
@@ -208,9 +204,7 @@
     "archive/.ast-op-sem.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-ast_op_sem_refresh-20261223T073502Z",
-   "executed_at": "2026-12-23T07:35:02.735890+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-budget_refresh",
@@ -230,8 +224,8 @@
     "scripts/.budget-ledger.jsonl"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-budget_refresh-20261223T073516Z",
-   "executed_at": "2026-12-23T07:35:16.235594+00:00",
+   "receipt_id": "EX-budget_refresh-20261225T083751Z",
+   "executed_at": "2026-12-25T08:37:51.266131+00:00",
    "executed": true
   },
   {
@@ -252,9 +246,7 @@
     "archive/.carrier-lifecycle.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-carrier_lifecycle_refresh-20261223T073505Z",
-   "executed_at": "2026-12-23T07:35:05.135152+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-cognition_ablation_refresh",
@@ -274,9 +266,7 @@
     "archive/.cognition-ablation.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-cognition_ablation_refresh-20261223T073501Z",
-   "executed_at": "2026-12-23T07:35:01.690663+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-cognition_graph_refresh",
@@ -296,9 +286,7 @@
     "archive/.cognition-graph.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-cognition_graph_refresh-20261223T073459Z",
-   "executed_at": "2026-12-23T07:34:59.429900+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-cognitive_bootstrap_refresh",
@@ -318,9 +306,7 @@
     "archive/.cognitive-bootstrap.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-cognitive_bootstrap_refresh-20261223T073509Z",
-   "executed_at": "2026-12-23T07:35:09.159256+00:00",
-   "executed": true
+   "executed": false
   },
   {
    "id": "EXEC-control_loop_lens_refresh",
@@ -340,18 +326,205 @@
     "archive/.control-loop-lens.json"
    ],
    "note": "白名单机械动作；不裁定业务取舍",
-   "receipt_id": "EX-control_loop_lens_refresh-20261223T073510Z",
-   "executed_at": "2026-12-23T07:35:10.807363+00:00",
-   "executed": true
+   "executed": false
+  },
+  {
+   "id": "EXEC-criterion_synth_refresh",
+   "source": "gate_gap",
+   "trigger": "判据合成清单陈旧：src_hash 因 criteria-index 变而陈旧",
+   "object": "criterion_synth_refresh",
+   "mode": "EXECUTE",
+   "decision_required": false,
+   "blocking": true,
+   "decision_ref": "",
+   "level": "MECHANISM",
+   "role": "leaf",
+   "basis": "",
+   "support": 2,
+   "action": "criterion_synth_refresh",
+   "outputs": [
+    "archive/.criterion-candidates.json"
+   ],
+   "note": "白名单机械动作；不裁定业务取舍",
+   "executed": false
+  },
+  {
+   "id": "EXEC-crosscut_refresh",
+   "source": "gate_gap",
+   "trigger": "横跨线/面挖掘清单陈旧：判据源已变须重挖",
+   "object": "crosscut_refresh",
+   "mode": "EXECUTE",
+   "decision_required": false,
+   "blocking": true,
+   "decision_ref": "",
+   "level": "MECHANISM",
+   "role": "leaf",
+   "basis": "",
+   "support": 2,
+   "action": "crosscut_refresh",
+   "outputs": [
+    "archive/.crosscut-mining.json"
+   ],
+   "note": "白名单机械动作；不裁定业务取舍",
+   "executed": false
+  },
+  {
+   "id": "EXEC-decision_closure_refresh",
+   "source": "gate_gap",
+   "trigger": "决策收束册陈旧：src_hash 因吸收审计/回归集/量纲文档变而陈旧",
+   "object": "decision_closure_refresh",
+   "mode": "EXECUTE",
+   "decision_required": false,
+   "blocking": true,
+   "decision_ref": "",
+   "level": "MECHANISM",
+   "role": "leaf",
+   "basis": "",
+   "support": 2,
+   "action": "decision_closure_refresh",
+   "outputs": [
+    "archive/.decision-closure.json"
+   ],
+   "note": "白名单机械动作；不裁定业务取舍",
+   "executed": false
+  },
+  {
+   "id": "EXEC-deep_absorption_refresh",
+   "source": "gate_gap",
+   "trigger": "深度吸收推进册陈旧：src_hash 不等于现行输入源（消费 absorption/neg-forms）",
+   "object": "deep_absorption_refresh",
+   "mode": "EXECUTE",
+   "decision_required": false,
+   "blocking": true,
+   "decision_ref": "",
+   "level": "MECHANISM",
+   "role": "leaf",
+   "basis": "",
+   "support": 2,
+   "action": "deep_absorption_refresh",
+   "outputs": [
+    "archive/.deep-absorption.json"
+   ],
+   "note": "白名单机械动作；不裁定业务取舍",
+   "executed": false
+  },
+  {
+   "id": "CONTRA-X19",
+   "source": "contradiction",
+   "trigger": "contradiction_driven",
+   "object": "X19",
+   "mode": "DECISION",
+   "decision_required": true,
+   "blocking": true,
+   "decision_ref": "X19",
+   "level": "META_MECHANISM",
+   "role": "key",
+   "basis": "用户R318指令 + multiround_ablation计划无收据 + M-26三层验证",
+   "support": 3,
+   "action": null,
+   "outputs": [],
+   "note": "执行层/回流 vs 裁定权留人",
+   "executed": null
+  },
+  {
+   "id": "CONTRA-X20",
+   "source": "contradiction",
+   "trigger": "contradiction_driven",
+   "object": "X20",
+   "mode": "DECISION",
+   "decision_required": true,
+   "blocking": true,
+   "decision_ref": "X20",
+   "level": "META_MECHANISM",
+   "role": "key",
+   "basis": "用户R318指令 + meta-survey盲区/过期 + 游戏AP4防通胀",
+   "support": 3,
+   "action": null,
+   "outputs": [],
+   "note": "主动挖掘 vs 原则通胀/容量约束",
+   "executed": null
+  },
+  {
+   "id": "CROSSCUT-a602eb13",
+   "source": "crosscut_miner",
+   "trigger": "crosscut_leap",
+   "object": "scope_cover",
+   "mode": "DECISION",
+   "decision_required": true,
+   "blocking": false,
+   "decision_ref": "",
+   "level": "META_MECHANISM",
+   "role": "leaf",
+   "basis": "support=2 跨族=MM-08,MM-13；缺横跨元机制覆盖",
+   "support": 2,
+   "action": null,
+   "outputs": [],
+   "note": "跃迁节点候选：零散同构判据缺横跨抽象，点成线；造族/改判据留人",
+   "executed": null
+  },
+  {
+   "id": "ABL-R1-MM-16",
+   "source": "multiround_ablation",
+   "trigger": "ablation_plan",
+   "object": "MM-16",
+   "mode": "DECISION",
+   "decision_required": true,
+   "blocking": false,
+   "decision_ref": "",
+   "level": "MECHANISM",
+   "role": "leaf",
+   "basis": "",
+   "support": 1,
+   "action": null,
+   "outputs": [],
+   "note": "该族新增 member（重新承重）",
+   "executed": null
+  },
+  {
+   "id": "CONSUME-N-371",
+   "source": "reuse_engagement",
+   "trigger": "consume_candidate",
+   "object": "N-371",
+   "mode": "DECISION",
+   "decision_required": false,
+   "blocking": false,
+   "decision_ref": "",
+   "level": "MECHANISM",
+   "role": "leaf",
+   "basis": "",
+   "support": 1,
+   "action": null,
+   "outputs": [],
+   "note": "真实消费候选（落地需二（reflowed∧reuse=0→需 2 个不同真决策→absorbed）·SOP-125）：读→真应用于本轮决策→--record 记录；本认知 reuse=0·stage=1·age=409 轮｜池：一步=0·落地需二=83·推广段=1·首触=1014 （诚实报数·不凑数；多轮非真相关→retire/waive·不强消费）",
+   "executed": null
   }
  ],
- "n_items": 12,
- "n_exec": 12,
- "n_executed": 12,
- "n_decision": 0,
- "n_key": 3,
+ "n_items": 21,
+ "n_exec": 16,
+ "n_executed": 1,
+ "n_decision": 5,
+ "n_key": 5,
  "validation": {
-  "errors": [],
-  "warnings": []
+  "errors": [
+   "EXEC-dimension_reset 执行层缺有效收据或输出已陈旧",
+   "EXEC-lattice_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-metabolism_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-absorption_audit_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-acl_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-ast_op_sem_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-carrier_lifecycle_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-cognition_ablation_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-cognition_graph_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-cognitive_bootstrap_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-control_loop_lens_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-criterion_synth_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-crosscut_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-decision_closure_refresh 执行层缺有效收据或输出已陈旧",
+   "EXEC-deep_absorption_refresh 执行层缺有效收据或输出已陈旧"
+  ],
+  "warnings": [
+   "CROSSCUT-a602eb13 创作裁定未登记（非阻断，但不得冒充已闭环）",
+   "ABL-R1-MM-16 创作裁定未登记（非阻断，但不得冒充已闭环）"
+  ]
  }
 }

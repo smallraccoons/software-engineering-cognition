@@ -196,7 +196,17 @@ def _correction_blocks(text):
     out = {}
     pat = re.compile(r"(?m)^\*\*声明补正·([NMDCRO]-\d+)[（(]?R?\d*[）)]?\*\*[^\n]*\n(.*?)(?=\n\*\*|\Z)", re.S)
     for m in pat.finditer(text or ""):
-        out[m.group(1)] = _declaration(m.group(2))
+        iid = m.group(1)
+        decl = _declaration(m.group(2))
+        prev = out.get(iid)
+        if prev is None:
+            out[iid] = decl
+        else:
+            # 同一 ID 多个补正块：跨块归并，只用非空值补空字段，
+            # 绝不让后块（可能纯散文无字段）冲掉前块已声明的字段（修 M-272 覆盖丢失）。
+            for k, v in decl.items():
+                if v and not prev.get(k):
+                    prev[k] = v
     return out
 
 

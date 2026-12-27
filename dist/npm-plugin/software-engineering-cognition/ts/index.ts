@@ -9,11 +9,43 @@
 import { fileURLToPath } from 'node:url'
 import { dirname, join, isAbsolute, resolve } from 'node:path'
 import { createRequire } from 'node:module'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { McpBridge } from './bridge.js'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const PACKAGE_ROOT = join(HERE, '..')
+
+// R491 工作台韧性（修「重启后很多东西没获取到」）：
+// 根因：宿主重启后 config.root 未配且 lastRoot 尚未被工具调用填充 → root=null →
+// gate/brief/consumption 报「状态根未定」、八实时段冷桥失败 → 工作台大面积显缺。
+// 两层修复（stale-while-revalidate；缓存是补呈现、非造假数据）：
+//   ① 状态根提示：root 一旦解析成功即落盘 .workbench-root.json（跨重启、不依赖 GUI 端口/origin），
+//      端点 root 解析链加此层兜底；
+//   ② 载荷磁盘缓存：端点计算完整时写 archive/.workbench-cache.json；不完整时回落缓存
+//      并诚实标注（cached＋生成时刻＋原因）。无缓存时仍诚实显缺，绝不造假。
+const ROOT_HINT_FILE = join(PACKAGE_ROOT, '.workbench-root.json')
+
+function readRootHint(): string | undefined {
+  try {
+    const d = JSON.parse(readFileSync(ROOT_HINT_FILE, 'utf-8')) as { root?: unknown }
+    return typeof d?.root === 'string' && d.root.trim() ? d.root.trim() : undefined
+  } catch { return undefined }
+}
+
+function writeRootHint(root: string): void {
+  try { writeFileSync(ROOT_HINT_FILE, JSON.stringify({ root, at: new Date().toISOString() }), 'utf-8') } catch { /* fail-safe：提示写失败不影响主流程 */ }
+}
+
+function readWorkbenchCache(root: string): Record<string, unknown> | null {
+  try {
+    const d = JSON.parse(readFileSync(join(root, 'archive', '.workbench-cache.json'), 'utf-8')) as Record<string, unknown>
+    return d && typeof d === 'object' && d.sections ? d : null
+  } catch { return null }
+}
+
+function writeWorkbenchCache(root: string, payload: Record<string, unknown>): void {
+  try { writeFileSync(join(root, 'archive', '.workbench-cache.json'), JSON.stringify(payload), 'utf-8') } catch { /* fail-safe */ }
+}
 const DEFAULT_SCRIPT = join(PACKAGE_ROOT, 'python', 'scripts', 'mcp_server.py')
 // 与灵枢同纪律：POSIX 上默认解释器是 python3（PEP 394 的 python 常不存在）。
 const DEFAULT_PYTHON = process.platform === 'win32' ? 'python' : 'python3'
@@ -248,6 +280,113 @@ function transformLessons(parsed: Record<string, unknown>): Record<string, unkno
   }
 }
 
+// —— 第一性修复：gate/brief 快照读取器（工作台「内容5秒才出」根因修复）。
+// 仪表盘＝读视图，必须读预计算收据，而非每次渲染触发批量重计算。gate 收据由门禁机制
+// 写入（archive/.gate-verdict.json），brief 收据由 executive_brief.py --write 批量生成
+// （archive/.executive-brief.json）；端点只读取＋忠实投影成客户端期望形状＋诚实标注
+// 裁定/生成时刻。收据缺失如实报（不假绿、不挂死）。批量计算与读路径彻底解耦。
+function readGateSnapshot(root: string): Record<string, unknown> {
+  try {
+    const rec = JSON.parse(readFileSync(join(root, 'archive', '.gate-verdict.json'), 'utf-8')) as Record<string, unknown>
+    const itemText = (x: unknown): string => {
+      if (x && typeof x === 'object') {
+        const o = x as Record<string, unknown>
+        return String(o.m ?? o.msg ?? o.k ?? '')
+      }
+      return String(x ?? '')
+    }
+    const errs = Array.isArray(rec.errs) ? rec.errs : []
+    const warns = Array.isArray(rec.warns) ? rec.warns : []
+    const lim = 5
+    const data: Record<string, unknown> = {
+      exit_code: rec.exit_code,
+      ok: rec.status === 'PASS',
+      n_err: typeof rec.n_err === 'number' ? rec.n_err : errs.length,
+      n_warn: typeof rec.n_warn === 'number' ? rec.n_warn : warns.length,
+      errors_top: errs.slice(0, lim).map(itemText),
+      warns_top: warns.slice(0, lim).map(itemText),
+      truncated: errs.length > lim || warns.length > lim,
+      verdict_at: rec.at,
+      cached: true,
+      hint: '快照读数：最近一次门禁收据（archive/.gate-verdict.json）；强制重跑用 gate 工具 refresh=true',
+    }
+    return { text: JSON.stringify(data).slice(0, 6000), data }
+  } catch {
+    return { text: '', data: null, error: '门禁收据缺失或不可读（archive/.gate-verdict.json）；请先运行门禁再开工作台' }
+  }
+}
+
+function readBriefSnapshot(root: string): Record<string, unknown> {
+  try {
+    const d = JSON.parse(readFileSync(join(root, 'archive', '.executive-brief.json'), 'utf-8')) as Record<string, unknown>
+    const judgments = (d.judgments && typeof d.judgments === 'object' ? d.judgments : {}) as Record<string, unknown>
+    const assessment = (d.assessment && typeof d.assessment === 'object' ? d.assessment : {}) as Record<string, unknown>
+    const attention = (d.attention && typeof d.attention === 'object' ? d.attention : {}) as Record<string, unknown>
+    const outcomes = Array.isArray(d.outcomes) ? d.outcomes : []
+    const data: Record<string, unknown> = {
+      available: true,
+      src_hash: d.src_hash,
+      version: d.version,
+      primary_bet: d.primary_bet,
+      horizon: d.horizon,
+      outcomes: outcomes.map((x) => {
+        const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>
+        return { id: o.id, name: o.name }
+      }),
+      current_constraint: assessment.current_constraint,
+      judgments: { summary: judgments.summary, cases: judgments.cases },
+      attention: { planned: attention.planned, actual: attention.actual },
+      calibration: d.calibration,
+      maintenance_signals: d.maintenance_signals,
+      note: '快照读数：批量生成的总情简报（archive/.executive-brief.json）；重生成用 executive_brief.py --write',
+    }
+    return { text: JSON.stringify(data).slice(0, 6000), data }
+  } catch {
+    // brief 缺失≠错误：如实 available=false（客户端呈现「未生成」引导），不挂死、不假数据。
+    return { text: '', data: { available: false, reason: '总情简报尚未生成（archive/.executive-brief.json 缺）；运行 executive_brief.py --write 生成' } }
+  }
+}
+
+// —— R482 消费捕获快照读取器（工作台「当下」层·真实消费落地 surfacing）。
+// 消费捕获＝「surfacing→真应用→record→rotate」常设控制点（SOP-125 捕获复盘控制点）。
+// 工作台只读 append-only 登记流（archive/governance/reuse-engagement.jsonl），忠实投影
+// 捕获状态——让「消费落地」成为可见日常，不靠记性。收据缺失如实报（不假绿、不挂死）；
+// 与 gate/brief 快照同纪律：批量计算与读路径彻底解耦，端点只读取＋投影。
+function readConsumptionSnapshot(root: string): Record<string, unknown> {
+  try {
+    const raw = readFileSync(join(root, 'archive', 'governance', 'reuse-engagement.jsonl'), 'utf-8')
+    const NL = String.fromCharCode(10)
+    const records: Array<Record<string, unknown>> = []
+    for (const line of raw.split(NL)) {
+      const t = line.trim()
+      if (!t) continue
+      try { records.push(JSON.parse(t) as Record<string, unknown>) } catch { /* 坏行跳过，不冒充完整 */ }
+    }
+    const byCognition: Record<string, number> = {}
+    for (const r of records) {
+      const c = typeof r.cognition === 'string' ? r.cognition : '?'
+      byCognition[c] = (byCognition[c] || 0) + 1
+    }
+    const latest = records.slice(-5).reverse().map((r) => ({
+      cognition: r.cognition ?? null,
+      round: r.round ?? null,
+      at: r.at ?? null,
+      decision: typeof r.decision === 'string' ? r.decision.slice(0, 160) : null,
+    }))
+    const data: Record<string, unknown> = {
+      available: true,
+      total: records.length,
+      distinct_cognitions: Object.keys(byCognition).length,
+      by_cognition: byCognition,
+      latest,
+      note: '本卡计 reuse_engagement --record 正门登记流（append-only·仅此流）；完整复用计数并 PIL reuse_refs 去重，见 reuse_engagement --candidates；未捕获候选由 capture_review.py 挖掘',
+    }
+    return { text: JSON.stringify(data).slice(0, 6000), data }
+  } catch {
+    return { text: '', data: { available: false, reason: '消费登记流缺失（archive/governance/reuse-engagement.jsonl 缺）；尚未登记真实消费' } }
+  }
+}
+
 // —— 工作台数据端点（R425）：webServer 命名路由，复用同一 McpBridge。
 // 「一个操作，两个调用者」（dsh-doc user-actions）：agent 工具与面板共享同一
 // 工具实现，不另立逻辑。每段独立 try/catch（一段失败不拖垮整板）。
@@ -323,7 +462,10 @@ function registerWorkbenchEndpoint(
       kind: 'exact',
       path: '/plugins/sec-cognition/status',
       handler: async (_req, res) => {
-        const root = configuredRoot || getLastRoot() || null
+        // R491：root 解析链加磁盘提示（跨重启）：configured → 内存 lastRoot → 提示文件。
+        const rootHint = readRootHint()
+        const root = configuredRoot || getLastRoot() || rootHint || null
+        if (root) writeRootHint(root)
         let payload: Record<string, unknown>
         try {
           // R434 扩段：debts/criteria/jr/harvest 供数（窄参压切片内）。
@@ -331,9 +473,16 @@ function registerWorkbenchEndpoint(
           // transform 先解析全量再压缩（顶层统计＋前 6 条 decision 记录，lesson 截 400 字符），序列化控 6000 内。
           // insights/insightStats(cg read/insight) 暂缓：cg 不在 bridge 工具注册表（mcp_server.py TOOLS，
           // tools/call fail-closed 未知工具 -32601）——不硬凑、不造假数据（段缺席 optional 卡自动隐藏）。
-          const [gate, brief, pending, debts, criteria, jr, harvest, lessons, cognitionMap] = await Promise.all([
-            callSection('gate'),
-            callSection('executive_brief'),
+          // 第一性修复（工作台「内容5秒才出」）：根因＝读路径耦合批量重计算。
+          // gate 段原每次加载调 gate 工具（R357 缓存仅 PASS/0err 命中——门禁红灯项目永不命中
+          // →全量 gate ~90s），brief 段每次调 executive_brief（derive ~30s 无缓存），且后端为
+          // 单进程串行 stdio——Promise.all 的「并行」是假象，端点耗时＝各工具之和。
+          // 修复＝仪表盘只读预计算收据：gate/brief 直接读 archive 收据（毫秒级，诚实标注裁定/
+          // 生成时刻），批量计算移出关键路径；其余七轻读段（<1.7s）保留实时。端点从 90s+ 降到 ~2s。
+          const gate = root ? readGateSnapshot(root) : { text: '', data: null, error: '状态根未定：无法读门禁收据' }
+          const brief = root ? readBriefSnapshot(root) : { text: '', data: null, error: '状态根未定：无法读总情简报' }
+          const consumption = root ? readConsumptionSnapshot(root) : { text: '', data: null, error: '状态根未定：无法读消费登记流' }
+          const [pending, debts, criteria, jr, harvest, lessons, cognitionMap, candidates] = await Promise.all([
             callSection('rulings_pending'),
             callSection('disposition_list', { limit: 8 }),
             callSection('criteria_list', { limit: 20 }),
@@ -342,6 +491,8 @@ function registerWorkbenchEndpoint(
             callSection('practice', { action: 'list' }, transformLessons),
             // R436：cognition_map 聚合段（四层投影骨干＋N/M/D/C/R 五类＋分族/时带/承重），回包已控 6000 内，pass-through 不 transform。
             callSection('cognition_map'),
+            // R487：consume_candidates 复用候选三档显影（accumulate/generalize/dormant），直击 true_absorption_rate 瓶颈。
+            callSection('consume_candidates'),
           ])
           payload = {
             ok: true,
@@ -349,10 +500,35 @@ function registerWorkbenchEndpoint(
             bridgeReady: true,
             root,
             tools: tools.map((t) => t.name),
-            sections: { gate, brief, pending, debts, criteria, jr, harvest, lessons, cognitionMap },
+            sections: { gate, brief, consumption, pending, debts, criteria, jr, harvest, lessons, cognitionMap, candidates },
           }
         } catch (e) {
           payload = { ok: false, error: String(e) }
+        }
+        // R491 stale-while-revalidate：计算完整（root 已解析且 ≥8/11 段有数据）→ 写磁盘缓存＋供实时；
+        // 不完整（root 未定/桥未就绪）→ 回落缓存并诚实标注（cached＋生成时刻＋原因），绝不静默显空卡。
+        const secs = (payload.sections ?? {}) as Record<string, { error?: unknown; data?: unknown } | undefined>
+        const goodCount = Object.values(secs).filter((s) => s && !s.error && s.data != null).length
+        const healthy = payload.ok === true && root != null && goodCount >= 8
+        if (healthy && root) {
+          writeWorkbenchCache(root, payload)
+        } else {
+          const cacheRoot = root || rootHint
+          const cached = cacheRoot ? readWorkbenchCache(cacheRoot) : null
+          if (cached) {
+            payload = {
+              ...cached,
+              cached: true,
+              cachedAt: (cached as { at?: string }).at ?? null,
+              degraded: {
+                reason: root == null
+                  ? '状态根未定（config.root 未配且本会话尚无工具调用）：显示最近一次完整快照；首次工具调用解析出 root 后自动恢复实时'
+                  : `实时计算不完整（${goodCount}/${Object.keys(secs).length} 段有数据，桥可能未就绪）：显示最近一次完整快照`,
+                goodCount,
+                total: Object.keys(secs).length,
+              },
+            }
+          }
         }
         res.writeHead(200, {
           'content-type': 'application/json; charset=utf-8',

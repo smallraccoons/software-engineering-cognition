@@ -275,7 +275,15 @@ def check(root, data=None, emit=False):
                 # R159：不再写 scope——scope 归 scope_check 独家（两个写入器写同一字段
                 # 才是双源；写入器数量本身不是危害，字段重叠才是）。
                 idx["criteria"][name]["value"] = v["value"]
-                idx["criteria"][name]["derived_by"] = "criteria_sv.py:R151"
+                # R463 非实例修复（产生层停写污染源）：不再覆写 derived_by。
+                # derived_by 是判据「出身」字段、归登记过程独家；本导出器只产 value（S/V 维）。
+                # 覆写出身＝把「谁导出了值」混同「判据生于哪轮」——与上方 R159「字段独家、两个
+                # 写入器写同一字段才是双源」原则同构（R159 修了 scope、此处是 derived_by 漏网者）。
+                # 实测污染：28 条真生轮各异（born_from=R25/R36/R156/R301/R359…）的判据被 stamped
+                # 成 "criteria_sv.py:R151"，格 R455 规则 re.search(r"R(\d+)") 据此抽出 R151，造成
+                # ROUND:R151 发出 31 条 ORDER 边（30 指向判据）同指一轮、扭曲 vertical_penetration。
+                # 收束＝停写（本修复·防未来）＋ born_from↔derived_by 一致性审计（derivation_audit
+                # ·机检存量）双管；存量 28 条按 born_from（grounded·21 条有源）回修属实例级、另裁。
         idx["schema"] = "criteria-taxonomy-v2-sv"
         json.dump(idx, io.open(idx_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         res["emitted"] = len([k for k in d if k in idx["criteria"]])

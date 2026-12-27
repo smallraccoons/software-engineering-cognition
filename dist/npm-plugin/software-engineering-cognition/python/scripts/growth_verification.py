@@ -141,6 +141,27 @@ def _grade_dist(verified):
     return gd
 
 
+# R468 认知→GV 映射（absorbed 验证环消费前置）：台账认知号形态＋解析校验。
+_COGNITION_ID_RE = re.compile(r"^[NMDCR]-\d{1,4}$")
+
+
+def _parse_cognitions(val):
+    """解析逗号分隔台账认知号 → (去重列表|None, err)。非法号 → (None, err) 拒收。"""
+    if val is None:
+        return None, None
+    ids, seen = [], set()
+    for tok in str(val).replace("，", ",").split(","):
+        tok = tok.strip()
+        if not tok:
+            continue
+        if not _COGNITION_ID_RE.match(tok):
+            return None, "cognitions 只认台账认知号 [NMDCR]-数字（收到：%s）——映射种子须真认知号" % tok
+        if tok not in seen:
+            seen.add(tok)
+            ids.append(tok)
+    return ids, None
+
+
 def build(root=None):
     """对账：承重清单 × 生长验证注册表 → 覆盖/缺口/孤儿/断约。"""
     root = Path(root or DEFAULT_ROOT)
@@ -159,7 +180,8 @@ def build(root=None):
         rec = {"system": key[0], "sub": key[1], "state": st,
                "hypothesis": e.get("hypothesis", ""), "experiment": e.get("experiment", ""),
                "evidence": e.get("evidence", ""),
-               "evidence_grade": e.get("evidence_grade") or "mechanism"}
+               "evidence_grade": e.get("evidence_grade") or "mechanism",
+               "cognitions": e.get("cognitions") or []}
         if st == "verified":
             verified.append(rec)
         elif st == "falsified":
@@ -199,6 +221,29 @@ def build(root=None):
         "dead_refs": dead_refs,
         "src_hash": _src_hash(root),
     }
+
+
+def cognition_map(root=None):
+    """R468 认知→GV 映射（absorbed 验证环消费前置）：verified 条目 cognitions → 映射表。
+
+    返回 {认知号: {"grades": [证据分等…], "refs": ["system/sub", …]}}。
+    只读注册表源（不经派生视图）；只计 state=verified（falsified 不算验证）；
+    未分等默认 mechanism（诚实默认，与 build 一致）。分等去重列出不排序——
+    消费方（absorption_depth）自行过滤（practice＝SOP 门槛），本函数不代消费方作值裁。
+    """
+    root = Path(root or DEFAULT_ROOT)
+    reg = _load(root, REG_REL) or {"entries": []}
+    out = {}
+    for e in reg.get("entries") or []:
+        if e.get("state") != "verified":
+            continue
+        grade = e.get("evidence_grade") or "mechanism"
+        for cid in e.get("cognitions") or []:
+            rec = out.setdefault(cid, {"grades": [], "refs": []})
+            if grade not in rec["grades"]:
+                rec["grades"].append(grade)
+            rec["refs"].append("%s/%s" % (e.get("system", ""), e.get("sub", "")))
+    return out
 
 
 def validate(plan):
@@ -277,22 +322,34 @@ def _reg_save(root, reg):
     p.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
-def add(root, system, sub, hypothesis, experiment):
-    """G1 声明：登记生长验证。不可证伪假设（空）或无实验验证法拒收。"""
+def add(root, system, sub, hypothesis, experiment, cognitions=None):
+    """G1 声明：登记生长验证。不可证伪假设（空）或无实验验证法拒收。
+
+    R468：cognitions（逗号分隔台账认知号）＝认知→GV 映射种子——登记即落盘，
+    供 absorption_depth 消费（验证环合拢·脱钩修复）。非法号拒收。
+    """
     if not (hypothesis or "").strip():
         return False, "生长假设不可为空（不可证伪不得入库，同 B3）"
     if not (experiment or "").strip():
         return False, "实验验证法不可为空（裁定须有实验，裁而无证判红）"
+    cog_ids, cog_err = _parse_cognitions(cognitions)
+    if cog_err:
+        return False, cog_err
     reg = _reg_load(root)
     entries = reg.get("entries") or []
     for e in entries:
         if (e.get("system"), e.get("sub")) == (system, sub):
             e.update({"hypothesis": hypothesis, "experiment": experiment,
                       "state": "pending", "evidence": "", "at": _now()})
+            if cognitions is not None:
+                e["cognitions"] = cog_ids
             _reg_save(root, reg)
             return True, "updated %s/%s → pending" % (system, sub)
-    entries.append({"system": system, "sub": sub, "hypothesis": hypothesis,
-                    "experiment": experiment, "state": "pending", "evidence": "", "at": _now()})
+    new_e = {"system": system, "sub": sub, "hypothesis": hypothesis,
+             "experiment": experiment, "state": "pending", "evidence": "", "at": _now()}
+    if cognitions is not None:
+        new_e["cognitions"] = cog_ids
+    entries.append(new_e)
     reg["entries"] = entries
     _reg_save(root, reg)
     return True, "added %s/%s → pending" % (system, sub)
@@ -324,13 +381,15 @@ def adjudicate(root, system, sub, state, evidence, grade=None):
     return False, "%s/%s 未登记（先 --add）" % (system, sub)
 
 
-def modify(root, system, sub, hypothesis=None, experiment=None, evidence=None):
+def modify(root, system, sub, hypothesis=None, experiment=None, evidence=None,
+           cognitions=None):
     """R416 生命周期补全：修正条目的 hypothesis/experiment/evidence 文本。
 
     边界（防留痕破坏）：
     - state 不可改（终态变更只走 adjudicate——裁定历史不可改写）；
     - hypothesis/experiment 改了须非空（同 add 契约：不可证伪不得入库）；
     - 终态条目的 evidence 不得改成空（G3：裁而无证＝契约断）；
+    - cognitions（R468 认知→GV 映射）：种子号非法即拒——映射须真认知号；
     - modified_at 留痕（与 at＝裁定时刻区分）。
     """
     reg = _reg_load(root)
@@ -348,6 +407,11 @@ def modify(root, system, sub, hypothesis=None, experiment=None, evidence=None):
                 if e.get("state") in ("verified", "falsified") and not evidence.strip():
                     return False, "裁而无证＝契约断：终态条目 evidence 不得为空"
                 e["evidence"] = evidence
+            if cognitions is not None:
+                cog_ids, cog_err = _parse_cognitions(cognitions)
+                if cog_err:
+                    return False, cog_err
+                e["cognitions"] = cog_ids
             e["modified_at"] = _now()
             _reg_save(root, reg)
             return True, "modified %s/%s" % (system, sub)
@@ -436,6 +500,23 @@ def selftest():
         rep((gp.get("grade_distribution") or {}).get("mechanism") >= 2, "正例 未分等默认 mechanism 级（诚实默认）")
         okk2, _m5 = adjudicate(root, "K", "c4", "verified", "e", grade="foo")
         rep(not okk2, "负例 非法 evidence_grade 被拒")
+        # R468 认知→GV 映射（验证环消费前置·种子须真认知号·唯 verified 算验证）
+        okk, _m6 = add(root, "K", "c6", "若登记则映射可见", "specimen:gv-c6",
+                       cognitions="N-200, M-200")
+        rep(okk, "正例 --add cognitions 登记成功")
+        c6e = [e for e in _reg_load(root)["entries"] if e.get("sub") == "c6"][0]
+        rep(c6e.get("cognitions") == ["N-200", "M-200"],
+            "正例 cognitions 落盘（去重·逗号带空格容忍）")
+        okk, _m7 = modify(root, "K", "c4", cognitions="X-1")
+        rep(not okk, "负例 非法认知号被拒（映射种子须真认知号）")
+        okk, _m8 = modify(root, "K", "c4", cognitions="N-100,M-100,M-101")
+        rep(okk, "正例 --modify cognitions 修正成功（留痕）")
+        cm = cognition_map(root)
+        rep((cm.get("M-101") or {}).get("grades") == ["practice"],
+            "正例 cognition_map：verified[practice] 映射计入（c4）")
+        rep(bool((cm.get("N-100") or {}).get("refs")),
+            "正例 cognition_map：refs 可溯源 system/sub")
+        rep("N-200" not in cm, "负例 cognition_map 不计 pending（唯 verified 算验证）")
     return ok, rows
 
 
@@ -451,6 +532,9 @@ def main():
     ap.add_argument("--evidence", default="")
     ap.add_argument("--grade", default=None, choices=list(GRADES),
                     help="证据分等（R419）：mechanism|practice|external；未给默认 mechanism 级")
+    ap.add_argument("--cognitions", default="",
+                    help="R468 认知→GV 映射：逗号分隔台账认知号（如 N-282,M-201）"
+                         "——验证条目映射到台账认知，供 absorption_depth 消费（验证环合拢）")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
@@ -463,7 +547,8 @@ def main():
         print("selftest %s" % ("PASS" if ok else "FAIL"))
         return 0 if ok else 1
     if a.add:
-        okk, msg = add(a.root, a.add[0], a.add[1], a.hypothesis, a.experiment)
+        okk, msg = add(a.root, a.add[0], a.add[1], a.hypothesis, a.experiment,
+                       a.cognitions or None)
         print(msg)
         return 0 if okk else 1
     if a.verify:
@@ -477,7 +562,7 @@ def main():
     if a.modify:
         okk, msg = modify(a.root, a.modify[0], a.modify[1],
                           a.hypothesis or None, a.experiment or None,
-                          a.evidence or None)
+                          a.evidence or None, a.cognitions or None)
         print(msg)
         return 0 if okk else 1
     if a.check:

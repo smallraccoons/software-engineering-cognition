@@ -700,6 +700,55 @@ def _open_split(open_ids, base=None, today=None):
             'stock': sorted(cur & bset)}
 
 
+def _pending_engaged(e):
+    """121 §2.5-3：「已 engagement 或已再裁定」的**可机检定义**（口径裁定，可复核）。
+
+    返回 (engaged, why)：why 必须点名豁免依据——「到期不判红」要能回答
+    「凭什么不红」，否则豁免就成了新的沉默角落（R181「入口不得产出沉默的
+    null」的反面：出口不得产出沉默的豁免）。
+
+    三条信号全部只读条目自身的队列字段，不硬造字段、不从「被提到」推
+    「已处置」（文本提及≠裁定，且不可复核）：
+
+      E1 landing 已含真实载体：landing（含多值）里存在非 pending-rule 的值。
+         「目标已定、载体未生」被打破——载体（或显式 waive 挂账）已生。
+         指针可否解析由 H3（bad_pointer）判，H7 不越位（两物理量两面，
+         与 `_landing_forms` 同守恒）。landing 被整体替换为真实载体时该条
+         已不在本集合、无须再查；E1 只覆盖 pending 与载体**共存**的多值形态。
+      E2 status 离开活跃态：status ∈ {landed, waived, retired}。landed/waived
+         只能由 `apply_landing`（唯一写入实现）写出，二者都以真实指针为前提；
+         retired 是生命周期退场（`cogledger.sweep` 写 status 与 retired_by 同笔）。
+         注意：`retired_by` 在但 status=open 的**不一致态**（实测存在，H-0041/
+         H-0047 同形）**不算**——裁定后来被改回 open，处置与否不可判；
+         fail-closed 保留判红交人复核，宁可多报不可假豁免。
+      E3 人工再裁定记录：`triage_next` 置位（reword/land/demote/waive 之一，
+         带 triage_by 出处）。这与 H6 `_untriaged` 的「出口」信号同源——
+         人对该条明确裁过下一步动作（动作本身可能尚待执行，但裁定已发生，
+         属「已再裁定」；执行侧仍留在 H7 存量面可见，不被豁免吞掉）。
+
+    明确**不采用**的口径（留 root/用户裁定，不夹带进实现）：
+      · 族级提级代理（该族出现 rule:/sample: ⇒ 该族族级 pending 整体豁免）：
+        族聚合量而非逐条量；「族有律了」与「这条被消化了」不同币种
+        （M-165：数字下降须与提级同币种才算闭环）。
+      · 跨条目引用（别条 text/evidence 提到本 id）：提及不是裁定，不可复核。
+      · 判据库中判据号（Cnn）是否已立：harvest 不读判据库，加依赖超出
+        「队列现有字段」口径。
+    """
+    L = e.get('landing')
+    vals = L if isinstance(L, list) else ([L] if L else [])
+    for v in vals:
+        s = str(v or '')
+        if s and not s.startswith(PENDING_FORM + ':'):
+            return True, 'E1 landing 已含真实载体：%s' % s
+    st = str(e.get('status') or '')
+    if st in ('landed', 'waived', 'retired'):
+        return True, 'E2 status=%s（已处置/退场）' % st
+    if e.get('triage_next'):
+        return True, 'E3 人工再裁定：triage_next=%s（by=%s）' % (
+            e.get('triage_next'), e.get('triage_by') or '-')
+    return False, ''
+
+
 def _pending_rules(entries, today=None):
     """H7 待建律存量：`landing` 声明了 pending-rule 目标的条目（R178）。
 
@@ -711,7 +760,12 @@ def _pending_rules(entries, today=None):
     合起来会让三件事互相顶替：把 pending 当落位会让 H1 假降；
     把 pending 并入 H6 会让"有主"与"无主"混同（旧实现的正缺陷）。
 
-    逾期即红：期限是判据不是装饰（与 waive 同一把尺）。
+    到期触发（121 §2.5-3 升级）：旧口径「逾期即红」——到期⇒无条件判红，
+    不查该条是否已被消化（期限仍是判据不是装饰，与 waive 同一把尺；但
+    到期时先查处置）。现口径「**到期未处置才判红**」：expired 条目逐条过
+    `_pending_engaged` 机检（只读队列现有字段），已处置/已再裁定者仍列在
+    观测面（存量数 n/keys 守恒、不消失）但不占判红；判红集收窄为
+    `expired_unresolved`（到期且无人动过——121 §2.5-3 要点名的正是这个量）。
     """
     today = today or datetime.now().strftime('%Y-%m-%d')
     rows = []
@@ -720,6 +774,7 @@ def _pending_rules(entries, today=None):
         if not L:
             continue
         vals = L if isinstance(L, list) else [L]
+        _eng, _eng_why = _pending_engaged(e)   # 121 §2.5-3：处置/再裁定机检
         for v in vals:
             s = str(v or '')
             if not s.startswith(PENDING_FORM + ':'):
@@ -729,6 +784,7 @@ def _pending_rules(entries, today=None):
                          'family': e.get('family'),
                          'born_from': e.get('born_from'),
                          'expired': bool(due.strip()) and due.strip() < today,
+                         'engaged': _eng, 'engaged_by': _eng_why,
                          'text': (e.get('text') or '')[:56]})
     keys = {}
     for r in rows:
@@ -736,16 +792,23 @@ def _pending_rules(entries, today=None):
     return {'n': len(rows), 'ids': [r['id'] for r in rows], 'rows': rows,
             'keys': keys, 'n_keys': len(keys),
             'expired': [r['id'] for r in rows if r['expired']],
-            'red': bool([r for r in rows if r['expired']])}
+            'expired_unresolved': [r['id'] for r in rows
+                                   if r['expired'] and not r['engaged']],
+            'expired_engaged': [r['id'] for r in rows
+                                if r['expired'] and r['engaged']],
+            'red': bool([r for r in rows if r['expired'] and not r['engaged']])}
 
 
 def esc_selftest(verbose=True):
-    """H2/H5 口径自证：**必须能抓出旧口径的漏报**（4 条断言）。
+    """H2/H5 口径自证：**必须能抓出旧口径的漏报**。
 
     ① 旧陷阱：2 条同族、都落 doc: → 该族欠提级（旧实现因 landed>0 而漏报）
     ② 反例：其中 1 条落 rule: → 不欠（提级量已满足）
     ③ 未归类不误报：未归类条目带 triage_next → 不进 untriaged
     ④ 基线差集：超出基线的未归类 → 判红并点名（绝对量，不被比率稀释）
+    ⑤ H7 到期触发（121 §2.5-3）：到期未处置 ⇒ 判红；已处置（E1 真实载体
+       共存 / E2 status 离开活跃态 / E3 人工再裁定）⇒ 到期不判红；
+       retired_by 残留（status=open 的不一致态）不豁免（fail-closed）。
     """
     fails = []
 
@@ -799,9 +862,51 @@ def esc_selftest(verbose=True):
     p7 = _pending_rules(P)
     p7x = _pending_rules([dict(P[0], landing='pending-rule:C29@2000-01-01')])
     rep(p7['n'] == 1 and p7['keys'] == {'C29': ['H-P1']}
-        and not p7['red'] and p7x['red'] and p7x['expired'] == ['H-P1'],
-        'H7 收待建律且逾期判红', 'n=%d keys=%s exp=%s' % (p7['n'], p7['keys'],
-                                                        p7x['expired']))
+        and not p7['red'] and p7x['red'] and p7x['expired'] == ['H-P1']
+        and p7x['expired_unresolved'] == ['H-P1']
+        and p7x['expired_engaged'] == [],
+        'H7 收待建律：到期未处置 ⇒ 判红',
+        'n=%d keys=%s exp=%s 未处置=%s' % (p7['n'], p7['keys'],
+                                           p7x['expired'],
+                                           p7x['expired_unresolved']))
+
+    # 121 §2.5-3：到期触发升级——「到期未处置才判红」。三类处置信号
+    # （E1 真实载体共存 / E2 status 离开活跃态 / E3 人工再裁定）任一满足
+    # ⇒ 到期不判红；判红集收窄为 expired_unresolved。
+    PX = 'pending-rule:fam:载体@2000-01-01'          # 已过期的 fam 键
+    e1 = dict(P[0], id='H-E1', status='landed', landing=PX)
+    e2 = dict(P[0], id='H-E2', status='waived', landing=PX)
+    e3 = dict(P[0], id='H-E3', landing=PX, triage_next='land',
+              triage_by='cli:2026-12-14')
+    e4 = dict(P[0], id='H-E4', landing=[PX, 'rule:R-RULE-01'])
+    e5 = dict(P[0], id='H-E5', landing=PX)            # 对照：到期未处置
+    e6 = dict(P[0], id='H-E6', landing=PX,
+              retired_by='cogledger.sweep:非认知条目（flow）')
+    mx = _pending_rules([e1, e2, e3, e4, e5, e6])
+    rep(mx['n'] == 6
+        and sorted(mx['expired_engaged']) == ['H-E1', 'H-E2', 'H-E3', 'H-E4']
+        and mx['expired_unresolved'] == ['H-E5', 'H-E6'] and mx['red'],
+        'H7 到期：已处置(E1/E2/E3)不判红，未处置判红',
+        'engaged=%s 未处置=%s' % (sorted(mx['expired_engaged']),
+                                  mx['expired_unresolved']))
+    rep(all(r['engaged_by'] for r in mx['rows'] if r['engaged']),
+        '处置豁免必须点名依据（engaged_by 非空）',
+        'H-E1: %s' % next(r['engaged_by'] for r in mx['rows'] if r['id'] == 'H-E1'))
+    # 守恒：处置信号只改「判不判红」，不改 H7 存量数（n/keys），也不顶替
+    # H1——pending 仍不算落位（`_landing_forms` 不变）。
+    rep(_landing_forms(e1, set()) == set() and _landing_forms(e3, set()) == set()
+        and _landing_forms(e4, set()) == {'rule'},
+        '处置信号不顶替 H1：E2/E3 无载体，E1 只认 rule: 值',
+        'e1=%s e3=%s e4=%s' % (_landing_forms(e1, set()), _landing_forms(e3, set()),
+                               _landing_forms(e4, set())))
+    # fail-closed 直测：retired_by 在但 status=open（H-0041/H-0047 同形
+    # 不一致态）不算已处置；三信号各自有判别力，全无则未处置。
+    rep(not _pending_engaged(e6)[0] and not _pending_engaged(e5)[0]
+        and _pending_engaged(e4)[0] and _pending_engaged(e1)[0]
+        and _pending_engaged(e3)[0],
+        '_pending_engaged 判别力（retired_by 残留不豁免）',
+        'e6(残留retired_by)=%s e5(未处置)=%s e4=%s e1=%s e3=%s'
+        % tuple(_pending_engaged(x)[0] for x in (e6, e5, e4, e1, e3)))
 
     if verbose:
         # 断言条数由执行流计数，不写字面量（C-133 同型已复现 3 次：
@@ -1706,8 +1811,18 @@ def main():
                  '、'.join('%s×%d' % (k, len(v)) for k, v in
                            list(_p['keys'].items())[:6])))
         if _p.get('expired'):
-            print('   逾期 %d 条 ⇒ 待建律已过期未兑现：%s'
-                  % (len(_p['expired']), '、'.join(_p['expired'][:6])))
+            # 121 §2.5-3：到期判红升级为「到期未处置才判红」——到期先查
+            # 该条是否已 engagement/已再裁定（`_pending_engaged` 机检），
+            # 已处置者仍列出（观测面不消失）但不占判红；判红集＝未处置者。
+            _eu = _p.get('expired_unresolved') or []
+            _ee = _p.get('expired_engaged') or []
+            print('   逾期 %d 条：已 engagement/已再裁定 %d（到期不判红），未处置 %d ⇒ 判红'
+                  % (len(_p['expired']), len(_ee), len(_eu)))
+            if _eu:
+                print('     未处置（判红）：%s' % '、'.join(_eu[:6]))
+            if _ee:
+                print('     已处置（逐条依据见 row.engaged_by）：%s'
+                      % '、'.join(_ee[:6]))
     # R181：H6 归零必须与 H7 一起读。
     # 补上族级出口决定后，`未归类且无出口` 会整体搬进 H7，H6 报 0。
     # 若只打 0 不打去向，读者会把它读成"静默角落清干净了"——而载体一条都没多。

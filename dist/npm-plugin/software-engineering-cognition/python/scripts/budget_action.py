@@ -373,7 +373,7 @@ def main(argv=None):
     for w in r["warns"]:
         print("  - " + w)
     if not r["errs"] and not r["warns"]:
-        print("  触发与动作逐条相符，净增长可证。")
+        print("  触发与动作逐条相符，无未决净增长告警（体检测「无告警」代理，不直接证净增长）。")
     return 1 if r["errs"] else 0
 
 

@@ -439,8 +439,8 @@
    "id": "MM-09",
    "family": "全集对账",
    "cell": [
-    "CRITERION",
-    "JUDGE"
+    "LEDGER",
+    "COVER"
    ],
    "cell_declared": [
     "LEDGER",
@@ -485,9 +485,10 @@
     "check_cognition_graph",
     "check_meta_distill",
     "check_counter_map",
-    "check_remaining_work"
+    "check_remaining_work",
+    "check_loop_disposition"
    ],
-   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑）",
+   "members_by": "author:R160（只收语义同构的实现，缺口不硬凑） +R475：LC 处置收口判据入全集对账族——处置册每条陈旧有假设未应用逐条对全集，无处置=开环判红，与 check_growth_ledger「账本五类登记齐」同构（分母对全集/差额须为零/逐条处置）",
    "aliases_by": "R239：补他域真实说法的同义项（源自 NEG 告警原文/A7 原文/RUL-001 why），使机制认得出真实世界说法；不是为凑 case 命中而贴词",
    "cells": [
     [

@@ -27,11 +27,11 @@
    "path": "D:\\pythonWorkSpace\\projects\\floating_mirror",
    "n_detail_archive": 223,
    "n_detail_recent": 52,
-   "n_versions_log": 33,
+   "n_versions_log": 43,
    "version_min": 9,
-   "version_max": 348,
-   "n_rules": 349,
-   "n_c_family": 58,
+   "version_max": 358,
+   "n_rules": 353,
+   "n_c_family": 60,
    "n_governance_books": 5,
    "has_git": true,
    "note": "游戏《人物志》实践认知：223 份版本详情 + 386 原则 + 58 C 编号"
@@ -54,14 +54,14 @@
    "project": "workspace",
    "carrier": "sqlite+jsonl",
    "available": true,
-   "n_sessions_db": 95,
-   "n_workspaces": 68,
-   "n_spaces": 35,
-   "n_project_dirs": 76,
-   "n_jsonl": 86,
-   "n_tasks": 30,
+   "n_sessions_db": 104,
+   "n_workspaces": 71,
+   "n_spaces": 36,
+   "n_project_dirs": 79,
+   "n_jsonl": 95,
+   "n_tasks": 32,
    "time_min": 1773106731857,
-   "time_max": 1797680509298,
+   "time_max": 1798343311048,
    "note": "WorkBuddy 本宿主：工作空间 sessions/workspaces/spaces + 任务"
   },
   {
@@ -110,15 +110,15 @@
    "carrier": "jsonl.zstd",
    "available": true,
    "path": "C:\\Users\\small\\.dsh\\sessions",
-   "n_sessions": 46,
-   "n_session_files": 48,
+   "n_sessions": 200,
+   "n_session_files": 203,
    "by_workspace": {
     "--C-Users-small--": 1,
     "--D-pythonWorkSpace-deepseek-harness--": 7,
-    "--D-pythonWorkSpace-local-service--": 12,
+    "--D-pythonWorkSpace-local-service--": 13,
     "--D-pythonWorkSpace-projects--": 1,
-    "--D-pythonWorkSpace-projects-floating_mirror--": 19,
-    "--D-pythonWorkSpace-software-engineering-cognition--": 1,
+    "--D-pythonWorkSpace-projects-floating_mirror--": 35,
+    "--D-pythonWorkSpace-software-engineering-cognition--": 138,
     "--D-~7EB5~6A2A~5929~4E0B-A0C964-~534E~4E3A~5BB6~5EAD~5B58~50A8-My_Document-projects-floating_mirror--": 5
    },
    "n_workspace_dirs": 7
@@ -129,8 +129,8 @@
    "project": "software-engineering-cognition",
    "engine": "workbuddy",
    "available": true,
-   "bytes": 925416,
-   "n_round_headings": 221
+   "bytes": 1276008,
+   "n_round_headings": 308
   },
   {
    "key": "carrier:矛盾册",
@@ -147,7 +147,7 @@
    "project": "software-engineering-cognition",
    "engine": "workbuddy",
    "available": true,
-   "bytes": 300154,
+   "bytes": 308219,
    "n_round_headings": 7
   },
   {
@@ -168,12 +168,12 @@
    "n_skills_with_history": 11,
    "top": [
     {
-     "skill": "_cog_backup_r151",
-     "n_round_tokens": 13917
+     "skill": "software-engineering-cognition",
+     "n_round_tokens": 16448
     },
     {
-     "skill": "software-engineering-cognition",
-     "n_round_tokens": 6908
+     "skill": "_cog_backup_r151",
+     "n_round_tokens": 13917
     },
     {
      "skill": "bid-tech-proposal",
@@ -217,11 +217,11 @@
    "opencode",
    "workbuddy"
   ],
-  "game_versions": 33,
+  "game_versions": 43,
   "game_detail_files": 223,
-  "game_rules": 349,
-  "engine_sessions_total": 183
+  "game_rules": 353,
+  "engine_sessions_total": 346
  },
- "src_hash": "b7c931be3e56a701",
- "at": "2026-12-19 19:54:13"
+ "src_hash": "7bc7eda572069d77",
+ "at": "2026-12-27 12:18:56"
 }

@@ -1,0 +1,342 @@
+software-engineering-cognition 自检闸门
+根目录：D:\pythonWorkSpace\software-engineering-cognition
+检查项：M1–M7+M-05转正 / G1–G6 / 状态轴 / 语义漂移 / L2通用律A1–A3+退役出口 / JR三问+轮次覆盖 / X1–X14+归因枚举 / 五类生长台账 / 日志 / 案例 / references总量 / UTF-8
+
+覆盖矩阵（MACHINE / MANUAL / META 分级）
+----------------------------------------------------------------------------------------------------
+项     声明级别        文档校验      原则机器守卫                                说明
+----------------------------------------------------------------------------------------------------
+JQ    体检位         通过        是（缺声明即红）                              判据 164 条：未声明 0 / 存在性未说明 0 / 不可机判 0
+MM    体检位         有缺口       召回回归判红（EXIT=1）；格缺口与已知缺口报数不判红          结构 12 条 / 召回 97.6%（41/42，缺口 1）/ 格缺口 9 格 28 条 / 造前查复用 16/136 / 指针 在场
+GEN   体检位         通过        EXIT=1 硬门禁（派生层禁手改）                    GEN:gates 区块与 gate-spec 渲染一致（生成器派生未漂移）
+XD    体检位         通过        新增条目无凭据/凭据不可复算 → EXIT=1               自报新增 9 条：凭据通过 9 / 存量无凭据 184（历史量，不可判）
+XD-RECHECK当前可复核（R217） 观测        否（当前量，不判红；≠当时查过，不写回历史凭据）              存量 155 条现在重跑检索：154 条有既有解覆盖（99.4%），孤立 1 条 ['check_contradictions']；不证明当时查过，不消历史 legacy
+LL    体检位         通过        悬空链接判红；判据化率报数（分母 157，剔除记叙句 80 已报）     链接 75 条 / 机制位判据化 49/157（31.2%）/ 判据侧未消费 130/164
+CGQ   体检位         通过        假裁定/无期限 waive 判红；积压报数（不逼造族名）          缺口格 0 → 队列 0（待裁 0 / 已裁 0 / waived 0）
+RA    体检位         有提示       fake 判红；flat/grow/重复块 WARN            本轮窗 +124573 B（末段 +1052 B，migrate）/ 重复 0 B / 可解析 100.0% / 机制 20 判据 164
+NL    体检位         通过        增量 named 族名违反硬规范 → EXIT=1；存量违反 → WARN 并进缺口族 20：全过 0｜新增 named 0
+WO    体检位         通过        真相源无唯一写入器/多写入器 → EXIT=1；无门禁读/无字段声明 → WARN受管 112/122（91.8%）｜存量无写入器 0｜新增无写入器 0｜多写入器 6｜无门禁 0
+ML    体检位         通过        悬空成员/手填与派生格漂移 → EXIT=1；成员不足/覆盖低 → WARN族 20｜有成员率 90.0%｜判据覆盖 121/164（92.4%）｜格漂移 1｜合法跨格(非多数) 3（仅观测）
+ML-CAP体检位         通过        观测位（R356 无上限：不判红、不告警；仅 rows 报规模分布）    族 20｜成员合计 127｜最大族 双表征互证=19｜族均 6.3｜无上限（规模非缺陷量）
+ML-EXCL体检位         通过        单判据归属 > 2 族 → EXIT=1                  两族共用 6 条（合法，观测不判红）：check_landing_link(软引用解耦,消费守卫)；check_generated_block(生成器派生,双表征互证)；check_capacity_governance(冷热分层,守恒对账)；check_reduce_audit(冷热分层,守恒对账)；cogledger.py#check_layers(射程声明,全集对账)
+CAP-RATE体检位         未通过       任一段中位净增 > 5% 容量/轮 → EXIT=1；> 3% → WARN中位净增/轮：archive -0.81%｜references 58.26%｜scripts 0.00%｜skill 0.00%
+LF    体检位         通过        散文锚点/落位不可解析 → EXIT=1（锚点须是 id）         已落位 348｜形态 {'pending-rule:': 235, 'rule:': 77, 'skill:': 100, 'waive:': 17, 'doc:': 8, 'gate:': 2}｜散文 0｜不可解析 0｜不适用 0（peer 缺失）
+OI    体检位         有缺口       无出处的判据报数（不判红：存量出处可追，但不可用 by_round 冒充） 出处可追 161/164（98.2%）；出处≠登记轮（by_round 不计）
+DS    体检位         未通过       派生物哈希漂移 / 源已变更未重派生 → EXIT=1           rc=1｜verify FAIL (7)
+NPM   体检位         通过        入口直连态：script 在位且引擎根判据本体齐全             profile=desktop｜形态=入口直连｜script=D:\pythonWorkSpace\software-engineering-cognition\scripts\mcp_server.py｜判据本体 306 齐全
+NPM   体检位         观测        副本态：自包含齐全（字节滞后仅 WARN 观测）              profile=r217-isolated｜形态=副本（分发快照）｜10 处滞后
+MA    体检位         通过        mech_role 非法（含 gap）/ 自称 member 却无族收录 / infra 无 infra_by → EXIT=1member 121｜infra 33｜未归属 10（已判 154/164＝93.9%）
+SS    体检位         通过        路径拼接的作用域 ≠ 载体归属的作用域（引擎资产从状态根取）→ EXIT=1扫描 182 文件｜引擎归属错配 0 处｜状态归属拼接 141 处（合法，只报数）｜调用 paths 的脚本 38 个｜paths.get/state 口径: engine/state/target 三作用域
+SRC   体检位         通过        来源适配层未被 harvest 消费 → EXIT=1；来源单一/无来源 → WARN（不判红：取决于宿主）可用来源 3｜主队列 784 条（3 个源，非默认源 13 条 1.7%）｜外源暂存 13 条（已并入 13 / 待裁定 0）{'peer-ledger': 13}｜分布 {'memory(未标)': 494, 'memory': 277, 'peer-ledger': 13}
+TA    MACHINE     通过        是（子进程跑真门禁，四用例）                        ①正例 0 误报 ②负例双抓 ③未接入不阻断 ④分母可见
+PORT  体检位         未通过       未探测的 home 依赖 / 隔离副本未通过 / 判据数不等 → EXIT=1扫 184 脚本｜home 依赖 0｜隔离副本 rc=1 err=7｜判据 164/164｜缓存=重算｜射程声明 ['LF', 'HPEER']
+PKA   体检位         未通过       包内含状态 / 首接不干净 / 知识丢条 / 冷存断链 / 超期不转红 → EXIT=1包 554 文件·2468719 B｜首接 rc=2 err=0｜初始化后 rc=1 err=9｜投影 784/784｜冷存 211/211｜超期30天 rc=1 err=41
+M1    META        通过        否（元规则不可机判，未报机器已守）                     三段映射齐全、级别声明一致
+M2    MACHINE     通过        是                                     三段映射齐全、级别声明一致
+M3    MANUAL      通过        否（须人工判断，未报机器已守）                       三段映射齐全、级别声明一致
+M4    META        通过        否（元规则不可机判，未报机器已守）                     三段映射齐全、级别声明一致
+M5    MACHINE     通过        是                                     三段映射齐全、级别声明一致
+M6    MACHINE     通过        是                                     三段映射齐全、级别声明一致
+M7    MANUAL      通过        否（须人工判断，未报机器已守）                       三段映射齐全、级别声明一致
+G1    门禁          待验(UNPROVEN)否                                     执行点在交付流水线，本仓只出判据无执行器
+G2    门禁          待验(UNPROVEN)否                                     执行点在交付流水线，本仓只出判据无执行器
+G3    门禁          待验(UNPROVEN)否                                     执行点在交付流水线，本仓只出判据无执行器
+G4    门禁          通过        是                                     执行器可解析：scripts/criteria_interp.py::audit
+G5    门禁          待验(UNPROVEN)否                                     执行点在交付流水线，本仓只出判据无执行器
+G6    门禁          通过        是                                     执行器可解析：scripts/cognition_gate.py::main
+SA    人工登记        通过        是（结构+台账机检；ρ 判定本身仍属人工 R2）              结构齐备 R2；台账 ρ=11110 / ρ5=proxy（2026-12-07T15:40）
+L2    人工登记        通过        否（L2 抽象对错须 R301 三阶段人工核验）              A1–A3 spec 声明 + ref28 定义双向在场 + L1 指针 + 退役三态齐备
+M-05  人工登记        通过        否（R301 三阶段属 MANUAL，脚本只查双向在场）          L1 入口 + L2 定义双向在场
+RC    体检位（载体在场）   在场        否（WARN；命题真伪属 META/MANUAL，升硬门禁待 R2）    AΩ 载体 / 六要素 / SKILL 指针 / 钩子自检句；缺项 0
+SC-G5-观测永久观测面（RUL-015）观测        否（降级为观测面，不判红、不计 WARN）                 AΩ 纠正未下降：等长窗口 W=15，recent=19≥prior=8，区间 [460, 474] vs [445, 459]；降级≠达标，读数如实保留
+SC    体检位（取证）     在场        否（WARN；档位与趋势裁定属 R2/MANUAL）            机读档位=S2；三层={'trigger': True, 'delivery': True, 'consumption': True, 'sync': True}；纠正频率=NOT_DOWN；双源分离=False；S3三源={'trace_autonomous_candidates': 1, 'ledger_autonomous_marks': 0, 'correction_trend': 'NOT_DOWN', 'mechanism_enabled': True, 'self_claim_not_trusted': False}
+MCP   体检位         通过        ERROR（协议五项任一失败＝工具不可信：声明与实现可不同源、失败可冒充成功）12 个工具（gate,executive_brief,route_task,harvest_status,harvest_promote,criteria_list,cognition_map,disposition_list,rulings_pending,jr_latest,practice,selftest）；自证 PASS
+GI    硬门禁（可执行行为）  通过        是（fail-closed，R2 授权升格）                行为用例 4 组＋状态根镜像 1 例；判据量=无缺口是否静默（对齐他律堆积缺陷量）
+CS    体检位         通过        ERROR（四组断言任一失败＝对账机制不可信：注入未报红/收据消费失效/前沿推进吞缺口/已注册误抓）注入报红+收据归零报数+不推进前沿+不误抓；自证 PASS
+REF   体检位         硬线越界      软线 WARN（未裁定观测时）/ 硬线阻断                 总量 602748 B（软线 200000 / 硬线 500000）；软线越线但 RUL-005=observe_only，降观测不报缺陷（revisit_if: 连续3轮余量为负且 pack_audit 红）
+GL    人工登记        通过        部分（脚本查五类齐全与回流字段；归并/消融真伪人工裁定）          五类齐全、失败回流字段齐、自动边界已声明
+GL-ESC人工登记        通过        部分（脚本查最新轮五类覆盖+旧认知指回；指回真伪人工裁定）         R150 五类标记5类、指回锚点修正
+JR    人工登记        通过        否（三问内容人工作答，脚本只查结构）                    162 条 JR 三问齐全、轮次覆盖完整、螺旋/收敛分离
+CD    人工登记        通过        否（消融裁定人工作出，脚本只查字段与枚举）                 X1–X14 齐备、四要素齐全、归因均在四类枚举内
+LCLS  结构性         通过        硬判（账本类 = 自称 append-only ∧ 含编号登记行）     未纳管同类 0 本；自称 append-only 但属协议文（只报数）9 本
+ST    MACHINE     通过        是（状态字段/R301完整/权威指针/正式态消费守卫可机查）        13 对象状态可机查；正式态消费守卫与评估态R301字段齐；R301真伪仍 MANUAL
+XM    体检位         通过        EXIT=1 硬门禁（G31 未取号写入，R56 用户裁定）        注册表可解析，PAIRED=1；未登记缺口须机制扫描器 --check 判红；轮次号碰撞 0 处（豁免 2 处，人工确认，见 archive/.round-collisions-waived.json：R40/audit-log.md、R151/growth-ledger.md）；未取号写入 0 处；注册表重复分配 0 处；条目号前沿缺口 0 处
+CT    体检位         通过        EXIT=1 硬门禁（R56 用户裁定）                  判据落 O×R 单元、层间流向合法；孤儿0/残留0/无消费0/越界0/张力0；S/V:130条(未定0/靠入参4/委托51;型tuple3110,tuple211,bare5,tuple41,other3,N幂等是)/守恒不变式4
+LO    体检位         通过        EXIT=1 硬门禁（R49 用户裁定升格）                五类缺陷统一写入鉴权；留痕2731条/拒绝0条/动词[alloc,apply,ledger_append,ledger_sanitize]
+A4    人工登记（脚本只查消费在场）通过        MANUAL（R301 真伪与 R2 终判不代判）             consumer=check_a4_self_audit / 指针存在=True / 负例=21组 / state=formal_l1
+TR    体检位（迁移边可执行性）通过        WARN（晋级/退役真伪属 R2，机器只报边是否可机检）          退役边2/晋级守卫在场/候选9：已消费2·在期承接7·脱钩0
+SIG   体检位（L3 在场性） 通过        WARN（L4 真伪属 MANUAL/R2，机器不代判）          载体在场 / 信号1 / 援引1 / 差异指针1
+CL    体检位         通过        EXIT=1（已证伪项）；未证明项 WARN                对象 829；L0:803 L1:13 L2:13；边 {"L0->L1": 6, "L1->L2": 4, "L2->L0": 8}；射程覆盖 100%；错 0 / 欠 98
+RI    体检位         通过        币种错配/裁定外推/批量套锚点/养律完整性（空壳律·伪证据·批量哨兵）→EXIT=1证据明细 1 条（走 evidence 出口，不入矩阵）
+MG    体检位         通过        匿名认知信号扫描/判别力回测/认知对齐审计（退化→EXIT=1）      证据明细 17 条（走 evidence 出口，不入矩阵）
+MS    体检位         通过        WARN（地图缺失/过期/0-member 族观测）            元机制普查：{"mm_families": 20, "zero_member": 1, "meta_scripts": 9, "operators_dormant": 1}
+AB    体检位         射程为空      SKIP                                  未命中任何断言形态；判据活性正常
+RV    人工登记        通过        硬门禁（R50 双载体双向判据）                      turns=2 / 静默=4 / 台账载体=2
+AD    体检位         通过        EXIT=1（未挂账命中）                         扫 234 脚本；AD-1:2 AD-2:0 AD-3:0；挂账 2
+CAP   体检位         通过        告急未处置阻断 / 回收数造假阻断                     最近 2026-12-25T10:34:44 dry=False 动作 1（reclaim 0 B / migrate 0 B）
+LH    体检位         有缺口       跟踪备份阻断 / 散乱备份警告                       scanned=2944 git=True tracked_bad=0 scattered=9
+LP    体检位         通过        EXIT=1（丢失）；无覆盖项 WARN                  存在 11/11；有判别力用例 11/11
+MU    体检位         通过        ERROR(regular 坏前缀违例)/WARN（safety/liveness 缺口属声明不全）μ可达6状态(4步)/ν不变集6状态(1步)/N幂等11样本/regular DFA乘积9配置；缺口0
+L3    体检位         通过        ERROR（K3 运算真值表/一致性自证）                 三值语义格 K3：¬∧∨∀∃ 16 条真值表自证 通过；与 fail-closed 聚合一致
+CMP   体检位         通过        WARN（声明的复合无实例）；未声明复合只报覆盖不判缺陷          复合 11 声明，11 有实例；未声明覆盖 19（观测面）
+CONV  体检位         通过        ERROR（连续上升无 note）/ WARN（UNPROVEN）     债务量 d=12；序列 3 点；裁定 CONVERGED
+OM    体检位         通过        EXIT=1（清单陈旧）/ 候选数报数（不判红）              算子复合候选 0 个（支持≥3 且未声明）；dormant 关系 1 个
+OA    体检位         通过        ERROR（高承载未声明=未收束）                     高承载未声明复合候选 0 个（支持≥3）；收束=0
+CS    体检位         通过        ERROR（清单陈旧）；候选数报数（不判红）                判据合成候选 82 个（格缺 35 / 量子缺 47）；已填格 21/1
+ABL   体检位         通过        ERROR（清单陈旧）                           认知消融：判据 164；空转维度 3（MM-16、ORDER、existence）
+JA    体检位         通过        ERROR（清单陈旧）                           联合审计：吸收表 16 行，落点不可解析 0 行（口号），边界标注 2
+MRA   体检位         通过        ERROR（计划陈旧/单调破坏/缺回测/超容量/方法轴缺/删承重）     多轮消融：7 轮 × 4 层，容量≤10，承重判据 39（repair_only），实跑校验 0 err
+CPF   体检位         通过        ERROR（协议陈旧/否定断言无全射程/探针单探针否定断言/矛盾未登记/delta空/缺口未显式化/impact错配）认知前置审计：9 条声明（recall 4 / intake 4 / probe 1），矛盾登记真对账 33 号，实跑校验 0 err / 0 warn
+SR-PC 体检位         通过        ERROR（声明 consumer 但脚本缺失/不可编译＝死骨架）；WARN（未声明 consumer）14 模式 / 14 声明消费载体 / 0 死骨架 / 0 未声明
+SR-FA 体检位         通过        ERROR（声明指向不存在骨架节点＝伪锚定/漂移）；WARN（源不可解析＝不可判，非违规）6 框架对账声明 / 0 伪锚定 / 0 不可判
+SR-LMA体检位         通过        ERROR（死锚/空心锚/孤悬锚＝声明-消费脱节）；WARN（源不可读＝不可判，非违规）对照锚 118-R411-实践抽象控制论收束体系对照映射.md / 声明面 120-R450-实践认知生长拓扑SOP.md / 0 违规
+SR-SOP-A体检位         通过        ERROR（死锚/空心锚/孤悬锚＝声明-消费脱节）；WARN（源不可读＝不可判，非违规）SOP锚 122-R467-真验证链闭环SOP.md / 声明面 growth-ledger / 0 违规
+RND   体检位         通过        WARN（工作轮>台账轮＝登记滞后·欠账上界）               工作轮 R463(最新带 R 标签提交标题)｜台账登记轮 R474(ledger_paths.latest_titles['L'])｜工作轮 R463，台账登记轮 R474：缺口 -11（台账不落后）
+CK    体检位         通过        ERROR（不可执行/自证退化）；WARN（描述符缺字段/对象源不可解析/字段非法）6 载体 / 6 对象源可解析 / 0 有议题
+ACL   体检位         通过        ERROR（无执行收据/收据陈旧/任意命令/裁定无登记/key 无 support 或 basis/自证退化）主动闭环：16 条（执行 12/12 已回执，决策 4，key 5），实跑 0 err / 2 warn
+AL    体检位         通过        ERROR（源陈旧/key 四元组缺/关系量纲非法/跨粒度无 bridge/伪 LOOP/基数冒充拓扑/自证退化）抽象格：节点 968 / 边 2452 / key 603 / SOP 16 / LOOP 1，实跑 0 err / 0 warn | 纵轴 mother=23 apex=True ascent=0.913 cog_fb(cog=562,ra=3,exec=12) | 贯通 vert=0.964 horiz=0.725 both=0.707
+DR    体检位         通过        ERROR（无权威源/零边伪处置/无元SOP/反向落点悬空/自证退化）   量纲处置：ORDER 366 / DEPEND 105 / RECONCILE 19 边；SOP 6 步 + 元 SOP 4 步；实跑 0 err / 0 warn
+RS    体检位         通过        ERROR（复发≥2无出口/缺六步或元SOP/无产生层/waive过期/自证退化/声明陈旧）复发分析：签名 37 / 复发 16，实跑 0 err / 0 warn
+BOOT  体检位         通过        ERROR（假复用/无反例/断链反向优化/无回流/清单陈旧）        认知条目 747；末轮 R474 assembly_depth=1 domain=0 abstract=1.0；假引用 3
+PERF  体检位         通过        ERROR（母规则复发：逐调用walk/自指缓存键/量纲缺项）       性能量纲 3 项达标 3；AST_SHARED_INDEX=True, FN_WALK_BASE=True, CACHE_KEY_SCOPE=True
+ABS   体检位         通过        ERROR（跳级/整体自报/量纲缺级/SOP缺步/清单陈旧）；浅吸收与未闭环报 WARN世界知识 9 类 / 子机理 38；浅吸收 0（承重未达标）、未闭环 0（无L5回流）
+DC    体检位         通过        ERROR（缺默认行为/非fail-safe/escalated裸抛/态非法）待决 1；已收束 1；升级给人 0（须附默认+核查点）；人只核查不决策
+DA    体检位         通过        ERROR（配方缺/判据未落地/未接gate/判据判红/清单陈旧/自证退化）缺口配方 3；已落地(L3+L4) 3；savepoint 有效
+check_curriculum_order体检位         通过        ERROR（可失败判据判红）                        R325 深度吸收落地判据（委托 deep_absorption）
+check_garden_path体检位         通过        ERROR（可失败判据判红）                        R325 深度吸收落地判据（委托 deep_absorption）
+check_prerequisite体检位         通过        ERROR（可失败判据判红）                        R325 深度吸收落地判据（委托 deep_absorption）
+CM    体检位         通过        ERROR（同族单点/无共享成员面/covered无对账/已知案例退化/gap无回流/单轴射程）；src_hash陈旧 WARN轴 6 / 线 6（covered 4 gap 2）/ 面 6（covered 6 gap 0）；已知say-do覆盖=True
+SDA   体检位         通过        ERROR（SAY_ONLY/SAY_GT_DO/ANCHOR_WEAK/清单陈旧/自证退化）；DO_ONLY与无豁免裁定 WARN38 对账单元；失配 SAY_ONLY=0 SAY_GT_DO=0 ANCHOR_WEAK=0 DO_ONLY=0
+GV    体检位         通过        ERROR（裁而无证/视图陈旧）；缺登/待裁/证伪/孤儿报 WARN    生长验证：承重 21 / verified 21 / 待裁 0 / 证伪 0 / 缺登 0 / 孤儿 0；证据分等 mechanism=11/practice=10/external=0（R419 诚实分等：只报数不判红）
+CLL   体检位         通过        ERROR（缺回路要素/自证退化）；gap 报数不判红           回路要素 6 / gap 0
+CTOP  体检位         通过        ERROR（拓扑网陈旧 / 矛盾 X 漏入网 / 连通度<50% / 自证退化）节点 2000 / 边 3733 / contr 节点 32 / 矛盾册 X 29 / 最大分量 1551（77.5%）/ 分量 90 / 链接层边 {'CONTAINS': 127, 'CONSUMES': 38, 'BORNE_IN': 1058, 'BORN_IN': 74, 'CONTRASTS_IN': 29, 'RECONCILED_BY': 4, 'ERRATA_OF': 3, 'SAME_ATTRIBUTION': 29, 'MENTIONS': 362} / 无GUARDED_BY 矛盾 0 / 归因类目 4 / 类目守卫率 {'attr:口径漂移': '12/12(类目级守)', 'attr:域混用': '7/7(类目级守)', 'attr:指针断链': '3/3(类目级守)', 'attr:状态轴错位': '7/7(类目级守)'} / 弱链接节点 10（0.5%）
+JOURNEY体检位         通过        ERROR（SOP/元机制缺位·深度维不足·阶段谓词不足·展望不可失败·自证退化）；浅维 WARN段 4 / 轮次 253（缺口 221）/ 深度 {"coverage": 0.762, "reuse": 0.372, "reflow": 0.754, "evidence": 0.963, "selftest": 0.823, "hygiene": 0.75, "closure": 0.0} / 当前段 P4 / 展望 10 / 浅维 hygiene,closure
+TOK   体检位         通过        ERROR（SOP 步骤/成本机制自证任一失败）              SOP 17 步在场｜审计器自证：干净不误报 + 4 类异常全抓 + 输出自限
+HIST  体检位         通过        ERROR（卷不足四·缺引擎卷·缺游戏卷·自证退化）            卷 10（可用 10）｜项目 bid-tech-proposal,floating_mirror,software-engineering-cognition,workbuddy,workspace｜引擎 deepseek-harness,opencode,workbuddy｜游戏版本 33/详情 223/原则 349｜引擎会话 183
+THRY  体检位         通过        ERROR（框架<2·要素<3·要素无落点·自证退化）；承载率<0.5 WARN框架 3（view 4）｜要素 18｜承载 18（1.00）
+TLN   体检位         通过        ERROR（事件<10·无日期·自证退化）；缺源 WARN         事件 503（undated 7）｜源 {"game:floating_mirror": 271, "plugin:software-engineering-cognition": 87, "engine:workbuddy": 103, "engine:opencode": 42, "engine:deepseek-harness": 7}｜首末 2026-03-10 → 2026-12-25｜月桶 9
+FLY   体检位         通过        ERROR（五段不足·无窗口·读数缺失·自证退化）；读数低于阈值 WARN 窗口 20 轮｜转率 0.12（完整 1/20）｜复用增益 0.79（130/0）｜gate 存量消费 130/164｜滑点 18 轮
+GL    体检位         通过        ERROR（空队列/缺证据缺推荐/缺期限/调度不对应/非白名单/模式非法/WIP超限/陈旧/自证退化）成长飞轮 v2：缺口 23（human 1、machine 19、measurement 3）｜模式 探 3、炼 20｜桶 explore 3、support 20｜WIP {'断': 0, '探': 0, 'support': 0}｜探针 12/12｜复核 RV-20261220T030350Z
+AT    实测遥测        通过        ERROR（结构非法/状态非法/度量负值/总量不等于分项/映射或当前轮缺失/无证据自称ROI）；缺失快照WARNDSH会话逐轮遥测：扫描180轮｜已映射轮R418,R419,R420,R424,R425｜当前轮R474｜roi=closed_not_estimable_no_benefit_data｜单位assistant_user_turn
+EB    人工方向投影      通过        ERROR（方向/案卷结构无效、简报陈旧/校准口径错、自证退化）；fresh缺失只WARN总情简报：方向active｜主攻R386用户定向：外部真实实践入口与验收闭环（Pract｜案卷2(已决1/待决0)｜预测4(已结算1)｜成长缺口23
+AS    体检位         通过        ERROR（清单陈旧）；anomaly 报数（不判红）           AST 算子语义对账：判据 164（找到函数 164）；承载异常 28
+CG    体检位         未通过       ERROR（清单陈旧）；孤立/无边报数                   认知关系网：节点 50 / 边 1051 / 分量 1 / 孤立 0（边型 {"CO_CARRIED": 110, "SAME_FAMILY": 315, "SAME_CELL": 389, "LEXICAL": 237}）
+MD    体检位         通过        ERROR（清单陈旧）；候选元认知报数                   元认知提炼：M 条 94 / 元认知 11 / 候选元认知 0（）
+DM    体检位         通过        ERROR（维度闭环不完整：载体/判据/读数/回证 缺一）；设计候选未复核 WARN维度地图（观察角度，示例非固定清单）：8 维，闭环 8/8；设计候选 3（已复核 3 / 待复核 0）
+MDM   体检位         未通过       ERROR（清单陈旧）；域产出盲区报数                   多域元认知：域名 13 / 有语料 13 / 有候选 13 / 盲区 0；候选 69
+MET   体检位         通过        ERROR（清单陈旧）；hungry 无出口报 WARN          认知代谢：判据 164，hungry（无消费者）0（0.0%）；hungry 无出口 0｜三力总表：元认知消费 10/11｜矛盾 守32/无守0｜归因类目级守 4/4
+FS    体检位         通过        ERROR（清单陈旧/自证失败/族人数阈值反复活）；语义复核候选只报数，无成员数上限族语义复核：族 19｜有候选族 10｜少数 cell 候选 26｜无上限（不按计数判红/告警）｜反复活扫描 0 违例
+SH    体检位         未通过       ERROR（清单陈旧）；健康维度状态报数                  自身健康视图：ok 6 / warn 4 / crit 0 / unknown 0（共 10 维）
+REF-USE观测          在场        只报数（冷存检索留痕；未测warm读取）                  ref-access检索记录 1 条
+SO    体检位         通过        ERROR（derived 未排除出 impl_hash）         SELF_OUTPUTS 对账：derived 53 / 漏登记 0
+CM    体检位         通过        ERROR（无映射）；同号多段=append-only 不判红       计数器归一：R 号 327 段（max R474）；映射 R↔第N轮 45 条；多段轮 10 个（append-only）
+HB    体检位         通过        WARN（待裁/已裁>1 越线）；不自动降级                人裁带宽：待裁 25 / 已裁 102 = 0.24（阈值 1.0）
+GS    体检位         通过        ERROR（不可执行/地图陈旧>阈值）；不判行数              大文件分区导航：8161 行、161 函数、18 分区（陈旧 78）；不硬拆（无判据约束行数）
+RW    体检位         通过        ERROR（陈旧）；逾期 WARN；open 报数             剩余工作：4 项（open 4 / done 0；JR 未收敛 0 / task-queue 0 / C-todo 0 / self-health 4；逾期 0）
+PL    体检位         通过        ERROR（视图陈旧/未交付先验收/验收无证据/无认知回流/假引用/假复用/坏行）；逾期WARN；open报数PIL登记任务 19（open 0 / delivered 0 / accepted 19 / rejected 0）；projects 2；验收含认知回流 19；外部observer验收 2（assistant内部验收 17）；含复用声明 16；逾期 0
+RL    体检位         通过        ERROR（视图陈旧/未登记准入/坏事件）；复审到期WARN；冷存orphan WARN（只报不删）references 108（登记 108；未登记 0；round/theory/pointer=18/56/34）；复审到期 0；冷存 210（orphan 0 / 未访问 210）；检索留痕 1；再晋升请求 1
+CL    体检位         通过        ERROR（视图陈旧/载体对象未登记/坏事件）；复审到期WARN      跨载体生命周期：对象 1462（criteria 164/docket 2；已登记 1462/未登记 0；复审到期 0）；已登记载体 criteria/docket/growth/mechanism；未迁移 
+PG    观测          通过        ERROR（manifest/视图缺失或陈旧、golden-path登记不全）；未迁载体WARN模式治理：载体6（golden-path1/已迁6/未迁0）；breadth=1.00 depth_proc=0.87 depth_sub=0.77 adoption_avg=4.33/3.83；patterns=14；程序性≠实质（auto:class-rule keep不计实质案例）
+SRL   体检位         通过        ERROR（超硬线无白名单）；软线无白名单/逾期 WARN         规模红线：软线 1000 / 硬线 2000；超限 7（硬 0 未白名单）；已转正 0
+DO    体检位         通过        WARN（缺/陈旧）                            运行时数据依赖观测：117 判据中 95 有实读（22 空=纯文本签名不读文件）；dep_observe 签名适配
+OBS   体检位         通过        WARN（观测未入册/逾期）；不判红                    观测处置册：4 观测（入册 4 / 未入册 0）
+MB    体检位         通过        ERROR（有成员无 members_by / 迁族缺依据）        机制族成员依据：19 族有成员；members_by 缺 0；迁族记录 10（不完整 0）
+RC    体检位         未通过       WARN（近 20 轮无任何补正回流 R 条=真缺步）；无新判据仅观测   四步闭环口径：近 17 轮｜新增 born_from 判据 0 轮｜非判据类处置（观测）17 轮｜无任何回流处置 17 轮
+MP    体检位         通过        WARN（后靠/记错探针命中）                       三类问题探针：后靠 0 条｜记错(强推测) 10 条｜级联影响面见 meta_probe --changed
+TB    体检位         WARN      WARN（有效依据/在期 waiver 皆无=拍数候选；waiver 到期自动回告警）数值常量 69｜粗筛 code 13/doc 14/none 42｜逐项：有证据 8/非阈值 11/在期waiver 20/未处置 3（失约0 无效0 漂移0）
+ET    体检位         通过        EXIT=1（waive 逾期）/ WARN（open 未处置）      D 条 91｜5 类｜landed 3｜waived 2｜open 0｜逾期 0
+UA    体检位         通过        EXIT=1（任何未结项逾期）/ WARN（未分流/未知状态/缺triage）；awaiting_user 只报数用户待办 15｜done 12｜dropped/边界关闭 3｜待用户 0｜已路由/执行 0｜未分流 0｜逾期 0
+DM    体检位         通过        WARN（waived 未统一）                      四套处置体系 4｜冲突 5｜waived 统一 是
+IN    体检位         通过        PASS                                  open 449 条；判别字段 form/form_by 齐备 449；定域：新入库缺 0 / 存量不可恢复 0
+SP    体检位         通过        ERROR(BROKEN)/WARN(EMPTY/PARTIAL)     12格 VERIFIED 10/PARTIAL 1/NA 1/EMPTY 0/BROKEN 0；归因四要素合规 150/209
+DOCNUM体检位         有缺口       WARN（存量历史观测未全时点化；--strict 可判红）        文档断言式读数未回源 4 处（首处 references/121-R466-历史存量深挖吸收报告.md:73）——数字随系统状态腐化，须改 `@reading <只读命令>` 或 `@quote <R号/日期>`；逐条见 scripts/docnum.py --scan
+RULINGS体检位         通过        EXIT=1（逾期且无兜底口径）/ WARN（存量缺口）          裁定 30 条全为 active（自定 27 / 未决 0）：回退可解析、失效条件可观测、分类与兜底口径齐备；当前生效口径 30 条
+TD    体检位         通过        条件分支 now()→WARN；打时间戳放行（AST 分流）        条件分支 now() 0 处
+ESS   体检位         通过        EXIT=0（已满足）                           E1 Progressive disclosure｜机检=structural｜载体=可解析
+ESS   体检位         通过        EXIT=0（已满足）                           E2 Practice loop｜机检=partial｜载体=可解析
+ESS   体检位         通过        EXIT=0（已满足）                           E3 Cognition governance｜机检=structural｜载体=可解析
+ESS   体检位         通过        EXIT=0（已满足）                           E4 Honest verification｜机检=partial｜载体=可解析
+ESS   体检位         通过        EXIT=0（已满足）                           E5 Self-awareness instrument｜机检=structural｜载体=可解析
+ESS-A2体检位         通过        EXIT=0（已满足）                           A2-M-SRC declared
+ESS-A2体检位         通过        EXIT=0（已满足）                           A2-M-AP declared
+ESS-A2体检位         通过        EXIT=0（已满足）                           A2-M-SEED declared
+ESS-IF体检位         通过        EXIT=0（已满足）                           宿主编译单元=skill 目录（装载接口）；认知本体=E1–E5（本契约）
+HCAP  体检位         通过        声明-证据错配判红；unverified 如实报 WARN         3 宿主：workbuddy=自洽, opencode=自洽, deepseek-harness=自洽
+HSYNC 体检位         闭合        内部引用悬空/入口脚本缺/config 源缺 ⇒ 报红           refs=1 dangling=0
+HPEER 观测面（R225）   观测        否（无宿主声明；零宿主不判绿也不判红）                   未声明宿主安装点，隔离副本不适用；非 PASS、非 FAIL，零宿主不判绿，仅观察态
+BAK   体检位         通过        EXIT=1（嵌套备份＝净增长产生层，单份备份不算）            archive 下 .bak* 目录内不得再嵌 .bak*；无套娃
+NEG   体检位         有缺口       EXIT=1（清单陈旧）/ WARN（残余须人工定位）           会判红 86 条：本体可派生形态 85、形态在委托目标 0、残余 1；人写样例 84 / 机器实跑覆盖 0 / 并集 84（三者与形态不可互换：前两者证「试过」，形态证「有出口」）
+BAC   体检位         通过        EXIT=1（触发无动作）/ WARN（空转、净增长未证、双源阈值）    触发 10 项（越线 9）/ 动作：裁定 30、治理记录 12；逐条对账，计数只作观测面
+MTF   体检位         有缺口       EXIT=1（复现无载体/载体不在索引/内容不对账/清单陈旧）/ WARN（统一母规则未逐条落地）复现母题 5 组｜有载体 5 组｜成员清单以源哈希为键，改声明不重扫即红
+CLG   体检位         通过        EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）delivery 源=delivery-no-pseudoblock｜条目 12｜机判 7｜非机判 5｜委托 0；非机判须调用方给证据，不给即 UNPROVEN
+CLG   体检位         通过        EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）prd 源=prd-closure-audit｜条目 28｜机判 15｜非机判 13｜委托 0；非机判须调用方给证据，不给即 UNPROVEN
+CLG   体检位         通过        EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）bid 源=bid-tech-proposal｜条目 13｜机判 4｜非机判 9｜委托 1；非机判须调用方给证据，不给即 UNPROVEN
+CLG   体检位         通过        EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）topology 源=collab-topology-audit｜条目 11｜机判 4｜非机判 7｜委托 0；非机判须调用方给证据，不给即 UNPROVEN
+SC    体检位         通过        ERROR(R2假覆盖)/WARN(R1未声明,R4纯入参)        164 条判据/715 扫描位；OK 156/WARN 8/RISK 0/ERROR 0；依据 declared5,delegated108,derived44,param7；自证 PASS
+NV    体检位         通过        ERROR(N2/N3)/WARN(N1)                 N1 静默 0 处 / N2 fail-open 0 处 / N3 吞通过 0 处；另排除清理位 7 处、'未配置返默认'3 处（FileNotFoundError）、fail-closed 返真 3 处（异常时门禁更严非降级）、可预期态 23 处（精确类型AttributeError/FileNotFoundError/ImportError/OSError/UnicodeError/ValueError，裸 except/Exception 不豁免）——四类排除均单独报数，不静默缩小射程（R212）
+L3    体检位         通过        ERROR(样本失败)/WARN(缩水/状态失效)             样本 26 个；覆盖'为修缺陷而生'判据 12/13（豁免 1；从未判错的 151 条不要求样本）；上次 2026-12-25T10:33:33，通过 26/26
+TRJ   体检位         趋势不可判     ERROR(DIRTY/REGRESS)/UNPROVEN 不红      UNPROVEN；本工作区 1 点 / 1 段（末段 1 点）；跨 sig 的点语义不可比
+HC    体检位         通过        ERROR(H1)/WARN(H2)                    H1 0 / H2 0 / 用途未判定 6；粒度：机制判据 163 条 vs 实例体检位 1 条（分开计数，不互相冒充）
+LC    体检位         有缺口       WARN（机制位未判据化）；不判红（存量为挂账，不得当通过）        机制位 237：判据化 67（28.3%）/ 仅散文呈现 51 / 待建 105 / 无着落 14；非机制位 306 不计入分母（config 119 / sample 152 / ledger 35）；未定性 0 / 不可判 241
+OP    体检位         通过        ERROR（使用未声明的算子）；WARN（operators 与 relations/objects 双源漂移）算子声明 33 项 ⊇ 实际使用 6 项；缺 0 项；双源漂移 关系 0 / 对象 0
+DG    体检位         通过        WARN（元层 >70% / 零域层判据）                 域层 69（索引 5 + closure-domains 64）/ 元层 159（元层占比 70%；按默认归元层 64 条）
+RF    体检位         通过        WARN（外源引用无双向回执）；不判红（存量为挂账）            外源 13；目标侧缺 0；来源侧未回流 0；孤儿 0
+SV    体检位         通过        ERROR（sat/unsat/undetermined 未逐条实跑）   样本 5｜登记 164，sat 164 / unsat 164
+MT1   体检位         可验证 14/16 四格 + 作用域可判否（三段合取；枚举不得称有边界）            bounded 3｜unfalsifiable 0(-)｜asserted 2(loop,writing)｜witnessed 11
+MT2   体检位         挂接 2/16   双向：律→判据(probes) / 判据→律(method 字段)     no_probe 14(A1,A6,A7,J,M-05,M1…)｜no_instance 16
+MT3   体检位         通过        证据级词表 E1,E2,E3-witness,E3-counter,E3-weaken禁用：E3-ext,E3,E4（未验证不是低一级的证据）
+MT4   体检位         通过        结构哈希执行器（R53 D11 补执行器）                 四域签名 universe|R2|V2
+MT5   体检位         通过        kind=predicate ∧ predicate 非空 ∧ neg_example 非空scope_asserted 0(-)：声称谓词化但点不出使 P 为假的对象
+MT6   体检位         族覆盖 7/9｜条目加权 66.8%族→律映射悬空 ⇒ EXIT=1；未映射族报数并须有理由          未映射 2 族名词,未归类；悬空 0-；判据侧 method 字段 107/164
+MT7   体检位         逐族 ratified 7/9五条件现算（非空/无悬空/有理由/可区分/无反例），人不签章        ratified 作用域,判据形态,口径,在场,派生…｜弱映射 0 族-｜refuted 0-｜不可区分 0-
+MT8   体检位         四问齐全 121/164本轮新判据缺任一问 → EXIT=1；存量只报分布             缺 cell 0｜method 42｜neg_example 10｜observable 2｜guard 6｜会判红却无负例 2 条（真欠账）
+VD    体检位         通过        自证 10 条断言（往返/反事实/负例×4/自产不漏/漏登记被抓）     自证 PASS（收据机制本身可判；现行裁定由 verdict --probe 单独查）
+----------------------------------------------------------------------------------------------------
+注：本脚本只校验文档存在、三段映射与分级声明的一致性；
+    META/MANUAL 项一律标注「否」，不谎报为机器已守；E 级/ρ 位结论由人工登记，脚本不输出。
+
+证据明细：25 条（兑现完整性 1 / 元机制 17）；全文见 --json 的 evidence 字段
+
+裁定收据：收据已写：FAIL@bbb2c131（562 源）
+警告差集：+2 / -1（上轮 2026-12-25 10:56:06）
+  + NPM profile r217-isolated 分发快照滞后（非执行载体）：10处[SKILL.md, references/120-R450-实践认知生长拓扑SOP.md, references/121-R466-历史存量深挖吸收报告.md, references/122-R467-真验证链闭环SOP.md]——
+  + 格局体检：散乱备份 scripts\loop_closure.py.bak-R475-disposition——应 gitignore（防跟踪）或由 gc 超期回收
+  - NPM profile r217-isolated 分发快照滞后（非执行载体）：8处[references/120-R450-实践认知生长拓扑SOP.md, references/121-R466-历史存量深挖吸收报告.md, references/122-R467-真验证链闭环SOP.md, references/3
+  WARN WO 未声明角色 5 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严
+  WARN NPM profile r217-isolated 分发快照滞后（非执行载体）：10处[SKILL.md, references/120-R450-实践认知生长拓扑SOP.md, references/121-R466-历史存量深挖吸收报告.md, references/122-R467-真验证链闭环SOP.md]——快照态由 dist 重装更新，不判红；执行载体新鲜度看入口直连态
+  WARN 认知台账：91 条落位未证明（文件在 ≠ 认知在，须补锚点）
+  WARN 格局体检：散乱备份 .workbuddy\backups\spiral-20261225-0930\cognition_topology.py.bak——应 gitignore（防跟踪）或由 gc 超期回收
+  WARN 格局体检：散乱备份 archive\.criteria-index.json.bak-spiral-20261224-0922——应 gitignore（防跟踪）或由 gc 超期回收
+  WARN 格局体检：散乱备份 archive\governance\growth-ledger.md.bak-r474-fmtfix——应 gitignore（防跟踪）或由 gc 超期回收
+  WARN 格局体检：散乱备份 archive\governance\internal-verification.json.bak-r474——应 gitignore（防跟踪）或由 gc 超期回收
+  WARN 格局体检：散乱备份 scripts\cognition_gate.py.bak-spiral-20261224-0910——应 gitignore（防跟踪）或由 gc 超期回收
+  WARN 格局体检：散乱备份 scripts\cognition_gate.py.bak-spiral-20261224-0940——应 gitignore（防跟踪）或由 gc 超期回收
+  WARN 格局体检：散乱备份 scripts\cognition_topology.py.bak-spiral-20261224-0910——应 gitignore（防跟踪）或由 gc 超期回收
+  WARN 格局体检：散乱备份 scripts\loop_closure.py.bak-R475-disposition——应 gitignore（防跟踪）或由 gc 超期回收
+  WARN 格局体检：散乱备份 scripts\round_alignment.py.bak-spiral-20261224-0940——应 gitignore（防跟踪）或由 gc 超期回收
+  WARN ABL-R1-MM-16 创作裁定未登记（非阻断，但不得冒充已闭环）
+  WARN ABL-R2-ORDER 创作裁定未登记（非阻断，但不得冒充已闭环）
+  WARN 认知 M-285 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-285 未声明 reverse_target（新认知应回头重看旧实践）
+  WARN 认知 M-287 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-287 未声明 reverse_target（新认知应回头重看旧实践）
+  WARN 认知 M-298 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-298 未声明 reverse_target（新认知应回头重看旧实践）
+  WARN 认知 M-300 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-301 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-302 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-302 未声明 reverse_target（新认知应回头重看旧实践）
+  WARN 认知 M-303 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-303 未声明 reverse_target（新认知应回头重看旧实践）
+  WARN 认知 M-304 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-304 未声明 reverse_target（新认知应回头重看旧实践）
+  WARN 认知 M-305 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-305 未声明 reverse_target（新认知应回头重看旧实践）
+  WARN 认知 M-306 未声明 borrowed_from（新轮应借肩，存量不追溯）
+  WARN 认知 M-306 未声明 reverse_target（新认知应回头重看旧实践）
+  WARN 认知 M-307 未声明 reverse_target（新认知应回头重看旧实践）
+  WARN 抽象率跨轮下降 426→427：1.00→0.33（点线面跃迁停滞，报数不造认知）
+  WARN 抽象率跨轮下降 451→452：1.00→0.40（点线面跃迁停滞，报数不造认知）
+  WARN 抽象率跨轮下降 460→461：1.00→0.00（点线面跃迁停滞，报数不造认知）
+  WARN 抽象率跨轮下降 464→467：1.00→0.00（点线面跃迁停滞，报数不造认知）
+  WARN 执行未登记：ABL-R1-MM-16 创作裁定无 decision_ref 且无显式豁免（X19）
+  WARN 执行未登记：ABL-R2-ORDER 创作裁定无 decision_ref 且无显式豁免（X19）
+  WARN 来时路复盘指针源哈希与现行源不等（须 --write 重派生）
+  WARN 执行深度浅：hygiene=0.75 < 0.90（门禁卫生）
+  WARN 执行深度浅：closure=0.00 < 0.60（闭环完成率）
+  WARN 飞轮转率 0.12 < 0.30（五段齐全轮次不足：滑点 18 轮，如 [453, 454, 455, 456, 457]）
+  WARN 规模红线：4 文件超软线 1000 无白名单（scripts/abstraction_lattice.py, scripts/cognition_topology.py, scripts/landing_link.py, scripts/mcp_server.py）
+  WARN 规模红线：2 白名单文件行数较登记只增不减（cognition_gate.py+156, harvest.py+115）——进度条未走
+  WARN 四步闭环：R455 无任何「补正回流产生层」R 条（真缺步）
+  WARN 四步闭环：R456 无任何「补正回流产生层」R 条（真缺步）
+  WARN 四步闭环：R457 无任何「补正回流产生层」R 条（真缺步）
+  WARN 四步闭环：R458 无任何「补正回流产生层」R 条（真缺步）
+  WARN 四步闭环：R459 无任何「补正回流产生层」R 条（真缺步）
+  WARN 四步闭环：R460 无任何「补正回流产生层」R 条（真缺步）
+  WARN 四步闭环：R461 无任何「补正回流产生层」R 条（真缺步）
+  WARN 四步闭环：R462 无任何「补正回流产生层」R 条（真缺步）
+  WARN 阈值依据：3/69 无有效依据或未过期 waiver 未处置（unresolved 3 / expired 0 / invalid 0 / drift 0）——如 active_cognition_loop.py.DECISION_FLOOR(unresolved), reflow_guard.py.REFLOW_REQUIRED_FROM_ROUND(unresolved), reflow_transport.py.REGISTRY_VERSION(unresolved)
+  WARN 文档断言式读数未回源 4 处（首处 references/121-R466-历史存量深挖吸收报告.md:73）——数字随系统状态腐化，须改 `@reading <只读命令>` 或 `@quote <R号/日期>`；逐条见 scripts/docnum.py --scan
+  WARN 声称会判红、本体无守卫也无委托 1 条（红形态须人工定位）：disposition_chain.py#check_dispositions
+  WARN 「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run
+  WARN 射程自检[R6] check_carrier_kernel（依据=delegated）：声明 universe.kind=declared 与实测不符（实测 delegated,param）——声明不得独立于机检
+  WARN 射程自检[R6] check_round_alignment（依据=delegated）：声明 universe.kind=declared 与实测不符（实测 delegated,param）——声明不得独立于机检
+  WARN 射程自检[R6] check_skeleton_reconciliation（依据=delegated）：声明 universe.kind=declared 与实测不符（实测 delegated,param）——声明不得独立于机检
+  WARN 射程自检[R6] disposition_chain.py#check_dispositions（依据=derived）：声明 universe.kind=declared 与实测不符（实测 derived,other,param-inner-derived）——声明不得独立于机检
+  WARN 射程自检[R6] ledger_append.py#check_anchor_format（依据=param）：声明 universe.kind=declared 与实测不符（实测 other,param）——声明不得独立于机检
+  WARN 射程自检[R6] skeleton_reconciliation.py#check_frame_anchor（依据=derived）：声明 universe.kind=declared 与实测不符（实测 derived,other,param-inner-derived）——声明不得独立于机检
+  WARN 射程自检[R6] skeleton_reconciliation.py#check_layer_model_anchor（依据=derived）：声明 universe.kind=declared 与实测不符（实测 derived,param-inner-derived）——声明不得独立于机检
+  WARN 射程自检[R6] skeleton_reconciliation.py#check_pattern_consume（依据=derived）：声明 universe.kind=declared 与实测不符（实测 derived,other,param-inner-derived）——声明不得独立于机检
+  WARN 回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run
+  OPEN WD-07 至 2027-06-30 ｜ XD 存量 184 条无造前查凭据（历史量不可判：当时查没查无从复算；新条目自 R158 起强制。当前可复核性见 XD-RECHECK 行，两者不消抵）
+  OPEN WD-08 至 2027-06-30 ｜ G 门禁 G1（契约一致性）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过
+  OPEN WD-09 至 2027-06-30 ｜ G 门禁 G2（迁移检查）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过
+  OPEN WD-10 至 2027-06-30 ｜ G 门禁 G3（追踪矩阵）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过
+  OPEN WD-11 至 2027-06-30 ｜ G 门禁 G5（构建签名）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过
+  OPEN WD-12 至 2027-06-30 ｜ 治理账本完整性：链锚覆盖 1739997 B（609 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）
+  OPEN WD-13 至 2027-06-30 ｜ 治理账本历史回滚：growth-ledger.md 链锚长度倒退 242442<246665（历史上发生过回滚重写）——链锚已记录，当前末条自洽
+  OPEN WD-32 至 2027-03-31 ｜ 认知台账：7 条候选规范待实现（记欠账不记错）
+  OPEN WD-14 至 2027-06-30 ｜ 寻址律：2 处已挂账（须有期限，逾期判红）
+  OPEN WD-15 至 2027-06-30 ｜ 四元组 A.Omega 部分落地：ledger_append.py#iter_d_entries,check_attribution（射程不全：写入口已强制四要素（缺即拒写）；存量 8/12 条 D 条目为强制前所
+  OPEN WD-39 至 2027-03-31 ｜ 复现母题 5 组 / 成员 24 条由 1 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进
+  OPEN WD-41 至 2027-06-30 ｜ 落位消费边 LC：机制位仅散文呈现 51 条（例 H-0019, H-0039, H-0041, H-0047, H-0150）——写进 doc/skill 不等于进判据，改写即失效
+  DONE WD-16 已处置（R48｜archive/.host-capability.json#verified_by）
+  DONE WD-17 已处置（R48｜archive/.host-capability.json#verified_by）
+  DONE WD-18 已处置（R239｜archive/.criteria-index.json#"quantum": "structure"）
+  DONE WD-19 已处置（R248｜archive/.criteria-index.json#author:R248）
+  DONE WD-20 已处置（R239｜archive/.mechanism-cases.json#R239：补齐）
+  DONE WD-21 已处置（R50｜scripts/landing_link.py#def reject）
+  DONE WD-22 已处置（R50｜scripts/cell_synth.py#def classify）
+  DONE WD-23 已处置（R239｜archive/.criteria-index.json#origin）
+  DONE WD-24 已处置（R241｜scripts/cognition_gate.py#_dsh_install_target）
+  DONE WD-25 已处置（R239｜scripts/cognition_gate.py#S3 档位缺跨源 autonomous 实证）
+  DONE WD-26 已处置（R239｜archive/.round-collisions-waived.json#same_round_segment）
+  DONE WD-27 已处置（R242｜scripts/candidate_feed.py#derive）
+  DONE WD-28 已处置（R239｜archive/.round-collisions-waived.json#consumed_signal）
+  DONE WD-29 已处置（R239｜archive/.round-collisions-waived.json#consumed_signal）
+  DONE WD-30 已处置（R239｜references/harvest-queue.json#anchor_why）
+  DONE WD-31 已处置（R239｜scripts/cogledger.py#R239 补出口）
+  DONE WD-33 已处置（R239｜scripts/budget_governor.py#_ruling_active）
+  DONE WD-34 已处置（R239｜scripts/.budget-ledger.jsonl#round）
+  DONE WD-35 已处置（R239｜references/legacy-coverage-cases.json#H4）
+  DONE WD-36 已处置（R239｜state.json#formal_l1）
+  DONE WD-37 已处置（R48｜scripts/mu_nu.py#def neg(p)）
+  DONE WD-38 已处置（R249｜scripts/criteria_sv.py#satisfies）
+  DONE WD-40 已处置（R48｜scripts/index_audit.py#rules_blob）
+  DONE WD-42 已处置（R250｜scripts/index_audit.py#_closure_domain_items）
+  DONE WD-43 已处置（R239｜archive/.method-baseline.json#R239：）
+  DONE WD-45 已处置（R238｜archive/.mechanism-map.json#derived:R238）
+  DONE WD-46 已处置（R239｜archive/.mechanism-map.json#check_family_cap）
+  DONE WD-47 已处置（R238｜scripts/members_link.py#n_infra）
+  DONE WD-48 已处置（R238｜archive/.criteria-index.json#mech_role）
+  DONE WD-49 已处置（R241｜scripts/.budget-ledger.jsonl#1895334）
+  OBS  WD-01 ｜ MM 已登记召回缺口 1 条（例 上下文窗口爆了）——语义跨度大/别名薄，报数不判红（判红会逼人删 case）
+  OBS  WD-02 ｜ LL 判据侧 130/164 条无认知链接——**此量已分判**：consumption（判据落到哪个机制族）由 ML 计，provenance（判据源于哪轮缺陷）由 OI 计；本行只报 cog↔criterion 一条边，不得与二者合成一个数
+  OBS  WD-52 ｜ NL 族名 读者分层交付：N6 本族成员仅 1 条（需 ≥2）：单判据成不了可迁移机制（为填格造族＝造假）
+  OBS  WD-51 ｜ 元机制普查：1 个 MM 族 0 成员（例 MM-16）——域外承载/无执行器，观测面
+  OBS  WD-03 ｜ 域 delivery：MACHINE 7 / 非机判 5 / 委托项 0
+  OBS  WD-04 ｜ 域 prd：MACHINE 15 / 非机判 13 / 委托项 0
+  OBS  WD-05 ｜ 域 bid：MACHINE 4 / 非机判 9 / 委托项 0
+  OBS  WD-06 ｜ 域 topology：MACHINE 4 / 非机判 7 / 委托项 0
+结果：FAIL（15 项缺口，退出码 1）
+  - 容量净增长率失控：references 中位 +123521 B/轮＝容量的 58.26%/轮 > 5%——A8 判的是这个量（越治越涨），绝对字节是否越线不判红
+  - DS 分发校验失败：verify FAIL (7)
+  - 回执漂移：哈希漂移 references/120-R450-实践认知生长拓扑SOP.md
+  - 回执漂移：哈希漂移 references/121-R466-历史存量深挖吸收报告.md
+  - 回执漂移：哈希漂移 references/122-R467-真验证链闭环SOP.md
+  - 回执漂移：哈希漂移 references/36-容量轮转SOP.md
+ 
+  - PORT P1 隔离副本门禁未通过：容量净增长率失控：references 中位 +123521 B/轮＝容量的 58.26%/轮 > 5%——A8 判的是这个量（越治越涨），绝对字节是否越线不判红
+  - PORT P1 隔离副本门禁未通过：references 总量 602748 > 硬线 500000（AI 可读性与检索精度已失效，fail-closed）
+  - PORT P1 隔离副本门禁未通过：A3 出口对账失败：账本记下沉后 1 节，当前 2 节——记账之后又追加了 1 节而未见新出口记录，等于下沉一次换永久豁免。
+  - PORT P1 隔离副本门禁未通过：认知关系网清单陈旧：src_hash 不等于现行语料
+  - PORT P1 隔离副本门禁未通过：多域元认知清单陈旧：src_hash 不等于现行语料
+  - PORT 隔离副本另有 2 项缺口
+  - PKA K1 初始化后仍有缺口：rc=1 err=3（首条：references 总量 601670 > 硬线 500000（AI 可读性与检索精度已失效，fail-closed））
+  - references 总量 602748 > 硬线 500000（AI 可读性与检索精度已失效，fail-closed）
+  - A3 出口对账失败：账本记下沉后 1 节，当前 2 节——记账之后又追加了 1 节而未见新出口记录，等于下沉一次换永久豁免。
+  - 认知关系网清单陈旧：src_hash 不等于现行语料
+  - 多域元认知清单陈旧：src_hash 不等于现行语料
+  - 自身健康视图陈旧：src_hash 不等于现行读数
+  - 红形态清单陈旧：清单 src_hash 97833c53117a94fa ≠ 现行 21cc5baee63adc9d——改了判据未重扫，清单成了第二真相
+GATE_EXIT=1

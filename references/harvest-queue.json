@@ -19573,11 +19573,123 @@
    "falsifiable": true,
    "landing_by": "rule:R181 族级待建律兜底",
    "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0806",
+   "text": "边界：快照读＝读最近一次收据（带 verdict_at 时间戳），语料变动后 gate/brief 须重跑才刷新——这是有意的架构选择（仪表盘读预计算态）非缺陷；当前 gate 如实显示 FAIL/106err（非假绿）",
+   "evidence": {
+    "file": "practice-log/2026-12-27.md",
+    "line": 8,
+    "source": "memory",
+    "project": "cognition:1"
+   },
+   "family": "未归类",
+   "landing": "pending-rule:fam:未归类@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "normative",
+   "form_by": "modality:entry:须",
+   "at": "2026-12-27",
+   "locus": "ledger",
+   "locus_by": "harvest._append_entries:auto",
+   "locus_why": "分项 {'mechanism': 1, 'config': 0, 'sample': 0, 'ledger': 2}，最高=ledger(2)",
+   "falsifiable": false,
+   "landing_by": "rule:R181 族级待建律兜底",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
+  },
+  {
+   "id": "H-0807",
+   "text": "用户纠正：工作台之前被判定为「新增三个视图」，偏离原意图——原意是「根据认知插件成长的关键和用户需求，自主梳理骨架和呈现，自行设计闭环」，非机械加视图",
+   "evidence": {
+    "file": "practice-log/2026-12-27.md",
+    "line": 19,
+    "source": "memory",
+    "project": "cognition:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-27",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto",
+   "locus_why": "无任何位特征（既无普适量词、也无实例/配置/台账线索）"
+  },
+  {
+   "id": "H-0808",
+   "text": "根因同构：「内容 5 秒才出」与「轻设计重执行」是同一个根——接端点时按「我有什么工具」把 9 工具排成 9 段，而非按「用户需要看什么/决定什么」梳理；若先摸现实基础（gate/brief 是批量重计算、收据已落盘、后端串行），「读预计算态」 DAY-1 即显然",
+   "evidence": {
+    "file": "practice-log/2026-12-27.md",
+    "line": 20,
+    "source": "memory",
+    "project": "cognition:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-27",
+   "locus": "undecidable",
+   "locus_by": "harvest._append_entries:auto",
+   "locus_why": "无任何位特征（既无普适量词、也无实例/配置/台账线索）"
+  },
+  {
+   "id": "H-0809",
+   "text": "surfacing 实测：`--candidates` 当前轮 R480——accumulate 候选 C-353（参考生命周期自动化·与本轮工作台工作非真相关）；loop CONSUME 候选 **N-371**（投标工作区 md 表格转换器缺陷·age 409 轮·growth-ledger.md:6403）——二者均与本轮工作**非真相关**",
+   "evidence": {
+    "file": "practice-log/2026-12-27.md",
+    "line": 28,
+    "source": "memory",
+    "project": "cognition:1"
+   },
+   "family": "未归类",
+   "landing": null,
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "narrative",
+   "form_by": "modality:entry:-",
+   "at": "2026-12-27",
+   "locus": "sample",
+   "locus_by": "harvest._append_entries:auto",
+   "locus_why": "分项 {'mechanism': 0, 'config': 3, 'sample': 7, 'ledger': 0}，最高=sample(7)",
+   "falsifiable": false
+  },
+  {
+   "id": "H-0810",
+   "text": "第一性杠杆：surfacing 当前**语境盲**（按 pool/age 排，N-371 age 409 被选中却与当前工作无关）；真杠杆＝让真实工作自然触及认知——①语境化 surfacing（按当前工作域加权）②工作台（决策支持层）surfacing CONSUME 候选使消费成可见日常习惯。二者皆机制层改动，**应先设计（轻设计重执行教训）＋可能须用户裁定，不仓促落地**",
+   "evidence": {
+    "file": "practice-log/2026-12-27.md",
+    "line": 30,
+    "source": "memory",
+    "project": "cognition:1"
+   },
+   "family": "未归类",
+   "landing": "pending-rule:fam:未归类@2027-06-30",
+   "status": "open",
+   "origin": "memory",
+   "family_by": "no-hit",
+   "form": "normative",
+   "form_by": "modality:entry:应须",
+   "at": "2026-12-27",
+   "locus": "mechanism",
+   "locus_by": "harvest._append_entries:auto",
+   "locus_why": "分项 {'mechanism': 4, 'config': 0, 'sample': 0, 'ledger': 0}，最高=mechanism(4)",
+   "falsifiable": true,
+   "landing_by": "rule:R181 族级待建律兜底",
+   "landing_why": "规范性认知入库即须有载体；无现成载体时唯一可写的目标是「本族是否立律」——记族级待建律并带期限（pending 不算落位）"
   }
  ],
  "baseline_unclassified_rate": 0.307,
  "last_run_added": 0,
- "extracted_at": 1798288484.4428253,
+ "extracted_at": 1798350882.1188662,
  "schema": {
   "required": [
    "id",

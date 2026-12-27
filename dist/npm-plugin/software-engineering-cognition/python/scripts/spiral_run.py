@@ -67,6 +67,7 @@ SELFTESTS = [
     ("time_dependence", "scripts/time_dependence.py"),
     ("sources", "scripts/sources.py"),
     ("rulings", "scripts/rulings.py"),
+    ("disposition_chain", "scripts/disposition_chain.py"),
 ]
 
 
@@ -278,6 +279,201 @@ def mechanical_review(state_root=ENG):
     return cand
 
 
+# ---------- 认知挖掘接入（R465 螺旋自动化挖掘） ----------
+# 第一性：螺旋是闭环，挖掘是闭环的核心活动而非独立手动活动。此前
+# active_cognition_loop.mine/scan（四源：消融/机械动作/矛盾/crosscut）只能手动
+# --write 触发，螺旋自动环（run_spiral）只产缺陷候选（RV-M*）不挖认知。接入＝
+# 每轮螺旋自动挖掘→按优先级（support×层级）呈现关键候选→govern 档回流落盘。
+# 非实例修复：改螺旋机制本身，惠及所有未来轮，非逐轮手动挖。
+
+def _prioritize_mining(items):
+    """挖掘候选优先级：关键节点（role=key 或 level=META_MECHANISM）按 support 降序。
+    第一性：优先级＝证据强度(support)×层级(元机制高于机制)——深度内化先看关键节点。
+    纯函数·可单测·不依赖扫描结果（判别案用合成 items 锚定）。"""
+    keys = [i for i in (items or [])
+            if i.get("role") == "key" or i.get("level") == "META_MECHANISM"]
+    keys.sort(key=lambda i: (-int(i.get("support", 0) or 0),
+                             0 if i.get("level") == "META_MECHANISM" else 1))
+    return [{"id": i.get("id"), "level": i.get("level"),
+             "support": i.get("support"), "mode": i.get("mode"),
+             "object": i.get("object")} for i in keys[:8]]
+
+
+def cognition_mining(state_root=ENG, write=False):
+    """认知挖掘接入螺旋（R465）：调 active_cognition_loop.scan 产候选。
+    observe 档 write=False 只读呈现；govern/repair 档 write=True 回流落盘
+    .active-cognition-loop.json（派生产物·循授权档纪律）。
+    fail-safe：挖掘自身异常不阻断螺旋（返回 ok=False·不假称已挖）。"""
+    try:
+        sys.path.insert(0, str(Path(state_root) / "scripts"))
+        import active_cognition_loop as ACL
+        d = ACL.scan(write=write, root=str(state_root))
+        items = d.get("items") or []
+        return {"ok": True,
+                "n_items": d.get("n_items", len(items)),
+                "n_key": d.get("n_key", 0),
+                "n_decision": d.get("n_decision", 0),
+                "n_exec": d.get("n_exec", 0),
+                "key_candidates": _prioritize_mining(items),
+                "validation_err": len(((d.get("validation") or {}).get("errors")) or []),
+                "written": bool(write),
+                "source": "active_cognition_loop.scan"}
+    except Exception as exc:
+        return {"ok": False, "error": repr(exc)[:200], "written": bool(write),
+                "key_candidates": [], "source": "active_cognition_loop.scan"}
+
+
+# ---------- 内化深度＋回流消费（R465 元机制制度化） ----------
+# 第一性：元机制「在实践中获得认知→根据优先级深度内化」的三条腿——内化深度
+# （absorption_depth·1-2-3 渐进吸收：stage1/2/3）＋回流（reflow_guard·认知是否落产生层机制）
+# ＋统一真吸收评价（absorption_engagement·落地且复用率·形式落地判红engagement=0）
+# ——须被螺旋每轮观测，否则「记下却未深内化/未回流/形式落地」永不可见。
+# 此前机制建好却无门禁/他机制消费＝死骨架（声明不消费）。接入螺旋自动环＝
+# 真被机制消费（制度化），且非实例：改螺旋机制惠及所有未来轮。
+
+def cognition_internalization(state_root=ENG):
+    """内化深度＋回流消费＋统一真吸收评价（R465/R467）：调 absorption_depth＋reflow_guard
+    ＋absorption_engagement 产螺旋可读信号。吸收＝stage_counts(1/2/3)·stuck_warn；
+    回流＝reflowed/weak/missing·coverage；真吸收＝落地且复用率·形式落地判红数(engagement=0)。
+    fail-safe：任腿异常不阻断螺旋（诚实标 ok=False·不假称已内化/已回流）。"""
+    out = {"ok": True}
+    scripts = str(Path(state_root) / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    try:
+        import absorption_depth as AD
+        s = (AD.scan(state_root).get("summary") or {})
+        out["absorption"] = {"ok": True, "stage_counts": s.get("stage_counts", {}),
+                             "refs_total": s.get("refs_total", 0),
+                             "refs_with_reuse": s.get("refs_with_reuse", 0),
+                             "stuck_warn": s.get("stuck_warn", 0)}
+    except Exception as exc:
+        out["absorption"] = {"ok": False, "error": repr(exc)[:160]}
+    try:
+        import reflow_guard as RG
+        results, _p = RG.scan(state_root)
+        s = RG.summarize(results)
+        out["reflow"] = {"ok": True, "total": s.get("total", 0),
+                         "reflowed": s.get("reflowed", 0), "weak": s.get("weak", 0),
+                         "missing": s.get("missing", 0),
+                         "coverage": round(float(s.get("coverage", 0.0)), 1)}
+    except Exception as exc:
+        out["reflow"] = {"ok": False, "error": repr(exc)[:160]}
+    try:
+        import absorption_engagement as AE
+        rep = AE.evaluate(state_root)
+        out["engagement"] = {"ok": True,
+                             "true_absorption_rate": rep.get("true_absorption_rate", 0.0),
+                             "absorbed": len(rep.get("absorbed", [])),
+                              "absorbed_practice_verified": len(rep.get("absorbed_practice_verified", [])),
+                              "gv_verified_not_landed": len(rep.get("gv_verified_not_landed", [])),
+                             "formal_landing_red": len(rep.get("red_formal_landing", [])),
+                             "dormant_stuck": len(rep.get("red_dormant_stuck", [])),
+                             "positions": rep.get("positions", {})}
+    except Exception as exc:
+        out["engagement"] = {"ok": False, "error": repr(exc)[:160]}
+    # R472：端到端验证链合拢（loop_closure）——逐认知五段（假设/应用/观察/验证/回流）
+    # ＋合拢环（验证∧回流）。信息腿（不阻断螺旋 ok）：让端到端合拢率成每轮被消费
+    # 信号·脱死骨架。fail-safe：异常诚实标 ok=False·不假称已合拢。
+    try:
+        import loop_closure as LC
+        lc = LC.evaluate(state_root)
+        _lsc = lc.get("stage_counts") or {}
+        out["loop_closure"] = {"ok": True, "total": lc.get("total", 0),
+                               "closed_loop": lc.get("closed_loop_count", 0),
+                               "hypothesis": _lsc.get("hypothesis", 0),
+                               "applied": _lsc.get("applied", 0),
+                               "observed": _lsc.get("observed", 0),
+                               "verified": _lsc.get("verified", 0),
+                               "reflowed": _lsc.get("reflowed", 0),
+                               "frontier": lc.get("frontier_distribution", {})}
+    except Exception as exc:
+        out["loop_closure"] = {"ok": False, "error": repr(exc)[:160]}
+    # R474 非实例修复：自反闭环腿——上行回流入口机制化兜底。
+    # 根因＝轮次工作认知回流无强制（PIL decide 强制 cognition_ref·轮次工作无），
+    # mine() 五源全机制层·实践层源（轮次工作产生之认知）不在挖掘面。
+    # 此腿使「轮次工作认知闭合」（reflowed/declared/gap 三态）每轮被消费（脱死骨架）。
+    # 信息腿（不阻断螺旋 ok·对齐 loop_closure）。fail-safe：异常诚实标 ok=False。
+    try:
+        import reflexivity_closure as RCX
+        rc = RCX.evaluate(state_root)
+        out["reflexivity"] = {"ok": bool(rc.get("ok")),
+                              "rounds_total": rc.get("rounds_total", 0),
+                              "reflowed": rc.get("reflowed", 0),
+                              "declared": rc.get("declared", 0),
+                              "gaps": rc.get("gaps", 0),
+                              "closure_rate": rc.get("closure_rate", 0.0),
+                              "recent_gaps": rc.get("recent_gaps", [])}
+    except Exception as exc:
+        out["reflexivity"] = {"ok": False, "error": repr(exc)[:160]}
+    # R474 非实例修复：实践回流腿——SOP 123 三态纪律推广到实践认知（PR＋收割）飞轮。
+    # 根因＝实践认知产生/收割后是否回流不可见（收割死骨架/PR 缺口不可见），
+    # mine() 五源全机制层·实践层回流缺口不在挖掘面。此腿使「实践认知回流」每轮被消费（脱死骨架）。
+    # 信息腿（不阻断螺旋 ok）。fail-safe：异常诚实标 ok=False·不假称已审计。
+    try:
+        import practice_reflow as PRF
+        pr = PRF.evaluate(state_root)
+        out["practice_reflow"] = {"ok": bool(pr.get("ok")),
+                                  "pr_total": pr.get("pr_total", 0),
+                                  "pr_reflowed": pr.get("pr_reflowed", 0),
+                                  "pr_gaps": pr.get("pr_gaps", 0),
+                                  "harvest_total": pr.get("harvest_total", 0),
+                                  "harvest_landed": pr.get("harvest_landed", 0),
+                                  "harvest_pending": pr.get("harvest_pending", 0),
+                                  "flywheel_rate": pr.get("flywheel_rate", 0.0)}
+    except Exception as exc:
+        out["practice_reflow"] = {"ok": False, "error": repr(exc)[:160]}
+    # R474 非实例修复：回流搬运腿——reflow_transport 脱死骨架（R466 建而零消费＝声明不消费）。
+    # 根因＝dormant 认知搬运提案（R-132 搬运路径律×M-93 三态分流）建好却无人消费，
+    # 「dormant 认知搬运」永不可见。此腿使它每轮被消费（只读 build_registry·不写台账·脱死骨架）。
+    # 信息腿（不阻断螺旋 ok）。fail-safe：异常诚实标 ok=False·不假称已搬运。
+    try:
+        import reflow_transport as RT
+        rt = RT.build_registry(state_root)
+        _rts = rt.get("summary") or {}
+        _st = _rts.get("by_transport_status") or {}
+        _sf = _rts.get("by_surface") or {}
+        _cons = rt.get("conservation") or {}
+        out["reflow_transport"] = {"ok": True,
+                                   "total": _rts.get("total", 0),
+                                   "pending": _st.get("待搬", 0),
+                                   "done": _st.get("已搬", 0),
+                                   "unfit": _st.get("不宜搬", 0),
+                                   "machine_surface": _sf.get("machine", 0),
+                                   "human_surface": _sf.get("human", 0),
+                                   "transport_executed": _cons.get("transport_executed", False),
+                                   "ledger_unchanged": _cons.get("ledger_unchanged", False)}
+    except Exception as exc:
+        out["reflow_transport"] = {"ok": False, "error": repr(exc)[:160]}
+    out["ok"] = bool(out["absorption"].get("ok") and out["reflow"].get("ok")
+                     and out["engagement"].get("ok"))
+    return out
+
+
+def disposition_chain_scan(state_root=ENG):
+    """存量处置链假闭环检测（R466）：把 disposition_chain 接入螺旋自动环（同 5b/5c 模式）。
+
+    母规则 M-225「只扫描/只报数/只waive挂账均不闭环」＋R-132「修写入点须给存量搬运路径」。
+    检测：容量段被观测 EXCEEDED 却治理记录零处置字节＝假闭环（感知环在转、处置环断·
+    R466 references 从 405063 裸涨至 522559 即活体）。
+    fail-safe：异常不阻断螺旋（诚实标 ok=False·不假称已检测）。"""
+    out = {"ok": True}
+    scripts = str(Path(state_root) / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    try:
+        import disposition_chain as DC
+        v = DC.check_dispositions(state_root)
+        agg = DC.summarize(v)
+        out["false_closures"] = len(v)
+        out["by_segment"] = {seg: d["rounds"] for seg, d in sorted(agg.items())}
+        out["exits"] = list(DC.EXITS)
+    except Exception as exc:
+        out["ok"] = False
+        out["error"] = repr(exc)[:160]
+    return out
+
+
 # ---------- 可选 AI 语义审视（R231 用户澄清） ----------
 # 原则：插件不 import AI SDK、不自启、不持密钥；AI 是**调用方可配置能力**。
 # 运行体只做两件事：产出标准审视请求载荷（emit_review_request）、校验并消费
@@ -400,6 +596,16 @@ def run_spiral(auth, profile, project=None, with_regression=False, mechanism=Non
     # 5 机械审视（候选，不是结论）
     report["review_candidates"] = mechanical_review(STATE)
     report["semantic_review"] = "NOT_PERFORMED：纯脚本不宣称语义证伪；由人/AI 异步补做。"
+    # 5b. 认知挖掘接入（R465 螺旋自动化挖掘）：mine→优先级→govern 回流。
+    #     挖掘是螺旋闭环核心活动，非独立手动；observe 只读呈现，govern/repair 回流落盘。
+    report["cognition_mining"] = cognition_mining(STATE, write=(profile in ("govern", "repair")))
+    # 5c. 内化深度＋回流消费（R465 元机制制度化）：吸收 absorption_depth＋reflow_guard
+    #     入螺旋自动环，使「深度内化＋回流」两腿真被机制消费（脱死骨架·每轮可观测）。
+    report["cognition_internalization"] = cognition_internalization(STATE)
+
+    # 5d. 存量处置链消费（R466）：假闭环检测——观测越线而无处置＝M-225「只报数不闭环」。
+    #     同 5b/5c 模式：使「越线被看见⇒必落处置出口（吸收/搬运/收据/放弃）」每轮在螺旋可观测。
+    report["disposition_chain"] = disposition_chain_scan(STATE)
 
     # 6 授权档动作
     # R231 独立审视：external_actions 必须在 report_write 之前赋值，
@@ -565,6 +771,29 @@ def _selftest():
         and (STATE_BASIS != "receipt" or EXEC == STATE),
         "S23 执行根与状态同源（安装点不读 ENG 版模块）",
         "basis=%s exec=%s" % (STATE_BASIS, EXEC))
+    # R465 螺旋自动化挖掘接入（判别案）
+    _pm = _prioritize_mining([
+        {"id": "A", "role": "leaf", "level": "MECHANISM", "support": 1},
+        {"id": "B", "role": "key", "level": "META_MECHANISM", "support": 3},
+        {"id": "C", "role": "key", "level": "META_MECHANISM", "support": 5},
+        {"id": "D", "role": "leaf", "level": "MECHANISM", "support": 9},
+    ])
+    rep([c["id"] for c in _pm] == ["C", "B"],
+        "S24 挖掘优先级：关键节点 support 降序·leaf 排除（D support9 不入）")
+    rep(_prioritize_mining([]) == [] and _prioritize_mining(None) == [],
+        "S25 空挖掘无误报")
+    _m = cognition_mining(STATE, write=False)
+    rep(isinstance(_m, dict) and "ok" in _m and _m.get("written") is False,
+        "S26 挖掘 observe 只读·形状正确·不回流")
+    # R465 元机制制度化：内化深度＋回流消费（判别案）
+    _ci = cognition_internalization(STATE)
+    rep(isinstance(_ci, dict) and "absorption" in _ci and "reflow" in _ci,
+        "S27 内化消费返回形状（absorption＋reflow 两腿齐）")
+    _rf = _ci.get("reflow") or {}
+    rep(_rf.get("ok") is False
+        or (_rf.get("reflowed", 0) + _rf.get("weak", 0) + _rf.get("missing", 0)
+            == _rf.get("total", -1)),
+        "S28 回流分档和等于总数（ok 时 reflowed+weak+missing==total）")
     print("selftest %d/%d" % (sum(checks), len(checks)))
     return 0 if all(checks) else 1
 
@@ -630,6 +859,21 @@ def main():
             print("决策：%s" % rep.get("decision"))
             print("审视候选 %d 条（语义审视 %s）" %
                   (len(rep.get("review_candidates", [])), rep.get("semantic_review")))
+            _cm = rep.get("cognition_mining") or {}
+            print("认知挖掘：%s（候选 %d·关键 %d·决策 %d·%s）" %
+                  ("已回流" if _cm.get("written") else "只读呈现",
+                   _cm.get("n_items", 0), _cm.get("n_key", 0), _cm.get("n_decision", 0),
+                   "ok" if _cm.get("ok") else "异常:%s" % _cm.get("error", "")))
+            _ci = rep.get("cognition_internalization") or {}
+            _ab = _ci.get("absorption") or {}
+            _rf = _ci.get("reflow") or {}
+            print("内化：stage1=%s/stage2=%s/stage3=%s·卡住=%s ｜ 回流：已回流=%s·弱=%s·缺=%s(覆盖%s%%)" %
+                  ((_ab.get("stage_counts") or {}).get("1", "?"),
+                   (_ab.get("stage_counts") or {}).get("2", "?"),
+                   (_ab.get("stage_counts") or {}).get("3", "?"),
+                   _ab.get("stuck_warn", "?"),
+                   _rf.get("reflowed", "?"), _rf.get("weak", "?"), _rf.get("missing", "?"),
+                   _rf.get("coverage", "?")))
             print("授权动作：%s" % rep.get("authorized_actions"))
             print("外部动作：%s" % rep.get("external_actions"))
     return 0 if rep.get("ok") else 3

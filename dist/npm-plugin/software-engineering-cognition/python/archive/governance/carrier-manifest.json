@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "version": "R465",
+ "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。R443 元骨架 SOP 化：机制/模式/范式三层（骨架对账律/对账三角/借骨不借结论）入护照为版本化模式，各绑定真实消费载体（见各 desc），防死骨架。R450 生长拓扑 SOP 化：growth-topology-sop-v1 入护照（实践→抽象＝生长拓扑·层模型＝粒度投影防第六套·协同＝联邦式拓扑·references/120），consumer＝abstraction_lattice --check。R465 元机制 SOP 化：meta-internalization-flow-v1 入护照（实践-认知深度内化闭环：挖掘→优先级→1-2-3内化→回流→螺旋观测·consumer＝spiral_run --selftest S24-S28）·防死骨架。",
+ "patterns": [
+  {
+   "id": "lifecycle-v1",
+   "desc": "register→review→use→pin/promote→retire→conformance；未登记ERROR、到期WARN、自动默认+可恢复",
+   "version": "v1",
+   "consumer": {"script": "carrier_lifecycle.py", "check": "--selftest"}
+  },
+  {
+   "id": "night-watchman",
+   "desc": "人不逐步审批；可查看/改判/恢复；不可逆阈值/删除仍veto",
+   "version": "v1",
+   "consumer": {"script": "veto.py", "check": "--list"}
+  },
+  {
+   "id": "guardrail-as-code",
+   "desc": "gate读取carrier状态并产出RL/CL/PG行；陈旧=ERROR",
+   "version": "v1",
+   "consumer": {"script": "cognition_gate.py", "check": "gate"}
+  },
+  {
+   "id": "fitness-functions",
+   "desc": "登记率/复审到期/use证据/案例/跨轮复用/吸收深度",
+   "version": "v1",
+   "consumer": {"script": "pattern_governance.py", "check": "--check"}
+  },
+  {
+   "id": "review-cadence-v1",
+   "desc": "到期错峰R407-R409 + auto-review窗口(当期+下一轮) + refresh action自动触发；auto:class-rule keep可守夜人改判",
+   "version": "v1",
+   "consumer": {"script": "pattern_governance.py", "check": "--check"}
+  },
+  {
+   "id": "remediation-registry-v1",
+   "desc": "warning→类规则→自动动作→复验→manual不静默丢；禁止删警告/调阈值/假keep",
+   "version": "v1",
+   "consumer": {"script": "remediation_registry.py", "check": "--run"}
+  },
+  {
+   "id": "negative-evidence-law-v1",
+   "desc": "否定性断言须证据面枚举：单探针失败≠全称否定；≥2独立探针面+逐面evidence+真目标阳性探针+凭证掩码；承载=CPF probe面（R410，复发史R200/R249/R250/R268→R369→R410）",
+   "version": "v1",
+   "consumer": {"script": "cognitive_preflight.py", "check": "--check"}
+  },
+  {
+   "id": "skeleton-reconciliation-v1",
+   "desc": "骨架对账律（元骨架 M-278/M-279）：改动须锚定既定骨架并受其真对账；只声明而不被对账环（gate/selftest）消费＝死骨架＝等于无骨架；自指适用于认知插件自身修正（锚定本质契约 E1–E5）；消费载体＝essence_contract --audit＋cognitive_preflight（声明→真对账→判别力回测）",
+   "version": "v1",
+   "consumer": {"script": "essence_contract.py", "check": "--audit"}
+  },
+  {
+   "id": "reconciliation-triangle-v1",
+   "desc": "对账三角（元骨架模式层）：跨域同构的『期望声明→实际比较→偏差纠正』；偏差腿纪律（R448）：偏差量须保留认知地位，代理量（如两计数器之差）不得升格为直接量（如欠账数），真值不可测时诚实报代理及其界（上/下界）不谎称；同构实例＝控制论 say_do/规格漂移/DbC 前后置条件/PDCA 之 Check/outline-first/脚手架泄漏；识别法＝同构映射；消费载体＝say_do_alignment.py",
+   "version": "v1",
+   "consumer": {"script": "say_do_alignment.py", "check": "--check"}
+  },
+  {
+   "id": "borrow-bone-paradigm-v1",
+   "desc": "借骨不借结论（元骨架范式层）：直接给结论＝无骨架＝漂移风险；给骨架＝对账环可消费；世界知识以骨架形态而非结论形态注入对账环；消费载体＝absorption_audit/deep_absorption 吸收流水线",
+   "version": "v1",
+   "consumer": {"script": "absorption_audit.py", "check": "--check"}
+  },
+  {
+   "id": "round-alignment-v1",
+   "desc": "轮次对账（元机制·R445）：工作轮（提交标签）×台账登记轮（alloc_round）对账三角实例——期望声明＝工作轮 git 客观读取，实际比较＝台账轮 ledger_paths 真值，偏差＝缺口>0 报登记滞后 WARN。R448 判据消解（类别错误纠正）：工作轮与台账轮是两种独立的计数器、台账登记是工作的真子集（非每轮都产登记级认知），缺口是欠账上界（覆盖缺口）而非欠账本身；真欠账＝已产未登记认知，需逐轮认知信号方能测（现无信号）——判据诚实报滞后、不把滞后数谎称欠账数。只测量不改台账（append-only＋链锚），补登走 ledger_append 正门。reconciliation-triangle-v1 在轮次治理域的实例",
+   "version": "v1",
+   "consumer": {"script": "round_alignment.py", "check": "--check"}
+  },
+  {
+   "id": "contradiction-dissolution-sop-v1",
+   "desc": "矛盾消融五步法（元机制·R449·reconciliation-triangle-v1 上一层级）：消解对账类别错误的可复用过程——①第一性诊断（类别识别：直接量/代理量/不可测）②类别错误定位（代理升格为直接量＝根因）③非实例修复（改判据逻辑本身·重框偏差为代理＋诚实界）④判别案锚定（selftest 负例·无判别力＝未修）⑤声明同步＋诚实回流（骨架对账律）。元机制四律：判据不得将代理量升格为直接量·修复须非实例·修复须有判别力·fail-closed。偏差腿纪律四升格族：(a)检测缺口→证据不存在 (b)结构失配→意图指控 (c)测量失败→声明违规 (d)同源双呈现。推广印证：六脚本审计（say_do 有错→修；semantic/budget/growth 净→非过度应用）。三角是结构·五步法是过程。消费载体＝say_do_alignment.py --selftest（判别案实例化·防死骨架）",
+   "version": "v1",
+   "consumer": {"script": "say_do_alignment.py", "check": "--selftest"}
+  },
+  {
+   "id": "growth-topology-sop-v1",
+   "desc": "实践认知生长拓扑 SOP（元机制·R450·两指令统一收束·references/120）：实践→抽象非固定流水线而是生长拓扑——认知作为节点生长（时间·轮次/会话 × 空间·层/族），由六类关系量纲（ORDER/DEPEND/RECONCILE/CONTAIN/EQUIV/FEEDBACK）连接；五套层模型（skill L1-L5／M8 L0-L3／抽象格四级／CG 五层／L0–L16 主脊）皆是同一拓扑的粒度投影，新模型须附投影映射（防第六套竞争真值源＝熵增）；按生长补齐时空拓扑关系（格重建纪律·饥饿触发指缺·不伪造边凑全）；协同生长拓扑＝联邦式多层网络（四类有限接口承诺/检验/异常/前馈·三段式只读并行→写隔离→门禁复验·交骨架不交结论·可靠性靠控制机制非互盯）；第一性非实例修复＝单一真值源＋投影映射＋补齐机制＋协同维度。消费载体＝abstraction_lattice --check（拓扑体检·陈旧/量纲缺口/孤岛）＋skeleton_reconciliation（协同维度对账）",
+   "version": "v1",
+   "consumer": {"script": "abstraction_lattice.py", "check": "--check"}
+  },
+  {
+   "id": "meta-internalization-flow-v1",
+   "desc": "实践-认知深度内化闭环元机制（R465·meta-internalization-flow-v1）：实践→获得认知→根据优先级深度内化（1-2-3）→回流产生层。五段渐进：①挖掘产认知（spiral_run.cognition_mining 调 active_cognition_loop.scan 挖四源候选：消融/机械动作/矛盾/crosscut）②优先级定级（_prioritize_mining：support×层级·key＝role=key 或 level=META_MECHANISM）③深度内化1-2-3（absorption_depth：stage1记下→stage2复用→stage3内化·stuck卡住预警）④回流产生层（reflow_guard：reflowed/weak/missing·认知须落判据/机制/SOP才算闭环）⑤螺旋观测（spiral_run.cognition_internalization 每轮消费③④·使两腿真被机制消费脱死骨架）。消费载体＝spiral_run.py --selftest S24-S28（挖掘优先级/空挖掘无误报/observe只读不回流/内化两腿齐/回流分档和＝总数）＋实跑。",
+   "version": "v1",
+   "consumer": {"script": "spiral_run.py", "check": "--selftest"}
+  },
+  {
+   "id": "multi-paradigm-absorption-depth-v1",
+   "desc": "多范式吸收深度·元框架（范式层·multi-paradigm-absorption-depth-v1）：认知体系＝实用主义奠基的二阶控制论；多范式＝神经伸张×骨骼肌肉强化。神经伸张：一认知经多范式透镜（判据形态/自证/口径/派生/作用域/载体/在场）接入·每透镜＝一复用机会·透镜越多reuse机会越多→吸收越深。骨骼肌肉强化：跨透镜不变者＝承重核·被多范式反复检验不塌＝牢·反常不塌→L3判据/L4元门禁承重。活体判据：骨骼无神经＝雕像（landed_not_reused·落了没人用）/神经无骨骼＝blob（formal_landing·用了没固化）/两者兼具＝活体。深度分级：单范式引用L0-1浅·多范式载体/判据L2-3深·多范式元门禁+回流+复用L4-5闭环。核心命题：提吸收的不是落更多，是让已落的被用起来（神经点火＝复用）——真吸收率低的根因＝系统偏雕像。消费载体＝absorption_audit.py（真吸收率＝absorbed/total·absorbed=reflowed∧(reuse≥2∨gv_practice)·operationalize 本范式核心命题『吸收＝被消费程度』·防死骨架）。",
+   "version": "v1",
+   "consumer": {"script": "absorption_audit.py", "check": "--check"}
+  }
+ ],
+ "carriers": [
+  {
+   "carrier": "references",
+   "object_source": "references/*.md",
+   "owner": "assistant",
+   "review_interval": 5,
+   "use_signals": [
+    "archive/.ref-access.jsonl"
+   ],
+   "retire_policy": "auto-recoverable: archive/.retired",
+   "backup_policy": "archive/.rollback",
+   "gate_row": "RL/REF-USE",
+   "night_watchman": true,
+   "status": "golden-path",
+   "adoption": 5
+  },
+  {
+   "carrier": "criteria",
+   "object_source": "archive/.criteria-index.json",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [
+    "gate calls / referenced_by"
+   ],
+   "retire_policy": "review verdict retire/supersede (event only)",
+   "backup_policy": "event log",
+   "gate_row": "CL",
+   "night_watchman": true,
+   "status": "registered",
+   "adoption": 2
+  },
+  {
+   "carrier": "docket",
+   "object_source": "archive/.judgment-docket.json",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [
+    "caseload / decision"
+   ],
+   "retire_policy": "closed/review verdict",
+   "backup_policy": "event log",
+   "gate_row": "CL",
+   "night_watchman": true,
+   "status": "registered",
+   "adoption": 2
+  },
+  {
+   "carrier": "mechanism",
+   "object_source": "archive/.mechanism-map.json",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [],
+   "retire_policy": "not migrated",
+   "backup_policy": "not migrated",
+   "gate_row": "CL",
+   "night_watchman": false,
+   "status": "registered",
+   "adoption": 3
+  },
+  {
+   "carrier": "growth",
+   "object_source": "archive/governance/growth-ledger.md",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [
+    "borrowed_from"
+   ],
+   "retire_policy": "not migrated",
+   "backup_policy": "append-only ledger",
+   "gate_row": "CL",
+   "night_watchman": false,
+   "status": "registered",
+   "adoption": 3
+  },
+  {
+   "carrier": "pil",
+   "object_source": "archive/governance/practice-loop.jsonl",
+   "owner": "assistant",
+   "review_interval": 3,
+   "use_signals": [
+    "practice reuse_refs"
+   ],
+   "retire_policy": "task closed/accepted",
+   "backup_policy": "append-only ledger",
+   "gate_row": "PL",
+   "night_watchman": true,
+   "status": "task-loop",
+   "adoption": 2
+  }
+ ]
+}

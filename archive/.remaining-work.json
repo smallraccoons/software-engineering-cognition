@@ -14,7 +14,7 @@
   {
    "source": "self_health",
    "id": "SH-coverage",
-   "text": "自身健康[coverage]：矩阵空位候选 83（格缺 36/量子缺 47）= 覆盖缺口",
+   "text": "自身健康[coverage]：矩阵空位候选 82（格缺 35/量子缺 47）= 覆盖缺口",
    "status": "open",
    "priority": "p2",
    "owner": "assistant",
@@ -23,7 +23,7 @@
   {
    "source": "self_health",
    "id": "SH-traceability",
-   "text": "自身健康[traceability]：born_from 覆盖 125/154",
+   "text": "自身健康[traceability]：born_from 覆盖 125/165",
    "status": "open",
    "priority": "p2",
    "owner": "assistant",
@@ -46,5 +46,5 @@
   "self_health": 4,
   "practice": 0
  },
- "src_hash": "b94aabf7c31c342a"
+ "src_hash": "4caaa4ddb9bc8267"
 }

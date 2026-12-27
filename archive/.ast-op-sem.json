@@ -2,9 +2,9 @@
  "schema": 1,
  "role": "derived",
  "why": "AST 算子语义签名对账：实现体是否承载声称关系（可复算，不猜分类）",
- "n": 154,
- "n_found": 154,
- "n_anomaly": 23,
+ "n": 165,
+ "n_found": 165,
+ "n_anomaly": 29,
  "anomaly": [
   {
    "name": "check_semantic_drift",
@@ -5054,12 +5054,318 @@
    },
    "rel_sig": 1,
    "ok": true
+  },
+  {
+   "name": "check_skeleton_reconciliation",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_round_alignment",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 0,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:append": 3,
+    "call:str": 5,
+    "call:resolve": 2,
+    "call:Path": 2
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "check_carrier_kernel",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 3,
+    "CONSERVE": 2,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:extend": 3,
+    "call:next": 1,
+    "call:append": 4,
+    "call:insert": 1,
+    "call:check": 1,
+    "call:selftest": 1,
+    "call:remove": 1,
+    "call:str": 6,
+    "call:get": 2,
+    "call:resolve": 2,
+    "call:isinstance": 1,
+    "call:len": 1,
+    "call:Path": 2,
+    "eq": 1,
+    "len": 1
+   },
+   "rel_sig": 3,
+   "ok": true
+  },
+  {
+   "name": "carrier_kernel.py#check_carrier",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "carrier_kernel.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:str": 2,
+    "call:get": 6,
+    "call:_resolve_object_source": 1,
+    "call:append": 6,
+    "call:isinstance": 5,
+    "call:join": 2,
+    "ord_cmp": 2,
+    "none": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "skeleton_reconciliation.py#check_frame_anchor",
+   "rel": "REFER",
+   "found": true,
+   "file": "skeleton_reconciliation.py",
+   "sig": {
+    "CONTAIN": 5,
+    "ALIGN": 7,
+    "CONSERVE": 4,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_load_state": 1,
+    "call:get": 3,
+    "call:append": 7,
+    "call:_skeleton_node_exists": 1,
+    "call:len": 1,
+    "for": 1,
+    "eq": 3,
+    "len": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "skeleton_reconciliation.py#check_pattern_consume",
+   "rel": "CONTAIN",
+   "found": true,
+   "file": "skeleton_reconciliation.py",
+   "sig": {
+    "CONTAIN": 4,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_load_manifest": 1,
+    "call:get": 4,
+    "call:append": 6,
+    "call:_script_resolves": 1,
+    "call:isinstance": 1,
+    "call:len": 3,
+    "call:join": 1,
+    "for": 1,
+    "none": 1,
+    "len": 3
+   },
+   "rel_sig": 4,
+   "ok": true
+  },
+  {
+   "name": "disposition_chain.py#check_dispositions",
+   "rel": "ALIGN",
+   "found": true,
+   "file": "disposition_chain.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 2,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:_load_ledger": 1,
+    "call:get": 6,
+    "call:_real_disposition": 1,
+    "call:_segments_over": 1,
+    "call:isinstance": 2,
+    "call:append": 1,
+    "for": 2,
+    "none": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "ledger_append.py#check_anchor_format",
+   "rel": "REFER",
+   "found": true,
+   "file": "ledger_append.py",
+   "sig": {
+    "CONTAIN": 1,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 0,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:splitlines": 1,
+    "call:match": 1,
+    "call:append": 1,
+    "call:strip": 1,
+    "for": 1
+   },
+   "rel_sig": 0,
+   "ok": false
+  },
+  {
+   "name": "skeleton_reconciliation.py#check_layer_model_anchor",
+   "rel": "REFER",
+   "found": true,
+   "file": "skeleton_reconciliation.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:join": 3,
+    "call:next": 2,
+    "call:append": 9,
+    "call:listdir": 1,
+    "call:read_text": 2,
+    "call:startswith": 2,
+    "call:endswith": 2,
+    "call:Path": 2,
+    "call:len": 1,
+    "call:str": 3,
+    "none": 1,
+    "len": 1
+   },
+   "rel_sig": 1,
+   "ok": true
+  },
+  {
+   "name": "skeleton_reconciliation.py#check_sop_anchor",
+   "rel": "REFER",
+   "found": true,
+   "file": "skeleton_reconciliation.py",
+   "sig": {
+    "CONTAIN": 2,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 1,
+    "REFER": 2,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:join": 3,
+    "call:next": 1,
+    "call:append": 10,
+    "call:listdir": 1,
+    "call:exists": 1,
+    "call:bool": 1,
+    "call:read_text": 2,
+    "call:search": 1,
+    "call:startswith": 1,
+    "call:endswith": 1,
+    "call:Path": 2,
+    "call:len": 1,
+    "call:str": 3,
+    "for": 1,
+    "none": 1,
+    "len": 1
+   },
+   "rel_sig": 2,
+   "ok": true
+  },
+  {
+   "name": "check_loop_disposition",
+   "rel": "COVER",
+   "found": true,
+   "file": "cognition_gate.py",
+   "sig": {
+    "CONTAIN": 3,
+    "ALIGN": 0,
+    "CONSERVE": 0,
+    "COVER": 0,
+    "REFER": 1,
+    "JUDGE": 1
+   },
+   "raw": {
+    "call:get": 4,
+    "call:len": 3,
+    "call:_mod": 1,
+    "call:evaluate": 1,
+    "call:untested_disposition": 1,
+    "call:Path": 1,
+    "call:join": 1,
+    "len": 3
+   },
+   "rel_sig": 0,
+   "ok": false
   }
  ],
  "stats": {
-  "found": 154,
-  "anomaly": 23,
-  "total": 154
+  "found": 165,
+  "anomaly": 29,
+  "total": 165
  },
- "src_hash": "7af976044a97c592"
+ "src_hash": "bdba0dd358544a88"
 }

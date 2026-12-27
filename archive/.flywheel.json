@@ -42,199 +42,30 @@
   ]
  },
  "window": [
-  392,
-  393,
-  394,
-  395,
-  396,
-  397,
-  398,
-  399,
-  400,
-  401,
-  402,
-  405,
-  406,
-  407,
-  408,
-  418,
-  419,
-  420,
-  424,
-  425
+  457,
+  458,
+  459,
+  460,
+  461,
+  462,
+  463,
+  464,
+  467,
+  468,
+  469,
+  470,
+  471,
+  472,
+  474,
+  476,
+  477,
+  478,
+  479,
+  480
  ],
  "phases": [
   {
-   "round": 392,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 393,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 394,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [
-    "check_growth_ledger"
-   ],
-   "deposit_evidence": [
-    "check_growth_ledger"
-   ],
-   "n_stages": 4,
-   "complete": false
-  },
-  {
-   "round": 395,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 396,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 397,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 398,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 399,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 400,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 401,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 402,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 405,
+   "round": 457,
    "stages": {
     "produce": false,
     "deposit": false,
@@ -249,61 +80,7 @@
    "complete": false
   },
   {
-   "round": 406,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 407,
-   "stages": {
-    "produce": true,
-    "deposit": false,
-    "consume": false,
-    "reflow": true,
-    "reenter": false
-   },
-   "born": 0,
-   "touched": [],
-   "deposit_evidence": [],
-   "n_stages": 2,
-   "complete": false
-  },
-  {
-   "round": 408,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": true,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_cognitive_preflight",
-    "check_growth_verification"
-   ],
-   "deposit_evidence": [
-    "check_cognitive_preflight",
-    "check_growth_verification"
-   ],
-   "reenter_in": [
-    419
-   ],
-   "n_stages": 5,
-   "complete": true
-  },
-  {
-   "round": 418,
+   "round": 458,
    "stages": {
     "produce": true,
     "deposit": false,
@@ -318,31 +95,7 @@
    "complete": false
   },
   {
-   "round": 419,
-   "stages": {
-    "produce": true,
-    "deposit": true,
-    "consume": true,
-    "reflow": false,
-    "reenter": true
-   },
-   "born": 0,
-   "touched": [
-    "check_cognitive_bootstrap",
-    "check_growth_verification"
-   ],
-   "deposit_evidence": [
-    "check_cognitive_bootstrap",
-    "check_growth_verification"
-   ],
-   "reenter_in": [
-    424
-   ],
-   "n_stages": 4,
-   "complete": false
-  },
-  {
-   "round": 420,
+   "round": 459,
    "stages": {
     "produce": true,
     "deposit": false,
@@ -357,7 +110,7 @@
    "complete": false
   },
   {
-   "round": 424,
+   "round": 460,
    "stages": {
     "produce": true,
     "deposit": true,
@@ -367,24 +120,16 @@
    },
    "born": 0,
    "touched": [
-    "check_cognitive_bootstrap",
-    "check_mech_attribution",
-    "check_round_closure",
-    "check_say_do_alignment",
-    "check_scope_split"
+    "check_self_awareness"
    ],
    "deposit_evidence": [
-    "check_cognitive_bootstrap",
-    "check_mech_attribution",
-    "check_round_closure",
-    "check_say_do_alignment",
-    "check_scope_split"
+    "check_self_awareness"
    ],
    "n_stages": 3,
    "complete": false
   },
   {
-   "round": 425,
+   "round": 461,
    "stages": {
     "produce": true,
     "deposit": false,
@@ -397,117 +142,333 @@
    "deposit_evidence": [],
    "n_stages": 1,
    "complete": false
+  },
+  {
+   "round": 462,
+   "stages": {
+    "produce": true,
+    "deposit": true,
+    "consume": true,
+    "reflow": false,
+    "reenter": true
+   },
+   "born": 0,
+   "touched": [
+    "check_cognition_topology",
+    "meta_gap.py#check_meta_gap",
+    "redemption_integrity.py#check_redemption",
+    "semantic_alignment.py#check_coordinate_authority"
+   ],
+   "deposit_evidence": [
+    "check_cognition_topology",
+    "meta_gap.py#check_meta_gap",
+    "redemption_integrity.py#check_redemption",
+    "semantic_alignment.py#check_coordinate_authority"
+   ],
+   "reenter_in": [
+    463
+   ],
+   "n_stages": 4,
+   "complete": false
+  },
+  {
+   "round": 463,
+   "stages": {
+    "produce": true,
+    "deposit": true,
+    "consume": true,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [
+    "check_cognition_topology"
+   ],
+   "deposit_evidence": [
+    "check_cognition_topology"
+   ],
+   "n_stages": 3,
+   "complete": false
+  },
+  {
+   "round": 464,
+   "stages": {
+    "produce": true,
+    "deposit": true,
+    "consume": true,
+    "reflow": false,
+    "reenter": true
+   },
+   "born": 0,
+   "touched": [
+    "check_abstraction_lattice",
+    "check_carrier_kernel",
+    "check_cognitive_bootstrap",
+    "check_growth_verification",
+    "check_scope_split",
+    "check_self_outputs",
+    "skeleton_reconciliation.py#check_layer_model_anchor"
+   ],
+   "deposit_evidence": [
+    "check_abstraction_lattice",
+    "check_carrier_kernel",
+    "check_cognitive_bootstrap",
+    "check_growth_verification",
+    "check_scope_split",
+    "check_self_outputs",
+    "skeleton_reconciliation.py#check_layer_model_anchor"
+   ],
+   "reenter_in": [
+    474,
+    477
+   ],
+   "n_stages": 4,
+   "complete": false
+  },
+  {
+   "round": 467,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 1,
+   "complete": false
+  },
+  {
+   "round": 468,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 1,
+   "complete": false
+  },
+  {
+   "round": 469,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 1,
+   "complete": false
+  },
+  {
+   "round": 470,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 1,
+   "complete": false
+  },
+  {
+   "round": 471,
+   "stages": {
+    "produce": true,
+    "deposit": true,
+    "consume": true,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [
+    "check_active_cognition_loop",
+    "check_family_cap",
+    "check_say_do_alignment"
+   ],
+   "deposit_evidence": [
+    "check_active_cognition_loop",
+    "check_family_cap",
+    "check_say_do_alignment"
+   ],
+   "n_stages": 3,
+   "complete": false
+  },
+  {
+   "round": 472,
+   "stages": {
+    "produce": true,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 1,
+   "complete": false
+  },
+  {
+   "round": 474,
+   "stages": {
+    "produce": true,
+    "deposit": true,
+    "consume": true,
+    "reflow": false,
+    "reenter": true
+   },
+   "born": 0,
+   "touched": [
+    "check_flywheel",
+    "check_growth_verification",
+    "ledger_append.py#check_anchor_format"
+   ],
+   "deposit_evidence": [
+    "check_flywheel",
+    "check_growth_verification",
+    "ledger_append.py#check_anchor_format"
+   ],
+   "reenter_in": [
+    480
+   ],
+   "n_stages": 4,
+   "complete": false
+  },
+  {
+   "round": 476,
+   "stages": {
+    "produce": false,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 0,
+   "complete": false
+  },
+  {
+   "round": 477,
+   "stages": {
+    "produce": false,
+    "deposit": true,
+    "consume": true,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [
+    "check_carrier_kernel"
+   ],
+   "deposit_evidence": [
+    "check_carrier_kernel"
+   ],
+   "n_stages": 2,
+   "complete": false
+  },
+  {
+   "round": 478,
+   "stages": {
+    "produce": false,
+    "deposit": true,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [
+    "skeleton_reconciliation.py#check_frame_anchor"
+   ],
+   "deposit_evidence": [
+    "skeleton_reconciliation.py#check_frame_anchor"
+   ],
+   "n_stages": 1,
+   "complete": false
+  },
+  {
+   "round": 479,
+   "stages": {
+    "produce": false,
+    "deposit": false,
+    "consume": false,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [],
+   "deposit_evidence": [],
+   "n_stages": 0,
+   "complete": false
+  },
+  {
+   "round": 480,
+   "stages": {
+    "produce": true,
+    "deposit": true,
+    "consume": true,
+    "reflow": false,
+    "reenter": false
+   },
+   "born": 0,
+   "touched": [
+    "check_flywheel",
+    "check_journey_review",
+    "check_round_alignment",
+    "check_scope",
+    "cogledger.py#check_scope"
+   ],
+   "deposit_evidence": [
+    "check_flywheel",
+    "check_journey_review",
+    "check_round_alignment",
+    "check_scope",
+    "cogledger.py#check_scope"
+   ],
+   "pending": "reenter",
+   "n_stages": 3,
+   "complete": false
   }
  ],
  "n_rounds": 20,
- "n_complete": 1,
- "turn_rate": 0.25,
+ "n_complete": 0,
+ "turn_rate": 0.0,
  "turn_rate_basis": "criteria_active_rounds",
- "n_active_rounds": 4,
- "reuse_gain": 0.825,
+ "n_active_rounds": 9,
+ "reuse_gain": 0.794,
  "reuse_basis": "existing_criteria_fallback(no new born in window)",
- "net_force": 0.825,
+ "net_force": 0.794,
  "n_born_win": 0,
- "n_reuse": 127,
- "n_criteria": 154,
- "n_gate_called": 127,
+ "n_reuse": 131,
+ "n_criteria": 165,
+ "n_gate_called": 131,
  "institution": {
   "n_mech_families": 20,
-  "n_mechanism_members": 121,
-  "n_criteria_covered": 121,
-  "mech_cover_rate": 0.786,
-  "n_rulings": 24,
-  "n_rulings_active": 24
+  "n_mechanism_members": 122,
+  "n_criteria_covered": 122,
+  "mech_cover_rate": 0.739,
+  "n_rulings": 30,
+  "n_rulings_active": 30
  },
  "slip": [
   {
-   "round": 392,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 393,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 394,
-   "missing": [
-    "reenter"
-   ]
-  },
-  {
-   "round": 395,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 396,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 397,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 398,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 399,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 400,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 401,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 402,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 405,
+   "round": 457,
    "missing": [
     "produce",
     "deposit",
@@ -517,23 +478,7 @@
    ]
   },
   {
-   "round": 406,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 407,
-   "missing": [
-    "deposit",
-    "consume",
-    "reenter"
-   ]
-  },
-  {
-   "round": 418,
+   "round": 458,
    "missing": [
     "deposit",
     "consume",
@@ -542,13 +487,51 @@
    ]
   },
   {
-   "round": 419,
+   "round": 459,
+   "missing": [
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 460,
+   "missing": [
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 461,
+   "missing": [
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 462,
    "missing": [
     "reflow"
    ]
   },
   {
-   "round": 420,
+   "round": 463,
+   "missing": [
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 464,
+   "missing": [
+    "reflow"
+   ]
+  },
+  {
+   "round": 467,
    "missing": [
     "deposit",
     "consume",
@@ -557,15 +540,85 @@
    ]
   },
   {
-   "round": 424,
+   "round": 468,
+   "missing": [
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 469,
+   "missing": [
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 470,
+   "missing": [
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 471,
    "missing": [
     "reflow",
     "reenter"
    ]
   },
   {
-   "round": 425,
+   "round": 472,
    "missing": [
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 474,
+   "missing": [
+    "reflow"
+   ]
+  },
+  {
+   "round": 476,
+   "missing": [
+    "produce",
+    "deposit",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 477,
+   "missing": [
+    "produce",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 478,
+   "missing": [
+    "produce",
+    "consume",
+    "reflow",
+    "reenter"
+   ]
+  },
+  {
+   "round": 479,
+   "missing": [
+    "produce",
     "deposit",
     "consume",
     "reflow",
@@ -574,12 +627,14 @@
   }
  ],
  "n_slip": 19,
- "pending": [],
- "n_pending": 0,
+ "pending": [
+  480
+ ],
+ "n_pending": 1,
  "ok": {
   "turn_rate": false,
   "reuse_gain": true
  },
- "src_hash": "57243d789c8357fb",
- "at": "2026-12-23 15:35:05"
+ "src_hash": "e71dcb003c4a8196",
+ "at": "2026-12-27 12:19:30"
 }

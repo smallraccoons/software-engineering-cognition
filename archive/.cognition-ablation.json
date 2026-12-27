@@ -2,63 +2,63 @@
  "schema": 1,
  "role": "derived",
  "why": "认知消融：逐维度开关量承重（可复算，非训练）",
- "n_criteria": 154,
+ "n_criteria": 165,
  "dimensions": {
   "criteria": {
    "kind": "count",
-   "n": 154,
+   "n": 165,
    "note": "判据总数（消融基底）"
   },
   "relation": {
    "drop": {
     "JUDGE": 73,
-    "CONTAIN": 26,
-    "ALIGN": 18,
-    "REFER": 17,
-    "COVER": 14,
+    "CONTAIN": 30,
+    "REFER": 21,
+    "ALIGN": 20,
+    "COVER": 15,
     "CONSERVE": 6
    },
    "share": {
-    "CONTAIN": 0.169,
-    "ALIGN": 0.117,
+    "CONTAIN": 0.182,
+    "ALIGN": 0.121,
     "COVER": 0.091,
-    "REFER": 0.11,
-    "JUDGE": 0.474,
-    "CONSERVE": 0.039
+    "REFER": 0.127,
+    "JUDGE": 0.442,
+    "CONSERVE": 0.036
    }
   },
   "object": {
    "drop": {
-    "CRITERION": 118,
-    "LEDGER": 16,
+    "CRITERION": 123,
+    "LEDGER": 20,
+    "ARTIFACT": 8,
     "OBJ": 6,
-    "ARTIFACT": 6,
     "CAPACITY": 5,
     "FACT": 2,
     "ALLOC": 1
    },
    "share": {
-    "CRITERION": 0.766,
-    "LEDGER": 0.104,
-    "OBJ": 0.039,
-    "CAPACITY": 0.032,
+    "CRITERION": 0.745,
+    "LEDGER": 0.121,
+    "OBJ": 0.036,
+    "CAPACITY": 0.03,
     "ALLOC": 0.006,
-    "FACT": 0.013,
-    "ARTIFACT": 0.039
+    "FACT": 0.012,
+    "ARTIFACT": 0.048
    }
   },
   "quantum": {
    "drop": {
-    "structure": 77,
-    "coverage": 52,
+    "structure": 87,
+    "coverage": 53,
     "consume": 16,
     "conserve": 9
    },
    "share": {
-    "structure": 0.5,
-    "coverage": 0.338,
-    "consume": 0.104,
-    "conserve": 0.058
+    "structure": 0.527,
+    "coverage": 0.321,
+    "consume": 0.097,
+    "conserve": 0.055
    }
   },
   "family": {
@@ -70,7 +70,7 @@
     "MM-06": 6,
     "MM-07": 4,
     "MM-08": 12,
-    "MM-09": 12,
+    "MM-09": 13,
     "MM-10": 10,
     "MM-11": 7,
     "MM-12": 7,
@@ -97,7 +97,7 @@
    "n_relations": 7
   },
   "provenance": {
-   "n_no_born": 29,
+   "n_no_born": 40,
    "sample": [
     "check_metacognitions",
     "check_status_axis",
@@ -105,7 +105,7 @@
     "check_general_layer",
     "check_growth_ledger"
    ],
-   "coverage": 0.812
+   "coverage": 0.758
   }
  },
  "idle": [
@@ -133,36 +133,36 @@
   ],
   [
    "CONTAIN",
-   26
-  ],
-  [
-   "ALIGN",
-   18
+   30
   ],
   [
    "REFER",
-   17
+   21
+  ],
+  [
+   "ALIGN",
+   20
   ],
   [
    "COVER",
-   14
+   15
   ]
  ],
  "top_object": [
   [
    "CRITERION",
-   118
+   123
   ],
   [
    "LEDGER",
-   16
-  ],
-  [
-   "OBJ",
-   6
+   20
   ],
   [
    "ARTIFACT",
+   8
+  ],
+  [
+   "OBJ",
    6
   ],
   [
@@ -170,5 +170,5 @@
    5
   ]
  ],
- "src_hash": "7af976044a97c592"
+ "src_hash": "bdba0dd358544a88"
 }

@@ -1,0 +1,521 @@
+{
+  "schema": "loop-untested-disposition-v1",
+  "at": "R485",
+  "why": "「假设→应用」反馈通道处置位首航：陈旧有假设未应用认知按 legacy/active 真分流",
+  "stale_threshold": 450,
+  "authority": "loop_closure.untested_disposition（R475）＋hungry_disposition 三态纪律",
+  "summary": {
+    "waive": 12,
+    "apply": 109
+  },
+  "dispositions": {
+    "N-223": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R485",
+      "reason": "legacy R237<321 历史轮，本不期望合拢，挂账待审"
+    },
+    "N-224": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R485",
+      "reason": "legacy R238<321 历史轮，本不期望合拢，挂账待审"
+    },
+    "M-169": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R485",
+      "reason": "legacy R262<321 历史轮，本不期望合拢，挂账待审"
+    },
+    "N-251": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R485",
+      "reason": "legacy R266<321 历史轮，本不期望合拢，挂账待审"
+    },
+    "M-172": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R485",
+      "reason": "legacy R267<321 历史轮，本不期望合拢，挂账待审"
+    },
+    "N-301": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R485",
+      "reason": "legacy R315<321 历史轮，本不期望合拢，挂账待审"
+    },
+    "N-308": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-226": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-310": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-227": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-311": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-228": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-312": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-229": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-313": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-230": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-314": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-231": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-315": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-232": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-316": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-233": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-317": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-234": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-318": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-235": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-319": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-236": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-320": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-237": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-321": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-238": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-322": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-239": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-323": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-240": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-324": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-241": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-326": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-243": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-327": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-244": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-328": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-245": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-329": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-246": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-333": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-249": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-250": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-251": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-334": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-252": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-335": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-336": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-253": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-337": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-254": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-338": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-255": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-256": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-339": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-257": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-340": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-258": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-341": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-259": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-342": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-260": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-343": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-261": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-344": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-262": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-345": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-263": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-346": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-264": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-347": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-265": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-348": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-266": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-349": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-267": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-350": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-268": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-351": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-269": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-352": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-270": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-353": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-271": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-354": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-272": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-273": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-274": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-275": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-355": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-276": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-277": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-356": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-357": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-358": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-359": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-360": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-361": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-362": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-363": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-364": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-278": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-279": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-365": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-280": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-281": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-367": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-282": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "M-283": {
+      "disposition": "apply",
+      "reason": "active 真欠账，可证伪假设未应用，进强制应用/验证队列"
+    },
+    "N-371": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R485",
+      "reason": "legacy R71<321 历史轮，本不期望合拢，挂账待审"
+    },
+    "N-372": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R485",
+      "reason": "legacy R73<321 历史轮，本不期望合拢，挂账待审"
+    },
+    "N-183": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R500",
+      "reason": "R197<321 历史轮：第一性收敛四步排除法过程记录；本位识别之「宿主能力边界声明」缺口其后已制度化（essence-contract E1–E5），假设于登记轮已闭合，本不期望合拢，挂账待审"
+    },
+    "M-106": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R500",
+      "reason": "R199<321 历史轮：对账器三态量纲（STALE/drifted/rc=0 正交）已在真机证伪/证实，假设登记轮闭合，本不期望合拢，挂账待审"
+    },
+    "N-200": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R500",
+      "reason": "R213<321 历史轮：「识别层看不见」与「真实欠账」两量分开，初判经严格读写核对证伪、方法论已内化，挂账待审"
+    },
+    "N-213": {
+      "disposition": "waive",
+      "owner": "lead",
+      "due": "R500",
+      "reason": "R227<321 历史轮：独立审视三问证伪主代理自证，判据「审查结论须独立磁盘证据」已制度化进门禁，挂账待审"
+    }
+  }
+}

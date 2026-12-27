@@ -213,7 +213,7 @@
   {
    "id": "MM-09",
    "family": "全集对账",
-   "n": 12,
+   "n": 13,
    "cells": [
     [
      "LEDGER",
@@ -244,7 +244,7 @@
       "COVER"
      ],
      "suggest_family": "射程声明",
-     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
+     "why": "cell 与族 cell ['LEDGER', 'COVER'] 不一致且占比<30%"
     },
     {
      "member": "index_audit.py#check_cross_project_reflow",
@@ -253,7 +253,7 @@
       "REFER"
      ],
      "suggest_family": "消费守卫",
-     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
+     "why": "cell 与族 cell ['LEDGER', 'COVER'] 不一致且占比<30%"
     },
     {
      "member": "target_audit.py#check_target_contract",
@@ -262,7 +262,7 @@
       "ALIGN"
      ],
      "suggest_family": "全集对账",
-     "why": "cell 与族 cell ['CRITERION', 'JUDGE'] 不一致且占比<30%"
+     "why": "cell 与族 cell ['LEDGER', 'COVER'] 不一致且占比<30%"
     }
    ],
    "split_suggested": true
@@ -647,7 +647,7 @@
   {
    "id": "MM-09",
    "family": "全集对账",
-   "n": 12,
+   "n": 13,
    "minority": 3,
    "split_suggested": true
   },
@@ -687,5 +687,5 @@
    "split_suggested": false
   }
  ],
- "src_hash": "88c4db5a73863fd7"
+ "src_hash": "72d7904e43d2bfbf"
 }

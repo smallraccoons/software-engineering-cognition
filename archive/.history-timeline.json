@@ -3513,14 +3513,42 @@
    "kind": "session",
    "title": "认知螺旋闭环·宿主可选语义补审",
    "ref": "wb:1797987723130"
+  },
+  {
+   "date": "2026-12-24",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "认知螺旋闭环·宿主可选语义补审",
+   "ref": "wb:1798074709665"
+  },
+  {
+   "date": "2026-12-24",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "认知螺旋闭环·宿主可选语义补审",
+   "ref": "wb:1798077547055"
+  },
+  {
+   "date": "2026-12-25",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "认知螺旋闭环·宿主可选语义补审",
+   "ref": "wb:1798161148300"
+  },
+  {
+   "date": "2026-12-26",
+   "source": "engine:workbuddy",
+   "kind": "session",
+   "title": "核查tailscale ip可达性",
+   "ref": "wb:1798295769878"
   }
  ],
- "n_events": 500,
+ "n_events": 504,
  "n_undated": 7,
  "by_source": {
   "game:floating_mirror": 271,
   "plugin:software-engineering-cognition": 87,
-  "engine:workbuddy": 100,
+  "engine:workbuddy": 104,
   "engine:opencode": 42,
   "engine:deepseek-harness": 7
  },
@@ -3533,10 +3561,10 @@
   "2026-09": 18,
   "2026-10": 15,
   "2026-11": 96,
-  "2026-12": 61
+  "2026-12": 65
  },
  "first": "2026-03-10",
- "last": "2026-12-23",
+ "last": "2026-12-26",
  "undated": [
   {
    "date": null,
@@ -3577,7 +3605,7 @@
    "date": null,
    "source": "engine:deepseek-harness",
    "kind": "workspace",
-   "title": "--D-pythonWorkSpace-software-engineering-cognition（40 会话，无元数据）",
+   "title": "--D-pythonWorkSpace-software-engineering-cognition（138 会话，无元数据）",
    "ref": "dsh:--D-pythonWorkSpace-software-engineering"
   },
   {
@@ -3588,6 +3616,6 @@
    "ref": "dsh:--D-~7EB5~6A2A~5929~4E0B-A0C964-~534E~4E"
   }
  ],
- "src_hash": "25e881f0395f8efe6ad0ffce2899a98a",
- "at": "2026-12-23 15:35:04"
+ "src_hash": "25e881f0395f8efe9202a1ff38f6538a",
+ "at": "2026-12-27 12:19:33"
 }

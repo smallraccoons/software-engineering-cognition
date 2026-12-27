@@ -1,0 +1,2294 @@
+{
+  "ok": false,
+  "exit_code": 1,
+  "root": "D:\\pythonWorkSpace\\software-engineering-cognition",
+  "environment_errors": [],
+  "errors": [
+    "DS 知识态已过期（源前进、派生未跟）：→ 执行 python dsh_skill_adapter.py 重新安装",
+    "SS 作用域错配：scripts/growth_operators.py:307 用 root 拼引擎资产 'scripts'——引擎资产不在目标项目里，发布后在陌生项目必崩（实测 UnboundLocalError: skill）。须改 ENG / paths.eng('scripts')",
+    "PORT P1 隔离副本门禁未通过：SS 作用域错配：scripts/growth_operators.py:307 用 root 拼引擎资产 'scripts'——引擎资产不在目标项目里，发布后在陌生项目必崩（实测 UnboundLocalError: skill）。须改 ENG / paths.eng('scripts')",
+    "PORT P1 隔离副本门禁未通过：references 总量 557933 > 硬线 500000（AI 可读性与检索精度已失效，fail-closed）",
+    "PORT P1 隔离副本门禁未通过：认知台账：1 条落位不可解析（H-0173 落位不可解析：文档中无该小节）",
+    "PORT P1 隔离副本门禁未通过：兑现完整性·裁定[H-0012] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "PORT P1 隔离副本门禁未通过：兑现完整性·裁定[H-0037] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "PORT 隔离副本另有 105 项缺口",
+    "PKA K1 初始化后仍有缺口：rc=1 err=3（首条：SS 作用域错配：scripts/growth_operators.py:307 用 root 拼引擎资产 'scripts'——引擎资产不在目标项目里，发布后在陌生项目必崩（实测 UnboundLocalError: skill）。须改 ENG / paths.eng('scripts')）",
+    "references 总量 557933 > 硬线 500000（AI 可读性与检索精度已失效，fail-closed）",
+    "认知台账：1 条落位不可解析（H-0173 落位不可解析：文档中无该小节）",
+    "兑现完整性·裁定[H-0012] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0037] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0044] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0082] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0115] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0123] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0135] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0136] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·币种[H-0165] 币种错配：H-0165承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/26-认知)——欠提级还落位",
+    "兑现完整性·裁定[H-0222] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0235] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0251] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0253] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0254] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0259] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0262] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0266] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0268] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0275] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0280] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0298] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0307] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0313] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0322] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0335] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0342] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0387] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0389] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0390] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0398] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0409] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0426] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0432] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0433] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0435] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0443] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0444] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0470] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0480] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0485] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0487] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0501] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·币种[H-0503] 币种错配：H-0503承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/scripts/splituni)——欠提级还落位",
+    "兑现完整性·币种[H-0504] 币种错配：H-0504承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/scripts/req.py)——欠提级还落位",
+    "兑现完整性·币种[H-0506] 币种错配：H-0506承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/17-大体)——欠提级还落位",
+    "兑现完整性·币种[H-0512] 币种错配：H-0512承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/SKILL.md)——欠提级还落位",
+    "兑现完整性·币种[H-0514] 币种错配：H-0514承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/22-实践)——欠提级还落位",
+    "兑现完整性·裁定[H-0539] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0570] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·币种[H-0575] 币种错配：H-0575承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,doc:software-engineering-cognition/refer)——欠提级还落位",
+    "兑现完整性·币种[H-0583] 币种错配：H-0583承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/scripts/md2docx.)——欠提级还落位",
+    "兑现完整性·裁定[H-0584] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0585] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0586] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·币种[H-0588] 币种错配：H-0588承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/04-do)——欠提级还落位",
+    "兑现完整性·裁定[H-0589] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0591] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0592] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0636] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0700] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0707] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0733] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0741] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0749] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0751] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0757] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0765] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0782] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0784] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0785] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "兑现完整性·裁定[H-0789] 裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）",
+    "寻址律：1 处按字面形式寻址（AD-1 序号当身份 ｜ self:scripts/repair_history.py:406  \"event-%d\" % (idx）",
+    "算子候选清单陈旧：src_hash f345d3c2dcb5 ≠ 现行 bdba0dd35854——改了判据未重扫",
+    "判据合成清单陈旧：src_hash f345d3c2dcb5 ≠ 现行 bdba0dd35854——改了判据未重扫",
+    "认知消融清单陈旧：src_hash f345d3c2dcb5 ≠ 现行 bdba0dd35854",
+    "多轮消融计划陈旧：src_hash bc8dcc802207 ≠ 现行 9c043670930d",
+    "EXEC-dimension_reset 执行层缺有效收据或输出已陈旧",
+    "EXEC-lattice_refresh 执行层缺有效收据或输出已陈旧",
+    "EXEC-metabolism_refresh 执行层缺有效收据或输出已陈旧",
+    "EXEC-absorption_audit_refresh 执行层缺有效收据或输出已陈旧",
+    "EXEC-acl_refresh 执行层缺有效收据或输出已陈旧",
+    "EXEC-carrier_lifecycle_refresh 执行层缺有效收据或输出已陈旧",
+    "EXEC-cognition_graph_refresh 执行层缺有效收据或输出已陈旧",
+    "EXEC-cognitive_bootstrap_refresh 执行层缺有效收据或输出已陈旧",
+    "EXEC-decision_closure_refresh 执行层缺有效收据或输出已陈旧",
+    "EXEC-deep_absorption_refresh 执行层缺有效收据或输出已陈旧",
+    "抽象格清单陈旧：src_hash 不等于现行语料",
+    "复发分析声明陈旧：src_hash 不等于现行裁定载体",
+    "新认知传递清单陈旧：src_hash 不等于现行权威源",
+    "吸收审计清单陈旧：src_hash 不等于现行吸收表/判据/声明文档",
+    "深度吸收推进册陈旧：src_hash 不等于现行输入源（须 --write）",
+    "知行对账清单陈旧：src_hash 不等于现行 gate/index/吸收表",
+    "生长验证视图陈旧：src_hash 不等于现行注册表/吸收审计（须 --write）",
+    "认知拓扑网陈旧：source_hash 514f5aa10c7a ≠ 现行 8e20ef934aa0（须 cognition_topology.py --build）",
+    "注意力遥测：当前轮 R480 未登记 telemetry_round_turns 映射（无法确认本轮成本）",
+    "AST 算子语义清单陈旧：src_hash 不等于现行 criteria-index",
+    "认知关系网清单陈旧：src_hash 不等于现行语料",
+    "元认知提炼清单陈旧：src_hash 不等于现行账本",
+    "多域元认知清单陈旧：src_hash 不等于现行语料",
+    "认知代谢清单陈旧：src_hash 不等于现行索引",
+    "家族分流清单陈旧：src_hash 不等于现行索引",
+    "自身健康视图陈旧：src_hash 不等于现行读数",
+    "剩余工作台账陈旧（源变了：跑 remaining_work.py --write 重算）",
+    "跨载体生命周期视图陈旧：src_hash!=现行",
+    "载体对象未登记生命周期：3 个（如 growth:C-379、growth:N-373、growth:N-374）——跑 carrier_lifecycle.py --register/--baseline",
+    "模式治理视图陈旧：src_hash!=现行",
+    "红形态清单陈旧：清单 src_hash 10a7241978aebc7c ≠ 现行 84a0e56688f5a300——改了判据未重扫，清单成了第二真相"
+  ],
+  "warnings": [
+    "WO 未声明角色 7 源（authoritative/derived/state）：派生态与真相源的门禁要求不同，未声明按真相源从严",
+    "NPM profile r217-isolated 分发快照落后（非执行载体）：缺 9 份判据本体[references/126-R482-修复轨迹史.md, references/127-R482-回流复用机制.md, references/128-R482-生长算子统一入口.md, scripts/dep_audit.py]——快照由 dist 重装更新，不判红",
+    "认知台账：112 条落位未证明（文件在 ≠ 认知在，须补锚点）",
+    "养律完整性·批量哨兵：rule:R-RULE-10 回填 13 条 >8，且证据异质/缺margin，须复核是否批量套章：H-0006,H-0218,H-0231,H-0236,H-0261,H-0263,H-0304,H-0402",
+    "容量治理台账落后当前轮 6 轮（台账 R474 / 当前 R480）——控制器未按轮运行",
+    "格局体检：散乱备份 .workbuddy\\backups\\spiral-20261225-0930\\cognition_topology.py.bak——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 SKILL.md.bak_sink_20261225_153503——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 archive\\.criteria-index.json.bak-R475-lc-reg——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 archive\\.criteria-index.json.bak-R475-universe-fix——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 archive\\.criteria-index.json.bak-spiral-20261224-0922——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 archive\\.mechanism-map.json.bak-R475-lc-reg——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 archive\\.rules.json.bak-r475-lawcult——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 archive\\governance\\growth-ledger.md.bak-r474-fmtfix——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 archive\\governance\\internal-verification.json.bak-r474——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 references\\harvest-queue.json.bak-r475-lawcult——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 references\\harvest-queue.json.bak-r475-topology——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 scripts\\cognition_gate.py.bak-R475-disposition-gate——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 scripts\\cognition_gate.py.bak-spiral-20261224-0910——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 scripts\\cognition_gate.py.bak-spiral-20261224-0940——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 scripts\\cognition_topology.py.bak-spiral-20261224-0910——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 scripts\\loop_closure.py.bak-R475-disposition——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 scripts\\pattern_governance.py.bak-r475-pga——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 scripts\\reflow_guard.py.pre-f1.bak——应 gitignore（防跟踪）或由 gc 超期回收",
+    "格局体检：散乱备份 scripts\\round_alignment.py.bak-spiral-20261224-0940——应 gitignore（防跟踪）或由 gc 超期回收",
+    "尚无运行时动作声明（正常初始态）：须 --record 登记检索/摄入动作",
+    "CROSSCUT-a602eb13 创作裁定未登记（非阻断，但不得冒充已闭环）",
+    "ABL-R1-MM-16 创作裁定未登记（非阻断，但不得冒充已闭环）",
+    "量纲处置声明陈旧：src_hash 不等于现行权威源",
+    "认知 M-285 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-285 未声明 reverse_target（新认知应回头重看旧实践）",
+    "认知 M-287 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-287 未声明 reverse_target（新认知应回头重看旧实践）",
+    "认知 M-298 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-298 未声明 reverse_target（新认知应回头重看旧实践）",
+    "认知 M-300 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-301 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-302 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-302 未声明 reverse_target（新认知应回头重看旧实践）",
+    "认知 M-303 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-303 未声明 reverse_target（新认知应回头重看旧实践）",
+    "认知 M-304 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-304 未声明 reverse_target（新认知应回头重看旧实践）",
+    "认知 M-305 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-305 未声明 reverse_target（新认知应回头重看旧实践）",
+    "认知 M-306 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-306 未声明 reverse_target（新认知应回头重看旧实践）",
+    "认知 M-307 未声明 borrowed_from（新轮应借肩，存量不追溯）",
+    "认知 M-307 未声明 reverse_target（新认知应回头重看旧实践）",
+    "抽象率跨轮下降 426→427：1.00→0.33（点线面跃迁停滞，报数不造认知）",
+    "抽象率跨轮下降 451→452：1.00→0.40（点线面跃迁停滞，报数不造认知）",
+    "抽象率跨轮下降 460→461：1.00→0.00（点线面跃迁停滞，报数不造认知）",
+    "抽象率跨轮下降 464→467：1.00→0.00（点线面跃迁停滞，报数不造认知）",
+    "横跨挖掘清单 src_hash 与现行源不等（须 --write 重挖）",
+    "执行未登记：ABL-R1-MM-16 创作裁定无 decision_ref 且无显式豁免（X19）",
+    "执行未登记：CONSUME-C-360 创作裁定无 decision_ref 且无显式豁免（X19）",
+    "生长验证孤儿 121 条（登记了但承重清单无此子机理，须复核注册表）：reuse_semantic_feedback/typed_edges_from_explicit_refs、reuse_semantic_feedback/cross_round_explicit_citation、caller_scope_contract/explicit_scope_contract_exempts_r4、absorption_depth_lifecycle/five_dimension_absorption_metric",
+    "来时路复盘指针源哈希与现行源不等（须 --write 重派生）",
+    "执行深度浅：hygiene=0.08 < 0.90（门禁卫生）",
+    "执行深度浅：closure=0.00 < 0.60（闭环完成率）",
+    "飞轮指针源哈希与现行源不等（须 flywheel.py --write）",
+    "飞轮转率 0.00 < 0.30（五段齐全轮次不足：滑点 19 轮，如 [457, 458, 459, 460, 461]）",
+    "载体复审到期未审：growth:C-378",
+    "规模红线：4 文件超软线 1000 无白名单（scripts/abstraction_lattice.py, scripts/cognition_topology.py, scripts/landing_link.py, scripts/mcp_server.py）",
+    "规模红线：2 白名单文件行数较登记只增不减（cognition_gate.py+203, harvest.py+121）——进度条未走",
+    "四步闭环：R461 无任何「补正回流产生层」R 条（真缺步）",
+    "四步闭环：R462 无任何「补正回流产生层」R 条（真缺步）",
+    "四步闭环：R463 无任何「补正回流产生层」R 条（真缺步）",
+    "四步闭环：R464 无任何「补正回流产生层」R 条（真缺步）",
+    "四步闭环：R467 无任何「补正回流产生层」R 条（真缺步）",
+    "四步闭环：R468 无任何「补正回流产生层」R 条（真缺步）",
+    "四步闭环：R469 无任何「补正回流产生层」R 条（真缺步）",
+    "四步闭环：R470 无任何「补正回流产生层」R 条（真缺步）",
+    "阈值依据：3/69 无有效依据或未过期 waiver 未处置（unresolved 3 / expired 0 / invalid 0 / drift 0）——如 absorption_depth.py.STALE_ROUNDS(unresolved), reflow_guard.py.REFLOW_REQUIRED_FROM_ROUND(unresolved), reflow_transport.py.REGISTRY_VERSION(unresolved)",
+    "文档断言式读数未回源 5 处（首处 references/122-R467-真验证链闭环SOP.md:63）——数字随系统状态腐化，须改 `@reading <只读命令>` 或 `@quote <R号/日期>`；逐条见 scripts/docnum.py --scan",
+    "声称会判红、本体无守卫也无委托 1 条（红形态须人工定位）：disposition_chain.py#check_dispositions",
+    "「试过」证据状态陈旧：回归状态缺失或陈旧：不能把旧版判据的通过算作本版试过——机器实跑样本一条都不计入，须先跑 scripts/specimens.py --run",
+    "射程自检[R6] check_carrier_kernel（依据=delegated）：声明 universe.kind=declared 与实测不符（实测 delegated,param）——声明不得独立于机检",
+    "射程自检[R6] check_round_alignment（依据=delegated）：声明 universe.kind=declared 与实测不符（实测 delegated,param）——声明不得独立于机检",
+    "射程自检[R6] check_skeleton_reconciliation（依据=delegated）：声明 universe.kind=declared 与实测不符（实测 delegated,param）——声明不得独立于机检",
+    "射程自检[R6] disposition_chain.py#check_dispositions（依据=derived）：声明 universe.kind=declared 与实测不符（实测 derived,other,param-inner-derived）——声明不得独立于机检",
+    "射程自检[R6] ledger_append.py#check_anchor_format（依据=param）：声明 universe.kind=declared 与实测不符（实测 other,param）——声明不得独立于机检",
+    "射程自检[R6] skeleton_reconciliation.py#check_frame_anchor（依据=derived）：声明 universe.kind=declared 与实测不符（实测 derived,other,param-inner-derived）——声明不得独立于机检",
+    "射程自检[R6] skeleton_reconciliation.py#check_layer_model_anchor（依据=derived）：声明 universe.kind=declared 与实测不符（实测 derived,param-inner-derived）——声明不得独立于机检",
+    "射程自检[R6] skeleton_reconciliation.py#check_pattern_consume（依据=derived）：声明 universe.kind=declared 与实测不符（实测 derived,other,param-inner-derived）——声明不得独立于机检",
+    "回归集状态失效：判据源已变而样本未复跑（内容哈希不符）——须执行 scripts/specimens.py --run"
+  ],
+  "observations": [
+    "WD-01 ｜ MM 已登记召回缺口 1 条（例 上下文窗口爆了）——语义跨度大/别名薄，报数不判红（判红会逼人删 case）",
+    "WD-02 ｜ LL 判据侧 131/165 条无认知链接——**此量已分判**：consumption（判据落到哪个机制族）由 ML 计，provenance（判据源于哪轮缺陷）由 OI 计；本行只报 cog↔criterion 一条边，不得与二者合成一个数",
+    "WD-52 ｜ NL 族名 读者分层交付：N6 本族成员仅 1 条（需 ≥2）：单判据成不了可迁移机制（为填格造族＝造假）",
+    "WD-51 ｜ 元机制普查：1 个 MM 族 0 成员（例 MM-16）——域外承载/无执行器，观测面",
+    "WD-03 ｜ 域 delivery：MACHINE 7 / 非机判 5 / 委托项 0",
+    "WD-04 ｜ 域 prd：MACHINE 15 / 非机判 13 / 委托项 0",
+    "WD-05 ｜ 域 bid：MACHINE 4 / 非机判 9 / 委托项 0",
+    "WD-06 ｜ 域 topology：MACHINE 4 / 非机判 7 / 委托项 0"
+  ],
+  "waived": [
+    "WD-07 至 2027-06-30 ｜ XD 存量 185 条无造前查凭据（历史量不可判：当时查没查无从复算；新条目自 R158 起强制。当前可复核性见 XD-RECHECK 行，两者不消抵）",
+    "WD-08 至 2027-06-30 ｜ G 门禁 G1（契约一致性）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过",
+    "WD-09 至 2027-06-30 ｜ G 门禁 G2（迁移检查）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过",
+    "WD-10 至 2027-06-30 ｜ G 门禁 G3（追踪矩阵）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过",
+    "WD-11 至 2027-06-30 ｜ G 门禁 G5（构建签名）：执行点在交付流水线，本仓只出判据无执行器——只声明未消费，不得计入通过",
+    "WD-12 至 2027-06-30 ｜ 治理账本完整性：链锚覆盖 1763909 B（631 条），genesis 之前 350255 B 未被链覆盖（UNPROVEN，不冒充已校验）",
+    "WD-13 至 2027-06-30 ｜ 治理账本历史回滚：growth-ledger.md 链锚长度倒退 242442<246665（历史上发生过回滚重写）——链锚已记录，当前末条自洽",
+    "WD-32 至 2027-03-31 ｜ 认知台账：7 条候选规范待实现（记欠账不记错）",
+    "WD-14 至 2027-06-30 ｜ 寻址律：2 处已挂账（须有期限，逾期判红）",
+    "WD-15 至 2027-06-30 ｜ 四元组 A.Omega 部分落地：ledger_append.py#iter_d_entries,check_attribution（射程不全：写入口已强制四要素（缺即拒写）；存量 8/12 条 D 条目为强制前所",
+    "WD-39 至 2027-03-31 ｜ 复现母题 5 组 / 成员 24 条由 1 条统一母规则承载——触发器已建不等于各组内涵已逐条落成独立判据，仍须人按组推进",
+    "WD-41 至 2027-06-30 ｜ 落位消费边 LC：机制位仅散文呈现 128 条（例 H-0012, H-0014, H-0019, H-0026, H-0033）——写进 doc/skill 不等于进判据，改写即失效"
+  ],
+  "closed": [
+    "WD-16 已处置（R48｜archive/.host-capability.json#verified_by）",
+    "WD-17 已处置（R48｜archive/.host-capability.json#verified_by）",
+    "WD-18 已处置（R239｜archive/.criteria-index.json#\"quantum\": \"structure\"）",
+    "WD-19 已处置（R248｜archive/.criteria-index.json#author:R248）",
+    "WD-20 已处置（R239｜archive/.mechanism-cases.json#R239：补齐）",
+    "WD-21 已处置（R50｜scripts/landing_link.py#def reject）",
+    "WD-22 已处置（R50｜scripts/cell_synth.py#def classify）",
+    "WD-23 已处置（R239｜archive/.criteria-index.json#origin）",
+    "WD-24 已处置（R241｜scripts/cognition_gate.py#_dsh_install_target）",
+    "WD-25 已处置（R239｜scripts/cognition_gate.py#S3 档位缺跨源 autonomous 实证）",
+    "WD-26 已处置（R239｜archive/.round-collisions-waived.json#same_round_segment）",
+    "WD-27 已处置（R242｜scripts/candidate_feed.py#derive）",
+    "WD-28 已处置（R239｜archive/.round-collisions-waived.json#consumed_signal）",
+    "WD-29 已处置（R239｜archive/.round-collisions-waived.json#consumed_signal）",
+    "WD-30 已处置（R239｜references/harvest-queue.json#anchor_why）",
+    "WD-31 已处置（R239｜scripts/cogledger.py#R239 补出口）",
+    "WD-33 已处置（R239｜scripts/budget_governor.py#_ruling_active）",
+    "WD-34 已处置（R239｜scripts/.budget-ledger.jsonl#round）",
+    "WD-35 已处置（R239｜references/legacy-coverage-cases.json#H4）",
+    "WD-36 已处置（R239｜state.json#formal_l1）",
+    "WD-37 已处置（R48｜scripts/mu_nu.py#def neg(p)）",
+    "WD-38 已处置（R249｜scripts/criteria_sv.py#satisfies）",
+    "WD-40 已处置（R48｜scripts/index_audit.py#rules_blob）",
+    "WD-42 已处置（R250｜scripts/index_audit.py#_closure_domain_items）",
+    "WD-43 已处置（R239｜archive/.method-baseline.json#R239：）",
+    "WD-45 已处置（R238｜archive/.mechanism-map.json#derived:R238）",
+    "WD-46 已处置（R239｜archive/.mechanism-map.json#check_family_cap）",
+    "WD-47 已处置（R238｜scripts/members_link.py#n_infra）",
+    "WD-48 已处置（R238｜archive/.criteria-index.json#mech_role）",
+    "WD-49 已处置（R241｜scripts/.budget-ledger.jsonl#1895334）"
+  ],
+  "skips": [],
+  "e_axis_rho_conclusion": "NOT_EVALUATED_BY_SCRIPT_HUMAN_REGISTERS",
+  "matrix": [
+    {
+      "item": "JQ",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "是（缺声明即红）",
+      "note": "判据 165 条：未声明 0 / 存在性未说明 0 / 不可机判 0"
+    },
+    {
+      "item": "MM",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "召回回归判红（EXIT=1）；格缺口与已知缺口报数不判红",
+      "note": "结构 12 条 / 召回 97.6%（41/42，缺口 1）/ 格缺口 9 格 28 条 / 造前查复用 16/137 / 指针 在场"
+    },
+    {
+      "item": "GEN",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1 硬门禁（派生层禁手改）",
+      "note": "GEN:gates 区块与 gate-spec 渲染一致（生成器派生未漂移）"
+    },
+    {
+      "item": "XD",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "新增条目无凭据/凭据不可复算 → EXIT=1",
+      "note": "自报新增 9 条：凭据通过 9 / 存量无凭据 185（历史量，不可判）"
+    },
+    {
+      "item": "XD-RECHECK",
+      "level": "当前可复核（R217）",
+      "doc": "观测",
+      "guard": "否（当前量，不判红；≠当时查过，不写回历史凭据）",
+      "note": "存量 156 条现在重跑检索：155 条有既有解覆盖（99.4%），孤立 1 条 ['check_contradictions']；不证明当时查过，不消历史 legacy"
+    },
+    {
+      "item": "LL",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "悬空链接判红；判据化率报数（分母 166，剔除记叙句 82 已报）",
+      "note": "链接 75 条 / 机制位判据化 49/166（29.5%）/ 判据侧未消费 131/165"
+    },
+    {
+      "item": "CGQ",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "假裁定/无期限 waive 判红；积压报数（不逼造族名）",
+      "note": "缺口格 0 → 队列 0（待裁 0 / 已裁 0 / waived 0）"
+    },
+    {
+      "item": "RA",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "fake 判红；flat/grow/重复块 WARN",
+      "note": "本轮窗 -40186 B（末段 +83335 B，real）/ 重复 0 B / 可解析 100.0% / 机制 20 判据 165"
+    },
+    {
+      "item": "NL",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "增量 named 族名违反硬规范 → EXIT=1；存量违反 → WARN 并进缺口",
+      "note": "族 20：全过 0｜新增 named 0"
+    },
+    {
+      "item": "WO",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "真相源无唯一写入器/多写入器 → EXIT=1；无门禁读/无字段声明 → WARN",
+      "note": "受管 112/124（90.3%）｜存量无写入器 0｜新增无写入器 0｜多写入器 6｜无门禁 0"
+    },
+    {
+      "item": "ML",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "悬空成员/手填与派生格漂移 → EXIT=1；成员不足/覆盖低 → WARN",
+      "note": "族 20｜有成员率 90.0%｜判据覆盖 122/165（100.0%）｜格漂移 1｜合法跨格(非多数) 2（仅观测）"
+    },
+    {
+      "item": "ML-CAP",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "观测位（R356 无上限：不判红、不告警；仅 rows 报规模分布）",
+      "note": "族 20｜成员合计 128｜最大族 双表征互证=19｜族均 6.4｜无上限（规模非缺陷量）"
+    },
+    {
+      "item": "ML-EXCL",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "单判据归属 > 2 族 → EXIT=1",
+      "note": "两族共用 6 条（合法，观测不判红）：check_landing_link(软引用解耦,消费守卫)；check_generated_block(生成器派生,双表征互证)；check_capacity_governance(冷热分层,守恒对账)；check_reduce_audit(冷热分层,守恒对账)；cogledger.py#check_layers(射程声明,全集对账)"
+    },
+    {
+      "item": "CAP-RATE",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "任一段中位净增 > 5% 容量/轮 → EXIT=1；> 3% → WARN",
+      "note": "中位净增/轮：archive 0.03%｜references 0.00%｜scripts 0.00%｜skill 0.00%"
+    },
+    {
+      "item": "LF",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "散文锚点/落位不可解析 → EXIT=1（锚点须是 id）",
+      "note": "已落位 364｜形态 {'rule:': 87, 'pending-rule:': 161, 'waive:': 102, 'doc:': 43, 'skill:': 100, 'gate:': 2}｜散文 0｜不可解析 0｜不适用 0（peer 缺失）"
+    },
+    {
+      "item": "OI",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "无出处的判据报数（不判红：存量出处可追，但不可用 by_round 冒充）",
+      "note": "出处可追 162/165（98.2%）；出处≠登记轮（by_round 不计）"
+    },
+    {
+      "item": "LC",
+      "level": "硬门禁",
+      "doc": "通过",
+      "guard": "陈旧有假设未应用且无处置 → EXIT=1",
+      "note": "陈旧有假设未应用 119 / 已处置 119 / 无处置 0（阈值 round<450）"
+    },
+    {
+      "item": "DS",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "派生物哈希漂移 / 源已变更未重派生 → EXIT=1",
+      "note": "rc=2｜verify STALE（回执产物 490beb89a3fd ≠ 当前载荷 e1606cd7fbb4（源已前进））"
+    },
+    {
+      "item": "NPM",
+      "level": "体检位",
+      "guard": "入口直连态：script 在位且引擎根判据本体齐全",
+      "doc": "通过",
+      "note": "profile=desktop｜形态=入口直连｜script=D:\\pythonWorkSpace\\software-engineering-cognition\\scripts\\mcp_server.py｜判据本体 316 齐全"
+    },
+    {
+      "item": "NPM",
+      "level": "体检位",
+      "guard": "副本态：快照落后仅 WARN 观测（执行载体=入口直连态）",
+      "doc": "观测",
+      "note": "profile=r217-isolated｜形态=副本（分发快照）｜缺 9 文件"
+    },
+    {
+      "item": "MA",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "mech_role 非法（含 gap）/ 自称 member 却无族收录 / infra 无 infra_by → EXIT=1",
+      "note": "member 122｜infra 43｜未归属 0（已判 165/165＝100.0%）"
+    },
+    {
+      "item": "SS",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "路径拼接的作用域 ≠ 载体归属的作用域（引擎资产从状态根取）→ EXIT=1",
+      "note": "扫描 188 文件｜引擎归属错配 1 处｜状态归属拼接 141 处（合法，只报数）｜调用 paths 的脚本 39 个｜paths.get/state 口径: engine/state/target 三作用域"
+    },
+    {
+      "item": "SRC",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "来源适配层未被 harvest 消费 → EXIT=1；来源单一/无来源 → WARN（不判红：取决于宿主）",
+      "note": "可用来源 3｜主队列 804 条（3 个源，非默认源 13 条 1.6%）｜外源暂存 13 条（已并入 13 / 待裁定 0）{'peer-ledger': 13}｜分布 {'memory(未标)': 494, 'memory': 297, 'peer-ledger': 13}"
+    },
+    {
+      "item": "TA",
+      "level": "MACHINE",
+      "doc": "通过",
+      "guard": "是（子进程跑真门禁，四用例）",
+      "note": "①正例 0 误报 ②负例双抓 ③未接入不阻断 ④分母可见"
+    },
+    {
+      "item": "PORT",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "未探测的 home 依赖 / 隔离副本未通过 / 判据数不等 → EXIT=1",
+      "note": "扫 190 脚本｜home 依赖 0｜隔离副本 rc=1 err=110｜判据 165/165｜缓存=重算｜射程声明 ['LF', 'HPEER']"
+    },
+    {
+      "item": "PKA",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "包内含状态 / 首接不干净 / 知识丢条 / 冷存断链 / 超期不转红 → EXIT=1",
+      "note": "包 589 文件·2591389 B｜首接 rc=2 err=0｜初始化后 rc=1 err=10｜投影 804/804｜冷存 236/236｜超期30天 rc=1 err=42"
+    },
+    {
+      "item": "M1",
+      "level": "META",
+      "doc": "通过",
+      "guard": "否（元规则不可机判，未报机器已守）",
+      "note": "三段映射齐全、级别声明一致"
+    },
+    {
+      "item": "M2",
+      "level": "MACHINE",
+      "doc": "通过",
+      "guard": "是",
+      "note": "三段映射齐全、级别声明一致"
+    },
+    {
+      "item": "M3",
+      "level": "MANUAL",
+      "doc": "通过",
+      "guard": "否（须人工判断，未报机器已守）",
+      "note": "三段映射齐全、级别声明一致"
+    },
+    {
+      "item": "M4",
+      "level": "META",
+      "doc": "通过",
+      "guard": "否（元规则不可机判，未报机器已守）",
+      "note": "三段映射齐全、级别声明一致"
+    },
+    {
+      "item": "M5",
+      "level": "MACHINE",
+      "doc": "通过",
+      "guard": "是",
+      "note": "三段映射齐全、级别声明一致"
+    },
+    {
+      "item": "M6",
+      "level": "MACHINE",
+      "doc": "通过",
+      "guard": "是",
+      "note": "三段映射齐全、级别声明一致"
+    },
+    {
+      "item": "M7",
+      "level": "MANUAL",
+      "doc": "通过",
+      "guard": "否（须人工判断，未报机器已守）",
+      "note": "三段映射齐全、级别声明一致"
+    },
+    {
+      "item": "G1",
+      "level": "门禁",
+      "doc": "待验(UNPROVEN)",
+      "guard": "否",
+      "note": "执行点在交付流水线，本仓只出判据无执行器"
+    },
+    {
+      "item": "G2",
+      "level": "门禁",
+      "doc": "待验(UNPROVEN)",
+      "guard": "否",
+      "note": "执行点在交付流水线，本仓只出判据无执行器"
+    },
+    {
+      "item": "G3",
+      "level": "门禁",
+      "doc": "待验(UNPROVEN)",
+      "guard": "否",
+      "note": "执行点在交付流水线，本仓只出判据无执行器"
+    },
+    {
+      "item": "G4",
+      "level": "门禁",
+      "doc": "通过",
+      "guard": "是",
+      "note": "执行器可解析：scripts/criteria_interp.py::audit"
+    },
+    {
+      "item": "G5",
+      "level": "门禁",
+      "doc": "待验(UNPROVEN)",
+      "guard": "否",
+      "note": "执行点在交付流水线，本仓只出判据无执行器"
+    },
+    {
+      "item": "G6",
+      "level": "门禁",
+      "doc": "通过",
+      "guard": "是",
+      "note": "执行器可解析：scripts/cognition_gate.py::main"
+    },
+    {
+      "item": "SA",
+      "level": "人工登记",
+      "doc": "通过",
+      "guard": "是（结构+台账机检；ρ 判定本身仍属人工 R2）",
+      "note": "结构齐备 R2；台账 ρ=11110 / ρ5=proxy（2026-12-07T15:40）"
+    },
+    {
+      "item": "L2",
+      "level": "人工登记",
+      "doc": "通过",
+      "guard": "否（L2 抽象对错须 R301 三阶段人工核验）",
+      "note": "A1–A3 spec 声明 + ref28 定义双向在场 + L1 指针 + 退役三态齐备"
+    },
+    {
+      "item": "M-05",
+      "level": "人工登记",
+      "doc": "通过",
+      "guard": "否（R301 三阶段属 MANUAL，脚本只查双向在场）",
+      "note": "L1 入口 + L2 定义双向在场"
+    },
+    {
+      "item": "RC",
+      "level": "体检位（载体在场）",
+      "doc": "在场",
+      "guard": "否（WARN；命题真伪属 META/MANUAL，升硬门禁待 R2）",
+      "note": "AΩ 载体 / 六要素 / SKILL 指针 / 钩子自检句；缺项 0"
+    },
+    {
+      "item": "SC-G5-观测",
+      "level": "永久观测面（RUL-015）",
+      "doc": "观测",
+      "guard": "否（降级为观测面，不判红、不计 WARN）",
+      "note": "AΩ 纠正未下降：等长窗口 W=15，recent=20≥prior=13，区间 [466, 480] vs [451, 465]；降级≠达标，读数如实保留"
+    },
+    {
+      "item": "SC",
+      "level": "体检位（取证）",
+      "doc": "在场",
+      "guard": "否（WARN；档位与趋势裁定属 R2/MANUAL）",
+      "note": "机读档位=S2；三层={'trigger': True, 'delivery': True, 'consumption': True, 'sync': True}；纠正频率=NOT_DOWN；双源分离=False；S3三源={'trace_autonomous_candidates': 1, 'ledger_autonomous_marks': 0, 'correction_trend': 'NOT_DOWN', 'mechanism_enabled': True, 'self_claim_not_trusted': False}"
+    },
+    {
+      "item": "MCP",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（协议五项任一失败＝工具不可信：声明与实现可不同源、失败可冒充成功）",
+      "note": "12 个工具（gate,executive_brief,route_task,harvest_status,harvest_promote,criteria_list,cognition_map,disposition_list,rulings_pending,jr_latest,practice,selftest）；自证 PASS"
+    },
+    {
+      "item": "GI",
+      "level": "硬门禁（可执行行为）",
+      "doc": "通过",
+      "guard": "是（fail-closed，R2 授权升格）",
+      "note": "行为用例 4 组＋状态根镜像 1 例；判据量=无缺口是否静默（对齐他律堆积缺陷量）"
+    },
+    {
+      "item": "CS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（四组断言任一失败＝对账机制不可信：注入未报红/收据消费失效/前沿推进吞缺口/已注册误抓）",
+      "note": "注入报红+收据归零报数+不推进前沿+不误抓；自证 PASS"
+    },
+    {
+      "item": "REF",
+      "level": "体检位",
+      "doc": "硬线越界",
+      "guard": "软线 WARN（未裁定观测时）/ 硬线阻断",
+      "note": "总量 557933 B（软线 200000 / 硬线 500000）；软线越线但 RUL-005=observe_only，降观测不报缺陷（revisit_if: 连续3轮余量为负且 pack_audit 红）"
+    },
+    {
+      "item": "GL",
+      "level": "人工登记",
+      "doc": "通过",
+      "guard": "部分（脚本查五类齐全与回流字段；归并/消融真伪人工裁定）",
+      "note": "五类齐全、失败回流字段齐、自动边界已声明"
+    },
+    {
+      "item": "GL-ESC",
+      "level": "人工登记",
+      "doc": "通过",
+      "guard": "部分（脚本查最新轮五类覆盖+旧认知指回；指回真伪人工裁定）",
+      "note": "R150 五类标记5类、指回锚点修正"
+    },
+    {
+      "item": "JR",
+      "level": "人工登记",
+      "doc": "通过",
+      "guard": "否（三问内容人工作答，脚本只查结构）",
+      "note": "162 条 JR 三问齐全、轮次覆盖完整、螺旋/收敛分离"
+    },
+    {
+      "item": "CD",
+      "level": "人工登记",
+      "doc": "通过",
+      "guard": "否（消融裁定人工作出，脚本只查字段与枚举）",
+      "note": "X1–X14 齐备、四要素齐全、归因均在四类枚举内"
+    },
+    {
+      "item": "LCLS",
+      "level": "结构性",
+      "doc": "通过",
+      "guard": "硬判（账本类 = 自称 append-only ∧ 含编号登记行）",
+      "note": "未纳管同类 0 本；自称 append-only 但属协议文（只报数）10 本"
+    },
+    {
+      "item": "ST",
+      "level": "MACHINE",
+      "doc": "通过",
+      "guard": "是（状态字段/R301完整/权威指针/正式态消费守卫可机查）",
+      "note": "13 对象状态可机查；正式态消费守卫与评估态R301字段齐；R301真伪仍 MANUAL"
+    },
+    {
+      "item": "XM",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1 硬门禁（G31 未取号写入，R56 用户裁定）",
+      "note": "注册表可解析，PAIRED=1；未登记缺口须机制扫描器 --check 判红；轮次号碰撞 0 处（豁免 2 处，人工确认，见 archive/.round-collisions-waived.json：R40/audit-log.md、R151/growth-ledger.md）；未取号写入 0 处；注册表重复分配 0 处；条目号前沿缺口 0 处"
+    },
+    {
+      "item": "CT",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1 硬门禁（R56 用户裁定）",
+      "note": "判据落 O×R 单元、层间流向合法；孤儿0/残留0/无消费0/越界0/张力0；S/V:131条(未定0/靠入参5/委托51;型tuple3111,tuple211,bare5,tuple41,other3,N幂等是)/守恒不变式4"
+    },
+    {
+      "item": "LO",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1 硬门禁（R49 用户裁定升格）",
+      "note": "五类缺陷统一写入鉴权；留痕2764条/拒绝0条/动词[alloc,apply,ledger_append,ledger_sanitize]"
+    },
+    {
+      "item": "A4",
+      "level": "人工登记（脚本只查消费在场）",
+      "doc": "通过",
+      "guard": "MANUAL（R301 真伪与 R2 终判不代判）",
+      "note": "consumer=check_a4_self_audit / 指针存在=True / 负例=21组 / state=formal_l1"
+    },
+    {
+      "item": "TR",
+      "level": "体检位（迁移边可执行性）",
+      "doc": "通过",
+      "guard": "WARN（晋级/退役真伪属 R2，机器只报边是否可机检）",
+      "note": "退役边2/晋级守卫在场/候选9：已消费2·在期承接7·脱钩0"
+    },
+    {
+      "item": "SIG",
+      "level": "体检位（L3 在场性）",
+      "doc": "通过",
+      "guard": "WARN（L4 真伪属 MANUAL/R2，机器不代判）",
+      "note": "载体在场 / 信号1 / 援引1 / 差异指针1"
+    },
+    {
+      "item": "CL",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "EXIT=1（已证伪项）；未证明项 WARN",
+      "note": "对象 849；L0:823 L1:13 L2:13；边 {\"L0->L1\": 6, \"L1->L2\": 4, \"L2->L0\": 8}；射程覆盖 100%；错 1 / 欠 119"
+    },
+    {
+      "item": "RI",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "币种错配/裁定外推/批量套锚点/养律完整性（空壳律·伪证据·批量哨兵）→EXIT=1",
+      "note": "证据明细 72 条（走 evidence 出口，不入矩阵）"
+    },
+    {
+      "item": "MG",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "匿名认知信号扫描/判别力回测/认知对齐审计（退化→EXIT=1）",
+      "note": "证据明细 17 条（走 evidence 出口，不入矩阵）"
+    },
+    {
+      "item": "MS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（地图缺失/过期/0-member 族观测）",
+      "note": "元机制普查：{\"mm_families\": 20, \"zero_member\": 1, \"meta_scripts\": 9, \"operators_dormant\": 1}"
+    },
+    {
+      "item": "AB",
+      "level": "体检位",
+      "doc": "射程为空",
+      "guard": "SKIP",
+      "note": "未命中任何断言形态；判据活性正常"
+    },
+    {
+      "item": "RV",
+      "level": "人工登记",
+      "doc": "通过",
+      "guard": "硬门禁（R50 双载体双向判据）",
+      "note": "turns=2 / 静默=4 / 台账载体=2"
+    },
+    {
+      "item": "AD",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "EXIT=1（未挂账命中）",
+      "note": "扫 240 脚本；AD-1:3 AD-2:0 AD-3:0；挂账 2"
+    },
+    {
+      "item": "CAP",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "告急未处置阻断 / 回收数造假阻断",
+      "note": "最近 2026-12-25T16:37:51 dry=False 动作 1（reclaim 0 B / migrate 0 B）"
+    },
+    {
+      "item": "LH",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "跟踪备份阻断 / 散乱备份警告",
+      "note": "scanned=3068 git=True tracked_bad=0 scattered=19"
+    },
+    {
+      "item": "LP",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（丢失）；无覆盖项 WARN",
+      "note": "存在 11/11；有判别力用例 11/11"
+    },
+    {
+      "item": "MU",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR(regular 坏前缀违例)/WARN（safety/liveness 缺口属声明不全）",
+      "note": "μ可达6状态(4步)/ν不变集6状态(1步)/N幂等11样本/regular DFA乘积9配置；缺口0"
+    },
+    {
+      "item": "L3",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（K3 运算真值表/一致性自证）",
+      "note": "三值语义格 K3：¬∧∨∀∃ 16 条真值表自证 通过；与 fail-closed 聚合一致"
+    },
+    {
+      "item": "CMP",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（声明的复合无实例）；未声明复合只报覆盖不判缺陷",
+      "note": "复合 11 声明，11 有实例；未声明覆盖 19（观测面）"
+    },
+    {
+      "item": "CONV",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（连续上升无 note）/ WARN（UNPROVEN）",
+      "note": "债务量 d=12；序列 3 点；裁定 CONVERGED"
+    },
+    {
+      "item": "OM",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "EXIT=1（清单陈旧）/ 候选数报数（不判红）",
+      "note": "算子复合候选 0 个（支持≥3 且未声明）；dormant 关系 1 个"
+    },
+    {
+      "item": "OA",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（高承载未声明=未收束）",
+      "note": "高承载未声明复合候选 0 个（支持≥3）；收束=0"
+    },
+    {
+      "item": "CS",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（清单陈旧）；候选数报数（不判红）",
+      "note": "判据合成候选 82 个（格缺 35 / 量子缺 47）；已填格 21/1"
+    },
+    {
+      "item": "ABL",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（清单陈旧）",
+      "note": "认知消融：判据 165；空转维度 3（MM-16、ORDER、existence）"
+    },
+    {
+      "item": "JA",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（清单陈旧）",
+      "note": "联合审计：吸收表 16 行，落点不可解析 0 行（口号），边界标注 2"
+    },
+    {
+      "item": "MRA",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（计划陈旧/单调破坏/缺回测/超容量/方法轴缺/删承重）",
+      "note": "多轮消融：7 轮 × 4 层，容量≤10，承重判据 40（repair_only），实跑校验 0 err"
+    },
+    {
+      "item": "CPF",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（协议陈旧/否定断言无全射程/探针单探针否定断言/矛盾未登记/delta空/缺口未显式化/impact错配）",
+      "note": "认知前置审计：0 条声明（recall 0 / intake 0 / probe 0），矛盾登记真对账 33 号，实跑校验 0 err / 1 warn"
+    },
+    {
+      "item": "SR-PC",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（声明 consumer 但脚本缺失/不可编译＝死骨架）；WARN（未声明 consumer）",
+      "note": "15 模式 / 15 声明消费载体 / 0 死骨架 / 0 未声明"
+    },
+    {
+      "item": "SR-FA",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（声明指向不存在骨架节点＝伪锚定/漂移）；WARN（源不可解析＝不可判，非违规）",
+      "note": "6 框架对账声明 / 0 伪锚定 / 0 不可判"
+    },
+    {
+      "item": "SR-LMA",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（死锚/空心锚/孤悬锚＝声明-消费脱节）；WARN（源不可读＝不可判，非违规）",
+      "note": "对照锚 118-R411-实践抽象控制论收束体系对照映射.md / 声明面 120-R450-实践认知生长拓扑SOP.md / 0 违规"
+    },
+    {
+      "item": "SR-SOP-A",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（死锚/空心锚/孤悬锚＝声明-消费脱节）；WARN（源不可读＝不可判，非违规）",
+      "note": "SOP锚 122-R467-真验证链闭环SOP.md / 声明面 growth-ledger / 0 违规"
+    },
+    {
+      "item": "RND",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（工作轮>台账轮＝登记滞后·欠账上界）",
+      "note": "工作轮 R463(最新带 R 标签提交标题)｜台账登记轮 R480(ledger_paths.latest_titles['L'])｜工作轮 R463，台账登记轮 R480：缺口 -17（台账不落后）"
+    },
+    {
+      "item": "CK",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（不可执行/自证退化）；WARN（描述符缺字段/对象源不可解析/字段非法）",
+      "note": "6 载体 / 6 对象源可解析 / 0 有议题"
+    },
+    {
+      "item": "ACL",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（无执行收据/收据陈旧/任意命令/裁定无登记/key 无 support 或 basis/自证退化）",
+      "note": "主动闭环：21 条（执行 6/16 已回执，决策 5，key 5），实跑 10 err / 2 warn"
+    },
+    {
+      "item": "AL",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（源陈旧/key 四元组缺/关系量纲非法/跨粒度无 bridge/伪 LOOP/基数冒充拓扑/自证退化）",
+      "note": "抽象格：节点 1020 / 边 2452 / key 609 / SOP 18 / LOOP 1，实跑 0 err / 0 warn | 纵轴 mother=25 apex=True ascent=0.8 cog_fb(cog=562,ra=3,exec=6) | 贯通 vert=0.972 horiz=0.68 both=0.669"
+    },
+    {
+      "item": "DR",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（无权威源/零边伪处置/无元SOP/反向落点悬空/自证退化）",
+      "note": "量纲处置：ORDER 366 / DEPEND 167 / RECONCILE 19 边；SOP 6 步 + 元 SOP 4 步；实跑 0 err / 1 warn"
+    },
+    {
+      "item": "RS",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（复发≥2无出口/缺六步或元SOP/无产生层/waive过期/自证退化/声明陈旧）",
+      "note": "复发分析：签名 37 / 复发 16，实跑 0 err / 0 warn"
+    },
+    {
+      "item": "BOOT",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（假复用/无反例/断链反向优化/无回流/清单陈旧）",
+      "note": "认知条目 747；末轮 R474 assembly_depth=1 domain=0 abstract=1.0；假引用 3"
+    },
+    {
+      "item": "PERF",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（母规则复发：逐调用walk/自指缓存键/量纲缺项）",
+      "note": "性能量纲 3 项达标 3；AST_SHARED_INDEX=True, FN_WALK_BASE=True, CACHE_KEY_SCOPE=True"
+    },
+    {
+      "item": "ABS",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（跳级/整体自报/量纲缺级/SOP缺步/清单陈旧）；浅吸收与未闭环报 WARN",
+      "note": "世界知识 9 类 / 子机理 38；浅吸收 0（承重未达标）、未闭环 0（无L5回流）"
+    },
+    {
+      "item": "DC",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（缺默认行为/非fail-safe/escalated裸抛/态非法）",
+      "note": "待决 1；已收束 1；升级给人 0（须附默认+核查点）；人只核查不决策"
+    },
+    {
+      "item": "DA",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（配方缺/判据未落地/未接gate/判据判红/清单陈旧/自证退化）",
+      "note": "缺口配方 3；已落地(L3+L4) 3；savepoint 已变（推进后正常）"
+    },
+    {
+      "item": "check_curriculum_order",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（可失败判据判红）",
+      "note": "R325 深度吸收落地判据（委托 deep_absorption）"
+    },
+    {
+      "item": "check_garden_path",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（可失败判据判红）",
+      "note": "R325 深度吸收落地判据（委托 deep_absorption）"
+    },
+    {
+      "item": "check_prerequisite",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（可失败判据判红）",
+      "note": "R325 深度吸收落地判据（委托 deep_absorption）"
+    },
+    {
+      "item": "CM",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（同族单点/无共享成员面/covered无对账/已知案例退化/gap无回流/单轴射程）；src_hash陈旧 WARN",
+      "note": "轴 6 / 线 6（covered 4 gap 2）/ 面 6（covered 6 gap 0）；已知say-do覆盖=True"
+    },
+    {
+      "item": "SDA",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（SAY_ONLY/SAY_GT_DO/ANCHOR_WEAK/清单陈旧/自证退化）；DO_ONLY与无豁免裁定 WARN",
+      "note": "38 对账单元；失配 SAY_ONLY=0 SAY_GT_DO=0 ANCHOR_WEAK=0 DO_ONLY=0"
+    },
+    {
+      "item": "GV",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（裁而无证/视图陈旧）；缺登/待裁/证伪/孤儿报 WARN",
+      "note": "生长验证：承重 21 / verified 21 / 待裁 0 / 证伪 0 / 缺登 0 / 孤儿 121；证据分等 mechanism=11/practice=10/external=0（R419 诚实分等：只报数不判红）"
+    },
+    {
+      "item": "CLL",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（缺回路要素/自证退化）；gap 报数不判红",
+      "note": "回路要素 6 / gap 0"
+    },
+    {
+      "item": "CTOP",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（拓扑网陈旧 / 矛盾 X 漏入网 / 连通度<50% / 自证退化）",
+      "note": "节点 2059 / 边 3799 / contr 节点 32 / 矛盾册 X 29 / 最大分量 1610（78.2%）/ 分量 90 / 链接层边 {'CONTAINS': 128, 'CONSUMES': 102, 'BORNE_IN': 1058, 'BORN_IN': 74, 'CONTRASTS_IN': 29, 'RECONCILED_BY': 4, 'ERRATA_OF': 3, 'SAME_ATTRIBUTION': 29, 'MENTIONS': 362} / 无GUARDED_BY 矛盾 0 / 归因类目 4 / 类目守卫率 {'attr:口径漂移': '12/12(类目级守)', 'attr:域混用': '7/7(类目级守)', 'attr:指针断链': '3/3(类目级守)', 'attr:状态轴错位': '7/7(类目级守)'} / 弱链接节点 10（0.5%）"
+    },
+    {
+      "item": "JOURNEY",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（SOP/元机制缺位·深度维不足·阶段谓词不足·展望不可失败·自证退化）；浅维 WARN",
+      "note": "段 4 / 轮次 254（缺口 226）/ 深度 {\"coverage\": 0.758, \"reuse\": 0.467, \"reflow\": 0.754, \"evidence\": 0.964, \"selftest\": 0.824, \"hygiene\": 0.076, \"closure\": 0.0} / 当前段 P4 / 展望 10 / 浅维 hygiene,closure"
+    },
+    {
+      "item": "TOK",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（SOP 步骤/成本机制自证任一失败）",
+      "note": "SOP 17 步在场｜审计器自证：干净不误报 + 4 类异常全抓 + 输出自限"
+    },
+    {
+      "item": "HIST",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（卷不足四·缺引擎卷·缺游戏卷·自证退化）",
+      "note": "卷 10（可用 10）｜项目 bid-tech-proposal,floating_mirror,software-engineering-cognition,workbuddy,workspace｜引擎 deepseek-harness,opencode,workbuddy｜游戏版本 43/详情 223/原则 353｜引擎会话 344"
+    },
+    {
+      "item": "THRY",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（框架<2·要素<3·要素无落点·自证退化）；承载率<0.5 WARN",
+      "note": "框架 3（view 4）｜要素 18｜承载 18（1.00）"
+    },
+    {
+      "item": "TLN",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（事件<10·无日期·自证退化）；缺源 WARN",
+      "note": "事件 503（undated 7）｜源 {\"game:floating_mirror\": 271, \"plugin:software-engineering-cognition\": 87, \"engine:workbuddy\": 103, \"engine:opencode\": 42, \"engine:deepseek-harness\": 7}｜首末 2026-03-10 → 2026-12-25｜月桶 9"
+    },
+    {
+      "item": "FLY",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（五段不足·无窗口·读数缺失·自证退化）；读数低于阈值 WARN",
+      "note": "窗口 20 轮｜转率 0.00（完整 0/20）｜复用增益 0.79（131/0）｜gate 存量消费 131/165｜滑点 19 轮"
+    },
+    {
+      "item": "GL",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（空队列/缺证据缺推荐/缺期限/调度不对应/非白名单/模式非法/WIP超限/陈旧/自证退化）",
+      "note": "成长飞轮 v2：缺口 32（human 1、machine 28、measurement 3）｜模式 守 10、探 3、炼 19｜桶 explore 3、maintenance 10、support 19｜WIP {'断': 0, '探': 0, 'support': 0}｜探针 12/12｜复核 RV-20261220T030350Z"
+    },
+    {
+      "item": "AT",
+      "level": "实测遥测",
+      "doc": "未通过",
+      "guard": "ERROR（结构非法/状态非法/度量负值/总量不等于分项/映射或当前轮缺失/无证据自称ROI）；缺失快照WARN",
+      "note": "DSH会话逐轮遥测：扫描281轮｜已映射轮R418,R419,R420,R424,R425｜当前轮R480｜roi=closed_not_estimable_no_benefit_data｜单位assistant_user_turn"
+    },
+    {
+      "item": "EB",
+      "level": "人工方向投影",
+      "doc": "未通过",
+      "guard": "ERROR（方向/案卷结构无效、简报陈旧/校准口径错、自证退化）；fresh缺失只WARN",
+      "note": "总情简报：方向active｜主攻R386用户定向：外部真实实践入口与验收闭环（Pract｜案卷2(已决1/待决0)｜预测4(已结算1)｜成长缺口32"
+    },
+    {
+      "item": "AS",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（清单陈旧）；anomaly 报数（不判红）",
+      "note": "AST 算子语义对账：判据 165（找到函数 165）；承载异常 29"
+    },
+    {
+      "item": "CG",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（清单陈旧）；孤立/无边报数",
+      "note": "认知关系网：节点 50 / 边 1051 / 分量 1 / 孤立 0（边型 {\"CO_CARRIED\": 110, \"SAME_FAMILY\": 315, \"SAME_CELL\": 389, \"LEXICAL\": 237}）"
+    },
+    {
+      "item": "MD",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（清单陈旧）；候选元认知报数",
+      "note": "元认知提炼：M 条 94 / 元认知 11 / 候选元认知 0（）"
+    },
+    {
+      "item": "DM",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（维度闭环不完整：载体/判据/读数/回证 缺一）；设计候选未复核 WARN",
+      "note": "维度地图（观察角度，示例非固定清单）：8 维，闭环 8/8；设计候选 3（已复核 3 / 待复核 0）"
+    },
+    {
+      "item": "MDM",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（清单陈旧）；域产出盲区报数",
+      "note": "多域元认知：域名 14 / 有语料 14 / 有候选 14 / 盲区 0；候选 74"
+    },
+    {
+      "item": "MET",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（清单陈旧）；hungry 无出口报 WARN",
+      "note": "认知代谢：判据 165，hungry（无消费者）0（0.0%）；hungry 无出口 0｜三力总表：元认知消费 10/11｜矛盾 守32/无守0｜归因类目级守 4/4"
+    },
+    {
+      "item": "FS",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（清单陈旧/自证失败/族人数阈值反复活）；语义复核候选只报数，无成员数上限",
+      "note": "族语义复核：族 19｜有候选族 10｜少数 cell 候选 26｜反复活扫描发现问题"
+    },
+    {
+      "item": "SH",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（清单陈旧）；健康维度状态报数",
+      "note": "自身健康视图：ok 6 / warn 4 / crit 0 / unknown 0（共 10 维）"
+    },
+    {
+      "item": "REF-USE",
+      "level": "观测",
+      "doc": "在场",
+      "guard": "只报数（冷存检索留痕；未测warm读取）",
+      "note": "ref-access检索记录 1 条"
+    },
+    {
+      "item": "SO",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（derived 未排除出 impl_hash）",
+      "note": "SELF_OUTPUTS 对账：derived 53 / 漏登记 0"
+    },
+    {
+      "item": "CM",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（无映射）；同号多段=append-only 不判红",
+      "note": "计数器归一：R 号 332 段（max R480）；映射 R↔第N轮 45 条；多段轮 10 个（append-only）"
+    },
+    {
+      "item": "HB",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（待裁/已裁>1 越线）；不自动降级",
+      "note": "人裁带宽：待裁 25 / 已裁 102 = 0.24（阈值 1.0）"
+    },
+    {
+      "item": "GS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（不可执行/地图陈旧>阈值）；不判行数",
+      "note": "大文件分区导航：8208 行、162 函数、18 分区（陈旧 0）；不硬拆（无判据约束行数）"
+    },
+    {
+      "item": "RW",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（陈旧）；逾期 WARN；open 报数",
+      "note": "剩余工作：4 项（open 4 / done 0；JR 未收敛 0 / task-queue 0 / C-todo 0 / self-health 4；逾期 0）"
+    },
+    {
+      "item": "PL",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（视图陈旧/未交付先验收/验收无证据/无认知回流/假引用/假复用/坏行）；逾期WARN；open报数",
+      "note": "PIL登记任务 19（open 0 / delivered 0 / accepted 19 / rejected 0）；projects 2；验收含认知回流 19；外部observer验收 2（assistant内部验收 17）；含复用声明 16；逾期 0"
+    },
+    {
+      "item": "RL",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（视图陈旧/未登记准入/坏事件）；复审到期WARN；冷存orphan WARN（只报不删）",
+      "note": "references 112（登记 112；未登记 0；round/theory/pointer=21/57/34）；复审到期 0；冷存 235（orphan 0 / 未访问 235）；检索留痕 1；再晋升请求 1"
+    },
+    {
+      "item": "CL",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "ERROR（视图陈旧/载体对象未登记/坏事件）；复审到期WARN",
+      "note": "跨载体生命周期：对象 1467（criteria 165/docket 2；已登记 1464/未登记 3；复审到期 1）；已登记载体 criteria/docket/growth/mechanism；未迁移 "
+    },
+    {
+      "item": "PG",
+      "level": "观测",
+      "doc": "未通过",
+      "guard": "ERROR（manifest/视图缺失或陈旧、golden-path登记不全）；未迁载体WARN",
+      "note": "模式治理：载体6（golden-path1/已迁6/未迁0）；breadth=1.00 depth_proc=0.87 depth_sub=0.77 adoption_avg=4.33/3.83；patterns=15；程序性≠实质（auto:class-rule keep不计实质案例）"
+    },
+    {
+      "item": "SRL",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（超硬线无白名单）；软线无白名单/逾期 WARN",
+      "note": "规模红线：软线 1000 / 硬线 2000；超限 7（硬 0 未白名单）；已转正 0"
+    },
+    {
+      "item": "DO",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（缺/陈旧）",
+      "note": "运行时数据依赖观测：131 判据中 109 有实读（22 空=纯文本签名不读文件）；dep_observe 签名适配"
+    },
+    {
+      "item": "OBS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（观测未入册/逾期）；不判红",
+      "note": "观测处置册：4 观测（入册 4 / 未入册 0）"
+    },
+    {
+      "item": "MB",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（有成员无 members_by / 迁族缺依据）",
+      "note": "机制族成员依据：19 族有成员；members_by 缺 0；迁族记录 10（不完整 0）"
+    },
+    {
+      "item": "RC",
+      "level": "体检位",
+      "doc": "未通过",
+      "guard": "WARN（近 20 轮无任何补正回流 R 条=真缺步）；无新判据仅观测",
+      "note": "四步闭环口径：近 16 轮｜新增 born_from 判据 0 轮｜非判据类处置（观测）16 轮｜无任何回流处置 16 轮"
+    },
+    {
+      "item": "MP",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（后靠/记错探针命中）",
+      "note": "三类问题探针：后靠 0 条｜记错(强推测) 10 条｜级联影响面见 meta_probe --changed"
+    },
+    {
+      "item": "TB",
+      "level": "体检位",
+      "doc": "WARN",
+      "guard": "WARN（有效依据/在期 waiver 皆无=拍数候选；waiver 到期自动回告警）",
+      "note": "数值常量 69｜粗筛 code 15/doc 12/none 42｜逐项：有证据 8/非阈值 11/在期waiver 20/未处置 3（失约0 无效0 漂移0）"
+    },
+    {
+      "item": "ET",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（waive 逾期）/ WARN（open 未处置）",
+      "note": "D 条 91｜5 类｜landed 3｜waived 2｜open 0｜逾期 0"
+    },
+    {
+      "item": "UA",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（任何未结项逾期）/ WARN（未分流/未知状态/缺triage）；awaiting_user 只报数",
+      "note": "用户待办 15｜done 12｜dropped/边界关闭 3｜待用户 0｜已路由/执行 0｜未分流 0｜逾期 0"
+    },
+    {
+      "item": "DM",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（waived 未统一）",
+      "note": "四套处置体系 4｜冲突 5｜waived 统一 是"
+    },
+    {
+      "item": "IN",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "PASS",
+      "note": "open 364 条；判别字段 form/form_by 齐备 364；定域：新入库缺 0 / 存量不可恢复 0"
+    },
+    {
+      "item": "SP",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR(BROKEN)/WARN(EMPTY/PARTIAL)",
+      "note": "12格 VERIFIED 10/PARTIAL 1/NA 1/EMPTY 0/BROKEN 0；归因四要素合规 150/209"
+    },
+    {
+      "item": "DOCNUM",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "WARN（存量历史观测未全时点化；--strict 可判红）",
+      "note": "文档断言式读数未回源 5 处（首处 references/122-R467-真验证链闭环SOP.md:63）——数字随系统状态腐化，须改 `@reading <只读命令>` 或 `@quote <R号/日期>`；逐条见 scripts/docnum.py --scan"
+    },
+    {
+      "item": "RULINGS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（逾期且无兜底口径）/ WARN（存量缺口）",
+      "note": "裁定 30 条全为 active（自定 27 / 未决 0）：回退可解析、失效条件可观测、分类与兜底口径齐备；当前生效口径 30 条"
+    },
+    {
+      "item": "TD",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "条件分支 now()→WARN；打时间戳放行（AST 分流）",
+      "note": "条件分支 now() 0 处"
+    },
+    {
+      "item": "ESS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=0（已满足）",
+      "note": "E1 Progressive disclosure｜机检=structural｜载体=可解析"
+    },
+    {
+      "item": "ESS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=0（已满足）",
+      "note": "E2 Practice loop｜机检=partial｜载体=可解析"
+    },
+    {
+      "item": "ESS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=0（已满足）",
+      "note": "E3 Cognition governance｜机检=structural｜载体=可解析"
+    },
+    {
+      "item": "ESS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=0（已满足）",
+      "note": "E4 Honest verification｜机检=partial｜载体=可解析"
+    },
+    {
+      "item": "ESS",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=0（已满足）",
+      "note": "E5 Self-awareness instrument｜机检=structural｜载体=可解析"
+    },
+    {
+      "item": "ESS-A2",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=0（已满足）",
+      "note": "A2-M-SRC declared"
+    },
+    {
+      "item": "ESS-A2",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=0（已满足）",
+      "note": "A2-M-AP declared"
+    },
+    {
+      "item": "ESS-A2",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=0（已满足）",
+      "note": "A2-M-SEED declared"
+    },
+    {
+      "item": "ESS-IF",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=0（已满足）",
+      "note": "宿主编译单元=skill 目录（装载接口）；认知本体=E1–E5（本契约）"
+    },
+    {
+      "item": "HCAP",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "声明-证据错配判红；unverified 如实报 WARN",
+      "note": "3 宿主：workbuddy=自洽, opencode=自洽, deepseek-harness=自洽"
+    },
+    {
+      "item": "HSYNC",
+      "level": "体检位",
+      "doc": "闭合",
+      "guard": "内部引用悬空/入口脚本缺/config 源缺 ⇒ 报红",
+      "note": "refs=23 dangling=0"
+    },
+    {
+      "item": "HPEER",
+      "level": "观测面（R225）",
+      "doc": "观测",
+      "guard": "否（无宿主声明；零宿主不判绿也不判红）",
+      "note": "未声明宿主安装点，隔离副本不适用；非 PASS、非 FAIL，零宿主不判绿，仅观察态"
+    },
+    {
+      "item": "BAK",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（嵌套备份＝净增长产生层，单份备份不算）",
+      "note": "archive 下 .bak* 目录内不得再嵌 .bak*；无套娃"
+    },
+    {
+      "item": "NEG",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "EXIT=1（清单陈旧）/ WARN（残余须人工定位）",
+      "note": "会判红 87 条：本体可派生形态 86、形态在委托目标 0、残余 1；人写样例 85 / 机器实跑覆盖 0 / 并集 85（三者与形态不可互换：前两者证「试过」，形态证「有出口」）"
+    },
+    {
+      "item": "BAC",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（触发无动作）/ WARN（空转、净增长未证、双源阈值）",
+      "note": "触发 10 项（越线 9）/ 动作：裁定 30、治理记录 12；逐条对账，计数只作观测面"
+    },
+    {
+      "item": "MTF",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "EXIT=1（复现无载体/载体不在索引/内容不对账/清单陈旧）/ WARN（统一母规则未逐条落地）",
+      "note": "复现母题 5 组｜有载体 5 组｜成员清单以源哈希为键，改声明不重扫即红"
+    },
+    {
+      "item": "CLG",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）",
+      "note": "delivery 源=delivery-no-pseudoblock｜条目 12｜机判 7｜非机判 5｜委托 0；非机判须调用方给证据，不给即 UNPROVEN"
+    },
+    {
+      "item": "CLG",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）",
+      "note": "prd 源=prd-closure-audit｜条目 28｜机判 15｜非机判 13｜委托 0；非机判须调用方给证据，不给即 UNPROVEN"
+    },
+    {
+      "item": "CLG",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）",
+      "note": "bid 源=bid-tech-proposal｜条目 13｜机判 4｜非机判 9｜委托 1；非机判须调用方给证据，不给即 UNPROVEN"
+    },
+    {
+      "item": "CLG",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "EXIT=1（规格体检失败/探针无判别力/委托目标不存在）/ WARN（非机判项计数）",
+      "note": "topology 源=collab-topology-audit｜条目 11｜机判 4｜非机判 7｜委托 0；非机判须调用方给证据，不给即 UNPROVEN"
+    },
+    {
+      "item": "SC",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR(R2假覆盖)/WARN(R1未声明,R4纯入参)",
+      "note": "165 条判据/719 扫描位；OK 157/WARN 8/RISK 0/ERROR 0；依据 declared5,delegated109,derived44,param7；自证 PASS"
+    },
+    {
+      "item": "NV",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR(N2/N3)/WARN(N1)",
+      "note": "N1 静默 0 处 / N2 fail-open 0 处 / N3 吞通过 0 处；另排除清理位 7 处、'未配置返默认'3 处（FileNotFoundError）、fail-closed 返真 3 处（异常时门禁更严非降级）、可预期态 23 处（精确类型AttributeError/FileNotFoundError/ImportError/OSError/UnicodeError/ValueError，裸 except/Exception 不豁免）——四类排除均单独报数，不静默缩小射程（R212）"
+    },
+    {
+      "item": "L3",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR(样本失败)/WARN(缩水/状态失效)",
+      "note": "样本 26 个；覆盖'为修缺陷而生'判据 12/13（豁免 1；从未判错的 152 条不要求样本）；上次 2026-12-26T12:10:03，通过 26/26"
+    },
+    {
+      "item": "TRJ",
+      "level": "体检位",
+      "doc": "趋势不可判",
+      "guard": "ERROR(DIRTY/REGRESS)/UNPROVEN 不红",
+      "note": "UNPROVEN；本工作区 1 点 / 1 段（末段 1 点）；跨 sig 的点语义不可比"
+    },
+    {
+      "item": "HC",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR(H1)/WARN(H2)",
+      "note": "H1 0 / H2 0 / 用途未判定 6；粒度：机制判据 164 条 vs 实例体检位 1 条（分开计数，不互相冒充）"
+    },
+    {
+      "item": "LC",
+      "level": "体检位",
+      "doc": "有缺口",
+      "guard": "WARN（机制位未判据化）；不判红（存量为挂账，不得当通过）",
+      "note": "机制位 248：判据化 71（28.6%）/ 仅散文呈现 128 / 待建 33 / 无着落 16；非机制位 312 不计入分母（config 121 / sample 156 / ledger 35）；未定性 0 / 不可判 244"
+    },
+    {
+      "item": "OP",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（使用未声明的算子）；WARN（operators 与 relations/objects 双源漂移）",
+      "note": "算子声明 33 项 ⊇ 实际使用 6 项；缺 0 项；双源漂移 关系 0 / 对象 0"
+    },
+    {
+      "item": "DG",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（元层 >70% / 零域层判据）",
+      "note": "域层 69（索引 5 + closure-domains 64）/ 元层 160（元层占比 70%；按默认归元层 65 条）"
+    },
+    {
+      "item": "RF",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "WARN（外源引用无双向回执）；不判红（存量为挂账）",
+      "note": "外源 13；目标侧缺 0；来源侧未回流 0；孤儿 0"
+    },
+    {
+      "item": "SV",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "ERROR（sat/unsat/undetermined 未逐条实跑）",
+      "note": "样本 5｜登记 165，sat 165 / unsat 165"
+    },
+    {
+      "item": "MT1",
+      "level": "体检位",
+      "doc": "可验证 14/16",
+      "guard": "四格 + 作用域可判否（三段合取；枚举不得称有边界）",
+      "note": "bounded 3｜unfalsifiable 0(-)｜asserted 2(loop,writing)｜witnessed 11"
+    },
+    {
+      "item": "MT2",
+      "level": "体检位",
+      "doc": "挂接 2/16",
+      "guard": "双向：律→判据(probes) / 判据→律(method 字段)",
+      "note": "no_probe 14(A1,A6,A7,J,M-05,M1…)｜no_instance 16"
+    },
+    {
+      "item": "MT3",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "证据级词表 E1,E2,E3-witness,E3-counter,E3-weaken",
+      "note": "禁用：E3-ext,E3,E4（未验证不是低一级的证据）"
+    },
+    {
+      "item": "MT4",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "结构哈希执行器（R53 D11 补执行器）",
+      "note": "四域签名 universe|R2|V2"
+    },
+    {
+      "item": "MT5",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "kind=predicate ∧ predicate 非空 ∧ neg_example 非空",
+      "note": "scope_asserted 0(-)：声称谓词化但点不出使 P 为假的对象"
+    },
+    {
+      "item": "MT6",
+      "level": "体检位",
+      "doc": "族覆盖 7/9｜条目加权 66.2%",
+      "guard": "族→律映射悬空 ⇒ EXIT=1；未映射族报数并须有理由",
+      "note": "未映射 2 族名词,未归类；悬空 0-；判据侧 method 字段 91/165"
+    },
+    {
+      "item": "MT7",
+      "level": "体检位",
+      "doc": "逐族 ratified 7/9",
+      "guard": "五条件现算（非空/无悬空/有理由/可区分/无反例），人不签章",
+      "note": "ratified 作用域,判据形态,口径,在场,派生…｜弱映射 0 族-｜refuted 0-｜不可区分 0-"
+    },
+    {
+      "item": "MT8",
+      "level": "体检位",
+      "doc": "四问齐全 107/165",
+      "guard": "本轮新判据缺任一问 → EXIT=1；存量只报分布",
+      "note": "缺 cell 0｜method 47｜neg_example 10｜observable 2｜guard 6｜会判红却无负例 2 条（真欠账）"
+    },
+    {
+      "item": "VD",
+      "level": "体检位",
+      "doc": "通过",
+      "guard": "自证 10 条断言（往返/反事实/负例×4/自产不漏/漏登记被抓）",
+      "note": "自证 PASS（收据机制本身可判；现行裁定由 verdict --probe 单独查）"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "H-0012",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0037",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0044",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0082",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0115",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0123",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0135",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0136",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0165",
+      "kind": "currency",
+      "detail": "币种错配：H-0165承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/26-认知)——欠提级还落位"
+    },
+    {
+      "id": "H-0222",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0235",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0251",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0253",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0254",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0259",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0262",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0266",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0268",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0275",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0280",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0298",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0307",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0313",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0322",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0335",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0342",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0387",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0389",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0390",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0398",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0409",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0426",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0432",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0433",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0435",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0443",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0444",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0470",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0480",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0485",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0487",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0501",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0503",
+      "kind": "currency",
+      "detail": "币种错配：H-0503承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/scripts/splituni)——欠提级还落位"
+    },
+    {
+      "id": "H-0504",
+      "kind": "currency",
+      "detail": "币种错配：H-0504承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/scripts/req.py)——欠提级还落位"
+    },
+    {
+      "id": "H-0506",
+      "kind": "currency",
+      "detail": "币种错配：H-0506承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/17-大体)——欠提级还落位"
+    },
+    {
+      "id": "H-0512",
+      "kind": "currency",
+      "detail": "币种错配：H-0512承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/SKILL.md)——欠提级还落位"
+    },
+    {
+      "id": "H-0514",
+      "kind": "currency",
+      "detail": "币种错配：H-0514承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/22-实践)——欠提级还落位"
+    },
+    {
+      "id": "H-0539",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0570",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0575",
+      "kind": "currency",
+      "detail": "币种错配：H-0575承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,doc:software-engineering-cognition/refer)——欠提级还落位"
+    },
+    {
+      "id": "H-0583",
+      "kind": "currency",
+      "detail": "币种错配：H-0583承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/scripts/md2docx.)——欠提级还落位"
+    },
+    {
+      "id": "H-0584",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0585",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0586",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0588",
+      "kind": "currency",
+      "detail": "币种错配：H-0588承诺建律却兑付为落位(waive:R174裁定unmapped不造律，转显式豁免待覆盖率提升@2027,skill:bid-tech-proposal/references/04-do)——欠提级还落位"
+    },
+    {
+      "id": "H-0589",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0591",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0592",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0636",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0700",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0707",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0733",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0741",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0749",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0751",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0757",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0765",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0782",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0784",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0785",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "H-0789",
+      "kind": "ruling",
+      "detail": "裁定外推：waive 引用 R174 作豁免依据，但权威裁定源无此号（裁定号格式为 RUL-\\d+，轮次号不能当裁定号）"
+    },
+    {
+      "id": "R-RULE-10",
+      "kind": "cult_bulk",
+      "n": 13,
+      "ids": [
+        "H-0006",
+        "H-0218",
+        "H-0231",
+        "H-0236",
+        "H-0261",
+        "H-0263",
+        "H-0304",
+        "H-0402",
+        "H-0419",
+        "H-0595",
+        "H-0631",
+        "H-0648",
+        "H-0660"
+      ],
+      "core": []
+    },
+    {
+      "turn": "R38",
+      "q": "append-only 历史块缺陷怎么合法闭环 补正覆盖",
+      "mode": "alias",
+      "hits": [
+        "MM-17",
+        "MM-05",
+        "MM-06",
+        "MM-09",
+        "MM-11",
+        "MM-16"
+      ],
+      "expected_present": true,
+      "settled_flag": true
+    },
+    {
+      "turn": "R39",
+      "q": "pending-rule 兑现 替换 批量建律 声明未执行",
+      "mode": "alias",
+      "hits": [
+        "MM-10",
+        "MM-05",
+        "MM-17",
+        "MM-18",
+        "MM-06",
+        "MM-11",
+        "MM-12",
+        "MM-13",
+        "MM-15",
+        "MM-19",
+        "MM-20"
+      ],
+      "expected_present": true,
+      "settled_flag": true
+    },
+    {
+      "turn": "R40",
+      "q": "假兑现 币种错配 落位降级 守恒对账",
+      "mode": "alias",
+      "hits": [
+        "MM-10",
+        "MM-14",
+        "MM-09",
+        "MM-11",
+        "MM-12",
+        "MM-13",
+        "MM-15"
+      ],
+      "expected_present": true,
+      "settled_flag": true
+    },
+    {
+      "turn": "R41",
+      "q": "停在人判边界 收束未知 具象化把未知变队列",
+      "mode": "alias",
+      "hits": [
+        "MM-10",
+        "MM-20"
+      ],
+      "expected_present": true,
+      "settled_flag": true
+    },
+    {
+      "kind": "alignment",
+      "pending": 55,
+      "aligned": 1,
+      "reasons": {
+        "j_incomplete": 36,
+        "no_strong_hit": 17,
+        "struct_aligned": 1,
+        "no_strong_hit|struct": 1
+      },
+      "by_rule": {
+        "R-RULE-10": 1
+      },
+      "coord_authority": [
+        {
+          "kind": "coordinate_authority",
+          "domains": 5,
+          "role_rules": 6,
+          "relation_rules": 11,
+          "operator_rules": 5
+        }
+      ],
+      "replay": [
+        {
+          "text": "白名单守卫必须遍历实际全集，名单外元素穿透必须报",
+          "expect": "R-RULE-04",
+          "winner": "R-RULE-04",
+          "reason": "aligned",
+          "ok": true
+        },
+        {
+          "text": "判据作用域反思：缺陷物理量错位，判据的物理量必须",
+          "expect": "R-RULE-10",
+          "winner": "R-RULE-10",
+          "reason": "aligned",
+          "ok": true
+        },
+        {
+          "text": "阈值设置得太低",
+          "expect": null,
+          "winner": null,
+          "reason": "j_incomplete:R,V",
+          "ok": true
+        },
+        {
+          "text": "判据作用域下的同一物理量不可测不等于不达标，坐标",
+          "expect": "R-RULE-10",
+          "winner": "R-RULE-10",
+          "reason": "aligned",
+          "ok": true
+        },
+        {
+          "text": "同类判据多次复发，必须分区取证，参考值来自权威标",
+          "expect": "R-RULE-13",
+          "winner": "R-RULE-13",
+          "reason": "aligned",
+          "ok": true
+        },
+        {
+          "text": "判据三件套：样本、自证、负例齐备，合法率误报要否",
+          "expect": "R-RULE-14",
+          "winner": "R-RULE-14",
+          "reason": "aligned",
+          "ok": true
+        },
+        {
+          "text": "pptx text_frame 整框覆盖 sha",
+          "expect": null,
+          "winner": null,
+          "reason": "j_incomplete:O,V|struct:no_struct_hit",
+          "ok": true
+        },
+        {
+          "text": "阈值与对齐都需要关注",
+          "expect": null,
+          "winner": null,
+          "reason": "j_incomplete:V",
+          "ok": true
+        },
+        {
+          "text": "物理量 判据作用域 不可测",
+          "expect": null,
+          "winner": null,
+          "reason": "j_incomplete:V",
+          "ok": true
+        }
+      ],
+      "turn": "R43"
+    },
+    {
+      "id": "H-0038",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:R,V",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0137",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:V",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0139",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:V",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0239",
+      "ok": false,
+      "candidate": null,
+      "reason": "no_strong_hit",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0283",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:O,V",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0311",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:R,V",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0318",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:V",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0319",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:R",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0374",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:V",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0375",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:R,V",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0377",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:V",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "id": "H-0404",
+      "ok": false,
+      "candidate": null,
+      "reason": "j_incomplete:R",
+      "margin": 0,
+      "evidence": null,
+      "turn": "R43",
+      "kind": "alignment"
+    },
+    {
+      "carrier": "references",
+      "object_source": "references/*.md",
+      "resolvable": true,
+      "detail": "glob 112 命中"
+    },
+    {
+      "carrier": "criteria",
+      "object_source": "archive/.criteria-index.json",
+      "resolvable": true,
+      "detail": "实存"
+    },
+    {
+      "carrier": "docket",
+      "object_source": "archive/.judgment-docket.json",
+      "resolvable": true,
+      "detail": "实存"
+    },
+    {
+      "carrier": "mechanism",
+      "object_source": "archive/.mechanism-map.json",
+      "resolvable": true,
+      "detail": "实存"
+    },
+    {
+      "carrier": "growth",
+      "object_source": "archive/governance/growth-ledger.md",
+      "resolvable": true,
+      "detail": "实存"
+    },
+    {
+      "carrier": "pil",
+      "object_source": "archive/governance/practice-loop.jsonl",
+      "resolvable": true,
+      "detail": "实存"
+    },
+    {
+      "carrier": "__summary__",
+      "object_source": "",
+      "resolvable": null,
+      "detail": "6 载体 / 6 对象源可解析 / 0 有议题"
+    }
+  ],
+  "budget": {
+    "ref_total": 557933,
+    "ref_softline": 200000,
+    "ref_hardline": 500000,
+    "headroom": -357933,
+    "headroom_pct": -178.97,
+    "skill_load": 10469,
+    "skill_headroom": 9531,
+    "skill_headroom_pct": 47.65,
+    "skill_load_warnline": 20000,
+    "capacity_4d": {
+      "T_ref": 557933,
+      "T_skill": 10469,
+      "delta_T": 76824,
+      "delta_T_source": "rotate_archive.apply R33",
+      "H_ref_pct": -178.97,
+      "H_skill_pct": 47.65,
+      "A_active": 1,
+      "A_detail": "2026-12-25 16:40:58 / 迁出 127984 B / 证据有效=True",
+      "P_resolvable": 1.0,
+      "P_detail": "239/239 唯一（归档 236/236 + 治理账本 3/3）",
+      "rotate_due": true,
+      "prebudget_line": 160000,
+      "prebudget_headroom_pct": 20.0
+    }
+  },
+  "swallow_trace": [],
+  "verdict_receipt": "收据已写：FAIL@aa94da5d（601 源）"
+}

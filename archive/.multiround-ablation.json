@@ -2,7 +2,7 @@
  "schema": 1,
  "role": "derived",
  "why": "多轮认知消融：分层逐轮、容量受限、跨轮单调、判别力回测、复判触发（吸收游戏实践多轮融合）",
- "n_criteria": 154,
+ "n_criteria": 165,
  "cap_per_round": 10,
  "self_assess_every": 5,
  "layers": {
@@ -24,10 +24,10 @@
   "broken_provenance": {
    "label": "来源层",
    "note": "born_from 断链——repair_only，补来源不删判据",
-   "n": 29
+   "n": 40
   }
  },
- "n_rounds": 6,
+ "n_rounds": 7,
  "rounds": [
   {
    "round": 1,
@@ -43,12 +43,12 @@
      "revisit_if": "该族新增 member（重新承重）"
     }
    ],
-   "remaining_after": 154,
+   "remaining_after": 165,
    "replay": {
     "prev_round": 0,
     "prev_objects": [],
     "prev_remaining": null,
-    "remaining_after": 154,
+    "remaining_after": 165,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -84,14 +84,14 @@
      "revisit_if": "该算子新增判据承载"
     }
    ],
-   "remaining_after": 154,
+   "remaining_after": 165,
    "replay": {
     "prev_round": 1,
     "prev_objects": [
      "MM-16"
     ],
-    "prev_remaining": 154,
-    "remaining_after": 154,
+    "prev_remaining": 165,
+    "remaining_after": 165,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -127,14 +127,14 @@
      "revisit_if": "该量子类新增判据"
     }
    ],
-   "remaining_after": 154,
+   "remaining_after": 165,
    "replay": {
     "prev_round": 2,
     "prev_objects": [
      "ORDER"
     ],
-    "prev_remaining": 154,
-    "remaining_after": 154,
+    "prev_remaining": 165,
+    "remaining_after": 165,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -224,14 +224,14 @@
      "revisit_if": "补 born_from 后从积压移除"
     }
    ],
-   "remaining_after": 154,
+   "remaining_after": 165,
    "replay": {
     "prev_round": 3,
     "prev_objects": [
      "existence"
     ],
-    "prev_remaining": 154,
-    "remaining_after": 154,
+    "prev_remaining": 165,
+    "remaining_after": 165,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -249,7 +249,7 @@
    "merged_to": "repair_only:补来源",
    "feedforward": {
     "next_layer": "broken_provenance",
-    "note": "本层继续分片（余 19 对象）"
+    "note": "本层继续分片（余 30 对象）"
    },
    "prev_guide_check": {
     "verdict": "命中",
@@ -339,7 +339,7 @@
      "revisit_if": "补 born_from 后从积压移除"
     }
    ],
-   "remaining_after": 154,
+   "remaining_after": 165,
    "replay": {
     "prev_round": 4,
     "prev_objects": [
@@ -354,8 +354,8 @@
      "cogledger.py#check_exit",
      "cogledger.py#check_layers"
     ],
-    "prev_remaining": 154,
-    "remaining_after": 154,
+    "prev_remaining": 165,
+    "remaining_after": 165,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -373,7 +373,7 @@
    "merged_to": "repair_only:补来源",
    "feedforward": {
     "next_layer": "broken_provenance",
-    "note": "本层继续分片（余 9 对象）"
+    "note": "本层继续分片（余 20 对象）"
    },
    "prev_guide_check": {
     "verdict": "命中",
@@ -455,9 +455,15 @@
      "impact": 1,
      "repair_only": true,
      "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_skeleton_reconciliation",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
     }
    ],
-   "remaining_after": 154,
+   "remaining_after": 165,
    "replay": {
     "prev_round": 5,
     "prev_objects": [
@@ -472,8 +478,8 @@
      "check_landing_forms",
      "check_origin"
     ],
-    "prev_remaining": 154,
-    "remaining_after": 154,
+    "prev_remaining": 165,
+    "remaining_after": 165,
     "verdict": "no_bearing_deleted"
    },
    "produced": [
@@ -485,12 +491,13 @@
     "ledger_append.py#check_jr_blocks",
     "semantic_alignment.py#check_coordinate_authority",
     "semantic_alignment.py#check_struct_alignment",
-    "check_token_cost_governance"
+    "check_token_cost_governance",
+    "check_skeleton_reconciliation"
    ],
    "merged_to": "repair_only:补来源",
    "feedforward": {
-    "next_layer": null,
-    "note": "全层完成→复判窗口"
+    "next_layer": "broken_provenance",
+    "note": "本层继续分片（余 10 对象）"
    },
    "prev_guide_check": {
     "verdict": "命中",
@@ -507,7 +514,132 @@
     "ledger_append.py#check_jr_blocks",
     "semantic_alignment.py#check_coordinate_authority",
     "semantic_alignment.py#check_struct_alignment",
-    "check_token_cost_governance"
+    "check_token_cost_governance",
+    "check_skeleton_reconciliation"
+   ],
+   "self_assess": null
+  },
+  {
+   "round": 7,
+   "layer": "broken_provenance",
+   "layer_label": "来源层",
+   "layer_note": "born_from 断链——repair_only，补来源不删判据",
+   "chunk": 4,
+   "objects": [
+    {
+     "name": "check_round_alignment",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_carrier_kernel",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "carrier_kernel.py#check_carrier",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "skeleton_reconciliation.py#check_frame_anchor",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "skeleton_reconciliation.py#check_pattern_consume",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "disposition_chain.py#check_dispositions",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "ledger_append.py#check_anchor_format",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "skeleton_reconciliation.py#check_layer_model_anchor",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "skeleton_reconciliation.py#check_sop_anchor",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    },
+    {
+     "name": "check_loop_disposition",
+     "impact": 1,
+     "repair_only": true,
+     "revisit_if": "补 born_from 后从积压移除"
+    }
+   ],
+   "remaining_after": 165,
+   "replay": {
+    "prev_round": 6,
+    "prev_objects": [
+     "target_audit.py#check_target_contract",
+     "port_audit.py#check_port",
+     "pack_audit.py#check_pack",
+     "method_index.py#check_methods",
+     "index_audit.py#check_satisfaction_relation",
+     "ledger_append.py#check_jr_blocks",
+     "semantic_alignment.py#check_coordinate_authority",
+     "semantic_alignment.py#check_struct_alignment",
+     "check_token_cost_governance",
+     "check_skeleton_reconciliation"
+    ],
+    "prev_remaining": 165,
+    "remaining_after": 165,
+    "verdict": "no_bearing_deleted"
+   },
+   "produced": [
+    "check_round_alignment",
+    "check_carrier_kernel",
+    "carrier_kernel.py#check_carrier",
+    "skeleton_reconciliation.py#check_frame_anchor",
+    "skeleton_reconciliation.py#check_pattern_consume",
+    "disposition_chain.py#check_dispositions",
+    "ledger_append.py#check_anchor_format",
+    "skeleton_reconciliation.py#check_layer_model_anchor",
+    "skeleton_reconciliation.py#check_sop_anchor",
+    "check_loop_disposition"
+   ],
+   "merged_to": "repair_only:补来源",
+   "feedforward": {
+    "next_layer": null,
+    "note": "全层完成→复判窗口"
+   },
+   "prev_guide_check": {
+    "verdict": "命中",
+    "expect": "broken_provenance",
+    "actual": "broken_provenance",
+    "match": true
+   },
+   "backlog_recovered": [
+    "check_round_alignment",
+    "check_carrier_kernel",
+    "carrier_kernel.py#check_carrier",
+    "skeleton_reconciliation.py#check_frame_anchor",
+    "skeleton_reconciliation.py#check_pattern_consume",
+    "disposition_chain.py#check_dispositions",
+    "ledger_append.py#check_anchor_format",
+    "skeleton_reconciliation.py#check_layer_model_anchor",
+    "skeleton_reconciliation.py#check_sop_anchor",
+    "check_loop_disposition"
    ],
    "self_assess": null
   }
@@ -524,5 +656,5 @@
   "errors": [],
   "warnings": []
  },
- "src_hash": "84cc3a254cde7f36"
+ "src_hash": "4ccf9b0b525b27b1"
 }

@@ -211,6 +211,26 @@
    ],
    "impl_by": "law_cultivation:R41(src=## A11 · 裁定受认知约束律（Ruling binds to cognition, not to rank）)",
    "status": "implemented"
+  },
+  {
+   "id": "R-RULE-18",
+   "name": "载体可用性须能读出字节",
+   "law": "exists() 对云占位符为真而 open 抛 EINVAL；指针判据须取能读出字节；事实锚=readable",
+   "impl": [
+    "check_motif_carrier"
+   ],
+   "impl_by": "motif_mine:R183(MM-02,锚=readable)",
+   "status": "implemented"
+  },
+  {
+   "id": "R-RULE-19",
+   "name": "元门禁自验律",
+   "law": "守门层自身必须被独立验证——一个没有自证入口的守门人，其放行不可信。自证必须含负例（能抓住被注入的缺陷），且验证对象必须是激活的守门文件本身：验证非激活文件不算验守门人。",
+   "impl": [
+    "cognition_gate.py#gate_selftest"
+   ],
+   "impl_by": "law_cultivation:R41(src=## C59 · 元门禁自验律)",
+   "status": "implemented"
   }
  ],
  "role": "authoritative"

@@ -129,6 +129,34 @@
     "after": 1,
     "ok": true
    }
+  },
+  {
+   "at": "2026-12-25 15:35",
+   "sections": [
+    "记忆触发纪律（跨宿主记忆自足·送断修复）"
+   ],
+   "moved_bytes": 1851,
+   "dest": "references/44-SKILL载荷下沉存档.md",
+   "skill_before": 5648,
+   "skill_after": 3958,
+   "sections_after": 1,
+   "conservation": {
+    "dest_grew": true,
+    "skill_shrank_eq": true,
+    "count_eq": true
+   },
+   "backup": "SKILL.md.bak_sink_20261225_153503",
+   "anchor_recheck": {
+    "checked": [
+     "五类认知状态生长"
+    ],
+    "failed": []
+   },
+   "gate_diff": {
+    "before": 1,
+    "after": 1,
+    "ok": true
+   }
   }
  ],
  "last_conservation_ok": true

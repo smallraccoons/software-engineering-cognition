@@ -22,12 +22,12 @@
   "coverage": {
    "world": "覆盖率/射程：coverage、scope declaration",
    "reading": {
-    "criterion_candidates": 83,
-    "cell_gap": 36,
+    "criterion_candidates": 82,
+    "cell_gap": 35,
     "quantum_gap": 47
    },
    "status": "warn",
-   "note": "矩阵空位候选 83（格缺 36/量子缺 47）= 覆盖缺口"
+   "note": "矩阵空位候选 82（格缺 35/量子缺 47）= 覆盖缺口"
   },
   "freshness": {
    "world": "新鲜度：构建产物 stale 检测（源码变更 → 产物失效）",
@@ -40,39 +40,40 @@
   "throughput": {
    "world": "吞吐/性能：延迟、耗时、回归（SRE latency）",
    "reading": {
-    "specimens_at": "2026-12-23T14:57:21",
+    "specimens_at": "2026-12-26T12:10:03",
     "gate_ok": null
    },
    "status": "ok",
-   "note": "specimens 26/26（at 2026-12-23T14:57:21）"
+   "note": "specimens 26/26（at 2026-12-26T12:10:03）"
   },
   "coupling": {
    "world": "耦合/依赖：fan-in/fan-out、循环依赖",
    "reading": {
-    "modules": 167,
-    "edges": 358,
-    "top_edges": 130,
-    "lazy_edges": 228,
+    "modules": 190,
+    "edges": 400,
+    "top_edges": 145,
+    "lazy_edges": 255,
     "max_fan_in": {
      "module": "paths",
-     "count": 103
+     "count": 110
     },
     "max_fan_out": {
      "module": "cognition_gate",
-     "count": 90
+     "count": 93
     },
     "cycles": 0,
     "cycle_modules": [],
-    "lazy_cycles": 4,
+    "lazy_cycles": 5,
     "lazy_cycle_modules": [
      "active_cognition_loop,budget_action,cognition_gate,cognition_loop_ext,collision_scan,deep_absorption,growth_loop,ledger_append,spaces",
+     "absorption_depth,reuse_engagement",
      "harvest,harvest_external",
      "install_receipt,pack",
      "ledger_paths,paths"
     ]
    },
    "status": "ok",
-   "note": "模块依赖 167 模块/358 边（顶层 130 / 延迟 228）；fan-in 最高 paths=103；fan-out 最高 cognition_gate=90；顶层运行时循环 0 组（无）；延迟import环 4 组（仅观测，不断言缺陷）"
+   "note": "模块依赖 190 模块/400 边（顶层 145 / 延迟 255）；fan-in 最高 paths=110；fan-out 最高 cognition_gate=93；顶层运行时循环 0 组（无）；延迟import环 5 组（仅观测，不断言缺陷）"
   },
   "metabolism": {
    "world": "代谢/活性：无引用/死代码检测（本仓 hungry=无消费者）",
@@ -87,10 +88,10 @@
    "world": "可追溯：born_from/溯源（provenance）",
    "reading": {
     "born_from": 125,
-    "total": 154
+    "total": 165
    },
    "status": "warn",
-   "note": "born_from 覆盖 125/154"
+   "note": "born_from 覆盖 125/165"
   },
   "separation": {
    "world": "关注点分离：单一职责/上帝模块（god node）",
@@ -117,5 +118,5 @@
   "total": 10
  },
  "missing_world_dims": [],
- "src_hash": "433497306cc2c817"
+ "src_hash": "b69f20d55b49f23a"
 }

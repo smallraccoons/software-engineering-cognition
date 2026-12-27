@@ -72,9 +72,9 @@
     "workbuddy",
     "workspace"
    ],
-   "game_versions": 33,
+   "game_versions": 43,
    "game_detail_files": 223,
-   "engine_sessions_total": 183
+   "engine_sessions_total": 346
   }
  },
  "timeline": {
@@ -87,6 +87,11 @@
    9,
    10,
    45,
+   71,
+   73,
+   141,
+   167,
+   168,
    174,
    175,
    176,
@@ -306,11 +311,34 @@
    419,
    420,
    424,
-   425
+   425,
+   426,
+   427,
+   428,
+   450,
+   451,
+   452,
+   458,
+   459,
+   460,
+   461,
+   462,
+   463,
+   464,
+   467,
+   468,
+   469,
+   470,
+   471,
+   472,
+   474,
+   480,
+   481,
+   482
   ],
-  "total_rounds": 228,
+  "total_rounds": 256,
   "first": 1,
-  "last": 425,
+  "last": 482,
   "heading_rounds": [
    11,
    12,
@@ -583,9 +611,39 @@
    419,
    420,
    424,
-   425
+   425,
+   426,
+   427,
+   428,
+   450,
+   451,
+   452,
+   453,
+   454,
+   455,
+   456,
+   457,
+   458,
+   459,
+   460,
+   461,
+   462,
+   463,
+   464,
+   467,
+   468,
+   469,
+   470,
+   471,
+   472,
+   474,
+   476,
+   477,
+   478,
+   479,
+   480
   ],
-  "n_heading_rounds": 272,
+  "n_heading_rounds": 302,
   "has_archived_pointer": true,
   "gaps": [
    2,
@@ -650,9 +708,7 @@
    68,
    69,
    70,
-   71,
    72,
-   73,
    74,
    75,
    76,
@@ -720,7 +776,6 @@
    138,
    139,
    140,
-   141,
    142,
    143,
    144,
@@ -746,8 +801,6 @@
    164,
    165,
    166,
-   167,
-   168,
    169,
    170,
    171,
@@ -784,9 +837,43 @@
    417,
    421,
    422,
-   423
+   423,
+   429,
+   430,
+   431,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439,
+   440,
+   441,
+   442,
+   443,
+   444,
+   445,
+   446,
+   447,
+   448,
+   449,
+   453,
+   454,
+   455,
+   456,
+   457,
+   465,
+   466,
+   473,
+   475,
+   476,
+   477,
+   478,
+   479
   ],
-  "n_gaps": 197,
+  "n_gaps": 226,
   "gaps_only_heading": [
    11,
    12,
@@ -839,8 +926,6 @@
    64,
    65,
    69,
-   71,
-   73,
    92,
    93,
    94,
@@ -860,7 +945,6 @@
    138,
    139,
    140,
-   141,
    142,
    143,
    144,
@@ -880,8 +964,6 @@
    164,
    165,
    166,
-   167,
-   168,
    169,
    170,
    171,
@@ -890,9 +972,18 @@
    186,
    343,
    344,
-   405
+   405,
+   453,
+   454,
+   455,
+   456,
+   457,
+   476,
+   477,
+   478,
+   479
   ],
-  "n_gaps_only_heading": 103,
+  "n_gaps_only_heading": 107,
   "gaps_both_blank": [
    2,
    3,
@@ -987,9 +1078,34 @@
    417,
    421,
    422,
-   423
+   423,
+   429,
+   430,
+   431,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439,
+   440,
+   441,
+   442,
+   443,
+   444,
+   445,
+   446,
+   447,
+   448,
+   449,
+   465,
+   466,
+   473,
+   475
   ],
-  "n_gaps_both_blank": 94,
+  "n_gaps_both_blank": 119,
   "entry_without_heading": [
    1,
    5,
@@ -1049,9 +1165,11 @@
    413,
    414,
    415,
-   416
+   416,
+   481,
+   482
   ],
-  "n_entry_without_heading": 59,
+  "n_entry_without_heading": 61,
   "by_round": {
    "1": {
     "kinds": {
@@ -3487,13 +3605,216 @@
     },
     "n": 3,
     "carriers": []
+   },
+   "426": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "427": {
+    "kinds": {
+     "M": 2,
+     "N": 1,
+     "D": 1,
+     "C": 1,
+     "R": 1
+    },
+    "n": 6,
+    "carriers": []
+   },
+   "428": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "450": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "451": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "452": {
+    "kinds": {
+     "M": 2,
+     "D": 1,
+     "C": 1,
+     "R": 1
+    },
+    "n": 5,
+    "carriers": []
+   },
+   "463": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "467": {
+    "kinds": {
+     "C": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "468": {
+    "kinds": {
+     "C": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "469": {
+    "kinds": {
+     "C": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "470": {
+    "kinds": {
+     "C": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "471": {
+    "kinds": {
+     "N": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "472": {
+    "kinds": {
+     "N": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "474": {
+    "kinds": {
+     "M": 4
+    },
+    "n": 4,
+    "carriers": []
+   },
+   "458": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "71": {
+    "kinds": {
+     "N": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "73": {
+    "kinds": {
+     "N": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "141": {
+    "kinds": {
+     "C": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "167": {
+    "kinds": {
+     "R": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "168": {
+    "kinds": {
+     "C": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "459": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "460": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "461": {
+    "kinds": {
+     "C": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "462": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "464": {
+    "kinds": {
+     "M": 1
+    },
+    "n": 1,
+    "carriers": []
+   },
+   "480": {
+    "kinds": {
+     "C": 2
+    },
+    "n": 2,
+    "carriers": []
+   },
+   "481": {
+    "kinds": {
+     "N": 3
+    },
+    "n": 3,
+    "carriers": []
+   },
+   "482": {
+    "kinds": {
+     "N": 2
+    },
+    "n": 2,
+    "carriers": []
    }
   }
  },
  "round_attestation": {
-  "L1": 334,
-  "L2": 61,
-  "L0": 30,
+  "L1": 366,
+  "L2": 64,
+  "L0": 52,
   "L2_map": {
    "47": [
     "audit-log"
@@ -3699,6 +4020,7 @@
     "criteria.born_from"
    ],
    "160": [
+    "joint-reviews",
     "criteria.born_from"
    ],
    "163": [
@@ -3724,6 +4046,15 @@
    "352": [
     "joint-reviews",
     "archive-md"
+   ],
+   "443": [
+    "joint-reviews"
+   ],
+   "447": [
+    "joint-reviews"
+   ],
+   "448": [
+    "joint-reviews"
    ]
   },
   "L0_list": [
@@ -3756,10 +4087,32 @@
    417,
    421,
    422,
-   423
+   423,
+   429,
+   430,
+   431,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439,
+   440,
+   441,
+   442,
+   444,
+   445,
+   446,
+   449,
+   465,
+   466,
+   473,
+   475
   ],
-  "total": 425,
-  "attest_rate": 0.929
+  "total": 482,
+  "attest_rate": 0.892
  },
  "depth": {
   "dims": [
@@ -3768,7 +4121,7 @@
     "name": "覆盖",
     "question": "一轮改的判据/矛盾/轮次，是否在账本里**齐**（有 born_from / 归因 / 守卫）？",
     "reading": "criteria 覆盖率 / 矛盾守卫率",
-    "value": 0.812,
+    "value": 0.758,
     "min": 0.5,
     "ok": true,
     "short": false
@@ -3778,7 +4131,7 @@
     "name": "复用",
     "question": "上轮产物被**下轮消费**没有（不是只写没人看）？",
     "reading": "n_reuse_edges / n_consumers",
-    "value": 0.383,
+    "value": 0.467,
     "min": 0.3,
     "ok": true,
     "short": false
@@ -3788,7 +4141,7 @@
     "name": "回流",
     "question": "缺陷是否回到**产生层**（不是只在产物层打补丁）？",
     "reading": "n_reflow_entries / n_loops",
-    "value": 0.755,
+    "value": 0.754,
     "min": 0.5,
     "ok": true,
     "short": false
@@ -3798,7 +4151,7 @@
     "name": "证据",
     "question": "结论有没有**可复算证据**（不是凭记忆）？",
     "reading": "n_evidence_cited / n_claims",
-    "value": 1.0,
+    "value": 0.964,
     "min": 0.5,
     "ok": true,
     "short": false
@@ -3808,7 +4161,7 @@
     "name": "自检",
     "question": "判据有没有**判别力自证**（负例被真抓）？",
     "reading": "n_criteria_with_neg_example / n_criteria",
-    "value": 0.877,
+    "value": 0.824,
     "min": 0.5,
     "ok": true,
     "short": false
@@ -3818,51 +4171,63 @@
     "name": "门禁卫生",
     "question": "门禁自己是不是被守夜点压住（err 里有几个是存量守夜点 vs 本轮引入）？",
     "reading": "1 - (n_err - n_sleep_err)/max(1, n_err+1)；≈ 1 好",
-    "value": 1.0,
+    "value": 0.082,
     "min": 0.9,
-    "ok": true,
-    "short": false
+    "ok": false,
+    "short": true
    },
    {
     "key": "closure",
     "name": "闭环完成率",
     "question": "近轮里有多少轮『四步闭环齐全』（有出生判据 + 有回流 R 条）？",
     "reading": "n_closed_rounds / n_recent_rounds",
-    "value": 0.6,
+    "value": 0.0,
     "min": 0.6,
-    "ok": true,
-    "short": false
+    "ok": false,
+    "short": true
    }
   ],
   "readings": {
-   "coverage": 0.812,
-   "reuse": 0.383,
-   "reflow": 0.755,
-   "evidence": 1.0,
-   "selftest": 0.877,
-   "hygiene": 1.0,
-   "closure": 0.6
+   "coverage": 0.758,
+   "reuse": 0.467,
+   "reflow": 0.754,
+   "evidence": 0.964,
+   "selftest": 0.824,
+   "hygiene": 0.082,
+   "closure": 0.0
   },
-  "n_crit": 154,
+  "n_crit": 165,
   "n_born": 125,
-  "n_consumes": 59,
-  "n_reflow": 213,
-  "n_neg": 135,
-  "shallow": [],
-  "n_gate_err": 0,
-  "n_gate_sleep_err": 0,
-  "n_gate_new_err": 0,
-  "n_closure_den": 15,
-  "n_closure_closed": 9,
-  "closure_missing": [
-   405,
-   418,
-   419,
-   420,
-   424,
-   425
+  "n_consumes": 77,
+  "n_reflow": 215,
+  "n_neg": 136,
+  "shallow": [
+   "hygiene",
+   "closure"
   ],
-  "depth_score": 1.0
+  "n_gate_err": 121,
+  "n_gate_sleep_err": 9,
+  "n_gate_new_err": 112,
+  "n_closure_den": 15,
+  "n_closure_closed": 0,
+  "closure_missing": [
+   462,
+   463,
+   464,
+   467,
+   468,
+   469,
+   470,
+   471,
+   472,
+   474,
+   476,
+   477,
+   478,
+   479,
+   480
+  ],
+  "depth_score": 0.714
  },
  "stages": {
   "stage_predicates": [
@@ -3896,7 +4261,7 @@
    }
   ],
   "current": {
-   "big_ratio": 0.771,
+   "big_ratio": 0.782,
    "contr_in_big": 32,
    "contr_all": 32,
    "stage": "P4"
@@ -3924,70 +4289,70 @@
    {
     "kind": "inherit",
     "object": "coverage",
-    "claim": "覆盖 读数 0.81 应保持 ≥0.50",
+    "claim": "覆盖 读数 0.76 应保持 ≥0.50",
     "falsifier": "下段该维读数 < 0.50（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
     "kind": "inherit",
     "object": "reuse",
-    "claim": "复用 读数 0.38 应保持 ≥0.30",
+    "claim": "复用 读数 0.47 应保持 ≥0.30",
     "falsifier": "下段该维读数 < 0.30（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
     "kind": "inherit",
     "object": "reflow",
-    "claim": "回流 读数 0.76 应保持 ≥0.50",
+    "claim": "回流 读数 0.75 应保持 ≥0.50",
     "falsifier": "下段该维读数 < 0.50（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
     "kind": "inherit",
     "object": "evidence",
-    "claim": "证据 读数 1.00 应保持 ≥0.50",
+    "claim": "证据 读数 0.96 应保持 ≥0.50",
     "falsifier": "下段该维读数 < 0.50（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
     "kind": "inherit",
     "object": "selftest",
-    "claim": "自检 读数 0.88 应保持 ≥0.50",
+    "claim": "自检 读数 0.82 应保持 ≥0.50",
     "falsifier": "下段该维读数 < 0.50（深度退化）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
-    "kind": "inherit",
+    "kind": "revisit",
     "object": "hygiene",
-    "claim": "门禁卫生 读数 1.00 应保持 ≥0.90",
-    "falsifier": "下段该维读数 < 0.90（深度退化）",
+    "claim": "门禁卫生 读数 0.08 低于阈值 0.90",
+    "falsifier": "下一轮读数仍 < 0.90（浅未修）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
-    "kind": "inherit",
+    "kind": "revisit",
     "object": "closure",
-    "claim": "闭环完成率 读数 0.60 应保持 ≥0.60",
-    "falsifier": "下段该维读数 < 0.60（深度退化）",
+    "claim": "闭环完成率 读数 0.00 低于阈值 0.60",
+    "falsifier": "下一轮读数仍 < 0.60（浅未修）",
     "reflow_to": "scripts/journey_review.py#derive_depth"
    },
    {
     "kind": "gap",
     "object": "timeline_gaps_both_blank",
-    "claim": "账本真空白轮次 94 个（2,3,4,47,52,57,60,66）",
+    "claim": "账本真空白轮次 119 个（2,3,4,47,52,57,60,66）",
     "falsifier": "空白清单仍非空（来源不可追溯）",
     "reflow_to": "scripts/journey_review.py#derive_timeline"
    },
    {
     "kind": "revisit",
     "object": "round_attestation_L0",
-    "claim": "轮次无迹证 L0 30 个（66,67,72,81,82,83,105,128,187,188）；迹证率 0.929——待裁（历史量不可判，不造假回填）",
+    "claim": "轮次无迹证 L0 52 个（66,67,72,81,82,83,105,128,187,188）；迹证率 0.892——待裁（历史量不可判，不造假回填）",
     "falsifier": "L0 清单仍非空且无处置（编号空号未登记=来源永久不可追溯）",
     "reflow_to": "scripts/journey_review.py#derive_round_attestation"
    },
    {
     "kind": "observe",
     "object": "timeline_gaps_only_heading",
-    "claim": "仅标题无条目的轮次 103 个（多为已归档指针/占位；不判缺口、只留观测）",
+    "claim": "仅标题无条目的轮次 107 个（多为已归档指针/占位；不判缺口、只留观测）",
     "falsifier": "若其中某轮有判据/矛盾引用却无条目 → 升为真缺口并判红",
     "reflow_to": "scripts/journey_review.py#derive_timeline"
    }
@@ -4043,6 +4408,6 @@
   }
  ],
  "evidence_level": "E2",
- "src_hash": "dfa4d0865d0c3d28",
- "at": "2026-12-23 15:35:08"
+ "src_hash": "15c76d40d0d427cd",
+ "at": "2026-12-27 12:19:37"
 }

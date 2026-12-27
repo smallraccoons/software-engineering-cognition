@@ -2,9 +2,9 @@
  "schema": 1,
  "role": "derived",
  "why": "判据合成候选：矩阵 (对象×关系×量子) 的空位（由语料枚举，非手写）",
- "n_criteria": 154,
+ "n_criteria": 165,
  "grid": 280,
- "filled": 20,
+ "filled": 21,
  "candidates": [
   {
    "name": "criterion:CRITERION×JUDGE×existence",
@@ -31,8 +31,8 @@
     "CONTAIN"
    ],
    "quantum": "conserve",
-   "gain": 18,
-   "why": "CRITERION×CONTAIN 有 19 条判据但无 conserve 类判据（该格量子类缺席）",
+   "gain": 20,
+   "why": "CRITERION×CONTAIN 有 21 条判据但无 conserve 类判据（该格量子类缺席）",
    "evidence": [
     "check_metacognitions",
     "check_process_gates",
@@ -49,8 +49,8 @@
     "CONTAIN"
    ],
    "quantum": "existence",
-   "gain": 18,
-   "why": "CRITERION×CONTAIN 有 19 条判据但无 existence 类判据（该格量子类缺席）",
+   "gain": 20,
+   "why": "CRITERION×CONTAIN 有 21 条判据但无 existence 类判据（该格量子类缺席）",
    "evidence": [
     "check_metacognitions",
     "check_process_gates",
@@ -67,8 +67,8 @@
     "REFER"
    ],
    "quantum": "conserve",
-   "gain": 12,
-   "why": "CRITERION×REFER 有 13 条判据但无 conserve 类判据（该格量子类缺席）",
+   "gain": 15,
+   "why": "CRITERION×REFER 有 16 条判据但无 conserve 类判据（该格量子类缺席）",
    "evidence": [
     "check_general_layer",
     "check_signal_consumption",
@@ -85,8 +85,8 @@
     "REFER"
    ],
    "quantum": "coverage",
-   "gain": 12,
-   "why": "CRITERION×REFER 有 13 条判据但无 coverage 类判据（该格量子类缺席）",
+   "gain": 15,
+   "why": "CRITERION×REFER 有 16 条判据但无 coverage 类判据（该格量子类缺席）",
    "evidence": [
     "check_general_layer",
     "check_signal_consumption",
@@ -103,8 +103,8 @@
     "REFER"
    ],
    "quantum": "existence",
-   "gain": 12,
-   "why": "CRITERION×REFER 有 13 条判据但无 existence 类判据（该格量子类缺席）",
+   "gain": 15,
+   "why": "CRITERION×REFER 有 16 条判据但无 existence 类判据（该格量子类缺席）",
    "evidence": [
     "check_general_layer",
     "check_signal_consumption",
@@ -157,8 +157,8 @@
     "COVER"
    ],
    "quantum": "conserve",
-   "gain": 7,
-   "why": "LEDGER×COVER 有 8 条判据但无 conserve 类判据（该格量子类缺席）",
+   "gain": 8,
+   "why": "LEDGER×COVER 有 9 条判据但无 conserve 类判据（该格量子类缺席）",
    "evidence": [
     "check_joint_reviews",
     "check_contradictions",
@@ -175,8 +175,8 @@
     "COVER"
    ],
    "quantum": "consume",
-   "gain": 7,
-   "why": "LEDGER×COVER 有 8 条判据但无 consume 类判据（该格量子类缺席）",
+   "gain": 8,
+   "why": "LEDGER×COVER 有 9 条判据但无 consume 类判据（该格量子类缺席）",
    "evidence": [
     "check_joint_reviews",
     "check_contradictions",
@@ -193,14 +193,86 @@
     "COVER"
    ],
    "quantum": "existence",
-   "gain": 7,
-   "why": "LEDGER×COVER 有 8 条判据但无 existence 类判据（该格量子类缺席）",
+   "gain": 8,
+   "why": "LEDGER×COVER 有 9 条判据但无 existence 类判据（该格量子类缺席）",
    "evidence": [
     "check_joint_reviews",
     "check_contradictions",
     "check_growth_escalation",
     "check_growth_ledger",
     "check_audit_log"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×CONTAIN×conserve",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "conserve",
+   "gain": 4,
+   "why": "ARTIFACT×CONTAIN 有 5 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "port_audit.py#check_port",
+    "check_mcp_dispatch",
+    "check_layout_hygiene",
+    "check_carrier_kernel",
+    "carrier_kernel.py#check_carrier"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×CONTAIN×consume",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "consume",
+   "gain": 4,
+   "why": "ARTIFACT×CONTAIN 有 5 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "port_audit.py#check_port",
+    "check_mcp_dispatch",
+    "check_layout_hygiene",
+    "check_carrier_kernel",
+    "carrier_kernel.py#check_carrier"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×CONTAIN×coverage",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "coverage",
+   "gain": 4,
+   "why": "ARTIFACT×CONTAIN 有 5 条判据但无 coverage 类判据（该格量子类缺席）",
+   "evidence": [
+    "port_audit.py#check_port",
+    "check_mcp_dispatch",
+    "check_layout_hygiene",
+    "check_carrier_kernel",
+    "carrier_kernel.py#check_carrier"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:ARTIFACT×CONTAIN×existence",
+   "cell": [
+    "ARTIFACT",
+    "CONTAIN"
+   ],
+   "quantum": "existence",
+   "gain": 4,
+   "why": "ARTIFACT×CONTAIN 有 5 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "port_audit.py#check_port",
+    "check_mcp_dispatch",
+    "check_layout_hygiene",
+    "check_carrier_kernel",
+    "carrier_kernel.py#check_carrier"
    ],
    "kind": "quantum_gap"
   },
@@ -255,6 +327,57 @@
     "check_cell_gap_queue",
     "check_source_coverage",
     "target_audit.py#check_target_selfproof"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×ALIGN×conserve",
+   "cell": [
+    "LEDGER",
+    "ALIGN"
+   ],
+   "quantum": "conserve",
+   "gain": 3,
+   "why": "LEDGER×ALIGN 有 4 条判据但无 conserve 类判据（该格量子类缺席）",
+   "evidence": [
+    "ledger_append.py#check_numbers",
+    "check_origin",
+    "check_round_alignment",
+    "disposition_chain.py#check_dispositions"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×ALIGN×consume",
+   "cell": [
+    "LEDGER",
+    "ALIGN"
+   ],
+   "quantum": "consume",
+   "gain": 3,
+   "why": "LEDGER×ALIGN 有 4 条判据但无 consume 类判据（该格量子类缺席）",
+   "evidence": [
+    "ledger_append.py#check_numbers",
+    "check_origin",
+    "check_round_alignment",
+    "disposition_chain.py#check_dispositions"
+   ],
+   "kind": "quantum_gap"
+  },
+  {
+   "name": "criterion:LEDGER×ALIGN×existence",
+   "cell": [
+    "LEDGER",
+    "ALIGN"
+   ],
+   "quantum": "existence",
+   "gain": 3,
+   "why": "LEDGER×ALIGN 有 4 条判据但无 existence 类判据（该格量子类缺席）",
+   "evidence": [
+    "ledger_append.py#check_numbers",
+    "check_origin",
+    "check_round_alignment",
+    "disposition_chain.py#check_dispositions"
    ],
    "kind": "quantum_gap"
   },
@@ -323,70 +446,6 @@
     "check_state",
     "check_a4_self_audit",
     "check_closure_domains"
-   ],
-   "kind": "quantum_gap"
-  },
-  {
-   "name": "criterion:ARTIFACT×CONTAIN×conserve",
-   "cell": [
-    "ARTIFACT",
-    "CONTAIN"
-   ],
-   "quantum": "conserve",
-   "gain": 2,
-   "why": "ARTIFACT×CONTAIN 有 3 条判据但无 conserve 类判据（该格量子类缺席）",
-   "evidence": [
-    "port_audit.py#check_port",
-    "check_mcp_dispatch",
-    "check_layout_hygiene"
-   ],
-   "kind": "quantum_gap"
-  },
-  {
-   "name": "criterion:ARTIFACT×CONTAIN×consume",
-   "cell": [
-    "ARTIFACT",
-    "CONTAIN"
-   ],
-   "quantum": "consume",
-   "gain": 2,
-   "why": "ARTIFACT×CONTAIN 有 3 条判据但无 consume 类判据（该格量子类缺席）",
-   "evidence": [
-    "port_audit.py#check_port",
-    "check_mcp_dispatch",
-    "check_layout_hygiene"
-   ],
-   "kind": "quantum_gap"
-  },
-  {
-   "name": "criterion:ARTIFACT×CONTAIN×coverage",
-   "cell": [
-    "ARTIFACT",
-    "CONTAIN"
-   ],
-   "quantum": "coverage",
-   "gain": 2,
-   "why": "ARTIFACT×CONTAIN 有 3 条判据但无 coverage 类判据（该格量子类缺席）",
-   "evidence": [
-    "port_audit.py#check_port",
-    "check_mcp_dispatch",
-    "check_layout_hygiene"
-   ],
-   "kind": "quantum_gap"
-  },
-  {
-   "name": "criterion:ARTIFACT×CONTAIN×existence",
-   "cell": [
-    "ARTIFACT",
-    "CONTAIN"
-   ],
-   "quantum": "existence",
-   "gain": 2,
-   "why": "ARTIFACT×CONTAIN 有 3 条判据但无 existence 类判据（该格量子类缺席）",
-   "evidence": [
-    "port_audit.py#check_port",
-    "check_mcp_dispatch",
-    "check_layout_hygiene"
    ],
    "kind": "quantum_gap"
   },
@@ -860,51 +919,6 @@
    "kind": "cell_gap"
   },
   {
-   "name": "criterion:LEDGER×ALIGN×conserve",
-   "cell": [
-    "LEDGER",
-    "ALIGN"
-   ],
-   "quantum": "conserve",
-   "gain": 1,
-   "why": "LEDGER×ALIGN 有 2 条判据但无 conserve 类判据（该格量子类缺席）",
-   "evidence": [
-    "ledger_append.py#check_numbers",
-    "check_origin"
-   ],
-   "kind": "quantum_gap"
-  },
-  {
-   "name": "criterion:LEDGER×ALIGN×consume",
-   "cell": [
-    "LEDGER",
-    "ALIGN"
-   ],
-   "quantum": "consume",
-   "gain": 1,
-   "why": "LEDGER×ALIGN 有 2 条判据但无 consume 类判据（该格量子类缺席）",
-   "evidence": [
-    "ledger_append.py#check_numbers",
-    "check_origin"
-   ],
-   "kind": "quantum_gap"
-  },
-  {
-   "name": "criterion:LEDGER×ALIGN×existence",
-   "cell": [
-    "LEDGER",
-    "ALIGN"
-   ],
-   "quantum": "existence",
-   "gain": 1,
-   "why": "LEDGER×ALIGN 有 2 条判据但无 existence 类判据（该格量子类缺席）",
-   "evidence": [
-    "ledger_append.py#check_numbers",
-    "check_origin"
-   ],
-   "kind": "quantum_gap"
-  },
-  {
    "name": "criterion:LEDGER×CONSERVE×structure",
    "cell": [
     "LEDGER",
@@ -985,18 +999,6 @@
    "quantum": "structure",
    "gain": 1,
    "why": "格局面空缺：LEDGER×ORDER 无任何判据（该格的语义未判）",
-   "evidence": [],
-   "kind": "cell_gap"
-  },
-  {
-   "name": "criterion:LEDGER×REFER×structure",
-   "cell": [
-    "LEDGER",
-    "REFER"
-   ],
-   "quantum": "structure",
-   "gain": 1,
-   "why": "格局面空缺：LEDGER×REFER 无任何判据（该格的语义未判）",
    "evidence": [],
    "kind": "cell_gap"
   },
@@ -1206,9 +1208,9 @@
   }
  ],
  "stats": {
-  "n": 83,
-  "cell_gap": 36,
+  "n": 82,
+  "cell_gap": 35,
   "quantum_gap": 47
  },
- "src_hash": "7af976044a97c592"
+ "src_hash": "bdba0dd358544a88"
 }

@@ -33,9 +33,9 @@
   do→say：执行须有声明登记（DECISION 有 ref，或显式豁免）
 
 四类失配（每类可失败，非恒真）：
-  SAY_ONLY   声明了却无执行证据        → ERROR（引用冒充吸收的推广）
+  SAY_ONLY   声明已吸收但 do 侧未检出（覆盖缺口·检测缺口≠缺席证明）→ ERROR（引用冒充吸收的推广）
   DO_ONLY    执行了却无声明/豁免        → WARN（X19 边界：可豁免须显式）
-  SAY_GT_DO  声明级高于实测级          → ERROR（本轮 counterexample_required）
+  SAY_GT_DO  声明达标却未闭环（说高于做证据）→ ERROR（本轮 counterexample_required）
   ANCHOR_WEAK L4 锚点非 gate 真判据名   → ERROR（防改串刷绿，R325 红线）
 
 ## 元机制：防"静默改 say 迁就 do"
@@ -122,9 +122,6 @@ DO_GUARDS = {
     # （把 6 条横跨轴串成控制回路，observe/actuate/回路闭合 各为一段）。
     "check_control_loop_lens": ["observability", "controllability", "control_loop_closure"],
 }
-
-# 锚点被判定为"弱锚点"的文案特征：selftest 断言文案不是 gate 判据名。
-_WEAK_ANCHOR = re.compile(r"被抓|退化|假复用|归位|锚点全不存在|单调|点线面")
 
 SOP = (
     ("S1", "locate", "定位每个 claim 的 say 侧（声明文档）与 do 侧（gate/index/收据）"),
@@ -261,8 +258,11 @@ def build(root=None):
             # do 侧：有 gate 真接入的判据
             do = any(w == "gate-called" for _, w in guards)
             kinds = []
-            # SAY_ONLY：承重 claim 声明了却无任何 gate 执行证据（真对账 DO_GUARDS 未覆盖）
-            if bearing and say and not do and sub not in DO_GUARDS:
+            # SAY_ONLY：承重 claim 声明已吸收但 do 侧未检出（覆盖缺口——检测缺口非缺席证明）
+            # R449 非实例修复：原 `sub not in DO_GUARDS` 恒真（DO_GUARDS 键是 check_* 判据名、
+            # sub 是 claim 名永不相等）已删；do 侧检测只认赋值形调用（extend/if/return 形盲区），
+            # 未检出≠不存在，判词同步降格为覆盖缺口（偏差腿纪律·代理量不升格为直接量）。
+            if bearing and say and not do:
                 kinds.append("SAY_ONLY")
             if do and not say:
                 kinds.append("DO_ONLY")
@@ -336,6 +336,14 @@ def _src_hash(root=None):
     return h.hexdigest()[:16]
 
 
+def base_status(plan):
+    """对账基底可判性（fail-closed·R449）：units=0 即基底缺失（源失效），不得当『无失配通过』。"""
+    n = plan.get("n_units")
+    if n is None:
+        n = len(plan.get("units") or [])
+    return "ok" if (n or 0) > 0 else "base_missing"
+
+
 def validate(plan):
     errors, warnings = [], []
     proto = plan.get("protocol") or {}
@@ -348,11 +356,11 @@ def validate(plan):
     cnt = plan.get("gap_counts") or {}
     for u in plan.get("units") or []:
         if "SAY_ONLY" in (u.get("kinds") or []):
-            errors.append("知行失配 SAY_ONLY：%s 声明已吸收但无 gate 执行证据" % u.get("sub"))
+            errors.append("知行失配 SAY_ONLY（覆盖缺口）：%s 声明已吸收但 do 侧未检出——检测缺口≠缺席证明，真『无执行证据』须穷尽核验 gate 调用点（含 extend/if/return 形）" % u.get("sub"))
         if "SAY_GT_DO" in (u.get("kinds") or []):
             errors.append("知行失配 SAY_GT_DO：%s 声明达标却未闭环（说高于做）" % u.get("sub"))
         if "ANCHOR_WEAK" in (u.get("kinds") or []):
-            errors.append("锚点造假 ANCHOR_WEAK：%s 的 L4 锚点非 gate 真判据名（改串刷绿）" % u.get("sub"))
+            errors.append("锚点合法性缺口 ANCHOR_WEAK：%s 的 L4 锚点非 gate 真判据名（结构失配；是否造假/改串刷绿属动机·语义域 MANUAL，此处不断言）" % u.get("sub"))
         if "DO_ONLY" in (u.get("kinds") or []):
             warnings.append("知行失配 DO_ONLY：%s 已接判据但文档未声明" % u.get("sub"))
     for g in plan.get("decision_gaps") or []:
@@ -413,6 +421,13 @@ def selftest():
     # 正例：完整对象不误伤；DO_ONLY 只 WARN 不判红
     rep(not validate(clean)[0], "正例 完整对象 0 error")
     rep(not validate(base_plan([{"sub": "x", "kinds": ["DO_ONLY"]}]))[0], "正例 DO_ONLY只WARN不判红")
+    # R449 判别案（SOP 判别案锚定·抓类别错误回归）：
+    _so = [e for e in validate(base_plan([{"sub": "x", "kinds": ["SAY_ONLY"]}]))[0] if "SAY_ONLY" in e]
+    rep(bool(_so) and ("覆盖缺口" in _so[0] or "检测缺口" in _so[0]), "负例 SAY_ONLY 框为覆盖缺口（不断言缺席）")
+    _aw = [e for e in validate(base_plan([{"sub": "x", "kinds": ["ANCHOR_WEAK"]}]))[0] if "ANCHOR_WEAK" in e]
+    rep(bool(_aw) and ("结构失配" in _aw[0] or "MANUAL" in _aw[0] or "不断言" in _aw[0]), "负例 ANCHOR_WEAK 框为结构失配·不断言动机")
+    rep(base_status({"units": [], "n_units": 0}) == "base_missing", "负例 基底缺失判不可判（fail-closed）")
+    rep(base_status({"units": [{"sub": "x"}], "n_units": 1}) == "ok", "正例 有单元判可判")
     return ok, rows
 
 
@@ -427,6 +442,8 @@ def check(root=None):
         return errors, warnings, rows
     e, w = validate(cur)
     errors.extend(e); warnings.extend(w)
+    if base_status(cur) == "base_missing":
+        errors.append("知行对账不可判：对账基底缺失（吸收审计空/units=0）——源失效不得当『无失配通过』（fail-closed）")
     if cur.get("src_hash") != _src_hash(root):
         errors.append("知行对账清单陈旧：src_hash 不等于现行 gate/index/吸收表")
     try:

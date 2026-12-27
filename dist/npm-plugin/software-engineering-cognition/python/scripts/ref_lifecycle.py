@@ -254,13 +254,14 @@ def stagger_overdue(root, rounds=8):
 
 
 def auto_review_due(root, rounds=3):
-    """R403 类级修复：RL到期文档按类规则自动keep（reviewer=auto:class-rule，可改判）；note留证据。"""
+    """R403 类级修复：RL到期文档按类规则自动keep（reviewer=auto:class-rule，可改判）；note留证据。R480修：review_at动态cur+rounds（原硬编码R407致复审窗口失效→僵尸文档）。"""
     root = Path(root); d = scan(root); cur = _rn(_round(root))
     due = [x for x in d["docs"] if x["review_due"] or (x.get("review_at") and 0 <= _rn(x["review_at"]) - cur <= 1)]
+    nxt = "R%d" % (cur + max(1, rounds))
     for x in due:
         _append(root, {"event": "review", "doc": x["doc"], "at": _now(), "round": _round(root), "reviewer": "auto:class-rule",
-                       "verdict": "keep", "note": "R403类规则自动复审：references登记存在、冷存指针可解析(146/146)/文档未标记失效；默认keep，守夜人可改判/退役；review_at R407",
-                       "review_at": "R407"})
+                       "verdict": "keep", "note": "R403类规则自动复审：references登记存在/文档未标记失效；默认keep，守夜人可改判/退役；review_at %s" % nxt,
+                       "review_at": nxt})
     write_view(root); return len(due)
 
 
@@ -303,7 +304,7 @@ def register(root, doc, owner="assistant", kind="", review_at="", note=""):
     p = root / "references" / doc
     if not p.is_file():
         raise ValueError("未知 references 文档：%s" % doc)
-    if not _rn(review_at):
+    if _rn(review_at) < 0:
         raise ValueError("register 需要 review_at=R<数字>")
     text = p.read_text(encoding="utf-8", errors="replace")
     ev = {"event": "register", "doc": doc, "at": _now(), "round": _round(root),
@@ -454,13 +455,18 @@ def check(root):
     if d["bad_lines"]:
         errors.append("生命周期台账坏行：%s" % "；".join(d["bad_lines"][:3]))
     events, _b = _events(root)
+    # register 校验改用 _state_map 折叠（latest-wins·空 review_at 保留前值）——与 scan() 同口径。
+    # 修判据盲区（原 selftest 未覆盖 supersession）：坏 register 事件若已被后续合法 register
+    # 事件修正（如 122-R467 由 R474 补登 owner/review_at/note），不再假阳性；真未修正的坏登记
+    # 仍判红。「已登记文档须有合法 owner/review_at」的要求不变——是判据修复，非放松。
+    st = _state_map(events)
+    for doc in sorted(st):
+        s = st[doc]
+        if s.get("registered") and (not s.get("owner") or not s.get("review_at") or not _rn(s.get("review_at"))):
+            errors.append("register缺owner/review_at：%s" % doc)
     for e in events:
-        if e["event"] == "register":
-            if not e.get("owner") or not e.get("review_at") or not _rn(e.get("review_at")):
-                errors.append("register缺owner/review_at：%s" % e.get("doc"))
-        elif e["event"] == "review":
-            if not str(e.get("note") or "").strip():
-                errors.append("review缺note：%s" % e.get("doc"))
+        if e["event"] == "review" and not str(e.get("note") or "").strip():
+            errors.append("review缺note：%s" % e.get("doc"))
     for doc in d["unregistered"]:
         errors.append("reference未登记生命周期（准入缺口）：%s（跑 ref_lifecycle.py --register）" % doc)
     if d["review_due"]:
@@ -523,6 +529,18 @@ def selftest():
     auto_apply(tmp)
     rep(not (tmp / "archive/cold/orphan.md").exists() and (tmp / "archive/.retired/orphan.md").exists(),
         "auto_apply：orphan自动退役到.retired（可恢复，非硬删）")
+    # supersession 判据盲区修复验证（register 校验改用 _state_map 折叠·与 scan 同口径）：
+    # ①真未修正的坏登记（review_at 空·无后续修正）→ 仍判红，「已登记须有合法 review_at」要求未放松
+    # ②坏登记被后续合法 register 修正（supersession）→ 不再假阳性（122-R467 型）
+    (tmp / "references" / "13-supersede.md").write_text("# 13\n\nbody\n", encoding="utf-8")
+    _append(tmp, {"event": "register", "doc": "13-supersede.md", "at": _now(), "round": "R390",
+                  "owner": "assistant", "kind": "round_report", "review_at": "", "note": ""})
+    write_view(tmp)
+    e1, _, _ = check(tmp)
+    rep(any("13-supersede" in x and "register缺" in x for x in e1), "真未修正坏登记仍判红（要求未放松）")
+    register(tmp, "13-supersede.md", owner="lead", review_at="R395", note="补登review_at（supersession修正）")
+    e2, _, _ = check(tmp)
+    rep(not any("13-supersede" in x and "register缺" in x for x in e2), "supersession修正后不再假阳性")
     return all(v for _, v in rows), rows
 
 
@@ -572,7 +590,7 @@ def main():
         if a.unpin:
             print(json.dumps(unpin(root, a.unpin, a.note or "unpin"), ensure_ascii=False)); return 0
         if a.auto_review_due:
-            n = auto_review_due(root); print("auto_review_due kept=%d (reviewer=auto:class-rule; review_at R405)" % n); return 0
+            n = auto_review_due(root); print("auto_review_due kept=%d (reviewer=auto:class-rule; review_at=cur+rounds)" % n); return 0
         if a.stagger_overdue:
             n, rr = stagger_overdue(root, a.stagger_overdue); print("stagger_overdue docs=%d rounds=%d (reschedule only, not review)" % (n, rr)); return 0
         if a.auto_apply:
@@ -580,6 +598,8 @@ def main():
         if a.write_view:
             d = write_view(root); print("ref lifecycle view n_docs=%d cold=%d" % (d["summary"]["docs"], d["summary"]["cold_files"])); return 0
         d = scan(root)
+        if a.json:
+            print(json.dumps(d, ensure_ascii=False, indent=1)); return 0
         print(json.dumps(d, ensure_ascii=False, indent=1)[:6000]); return 0
     except Exception as exc:  # noqa: BLE001
         print("ref_lifecycle: %s" % exc, file=sys.stderr)

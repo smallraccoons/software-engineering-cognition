@@ -78,7 +78,7 @@ TOOL_NAME_POLICY = {
     "forbidden_prefixes": ("lingshu_", "mdcg_", "sec_", "sec_", SERVER_NAME + "_"),
     "canonical": ("gate", "executive_brief", "route_task", "harvest_status", "harvest_promote",
                   "criteria_list", "cognition_map", "disposition_list", "rulings_pending",
-                  "jr_latest", "practice", "selftest"),
+                  "jr_latest", "practice", "selftest", "consume_candidates"),
 }
 
 
@@ -179,6 +179,13 @@ def _tools():
                            "派生清单缺失时内存复算并标 recomputed；不可测层如实标 null，不造假。",
             "inputSchema": {"type": "object", "properties": {
                 "root": {"type": "string", "description": "状态根（项目目录）；缺省当前工作目录"}}},
+        },
+        {
+            "name": "consume_candidates",
+            "description": "CONSUME候选surfacing（复用参与机制R467·只读）：复用 reuse_engagement.candidates——accumulate(reuse=1→推≥2比较·距真吸收最近)、generalize(reuse≥2→推≥3转正)、dormant(reuse=0主体)。候选≠消费：真实消费走 reuse_engagement --record 正门；本工具只surfacing不记消费。",
+            "inputSchema": {"type": "object", "properties": {
+                "root": {"type": "string", "description": "状态根（项目目录）；缺省当前工作目录"},
+                "limit": {"type": "integer", "description": "每档候选条数上限，缺省 40；最大 200"}}},
         },
         {
             "name": "disposition_list",
@@ -726,9 +733,31 @@ def t_cognition_map(args, default_root):
     }
 
     # network：拓扑节点/边 kind top + 关系网中心度（分量/孤立/hub 短句）
+    # R490 关联横跳＋指标拆解：hub 携带 deg（关联数＝可拆解指标）＋assoc（邻接条目＝该指标之源），
+    #   邻接＝[nbId, edgeType, nbText 短样]，逐条源 graph.edges 可复算——不造假关系（诚实缺数）。
     gmap = {n.get("id"): n for n in (graph or {}).get("nodes") or []}
-    key_nodes = [[str(kid), str((gmap.get(kid) or {}).get("text") or "")[:60]]
-                 for kid in ((graph or {}).get("key_nodes") or [])[:5]]
+    gedges = (graph or {}).get("edges") or []
+    gdeg = (graph or {}).get("degree") or {}
+    _nbr = {}
+    for _e in gedges:
+        _s, _d, _t = _e.get("src"), _e.get("dst"), _e.get("type")
+        for _a, _b in ((_s, _d), (_d, _s)):
+            if _a and _b:
+                _nbr.setdefault(_a, []).append(
+                    [_b, _t, str((gmap.get(_b) or {}).get("text") or "")[:40]])
+    key_nodes = []
+    for _kid in ((graph or {}).get("key_nodes") or [])[:5]:
+        kid = str(_kid)
+        _seen, _assoc = set(), []
+        for _nb in (_nbr.get(kid) or []):
+            if _nb[0] in _seen:
+                continue
+            _seen.add(_nb[0])
+            _assoc.append(_nb)
+            if len(_assoc) >= 4:
+                break
+        key_nodes.append([kid, str((gmap.get(kid) or {}).get("text") or "")[:60],
+                          int(gdeg.get(kid) if gdeg.get(kid) is not None else len(_assoc)), _assoc])
     network = {
         "kinds_top": _cmap_top(kinds, 8),
         "edge_types_top": _cmap_top(etypes, 8),
@@ -896,6 +925,27 @@ def t_rulings_pending(args, default_root):
             "note": "显式未决清单；裁定属取向决策，本工具只读不代裁"}
 
 
+def t_consume_candidates(args, default_root):
+    """CONSUME候选surfacing（推复用段·R467复用参与机制）：复用 reuse_engagement.candidates——
+    accumulate(reuse=1→推≥2比较·距真吸收最近)／generalize(reuse≥2→推≥3转正)／dormant(reuse=0主体)。
+    候选≠消费：本工具只surfacing不记消费；真实消费走 reuse_engagement --record 正门（genuine-only）。"""
+    root = _root(args, default_root)
+    a = args or {}
+    try:
+        limit = max(1, min(200, int(a.get("limit") or 40)))
+    except (TypeError, ValueError):
+        limit = 40
+    try:
+        sys.path.insert(0, str(_P.eng("scripts")))
+        import reuse_engagement as _RE
+        c = _RE.candidates(root, limit)
+        return dict(c, tool="consume_candidates",
+                    note="CONSUME候选（复用参与机制R467）：accumulate=距真吸收最近(推≥2比较)·generalize=可转正(推≥3)·dormant=未复用主体；候选≠消费，真实消费走 --record 正门")
+    except Exception as e:  # noqa: BLE001
+        return {"available": False, "reason": str(e)[:300],
+                "note": "候选计算失败（吸收扫描不可用）；如实报不可用，不假装有候选"}
+
+
 def _jr_blocks(text):
     """按 '## JR-<n>' / '## R<n> / JR-<m>' 切块（与 gate latest_titles 同正则口径）。"""
     import re
@@ -1016,7 +1066,8 @@ TOOLS = {"gate": t_gate, "executive_brief": t_executive_brief,
          "harvest_promote": t_harvest_promote, "criteria_list": t_criteria_list,
          "cognition_map": t_cognition_map,
          "disposition_list": t_disposition_list, "rulings_pending": t_rulings_pending,
-         "jr_latest": t_jr_latest, "practice": t_practice, "selftest": t_selftest}
+         "jr_latest": t_jr_latest, "practice": t_practice, "selftest": t_selftest,
+         "consume_candidates": t_consume_candidates}
 
 
 _SELFTEST_ACTIVE = False

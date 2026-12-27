@@ -59,15 +59,15 @@
  "sources": {
   "ORDER": {
    "source": "archive/governance/growth-ledger.md",
-   "round_heads": 272,
-   "round_nodes": 114,
-   "anchored_items": 480,
+   "round_heads": 302,
+   "round_nodes": 126,
+   "anchored_items": 492,
    "edges": 366
   },
   "DEPEND": {
    "source": "archive/.criteria-index.json",
    "field": "consumes",
-   "edges": 99
+   "edges": 167
   },
   "RECONCILE": {
    "source": "archive/.mechanism-map.json",
@@ -5423,6 +5423,222 @@
    "source": "growth-ledger"
   },
   {
+   "id": "ROUND:R463",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R463",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:M-298",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R463",
+   "basis": "轮次锚 R463",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R458",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R458",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:M-303",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R458",
+   "basis": "轮次锚 R458",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R71",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R71",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:N-371",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R71",
+   "basis": "轮次锚 R71",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R73",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R73",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:N-372",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R73",
+   "basis": "轮次锚 R73",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R141",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R141",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:C-375",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R141",
+   "basis": "轮次锚 R141",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R167",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R167",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:R-408",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R167",
+   "basis": "轮次锚 R167",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R168",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R168",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:C-376",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R168",
+   "basis": "轮次锚 R168",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R459",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R459",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:M-304",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R459",
+   "basis": "轮次锚 R459",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R460",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R460",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:M-305",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R460",
+   "basis": "轮次锚 R460",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R461",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R461",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:C-377",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R461",
+   "basis": "轮次锚 R461",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R462",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R462",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:M-306",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R462",
+   "basis": "轮次锚 R462",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
+   "id": "ROUND:R464",
+   "level": "FAMILY",
+   "granularity": "轮次",
+   "dimension": "ORDER",
+   "basis": "轮次锚 R464",
+   "view": "治理",
+   "source": "growth-ledger#round"
+  },
+  {
+   "id": "LEDGER:M-307",
+   "level": "MECHANISM",
+   "granularity": "台账条目",
+   "dimension": "R464",
+   "basis": "轮次锚 R464",
+   "view": "消费",
+   "source": "growth-ledger"
+  },
+  {
    "id": "CRIT:check_general_layer",
    "level": "MECHANISM",
    "granularity": "判据",
@@ -5756,6 +5972,33 @@
    "source": "criteria-index#consumes"
   },
   {
+   "id": "COG:H-0495",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "H-0495",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "COG:H-0523",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "H-0523",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "COG:H-0549",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "H-0549",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
    "id": "CRIT:check_specimens",
    "level": "MECHANISM",
    "granularity": "判据",
@@ -5999,6 +6242,15 @@
    "source": "criteria-index"
   },
   {
+   "id": "COG:H-0473",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "H-0473",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
    "id": "COG:H-0483",
    "level": "INSTANCE",
    "granularity": "被消费载体",
@@ -6098,11 +6350,29 @@
    "source": "criteria-index"
   },
   {
+   "id": "FILE:C-321",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-321",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
    "id": "COG:H-0477",
    "level": "INSTANCE",
    "granularity": "被消费载体",
    "dimension": "DEPEND",
    "basis": "H-0477",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-341",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-341",
    "view": "执行",
    "source": "criteria-index#consumes"
   },
@@ -6332,6 +6602,51 @@
    "source": "criteria-index#consumes"
   },
   {
+   "id": "CRIT:check_family_cap",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:C-294",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-294",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:C-317",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-317",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-254",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-254",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-337",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-337",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
    "id": "CRIT:redemption_integrity.py#check_redemption",
    "level": "MECHANISM",
    "granularity": "判据",
@@ -6368,6 +6683,42 @@
    "source": "criteria-index#consumes"
   },
   {
+   "id": "CRIT:check_joint_audit",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:D-221",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "D-221",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-234",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-234",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-317",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-317",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
    "id": "CRIT:check_dimension_map",
    "level": "MECHANISM",
    "granularity": "判据",
@@ -6382,6 +6733,51 @@
    "granularity": "被消费载体",
    "dimension": "DEPEND",
    "basis": ".dimension-map.json",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_cognition_metabolism",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:C-315",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-315",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:D-236",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "D-236",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-252",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-252",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-334",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-334",
    "view": "执行",
    "source": "criteria-index#consumes"
   },
@@ -6530,6 +6926,231 @@
    "source": "criteria-index#consumes"
   },
   {
+   "id": "CRIT:check_abstraction_lattice",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "COG:H-0728",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "H-0728",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-287",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-287",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_cognitive_bootstrap",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:N-308",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-308",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-333",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-333",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_perf_dimension",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "CRIT:check_absorption_audit",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:C-295",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-295",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:D-219",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "D-219",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-232",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-232",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-310",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-310",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-315",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-315",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_decision_closure",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "CRIT:check_say_do_alignment",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:M-229",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-229",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-312",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-312",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_crosscut_miner",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:M-230",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-230",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-313",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-313",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_control_loop_lens",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:C-296",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-296",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:D-220",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "D-220",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-233",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-233",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-316",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-316",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
    "id": "CRIT:check_cognition_topology",
    "level": "MECHANISM",
    "granularity": "判据",
@@ -6557,6 +7178,240 @@
    "source": "criteria-index#consumes"
   },
   {
+   "id": "CRIT:check_journey_review",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:C-303",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-303",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-240",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-240",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-323",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-323",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_flywheel",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:C-304",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-304",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:D-227",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "D-227",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "COG:H-0759",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "H-0759",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-241",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-241",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-243",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-243",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-324",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-324",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_history_scope",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:C-306",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-306",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:C-309",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-309",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:D-230",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "D-230",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-246",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-246",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-326",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-326",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_theory_lens",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:C-307",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-307",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:D-228",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "D-228",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-244",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-244",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-327",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-327",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-328",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-328",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_timeline",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:C-308",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "C-308",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:D-229",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "D-229",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
    "id": "CRIT:check_growth_loop",
    "level": "MECHANISM",
    "granularity": "判据",
@@ -6571,6 +7426,78 @@
    "granularity": "被消费载体",
    "dimension": "DEPEND",
    "basis": "archive/.growth-loop.json",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_growth_verification",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:N-359",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-359",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-364",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-364",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "CRIT:check_carrier_kernel",
+   "level": "MECHANISM",
+   "granularity": "判据",
+   "dimension": "DEPEND",
+   "basis": "依赖方判据",
+   "view": "消费",
+   "source": "criteria-index"
+  },
+  {
+   "id": "FILE:D-258",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "D-258",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:M-275",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "M-275",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:N-367",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "N-367",
+   "view": "执行",
+   "source": "criteria-index#consumes"
+  },
+  {
+   "id": "FILE:R-406",
+   "level": "INSTANCE",
+   "granularity": "被消费载体",
+   "dimension": "DEPEND",
+   "basis": "R-406",
    "view": "执行",
    "source": "criteria-index#consumes"
   },
@@ -6612,15 +7539,6 @@
   },
   {
    "id": "CRIT:check_skill_distribution",
-   "level": "MECHANISM",
-   "granularity": "判据",
-   "dimension": "RECONCILE",
-   "basis": "双表征互证成员",
-   "view": "消费",
-   "source": "mechanism-map"
-  },
-  {
-   "id": "CRIT:check_joint_audit",
    "level": "MECHANISM",
    "granularity": "判据",
    "dimension": "RECONCILE",
@@ -6674,15 +7592,6 @@
    "source": "mechanism-map"
   },
   {
-   "id": "CRIT:check_abstraction_lattice",
-   "level": "MECHANISM",
-   "granularity": "判据",
-   "dimension": "RECONCILE",
-   "basis": "双表征互证成员",
-   "view": "消费",
-   "source": "mechanism-map"
-  },
-  {
    "id": "CRIT:check_dimension_reflow",
    "level": "MECHANISM",
    "granularity": "判据",
@@ -6693,24 +7602,6 @@
   },
   {
    "id": "CRIT:check_recurrence_sop",
-   "level": "MECHANISM",
-   "granularity": "判据",
-   "dimension": "RECONCILE",
-   "basis": "双表征互证成员",
-   "view": "消费",
-   "source": "mechanism-map"
-  },
-  {
-   "id": "CRIT:check_cognitive_bootstrap",
-   "level": "MECHANISM",
-   "granularity": "判据",
-   "dimension": "RECONCILE",
-   "basis": "双表征互证成员",
-   "view": "消费",
-   "source": "mechanism-map"
-  },
-  {
-   "id": "CRIT:check_perf_dimension",
    "level": "MECHANISM",
    "granularity": "判据",
    "dimension": "RECONCILE",
@@ -17125,6 +18016,138 @@
    "source": "growth-ledger"
   },
   {
+   "src": "ROUND:R463",
+   "dst": "LEDGER:M-298",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "463",
+    "item": "M-298"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R458",
+   "dst": "LEDGER:M-303",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "458",
+    "item": "M-303"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R71",
+   "dst": "LEDGER:N-371",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "71",
+    "item": "N-371"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R73",
+   "dst": "LEDGER:N-372",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "73",
+    "item": "N-372"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R141",
+   "dst": "LEDGER:C-375",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "141",
+    "item": "C-375"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R167",
+   "dst": "LEDGER:R-408",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "167",
+    "item": "R-408"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R168",
+   "dst": "LEDGER:C-376",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "168",
+    "item": "C-376"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R459",
+   "dst": "LEDGER:M-304",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "459",
+    "item": "M-304"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R460",
+   "dst": "LEDGER:M-305",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "460",
+    "item": "M-305"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R461",
+   "dst": "LEDGER:C-377",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "461",
+    "item": "C-377"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R462",
+   "dst": "LEDGER:M-306",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "462",
+    "item": "M-306"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
+   "src": "ROUND:R464",
+   "dst": "LEDGER:M-307",
+   "relation": "CONTAIN",
+   "evidence": {
+    "round": "464",
+    "item": "M-307"
+   },
+   "granularity_bridge": "轮次→台账条目：同轮归位映射",
+   "source": "growth-ledger#round"
+  },
+  {
    "src": "REF:references/28",
    "dst": "CRIT:check_general_layer",
    "relation": "DEPEND",
@@ -17411,6 +18434,39 @@
    "source": "criteria-index"
   },
   {
+   "src": "COG:H-0495",
+   "dst": "CRIT:check_scope",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "H-0495",
+    "criterion": "check_scope"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "COG:H-0523",
+   "dst": "CRIT:check_scope",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "H-0523",
+    "criterion": "check_scope"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "COG:H-0549",
+   "dst": "CRIT:check_scope",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "H-0549",
+    "criterion": "check_scope"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
    "src": "COG:H-0129",
    "dst": "CRIT:check_specimens",
    "relation": "DEPEND",
@@ -17620,6 +18676,17 @@
    "source": "criteria-index"
   },
   {
+   "src": "COG:H-0473",
+   "dst": "CRIT:check_cell_gap_queue",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "H-0473",
+    "criterion": "check_cell_gap_queue"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
    "src": "COG:H-0483",
    "dst": "CRIT:check_cell_gap_queue",
    "relation": "DEPEND",
@@ -17719,11 +18786,33 @@
    "source": "criteria-index"
   },
   {
+   "src": "FILE:C-321",
+   "dst": "CRIT:check_mech_attribution",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-321",
+    "criterion": "check_mech_attribution"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
    "src": "COG:H-0477",
    "dst": "CRIT:check_mech_attribution",
    "relation": "DEPEND",
    "evidence": {
     "consumes": "H-0477",
+    "criterion": "check_mech_attribution"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-341",
+   "dst": "CRIT:check_mech_attribution",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-341",
     "criterion": "check_mech_attribution"
    },
    "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
@@ -18005,6 +19094,50 @@
    "source": "criteria-index"
   },
   {
+   "src": "FILE:C-294",
+   "dst": "CRIT:check_family_cap",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-294",
+    "criterion": "check_family_cap"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-317",
+   "dst": "CRIT:check_family_cap",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-317",
+    "criterion": "check_family_cap"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-254",
+   "dst": "CRIT:check_family_cap",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-254",
+    "criterion": "check_family_cap"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-337",
+   "dst": "CRIT:check_family_cap",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-337",
+    "criterion": "check_family_cap"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
    "src": "FILE:harvest-queue.json",
    "dst": "CRIT:redemption_integrity.py#check_redemption",
    "relation": "DEPEND",
@@ -18038,12 +19171,89 @@
    "source": "criteria-index"
   },
   {
+   "src": "FILE:D-221",
+   "dst": "CRIT:check_joint_audit",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-221",
+    "criterion": "check_joint_audit"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-234",
+   "dst": "CRIT:check_joint_audit",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-234",
+    "criterion": "check_joint_audit"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-317",
+   "dst": "CRIT:check_joint_audit",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-317",
+    "criterion": "check_joint_audit"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
    "src": "FILE:.dimension-map.json",
    "dst": "CRIT:check_dimension_map",
    "relation": "DEPEND",
    "evidence": {
     "consumes": ".dimension-map.json",
     "criterion": "check_dimension_map"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-315",
+   "dst": "CRIT:check_cognition_metabolism",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-315",
+    "criterion": "check_cognition_metabolism"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-236",
+   "dst": "CRIT:check_cognition_metabolism",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-236",
+    "criterion": "check_cognition_metabolism"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-252",
+   "dst": "CRIT:check_cognition_metabolism",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-252",
+    "criterion": "check_cognition_metabolism"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-334",
+   "dst": "CRIT:check_cognition_metabolism",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-334",
+    "criterion": "check_cognition_metabolism"
    },
    "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
    "source": "criteria-index"
@@ -18170,6 +19380,248 @@
    "source": "criteria-index"
   },
   {
+   "src": "COG:H-0728",
+   "dst": "CRIT:check_abstraction_lattice",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "H-0728",
+    "criterion": "check_abstraction_lattice"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-287",
+   "dst": "CRIT:check_abstraction_lattice",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-287",
+    "criterion": "check_abstraction_lattice"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-308",
+   "dst": "CRIT:check_cognitive_bootstrap",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-308",
+    "criterion": "check_cognitive_bootstrap"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-333",
+   "dst": "CRIT:check_cognitive_bootstrap",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-333",
+    "criterion": "check_cognitive_bootstrap"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-308",
+   "dst": "CRIT:check_perf_dimension",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-308",
+    "criterion": "check_perf_dimension"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-295",
+   "dst": "CRIT:check_absorption_audit",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-295",
+    "criterion": "check_absorption_audit"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-219",
+   "dst": "CRIT:check_absorption_audit",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-219",
+    "criterion": "check_absorption_audit"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-232",
+   "dst": "CRIT:check_absorption_audit",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-232",
+    "criterion": "check_absorption_audit"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-310",
+   "dst": "CRIT:check_absorption_audit",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-310",
+    "criterion": "check_absorption_audit"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-315",
+   "dst": "CRIT:check_absorption_audit",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-315",
+    "criterion": "check_absorption_audit"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-310",
+   "dst": "CRIT:check_decision_closure",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-310",
+    "criterion": "check_decision_closure"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-295",
+   "dst": "CRIT:check_say_do_alignment",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-295",
+    "criterion": "check_say_do_alignment"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-219",
+   "dst": "CRIT:check_say_do_alignment",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-219",
+    "criterion": "check_say_do_alignment"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-229",
+   "dst": "CRIT:check_say_do_alignment",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-229",
+    "criterion": "check_say_do_alignment"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-232",
+   "dst": "CRIT:check_say_do_alignment",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-232",
+    "criterion": "check_say_do_alignment"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-312",
+   "dst": "CRIT:check_say_do_alignment",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-312",
+    "criterion": "check_say_do_alignment"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-230",
+   "dst": "CRIT:check_crosscut_miner",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-230",
+    "criterion": "check_crosscut_miner"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-313",
+   "dst": "CRIT:check_crosscut_miner",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-313",
+    "criterion": "check_crosscut_miner"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-296",
+   "dst": "CRIT:check_control_loop_lens",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-296",
+    "criterion": "check_control_loop_lens"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-220",
+   "dst": "CRIT:check_control_loop_lens",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-220",
+    "criterion": "check_control_loop_lens"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-233",
+   "dst": "CRIT:check_control_loop_lens",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-233",
+    "criterion": "check_control_loop_lens"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-316",
+   "dst": "CRIT:check_control_loop_lens",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-316",
+    "criterion": "check_control_loop_lens"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
    "src": "FILE:.cognition-topology.json",
    "dst": "CRIT:check_cognition_topology",
    "relation": "DEPEND",
@@ -18203,12 +19655,331 @@
    "source": "criteria-index"
   },
   {
+   "src": "FILE:C-303",
+   "dst": "CRIT:check_journey_review",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-303",
+    "criterion": "check_journey_review"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-240",
+   "dst": "CRIT:check_journey_review",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-240",
+    "criterion": "check_journey_review"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-323",
+   "dst": "CRIT:check_journey_review",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-323",
+    "criterion": "check_journey_review"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-304",
+   "dst": "CRIT:check_flywheel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-304",
+    "criterion": "check_flywheel"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-227",
+   "dst": "CRIT:check_flywheel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-227",
+    "criterion": "check_flywheel"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "COG:H-0759",
+   "dst": "CRIT:check_flywheel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "H-0759",
+    "criterion": "check_flywheel"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-241",
+   "dst": "CRIT:check_flywheel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-241",
+    "criterion": "check_flywheel"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-243",
+   "dst": "CRIT:check_flywheel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-243",
+    "criterion": "check_flywheel"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-324",
+   "dst": "CRIT:check_flywheel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-324",
+    "criterion": "check_flywheel"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-306",
+   "dst": "CRIT:check_history_scope",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-306",
+    "criterion": "check_history_scope"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-309",
+   "dst": "CRIT:check_history_scope",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-309",
+    "criterion": "check_history_scope"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-227",
+   "dst": "CRIT:check_history_scope",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-227",
+    "criterion": "check_history_scope"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-230",
+   "dst": "CRIT:check_history_scope",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-230",
+    "criterion": "check_history_scope"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-246",
+   "dst": "CRIT:check_history_scope",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-246",
+    "criterion": "check_history_scope"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-326",
+   "dst": "CRIT:check_history_scope",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-326",
+    "criterion": "check_history_scope"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-307",
+   "dst": "CRIT:check_theory_lens",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-307",
+    "criterion": "check_theory_lens"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-228",
+   "dst": "CRIT:check_theory_lens",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-228",
+    "criterion": "check_theory_lens"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-244",
+   "dst": "CRIT:check_theory_lens",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-244",
+    "criterion": "check_theory_lens"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-327",
+   "dst": "CRIT:check_theory_lens",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-327",
+    "criterion": "check_theory_lens"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-328",
+   "dst": "CRIT:check_theory_lens",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-328",
+    "criterion": "check_theory_lens"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:C-308",
+   "dst": "CRIT:check_timeline",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "C-308",
+    "criterion": "check_timeline"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-229",
+   "dst": "CRIT:check_timeline",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-229",
+    "criterion": "check_timeline"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-328",
+   "dst": "CRIT:check_timeline",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-328",
+    "criterion": "check_timeline"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
    "src": "FILE:archive/.growth-loop.json",
    "dst": "CRIT:check_growth_loop",
    "relation": "DEPEND",
    "evidence": {
     "consumes": "archive/.growth-loop.json",
     "criterion": "check_growth_loop"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-359",
+   "dst": "CRIT:check_growth_verification",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-359",
+    "criterion": "check_growth_verification"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-364",
+   "dst": "CRIT:check_growth_verification",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-364",
+    "criterion": "check_growth_verification"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:D-258",
+   "dst": "CRIT:check_carrier_kernel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "D-258",
+    "criterion": "check_carrier_kernel"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:M-275",
+   "dst": "CRIT:check_carrier_kernel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "M-275",
+    "criterion": "check_carrier_kernel"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:N-367",
+   "dst": "CRIT:check_carrier_kernel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "N-367",
+    "criterion": "check_carrier_kernel"
+   },
+   "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
+   "source": "criteria-index"
+  },
+  {
+   "src": "FILE:R-406",
+   "dst": "CRIT:check_carrier_kernel",
+   "relation": "DEPEND",
+   "evidence": {
+    "consumes": "R-406",
+    "criterion": "check_carrier_kernel"
    },
    "granularity_bridge": "被消费载体→判据：由 consumes 字段映射，跨粒度按此规则桥接",
    "source": "criteria-index"
@@ -18450,5 +20221,5 @@
    "anchor_ok": true
   }
  ],
- "src_hash": "23788b80aa6feb23"
+ "src_hash": "98346eebb1ba5aa8"
 }

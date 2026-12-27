@@ -547,6 +547,129 @@
    "revert_note": "回退＝删除本轮新增的候选映射，回到 7 条；因 pending_ratify 不计判据化，回退前后门禁读数不变，只影响候选产出的覆盖面。",
    "revisit_if": "cmd: python scripts/criteria_meta.py",
    "expires": "2027-06-17"
+  },
+  "RUL-025": {
+   "obj": "harvest.placement.narrative_null",
+   "decision": "explicit_exempt_engagement_required",
+   "allowed": [
+    "explicit_exempt_engagement_required",
+    "silent_null",
+    "force_criterion_landing"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-24",
+   "state": "active",
+   "why": "narrative∧null landing 语义裁定（121 §2.5-4·N-167/M-91 之问：null 是「叙事不需落位」还是「没人决定过」）。实测 harvest-queue open∧null=299 全 form=narrative（121:12）。裁定＝两者皆非沉默形态：narrative 条目本就不是判据化落位对象（landing_link 分母只收机制∧规整形态，narrative 属形态矛盾剔出），故其 null 在判据落位义上天然豁免；但豁免必须显式、结构化、有期限、有复核（M-210），不得是沉默 null（M-91 缺省值冒充决定）。豁免落位≠豁免吸收：narrative 条目仍须 engagement（深挖/吸收/诚实放弃带收据，121 §2.4 两量分列）。与 RUL-011 同构互补：RUL-011 裁 normative∧null＝family_pending_fallback，本条裁 narrative∧null＝显式落位豁免＋吸收义务。沉默 null 不是合法形态。",
+   "evidence": "121 §2.5-4＋§2.4（landing 与 engagement 两量分列）；harvest-queue 实测 open∧null=299 全 form=narrative（121:12）；landing_link 分母排除 narrative 形态（机制∧非规整＝形态矛盾剔出）；N-167/M-91（沉默 null＝没人决定过·缺省值冒充决定）；M-210（豁免须显式结构化有代价有期限有复核）；RUL-011（normative∧null 先例）；check_landing_forms；cmd: python scripts/landing_link.py",
+   "basis": "check_landing_forms",
+   "basis_by": "R239：A8 裁定受认知约束律，把依据写成可核 id",
+   "revert": "archive/.rulings.json:RUL-025",
+   "revert_note": "回退＝删除本条裁定，narrative∧null 回到沉默 null（显式豁免消失·M-91 缺省值冒充决定复发）；不改任何脚本或落位数据。",
+   "revisit_if": "cmd: python scripts/landing_link.py",
+   "expires": "2027-06-30"
+  },
+  "RUL-026": {
+   "obj": "cogledger.reflow.boundary",
+   "decision": "explicit_triage_with_review",
+   "allowed": [
+    "explicit_triage_with_review",
+    "implicit_consensus",
+    "universal_reflow_required"
+   ],
+   "cls": "value_tradeoff",
+   "by": "assistant",
+   "at": "2026-12-24",
+   "state": "active",
+   "why": "回流边界从隐性共识重构为显式裁定（121 §2.5-5·R-139 腐蚀警告）。此前 R321 边界把 reflow_to=null 存量挂成无源命令、无到期默认、无复核触发的隐性豁免——事实早已变（409→718/160/128）而豁免口径无人复核（R-139 活体复发）。裁定＝回流边界显式化为 reflow_guard.boundary_of 三态分流：legacy(round<321)＝回流豁免但 engagement 追踪（gap_receipt 承认未消化＋transport 搬运建议）；record-exempt(R/C/D∧round≥321)＝回流豁免（记录类）；true-debt(M/N∧round≥321)＝必须回流。边界带源命令(reflow_guard)、到期、复核触发。豁免仍须结构化有代价(M-210)，沉默豁免不是合法形态。",
+   "evidence": "121 §2.5-5＋R-139（R321 回流边界是悬置裁定·无 default_at_expiry·无复核触发·事实已变）；reflow_guard.boundary_of 三态分流（scripts/reflow_guard.py REFLOW_REQUIRED_FROM_ROUND=321）；实测 legacy 409/record-exempt 125/true-debt 3（absorption_engagement 与 transport registry 双证）；N-163（default_at_expiry）；M-210（豁免须显式有代价）；cmd: python scripts/reflow_guard.py",
+   "basis": "check_dimension_reflow",
+   "basis_by": "R239：A8 裁定受认知约束律，把依据写成可核 id",
+   "revert": "archive/.rulings.json:RUL-026",
+   "revert_note": "回退＝删除本条裁定，回流边界回到 R321 隐性共识悬置态（无源命令/无到期/无复核·R-139 腐蚀复发）；不改 reflow_guard 或任何读数。",
+   "revisit_if": "cmd: python scripts/reflow_guard.py",
+   "expires": "2027-06-30"
+  },
+  "RUL-027": {
+   "obj": "harvest.H7.expired_red_target",
+   "decision": "expired_unresolved_only",
+   "allowed": [
+    "expired_unresolved_only",
+    "expired_unconditional_red"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-24",
+   "state": "active",
+   "why": "fam_pending 到期判红目标口径（121 §2.5-3 升级）。旧口径「逾期即红」到期⇒无条件判红，不查该条是否已被消化（期限仍是判据不是装饰，与 waive 同一把尺）。新口径「到期未处置才判红」：expired 条目逐条过 _pending_engaged 机检，已处置/已再裁定者仍列在观测面（存量数 n/keys 守恒、不消失）但不占判红；判红集收窄为 expired_unresolved（到期且无人动过——121 §2.5-3 要点名的正是这个量）。判红收窄但不消失：无人动过的仍判红并点名。",
+   "evidence": "121 §2.5-3 升级（旧口径逾期即红→到期未处置才判红）；harvest.py _pending_rules expired_unresolved/expired_engaged 两集分列（scripts/harvest.py:795）；esc_selftest ⑤ 到期触发自证；cmd: python scripts/harvest.py --selftest-esc；R135（无期限挂账＝永久豁免）；M-210（豁免须显式结构化有期限）",
+   "basis": "cogledger.py#check_term",
+   "basis_by": "R239：A8 裁定受认知约束律，把依据写成可核 id",
+   "revert": "archive/.rulings.json:RUL-027",
+   "revert_note": "回退＝删除本条裁定，fam_pending 到期回到旧口径「逾期即红」（判红集扩大、已处置者亦红）；不改 harvest.py 或队列数据。",
+   "revisit_if": "cmd: python scripts/harvest.py --selftest-esc",
+   "expires": "2027-06-30"
+  },
+  "RUL-028": {
+   "obj": "harvest.H7.engaged_signals",
+   "decision": "e1_e2_e3_readonly_queue_fields",
+   "allowed": [
+    "e1_e2_e3_readonly_queue_fields",
+    "family_promotion_proxy",
+    "cross_entry_reference"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-24",
+   "state": "active",
+   "why": "「已 engagement 或已再裁定」的可机检定义（口径裁定·可复核）。三条信号全部只读条目自身队列字段、不硬造字段：E1 landing 已含真实载体（多值里存在非 pending-rule 值，「目标已定、载体未生」被打破）；E2 status 离开活跃态（landed/waived/retired，前二者只能由 apply_landing 写出且以真实指针为前提）；E3 人工再裁定记录（triage_next 置位带 triage_by 出处，裁定已发生，执行侧仍留 H7 存量面可见）。why 必须点名豁免依据——「到期不判红」要能回答「凭什么不红」，否则豁免成了新的沉默角落（R181 反面：出口不得产出沉默豁免）。",
+   "evidence": "harvest.py _pending_engaged 三信号 E1/E2/E3（scripts/harvest.py:703）；esc_selftest ⑤（E1 真实载体共存/E2 status 离开活跃态/E3 人工再裁定⇒到期不判红）；cmd: python scripts/harvest.py --selftest-esc；R181（入口不得产出沉默 null——出口不得产出沉默豁免）；M-165（数字下降须与提级同币种才算闭环）",
+   "basis": "cogledger.py#check_exit",
+   "basis_by": "R239：A8 裁定受认知约束律，把依据写成可核 id",
+   "revert": "archive/.rulings.json:RUL-028",
+   "revert_note": "回退＝删除本条裁定，engaged 判定失去可机检定义（回到「被提到即已处置」或无判定）；不改 harvest.py。",
+   "revisit_if": "cmd: python scripts/harvest.py --selftest-esc",
+   "expires": "2027-06-30"
+  },
+  "RUL-029": {
+   "obj": "harvest.H7.failclosed_boundary",
+   "decision": "inconsistent_state_not_exempt",
+   "allowed": [
+    "inconsistent_state_not_exempt",
+    "retired_by_residual_exempt"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-24",
+   "state": "active",
+   "why": "fam_pending 到期的 fail-closed 边界（实测存在·H-0041/H-0047 同形）。retired_by 在但 status=open 的不一致态不算已处置——裁定后来被改回 open，处置与否不可判；fail-closed 保留判红交人复核，宁可多报不可假豁免。豁免必须可复核，「大概处置过」不是合法豁免形态（M-210：豁免代价须高于第一性解决的代价）。E2 只认 status∈{landed,waived,retired} 干净态，不一致态一律按未处置。",
+   "evidence": "harvest.py _pending_engaged E2 注：retired_by 在但 status=open 不算（scripts/harvest.py:721，H-0041/H-0047 同形）；esc_selftest ⑤ retired_by 残留不一致态不豁免（fail-closed）；cmd: python scripts/harvest.py --selftest-esc；M-210（豁免代价须高于第一性解决）；R181（出口不得产出沉默豁免）",
+   "basis": "cogledger.py#check_exit",
+   "basis_by": "R239：A8 裁定受认知约束律，把依据写成可核 id",
+   "revert": "archive/.rulings.json:RUL-029",
+   "revert_note": "回退＝删除本条裁定，retired_by 残留不一致态回到被豁免（假豁免风险、沉默角落复发）；不改 harvest.py。",
+   "revisit_if": "cmd: python scripts/harvest.py --selftest-esc",
+   "expires": "2027-06-30"
+  },
+  "RUL-030": {
+   "obj": "harvest.H7.signal_source_scope",
+   "decision": "queue_fields_only",
+   "allowed": [
+    "queue_fields_only",
+    "family_proxy_or_crossref_or_criterionlib"
+   ],
+   "cls": "derivable",
+   "by": "assistant",
+   "at": "2026-12-24",
+   "state": "active",
+   "why": "engagement 信号来源边界：只读条目自身队列字段，不硬造字段、不从「被提到」推「已处置」。三条口径明确不采用：①族级提级代理（该族出现 rule:/sample: ⇒该族族级 pending 整体豁免）——族聚合量而非逐条量，「族有律了」与「这条被消化了」不同币种（M-165）；②跨条目引用（别条 text/evidence 提到本 id）——提及不是裁定、不可复核；③判据库中判据号是否已立——harvest 不读判据库，加依赖超出「队列现有字段」口径。边界清晰使 engagement 判定不越位成全知检查。",
+   "evidence": "harvest.py _pending_engaged docstring「明确不采用的口径」三条（scripts/harvest.py:729）；M-165（数字下降须与提级同币种才算闭环）；cmd: python scripts/harvest.py --selftest-esc；R181（口径须可复核·提及≠裁定）；121 §2.5-3 实测 fam_pending 232 条（R466 口径·本边界所治存量）",
+   "basis": "cogledger.py#check_term",
+   "basis_by": "R239：A8 裁定受认知约束律，把依据写成可核 id",
+   "revert": "archive/.rulings.json:RUL-030",
+   "revert_note": "回退＝删除本条裁定，信号来源失去边界（族级代理/跨条目引用可夹带、engagement 不可复核）；不改 harvest.py。",
+   "revisit_if": "cmd: python scripts/harvest.py --selftest-esc",
+   "expires": "2027-06-30"
   }
  },
  "schema": {

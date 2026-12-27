@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "at": "R53",
- "content_hash": "8fac8bb45cf9abcc",
+ "content_hash": "445887762c6c3bb0",
  "note": "元机制普查地图（从实体派生，非手写）",
  "mm_families": [
   {
@@ -57,7 +57,7 @@
    "kind": "mm_family",
    "id": "MM-09",
    "family": "全集对账",
-   "members": 12,
+   "members": 13,
    "status": "has_executor"
   },
   {
@@ -235,6 +235,7 @@
   "check_semantic_drift",
   "check_signal_consumption",
   "check_silence_and_fail_open",
+  "check_skeleton_reconciliation",
   "check_skill_distribution",
   "check_skill_exit_conservation",
   "check_source_coverage",
@@ -266,6 +267,10 @@
   "meta_survey.py#check_meta_survey",
   "semantic_alignment.py#check_coordinate_authority",
   "semantic_alignment.py#check_struct_alignment",
+  "skeleton_reconciliation.py#check_frame_anchor",
+  "skeleton_reconciliation.py#check_layer_model_anchor",
+  "skeleton_reconciliation.py#check_pattern_consume",
+  "skeleton_reconciliation.py#check_sop_anchor",
   "target_audit.py#check_target_selfproof"
  ],
  "meta_scripts": [
@@ -276,6 +281,7 @@
   "meta_gap.py",
   "meta_survey.py",
   "semantic_alignment.py",
+  "skeleton_reconciliation.py",
   "target_audit.py"
  ],
  "operator_survey": {
@@ -300,17 +306,17 @@
   ],
   "relation_usage": {
    "JUDGE": 73,
-   "CONTAIN": 26,
-   "ALIGN": 18,
-   "REFER": 17,
-   "COVER": 14,
+   "CONTAIN": 30,
+   "REFER": 21,
+   "ALIGN": 20,
+   "COVER": 15,
    "CONSERVE": 6
   },
   "object_usage": {
-   "CRITERION": 118,
-   "LEDGER": 16,
+   "CRITERION": 123,
+   "LEDGER": 20,
+   "ARTIFACT": 8,
    "OBJ": 6,
-   "ARTIFACT": 6,
    "CAPACITY": 5,
    "FACT": 2,
    "ALLOC": 1
@@ -343,7 +349,7 @@
  "totals": {
   "mm_families": 20,
   "zero_member": 1,
-  "meta_scripts": 8,
+  "meta_scripts": 9,
   "operators_dormant": 1
  }
 }

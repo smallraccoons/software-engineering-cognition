@@ -164,7 +164,10 @@ def check(root):
     except Exception:
         v = None
     if v is None:
-        errors.append("模式治理视图缺失：须 pattern_governance.py --write-view")
+        # R475 非实例修复：「缺失」→「未生成」，对齐其他派生视图措辞（抽象格/认知拓扑网均
+        # 报「未生成」）。_derivable 过滤词表只认「未生成」——fresh 包的派生视图未生成属预期
+        # （能力不带历史·--write-view 可再生），旧「缺失」措辞漏过滤致 PKA K1 误判真错。
+        errors.append("模式治理视图未生成：须 pattern_governance.py --write-view")
     elif v.get("src_hash") != _sha(root, [MANIFEST_REL] + FILES):
         errors.append("模式治理视图陈旧：src_hash!=现行")
     d = evaluate(root); s = d["summary"]

@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "role": "derived",
- "at": "2026-12-24 09:47:38",
- "version": "R450",
- "src_hash": "c59d57c0849a164d",
+ "at": "2026-12-27 12:19:03",
+ "version": "R465",
+ "src_hash": "ade789717e9eaeb6",
  "patterns": [
   "lifecycle-v1",
   "night-watchman",
@@ -17,7 +17,9 @@
   "borrow-bone-paradigm-v1",
   "round-alignment-v1",
   "contradiction-dissolution-sop-v1",
-  "growth-topology-sop-v1"
+  "growth-topology-sop-v1",
+  "meta-internalization-flow-v1",
+  "multi-paradigm-absorption-depth-v1"
  ],
  "summary": {
   "carriers": 6,
@@ -29,9 +31,9 @@
   "depth_substantive": 0.767,
   "adoption_avg": 4.33,
   "adoption_avg_substantive": 3.83,
-  "substantive_reviews_total": 26,
+  "substantive_reviews_total": 27,
   "auto_reviews_total": null,
-  "patterns": 13
+  "patterns": 15
  },
  "evaluation": {
   "breadth": "有 gate row/声明覆盖的载体占比",
@@ -47,8 +49,8 @@
    "gate_row": "RL/REF-USE",
    "owner": "assistant",
    "night_watchman": true,
-   "objects": 100,
-   "registered": 100,
+   "objects": 113,
+   "registered": 112,
    "review_due": 0,
    "cases": "promote=2,retire=5,access=1",
    "evidence": {
@@ -72,10 +74,10 @@
    "gate_row": "CL",
    "owner": "assistant",
    "night_watchman": true,
-   "objects": 154,
-   "registered": 154,
+   "objects": 165,
+   "registered": 165,
    "review_due": 0,
-   "cases": "reviewed=154",
+   "cases": "reviewed=165",
    "evidence": {
     "registered": true,
     "gate": true,
@@ -147,10 +149,10 @@
    "gate_row": "CL",
    "owner": "assistant",
    "night_watchman": false,
-   "objects": 1239,
-   "registered": 1239,
-   "review_due": 0,
-   "cases": "reviewed=1237",
+   "objects": 1283,
+   "registered": 1277,
+   "review_due": 1,
+   "cases": "reviewed=1276",
    "evidence": {
     "registered": true,
     "gate": true,
@@ -172,10 +174,10 @@
    "gate_row": "PL",
    "owner": "assistant",
    "night_watchman": true,
-   "objects": 18,
-   "registered": 18,
+   "objects": 19,
+   "registered": 19,
    "review_due": 0,
-   "cases": "accepted=18,external=1",
+   "cases": "accepted=19,external=2",
    "evidence": {
     "registered": true,
     "gate": true,
@@ -184,7 +186,7 @@
     "auto": false
    },
    "adoption": 5,
-   "substantive_reviews": 18,
+   "substantive_reviews": 19,
    "substantive_coverage": 1.0,
    "substantive_case": true,
    "adoption_substantive": 5,

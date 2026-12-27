@@ -47,25 +47,25 @@
    "element": "observe",
    "axis": "presence_consume",
    "meaning": "观测/可观测性：状态能否被看见（在场↔消费=状态被读取）",
-   "members": 15,
+   "members": 18,
    "carried_by_index": [
     "check_a4_self_audit",
     "check_absorption_audit",
+    "check_carrier_kernel",
     "check_cognition_topology",
     "check_cognitive_preflight",
     "check_essence_contract",
     "check_multiround_ablation",
-    "check_process_gates",
-    "check_scope_split"
+    "check_process_gates"
    ],
-   "carried_n": 15,
+   "carried_n": 18,
    "has_carrier": true
   },
   {
    "element": "compare",
    "axis": "say_do",
    "meaning": "比较/误差检测：期望↔实际之差（声明↔执行=误差信号）",
-   "members": 16,
+   "members": 17,
    "carried_by_index": [
     "check_absorption_audit",
     "check_active_cognition_loop",
@@ -76,23 +76,24 @@
     "check_docnum",
     "check_family_exclusive"
    ],
-   "carried_n": 16,
+   "carried_n": 17,
    "has_carrier": true
   },
   {
    "element": "actuate",
    "axis": "trigger_dispose",
    "meaning": "控制/执行：施加作用（暴露→处置=补偿）",
-   "members": 6,
+   "members": 7,
    "carried_by_index": [
     "check_cognition_ledger",
     "check_dimension_reflow",
     "check_disposition_matrix",
     "check_obs_disposition",
     "check_operator_adopt",
-    "check_round_closure"
+    "check_round_closure",
+    "disposition_chain.py#check_dispositions"
    ],
-   "carried_n": 6,
+   "carried_n": 7,
    "has_carrier": true
   },
   {
@@ -137,5 +138,5 @@
   }
  ],
  "gaps": [],
- "src_hash": "30a7a4e61a0bbaaa"
+ "src_hash": "c9e9ec32ee848ac0"
 }

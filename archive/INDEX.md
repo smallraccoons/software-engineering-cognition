@@ -261,3 +261,28 @@
 > [已归档] 四、吸收深度分级（依 68 律，反吸收通胀） · 647 B → archive/cold/118-R411-吸收深度分级.md
 > [已归档] 五、辩证警示与诚实边界 · 955 B → archive/cold/118-R411-辩证警示与诚实边界.md
 > [已归档] 六、R412 判别式机制化复核（用户裁决：判别式机制化） · 2262 B → archive/cold/118-R412-R412-判别式机制化复核.md
+> [已归档] 二十、R466 历史存量深挖吸收 SOP·纠正「存量豁免」之不可知论·字段不回填≠认知未 engagement（深挖过往实践·从实践中来到实践中去） · 7570 B → archive/cold/120-R466-R466-历史存量深挖吸收-SOP.md
+> [已归档] 0. 取证基线（口径·防「少算的历史」） · 1752 B → archive/cold/121-R466-取证基线.md
+> [已归档] 1. 逐条五维深挖（18 条） · 25435 B → archive/cold/121-R466-逐条五维深挖.md
+> [已归档] 2. 综合 · 5843 B → archive/cold/121-R466-综合.md
+> [已归档] 3. 取证纪律自declare · 539 B → archive/cold/121-R466-取证纪律自declare.md
+> [已归档] 七、真回流成熟度（R468 立·R469 覆盖修正与读数更新·五级·实测读数） · 10099 B → archive/cold/122-R468-真回流成熟度.md
+> [已归档] R381 容量治理闭环补齐（轮次报告出口 + 安全垫 + 自动写层轮转） · 2868 B → archive/cold/36-R381-R381-容量治理闭环补齐.md
+> [已归档] R466 references 超硬线手工迁移＋处置链假闭环判据（observe_only≠免处置·活体） · 2968 B → archive/cold/36-R466-R466-references-超硬.md
+> [已归档] 逐条提议 · 23291 B → archive/cold/doc-R467-逐条提议.md
+> [已归档] 汇总 · 832 B → archive/cold/doc-R467-汇总.md
+> [已归档] 横向发现（供人裁定参考） · 1309 B → archive/cold/doc-R467-横向发现.md
+> [已归档] 过程警示（如实回报） · 986 B → archive/cold/doc-R467-过程警示.md
+> [已归档] 0. 结论速览 · 1024 B → archive/cold/doc-R467-结论速览.md
+> [已归档] 1. 任务与方法（含对照实验） · 1064 B → archive/cold/doc-R467-任务与方法.md
+> [已归档] 2. weak × cg-mem 清单（4 条 / 5 节点） · 1940 B → archive/cold/doc-R467-weak-cg-mem-清单.md
+> [已归档] 3. 节点实存性核验（5/5 实存） · 861 B → archive/cold/doc-R467-节点实存性核验.md
+> [已归档] 4. 内容对应性核验（5/5 对应） · 3065 B → archive/cold/doc-R467-内容对应性核验.md
+> [已归档] 5. 诚实边界（不真之处与未覆盖之处） · 1521 B → archive/cold/doc-R467-诚实边界.md
+> [已归档] 6. reflow_guard 词表扩展提议（仅提议·未实施） · 3679 B → archive/cold/doc-R467-reflow_guard-词表扩展提.md
+> [已归档] 7. 回报摘要（给 lead） · 625 B → archive/cold/doc-R467-回报摘要.md
+> [已归档] 8. 证据索引 · 896 B → archive/cold/doc-R467-证据索引.md
+> [已归档] 提议格式说明 · 312 B → archive/cold/doc-R467-提议格式说明.md
+> [已归档] 一、true-debt 3 条（reflow_to 空） · 3792 B → archive/cold/doc-R467-true-debt-3-条.md
+> [已归档] 二、weak 21 条（有文本但 0 可识别引用） · 23482 B → archive/cold/doc-R467-weak-21-条.md
+> [已归档] 三、汇总与验证收据 · 2231 B → archive/cold/doc-R467-汇总与验证收据.md

@@ -96,26 +96,42 @@ class Source:
         return ev
 
 
-class MemorySource(Source):
-    """工作区记忆日志（`.workbuddy/memory/*.md` 的列表项）。
+# R467 跨宿主记忆自足：实践日志收编为插件自有位（STATE 分区），脱离 .workbuddy/memory
+# 宿主绑定。DSH/OpenCode/WorkBuddy 任一宿主都写这里；.workbuddy/memory 降为遗留回退源。
+PRACTICE_LOG_DIR = "practice-log"
 
-    这是**作者习惯**的载体，不是普适载体。保留它是因为本仓历史 484 条出自此处，
-    丢掉就断了连续性；但它不该是唯一的 source。
+
+def _practice_log_dir(root):
+    """定位实践日志目录：插件自有 practice-log/ 优先，.workbuddy/memory 遗留回退。
+
+    返回 (dir, how)。how 标明命中哪条源，便于 report 三态可读（未定位≠缺文件）。
+    """
+    base, how = _probe_root(root, PRACTICE_LOG_DIR)
+    if base is not None:
+        return base / PRACTICE_LOG_DIR, "dir:" + PRACTICE_LOG_DIR + "@" + how
+    base, how = _probe_root(root, ".workbuddy/memory")
+    if base is not None:
+        return base / ".workbuddy" / "memory", "dir:.workbuddy/memory@" + how
+    return None, ""
+
+
+class MemorySource(Source):
+    """实践日志源（插件自有 `practice-log/*.md`，遗留回退 `.workbuddy/memory/*.md`）。
+
+    R467 前这是 workbuddy 作者习惯的载体（`.workbuddy/memory/`）；现收编为插件自有位，
+    宿主无关。本仓历史 484 条出自 .workbuddy/memory，故保留为回退源不断连续性。
     """
 
     name = "memory"
     kind = "workspace-log"
 
     def locate(self, root):
-        base, how = _probe_root(root, ".workbuddy/memory")
-        return (base is not None), ("dir:.workbuddy/memory@" + how if how else "")
+        d, how = _practice_log_dir(root)
+        return (d is not None and d.is_dir()), how
 
     def items(self, root):
-        base, _how = _probe_root(root, ".workbuddy/memory")
-        if base is None:
-            return
-        d = base / ".workbuddy" / "memory"
-        if not d.is_dir():
+        d, _how = _practice_log_dir(root)
+        if d is None or not d.is_dir():
             return
         for fn in sorted(os.listdir(d)):
             if not fn.endswith(".md"):
