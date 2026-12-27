@@ -270,7 +270,9 @@ def check_judge_quantum(root):
     """
     errors, warns = [], []
     try:
-        idx = json.loads((Path(root) / "archive/.criteria-index.json").read_text(encoding="utf-8"))
+        # SS 作用域：判据索引是引擎资产（criteria_sv/index_audit/scope_check 等
+        # 八个调用点同走 paths.eng），不用 root 拼——发布后陌生项目 state 根无索引。
+        idx = json.loads(_P.eng("archive", ".criteria-index.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return ["JQ：判据索引不可读（%s）" % exc], [], []
     dom = (idx.get("quantum_domain") or {}).get("enum")
@@ -2986,7 +2988,8 @@ def check_specimens(root):
     reg = json.loads(reg_p.read_text(encoding="utf-8"))
     sps = reg.get("specimens", [])
     covered = {x.get("criterion") for x in sps if x.get("criterion")}
-    idx_p = Path(root) / "archive" / ".criteria-index.json"
+    # SS 作用域：判据索引是引擎资产（同 JQ 与 index_audit 等八调用点），不用 root 拼。
+    idx_p = _P.eng("archive", ".criteria-index.json")
     idx = json.loads(idx_p.read_text(encoding="utf-8"))
     exempt = {k for k, v in (idx.get("criteria") or {}).items()
               if isinstance(v, dict) and (v.get("specimen_exempt"))}
@@ -4012,7 +4015,7 @@ def check_carrier_kernel(root):
     return errors, warnings, rows, evidence
 
 
-def check_active_cognition_loop(root):
+def check_active_cognition_loop(root, fresh=False):
     """R318 主动认知闭环体检位：审「执行层收据 + 执行回流 + 主动挖掘防重造」。
 
     第一性：R316 产消融计划、R317 审检索/摄入声明，二者都停在过程合规；
@@ -4026,7 +4029,7 @@ def check_active_cognition_loop(root):
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import active_cognition_loop as _acl
-        e, w, r = _acl.check(str(root))
+        e, w, r = _acl.check(str(root), fresh=fresh)
         ok_s, _rows_s = _acl.selftest()
         sys.path.remove(str(Path(__file__).resolve().parent))
     except Exception as _e:  # noqa: BLE001
@@ -7692,7 +7695,7 @@ def main():
     warnings.extend(_ck_warn)
     rows.extend(_ck_rows)
     evidence.extend(_ck_evi)
-    _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root)
+    _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root, fresh=_fresh)
     errors.extend(_acl_err)
     warnings.extend(_acl_warn)
     rows.extend(_acl_rows)

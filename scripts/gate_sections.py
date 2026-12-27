@@ -16,17 +16,20 @@ import re
 from pathlib import Path
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
+ENG_ROOT = Path(__file__).resolve().parent.parent  # SS：引擎资产锚定本脚本邻位
 GATE = "scripts/cognition_gate.py"
 OUT = "archive/.gate-sections.json"
 
 
 def _mod(root):
-    return (Path(root) / GATE).read_text(encoding="utf-8", errors="ignore")
+    # SS 作用域：分区地图描述的是**本引擎**的 gate 文件（引擎资产），锚定本脚本
+    # 邻位解析，不用 root 拼（发布后陌生项目 root 无 scripts/，root 拼即假红）。
+    return (ENG_ROOT / GATE).read_text(encoding="utf-8", errors="ignore")
 
 
 def _families(root):
     try:
-        mm = json.loads((Path(root) / "archive" / ".mechanism-map.json").read_text(encoding="utf-8"))
+        mm = json.loads((ENG_ROOT / "archive" / ".mechanism-map.json").read_text(encoding="utf-8"))
     except Exception:
         return {}
     out = {}

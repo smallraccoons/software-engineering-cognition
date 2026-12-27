@@ -298,13 +298,21 @@ def _compile_probe(sdir: Path, script_name: str):
 # ---------------------------------------------------------------------------
 # audit（自反审计·纯信号无写入）
 # ---------------------------------------------------------------------------
-def audit(root=None, registry=None):
+def audit(root=None, registry=None, sdir=None):
     """对每个算子审：载体可解析/消费被声明且可解析/前提成立。
     ERROR：无载体（死算子）、载体缺失或不可编译、前提断裂。
     WARN：消费未声明或消费脚本不可解析（死算子风险）。"""
     root = Path(root or DEFAULT_ROOT)
     registry = OPERATORS if registry is None else registry
-    sdir = root / "scripts"
+    # SS 作用域：载体/消费是引擎脚本，缺省从引擎根（paths.eng）解析，不用 root 拼
+    # （发布后陌生项目 root 无 scripts/，root 拼会假报「载体缺失」）。
+    # sdir 由调用方显式传入时从其言（selftest 注入合成载体目录）。
+    if sdir is None:
+        try:
+            import paths as _paths
+            sdir = _paths.eng("scripts")
+        except Exception:
+            sdir = HERE
     by_id = {op["id"]: op for op in registry}
     errors, warnings, rows = [], [], []
 
@@ -517,7 +525,7 @@ def selftest():
     reg = [{"ord": 1, "id": "x_dead", "name": "死算子", "layer": "test", "verb": "",
             "law": "", "prereq": [], "drives": [], "pattern": "",
             "carriers": [], "consumers": [], "status": "proposed", "gap": ""}]
-    a = audit(tmp, reg)
+    a = audit(tmp, reg, sdir=tmp / "scripts")
     rep(any("死算子" in e for e in a["errors"]), "负例1：无载体算子被判 ERROR（死算子）")
 
     # 负例2：有载体但无消费声明 → WARN（死算子风险）
@@ -525,7 +533,7 @@ def selftest():
             "law": "", "prereq": [], "drives": [], "pattern": "",
             "carriers": [{"script": "ok_probe.py", "check": "--selftest"}],
             "consumers": [], "status": "implemented", "gap": ""}]
-    a = audit(tmp, reg)
+    a = audit(tmp, reg, sdir=tmp / "scripts")
     rep(not a["errors"] and any("消费未声明" in w for w in a["warnings"]),
         "负例2：消费未声明被判 WARN（死算子风险）而非静默通过")
 
@@ -535,7 +543,7 @@ def selftest():
             "carriers": [{"script": "no_such_script_xyz.py", "check": "--check"}],
             "consumers": [{"script": "ok_probe.py", "check": ""}],
             "status": "implemented", "gap": ""}]
-    a = audit(tmp, reg)
+    a = audit(tmp, reg, sdir=tmp / "scripts")
     rep(any("载体缺失" in e for e in a["errors"]), "负例3：载体脚本缺失被判 ERROR")
 
     # 负例4：前提断裂（前提算子未登记）→ ERROR
@@ -544,7 +552,7 @@ def selftest():
             "carriers": [{"script": "ok_probe.py", "check": "--selftest"}],
             "consumers": [{"script": "ok_probe.py", "check": ""}],
             "status": "implemented", "gap": ""}]
-    a = audit(tmp, reg)
+    a = audit(tmp, reg, sdir=tmp / "scripts")
     rep(any("前提断裂" in e for e in a["errors"]), "负例4：前提算子未登记被判 ERROR")
 
     # 负例5：未知算子派发 → KeyError

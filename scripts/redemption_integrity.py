@@ -270,8 +270,26 @@ def check_redemption(root=None, entries=None, before_entries=None):
     """
     errors, warnings, matrix_rows, detail_rows = [], [], [], []
     if entries is None:
-        qp = (_P.get("references/harvest-queue.json") if _P else None) or ENG / "references" / "harvest-queue.json"
-        entries = json.loads(Path(qp).read_text(encoding="utf-8")).get("entries", [])
+        # SS 作用域＋fresh：harvest-queue 是 state（项目流水），先认 state 根；
+        # 不在再回落引擎内置副本；两者皆无按空队列论（「尚未生成」≠缺陷，
+        # 不以裸 Errno 崩溃——旧实现 or 回退只在 _P.get 返回 None 时生效）。
+        qp = None
+        if _P:
+            try:
+                cand = _P.get("references/harvest-queue.json")
+                if cand and Path(cand).exists():
+                    qp = Path(cand)
+            except Exception:
+                qp = None
+        if qp is None:
+            cand = ENG / "references" / "harvest-queue.json"
+            qp = cand if cand.exists() else None
+        if qp is None:
+            entries = []
+            warnings.append("兑现完整性：harvest-queue 尚未生成（按空队列计；"
+                            "fresh 观察项，写首条即消失）")
+        else:
+            entries = json.loads(Path(qp).read_text(encoding="utf-8")).get("entries", [])
     before = {}
     if before_entries:
         before = {e.get("id"): e for e in before_entries}

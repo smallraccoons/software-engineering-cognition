@@ -48,9 +48,22 @@ SPACE_NAME = {"J": "命题空间", "A": "归因空间", "P": "过程空间"}
 
 
 # ---------------------------------------------------------------- 解析器
+def _asset_path(root, ref):
+    """SS 作用域解析（R164 纪律）：引擎资产（scripts/**、ENGINE_ARCHIVE、
+    references/**.md 认知知识）经 paths.eng 从引擎根解析——发布后陌生项目 root
+    没有引擎资产，用 root 拼会假报「文件不存在」（BROKEN→ERR）；state/target
+    资产（state.json、台账指针、队列、被审代码）仍归调用方给的 root。"""
+    try:
+        if paths.scope_of(ref) == "engine":
+            return str(paths.eng(str(ref)))
+    except Exception:
+        pass
+    return os.path.join(root, ref)
+
+
 def _r_json_ptr(root, ref, ptr):
     """JSON 点路径取值。空容器视为未落地（声明了但没内容 = 空话）。"""
-    p = os.path.join(root, ref)
+    p = _asset_path(root, ref)
     if not os.path.exists(p):
         return False, "文件不存在:%s" % ref
     try:
@@ -70,7 +83,7 @@ def _r_json_ptr(root, ref, ptr):
 
 def _r_code(root, ref, names):
     """函数/符号须真存在于该文件的 AST 里（防"函数名写在文档里但代码没有"）。"""
-    p = os.path.join(root, ref)
+    p = _asset_path(root, ref)
     if not os.path.exists(p):
         return False, "文件不存在:%s" % ref
     try:
@@ -87,7 +100,7 @@ def _r_code(root, ref, names):
 
 def _r_grep(root, ref, pattern, minimum=1):
     """正则计数：用于"这段治理账本里必须有 N 处该形态条目"。"""
-    p = os.path.join(root, ref)
+    p = _asset_path(root, ref)
     if not os.path.exists(p):
         return False, "文件不存在:%s" % ref
     txt = io.open(p, encoding="utf-8", errors="replace").read()
@@ -104,7 +117,7 @@ def _r_schema(root, ref, ptr):
     ok, why = _r_json_ptr(root, ref, ptr)
     if not ok:
         return False, why
-    p = os.path.join(root, ref)
+    p = _asset_path(root, ref)
     v = json.loads(io.open(p, encoding="utf-8").read())
     for k in [x for x in str(ptr).split(".") if x]:
         v = v[k]
@@ -126,7 +139,7 @@ def _r_table(root, ref, ptr):
     ok, why = _r_json_ptr(root, ref, ptr)
     if not ok:
         return False, why
-    p = os.path.join(root, ref)
+    p = _asset_path(root, ref)
     v = json.loads(io.open(p, encoding="utf-8").read())
     for k in [x for x in str(ptr).split(".") if x]:
         v = v[k]
@@ -215,7 +228,7 @@ def attribution_stats(root, ref="archive/governance/growth-ledger.md"):
     切分复用 ledger_append.iter_d_entries（**单源**）：盘点器与写入口必须
     对同一件事给同一答案，否则写入口强制合规而盘点器报 0%，两边都没错却互相矛盾。
     """
-    p = os.path.join(root, ref)
+    p = _asset_path(root, ref)
     if not os.path.exists(p):
         return {"total": 0, "full": 0, "detail": "账本不存在"}
     text = io.open(p, encoding="utf-8", errors="replace").read()
@@ -283,6 +296,12 @@ def run(root, fresh=False):
 
 
 def main():
+    # Windows GBK 控制台输出非 ASCII（¬、└ 等）会 UnicodeEncodeError——
+    # JSON/人读两路输出都含非 ASCII，统一切 UTF-8（重配置失败则保持原编码）。
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
     root = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") \
         else DEFAULT_ROOT
     r = run(root)

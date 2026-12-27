@@ -46,9 +46,16 @@ def _read(p):
 
 
 def load(root):
-    """三态解析判据输入。返回 {source, spec, why}；source∈{spec,inline,none}。"""
+    """三态解析判据输入。返回 {source, spec, why}；source∈{spec,inline,none}。
+
+    R492 SS 作用域：.gate-spec.json 是引擎资产（判据输入随引擎发布），先读 ENG——
+    发布后陌生项目 state 根没有 spec，从 state 读会假报「判据输入仍在 SKILL.md
+    正文」（fresh 假红）；state 根读取保留为旧形态回退（作者仓 state==eng 同源）。
+    """
     root = Path(root)
-    raw = _read(root / SPEC_REL)
+    raw = _read(ENG / SPEC_REL)
+    if raw is None:
+        raw = _read(root / SPEC_REL)
     if raw:
         try:
             spec = json.loads(raw)

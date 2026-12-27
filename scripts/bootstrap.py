@@ -147,6 +147,11 @@ def init(state_root, with_criteria=True) -> dict:
         created.append(str(sk_p))
     else:
         skipped.append(str(sk_p))
+    # R492 实测教训（sim3 202 ERR）：状态资产（landing-map/mechanism-cases/
+    # essence-contract/carrier-manifest 等是**项目历史**）不得从引擎拷内容播种——
+    # 那等于把作者的历史搬进新工作区，造出成片悬空链接/召回回归假红。
+    # 正确形态＝R239 分流：fresh 态「尚未生成」由各检查降 WARN 观察项（见各检查
+    # 的 fresh 分支），bootstrap 只建它确知为空的派生骨架（state.json/sink-ledger）。
     # 判据索引**不在此建**（R161 修正）：bootstrap 曾顺手建一个空
     # `.criteria-index.json`，随即被 WO 判据抓出「两个入口写同一字段＝双源」。
     # 判据不是字段而是一条关系；它的写入口只能是 add_criterion（确保存在 + 追加）。

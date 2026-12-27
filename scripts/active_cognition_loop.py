@@ -489,7 +489,7 @@ def mine(root=None):
     return plan
 
 
-def validate(plan, registered_ids=None):
+def validate(plan, registered_ids=None, fresh=False):
     errors, warnings = [], []
     reg = registered_ids if registered_ids is not None else set()
     items = plan.get("items") or []
@@ -531,7 +531,12 @@ def validate(plan, registered_ids=None):
                 errors.append("%s action=%r 不在白名单（拒接任意命令）"
                               % (iid, x.get("action")))
             if x.get("blocking") and not x.get("executed"):
-                errors.append("%s 执行层缺有效收据或输出已陈旧" % iid)
+                # fresh 态观察项（R239 分流纪律）：新装工作区执行收据尚未生成，
+                # 是「还没发生」的事实而非缺陷——降 WARN 并给生成命令；写过首条收据即自动恢复硬判。
+                if fresh:
+                    warnings.append("%s 执行层收据尚未生成（fresh 态观察项；跑 python active_cognition_loop.py --write 生成）" % iid)
+                else:
+                    errors.append("%s 执行层缺有效收据或输出已陈旧" % iid)
         elif x.get("mode") == "DECISION":
             if x.get("decision_required") and x.get("blocking"):
                 ref = str(x.get("decision_ref") or "")
@@ -709,19 +714,25 @@ def _topo_complete_errors():
     return errors
 
 
-def check(root=None):
+def check(root=None, fresh=False):
     errors, warnings, rows = [], [], []
     errors.extend(_topo_complete_errors())
     cur = _load(OUT_REL)
     if cur is None:
-        errors.append("主动闭环载体未生成：须 python active_cognition_loop.py --write")
-        rows.append({"item": "ACL", "level": "体检位", "doc": "未通过",
-                     "guard": "ERROR（不可执行）", "note": "载体缺失"})
+        # fresh 态：载体未生成是「还没发生」的事实——降观察项并给生成方式，不冒充已闭环。
+        if fresh:
+            warnings.append("主动闭环载体尚未生成（fresh 态观察项；跑 python active_cognition_loop.py --write 生成）")
+            rows.append({"item": "ACL", "level": "体检位", "doc": "观察项",
+                         "guard": "WARN（fresh 态载体未生成）", "note": "载体缺失"})
+        else:
+            errors.append("主动闭环载体未生成：须 python active_cognition_loop.py --write")
+            rows.append({"item": "ACL", "level": "体检位", "doc": "未通过",
+                         "guard": "ERROR（不可执行）", "note": "载体缺失"})
         return errors, warnings, rows
     if cur.get("src_hash") != _source_hash():
         errors.append("主动闭环源哈希陈旧：%s ≠ %s（须 --write 重派生）"
                       % (str(cur.get("src_hash"))[:12], _source_hash()))
-    e, w = validate(cur, _registered_ids(root))
+    e, w = validate(cur, _registered_ids(root), fresh=fresh)
     errors.extend(e)
     warnings.extend(w)
     ok_s, _ = selftest()
