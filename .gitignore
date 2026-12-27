@@ -94,3 +94,10 @@ archive/.game-migration-map.json
 /observe-*.err
 /specimens-auto-*.json
 /specimens-auto-*.err
+
+# R482 git提交SOP(references/129)配套：运行态收据与一次性脚本非源——日志(*.log)、archive 的
+# fix/verify 一次性脚本。历史从未跟踪（0 tracked），补规则防误纳入；*.log 按扩展名全局，
+# fix/verify 锚 archive/ 前缀防误伤同名源文件。与 R409 运行态收据同族。
+*.log
+archive/.fix-*.py
+archive/.verify-*.py
