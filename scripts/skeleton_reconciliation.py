@@ -131,6 +131,15 @@ def _save_state(state, root=None):
     Path(p).write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def _is_fresh(root):
+    """R492：fresh 探针（懒导入 bootstrap；失败回落 False 不误降级）。"""
+    try:
+        import bootstrap as _bs
+        return _bs.is_fresh(root)
+    except Exception:
+        return False
+
+
 def _load_manifest(root):
     p = os.path.join(root, MANIFEST_REL.replace("/", os.sep))
     try:
@@ -160,6 +169,13 @@ def check_pattern_consume(root):
     errors, warnings, rows = [], [], []
     man = _load_manifest(root)
     if man is None:
+        # R492：护照「尚未生成」（fresh 且文件不在）＝观察项；在场但不可解析仍硬判。
+        _mp = Path(root) / MANIFEST_REL.replace("/", os.sep)
+        if not _mp.exists() and _is_fresh(root):
+            warnings.append("模式护照尚未生成（fresh 观察项）：%s" % MANIFEST_REL)
+            rows.append({"item": "SR-PC", "level": "体检位", "doc": "未生成",
+                         "guard": "WARN（fresh 观察）", "note": MANIFEST_REL})
+            return errors, warnings, rows
         errors.append("模式护照不可解析：%s" % MANIFEST_REL)
         rows.append({"item": "SR-PC", "level": "体检位", "doc": "未通过",
                      "guard": "ERROR（护照不可解析）", "note": MANIFEST_REL})

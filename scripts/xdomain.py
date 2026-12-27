@@ -37,6 +37,15 @@ def _criteria_index(root):
         return _paths.eng("archive", ".criteria-index.json")
     return Path(root) / "archive" / ".criteria-index.json"
 
+
+def _is_fresh(root):
+    """R492：fresh 探针（懒导入 bootstrap；失败回落 False 不误降级）。"""
+    try:
+        import bootstrap as _bs
+        return _bs.is_fresh(root)
+    except Exception:
+        return False
+
 MAP_REL = "archive/.mechanism-map.json"
 REQUIRED = ("id", "family", "cell", "aliases", "transfer", "solutions")
 
@@ -510,7 +519,7 @@ def recall(root):
     """
     p = Path(root) / CASES_REL
     if not p.is_file():
-        return {"ok": False, "readable": False,
+        return {"ok": False, "readable": False, "fresh": _is_fresh(root),
                 "why": "真值集缺失：%s（无 case 则召回率不可测＝自证）" % CASES_REL,
                 "total": 0, "pass": 0, "fail": [], "unproven": [], "rate": None}
     cases = (json.loads(p.read_text(encoding="utf-8")).get("cases") or [])

@@ -68,6 +68,26 @@ def _queue_entries(root=None):
     if not qp.exists():
         return []
     return json.loads(qp.read_text(encoding="utf-8")).get("entries", [])
+
+
+def _practice_cite_vacuous(via, root=None):
+    """R492：practice 出处引用在本状态不存在 → 出处核验空转（观察项）。
+
+    作者的引擎词表（coordinate-authority / mechanism-map 签名）引作者的
+    harvest 历史（practice:H-xxxx）——那是引擎资产；新用户的 harvest-queue
+    是本项目流水，永远不会有作者的出处条目。要求用户状态含作者出处＝假红
+    （sim5 实测对齐假红×20）。判别力不损失：被引条目存在但不含该词时
+    仍判红（真脱钩走原路）。
+    """
+    v = str(via or "")
+    if not v.startswith("practice:"):
+        return False
+    eid = v.split(":", 1)[1].strip()
+    if not eid:
+        return False
+    return not any(str(e.get("id", "")) == eid for e in _queue_entries(root))
+
+
 PENDING = "pending-rule:"
 
 
@@ -190,10 +210,13 @@ def _source_text(sig, root=None):
     return p.read_text(encoding="utf-8")
 
 
-def validate_signatures(root=None, mp=None, law_map=None, mm=None, qtext=None):
+def validate_signatures(root=None, mp=None, law_map=None, mm=None, qtext=None,
+                        vac_out=None):
     """fail-closed：签名与权威律/源文档/别名出处脱钩即拒，不允许带病对齐。
 
     返回 (ok, rejects)。只校验声明一致性，不代判语义真伪。
+    vac_out：可选 list，收集「practice 出处引用在本状态不存在」的空转项
+    （R492：引擎词表引作者历史，用户状态无从核验＝观察项，不判红）。
     """
     mp = mp or load_map(root)
     law_map = law_map or json.loads(_resolve(LAW_MAP_REL, root).read_text(encoding="utf-8"))
@@ -259,7 +282,10 @@ def validate_signatures(root=None, mp=None, law_map=None, mm=None, qtext=None):
                 if not hit:
                     rejects.append({"id": sid, "why": "别名无机制出处：%s@%s" % (al.get("t"), via)})
             elif via.startswith("practice:"):
-                if term not in qtext.lower():
+                if _practice_cite_vacuous(via, root):
+                    if vac_out is not None:
+                        vac_out.append("%s:%s" % (sid, term))
+                elif term not in qtext.lower():
                     rejects.append({"id": sid, "why": "别名无实践认知出处：%s" % al.get("t")})
             else:
                 rejects.append({"id": sid, "why": "别名出处类型未知：%s" % via})
@@ -293,13 +319,18 @@ def _coord_via_ok(via, term, root=None, mp=None, mm=None, qtext=None, law_map=No
     return False
 
 
-def validate_coord(root=None, coord=None, mp=None, mm=None, qtext=None, law_map=None):
-    """fail-closed：坐标权威源的每条归一化都须有出处、限定律射程、不越预算。"""
+def validate_coord(root=None, coord=None, mp=None, mm=None, qtext=None, law_map=None,
+                   vac_out=None):
+    """fail-closed：坐标权威源的每条归一化都须有出处、限定律射程、不越预算。
+
+    vac_out：可选 list，收集 practice 出处空转项（同 validate_signatures，R492）。
+    """
     coord = coord if coord is not None else load_coord(root)
     if not coord:
         return False, [{"why": "坐标权威源缺失"}]
     mp = mp or load_map(root)
     rejects, seen = [], Counter()
+    vac = []
     sig_ids = {s["id"] for s in mp.get("signatures", [])}
     vocab_r = set(mp.get("relation_vocab", []))
     vocab_o = set(mp.get("operator_vocab", []))
@@ -314,7 +345,9 @@ def validate_coord(root=None, coord=None, mp=None, mm=None, qtext=None, law_map=
             seen[term] += 1
             if seen[term] > max_per_term:
                 rejects.append({"why": "%s 同词规则超预算：%s" % (group, term)})
-            if not _coord_via_ok(r.get("via"), term, root, mp, mm, qtext, law_map):
+            if _practice_cite_vacuous(r.get("via"), root):
+                vac.append("%s:%s" % (group, term))
+            elif not _coord_via_ok(r.get("via"), term, root, mp, mm, qtext, law_map):
                 rejects.append({"why": "%s 无出处或出处不含该词：%s / %s" % (group, term, r.get("via"))})
             if group == "role_disambiguation":
                 ls = r.get("law_ids") or []
@@ -342,12 +375,16 @@ def validate_coord(root=None, coord=None, mp=None, mm=None, qtext=None, law_map=
     for d in coord.get("domains", []):
         if not d.get("signals") or not d.get("via"):
             rejects.append({"why": "域声明缺信号或出处：%s" % d.get("id")})
+        elif _practice_cite_vacuous(d["via"], root):
+            vac.append("domain:%s" % d.get("id"))
         elif not _coord_via_ok(d["via"], d["signals"][0], root, mp, mm, qtext, law_map):
             rejects.append({"why": "域信号无出处：%s" % d.get("id")})
         if d.get("id") != "plugin" and d.get("route_backlog") in (None, "-", ""):
             rejects.append({"why": "外域无路由队列：%s" % d.get("id")})
     for g in coord.get("granularity_rules", []):
-        if not _coord_via_ok(g.get("via"), g.get("pattern", ""), root, mp, mm, qtext, law_map):
+        if _practice_cite_vacuous(g.get("via"), root):
+            vac.append("granularity:%s" % g.get("pattern"))
+        elif not _coord_via_ok(g.get("via"), g.get("pattern", ""), root, mp, mm, qtext, law_map):
             rejects.append({"why": "粒度规则无出处：%s" % g.get("pattern")})
     res = coord.get("candidate_reservation") or {}
     if res and not res.get("reserved"):
@@ -358,6 +395,8 @@ def validate_coord(root=None, coord=None, mp=None, mm=None, qtext=None, law_map=
             head = src.split("#", 1)[0]
             if head.endswith(".md") and not _resolve(head, root).exists():
                 rejects.append({"why": "依据文档不存在：" + head})
+    if vac_out is not None:
+        vac_out.extend(vac)
     return not rejects, rejects
 
 
@@ -365,9 +404,14 @@ def check_coordinate_authority(root=None):
     """坐标口径载体体检（A7：检测器必须有执行器）：供判据登记与 gate 调用。"""
     errors, warnings = [], []
     coord = load_coord(root)
-    ok, rejects = validate_coord(root, coord)
+    vac = []
+    ok, rejects = validate_coord(root, coord, vac_out=vac)
     for r in rejects:
         errors.append("坐标口径·权威源失效：%s" % r["why"])
+    if vac:
+        warnings.append("坐标口径·出处核验空转 %d 处：practice 出处引自作者历史"
+                        "（引擎词表资产），本状态 harvest-queue 无被引条目，无从核验"
+                        "——观察项非缺陷；被引条目落地后自动恢复硬判" % len(vac))
     if not ok:
         return errors, warnings, [{"kind": "coordinate_reject", "rows": rejects}]
     mmeta = coord.get("meta_mechanism") or {}
@@ -669,7 +713,12 @@ def audit_alignment(root=None, mp=None, entries=None):
     coord = load_coord(root)
     ce, cw, cr = check_coordinate_authority(root)
     errors.extend("认知对齐·" + x for x in ce)
-    ok, rejects = validate_signatures(root, mp)
+    warnings.extend(cw)
+    vac = []
+    ok, rejects = validate_signatures(root, mp, vac_out=vac)
+    if vac:
+        warnings.append("认知对齐·签名出处核验空转 %d 处：practice 别名引自作者历史，"
+                        "本状态无从核验——观察项非缺陷" % len(vac))
     if not ok:
         for r in rejects:
             errors.append("认知对齐·签名脱钩[%s] %s" % (r["id"], r["why"]))

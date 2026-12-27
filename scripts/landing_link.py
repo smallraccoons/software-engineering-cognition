@@ -40,6 +40,15 @@ from pathlib import Path
 
 QUEUE_REL = "references/harvest-queue.json"
 IDX_REL = "archive/.criteria-index.json"
+
+
+def _is_fresh(root):
+    """R492：fresh 探针（懒导入 bootstrap；失败回落 False 不误降级）。"""
+    try:
+        import bootstrap as _bs
+        return _bs.is_fresh(root)
+    except Exception:
+        return False
 MM_REL = "archive/.mechanism-map.json"
 MAP_REL = "archive/.landing-map.json"
 FCM_REL = "archive/.family-cell-map.json"
@@ -350,7 +359,7 @@ def audit(root):
     mp = _load(root / MAP_REL, None)
     denom, contra, mech = partition(root)
     if mp is None:
-        return {"ok": False, "readable": False,
+        return {"ok": False, "readable": False, "fresh": _is_fresh(root),
                 "why": "落位链接表缺失：%s（LC 只能回落散文匹配＝措辞即契约）" % MAP_REL,
                 "denom": len(denom), "excluded": len(contra)}
     links = mp.get("links") or []

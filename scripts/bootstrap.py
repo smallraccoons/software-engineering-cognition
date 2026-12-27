@@ -276,6 +276,19 @@ def maturity(state_root):
                     "developing": "已积累 %d 条台账登记" % rows}[stage]}
 
 
+def is_fresh(root):
+    """R492：fresh 判定公共探针（供各检查把「尚未生成」降为观察项）。
+
+    stage∈{fresh, uninitialized}＝台账尚无登记条目，状态资产是「还没长出来」
+    而不是「缺失缺陷」。调用方应懒导入本函数（避免加载顺序耦合），异常时
+    回落 False——判不了 fresh 就按硬判走，不得因探针失败误降级。
+    """
+    try:
+        return maturity(root).get("stage") in ("fresh", "uninitialized")
+    except Exception:
+        return False
+
+
 FRESH_MAX_DAYS = 14
 
 
