@@ -62,6 +62,34 @@ SNAPSHOT = ROOT / "archive" / ".contribution-snapshot.json"
 LAYERS = {"L1": "mechanism", "L2": "domain-criteria", "L3": "project-content"}
 SHAREABLE = {"L1", "L2"}
 
+# R493 节点白名单（共享安全 P1·SOP 131§二）：sync-from 只吸收白名单内节点。
+# 白名单文件：archive/.node-allowlist.json（node_id＋pubkey＋授权层＋裁定人）。
+# 向后兼容：文件不存在或空→允许所有节点（现状行为）；文件存在且有条目→只允许白名单内节点。
+ALLOWLIST_REL = "archive/.node-allowlist.json"
+
+def _load_allowlist(root=None):
+    """加载节点白名单。返回 {node_id: {"pubkey": ..., "layers": [...], "adjudicator": ...}} 或 None（文件不存在/空）。"""
+    if root is None:
+        root = Path(__file__).resolve().parent.parent
+    af = Path(root) / ALLOWLIST_REL
+    if not af.is_file():
+        return None  # 文件不存在→允许所有（向后兼容）
+    try:
+        # R493：用 utf-8-sig 兼容 BOM（PowerShell Out-File 默认加 BOM）
+        data = json.loads(af.read_text(encoding="utf-8-sig"))
+        nodes = data.get("nodes", [])
+        if not nodes:
+            return None  # 空列表→允许所有
+        return {n["node_id"]: n for n in nodes if "node_id" in n}
+    except Exception:
+        return None  # 解析失败→允许所有（fail-open·不阻断共享·但日志应记录）
+
+def _is_node_allowed(node_id, allowlist):
+    """检查节点是否在白名单内。allowlist=None→允许所有（向后兼容）。"""
+    if allowlist is None:
+        return True
+    return node_id in allowlist
+
 # export 固定四件产物（顺序即清单顺序，保证确定性）。
 BUNDLE_FILES = ("manifest.json", "BRANCH.txt", "COMMIT.txt", "PR-BODY.md")
 
@@ -726,12 +754,18 @@ def sync_from(shared=None, apply=False):
     if not sd.is_dir():
         return {"ok": False, "error": "共享目录不存在：%s" % sd}
     nid = node_id_of()
-    found, results = [], []
+    # R493 节点白名单过滤（共享安全 P1·SOP 131§二）
+    allowlist = _load_allowlist()
+    found, results, skipped = [], [], []
     for d in sorted(sd.iterdir()):
         if not d.is_dir() or d.name == nid:
             continue
         f = d / "contrib.jsonl"
         if not f.is_file():
+            continue
+        # R493：白名单过滤（文件不存在或空→允许所有·向后兼容）
+        if not _is_node_allowed(d.name, allowlist):
+            skipped.append(d.name)
             continue
         found.append(d.name)
         # R48：用节点自己的公钥（node.json 内 pubkey）验签——不是本节点公钥
@@ -747,7 +781,8 @@ def sync_from(shared=None, apply=False):
         results.append({"node": d.name, "added": r.get("added"), "dup": r.get("skipped_dup"),
                         "verified": r.get("verified_sig"), "unsigned": r.get("unsigned")})
     return {"ok": True, "action": "written" if apply else "dry-run",
-            "shared": str(sd), "nodes_found": found, "results": results}
+            "shared": str(sd), "nodes_found": found, "results": results,
+            "skipped_not_in_allowlist": skipped if skipped else None}
 
 
 def main():
