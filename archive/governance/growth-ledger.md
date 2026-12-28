@@ -6563,3 +6563,54 @@ R464 三主题元深挖·编号分叉修复·三机制落地（自主螺旋·改
 
 - **N-377**（R482·用户点2吸收率停滞深诊断）：**漏斗实证定位首触1.4%为唯一瓶颈·消费登记R480后停摆·surfacing近邻序非相关序·裁决既缺机制也SOP闭环未合·C-360真消费闭合本轮环**：①漏斗实证（absorption_engagement --funnel 实跑）——born1248→touched(reuse≥1)18→compared(reuse≥2)17→generalized(reuse≥3)6，首触率 touched/born=1.4% 为唯一瓶颈，下游比较率94.4%/推广率35.3%健康；生产侧（reflowed231）远快于消费侧（首触18）——回流是push（自动落地），消费是pull（须真相关才应用），pull没跟上，故回流推进而吸收率停滞。②三处真断链——(a)消费登记停摆：reuse-engagement.jsonl 全史仅26条（本轮C-360后27），R481/R482零记录，SOP④record未每轮执行；(b)surfacing按近邻序非工作相关序：active_cognition_loop每轮surface 1条CONSUME-C-360（按距吸收远近+最旧），surface出时常非本轮工作用得上；(c)轮次源不统一：state.json.round=R480 vs funnel报R482。③裁决（回应点2「缺机制还是SOP闭环未合」）——两者皆是：缺机制（工作↔消费无强耦合·无首触驱动）兼SOP闭环未合（登记停摆·环没每轮合上）；率公式禁改（gaming红线），首触只能靠真消费顶。④本轮真动作＋诚实边界——C-360（surfacing一步即吸收候选·reflowed∧reuse=1）真消费：其「认知控制平面=调度/事件账本/收据/护栏/回滚·执行收据×执行回流闭合」判据用于诊断消费半环断在收据/登记段→absorbed148→149·compared16→17；诚实边界——此为判据级应用（决定性证据仍是漏斗数据），且与N-376对C-360「非决定·不记」之处置决策评估属不同决策语境（本轮为更深漏斗诊断）。⑤修复向——消费登记做每轮Standing闭环（surfacing候选每轮必须消费或retire/waive·环追踪未决）＋统一轮次源（state.json与funnel同源）。证伪条件——若首触率被证非主瓶颈（下游转化同低）、或C-360消费被证系凑数（非真应用）、或率经非真消费路径上升（公式被改·gaming），则本记录被证伪。
 - reflow_to: references/125-R474-真实认知消费落地SOP.md（真实认知消费落地SOP·本条为其R482轮消费半环断链深诊断实证＋Standing闭环修复向）
+
+## R493 认知登记（写入器自动补标题）
+
+**N-378（R493·自动体检：兑现完整性 71 ERR 的产生层去伪裁定与存量不洗白边界）** 本轮以 observe 无 AI 触发器为读入口，权威 STATE 执行根全量门禁 FAIL（93 ERR/86 WARN），其中 71 条（62 裁定外推＋9 币种错配）同源于产生层 `scripts/rule_redemption.py:226` 将轮次号 R174 写进 waive 理由，而其自身判据 `redemption_integrity.py` 明定裁定号须为 RUL-\d+ 且轮次号不得当裁定号（R40 selftest bad2 同型）。第一性裁定：①产生层理由去伪属明确判例可依的修 bug，本轮自主改一行，不降判据强度；②存量 85 条 `machine:rule_redemption`（62 waive＋23 landed）不得借「去伪」洗白为合法豁免，其处置须按 R40 `undo_redemption.py` 判例撤销回 pending-rule 或真提级，影响面 62+ 条且属作者 R464–R481 欠账补账在途工作，本轮不自裁、显式转需作者/用户裁定；③「已修复」只覆盖未来发射，不宣称存量 ERR 下降。证伪条件：若新发 waive 仍含轮次号冒充裁定号，或存量 71 条被本轮改写成合法态，则本条证伪。
+- borrowed_from: C-369, R-40, N-373
+- falsifier: 新发 waive 再现 R\d+ 冒充裁定号，或存量假兑现被洗白为合法落位。
+- reverse_target: scripts/rule_redemption.py, scripts/redemption_integrity.py, references/harvest-queue.json
+- reflow_to: scripts/rule_redemption.py:226（产生层去伪）＋ R-409（存量回流裁定）
+
+**M-308（R493·自动体检：门禁 ERR 按产生载体层归并＋语义审视独立证伪口径）** 93 ERR 归并为四族而非逐条补丁：①兑现完整性 71（产生层 waive 理由与落位币种，见 N-378/D-260/R-409）；②宿主授权边界与安装态（DS 知识态过期、PORT P1 隔离副本、PKA K1、references 总量 577706>500000 硬线）——C-272/R408 判例已定性为宿主显式 reinstall/授权动作，不越权；③派生视图陈旧与生命周期登记（negderived/specimens/topology 正规入口重建，ref_lifecycle/carrier_lifecycle 登记缺口）；④单条寻址/锚点（H-0173 落位不可解析、寻址律字面形式一处）。判据量＝载体层归属×修复通道（非计数）；审视结论自身过「判据量↔缺陷量」对齐问：每条结论绑定本轮磁盘证据（收据哈希、queue 实测 85 条、重跑 26/26、拓扑 2070/3825、原文证真），独立视角不免检。回退路径＝产生层改一行有两份备份，派生件可正规入口重建，授权边界项不执行即天然可回退。
+- borrowed_from: M-286, C-370, C-318
+- falsifier: 若把真缺口归入授权边界或派生陈旧放过、或跨根比数伪造收敛，则本归并证伪。
+- reverse_target: archive/.gate-verdict.json, scripts/cognition_gate.py
+- reflow_to: 后续自动体检沿用载体族归并口径，先跑正规入口再判残留真错。
+
+**D-260（R493·自动体检：产生层 waive 理由把轮次号冒充裁定号）** 缺陷载体＝`scripts/rule_redemption.py:226` 的 `_target_for` 输出 `waive:R174裁定unmapped…`；判据测的是「waive 理由的裁定引用是否权威存在且格式合 RUL-\d+」，实际测的是产生层把轮次号 R174 当裁定号发射（R40 `redemption_integrity.py` 第 6–7 行与 selftest bad2 已明定此类为裁定外推），属判据量↔缺陷量同维但发射端违约；证据载体＝`references/harvest-queue.json` 实测 85 条 `machine:rule_redemption`（62 waived＋23 landed）、本轮门禁 62 条裁定外推＋9 条币种错配、`rule_redemption.py --selftest` 6/6 与 `redemption_integrity.py --selftest` 13/13；修复算子＝改产生层 waive reason 去掉 R174 轮次号引用、只陈述 unmapped 方向，不放宽 redemption_integrity 判据、不改写存量队列；层＝L1 产生层（L2 派生产物与权威队列本轮未手改）。回退＝`.workbuddy/backups/spiral-20261228-0930/rule_redemption.py.bak-c` 与 `.bak-src` 双备份，字节回填即可回滚；存量 85 条未动故天然可回退。证伪条件：若新发 waive 仍含 R\d+ 冒充裁定号，或判据 selftest 退回失败，则本修复证伪。
+- borrowed_from: R-40, D-239, C-369
+- falsifier: 新发 waive 再现轮次号冒充裁定号，或 redemption_integrity 13/13 失守。
+- reverse_target: scripts/rule_redemption.py, scripts/redemption_integrity.py
+- reflow_to: scripts/rule_redemption.py:226（产生层去伪）＋ 正规入口 negderived/specimens/topology 重跑。
+
+**C-380（R493·自动体检：observe 六条候选独立证伪与语义边界）** ①RV-M1「收据非 PASS（FAIL）」：本轮磁盘 `archive/.gate-verdict.json` 09:11:48/09:16:18 均 `status=FAIL`、93 ERR/86 WARN、source_hash=42ad7ee8 与账本链锚一致，为现源诚实 FAIL 而非过期证据自证，判 TRUE、不宣称已修复；②RV-M2「回归集状态失配」：state=22826fcb… 与现行源不符，按正规入口 `specimens.py --run` 实跑 26/26 PASS、状态 src_hash=1fdcc684…，判 TRUE 且已消解；③RV-M4「孤儿 fam:MM-16」：growth-ledger 原文「MM-15/MM-16 members=0 属域外承载」，按 R357 D-239/C-318 判例为零成员族节点有意无边，判观察项并消融、不造边；④RV-M5「拓扑旧快照」：按正规入口 `cognition_topology.py --build` 重建 2070 节点/3825 边/src=e2252296…，观察源哈希对齐后候选消除；⑤RV-T1 两条 CORRECTS 经 growth-ledger 原文证真：C-154→C-153（「三态修法二次收敛……修正为判别力不依赖文件系统存在性」）、C-195→C-194（「修正 R225 C-194 中……前半句错」），两条保留、不缩关键词射程；⑥`semantic_review=NOT_PERFORMED` 诚实边界保留，脚本不宣称语义已闭环。
+- borrowed_from: D-259, C-369, R-40
+- falsifier: 若任一「已消解」项在末轮 observe 仍报同源失配，或两条真边被误判假边，则本结论证伪。
+- reverse_target: scripts/spiral_run.py, archive/.cognition-topology.json, archive/.specimens-state.json
+- reflow_to: 末轮 observe 收据对齐最新认知源；语义证伪结论回流派生链正规入口。
+
+**R-409（R493·失败回流：产生层去伪不洗白存量假兑现，回退 R40 判例待裁）** 缺陷载体＝`references/harvest-queue.json` 中 85 条 `landing_by=machine:rule_redemption` 的存量条目（62 条 waive 内嵌 R174 冒充裁定号＋9 条 pending-rule 承诺被兑付为 doc:/skill: 落位），判据 `redemption_integrity` 对二者分别判裁定外推/币种错配；本轮产生层修复只截断新发，存量 71 条门禁 ERR 仍真实存在；证据载体＝本轮门禁 93 ERR 族分布与 queue 实测；修复算子＝R40 `undo_redemption.py` 判例只精确撤销 `machine:rule_redemption` 条目并恢复 pending-rule（幂等，不动 C 键与存量合法落位），或逐条真提级为 rule:；因涉及 62+ 条作者 R464–R481 欠账补账在途状态，影响面大且无第一性推荐单方改写，本轮不执行、显式标记需作者/用户裁定；层＝L2 权威队列状态与 L1 产生层契约交界。回退＝本轮不改队列即天然可回退；裁定后按 R40 备份可精确逆操作。证伪条件：若声称「71 ERR 已清零」而队列未在案，或本轮擅自洗白存量 waive，则本回流证伪。
+- borrowed_from: R-40, R-407, N-378
+- falsifier: 未执行撤销/真提级却报存量 ERR 下降，或改动非 machine:rule_redemption 条目。
+- reverse_target: scripts/undo_redemption.py, references/harvest-queue.json
+- reflow_to: 由作者/用户按 R40 判例裁定存量处置后再重跑全量门禁。
+## R493 认知登记（跨设备认知共享与回流飞轮·本会话）
+
+- **N-379**（R493·跨设备认知共享 SOP）：**新建 references/131-R493-跨设备认知共享与回流飞轮SOP.md——共享安全五道闸＋开发者权限三级＋飞轮五段＋吸收闭环七步＋六层元表述＋实测证据＋诚实边界七缺口＋版本对齐第三安全属性＋自动化应核五纪律**：现象——既有 124 SOP 仅覆盖内部回流四通道，无跨设备·跨用户共享 SOP；cognition_protocol.py 协议层已实现（Ed25519 身份·SHAREABLE=L1L2·dry-run 验签·merge 人裁·selftest 32/32）但从未在真实台账跑过。根因——共享认知是「建了通道≠闭环」：外部认知须爬吸收阶段（案例→比较→验证推广）才算真吸收；导入而未桥接进吸收管线＝死认知（沉默盲区）。落地——①共享安全五道闸（身份/签名/分层/默认干跑/人裁·皆 cognition_protocol.py 实测行号）；②开发者权限三级（P0 自有/P1 白名单/P2 公开导出·L3 永留本地）；③飞轮五段（传输→验签→导入候选→桥接吸收【核心缺口】→转正复用）；④吸收闭环七步（保守·人裁不自动化）；⑤六层元表述（SOP/机制/元机制/框架/模式/范式）；⑥实测证据（100.120.159.31 verified=1 零残留·跨设备共享端到端成立）；⑦诚实边界七缺口（协议从未在真实台账跑过/桥接缺口/传输无代码集成/权限模型缺/回执仅同机/对端陈旧/设备二 SSH 超时）；⑧§十版本不一致吸收对齐（验签证真不证新·第三安全属性·源端 epoch 戳＋吸收端三态 aligned/drifted/unknown-epoch·复用 criteria_taxonomy stale/host_sync 钩子）；⑨§十一自动化应核 SOP（机制能力≠裁定·全程留痕·fail-closed·不自裁·留痕版本戳）。证伪条件：若 §六实测不可复跑（sync-from verified≠1）、或桥接视图无法在不动台账前提下显形外部认知、或对端升级后仍无新认知可回流，则本 SOP 的飞轮主张须降级为「传输半环成立·吸收半环待证」。
+- borrowed_from: C-369, R-40, N-373
+- falsifier: 桥接视图无法显形外部认知，或对端升级后仍无新认知可回流。
+- reverse_target: references/131-R493-跨设备认知共享与回流飞轮SOP.md
+- reflow_to: references/131（共享 SOP·本条为其设计产物落地）
+
+- **N-380**（R493·桥接视图 external_absorption.py）：**吸收半环显形环节通电——只读派生视图把导入认知（imported_from 判别）surface 为外部吸收候选（带源 node_id provenance＋签名态＋§十对齐态），转正属人裁不自动晋级**：现象——cognition_protocol 的 import/sync-from 把跨节点认知汇入 archive/.contributions.jsonl（status=proposed·带 imported_from 溯源），但无任何桥接进吸收管线——growth-ledger/absorption_depth/reflow_guard 只读自有认知，外部认知永远进不了吸收阶段追踪。根因——飞轮吸收半环由此断（传输半环已通·131§六实测）。落地——①只读派生视图（不写任何台账/视图/门禁文件·与 absorption_depth 同纪律）；②imported_from 判别（唯一干净信号·cognition_protocol.py:375·自有 contribute 不设）；③候选呈现（id/contributor/source_node/imported_from/round/layer/claim/signed/status/alignment/internalized=False）；④§十对齐态（有 epoch 戳→比对当期注册表指纹→aligned/drifted；无戳→unknown-epoch·当前现实）；⑤selftest 11/11 PASS（classify 判别/§十对齐三态/build_view 集成/空台账诚实报零）；⑥合成端到端演示成功（临时目录 3 条＝自有1＋外部2·按源节点/层/对齐态分组·候选明细渲染·演示目录已清理）。边界——只读零写入/不裁定/不重验签（验签在 sync-from 时用对端公钥）。证伪条件：若视图无法在不动台账前提下显形外部认知、或 selftest 失守、或合成演示无法复跑，则本条证伪。
+- borrowed_from: N-379, C-360
+- falsifier: 桥接视图无法显形外部认知，或 selftest 失守。
+- reverse_target: scripts/external_absorption.py
+- reflow_to: scripts/external_absorption.py（桥接视图·吸收半环显形环节）
+
+- **R-410**（R493·失败回流：吸收半环缺口→桥接视图产生层修复）：**缺陷载体＝cognition_protocol import_ledger 把导入认知落 contributions.jsonl 但无桥接进吸收管线；证据载体＝131§七诚实边界缺口 2＋archive/.contributions.jsonl 现空；修复算子＝新建 external_absorption.py 只读视图 surface 外部吸收候选；层＝L1 产生层（新建脚本·不改既有协议）；回退＝删脚本即天然可回退；证伪条件：若桥接视图无法显形外部认知、或对端升级后仍无新认知可回流，则本回流证伪**。
+- borrowed_from: R-40, N-379
+- falsifier: 桥接视图无法显形外部认知。
+- reverse_target: scripts/external_absorption.py, archive/.contributions.jsonl
+- reflow_to: scripts/external_absorption.py（桥接视图·吸收半环显形环节·产生层修复）
