@@ -23,7 +23,7 @@
     {
       "name": "cognition_topology",
       "rc": 0,
-      "tail": "selftest 23/23"
+      "tail": "selftest 25/25"
     },
     {
       "name": "time_dependence",
@@ -57,8 +57,8 @@
     "auto_ratio": 0.0
   },
   "topology": {
-    "n_nodes": 1915,
-    "n_edges": 3592,
+    "n_nodes": 2070,
+    "n_edges": 3825,
     "n_stale": 0,
     "n_duplicate": 0,
     "orphans": [
@@ -123,19 +123,19 @@
         58
       ],
       [
-        "file:criteria_sv.py",
+        "crit:semantic_alignment.py#check_coordinate_authority",
         1,
-        28
+        18
       ],
       [
         "anchor:R189-ad2b87",
         1,
-        20
+        17
       ],
       [
-        "crit:semantic_alignment.py#check_coordinate_authority",
+        "crit:check_motif_carrier",
         1,
-        17
+        16
       ],
       [
         "anchor:gate_absent-c073dc",
@@ -143,32 +143,39 @@
         15
       ],
       [
-        "crit:check_motif_carrier",
+        "crit:check_flywheel",
         1,
         15
+      ],
+      [
+        "crit:check_active_cognition_loop",
+        1,
+        14
       ],
       [
         "op:TT",
         1,
         14
-      ],
-      [
-        "crit:check_active_cognition_loop",
-        1,
-        13
       ]
     ],
-    "n_components": 82,
-    "n_cross_clusters": 2,
-    "source_hash": "3fb21ed48f76d3a8f0acef8eb898fff88607b8126612b2183f548447d6ecbf61"
+    "n_components": 91,
+    "n_cross_clusters": 3,
+    "source_hash": "e2252296b4a1cc678229c9e18447a3ac04aa9747e88a6e39b2103a79dc0bec77"
   },
   "review_candidates": [
     {
       "id": "RV-M1",
       "level": "warn",
       "claim": "收据非PASS（FAIL）",
-      "evidence": "cached@8f05d43f（2026-12-24 10:36:25）",
+      "evidence": "cached@6bafe831（2026-12-28 09:46:19）",
       "action": "重跑全量门禁后再宣称任何『已修复』"
+    },
+    {
+      "id": "RV-M2",
+      "level": "warn",
+      "claim": "回归集状态失配",
+      "evidence": "state=1fdcc6849c11 now=2bd55d57adc7",
+      "action": "按正规入口重跑 specimens --run，禁手改状态文件"
     },
     {
       "id": "RV-M4",
@@ -204,7 +211,7 @@
   "authorized_actions": [
     {
       "action": "review_carrier_mark",
-      "turns": 80
+      "turns": 82
     }
   ]
 }

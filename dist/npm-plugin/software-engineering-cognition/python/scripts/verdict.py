@@ -174,6 +174,14 @@ SELF_OUTPUTS = frozenset((
     # R413：生长验证契约派生视图（growth_verification.py --write 从承重清单×注册表重算）——
     # 漏登记进 impl_hash 会让 execute-all 每轮刷新它即作废 specimens（R360/R366 同族教训）。
     ".growth-verification.json",
+    # R494 同族第 7 次收网（用户质询「怎么还有很久前的记忆」驱动的诊断）：
+    # .workbench-cache.json＝MCP 桥运行时缓存（全仓 .py 零引用·每轮被重写——实测 14:04 仍在写）；
+    # .ds-refresh.json＝ds_refresh 一等动作的仓库内账本（"at" 时间戳每轮必变）。漏登记则
+    # impl_hash 每轮变 → gate check_specimens 永久红（R352/R360/R366/R413 同族教训）。
+    # .work-context.json 不排除：它是 R493 surfacing 认知输入（active_cognition_loop.py:111 声明），
+    # gate 不读它、至多每轮由操作者写一次，R353 无命中沿用路径可吸收——无受害证据不动刚建机制。
+    ".workbench-cache.json",
+    ".ds-refresh.json",
 ))
 
 # R322：gate 每次运行期**自身重写**的收据子集（不是整个 SELF_OUTPUTS）。
@@ -389,8 +397,14 @@ def read(at=None):
     return _read_file(receipt_path(at))
 
 
-def write(status, at=None, **kw):
+def write(status, at=None, state_root=None, **kw):
     """写收据。返回 (ok, 说明)。
+
+    R498 state_root（可选，仅键不位）：传入时收据多记一个 state_source_hash 字段
+    ＝状态侧语料哈希。收据**位置**不变（仍是引擎属性，落引擎根）；该字段只供消费方
+    （mcp_server._gate_cached）校「状态侧未前进」——安装态门禁裁定亦依赖状态侧输入，
+    缓存键窄于对象＝缓存吃掉修复（R210 同母规则）。不传→字段缺席→消费方按
+    「不可判」fail-closed（完整重跑一次即恢复）。state_root 不参与 prev 链与反向自检。
 
     ok=False 表示**自产清单漏登记**或**清单与计数不一致**：两种情况都必须判红——
     前者让收据稳定地谎报 STALE，后者让"82 条 WARN 持平"变成一句无人能验的话。
@@ -419,6 +433,10 @@ def write(status, at=None, **kw):
     hexd, per = source_hash(root)
     rec = {"source_hash": hexd, "n_sources": len(per), "status": status,
            "at": time.strftime("%Y-%m-%d %H:%M:%S")}
+    # R498 双侧缓存键：引擎语料哈希（hexd）＋状态侧语料哈希（仅当 state_root 给出）。
+    # 反向自检只重算引擎侧（收据的位置属性）；状态侧只是缓存键，不进收据位置逻辑。
+    if state_root is not None:
+        rec["state_source_hash"] = source_hash(state_root)[0]
     for k, v in kw.items():
         rec[str(k)] = v
     if prev and prev.get("source_hash"):
@@ -767,6 +785,25 @@ def selftest(verbose=True):
         rep(len(d10["added"]) == 1 and d10["gone"] and not d10.get("changed"),
             "措辞改了 → 仍报新增+消失（归一化不掩盖）",
             "added=%d gone=%d" % (len(d10["added"]), len(d10["gone"])))
+
+        # ⑪ R498 双侧键：state_root 给出 → 状态侧哈希入收据；不给出 → 字段缺席
+        #    （消费方按不可判 fail-closed）。两条都断言：只测前者会漏掉「旧收据
+        #    必须不可缓存」这条迁移边界。
+        tmp2 = tempfile.mkdtemp(prefix="verdict_st_state_")
+        try:
+            _mkroot(tmp2)
+            write("PASS", at=tmp, state_root=tmp2, n_warn=0)
+            rec11 = read(at=tmp) or {}
+            want11 = source_hash(at=tmp2)[0]
+            rep(rec11.get("state_source_hash") == want11, "双侧键（state_root 记录）",
+                "%s vs %s" % (str(rec11.get("state_source_hash"))[:8], want11[:8]))
+            write("PASS", at=tmp, n_warn=0)
+            rec11b = read(at=tmp) or {}
+            rep("state_source_hash" not in rec11b, "未传 state_root → 字段缺席",
+                "state keys=%s" % (sorted(k for k in rec11b if k.startswith("state"))
+                                   or ["(无)"]))
+        finally:
+            shutil.rmtree(tmp2, ignore_errors=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

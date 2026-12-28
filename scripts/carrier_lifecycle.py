@@ -89,6 +89,9 @@ def _objects(root):
     except Exception:
         pass
     try:
+        # R495：引擎资产经引擎根解析（R161/SS 纪律——.mechanism-map.json ∈ ENGINE_ARCHIVE_ASSETS；
+        # root 拼法被 scope_split 判红「须改 paths.eng」已回正。selftest 自闭＝ENGINE_ROOT→tmp
+        # （见 selftest），机制段密闭空，baseline==3 不再被真实引擎混入。）
         mm = json.loads(_paths.eng("archive/.mechanism-map.json").read_text(encoding="utf-8"))
         for e in mm.get("entries") or []:
             if e.get("id"):
@@ -282,6 +285,10 @@ def selftest():
     rows = []
     def rep(c, m): rows.append((m, bool(c)))
     tmp = Path(tempfile.mkdtemp(prefix="carrier_lifecycle_selftest_"))
+    # R495 自闭：引擎根→tmp——机制段经 _paths.eng 读引擎资产（R161 纪律），
+    # 指向 tmp 即无 mechanism-map → 机制段密闭空（baseline==3）。eng() 为唯一受 bless 形态。
+    _orig_er = _paths.ENGINE_ROOT
+    _paths.ENGINE_ROOT = tmp
     (tmp / "archive/governance").mkdir(parents=True)
     (tmp / "state.json").write_text('{"round":"R393"}', encoding="utf-8")
     (tmp / "archive/.criteria-index.json").write_text(json.dumps({"criteria": {"c1": {}, "c2": {}}}), encoding="utf-8")
@@ -302,6 +309,7 @@ def selftest():
         rep("note" in str(exc), "review无note被拒")
     else:
         rep(False, "review无note应被拒")
+    _paths.ENGINE_ROOT = _orig_er
     return all(v for _, v in rows), rows
 
 

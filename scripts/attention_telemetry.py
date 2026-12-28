@@ -81,6 +81,74 @@ def _round_map(root):
     return _direction(root).get("telemetry_round_turns") or {}
 
 
+def _round_allocs(root):
+    """轮次取号事件（权威 append-only 注册表）：[(轮号, ts秒, note, session)]，按轮号升序。
+
+    R496 第一性修复的事实源：轮→turn 归属应从取号注册表复算，不依赖手工维护的
+    telemetry_round_turns 表（该表自 R425 停滞→每轮误报「未登记」）。ts=time.time() 秒。
+    """
+    out = []
+    try:
+        import alloc_round as _ar
+        for ev in _ar.read_events(root or default_root):
+            if ev.get("event") == "alloc" and ev.get("kind") == "round":
+                try:
+                    out.append((int(ev["num"]), float(ev.get("ts") or 0),
+                                str(ev.get("note") or ""), str(ev.get("session") or "")))
+                except (TypeError, ValueError):
+                    pass
+    except Exception:
+        pass
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def derive_round_turns(root, turns):
+    """alloc 时间窗推导 轮→[turn号]：轮 R 拥有 started_at ∈ [ts(R), ts(R_next)) 的 turn。
+
+    末轮（最近取号）上界开放。轮窗内无 turn 则不含该轮（无成本可归，不伪造）。
+    turn 时刻取 started_at（ISO 带时区→epoch 秒）；无时刻的 turn 不归入任何轮。
+    writer-backfill 轮同样作为窗界参与（其取号 ts 为补录时刻；check 侧无需特判——
+    补录轮通常无 DSH turn，自然不入映射）。返回 {轮号字符串: [turn序号升序]}。
+    """
+    allocs = _round_allocs(root)
+    if not allocs or not turns:
+        return {}
+    timed = []
+    for t in turns:
+        tn = t.get("turn")
+        sa = t.get("started_at") or ""
+        epoch = None
+        if sa:
+            try:
+                epoch = dt.datetime.fromisoformat(sa).timestamp()
+            except ValueError:
+                epoch = None
+        if tn is not None and epoch is not None:
+            timed.append((tn, epoch))
+    if not timed:
+        return {}
+    result = {}
+    n = len(allocs)
+    for i, (num, ts, _note, _sess) in enumerate(allocs):
+        lo = ts
+        hi = allocs[i + 1][1] if i + 1 < n else None
+        tns = sorted(tn for (tn, epoch) in timed
+                     if epoch >= lo and (hi is None or epoch < hi))
+        if tns:
+            result["R%d" % num] = tns
+    return result
+
+
+def _effective_round_map(root, turns):
+    """手工映射优先、alloc 推导兜底的合成映射。手工表覆盖推导（保留人工校正权）；
+    推导补全手工表未覆盖的轮（消除停滞表造成的「当前轮未登记」误报）。"""
+    eff = dict(derive_round_turns(root, turns))
+    for k, v in (_round_map(root) or {}).items():
+        eff[str(k)] = v  # 手工优先
+    return eff
+
+
 def build(root=None, session_path=None):
     root = Path(root or default_root)
     import token_cost_audit as tca
@@ -100,7 +168,8 @@ def build(root=None, session_path=None):
     turns = summarize_events(events)
     if not turns:
         return None, "会话里没有turn/start事件，无法按轮计量"
-    mapping = _round_map(root)
+    # R496：归属用有效映射（手工优先＋alloc 时间窗推导）；停滞手工表不再阻断归属。
+    mapping = _effective_round_map(root, turns)
     round_costs = {}
     for rnd, tn in mapping.items():
         # R377：一轮可跨多个用户turn（如R376配额中止后用户说继续）——支持 int 或 int列表。
@@ -191,34 +260,17 @@ def check(root=None):
         cur = json.loads((Path(root or default_root) / "state.json").read_text(encoding="utf-8")).get("round")
     except (OSError, ValueError):
         cur = None
-    if mapping and cur:
-        try:
-            cur_n = int(str(cur)[1:]) if str(cur).startswith("R") else 0
-            first_n = min(int(str(r)[1:]) for r in mapping)
-        except ValueError:
-            cur_n, first_n = 0, 0
-        # 复核修复（实践是检验真理的唯一标准）：writer-backfill 轮是 ledger_append
-        # 的兜底补录（note 显式标记、session=""、非正常轮开取号、无 DSH turn 可
-        # 映射）。「当前轮需映射」对它是逻辑不可能——属对非工作轮的过度适用，非真
-        # 缺口（R474 即此例：手写标题 ## R474 被兜底补录 alloc）。判别力不变：真
-        # 实工作轮（非 writer-backfill）仍须映射；检测失败时 wb_rounds 空＝不豁免
-        # ＝不弱化（fail-safe）。
-        wb_rounds = set()
-        try:
-            import alloc_round as _ar
-            for _ev in _ar.read_events(root or default_root):
-                if (_ev.get("event") == "alloc" and _ev.get("kind") == "round"
-                        and _ev.get("note") == "writer-backfill"):
-                    try:
-                        wb_rounds.add("R%d" % int(_ev["num"]))
-                    except (TypeError, ValueError):
-                        pass
-        except Exception:
-            pass
-        if cur_n >= first_n and cur not in mapping and cur not in wb_rounds:
-            errors.append("当前轮 %s 未登记 telemetry_round_turns 映射（无法确认本轮成本）" % cur)
-        elif cur in mapping and cur not in mapped:
-            errors.append("注意力遥测缺少当前轮 %s 的成本（快照陈旧/轮次未映射）" % cur)
+    # R496 第一性修复：当前轮成本校验改用「有效映射」（手工优先＋alloc 时间窗推导）。
+    # 根因（三重缺陷叠加，非豁免问题）：①手工 telemetry_round_turns 表自 R425 停滞
+    # （指向旧钉住会话的 turn 号，新会话会静默错配）；②关账取号违反「轮开取号」纪律；
+    # ③钉住会话过期。「当前轮未登记」是对停滞手工表的过度适用，非真实成本缺口。归属改由
+    # 取号注册表（权威 append-only 源）时间窗推导：轮 R 拥有 [ts(R), ts(R_next)) 内的
+    # turn，有 turn 即有归属，无需手工登记。判别力不弱化——真缺陷（当前轮已有 turn 归属
+    # 却缺 round_costs＝快照陈旧/内部不一致）仍判红；无 turn 的轮（刚取号未开工／
+    # writer-backfill 补录）无成本可确认，不判红。不伪造映射、不扩豁免（用户红线）。
+    eff = _effective_round_map(root, d.get("turns") or [])
+    if cur and cur in eff and cur not in mapped:
+        errors.append("注意力遥测缺少当前轮 %s 的成本（快照陈旧/轮次未落成本）" % cur)
     rows.append({"item": "AT", "level": "实测遥测", "doc": "通过" if not errors else "未通过",
                  "guard": "ERROR（结构非法/状态非法/度量负值/总量不等于分项/映射或当前轮缺失/无证据自称ROI）；缺失快照WARN",
                  "note": "DSH会话逐轮遥测：扫描%d轮｜已映射轮%s｜当前轮%s｜roi=%s｜单位assistant_user_turn" % (len(d.get("turns") or []), ",".join(sorted(mapped.keys())), cur, d.get("roi_status"))})
@@ -268,6 +320,29 @@ def selftest():
         rep(bool(err) and "不可用不等于零成本" in err or "没有turn" in err, "无会话返回不可用而非零成本")
     else:
         rep(b.get("roi_status") == "closed_not_estimable_no_benefit_data", "R376：ROI不可估计已明确收束，不长期挂pending")
+    # R496：alloc 时间窗推导——轮 R 拥有 [ts(R), ts(R_next)) 内的 turn；末轮上界开放；
+    # 无 turn 的轮不含（不伪造归属）；手工表优先于推导（保留人工校正权）。
+    tmp2 = Path(tempfile.mkdtemp(prefix="at_derive_"))
+    (tmp2 / "archive" / ".claims").mkdir(parents=True)
+    base = 1000000.0
+    (tmp2 / "archive" / ".claims" / "allocations.jsonl").write_text(
+        "\n".join(json.dumps({"event": "alloc", "kind": "round", "num": n, "ts": base + off,
+                              "note": "", "session": ""})
+                  for n, off in [(50, 0), (51, 100), (52, 200)]) + "\n", encoding="utf-8")
+
+    def _iso(off):
+        return dt.datetime.fromtimestamp(base + off, dt.timezone.utc).astimezone().isoformat(timespec="seconds")
+    dturns = [{"turn": 1, "started_at": _iso(50)}, {"turn": 2, "started_at": _iso(150)},
+              {"turn": 3, "started_at": _iso(150)}, {"turn": 4, "started_at": _iso(250)}]
+    dd = derive_round_turns(tmp2, dturns)
+    rep(dd.get("R50") == [1] and dd.get("R51") == [2, 3] and dd.get("R52") == [4],
+        "R496：alloc 时间窗推导轮→turn（R50=[1]·R51=[2,3]·末轮R52=[4] 上界开放）")
+    rep("R99" not in dd and all(v for v in dd.values()), "R496：无 turn 的轮不含（不伪造归属）")
+    (tmp2 / "archive" / ".direction.json").write_text(
+        json.dumps({"telemetry_round_turns": {"R51": [9]}}), encoding="utf-8")
+    eff2 = _effective_round_map(tmp2, dturns)
+    rep(eff2.get("R51") == [9] and eff2.get("R50") == [1],
+        "R496：手工映射优先于推导（保留人工校正权）")
     return all(v for _, v in rows), rows
 
 

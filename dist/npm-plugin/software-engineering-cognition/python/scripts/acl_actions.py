@@ -323,4 +323,20 @@ ACTION_SPECS = {
         "support": 2,
         "trigger": "全史时间线陈旧：事件源（audit-log/growth-ledger）变而陈旧（R349 L2 时间线）",
     },
+    # R494 DS 知识态一等动作（用户质询「怎么还有很久前的记忆」驱动的诊断）：DS 陈旧此前
+    # 只是 post_execute/_run_ds_adapter 的副作用——失败 print 进无人持久化的 stdout、post 抛错
+    # 即被跳过且无痕迹、仓库内零记账，且 DS 陈旧双向阻塞轮转预检/回滚（rotate selftest:795,808
+    # 实证非尺寸族）。升格为表内动作：收据走既有机制；--ledger 写仓库内诚实账本（安装事实哈希，
+    # 新鲜度由消费方重算比对——两量不合成）；--if-stale 目标 in-sync 时秒退（消解轮转双跑第二遍）。
+    # cognition_loop_ext 的副作用路径同轮退役（_run_ds_adapter 删除）。
+    "ds_refresh": {
+        "script": "scripts/dsh_skill_adapter.py",
+        "args": ["--if-stale", "--ledger", "archive/.ds-refresh.json"],
+        "outputs": ["archive/.ds-refresh.json"],
+        "support": 2,
+        "trigger": "DS 知识态过期＝门禁 check_skill_distribution ERROR（rc=2）且阻塞轮转（非尺寸族）；源前进后须有白名单内自愈出口，不再靠副作用手跑",
+        # 载荷含 archive/.mechanism-map.json（ENGINE_ARCHIVE_ASSETS 中唯一动作产物）；
+        # 该产物变→载荷哈希变→after 声明。
+        "after": ["mechanism_map_refresh"],
+    },
 }

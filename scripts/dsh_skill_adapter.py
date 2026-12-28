@@ -21,6 +21,9 @@ DSH 规范（docs/subsystems/skills.zh.md §本地提供方）：
 用法：
   python dsh_skill_adapter.py                 # 安装（按载荷覆盖，按回执清理陈旧件）
   python dsh_skill_adapter.py --verify-only   # 只校验：frontmatter + 引用 + 回执三态
+  python dsh_skill_adapter.py --if-stale --ledger archive/.ds-refresh.json
+                                              # R494：先校验，in-sync 秒退；否则派生并写
+                                              # 仓库内诚实账本（安装事实哈希+现算哈希+状态）
 """
 # R161 作用域分离：引擎资产相对**引擎根**解析，不随状态根漂移。
 import os as _os, sys as _sys
@@ -220,6 +223,56 @@ def verify(target):
     return 0
 
 
+def _write_ledger(ledger_path, target, verify_rc=None, n_files=None, error=None):
+    """R494 仓库内诚实账本：记**安装事实**（装了哪个哈希/现算哈希是什么/verify 态）。
+
+    新鲜度由任何消费方重算 pack.artifact_hash() 比对得出——账本不自证新鲜，只证
+    「这次刷新执行过、当时态是什么」（与执行收据同构：before/after 是事实，对账在
+    消费方；收据 after 哈希==当前文件哈希只证账本没被碰过，不证 DS 新鲜——两量分开
+    陈述不合成）。失败也落账本（state=failed＋error 尾）——fail-visible，取代旧
+    post_execute 副作用路径的「print 进虚空」（失败不可见正是 R494 诊断的机制成因）。
+    """
+    if ledger_path is None:
+        return None
+    try:
+        import json as _json
+        from datetime import datetime as _dt, timezone as _tz
+        rec, cur, state = {}, None, None
+        try:
+            rec = IR.read(Path(target)) or {}
+        except Exception:
+            rec = {}
+        try:
+            r = IR.verify(Path(target))
+            cur = r.get("artifact_hash")
+            state = r.get("state")
+        except Exception:
+            pass
+        if error:
+            state = "failed"
+        elif state is None:
+            state = "unknown"
+        doc = {"schema": 1,
+               "at": _dt.now(_tz.utc).isoformat(),
+               "target": str(target),
+               "artifact_hash": rec.get("artifact_hash"),
+               "current_artifact_hash": cur,
+               "state": state,
+               "n_files": n_files,
+               "verify_rc": verify_rc,
+               "source_root": str(ENG)}
+        if error:
+            doc["error"] = str(error)[:300]
+        p = Path(ledger_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(_json.dumps(doc, ensure_ascii=False, indent=1) + "\n",
+                     encoding="utf-8")
+        return doc
+    except Exception as e:
+        print("ledger 写入失败（不阻断安装事实）：%s" % str(e)[:160], file=sys.stderr)
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
@@ -227,13 +280,36 @@ def main():
                     help="目标 skill 目录；未指定且无法从 $DSH_SKILLS_DIR/兄弟布局推出时报错，"
                          "不猜绝对路径（R154）")
     ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--ledger", type=Path, default=None,
+                    help="R494：安装/校验后写仓库内诚实账本（安装事实哈希＋现算哈希＋状态）；"
+                         "新鲜度由消费方重算比对，账本不自证新鲜")
+    ap.add_argument("--if-stale", action="store_true",
+                    help="R494：先校验——目标 in-sync 则秒退（rc=0，账本记 in-sync），"
+                         "stale/absent/drifted 才派生")
     a = ap.parse_args()
     if a.target is None:
         ap.error("无法解析 --target：请显式指定，或设 $DSH_SKILLS_DIR。"
                  "本工具向另一项目写入，猜错路径的代价高于报错（fail-closed）。")
     if a.verify_only:
         sys.exit(verify(a.target))
-    derive(a.source, a.target)
+    if a.if_stale:
+        try:
+            r = IR.verify(a.target)
+        except Exception:
+            r = {}
+        if r.get("state") == "in-sync":
+            print("if-stale: 目标 in-sync（artifact %s），跳过派生"
+                  % str(r.get("artifact_hash"))[:12])
+            _write_ledger(a.ledger, a.target, verify_rc=0)
+            sys.exit(0)
+    try:
+        dest, n_files = derive(a.source, a.target)
+    except Exception as e:
+        _write_ledger(a.ledger, a.target, error=e)  # fail-visible：失败也落账本
+        raise
+    vrc = verify(a.target)
+    _write_ledger(a.ledger, a.target, verify_rc=vrc, n_files=n_files)
+    sys.exit(vrc)
 
 
 if __name__ == "__main__":

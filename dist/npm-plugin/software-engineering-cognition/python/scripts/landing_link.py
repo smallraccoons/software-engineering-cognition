@@ -520,6 +520,97 @@ def _anchor_cold_selftest():
             "checks": [(c[0] == c[1], c[2]) for c in cases]}
 
 
+def _skill_anchor_selftest():
+    """R494 skill: 分支锚点复核修复自证（与 doc: 分支同型·消同量两实现两读数）：
+    标题锚点（含「## 」前缀形态）不判散文（去假阳性）；真散文锚点仍判散文
+    （判别力不变）。注入假 peer——自证不依赖真实 peer 在场（SS 作用域）。"""
+    global _PEERS
+    import tempfile
+    tmp = Path(tempfile.mkdtemp(prefix="landing_skill_selftest_"))
+    peer = tmp / "peer"
+    (peer / "references").mkdir(parents=True)
+    (peer / "references" / "x.md").write_text(
+        "## 6. 构建管线模式（build.py 的可复用骨架）\n\n正文散文。\n",
+        encoding="utf-8")
+    (tmp / "references").mkdir()
+    entries = [
+        {"id": "T-1", "landing":
+         "skill:fakepeer/references/x.md## 6. 构建管线模式（build.py 的可复用骨架）"},
+        {"id": "T-2", "landing":
+         "skill:fakepeer/references/x.md#6. 构建管线模式（build.py 的可复用骨架）"},
+        {"id": "T-3", "landing":
+         "skill:fakepeer/references/x.md#自然词靠**用法分布**归类，术语靠**声明位置**归类"},
+    ]
+    (tmp / "references" / "harvest-queue.json").write_text(
+        json.dumps({"entries": entries}, ensure_ascii=False), encoding="utf-8")
+    real = _PEERS
+
+    class _FakePeers:
+        def root(self, name):
+            return peer if name == "fakepeer" else None
+
+    _PEERS = _FakePeers()
+    try:
+        r = landing_forms(tmp)
+    finally:
+        _PEERS = real
+    prose_ids = {x["id"] for x in r.get("prose") or []}
+    checks = [
+        ("T-1" not in prose_ids,
+         "「## 」前缀标题锚点不判散文（len>24 假阳性去除）"),
+        ("T-2" not in prose_ids,
+         "裸标题锚点不判散文（真实属性：解析到标题即非散文）"),
+        ("T-3" in prose_ids,
+         "真散文锚点仍判散文（判别力不变·不放水）"),
+    ]
+    return {"ok": all(c for c, _ in checks), "n": len(checks),
+            "passed": sum(1 for c, _ in checks if c),
+            "checks": [(c, m) for c, m in checks]}
+
+
+def _doc_peer_selftest():
+    """R496 doc: 分支跨 skill peer 解析自证（与 skill: 分支同型·消同量两实现两读数）：
+    doc:fakepeer/... 经 peer 解析；peer 不存在进 na（不判悬空·R163 同型）；本地
+    doc:references/... 仍按 root 解析（回归不破·判别力不变）。注入假 peer——自证
+    不依赖真实 peer 在场（SS 作用域）。"""
+    global _PEERS
+    import tempfile
+    tmp = Path(tempfile.mkdtemp(prefix="landing_doc_selftest_"))
+    peer = tmp / "peer"
+    (peer / "references").mkdir(parents=True)
+    (peer / "references" / "x.md").write_text("## 4.2 标题\n正文。\n", encoding="utf-8")
+    (tmp / "references").mkdir()
+    (tmp / "references" / "local.md").write_text("## 本地\n正文。\n", encoding="utf-8")
+    entries = [
+        {"id": "D-1", "landing": "doc:fakepeer/references/x.md#4.2"},
+        {"id": "D-2", "landing": "doc:nosuchpeer/references/x.md"},
+        {"id": "D-3", "landing": "doc:references/local.md"},
+    ]
+    (tmp / "references" / "harvest-queue.json").write_text(
+        json.dumps({"entries": entries}, ensure_ascii=False), encoding="utf-8")
+    real = _PEERS
+
+    class _FakePeers:
+        def root(self, name):
+            return peer if name == "fakepeer" else None
+
+    _PEERS = _FakePeers()
+    try:
+        r = landing_forms(tmp)
+    finally:
+        _PEERS = real
+    unres_ids = {x["id"] for x in r.get("unresolvable") or []}
+    na_ids = {x["id"] for x in r.get("not_applicable") or []}
+    checks = [
+        ("D-1" not in unres_ids, "doc:fakepeer/... 跨 skill 指针经 peer 解析（R496 修复）"),
+        ("D-2" in na_ids and "D-2" not in unres_ids, "peer 不存在进 na 不判悬空（R163 同型）"),
+        ("D-3" not in unres_ids, "本地 doc:references/... 仍按 root 解析（回归不破）"),
+    ]
+    return {"ok": all(c for c, _ in checks), "n": len(checks),
+            "passed": sum(1 for c, _ in checks if c),
+            "checks": [(c, m) for c, m in checks]}
+
+
 def landing_forms(root):
     """落位串的形态与可解析性。
 
@@ -570,6 +661,7 @@ def landing_forms(root):
             elif head == "skill:":
                 body = v[6:].strip()
                 path, _, anchor = body.partition("#")
+                pr = relp = None
                 if "/" in path:
                     # 跨 skill 指针：skill:<name>/<relpath>。按**实际文件**判，
                     # 不按本 SKILL.md 判——按本 skill 判会把所有跨 skill 指针报成悬空。
@@ -589,12 +681,28 @@ def landing_forms(root):
                     ok = bool(path) and path in skill
                 # 锚点位置禁散文：`#更坏——静默读到同名文件，产出假绿` 是说明，
                 # 不是锚点。散文进锚点位，等于让「改这条注释」变成「断这个链接」。
+                # R494 复核修复（与 doc: 分支同型——消除「同量两实现两读数」）：
+                # len/标点启发式把合法章节标题误判为散文（H-0506 实测：
+                # 「## 6. 构建管线模式（build.py 的可复用骨架）」是 17 卷真实
+                # 标题，被 len>24 代理误报）。改测真实属性：锚点能解析到目标
+                # 文档标题即非散文；解析不到标题才判散文。判别力不变（真散文
+                # 仍判），只去假阳性。「## 标题」前缀形态先归一为标题文本再
+                # 解析——_anchor_resolves_to_heading 是子串匹配，带前缀必漏。
                 if ok and anchor and (len(anchor) > 24 or any(
                         c in anchor for c in "—－，,；;。…")):
-                    prose.append({"id": e.get("id"), "landing": v,
-                                  "why": "锚点位置是散文叙述（%r），不是可解析锚点"
-                                         % anchor[:18]})
-                    continue
+                    _cands = []
+                    if "/" in path and pr is not None and relp:
+                        _cands.append(Path(str(pr)) / relp)
+                    _cands.append(root.parent / path)
+                    _doc = next((c for c in _cands if c.exists()), None)
+                    _a = anchor.lstrip("#").strip() or anchor
+                    if not _anchor_resolves_to_heading(
+                            _read_first_existing(_cands), _a,
+                            (_doc.parent.parent if _doc else root)):
+                        prose.append({"id": e.get("id"), "landing": v,
+                                      "why": "锚点位置是散文叙述（%r），不是可解析锚点"
+                                             % anchor[:18]})
+                        continue
             elif head == "doc:":
                 body = v[4:].strip()
                 path, _, anchor = body.partition("#")
@@ -604,6 +712,19 @@ def landing_forms(root):
                 pref = path.split("/", 1)
                 if len(pref) == 2:
                     cands.append(root / pref[1])
+                    # R496：跨 skill doc: 指针的 peer 解析（与 skill: 分支同型——先前
+                    # doc: 缺这一步，致 doc:ppt-craft/references/... 跨 skill 引用必判悬空；
+                    # H-0234/0817/0818/0819 实测目标文件在 peer 中存在却被误判）。前缀为
+                    # 已知 peer skill 名（非本仓 scripts/references）时经 _PEERS.root 解析；
+                    # peer 不存在进 na（本机无从核对≠悬空，R163 与 skill: 分支一致）。
+                    pname = pref[0]
+                    if pname not in ("scripts", "references", ""):
+                        pr = _PEERS.root(pname)
+                        if pr is None:
+                            na.append({"id": e.get("id"), "landing": v,
+                                       "why": "peer %s absent（本机无从核对）" % pname})
+                            continue
+                        cands.append(Path(str(pr)) / pref[1])
                 ok = any(c.exists() for c in cands)
                 # 复核修复（实践是检验真理的唯一标准）：len/标点启发式把合法章节
                 # 锚点误判为散文——H-0575/H-0757 实测为真实章节标题（位置引用）。
@@ -1043,7 +1164,17 @@ def _cli():
               (c["passed"], c["n"], "PASS" if c["ok"] else "FAIL"))
         for ok, msg in c["checks"]:
             print("  %s %s" % ("✓" if ok else "✗", msg))
-        return 0 if (r["ok"] and c["ok"]) else 1
+        s = _skill_anchor_selftest()
+        print("skill 锚点自证 %d/%d %s" %
+              (s["passed"], s["n"], "PASS" if s["ok"] else "FAIL"))
+        for ok, msg in s["checks"]:
+            print("  %s %s" % ("✓" if ok else "✗", msg))
+        dp = _doc_peer_selftest()
+        print("doc peer 解析自证 %d/%d %s" %
+              (dp["passed"], dp["n"], "PASS" if dp["ok"] else "FAIL"))
+        for ok, msg in dp["checks"]:
+            print("  %s %s" % ("✓" if ok else "✗", msg))
+        return 0 if (r["ok"] and c["ok"] and s["ok"] and dp["ok"]) else 1
     if a.build:
         print(json.dumps(build(a.root, dry=a.dry_run), ensure_ascii=False, indent=1))
     elif a.render:

@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 export class McpBridge {
     python;
+    pythonArgs;
     script;
     args; // index.ts 需注入 moduleArgs（-m 模式），故公开
     root;
@@ -17,8 +18,9 @@ export class McpBridge {
     seq = 0;
     pending = new Map();
     readyState = 'idle';
-    constructor({ python = process.platform === 'win32' ? 'python' : 'python3', script, root, timeoutMs = 90000 } = {}) {
+    constructor({ python = process.platform === 'win32' ? 'python' : 'python3', pythonArgs, script, root, timeoutMs = 90000 } = {}) {
         this.python = python;
+        this.pythonArgs = pythonArgs ?? [];
         this.script = script ?? null;
         this.args = [];
         this.root = root;
@@ -27,7 +29,7 @@ export class McpBridge {
     async start() {
         if (this.readyState === 'ok')
             return true;
-        const argv = this.script ? [this.script, ...this.args] : [...this.args];
+        const argv = [...this.pythonArgs, ...(this.script ? [this.script, ...this.args] : [...this.args])];
         if (this.root)
             argv.push('--root', this.root);
         this.proc = spawn(this.python, argv, {
@@ -123,7 +125,8 @@ export class McpBridge {
     }
     _onError(err) {
         this.readyState = 'failed';
-        const failure = new Error(`无法启动 ${this.python}：${err.message}`);
+        const cmd = this.pythonArgs.length ? `${this.python} ${this.pythonArgs.join(' ')}` : this.python;
+        const failure = new Error(`无法启动 ${cmd}：${err.message}`);
         for (const [, entry] of this.pending) {
             clearTimeout(entry.timer);
             entry.reject(failure);

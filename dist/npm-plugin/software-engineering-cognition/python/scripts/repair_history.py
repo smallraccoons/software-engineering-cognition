@@ -371,6 +371,15 @@ def parse_audit(root):
     return out, gaps
 
 
+def _rec_sha(rec):
+    """内容派生稳定身份（R494 寻址律 AD-1 修复）：同一记录无论在哪一行，id 恒定；
+    增删行不平移其他事件的 id。位置派生 id（enumerate）增删即全平移、历史外键
+    全断——AD-1 的物理量正是「id 是否随集合位置变化」。相同内容的记录共享同一
+    id（去重语义，非缺陷）。addr_probe 自证认可形态（内容派生 id 无命中）。"""
+    raw = json.dumps(rec, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def parse_events(root):
     """只读解析 repair-events.jsonl（Stage-2 事件流）。不存在＝如实登记缺失，不失败。"""
     data, err = _read_source(root, SRC_EVENTS)
@@ -400,10 +409,11 @@ def parse_events(root):
         text_all = " ".join(str(rec.get(k) or "") for k in
                             ("defect", "fix_operator", "landing", "reverify"))
         fams, basis = attribute_family(text_all)
+        _sha = _rec_sha(rec)
         out.append({
             "kind": "repair-event",
-            "key": "event:%s:%d" % (rec.get("round", "?"), idx + 1),
-            "entry_id": "event-%d" % (idx + 1),
+            "key": "event:%s:%s" % (rec.get("round", "?"), _sha[:12]),
+            "entry_id": "event-%s" % _sha[:8],
             "round": str(rnd) if rnd else None, "round_num": rnum,
             "line": idx + 1,
             "problem": rec.get("defect"),
@@ -813,17 +823,51 @@ def selftest():
             assert len(ev) == 1 and ev[0]["landing"] == "scripts/z.py"
             return True, "事件流缺失优雅、产生后可解析"
 
+    def t_event_id_position_independent():
+        """R494 AD-1 修复自证：内容派生 id 增删不平移（位置派生必平移）。
+        负例判别：旧实现（event-%d % idx）在头部插入后 ev1 的 id 会从
+        event-1 平移到 event-2，m1 的键值映射必断言失败。"""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gov = mk_fixture(root)
+            _NL = "\n"
+            ev0 = {"round": "R0", "defect": "Z", "fix_operator": "W",
+                   "landing": "z", "reverify": "PASS", "cognition_refs": []}
+            ev1 = {"round": "R1", "defect": "A", "fix_operator": "B",
+                   "landing": "x", "reverify": "PASS", "cognition_refs": []}
+            ev2 = {"round": "R2", "defect": "C", "fix_operator": "D",
+                   "landing": "y", "reverify": "PASS", "cognition_refs": []}
+            (gov / "repair-events.jsonl").write_text(
+                json.dumps(ev1, ensure_ascii=False) + _NL +
+                json.dumps(ev2, ensure_ascii=False) + _NL, encoding="utf-8")
+            v1 = build_view(root)
+            m1 = {e["entry_id"]: e["problem"] for e in v1["entries"]
+                  if e.get("kind") == "repair-event"}
+            assert len(m1) == 2 and m1, "两事件应得两个内容派生 id：%s" % m1
+            # 头部插入新事件：位置派生 id 会全平移；内容派生必须不变
+            (gov / "repair-events.jsonl").write_text(
+                json.dumps(ev0, ensure_ascii=False) + _NL +
+                json.dumps(ev1, ensure_ascii=False) + _NL +
+                json.dumps(ev2, ensure_ascii=False) + _NL, encoding="utf-8")
+            v2 = build_view(root)
+            m2 = {e["entry_id"]: e["problem"] for e in v2["entries"]
+                  if e.get("kind") == "repair-event"}
+            assert all(m2.get(k) == v for k, v in m1.items()), \
+                "内容派生 id 须增删不平移：%s vs %s" % (sorted(m1.items()), sorted(m2.items()))
+            return True, "头部插入不平移既有事件 id（AD-1 内容派生身份）"
+
     case("正案·四源解析", t_positive)
     case("负案·不硬凑不伪造", t_negative)
     case("幂等·两次构建字节一致", t_idempotent)
     case("只读·源字节守恒", t_readonly)
     case("事件流·缺失优雅/产生可解析", t_events_absent_then_present)
+    case("AD-1·内容派生身份（头部插入不平移）", t_event_id_position_independent)
 
     ok = True
     for name, passed, detail in results:
         print("[%s] %s — %s" % ("PASS" if passed else "FAIL", name, detail))
         ok = ok and passed
-    return ok, [d for _, p, d in results if not p]
+    return ok, [d for _, p, d in results if not p], len(results)
 
 
 def main():
@@ -836,11 +880,11 @@ def main():
     ap.add_argument("--selftest", action="store_true", help="跑判别案")
     a = ap.parse_args()
     if a.selftest:
-        ok, fails = selftest()
+        ok, fails, n = selftest()
         if not ok:
             print("selftest FAILED: %s" % fails)
             sys.exit(1)
-        print("selftest: all %d cases PASS" % 5)
+        print("selftest: all %d cases PASS" % n)
         return
     if a.refresh:
         refresh()

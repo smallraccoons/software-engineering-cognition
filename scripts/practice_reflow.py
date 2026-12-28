@@ -12,7 +12,9 @@
 
 修复（把三态纪律推广到实践认知·非实例·惠及所有未来实践）：
   PR 通道三态：reflowed（cognition_ref 真台账）/ declared（no_new_cognition_reason）/ gap（皆无）
-  收割通道两态：landed（landing 非空·已落位）/ pending（landing 空·待落位欠账）
+  收割通道两态：landed（landing 含≥1 个非 pending-rule 落位形态·已落位）/ pending（无真实载体·待落位欠账）。
+  R494 口径单源：pending-rule 占位是「说了要建」不是「建了」（harvest.py R178 :522-524 明文禁止），
+  旧口径「landing 非空＝landed」把 122 条占位误计已落位、闭合率虚高 ~15pp（44.6% vs 29.7%）且每轮进螺旋报告。
   审计报各通道闭合率＋欠账候选，接入螺旋每轮被消费（脱死骨架）。
 
 数据源（复用既有·不新造真相源）：practice-loop.jsonl（decision 事件）/ harvest-queue.json（entries[].landing）。
@@ -22,6 +24,8 @@ fail-safe：任一数据源不可读诚实标该通道 ok=False，不假称已�
 import json
 import sys
 from pathlib import Path
+
+from harvest import _landing_forms  # R494 口径单源：R178 落位形态判定唯一实现（harvest.py:184-185「形态判定只保留一处实现」）；harvest 不依赖本模块，无循环导入
 
 _SCRIPTS = Path(__file__).resolve().parent
 _ENG = _SCRIPTS.parent
@@ -77,7 +81,9 @@ def evaluate_pr_text(text):
 def evaluate_harvest_text(text):
     """纯函数：harvest-queue.json 文本 → 收割通道落位状态（可单测·不依赖文件系统）。
 
-    两态：landed（landing 非空·已落位）/ pending（landing 空·待落位欠账）。
+    两态：landed（landing 含≥1 个非 pending-rule 形态·已落位）/ pending（无真实载体·待落位欠账）。
+    R494 口径单源：复用 harvest._landing_forms（R178 pending-rule 不计载体）；null 与
+    pending-rule 同计 pending。纯函数层不做指针解析——bad_ids 守恒（R151）属 harvest H1 文件系统层。
     返回 harvest_total/landed/pending/closure_rate/pending_ids。
     """
     try:
@@ -98,8 +104,9 @@ def evaluate_harvest_text(text):
     for it in entries:
         if not isinstance(it, dict):
             continue
-        landing = str(it.get("landing") or "").strip()
-        if landing:
+        # R494 口径单源：_landing_forms 非空＝含真实载体（pending-rule 占位不计·R178）。
+        # 旧口径「landing 非空」把占位误计已落位（122 条·闭合率虚高 ~15pp·每轮进螺旋报告）。
+        if _landing_forms(it, frozenset()):
             landed += 1
         else:
             pending += 1
@@ -222,12 +229,14 @@ def selftest():
     r4 = evaluate_pr_text(t4)
     check(r4["pr_total"] == 1, "仅 decision 事件计·intake/delivery 不计")
 
-    # 案5：收割 landing 非空→landed·空→pending
+    # 案5（R494 判别力·负例）：pending-rule 占位须判 pending——旧口径「非空＝landed」下
+    # 本条不开火（H-2 被误计 landed），修后开火；真实形态仍判 landed·空判 pending。
     h1 = json.dumps({"entries": [{"id": "H-1", "landing": "scripts/x.py"},
-                                 {"id": "H-2", "landing": ""}]})
+                                 {"id": "H-2", "landing": "pending-rule:fam:口径@2099-01-01"},
+                                 {"id": "H-5", "landing": ""}]})
     rh1 = evaluate_harvest_text(h1)
-    check(rh1["harvest_landed"] == 1 and rh1["harvest_pending"] == 1,
-          "收割 landing 非空判 landed·空判 pending")
+    check(rh1["harvest_landed"] == 1 and rh1["harvest_pending"] == 2,
+          "R494 判别案：真实形态判 landed·pending-rule 占位判 pending（旧口径误计 H-2＝负例不开火）")
 
     # 案6（判别力）：收割全未落位 → pending 欠账显形
     h2 = json.dumps({"entries": [{"id": "H-3", "landing": ""},

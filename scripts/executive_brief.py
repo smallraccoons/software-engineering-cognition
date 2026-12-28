@@ -249,7 +249,8 @@ def check(root=None):
     root = Path(root or default_root)
     direction = dc.load(root)
     if not direction and not (root / state_rel).is_file():
-        warnings.append("总情简报/方向契约未生成（fresh运行态）：按 R373 定义方向后运行 executive_brief.py --write")
+        warnings.append("总情简报/方向契约未生成（fresh运行态）：按 R373 定义方向后运行 "
+                        "executive_brief.py --write --root <状态根>（收据归属＝状态根，裸写落引擎根面板读不到）")
         rows.append({"item": "EB", "level": "人工方向投影", "doc": "未生成", "guard": "WARN（fresh）；成熟仓陈旧/无效 ERROR", "note": "P5方向/总情简报尚未建立"})
         return errors, warnings, rows
     de, dw = dc.validate(direction)
@@ -268,9 +269,9 @@ def check(root=None):
         stored = json.loads((root / state_rel).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         stored = None
-        errors.append("总情简报缺失：python scripts/executive_brief.py --write")
+        errors.append("总情简报缺失：python scripts/executive_brief.py --write --root <状态根>")
     if stored is not None and stored.get("src_hash") != _digest(_body(root)):
-        errors.append("总情简报陈旧：src_hash≠方向/案卷/成长队列/飞轮现行投影（--write 重算）")
+        errors.append("总情简报陈旧：src_hash≠方向/案卷/成长队列/飞轮现行投影（--write --root <状态根> 重算）")
     ok1, r1 = dc.selftest(); ok2, r2 = jd.selftest(); ok3, r3 = al.selftest()
     if not ok1: errors.append("方向契约自证退化")
     if not ok2: errors.append("判断案卷自证退化")
@@ -301,7 +302,7 @@ def check(root=None):
             errors.append("总情简报未消费真实遥测（telemetry.rounds为空）")
         live_tel_hash = _digest(_telemetry_projection(tel_live)) if tel_live else ""
         if live_tel_hash != stored.get("telemetry_hash"):
-            errors.append("总情简报遥测投影陈旧：telemetry_hash≠AT快照现行成本向量（--write 重算）")
+            errors.append("总情简报遥测投影陈旧：telemetry_hash≠AT快照现行成本向量（--write --root <状态根> 重算）")
         # 若项目有遥测而无 growth-loop/AT 对应轮，可能是陈旧；只是提醒，不误红。
         if tel_live and not (stel.get("rounds") or []):
             errors.append("总情简报遥测rounds为空（有AT快照却无投影）")
@@ -319,6 +320,14 @@ def main():
     ap.add_argument("--root", default=str(default_root)); ap.add_argument("--write", action="store_true"); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     d = write(a.root) if a.write else derive(a.root)
+    # R498 写侧落点陷阱提示（非实例·fail-soft 不阻断）：裸 --write 收据落引擎根
+    # （default_root=HERE.parent）。单体布局（引擎==状态）无碍；安装态状态根在别处，
+    # 面板读状态根 → 引擎根收据永远看不见。引擎根下无方向契约＝安装态陷阱的充分信号。
+    if (a.write and str(Path(a.root).resolve()) == str(Path(default_root).resolve())
+            and not dc.load(a.root)):
+        print("提示：引擎根下未见方向契约——安装态状态根通常在别处；面板读状态根，"
+              "请带 --root <状态根> 重跑 executive_brief.py --write（收据归属＝派生源，"
+              "引擎根收据面板不可见）。", file=sys.stderr)
     if a.json: print(json.dumps(d, ensure_ascii=False, indent=1))
     else: print(render_text(d))
     return 0

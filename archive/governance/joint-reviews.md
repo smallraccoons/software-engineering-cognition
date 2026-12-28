@@ -1893,3 +1893,13 @@ jr_unclosed 扫全部 JR）」「四步闭环只在账本手写无机器检」�
 **螺旋判定**：归并 M-286；消融 D-259（fam:MM-16 保留孤儿、D-257->N-98 假边随重建消失）；修正 C-370；失败回流 R-407（产生层落点＝无判据改动，同一样本复验＝SP-RA-DUP 命中 exit=1）。N 新增本轮无新律，显式不造族、释放 N-368。自裁项依据与回退：R293/R384/R161/R245/R306/R357 判例；镜像 11 脚本备份在 `.workbuddy/backups/spiral-20261224-1020/`；派生件全部可由正规入口重建。
 
 **收敛判定**：语义审视逐条覆盖 observe 7 条候选（RV-M1 FAIL 真缺口、RV-M2 回归集状态失配经 specimens --run 消解、RV-M4 孤儿消融、RV-M5 拓扑旧快照经 build 消解、RV-T1 两条真边证真一条假边消融），脚本 `semantic_review=NOT_PERFORMED` 诚实边界保留。决策收束 22/22 done、ask=0/defer=0。**未收敛（守夜点/观测）**：权威门禁仍非全绿（DS/PORT/PKA 重装授权边界、约 20 项派生视图 stale、注意力遥测映射、生命周期登记、判据分类学 1 条未归入），WARN 集合增量如实上报、不伪造下降。
+
+## JR-259（R493）· 认知螺旋闭环体检与语义证伪（2026-12-28）
+
+覆盖轮次：R493（工作轮 R492 提交标签，账本最新 N-377/M-307/D-259/C-379/R-408）。
+
+**螺旋三问**：①同类问题是什么——observe 报告 gate rc=1 的 93 ERR/86 WARN 中 71 条同源于产生层 `rule_redemption.py:226` 将轮次号 R174 当裁定号发射，与 R40 `redemption_integrity.py` 已立判据同型；其余为宿主授权边界、派生视图陈旧与生命周期登记缺口，非新增母题。②未知约束怎么拆——先 Grep `scripts/*.py` 确认 `redemption_integrity.py`、`undo_redemption.py`、`rule_redemption.py`、`spiral_run.py`、`negderived.py`、`specimens.py`、`cognition_topology.py` 机制均已在场，未新建机制；按既有判例改产生层一行（去伪不洗白）、按正规入口重跑派生链、按 R40 判例把存量 62+ 条显式交作者/用户裁定。③判据量↔缺陷量是否对齐——缺陷量为产生层发射端违约与派生源哈希失配，判据量分别为裁定号格式/权威源核验与各派生物 src_hash 对账，逐一对齐；审视结论自身过同一问（见 C-380），独立视角不免检。
+
+**螺旋判定**：归并 M-308；消融 D-260（产生层一行去伪，双备份可回退）；C-380 逐条证伪 6 条候选（RV-M1 现源 FAIL、RV-M2/RV-M5 经正规入口消解、RV-M4 零成员族不造边、RV-T1 两真边证真）；N-378 记录去伪与不洗白边界；失败回流 R-409 按 R40 `undo_redemption.py` 判例转需作者/用户裁定存量 85 条。自动取号 N-378/M-308/D-260/C-380/R-409/JR-259，token 全部释放，collision_scan 0 冲突。`semantic_review=NOT_PERFORMED` 诚实边界保留，语义证伪由本宿主补做且不盖脚本全绿章。
+
+**收敛判定**：决策收束 22/22 done、ask=0/defer=0；proper entry 派生链 negderived 165 判据/400 红形态、specimens 26/26 PASS、topology 2070 节点/3825 边。**未收敛**：权威门禁仍非全绿（存量 71 条兑现完整性需作者/用户裁定、DS/PORT/PKA reinstall 属宿主授权边界、references 总量硬线、派生视图与生命周期登记缺口、注意力遥测映射），WARN 集合增量如实上报，不伪造下降；期间 D: 源仓有并行作者会话在途工作，本轮未触碰其在途队列与未提交改动。

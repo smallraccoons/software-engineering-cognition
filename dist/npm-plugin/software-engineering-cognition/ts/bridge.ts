@@ -22,6 +22,8 @@ interface PendingEntry {
 
 export interface BridgeOptions {
   python?: string
+  // 解释器前缀参数（如 py launcher 的 ['-3']）：插在解释器与脚本之间（R498 解析链产出）。
+  pythonArgs?: string[]
   script?: string
   root?: string
   timeoutMs?: number
@@ -29,6 +31,7 @@ export interface BridgeOptions {
 
 export class McpBridge {
   private python: string
+  private pythonArgs: string[]
   private script: string | null
   args: string[]   // index.ts 需注入 moduleArgs（-m 模式），故公开
   private root: string | undefined
@@ -40,8 +43,10 @@ export class McpBridge {
   readyState: 'idle' | 'ok' | 'failed' | 'stopped' = 'idle'
 
   constructor({ python = process.platform === 'win32' ? 'python' : 'python3',
+    pythonArgs,
     script, root, timeoutMs = 90000 }: BridgeOptions = {}) {
     this.python = python
+    this.pythonArgs = pythonArgs ?? []
     this.script = script ?? null
     this.args = []
     this.root = root
@@ -50,7 +55,7 @@ export class McpBridge {
 
   async start(): Promise<boolean> {
     if (this.readyState === 'ok') return true
-    const argv = this.script ? [this.script, ...this.args] : [...this.args]
+    const argv = [...this.pythonArgs, ...(this.script ? [this.script, ...this.args] : [...this.args])]
     if (this.root) argv.push('--root', this.root)
     this.proc = spawn(this.python, argv, {
       cwd: this.root || process.cwd(),
@@ -142,7 +147,8 @@ export class McpBridge {
 
   private _onError(err: Error): void {
     this.readyState = 'failed'
-    const failure = new Error(`无法启动 ${this.python}：${err.message}`)
+    const cmd = this.pythonArgs.length ? `${this.python} ${this.pythonArgs.join(' ')}` : this.python
+    const failure = new Error(`无法启动 ${cmd}：${err.message}`)
     for (const [, entry] of this.pending) {
       clearTimeout(entry.timer)
       entry.reject(failure)

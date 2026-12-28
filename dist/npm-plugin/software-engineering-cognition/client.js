@@ -95,6 +95,9 @@ window.__ModuleLoader__.load({
         guideTools: '工具面：',
         errTitle: '数据通道不可用',
         errHint: '工作台经宿主 webServer 端点只读读数。通道不可用时不装懂——你可以直接在对话中使用工具（说法见下）。',
+        errDiag404: '404——端点未注册：插件未加载、DSH 版本过旧，或请求未经过宿主 webServer（如远程中继未转发 /plugins/*）。',
+        errDiag401: '401/403——鉴权或权限不足：请以已登录的会话访问宿主 webServer。',
+        errDiag5xx: '5xx——宿主侧错误：请查看 DSH 日志；工作台只读、不写入。',
         retry: '重试',
         badgeOk: '健康',
         badgeWarn: '有告警',
@@ -118,6 +121,8 @@ window.__ModuleLoader__.load({
         mainBet: '主攻',
         mainConstraint: '主约束',
         briefNoDir: '当下无在押方向',
+        noDirWelcome: '第一步：建立你批准的方向契约',
+        noDirGuide: '总情简报是你批准的方向契约的派生投影——方向与授权始终由你主掌，脚本不可代填，这是插件的治理底线而非故障。批准方向后，按下方命令生成简报收据，工作台即有数据。',
         fNext: '下一步',
         fHorizon: '视野',
         fJudgments: '在押判断',
@@ -444,6 +449,9 @@ window.__ModuleLoader__.load({
         guideTools: 'Tools: ',
         errTitle: 'Data channel unavailable',
         errHint: 'The workbench reads status through the host webServer endpoint. When unavailable it plays no smart card — use the tools directly in chat (see below).',
+        errDiag404: '404 — endpoint not registered: plugin not loaded, DSH too old, or the request does not reach the host webServer (e.g. a remote relay not forwarding /plugins/*).',
+        errDiag401: '401/403 — authentication or permission: access the host webServer from a signed-in session.',
+        errDiag5xx: '5xx — host-side error: check DSH logs; the workbench is read-only.',
         retry: 'Retry',
         badgeOk: 'Healthy',
         badgeWarn: 'Warnings',
@@ -467,6 +475,8 @@ window.__ModuleLoader__.load({
         mainBet: 'Main bet',
         mainConstraint: 'Main constraint',
         briefNoDir: 'No active direction',
+        noDirWelcome: 'First step: establish a direction contract you approve',
+        noDirGuide: 'The brief is a derived projection of a direction contract you approve — direction and authority always stay with you; scripts never fill them in. That is the governance line, not a malfunction. Once you approve a direction, generate the brief receipt with the command below and the workbench comes alive.',
         fNext: 'next',
         fHorizon: 'horizon',
         fJudgments: 'judgments',
@@ -1722,8 +1732,17 @@ window.__ModuleLoader__.load({
     function renderBriefBody(data, t) {
       if (!data || typeof data !== 'object' || Array.isArray(data)) return renderData(data, t, false);
       if (data.available === false) {
-        const parts = [h('div', { style: Object.assign({}, TOKEN.nowRow, { marginBottom: 4, marginTop: 0 }) },
-          t.briefNoDir + (data.reason != null ? '：' + String(data.reason) : ''))];
+        // 首跑 onboarding：「无方向」重构为「第一步」——友好 lead＋治理护栏在前，端点 reason（含精确命令）降为次要技术细节；治理语义不变（方向须人工批准，脚本不代填）。
+        const parts = [
+          h('div', { style: Object.assign({}, TOKEN.nowRow, { marginBottom: 6, marginTop: 0, fontWeight: 600 }) },
+            t.noDirWelcome),
+          h('div', { style: Object.assign({}, TOKEN.pre, { fontFamily: 'inherit', fontSize: 12, lineHeight: 1.7, marginBottom: 6 }) },
+            t.noDirGuide),
+        ];
+        if (data.reason != null) {
+          parts.push(h('div', { style: Object.assign({}, TOKEN.caption, { fontSize: 11, lineHeight: 1.6, marginBottom: 4 }) },
+            String(data.reason)));
+        }
         if (data.next != null) parts.push(kvRow(t.fNext, h('span', null, String(data.next))));
         return h('div', null, parts);
       }
@@ -2002,7 +2021,7 @@ window.__ModuleLoader__.load({
             credentials: 'same-origin',
             headers: { accept: 'application/json' },
           });
-          if (!r.ok) throw new Error('HTTP ' + r.status);
+          if (!r.ok) { const he = new Error('HTTP ' + r.status); he.httpStatus = r.status; throw he; }
           const j = await r.json();
           // UX 审查（medium）：端点外层失败是 HTTP 200 + {ok:false,error}——必须走 error 态，
           // 不得显「暂无数据」冒充就绪（违背本面板「不假绿」自身纪律）。
@@ -2013,11 +2032,12 @@ window.__ModuleLoader__.load({
         } catch (e) {
           if (!alive.current) return;
           const msg = String((e && e.message) || e);
+          const httpStatus = (e && typeof e.httpStatus === 'number') ? e.httpStatus : null;
           // A2 失败：已有数据 → 保旧数据＋stale 横幅（刷新失败≠整板失败）；首载 → error 态。
           setState(function (prev) {
             return (prev && prev.data)
-              ? Object.assign({}, prev, { reloading: false, staleError: msg })
-              : { phase: 'error', error: msg };
+              ? Object.assign({}, prev, { reloading: false, staleError: msg, httpStatus: httpStatus })
+              : { phase: 'error', error: msg, httpStatus: httpStatus };
           });
         }
       }, []);
@@ -2145,7 +2165,7 @@ window.__ModuleLoader__.load({
               background: 'var(--dsw-alias-fill-quaternary, rgba(128,128,128,0.05))',
               border: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,0.12))',
             }),
-          }, t.briefNoDir + (briefData.reason != null ? '：' + String(briefData.reason) : ''));
+          }, t.noDirWelcome);
         } else {
           const bet = (briefData.primary_bet != null) ? String(briefData.primary_bet) : '';
           const con = (briefData.current_constraint != null) ? String(briefData.current_constraint) : '';
@@ -3284,6 +3304,15 @@ window.__ModuleLoader__.load({
       //   首载无数据 → 骨架屏（不再是一行文字）；
       //   首载失败无数据 → 错误卡（errTitle/errHint/retry 文案逐字保留，仍在框架内）；
       //   ready 或 stale 数据 → 内容体；刷新失败但仍有旧数据 → 顶部 stale 横幅（warn 边框＋数据时间＋重试）。
+      // 错误面抛光：HTTP 错误按状态码给区分性诊断（不再只显 HTTP xxx）。
+      const httpDiag = (function () {
+        const s = state.httpStatus;
+        if (s == null) return null;
+        if (s === 404) return t.errDiag404;
+        if (s === 401 || s === 403) return t.errDiag401;
+        if (s >= 500) return t.errDiag5xx;
+        return null;
+      })();
       let mainContent;
       if (!state.data && state.phase === 'loading') {
         mainContent = skeletonMain(t);
@@ -3291,6 +3320,7 @@ window.__ModuleLoader__.load({
         mainContent = h('div', { className: 'sc-card', style: TOKEN.card },
           h('div', { style: Object.assign({}, TOKEN.error, { marginBottom: 6, fontWeight: 600 }) }, t.errTitle),
           h('div', { style: Object.assign({}, TOKEN.pre, { fontFamily: 'inherit', fontSize: 12, lineHeight: 1.6 }) }, t.errHint),
+          (httpDiag ? h('div', { style: Object.assign({}, TOKEN.caption, { marginTop: 4, marginBottom: 2, fontWeight: 600, color: 'var(--dsw-alias-state-warn-primary, #bf8700)' }) }, httpDiag) : null),
           h('div', { style: Object.assign({}, TOKEN.caption, { marginTop: 6 }) }, String(state.error || '')),
           h('div', { style: { marginTop: 10 } },
             h('button', { type: 'button', style: TOKEN.button, onClick: function () { load(); } }, t.retry)));

@@ -223,7 +223,10 @@ def _target_for(entry, spec, root):
         return None, "ratified族锚点全部不可解析"
 
     if kind == "waive":
-        reason = "R174裁定unmapped不造律，转显式豁免待覆盖率提升"
+        # R40/redemption_integrity._ruling_citation：waive 理由不得把轮次号 R174
+        # 冒充权威裁定号 RUL-\d+（裁定外推）。R174 的 unmapped 方向写在本文件
+        # 契约注释与规格源，落位理由只陈述方向，不伪造裁定引用。
+        reason = "unmapped不造律，转显式豁免待覆盖率提升"
         target = "%s%s@%s" % (WAIVE, reason, spec.get("due") or UNMAPPED_DUE)
         st, why = CL.resolve(target)
         if st == "BAD":
@@ -376,6 +379,13 @@ def selftest():
     bad_target = "doc:references/NO-SUCH-FILE.md#X"
     st, _ = CL.resolve(bad_target)
     r.append(("N6 不可解析载体判BAD", st == "BAD"))
+
+    # N7 R494 防回归（D-260 产生层去伪锁定）：waive 理由不得把轮次号 R\d+ 冒充
+    # 权威裁定号 RUL-\d+（redemption_integrity 裁定外推同型）。负例判别力：若
+    # _target_for 回退到输出「R\d+裁定…」，N7 开火——修复无判别案锚定＝未修。
+    import re as _re7
+    n7 = bool(t) and not _re7.search(r"R\d{2,}", t or "")
+    r.append(("N7 waive理由无轮次号冒充裁定号", n7))
 
     for name, ok in r:
         print("%-34s %s" % (name, "PASS" if ok else "FAIL"))

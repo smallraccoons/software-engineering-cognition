@@ -4698,8 +4698,11 @@
    "born_from": "R277",
    "born_from_by": "author:R277",
    "mech_role": "member",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "neg_example": "红形态: not ok_s",
    "neg_example_by": "neg-forms:check_joint_audit",
    "consumes": [
@@ -4887,8 +4890,11 @@
    "born_from": "R284",
    "born_from_by": "author:R284",
    "mech_role": "member",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "neg_example": "红形态: not ok_s",
    "neg_example_by": "neg-forms:check_cognition_metabolism",
    "consumes": [
@@ -4958,8 +4964,10 @@
    "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "neg_example": "红形态: not ok_s",
    "neg_example_by": "neg-forms:check_self_health",
-   "consumes": [],
-   "consumes_by": "landing_link.render:R158"
+   "consumes": [
+    ".ref-access.jsonl"
+   ],
+   "consumes_by": "body:常量"
   },
   "check_self_outputs": {
    "desc": "R288 SELF_OUTPUTS 对账：stores 里 role=derived 的 archive 根 json 须排除出 impl_hash（否则重扫即 specimens 失配）；derived 未排除→ERROR",
@@ -4987,8 +4995,11 @@
     "archive/"
    ],
    "consumes_by": "body:常量",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "neg_example": "红形态: missing",
    "neg_example_by": "neg-forms:check_self_outputs"
   },
@@ -5923,8 +5934,11 @@
    "neg_example_by": "neg-forms:check_cognitive_bootstrap",
    "mech_role": "member",
    "mech_role_by": "mechanism-map:members",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "universe_history": [
     {
      "at": "2026-12-19 10:56:25",
@@ -5979,8 +5993,11 @@
    "neg_example_by": "neg-forms:check_perf_dimension",
    "mech_role": "member",
    "mech_role_by": "mechanism-map:members",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "universe_history": [
     {
      "at": "2026-12-19 10:56:25",
@@ -6034,8 +6051,11 @@
    "neg_example_by": "neg-forms:check_absorption_audit",
    "mech_role": "member",
    "mech_role_by": "mechanism-map:members",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "universe_history": [
     {
      "at": "2026-12-19 10:56:25",
@@ -6093,8 +6113,11 @@
    "neg_example_by": "neg-forms:check_decision_closure",
    "mech_role": "member",
    "mech_role_by": "mechanism-map:members",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "universe_history": [
     {
      "at": "2026-12-19 10:56:25",
@@ -6372,8 +6395,11 @@
    "neg_example_by": "neg-forms:check_say_do_alignment",
    "mech_role": "member",
    "mech_role_by": "mechanism-map:members",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "universe_history": [
     {
      "at": "2026-12-19 10:56:25",
@@ -6431,8 +6457,11 @@
    "neg_example_by": "neg-forms:check_crosscut_miner",
    "mech_role": "member",
    "mech_role_by": "mechanism-map:members",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "universe_history": [
     {
      "at": "2026-12-19 10:56:25",
@@ -6482,8 +6511,11 @@
    "guard_by": "gate:errors+warnings 双出口",
    "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; extend(e) 非空即红",
    "neg_example_by": "neg-forms:check_control_loop_lens",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "universe_history": [
     {
      "at": "2026-12-19 10:56:25",
@@ -6543,8 +6575,11 @@
    "consumes_by": "body:常量",
    "neg_example": "红形态: not cur_path.exists(); cur_src != g.get('source_hash')",
    "neg_example_by": "neg-forms:check_cognition_topology",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "mech_role": "infra",
    "infra_by": "archive/.cognition-topology.json",
    "infra_name": "INV_INDEX"
@@ -6579,8 +6614,11 @@
    "neg_example_by": "neg-forms:check_journey_review",
    "mech_role": "member",
    "mech_role_by": "mechanism-map:members",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "universe_history": [
     {
      "at": "2026-12-19 10:56:25",
@@ -6680,7 +6718,10 @@
    "neg_example": "红形态: 卷不足四或三引擎卷缺一或游戏卷缺失→判红；selftest 负例",
    "neg_example_by": "neg-forms:check_history_scope",
    "mech_role": "member",
-   "method": [],
+   "method": [
+    "M1",
+    "A1"
+   ],
    "consumes": [
     "C-306",
     "C-309",
@@ -6691,7 +6732,7 @@
     "N-329"
    ],
    "consumes_by": "landing_link.render:R158",
-   "method_by": "landing_link.render:R173:unmapped(?)"
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态"
   },
   "check_theory_lens": {
    "alias": "check_theory_lens",
@@ -6712,7 +6753,10 @@
    "neg_example": "红形态: 框架不足2/要素不足3/要素无落点→判红；selftest 负例",
    "neg_example_by": "neg-forms:check_theory_lens",
    "mech_role": "member",
-   "method": [],
+   "method": [
+    "M1",
+    "A1"
+   ],
    "consumes": [
     "C-307",
     "D-228",
@@ -6721,7 +6765,7 @@
     "N-328"
    ],
    "consumes_by": "landing_link.render:R158",
-   "method_by": "landing_link.render:R173:unmapped(?)"
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态"
   },
   "check_timeline": {
    "alias": "check_timeline",
@@ -6742,14 +6786,17 @@
    "neg_example": "红形态: 事件<10/首末日期空→判红；缺源 WARN；selftest 负例",
    "neg_example_by": "neg-forms:check_timeline",
    "mech_role": "member",
-   "method": [],
+   "method": [
+    "M1",
+    "A1"
+   ],
    "consumes": [
     "C-308",
     "D-229",
     "N-328"
    ],
    "consumes_by": "landing_link.render:R158",
-   "method_by": "landing_link.render:R173:unmapped(?)"
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态"
   },
   "check_token_cost_governance": {
    "alias": "check_token_cost_governance",
@@ -6783,7 +6830,9 @@
    "infra_by": "references/74-调度与成本SOP.md",
    "infra_name": "INV_REF",
    "consumes": [],
-   "consumes_by": "landing_link.render:R158"
+   "consumes_by": "landing_link.render:R158",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; extend(e) 非空即红",
+   "neg_example_by": "neg-forms:check_token_cost_governance"
   },
   "check_growth_loop": {
    "alias": "check_growth_loop",
@@ -6860,8 +6909,11 @@
    "neg_example_by": "neg-forms:check_growth_verification",
    "mech_role": "member",
    "mech_role_by": "mechanism-map:members",
-   "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)",
+   "method": [
+    "M1",
+    "A1"
+   ],
+   "method_by": "cell:CRITERION×JUDGE→族:判据形态",
    "consumes": [
     "N-359",
     "N-364"
@@ -6881,15 +6933,41 @@
    "value": "tuple3",
    "derived_by": "R448:CT R56 归类补登",
    "universe": {
-    "kind": "declared",
+    "kind": "delegated",
     "role": "required",
-    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "delegated_by": "scope_check:R166 实测（AST 委托位）",
+    "kind_by": "measured:scope_check:R166"
    },
    "consumes": [],
    "consumes_by": "landing_link.render:R158",
    "mech_role": "infra",
    "infra_by": "scripts/cognition_gate.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "born_from": "R443",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; extend(e) 非空即红",
+   "neg_example_by": "neg-forms:check_skeleton_reconciliation",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:14",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "delegated",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "delegated_by": "scope_check:R166 实测（AST 委托位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   },
   "check_growth_operators": {
    "alias": "check_growth_operators",
@@ -6904,15 +6982,41 @@
    "value": "tuple3",
    "derived_by": "R494:生长算子族消费契约②落地（references/128 §六·CT R56 登记·非补登）",
    "universe": {
-    "kind": "declared",
+    "kind": "delegated",
     "role": "required",
-    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "delegated_by": "scope_check:R166 实测（AST 委托位）",
+    "kind_by": "measured:scope_check:R166"
    },
    "consumes": [],
    "consumes_by": "landing_link.render:R158",
    "mech_role": "infra",
    "infra_by": "scripts/cognition_gate.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "born_from": "R494",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; extend(a['errors']) 非空即红",
+   "neg_example_by": "neg-forms:check_growth_operators",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:14",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "delegated",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "delegated_by": "scope_check:R166 实测（AST 委托位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   },
   "check_round_alignment": {
    "alias": "check_round_alignment",
@@ -6927,15 +7031,41 @@
    "value": "tuple3",
    "derived_by": "R448:CT R56 归类补登",
    "universe": {
-    "kind": "declared",
+    "kind": "delegated",
     "role": "required",
-    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "delegated_by": "scope_check:R166 实测（AST 委托位）",
+    "kind_by": "measured:scope_check:R166"
    },
    "consumes": [],
    "consumes_by": "landing_link.render:R158",
    "mech_role": "infra",
    "infra_by": "scripts/cognition_gate.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "born_from": "R445",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; extend(e) 非空即红",
+   "neg_example_by": "neg-forms:check_round_alignment",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:14",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "delegated",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "delegated_by": "scope_check:R166 实测（AST 委托位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   },
   "check_carrier_kernel": {
    "alias": "check_carrier_kernel",
@@ -6950,9 +7080,11 @@
    "value": "tuple3",
    "derived_by": "R448:CT R56 归类补登",
    "universe": {
-    "kind": "declared",
+    "kind": "delegated",
     "role": "required",
-    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "delegated_by": "scope_check:R166 实测（AST 委托位）",
+    "kind_by": "measured:scope_check:R166"
    },
    "consumes": [
     "D-258",
@@ -6965,7 +7097,31 @@
    "method_by": "landing_link.render:R173:unmapped(?)",
    "mech_role": "infra",
    "infra_by": "scripts/cognition_gate.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "born_from": "R447",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "neg_example": "红形态: except Exception: fail-closed——判据不可执行即红; extend(e) 非空即红",
+   "neg_example_by": "neg-forms:check_carrier_kernel",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:14",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "delegated",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "delegated_by": "scope_check:R166 实测（AST 委托位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   },
   "carrier_kernel.py#check_carrier": {
    "alias": "carrier_kernel.py#check_carrier",
@@ -6988,7 +7144,11 @@
    "consumes_by": "landing_link.render:R158",
    "mech_role": "infra",
    "infra_by": "scripts/carrier_kernel.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
+   "guard_by": "gate:absent",
+   "neg_example": "红形态: missing; ri is not None and (isinstance(ri, bool) or not isinstance(ri, int) or ri <= 0)",
+   "neg_example_by": "neg-forms:check_carrier"
   },
   "skeleton_reconciliation.py#check_frame_anchor": {
    "alias": "skeleton_reconciliation.py#check_frame_anchor",
@@ -7003,15 +7163,46 @@
    "value": "tuple3",
    "derived_by": "R448:CT R56 归类补登",
    "universe": {
-    "kind": "declared",
+    "kind": "derived",
     "role": "required",
-    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "derived_by": "scope_check:R166 实测（AST 派生位）",
+    "kind_by": "measured:scope_check:R166"
    },
    "consumes": [],
    "consumes_by": "landing_link.render:R158",
    "mech_role": "infra",
    "infra_by": "scripts/skeleton_reconciliation.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "born_from": "R449",
+   "born_from_by": "docstring:skeleton_reconciliation",
+   "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
+   "guard_by": "gate:absent",
+   "neg_example": "def selftest(): \"\"\"判别力回测：注入坏样本须被抓",
+   "neg_example_by": "selftest:selftest",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:15",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "derived",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "derived_by": "scope_check:R166 实测（AST 派生位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   },
   "skeleton_reconciliation.py#check_pattern_consume": {
    "alias": "skeleton_reconciliation.py#check_pattern_consume",
@@ -7026,15 +7217,39 @@
    "value": "tuple3",
    "derived_by": "R448:CT R56 归类补登",
    "universe": {
-    "kind": "declared",
+    "kind": "derived",
     "role": "required",
-    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "derived_by": "scope_check:R166 实测（AST 派生位）",
+    "kind_by": "measured:scope_check:R166"
    },
    "consumes": [],
    "consumes_by": "landing_link.render:R158",
    "mech_role": "infra",
    "infra_by": "scripts/skeleton_reconciliation.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "guard": "unknown:独立执行器（无 gate 调用点，由调用方决定）",
+   "guard_by": "gate:absent",
+   "neg_example": "def selftest(): \"\"\"判别力回测：注入坏样本须被抓",
+   "neg_example_by": "selftest:selftest",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:15",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "derived",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "derived_by": "scope_check:R166 实测（AST 派生位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   },
   "disposition_chain.py#check_dispositions": {
    "alias": "disposition_chain.py#check_dispositions",
@@ -7049,15 +7264,35 @@
    "value": "bare",
    "derived_by": "R474:CT-D项orphan存量补登（判据一直存在并被 spiral_run.disposition_chain_scan 消费，从未登记进索引；非新判据）",
    "universe": {
-    "kind": "declared",
+    "kind": "derived",
     "role": "required",
-    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "derived_by": "scope_check:R166 实测（AST 派生位）",
+    "kind_by": "measured:scope_check:R166"
    },
    "guard": "报数（spiral_run.disposition_chain_scan 消费 false_closures；fail-safe 不阻断螺旋；__main__ 同报）——非 gate EXIT=1",
    "guard_by": "spiral_run.disposition_chain_scan:R466",
    "mech_role": "infra",
    "infra_by": "scripts/disposition_chain.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:15",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "derived",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "derived_by": "scope_check:R166 实测（AST 派生位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   },
   "ledger_append.py#check_anchor_format": {
    "alias": "ledger_append.py#check_anchor_format",
@@ -7072,15 +7307,35 @@
    "value": "tuple2",
    "derived_by": "R474:CT-D项orphan存量补登（判据一直存在并被 append 写入口消费，从未登记进索引；非新判据）",
    "universe": {
-    "kind": "declared",
+    "kind": "param",
     "role": "required",
-    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "kind_by": "measured:scope_check:R166"
    },
    "guard": "写入口拒写（append 校验不过返回 False+REJECTED，fail-closed 写前即拒，不等门禁事后报）",
    "guard_by": "ledger_append.append:R474（写入口消费）",
    "mech_role": "infra",
    "infra_by": "scripts/ledger_append.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "neg_example": "红形态: BAD_ANCHOR_RE.match(ln); return (not issues), …：issues 非空即红",
+   "neg_example_by": "neg-forms:check_anchor_format",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:15",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "param",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   },
   "skeleton_reconciliation.py#check_layer_model_anchor": {
    "alias": "skeleton_reconciliation.py#check_layer_model_anchor",
@@ -7095,15 +7350,46 @@
    "value": "tuple3",
    "derived_by": "R474:CT-D项orphan存量补登（判据一直存在并被 gate check_skeleton_reconciliation 经 skeleton_reconciliation.check 聚合消费，从未登记进索引；非新判据）",
    "universe": {
-    "kind": "declared",
+    "kind": "derived",
     "role": "required",
-    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "derived_by": "scope_check:R166 实测（AST 派生位）",
+    "kind_by": "measured:scope_check:R166"
    },
    "guard": "ERROR（死锚/空心锚/孤悬锚＝声明-消费脱节）；WARN（源不可读＝不可判，非违规）",
    "guard_by": "gate:check_skeleton_reconciliation（skeleton_reconciliation.check 聚合）",
    "mech_role": "infra",
    "infra_by": "scripts/skeleton_reconciliation.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "born_from": "R451",
+   "born_from_by": "docstring:skeleton_reconciliation",
+   "neg_example": "def selftest(): \"\"\"判别力回测：注入坏样本须被抓",
+   "neg_example_by": "selftest:selftest",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体",
+   "observable": "scope 存在时审 scripts/skeleton_reconciliation.py#check_layer_model_anchor -> references/118* 对照锚 x 120* 声明面 → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R305 (scope)",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:15",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "derived",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "derived_by": "scope_check:R166 实测（AST 派生位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   },
   "skeleton_reconciliation.py#check_sop_anchor": {
    "alias": "skeleton_reconciliation.py#check_sop_anchor",
@@ -7126,7 +7412,18 @@
    "guard_by": "gate:check_skeleton_reconciliation（skeleton_reconciliation.check 聚合）",
    "mech_role": "infra",
    "infra_by": "scripts/skeleton_reconciliation.py",
-   "infra_name": "INV_SCRIPT"
+   "infra_name": "INV_SCRIPT",
+   "born_from": "R468",
+   "born_from_by": "docstring:skeleton_reconciliation",
+   "neg_example": "def selftest(): \"\"\"判别力回测：注入坏样本须被抓",
+   "neg_example_by": "selftest:selftest",
+   "method": [
+    "A2",
+    "A7"
+   ],
+   "method_by": "cell:CRITERION×REFER→族:载体",
+   "observable": "scope 存在时审 scripts/skeleton_reconciliation.py#check_sop_anchor -> references/122* SOP锚 x growth-ledger reflow_to 声明面 → 产出 rows（体检位读数为观测面）",
+   "observable_by": "derived:R305 (scope)"
   },
   "check_loop_disposition": {
    "cell": [
@@ -7151,12 +7448,16 @@
     "round": "R475",
     "at": "R475"
    },
-   "consumes": [],
-   "consumes_by": "loop_closure.evaluate:R475",
+   "consumes": [
+    ".loop-untested-disposition.json"
+   ],
+   "consumes_by": "body:常量",
    "mech_role": "member",
    "mech_role_by": "mechanism-map:members",
    "neg_example": "红形态: unhandled 非空（负例抽掉 N-223 一条处置→判红点名该条）",
-   "neg_example_by": "neg-forms:check_loop_disposition"
+   "neg_example_by": "neg-forms:check_loop_disposition",
+   "born_from": "R475",
+   "born_from_by": "docstring:cognition_gate"
   },
   "check_governance_trigger": {
    "alias": "check_governance_trigger",
@@ -7191,6 +7492,51 @@
     "round": "R497"
    },
    "mech_role": "member"
+  },
+  "check_cognition_surface": {
+   "alias": "check_cognition_surface",
+   "desc": "R498 认知面回流：插件治理工作×practice-log 回流滞后——H-0784 机制化，误写（插件认知写进智能体记忆）经工作区侧必然后果（回流滞后）报红，防边界律只有纪律无负反馈",
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "scripts/*.py × docs/**/*.md × 插件包用户可见面 × practice-log/*.md × scripts/cognition_surface.py",
+   "value": "tuple3",
+   "derived_by": "R498",
+   "universe": {
+    "kind": "delegated",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "delegated_by": "scope_check:R166 实测（AST 委托位）",
+    "kind_by": "measured:scope_check:R166"
+   },
+   "applies_to": [
+    "engine"
+   ],
+   "born_from": "R498",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（部分）/ WARN（部分）",
+   "guard_by": "gate:errors+warnings 双出口",
+   "universe_history": [
+    {
+     "at": "2026-12-28 19:26:14",
+     "by": "measured:scope_check:R166",
+     "from": {
+      "kind": "declared",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定"
+     },
+     "to": {
+      "kind": "delegated",
+      "role": "required",
+      "why": "全集由 scope 声明；未声明只报缺口，不自定",
+      "delegated_by": "scope_check:R166 实测（AST 委托位）",
+      "kind_by": "measured:scope_check:R166"
+     }
+    }
+   ]
   }
  },
  "policies": {

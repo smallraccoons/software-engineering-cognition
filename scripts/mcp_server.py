@@ -279,6 +279,14 @@ def _bound_response(res, limit=MAX_RESPONSE_BYTES):
     逐工具改默认值只管当前三个；这里对每次 tools/call 的结果统一称重，超限时
     只裁列表型载荷（entries/criteria/latest/pending...），保留统计字段并写
     budget_truncated/hint。模型因此不会在不知情时被截断，也不会为全量回灌付费。
+
+    R494 非实例修复（回包预算对非列表形状的盲区）：S17 设计假设大结果多为列表形，
+    实测 executive_brief 投影 24125 B 的主体是 judgments dict（13108 B）与 text
+    字符串（6613 B）——一级列表截尾救不了，守卫只能硬拒（-32000），违反「任何新
+    工具不能把上下文灌爆」的无条件承诺。故补两级降级（仍诚实声明）：
+    二级＝长字符串字段二分截最长可行前缀（带 …[truncated] 标记）；
+    三级＝仍超则按大小弃最大可选顶层键（保留骨架＋dropped_keys 声明）。
+    骨架本身超预算才硬拒（fail-closed 不放宽）。判别力见 selftest S22。
     """
     def size(o):
         return len(json.dumps(o, ensure_ascii=False).encode("utf-8"))
@@ -287,7 +295,8 @@ def _bound_response(res, limit=MAX_RESPONSE_BYTES):
     out = dict(res)
     # 先写入声明再称重/二分：否则声明本身会把结果顶出预算（S17 首跑实测 16078>16000）。
     out["budget_truncated"] = True
-    out["hint"] = "回包超过回包预算 %d B：列表已截尾并保留统计字段；用过滤/分页/更小 limit 取全" % limit
+    out["hint"] = ("回包超过回包预算 %d B：已按列表截尾→字符串截断→弃可选键三级降级并保留统计；"
+                   "用过滤/分页/更小 limit 取全" % limit)
     keys = [k for k, v in out.items() if isinstance(v, list) and v]
     for k in sorted(keys, key=lambda x: -len(out[x])):
         arr = out[k]
@@ -305,6 +314,37 @@ def _bound_response(res, limit=MAX_RESPONSE_BYTES):
         out["budget_truncated"] = True
         if "returned" in out and isinstance(out["returned"], int):
             out["returned"] = lo
+    # R494 二级：长字符串主体（非列表形状的一级截尾救不了）——二分截最长可行前缀。
+    if size(out) > limit:
+        for k in sorted((k for k, v in out.items()
+                         if isinstance(v, str) and len(v) > 32),
+                        key=lambda x: -len(out[x])):
+            s = out[k]
+            lo, hi = 0, len(s)
+            while lo < hi:
+                mid = (lo + hi + 1) // 2
+                trial = dict(out)
+                trial[k] = s[:mid] + "…[truncated]"
+                if size(trial) <= limit:
+                    lo = mid
+                else:
+                    hi = mid - 1
+            if lo > 0:
+                out[k] = s[:lo] + "…[truncated]"
+    # R494 三级：仍超预算→按大小弃最大可选顶层键（骨架＋dropped_keys 声明保留）。
+    _KEEP = ("budget_truncated", "hint", "available", "error", "tool", "next",
+             "returned", "total", "matched")
+    dropped = []
+    while size(out) > limit:
+        cand = [k for k in out if k not in _KEEP and k != "dropped_keys"]
+        if not cand:
+            break
+        kmax = max(cand, key=lambda k: size({k: out[k]}))
+        out.pop(kmax)
+        dropped.append(kmax)
+    if dropped:
+        out["dropped_keys"] = dropped
+        out["budget_truncated"] = True
     if size(out) > limit:
         return {"error": "响应超过回包预算（%d B），已拒绝回灌；请用过滤/分页参数收窄"
                          % limit, "budget_truncated": True}
@@ -319,10 +359,24 @@ def _gate_cached(root):
     不含派生件 freshness（陈旧/失效/过期/滞后/未复跑/stale）时才命中；因为
     source_hash 依设计不含自产派生物，派生态的前后变化只能从这些告警识别。
     收据缺失/损坏/源已前进/FAIL/含时效告警一律返回 None → 回退完整门禁（fail-closed）。
+
+    R498 收据落点对齐（安装态三层故障的非实例修复·同源性能缺陷）：verdict.write()
+    不传 root，收据恒落**引擎根**（paths.eng()；cognition_gate.py「收据是引擎的属性」
+    注释）。旧实现从状态根读 → 安装态（引擎在 node_modules、状态在项目）永找不到
+    收据 → 缓存永不命中 → 每次 gate 全量跑。修法读写同源：引擎根优先（写者落点），
+    状态根回落（单体布局两者同路径；亦兼容显式写状态根的历史收据）。
+
+    R498 双侧缓存键（R210：键须覆盖影响答案的全部输入）：收据 source_hash 只覆盖
+    引擎语料，安装态门禁裁定亦依赖状态侧输入——键窄于对象＝缓存吃掉修复（R210
+    同母规则）。新 gate 收据带 state_source_hash（verdict.write(state_root=…)），
+    此处引擎哈希与状态哈希双校；旧收据缺该字段一律不可缓存（fail-closed，
+    完整重跑一次 gate 重写收据即恢复）。
     """
     try:
         import verdict as _v
-        rec = _v.read(at=str(root))
+        rec = _v.read()
+        if not rec:
+            rec = _v.read(at=str(root))
         if not rec or rec.get("status") not in ("PASS", "FAIL"):
             return None
         try:
@@ -331,8 +385,15 @@ def _gate_cached(root):
             return None
         if rec_rc not in (0, 1):
             return None
-        cur, _per = _v.source_hash(at=str(root))
+        # 缓存键（与写者同源）：verdict.write 在引擎根算 source_hash，现行值须同口径。
+        cur, _per = _v.source_hash()
         if not cur or rec.get("source_hash") != cur:
+            return None
+        st_hash = rec.get("state_source_hash")
+        if not st_hash:
+            return None
+        cur_state, _per_s = _v.source_hash(at=str(root))
+        if st_hash != cur_state:
             return None
         # R357 实测补正：source_hash 有意排除自产派生件以防自指，但 verdict 的
         # warnings 仍可能描述派生件新鲜度（如 specimens 陈旧）。所以「哈希同源」只
@@ -398,6 +459,7 @@ def t_gate(args, default_root):
     # 不是 cwd。安装态（引擎在 node_modules、状态在项目里）必须显式传 --state。
     # R356 编排：只跑一次 --json，服务端投影为「计数+Top-N」；json=true 才回全矩阵。
     # R357 增量：认知源哈希未变且不要求 refresh/json 时复用裁定收据（实测 ~47ms vs ~76s）。
+    # R498：收据读写落点已对齐（引擎根）＋双侧哈希键（引擎＋状态），安装态缓存可命中。
     if not a.get("json") and not a.get("refresh"):
         rec = _gate_cached(root)
         if rec is not None:
@@ -986,22 +1048,43 @@ def t_executive_brief(args, default_root):
     import direction_contract as _dc
     import executive_brief as _eb
     if not _dc.load(root):
+        # R498：next 不得吞前置条件与落点陷阱（.126 报错教训）——方向契约是人工闸门
+        # （direction/授权不可由脚本代填），且 --write 必须带 --root（裸写收据落引擎根，
+        # 面板读状态根永远看不见）。
         return {"available": False, "reason": "方向契约未建立（fresh/未启用P5）",
-                "next": "由用户批准 archive/.direction.json 后运行 executive_brief.py --write"}
+                "next": "由用户批准 archive/.direction.json 后运行 executive_brief.py "
+                        "--write --root <状态根>（方向/授权不可由脚本代填；"
+                        "不带 --root 收据落引擎根，面板读状态根看不见）"}
     d = _eb.derive(root)
     if (args or {}).get("full"):
         return d
     js = d.get("judgments", {})
+    # R494 投影设计界：「一屏投影」须构造性在预算内，不靠边界守卫兜底降级。
+    # 实测投影 24125 B 超 16000 预算——主体是 cases 全量（8449 B·21 字段/案）与
+    # text[:3500]（6613 B）。投影改案卷瘦身（id/问题/状态/选项/裁定/置信＋总数）
+    # ＋文本界 1200 字；全量案卷走 full=true（工具契约不变，投影诚实变薄）。
+    cases = js.get("cases") or []
+    slim_cases = [{"id": c.get("id"),
+                   "question": str(c.get("question") or "")[:120],
+                   "status": c.get("status"),
+                   "chosen_option": c.get("chosen_option"),
+                   "review_verdict": c.get("review_verdict"),
+                   "confidence": c.get("confidence")} for c in cases[:5]]
+    summary = js.get("summary")
+    if isinstance(summary, str) and len(summary) > 1500:
+        summary = summary[:1500] + "…[truncated]"
     return {"available": True, "src_hash": d.get("src_hash"), "version": d.get("version"),
             "primary_bet": d.get("primary_bet"), "horizon": d.get("horizon"),
             "outcomes": [{"id": x.get("id"), "name": x.get("name")} for x in d.get("outcomes") or []],
             "current_constraint": (d.get("assessment") or {}).get("current_constraint"),
-            "judgments": {"summary": js.get("summary"), "cases": js.get("cases")},
+            "judgments": {"summary": summary, "cases": slim_cases,
+                          "cases_total": len(cases),
+                          "pending_calibration_predictions": js.get("pending_calibration_predictions")},
             "attention": {"planned": {k: d.get("attention", {}).get(k) for k in ("n_gaps", "by_mode", "by_bucket", "wip")},
                           "actual": d.get("attention", {}).get("actual")},
             "calibration": d.get("calibration"), "maintenance_signals": d.get("maintenance_signals"),
-            "text": _eb.render_text(d)[:3500],
-            "note": "只读投影；判断/价值仍由有权者决定，brief不代替证据或门禁"}
+            "text": _eb.render_text(d)[:1200],
+            "note": "只读投影；判断/价值仍由有权者决定，brief不代替证据或门禁；案卷全量走 full=true"}
 
 
 def t_route_task(args, default_root):
@@ -1193,6 +1276,9 @@ def _selftest_body():
     S10 gate 的 root 必须传到 --state，json 模式必须传 --json（否则 root 契约失效）
     S11–S13 gate 默认投影（计数+Top-N 告警）、match 过滤、limit=0（R356 编排/token）
     S14–S15 criteria_list/disposition_list 默认分页、query 过滤、统计不因分页丢失
+    S16 收据命中不启动子进程；S17 回包预算；S18 infra 检索面；S19 简报读态；
+    S20 判域模板；S21 不污染使用日志；S22 非列表形状预算降级
+    S23 R498 收据读写同源＋双侧缓存键决策表（旧收据 fail-closed 不可缓存）
     """
     ok = True
     root = Path.cwd()
@@ -1350,6 +1436,58 @@ def _selftest_body():
     # S21 R378：自测前后使用日志字节不变（selftest 不得污染真实采用证据）。
     _log_after = _logf.stat().st_size if _logf.exists() else None
     c21 = (_log_before == _log_after)
+    # S22 R494 回包预算非列表形状降级：长字符串主体/长 dict 主体须降级进预算
+    # （budget_truncated 声明、无硬拒）；小响应原样；骨架超预算（limit=10）仍硬拒
+    # （fail-closed 不放宽）。负例：若守卫只有一级列表截尾，_b_str/_b_dict 将走
+    # error 分支——本断言真开火。
+    _b_str = _bound_response({"total": 1, "text": "字" * 20000, "entries": []})
+    _b_dict = _bound_response({"total": 2, "judgments": {"a": "字" * 12000}, "text": "x" * 200})
+    _b_small = _bound_response({"ok": True})
+    _b_tiny = _bound_response({"ok": True, "entries": [1, 2]}, limit=10)
+    c22 = (_b_str.get("budget_truncated") is True
+           and "error" not in _b_str
+           and len(json.dumps(_b_str, ensure_ascii=False).encode("utf-8")) <= MAX_RESPONSE_BYTES
+           and _b_dict.get("budget_truncated") is True
+           and "error" not in _b_dict
+           and len(json.dumps(_b_dict, ensure_ascii=False).encode("utf-8")) <= MAX_RESPONSE_BYTES
+           and _b_small == {"ok": True}
+           and _b_tiny.get("error") is not None)
+    # S23 R498 收据落点对齐＋双侧缓存键决策表（猴子补丁 verdict 读/哈希，纯内存不落盘）。
+    # 七态：①双源同源健康→命中 ②旧收据缺状态侧键→不中 ③状态侧前进→不中
+    # ④FAIL 收据→不中 ⑤freshness 告警→不中 ⑥无收据→不中 ⑦状态根回落收据（单体语义）→命中。
+    import verdict as _v23
+    _o23_read, _o23_sh = _v23.read, _v23.source_hash
+
+    def _mk23(**over):
+        r = {"source_hash": "E" * 64, "state_source_hash": "S" * 64, "status": "PASS",
+             "exit_code": 0, "at": "2026-12-28 18:00:00", "n_err": 0, "n_warn": 1,
+             "errs": [], "warns": [{"k": "W1", "m": "稳定项"}]}
+        r.update(over)
+        return r
+
+    try:
+        _v23.read = lambda at=None: (_mk23() if at is None else None)
+        _v23.source_hash = lambda at=None: ("E" * 64, {}) if at is None else ("S" * 64, {})
+        s23a = _gate_cached(str(root)) is not None
+        _v23.read = lambda at=None: (_mk23(state_source_hash=None) if at is None else None)
+        s23b = _gate_cached(str(root)) is None
+        _v23.read = lambda at=None: (_mk23() if at is None else None)
+        _v23.source_hash = lambda at=None: ("E" * 64, {}) if at is None else ("X" * 64, {})
+        s23c = _gate_cached(str(root)) is None
+        _v23.read = lambda at=None: (_mk23(status="FAIL", exit_code=1, n_err=2,
+                                           errs=[{"m": "x"}]) if at is None else None)
+        s23d = _gate_cached(str(root)) is None
+        _v23.read = lambda at=None: (_mk23(warns=[{"k": "W", "m": "specimens 陈旧，未复跑"}])
+                                     if at is None else None)
+        s23e = _gate_cached(str(root)) is None
+        _v23.read = lambda at=None: None
+        s23f = _gate_cached(str(root)) is None
+        _v23.read = lambda at=None: (None if at is None else _mk23())
+        _v23.source_hash = lambda at=None: ("E" * 64, {}) if at is None else ("S" * 64, {})
+        s23g = _gate_cached(str(root)) is not None
+        c23 = bool(s23a and s23b and s23c and s23d and s23e and s23f and s23g)
+    finally:
+        _v23.read, _v23.source_hash = _o23_read, _o23_sh
     for tag, v, why in (("S1", c1, "initialize 回协议版本"),
                         ("S2", c2, "tools/list 与实现同源"),
                         ("S3", c3, "未知工具 fail-closed"),
@@ -1370,11 +1508,13 @@ def _selftest_body():
                         ("S18", c18, "infra 第二检索面：mech_role=infra 可按治理产物检索"),
                         ("S19", c19, "P5总情简报只读可调用且fresh态不崩"),
                         ("S20", c20, "判域建议模板可调用、默认审慎/理由在场且不宣称自动抽取"),
-                        ("S21", c21, "自测不写 mcp-calls 使用日志（不污染采用证据）")):
+                        ("S21", c21, "自测不写 mcp-calls 使用日志（不污染采用证据）"),
+                         ("S22", c22, "回包预算对非列表形状三级降级（字符串截断/弃键），骨架超预算仍硬拒"),
+                         ("S23", c23, "R498 收据读写同源＋双侧缓存键（旧收据 fail-closed 不可缓存）")):
         print("  %s %s %s" % ("PASS" if v else "FAIL", tag, why))
         ok = ok and bool(v)
     checks = (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
-              c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21)
+              c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23)
     passed = sum(1 for v in checks if v)
     n_checks = len(checks)
     print("自证：%s" % ("PASS（%d/%d）" % (passed, n_checks) if ok

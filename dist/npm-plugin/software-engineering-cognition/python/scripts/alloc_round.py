@@ -48,12 +48,20 @@ KIND_PATTERNS = {
     # 于是取号器看不见 R214–R223，把已占用的 R215 当下一个号发出去（撞号）。
     # 缺陷量是「标题层级形态」而非某个具体轮号，故在正则这一产生层一次收口。
     "round": (r"^#{2,3}\s*R(\d+)\b", "references/growth-ledger.md", 0),
-    "N": (r"\bN-(\d+)\b", "references/growth-ledger.md", 0),
-    "M": (r"\bM-(\d+)\b", "references/growth-ledger.md", 0),
-    "D": (r"\bD-(\d+)\b", "references/growth-ledger.md", 0),
-    "C": (r"\bC-(\d+)\b", "references/growth-ledger.md", 0),
-    "R": (r"\bR-(\d+)\b", "references/growth-ledger.md", 0),
-    "JR": (r"\bJR-(\d+)\b", "references/joint-reviews.md", 3),
+    # R493 非实例修复：取号只数条目头身份（行首加粗 X-nnn 形态，与
+    # parse_growth_entries/ENTRY_RE 精确同形——实测 1295 条零漏零误），不数
+    # 散文引用。旧 pattern（词边界全文匹配）把正文里的边界测试示例（如
+    # 「N-99999 仍 False」「N-377 不误配 N-3770」）当已占号，max 被推高，
+    # 致跳号（实测 N-100000 事故）。events/claims 仍照计（在途号不回退），无新撞号风险。
+    "N": (r"(?m)^[ \t]*(?:[-*][ \t]*)?[*][*]N-([0-9]+)", "references/growth-ledger.md", 0),
+    "M": (r"(?m)^[ \t]*(?:[-*][ \t]*)?[*][*]M-([0-9]+)", "references/growth-ledger.md", 0),
+    "D": (r"(?m)^[ \t]*(?:[-*][ \t]*)?[*][*]D-([0-9]+)", "references/growth-ledger.md", 0),
+    "C": (r"(?m)^[ \t]*(?:[-*][ \t]*)?[*][*]C-([0-9]+)", "references/growth-ledger.md", 0),
+    "R": (r"(?m)^[ \t]*(?:[-*][ \t]*)?[*][*]R-([0-9]+)", "references/growth-ledger.md", 0),
+    # R493 JR 同族修复（完成 R-413 留尾）：JR 条目为标题形态（## JR-nnn），
+    # 旧全文词边界匹配把散文 JR 引用当已占号；改标题式只数 ## JR-nnn 身份。
+    # 实测标题 max=259 与全文 max 一致（next 不变）；加粗旧条目 156/157 低于 max 永不重发。
+    "JR": (r"(?m)^#{1,6}[ \t]*JR-([0-9]+)", "references/joint-reviews.md", 3),
 }
 
 
@@ -203,6 +211,12 @@ def receipt_gap(root, kind, num, root_cause, fix_reference, evidence,
     事实源），也不藏进侧册豁免（R306 用户审视：侧册豁免无结构无代价＝需求
     黑洞；缺口完全可知，属「可判但不可消除」而非「不可知」，不配豁免旗号）。
 
+    R494 扩至轮次标题：round/JR 标题级「未取号写入」（collision_scan 标题体检）
+    与条目号前沿同型同处置——台账已消耗该轮号而注册表无 alloc 事件时，唯一
+    处置＝本收据（三要素强制照旧）。收据不伪造取号历史、不推进取号前沿
+    （fresh_ids 只计 alloc 事件），消费端 collision_scan.split_unregistered
+    每轮报数不静默。
+
     代价结构相对豁免反转（豁免的代价必须高于第一性解决的代价）：
     - 收据是注册表一等公民：root_cause/fix_reference/evidence 三要素强制，缺一 raise；
     - 已 alloc 的号拒绝开收据：已注册号无需收据（防滥用）；
@@ -239,6 +253,87 @@ def receipt_gap(root, kind, num, root_cause, fix_reference, evidence,
     return True
 
 
+def selftest():
+    """R493 取号 header-only 回归自证：散文引用不抬号、条目头（含列表/缩进/tab）
+    计入、events/claims 仍计入（在途号不回退）。旧 bug：全文词边界匹配把散文里的
+    边界示例（N-99999/N-3770）当已占号，max 被推高，致跳号（N-100000 事故）。"""
+    import tempfile
+    rows = []
+
+    def rep(cond, msg):
+        rows.append((msg, bool(cond)))
+
+    NL = chr(10)
+    TAB = chr(9)
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        gov = root / "archive" / "governance"
+        gov.mkdir(parents=True)
+        ledger = NL.join([
+            "## 轮次",
+            "**N-1（R1·a）** body",
+            "**N-2（R1·b）** body",
+            "- **N-3（R1·c）** list form",
+            "  **N-4（R1·d）** indented",
+            "- " + TAB + "**N-5（R1·e）** tab after bullet",
+            "**N-6（R1·f）** prose mentions N-99999 still False and N-3770 not matched",
+        ]) + NL
+        (gov / "growth-ledger.md").write_text(ledger, encoding="utf-8")
+        ids, _ = fresh_ids(root, "N", ttl=7200)
+        rep(ids == {1, 2, 3, 4, 5, 6}, "条目头全计入（含列表/缩进/tab 形态）")
+        rep(99999 not in ids and 3770 not in ids,
+            "散文边界示例 N-99999/N-3770 不计为已占号（旧 bug 会 max=99999）")
+        rep(max(ids) + 1 == 7, "下一号=7（散文不抬号·不跳号）")
+        append_event(root, {"event": "alloc", "kind": "N", "num": 9})
+        ids2, _ = fresh_ids(root, "N", ttl=7200)
+        rep(9 in ids2 and max(ids2) + 1 == 10, "alloc 事件仍计入（在途号不回退）")
+        cd = claims_dir(root)
+        (cd / "N-11.claim.json").write_text(
+            json.dumps({"kind": "N", "num": 11, "ts": time.time()}), encoding="utf-8")
+        ids3, _ = fresh_ids(root, "N", ttl=7200)
+        rep(11 in ids3, "claim 文件仍计入")
+        # JR 同族（R-414）：标题形态计入，散文 JR 引用不计
+        jr = gov / "joint-reviews.md"
+        jr.write_text(NL.join([
+            "## 联合审查",
+            "## JR-001（已归档）",
+            "## JR-002（活跃）",
+            "正文提到 JR-300 不存在、JR-157 是旧加粗形态",
+        ]) + NL, encoding="utf-8")
+        jids, jw = fresh_ids(root, "JR", ttl=7200)
+        rep(jids == {1, 2} and jw == 3, "JR 标题形态计入（## JR-nnn·width=3）")
+        rep(300 not in jids and 157 not in jids, "JR 散文引用不计为已占号（旧 bug 会 max=300）")
+        rep(max(jids) + 1 == 3, "JR 下一号=3（散文不抬号）")
+        # R494 轮次标题收据通道（与 R306 条目同型）：receipt_gap 不分 kind，
+        # 三要素强制/已取号拒/一号一收据/收据不推进前沿对 round 同样生效。
+        append_event(root, {"event": "alloc", "kind": "round", "num": 493})
+        try:
+            receipt_gap(root, "round", 493, "rc", "fx", "ev")
+            rep(False, "已取号轮次号开收据须拒（防收据洗号通道）")
+        except ValueError:
+            rep(True, "已取号轮次号开收据须拒（防收据洗号通道）")
+        try:
+            receipt_gap(root, "round", 496, "", "fx", "ev")
+            rep(False, "三要素不齐须拒（round 同受强制）")
+        except ValueError:
+            rep(True, "三要素不齐须拒（round 同受强制）")
+        receipt_gap(root, "round", 492, "R492 审计标题未先取号即写入",
+                    "collision_scan.split_unregistered 消费 gap_receipt（R494）",
+                    "audit-log.md 标题行＋commit f60a288 证明轮次真实发生")
+        rep(any(e.get("event") == "gap_receipt" and e.get("kind") == "round"
+                and e.get("num") == 492 for e in read_events(root)),
+            "未取号轮次号收据落注册表（R492 同型处置通道）")
+        try:
+            receipt_gap(root, "round", 492, "rc", "fx", "ev")
+            rep(False, "同轮次号重复收据须拒（一号一收据）")
+        except ValueError:
+            rep(True, "同轮次号重复收据须拒（一号一收据）")
+        ids4, _w4 = fresh_ids(root, "round", ttl=7200)
+        rep(492 not in ids4, "收据不推进取号前沿（fresh_ids 只计 alloc 事件）")
+    ok = all(v for _, v in rows)
+    return ok, rows
+
+
 def main():
     ap = argparse.ArgumentParser(description="多会话并发轮次/编号原子分配")
     ap.add_argument("--kind", choices=sorted(KIND_PATTERNS), default="round")
@@ -247,17 +342,26 @@ def main():
     ap.add_argument("--session", default="", help="会话标识（写进声明，便于溯源）")
     ap.add_argument("--domain", default=os.environ.get("WB_COGNITION_DOMAIN", DEFAULT_DOMAIN),
                     help="域列（复合索引第 1 列；号码仍全域单调，不按域重启）")
+    ap.add_argument("--selftest", action="store_true",
+                    help="R493 取号 header-only 回归自证（散文不抬号/条目头计入/事件声明仍计）")
     ap.add_argument("--release", type=int, help="释放指定编号的声明")
     ap.add_argument("--list", action="store_true", help="列出存活声明")
     ap.add_argument("--index", action="store_true", help="输出 append-only 取号注册表（领域+号码复合索引）")
     ap.add_argument("--receipt-gap", type=int, metavar="NUM",
-                    help="对指定编号开缺口消耗收据（R306：条目号前沿缺口的唯一处置通道；三要素强制）")
+                    help="对指定编号开缺口消耗收据（R306：条目号前沿缺口的唯一处置通道；"
+                         "R494 扩至轮次标题未取号写入；三要素强制）")
     ap.add_argument("--root-cause", default="", help="收据三要素①：根因（为什么会发生）")
     ap.add_argument("--fix-reference", default="", help="收据三要素②：修复引用（哪个机制变更防再犯）")
     ap.add_argument("--evidence", default="", help="收据三要素③：证据（可核查的实测/核查记录）")
     args = ap.parse_args()
     root = Path(args.root).resolve()
     width = KIND_PATTERNS[args.kind][2]
+    if args.selftest:
+        ok, rows = selftest()
+        for m, c in rows:
+            print(("PASS" if c else "FAIL"), m)
+        print("selftest %s" % ("PASS" if ok else "FAIL"))
+        return 0 if ok else 1
     if args.index:
         rows = [e for e in read_events(root) if not args.kind or e.get("kind") == args.kind]
         print(json.dumps(rows, ensure_ascii=False, indent=1))

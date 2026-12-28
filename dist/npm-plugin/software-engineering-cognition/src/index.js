@@ -5,11 +5,22 @@
 //   1. 工具名禁前缀：serverName 只作内部标识，注册名逐字用 MCP 返回的 name。
 //   2. optional peer 惰性导入（灵枢 #222）：静态 import 会让干净安装整包不可加载。
 //   3. fail-closed：bridge 未就绪时显错，不注册空工具冒充成功。
+//   4. R498（非实例修复·分发态开箱即用）：解释器解析链＋端点与 bridge 解耦——
+//      bridge 失败时端点仍注册，返回诚实诊断（根因＋候选尝试链＋修复建议），
+//      面板不再得到不透明 HTTP 404（Windows 商店占位符现场教训）。
+//      第三层（收据落点）：gate/brief 收据恒写引擎根（verdict.write 不传 root），
+//      安装态状态根永空——端点三级回落解析（状态根→运行引擎根→init 标记引擎根），
+//      数据诚实标注收据来源；「状态根未定」文案升级为可行动指引（config/bootstrap）。
+//      第四层（R499 首装自愈）：收据是运行时产物、更新即丢——boot 与工作台请求触点在
+//      收据缺而 root/解释器可用时单飞后台跑门禁产生首张收据；读侧只读锁标注「自举运行中」，
+//      读写分离纪律不变（详见 attemptSelfHeal 注）。
 import { fileURLToPath } from 'node:url';
 import { dirname, join, isAbsolute, resolve } from 'node:path';
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, openSync, closeSync, statSync, unlinkSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 import { McpBridge } from './bridge.js';
+import { resolvePythonInterpreter, formatInterpreterFixHint } from './python-resolve.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PACKAGE_ROOT = join(HERE, '..');
 // R491 工作台韧性（修「重启后很多东西没获取到」）：
@@ -52,8 +63,9 @@ function writeWorkbenchCache(root, payload) {
     catch { /* fail-safe */ }
 }
 const DEFAULT_SCRIPT = join(PACKAGE_ROOT, 'python', 'scripts', 'mcp_server.py');
-// 与灵枢同纪律：POSIX 上默认解释器是 python3（PEP 394 的 python 常不存在）。
-const DEFAULT_PYTHON = process.platform === 'win32' ? 'python' : 'python3';
+// R498：解释器解析移交 python-resolve.ts（解析链＋健康探测）。
+// DEFAULT_PYTHON 退役——不再假设「OS 默认 python 即真解释器」
+// （Windows 商店占位符教训：新装机器 bridge 必败、工作台裸 404）。
 export const name = '@coco_water/dsh-plugin';
 export const inject = ['tools'];
 // cordis 4.1.0 resolveConfig() 对「导出了 Config 的插件」强制读
@@ -79,11 +91,12 @@ try {
 }
 catch { /* 干净安装可能没有 optional peer（r217-isolated 实测） */ }
 const FALLBACK_DEFAULTS = {
-    python: DEFAULT_PYTHON, script: '', moduleArgs: [], root: '', tools: 'all', enabled: true,
+    python: '', script: '', moduleArgs: [], root: '', tools: 'all', enabled: true,
 };
 const ConfigSchema = Schema
     ? Schema.object({
-        python: Schema.string().default(DEFAULT_PYTHON),
+        // 空＝自动解析（R498）：解析链 config.python > DSH 自带运行时 > 平台默认。
+        python: Schema.string().default(''),
         // 入口脚本（相对包根或绝对路径）；空＝包内默认 python/scripts/mcp_server.py。
         script: Schema.string().default(''),
         moduleArgs: Schema.array(Schema.string()).default([]),
@@ -238,14 +251,159 @@ function transformLessons(parsed) {
         truncated: parsed.budget_truncated === true,
     };
 }
-// —— 第一性修复：gate/brief 快照读取器（工作台「内容5秒才出」根因修复）。
-// 仪表盘＝读视图，必须读预计算收据，而非每次渲染触发批量重计算。gate 收据由门禁机制
-// 写入（archive/.gate-verdict.json），brief 收据由 executive_brief.py --write 批量生成
-// （archive/.executive-brief.json）；端点只读取＋忠实投影成客户端期望形状＋诚实标注
-// 裁定/生成时刻。收据缺失如实报（不假绿、不挂死）。批量计算与读路径彻底解耦。
-function readGateSnapshot(root) {
+export function resolveReceiptPath(root, relFile, pkgEngineRoot) {
+    const stateP = join(root, 'archive', relFile);
+    if (existsSync(stateP))
+        return { path: stateP, from: 'state' };
+    const engP = join(pkgEngineRoot || join(PACKAGE_ROOT, 'python'), 'archive', relFile);
+    if (existsSync(engP))
+        return { path: engP, from: 'engine' };
     try {
-        const rec = JSON.parse(readFileSync(join(root, 'archive', '.gate-verdict.json'), 'utf-8'));
+        const mark = JSON.parse(readFileSync(join(root, '.cognition-init.json'), 'utf-8'));
+        const er = mark && typeof mark.engine_root === 'string' ? mark.engine_root.trim() : '';
+        if (er) {
+            const p = join(er, 'archive', relFile);
+            if (existsSync(p))
+                return { path: p, from: 'init-engine' };
+        }
+    }
+    catch { /* init 标记缺失/损坏：fail-closed，无收据就是无收据 */ }
+    return null;
+}
+const RECEIPT_ABSENT_HINT = '状态根/运行引擎/init 标记引擎三处均无 archive/';
+// R499 首装自愈（非实例修复）：收据是运行时产物、恒落引擎根（verdict.write 不传 root），
+// 而插件更新整体替换 node_modules → 首装/更新后收据必 MISSING（.126 现场实证：三级解析
+// 全空，工作台只报「收据缺失」，用户须带外手动跑门禁才见数据）。
+// 工作台是纯读视图、按纪律不触发计算（见 readGateSnapshot 头注「批量计算与读路径彻底解耦」）
+// → 首张收据只能由生命周期层产生：boot 与工作台首次解析出 root 时，若收据缺而状态根＋
+// 解释器可用，后台跑一次门禁（单飞：引擎根锁文件 O_EXCL；>30min 陈旧锁自动接管——门禁
+// 挂死/进程被杀不得永久死锁）。读侧只读锁并诚实标注「自举运行中」，仍不触发任何计算——
+// 读写分离纪律不变。
+// 落点辨析（修正「收据移状态根」候选方向）：收据 source_hash 描述引擎源态，且全部读取方
+// （journey_review DEFAULT_ROOT=HERE.parent／recurrence_sop／port_audit／_gate_cached）
+// 都从引擎根解析；移落点会断所有读取方，且引擎更新后状态根的旧收据会被误读为现行——
+// 落点不动，缺的是生命周期层的产生者。
+const SELFHEAL_LOCK_REL = join('archive', '.gate-selfheal.lock');
+const SELFHEAL_LOG_REL = join('archive', '.gate-selfheal.log');
+const SELFHEAL_LOCK_STALE_MS = 30 * 60 * 1000;
+// 纯决策函数（C13 自证决策表）：收据在→不动；root/解释器缺→诚实跳过（不造）；
+// 锁在且新鲜→另有实例在跑，跳过；锁在但陈旧→接管重试。
+export function selfHealDecision(o) {
+    if (o.receiptExists)
+        return 'skip-receipt';
+    if (!o.rootResolved)
+        return 'skip-no-root';
+    if (!o.interpreterResolved)
+        return 'skip-no-interpreter';
+    if (!o.lockExists)
+        return 'run';
+    if (o.lockAgeMs !== null && o.lockAgeMs < SELFHEAL_LOCK_STALE_MS)
+        return 'skip-lock-fresh';
+    return 'retry-stale-lock';
+}
+// 自愈入口（export 供 C14 端到端自证）：收据缺＋root/解释器可用 → 单飞锁 → 后台 spawn 门禁。
+// 返回决策与是否行动；任何失败路径（锁竞争/spawn 失败）如实报告、绝不抛
+// （不得影响宿主主流程——boot 与工作台请求都包着它）。
+export function attemptSelfHeal(o) {
+    const engRoot = o.pkgEngineRoot || join(PACKAGE_ROOT, 'python');
+    const receipt = o.root ? resolveReceiptPath(o.root, '.gate-verdict.json', engRoot) : null;
+    const lockPath = join(engRoot, SELFHEAL_LOCK_REL);
+    let lockExists = false;
+    let age = null;
+    try {
+        lockExists = existsSync(lockPath);
+        if (lockExists)
+            age = Date.now() - statSync(lockPath).mtimeMs;
+    }
+    catch { /* fail-closed：按无锁处理，决策走 run 后由 O_EXCL 兜住 */ }
+    const interp = o.resolution?.resolved ?? null;
+    const action = selfHealDecision({
+        receiptExists: !!receipt, rootResolved: !!o.root,
+        interpreterResolved: !!interp, lockExists, lockAgeMs: age,
+    });
+    if (action !== 'run' && action !== 'retry-stale-lock') {
+        return { acted: false, action, note: action };
+    }
+    // 单飞：O_EXCL 建锁；retry-stale-lock 先接管陈旧锁。锁竞争＝另有实例在跑，跳过。
+    try {
+        if (action === 'retry-stale-lock') {
+            try {
+                unlinkSync(lockPath);
+            }
+            catch { /* 并发已接管删除 */ }
+        }
+        const fd = openSync(lockPath, 'wx');
+        try {
+            writeFileSync(fd, JSON.stringify({ pid: process.pid, at: new Date().toISOString() }));
+        }
+        finally {
+            closeSync(fd);
+        }
+    }
+    catch (e) {
+        const code = e?.code;
+        if (code === 'EEXIST')
+            return { acted: false, action: 'skip-lock-fresh', note: '并发自愈已在进行' };
+        return { acted: false, action, note: '锁创建失败：' + String(code || e) };
+    }
+    const gateScript = join(engRoot, 'scripts', 'cognition_gate.py');
+    const logPath = join(engRoot, SELFHEAL_LOG_REL);
+    try {
+        // 直接 fd 重定向（不经管道）：子进程 detached（宿主重启后仍存活跑完），stdout/stderr
+        // 直落日志文件，不依赖宿主进程活着中转（管道中转在宿主退出时会断）。
+        const logFd = openSync(logPath, 'w');
+        const child = spawn(interp.command, [...(interp.prefixArgs || []), '-X', 'utf8', gateScript, '--state', String(o.root)], { cwd: String(o.root), stdio: ['ignore', logFd, logFd], detached: true, windowsHide: true });
+        const cleanup = () => {
+            try {
+                closeSync(logFd);
+            }
+            catch { /* 已关 */ }
+            try {
+                unlinkSync(lockPath);
+            }
+            catch { /* 锁已无 */ }
+        };
+        child.on('exit', (code) => {
+            cleanup();
+            o.logger?.info?.(`sec-cognition: 自举门禁完成（exit=${code}）；收据已写引擎根 archive/.gate-verdict.json，工作台刷即渲染`);
+        });
+        child.on('error', (err) => {
+            cleanup();
+            o.logger?.warn?.(`sec-cognition: 自举门禁启动失败（收据仍缺，可用 gate 工具重跑）：${String(err).slice(0, 200)}`);
+        });
+        child.unref();
+        o.logger?.info?.(`sec-cognition: 首装自愈——收据缺失，后台运行门禁（state=${o.root}；日志=${logPath}）`);
+        return { acted: true, action, note: 'started' };
+    }
+    catch (e) {
+        try {
+            unlinkSync(lockPath);
+        }
+        catch { /* 清理 */ }
+        return { acted: false, action, note: 'spawn 失败：' + String(e).slice(0, 120) };
+    }
+}
+function readGateSnapshot(root, pkgEngineRoot) {
+    try {
+        const src = resolveReceiptPath(root, '.gate-verdict.json', pkgEngineRoot);
+        if (!src) {
+            // R499：自举锁在→收据正由后台生成（首装/更新后自动产生），诚实过渡态而非
+            // 「请先运行门禁」——读侧只读锁标注，不触发计算（读写分离不变）。
+            const engRoot = pkgEngineRoot || join(PACKAGE_ROOT, 'python');
+            let healing = false;
+            try {
+                healing = existsSync(join(engRoot, SELFHEAL_LOCK_REL));
+            }
+            catch { /* fail-closed：按未在跑 */ }
+            return {
+                text: '',
+                data: null,
+                error: healing
+                    ? '门禁自举运行中（首装/更新后后台自动生成收据，通常 1-2 分钟）：稍后刷新工作台即见裁定；久无反应查引擎 archive/.gate-selfheal.log 后用 gate 工具重跑'
+                    : `门禁收据缺失或不可读（${RECEIPT_ABSENT_HINT}.gate-verdict.json）；请先运行门禁（gate 工具）再开工作台`,
+            };
+        }
+        const rec = JSON.parse(readFileSync(src.path, 'utf-8'));
         const itemText = (x) => {
             if (x && typeof x === 'object') {
                 const o = x;
@@ -266,17 +424,36 @@ function readGateSnapshot(root) {
             truncated: errs.length > lim || warns.length > lim,
             verdict_at: rec.at,
             cached: true,
-            hint: '快照读数：最近一次门禁收据（archive/.gate-verdict.json）；强制重跑用 gate 工具 refresh=true',
+            receipt_from: src.from,
+            receipt_path: src.path,
+            hint: `快照读数：最近一次门禁收据（来源：${src.from}）；强制重跑用 gate 工具 refresh=true`,
         };
         return { text: JSON.stringify(data).slice(0, 6000), data };
     }
     catch {
-        return { text: '', data: null, error: '门禁收据缺失或不可读（archive/.gate-verdict.json）；请先运行门禁再开工作台' };
+        return { text: '', data: null, error: '门禁收据不可读（解析失败）；请检查 archive/.gate-verdict.json 完整性或重跑门禁' };
     }
 }
+// R498 brief 归属纪律（与 gate 相反，不可照搬回落）：brief 收据从状态根语料派生
+// （方向契约/判断案卷/成长状态），归属＝状态根（state_rel）。引擎里的 brief 是
+// 「引擎自述」——拿它冒充项目简报＝归属混淆的假绿，故只读状态根、不打引擎回落。
+// 引导不得吞前置条件与落点陷阱（.126 两条报错的教训）：
+//   ①方向契约缺 → 人工闸门在前（direction/授权不可由脚本代填）→ 再 --write --root；
+//   ②契约在而收据缺 → 直接 --write --root。
+// 两形态都必须带 --root <状态根>：裸 --write 收据落引擎根（default_root=HERE.parent），
+// 面板读状态根，永远看不见。
 function readBriefSnapshot(root) {
     try {
-        const d = JSON.parse(readFileSync(join(root, 'archive', '.executive-brief.json'), 'utf-8'));
+        const p = join(root, 'archive', '.executive-brief.json');
+        if (!existsSync(p)) {
+            // brief 缺失≠错误：如实 available=false（客户端呈现「未生成」引导），不挂死、不假数据。
+            const hasDir = existsSync(join(root, 'archive', '.direction.json'));
+            const reason = hasDir
+                ? '总情简报尚未生成（状态根 archive/.executive-brief.json 缺）；运行 executive_brief.py --write --root <状态根> 生成（不带 --root 收据落引擎根，面板读状态根看不见）'
+                : '当下无在押方向：方向契约 archive/.direction.json 缺失（人工闸门，方向/授权不可由脚本代填）——由用户批准方向契约后运行 executive_brief.py --write --root <状态根>（不带 --root 收据落引擎根，面板读状态根看不见）';
+            return { text: '', data: { available: false, reason } };
+        }
+        const d = JSON.parse(readFileSync(p, 'utf-8'));
         const judgments = (d.judgments && typeof d.judgments === 'object' ? d.judgments : {});
         const assessment = (d.assessment && typeof d.assessment === 'object' ? d.assessment : {});
         const attention = (d.attention && typeof d.attention === 'object' ? d.attention : {});
@@ -296,13 +473,13 @@ function readBriefSnapshot(root) {
             attention: { planned: attention.planned, actual: attention.actual },
             calibration: d.calibration,
             maintenance_signals: d.maintenance_signals,
-            note: '快照读数：批量生成的总情简报（archive/.executive-brief.json）；重生成用 executive_brief.py --write',
+            note: '快照读数：批量生成的总情简报（状态根 archive/.executive-brief.json）；重生成用 executive_brief.py --write --root <状态根>',
         };
         return { text: JSON.stringify(data).slice(0, 6000), data };
     }
     catch {
-        // brief 缺失≠错误：如实 available=false（客户端呈现「未生成」引导），不挂死、不假数据。
-        return { text: '', data: { available: false, reason: '总情简报尚未生成（archive/.executive-brief.json 缺）；运行 executive_brief.py --write 生成' } };
+        // 解析失败≠未生成：两种缺失形态如实区分，不混报。
+        return { text: '', data: { available: false, reason: '总情简报不可读（解析失败）；重生成用 executive_brief.py --write --root <状态根>' } };
     }
 }
 // —— R482 消费捕获快照读取器（工作台「当下」层·真实消费落地 surfacing）。
@@ -349,11 +526,7 @@ function readConsumptionSnapshot(root) {
         return { text: '', data: { available: false, reason: '消费登记流缺失（archive/governance/reuse-engagement.jsonl 缺）；尚未登记真实消费' } };
     }
 }
-// —— 工作台数据端点（R425）：webServer 命名路由，复用同一 McpBridge。
-// 「一个操作，两个调用者」（dsh-doc user-actions）：agent 工具与面板共享同一
-// 工具实现，不另立逻辑。每段独立 try/catch（一段失败不拖垮整板）。
-// root 解析：配置 root > 最近一次工具调用的 root > null（面板如实标注）。
-function registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, getLastRoot, disposers) {
+function registerWorkbenchEndpoint(ctx, getBridge, tools, configuredRoot, getLastRoot, disposers, bridgeState) {
     const webServer = getOptional(ctx, 'webServer');
     if (!webServer || typeof webServer.register !== 'function') {
         ctx.logger?.info?.('sec-cognition: webServer 服务不可用，工作台数据端点未注册（面板降级为引导）');
@@ -369,13 +542,13 @@ function registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, getLastRo
     // R434 端点扩段：extraArgs 透传工具窄参（如 disposition_list{limit:8}），把回包压进 6000 字符切片内，避免截断致 data=null。
     // R435：可选 transform——先解析全量 JSON 再变换为契约形状（截字段压 6000 字符内）后序列化，
     // 切片仅兜底；避免「切片截断 JSON → data=null 回落裸文本」（R434 tasks 暂缓同根因）。不传时行为不变。
-    const callSection = async (toolName, extraArgs, transform) => {
+    const callSection = async (b, toolName, extraArgs, transform) => {
         try {
             const root = configuredRoot || getLastRoot();
             const args = { ...(extraArgs || {}) };
             if (root && takesRoot.get(toolName))
                 args.root = root;
-            const r = await bridge.callTool(toolName, args);
+            const r = await b.callTool(toolName, args);
             const text = r?.content?.map((c) => c.text || '').join('\n') || '';
             if (r?.isError)
                 return { error: (text || 'tool error').slice(0, 400) };
@@ -419,11 +592,66 @@ function registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, getLastRo
             kind: 'exact',
             path: '/plugins/sec-cognition/status',
             handler: async (_req, res) => {
+                const b = getBridge();
+                // R498：bridge 缺失/未就绪——不跑工具段（会对死桥空等至超时），直接返回
+                // 诚实诊断。客户端既有 ok:false 路径会把根因呈现出来（不再裸 404）。
+                if (!b || b.readyState !== 'ok') {
+                    const rr = bridgeState?.resolution() ?? null;
+                    const failure = bridgeState?.failure?.() ?? null;
+                    let error;
+                    if (rr && !rr.resolved) {
+                        error = `Python 桥未就绪：无可用解释器。\n${formatInterpreterFixHint(rr.attempts)}`;
+                    }
+                    else {
+                        const interp = rr?.resolved
+                            ? `（解释器：${rr.resolved.label}${rr.resolved.version ? `，Python ${rr.resolved.version}` : ''}）`
+                            : '';
+                        error = `Python 桥未就绪：${(failure || '未知原因').slice(0, 400)}${interp}。请检查 python/scripts/mcp_server.py 完整性与 Python 版本兼容性；修复后重启 DSH 或热重载插件。`;
+                    }
+                    const degraded = {
+                        ok: false,
+                        at: new Date().toISOString(),
+                        bridgeReady: false,
+                        error,
+                        diagnostics: {
+                            interpreter: rr?.resolved
+                                ? { label: rr.resolved.label, source: rr.resolved.source, version: rr.resolved.version ?? null }
+                                : null,
+                            attempts: (rr?.attempts ?? []).map((a) => ({
+                                candidate: a.candidate.label,
+                                command: a.candidate.command,
+                                source: a.candidate.source,
+                                ok: a.ok,
+                                reason: a.ok ? null : (a.reason ?? null),
+                                version: a.version ?? null,
+                            })),
+                        },
+                    };
+                    res.writeHead(200, {
+                        'content-type': 'application/json; charset=utf-8',
+                        'cache-control': 'no-store',
+                    });
+                    res.end(JSON.stringify(degraded));
+                    return;
+                }
                 // R491：root 解析链加磁盘提示（跨重启）：configured → 内存 lastRoot → 提示文件。
                 const rootHint = readRootHint();
                 const root = configuredRoot || getLastRoot() || rootHint || null;
                 if (root)
                     writeRootHint(root);
+                // R499 首装自愈（请求触点）：收据缺而 root 刚解析出 → 后台跑一次门禁（单飞、幂等）。
+                // 这是挂在请求上的生命周期动作（fire-and-forget），不是渲染路径的同步计算——
+                // 读写分离纪律不变；覆盖「新装首次打开工作台、rootHint 尚未落盘」的 boot 触点盲区。
+                if (root) {
+                    try {
+                        attemptSelfHeal({
+                            logger: { info: (m) => ctx.logger?.info?.(m), warn: (m) => ctx.logger?.warn?.(m) },
+                            resolution: bridgeState?.resolution?.() ?? null,
+                            root,
+                        });
+                    }
+                    catch { /* 自愈失败不得影响端点主响应 */ }
+                }
                 let payload;
                 try {
                     // R434 扩段：debts/criteria/jr/harvest 供数（窄参压切片内）。
@@ -437,20 +665,23 @@ function registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, getLastRo
                     // 单进程串行 stdio——Promise.all 的「并行」是假象，端点耗时＝各工具之和。
                     // 修复＝仪表盘只读预计算收据：gate/brief 直接读 archive 收据（毫秒级，诚实标注裁定/
                     // 生成时刻），批量计算移出关键路径；其余七轻读段（<1.7s）保留实时。端点从 90s+ 降到 ~2s。
-                    const gate = root ? readGateSnapshot(root) : { text: '', data: null, error: '状态根未定：无法读门禁收据' };
-                    const brief = root ? readBriefSnapshot(root) : { text: '', data: null, error: '状态根未定：无法读总情简报' };
-                    const consumption = root ? readConsumptionSnapshot(root) : { text: '', data: null, error: '状态根未定：无法读消费登记流' };
+                    // R498 第二层非实例修复：「状态根未定」从描述性报错升级为可行动指引
+                    // （config.root 配置 / bootstrap.py 初始化——新装机器两者皆无时的出路）。
+                    const rootUndetermined = (what) => `状态根未定：无法读${what}（config.root 未配且本会话尚无工具调用；状态根未初始化时先运行 bootstrap.py --state <工作区>）`;
+                    const gate = root ? readGateSnapshot(root) : { text: '', data: null, error: rootUndetermined('门禁收据') };
+                    const brief = root ? readBriefSnapshot(root) : { text: '', data: null, error: rootUndetermined('总情简报') };
+                    const consumption = root ? readConsumptionSnapshot(root) : { text: '', data: null, error: rootUndetermined('消费登记流') };
                     const [pending, debts, criteria, jr, harvest, lessons, cognitionMap, candidates] = await Promise.all([
-                        callSection('rulings_pending'),
-                        callSection('disposition_list', { limit: 8 }),
-                        callSection('criteria_list', { limit: 20 }),
-                        callSection('jr_latest'),
-                        callSection('harvest_status'),
-                        callSection('practice', { action: 'list' }, transformLessons),
+                        callSection(b, 'rulings_pending'),
+                        callSection(b, 'disposition_list', { limit: 8 }),
+                        callSection(b, 'criteria_list', { limit: 20 }),
+                        callSection(b, 'jr_latest'),
+                        callSection(b, 'harvest_status'),
+                        callSection(b, 'practice', { action: 'list' }, transformLessons),
                         // R436：cognition_map 聚合段（四层投影骨干＋N/M/D/C/R 五类＋分族/时带/承重），回包已控 6000 内，pass-through 不 transform。
-                        callSection('cognition_map'),
+                        callSection(b, 'cognition_map'),
                         // R487：consume_candidates 复用候选三档显影（accumulate/generalize/dormant），直击 true_absorption_rate 瓶颈。
-                        callSection('consume_candidates'),
+                        callSection(b, 'consume_candidates'),
                     ]);
                     payload = {
                         ok: true,
@@ -482,7 +713,7 @@ function registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, getLastRo
                             cachedAt: cached.at ?? null,
                             degraded: {
                                 reason: root == null
-                                    ? '状态根未定（config.root 未配且本会话尚无工具调用）：显示最近一次完整快照；首次工具调用解析出 root 后自动恢复实时'
+                                    ? '状态根未定（config.root 未配且本会话尚无工具调用）：显示最近一次完整快照；首次工具调用解析出 root 后自动恢复实时；状态根未初始化时先运行 bootstrap.py --state <工作区> 初始化'
                                     : `实时计算不完整（${goodCount}/${Object.keys(secs).length} 段有数据，桥可能未就绪）：显示最近一次完整快照`,
                                 goodCount,
                                 total: Object.keys(secs).length,
@@ -550,21 +781,37 @@ export async function apply(ctx, config = Config) {
     }
     const configuredRoot = (config.root || '').trim();
     const script = config.moduleArgs?.length ? null : resolveScriptSpec(config.script);
-    const bridge = new McpBridge({
-        python: config.python || DEFAULT_PYTHON,
-        script: script || undefined,
-        root: configuredRoot || undefined,
-    });
-    if (!script && config.moduleArgs?.length)
-        bridge.args = config.moduleArgs;
     let disposers = [];
     // 工作台端点无会话上下文：记住最近一次工具调用的状态根
     // （面板标注「最近活动工作区」；从未调用过工具且未配置 root 时为 null，如实呈现）。
     let lastRoot = configuredRoot || undefined;
+    // R498：bridge 生命周期移入 boot（先解析解释器）。端点/技能注册与 bridge
+    // 成败解耦——bridge 未就绪时端点仍注册，但返回诚实诊断（ok:false＋修复
+    // 建议），面板不再得到不透明 HTTP 404。
+    let bridge = null;
+    let resolution = null;
+    let bridgeFailure = null;
     const boot = async () => {
+        // 阶段A：解释器解析＋bridge 启动＋工具注册。单点失败 → 阶段B/C 仍执行。
+        let tools = [];
         try {
-            await bridge.start();
-            const tools = await bridge.listTools();
+            const res = await resolvePythonInterpreter({ configured: (config.python || '').trim() });
+            resolution = res;
+            const r = res.resolved;
+            if (!r)
+                throw new Error(formatInterpreterFixHint(res.attempts));
+            ctx.logger?.info?.(`sec-cognition: Python 解释器已解析：${r.label}（${r.source}${r.version ? `，Python ${r.version}` : ''}）；尝试链：${res.attempts.map((a) => `${a.candidate.label}→${a.ok ? 'ok' : (a.reason || '失败')}`).join('；')}`);
+            const b = new McpBridge({
+                python: r.command,
+                pythonArgs: r.prefixArgs,
+                script: script || undefined,
+                root: configuredRoot || undefined,
+            });
+            bridge = b;
+            if (!script && config.moduleArgs?.length)
+                b.args = config.moduleArgs;
+            await b.start();
+            tools = await b.listTools();
             let dshTools = null;
             try {
                 // 间接引用模块名：TS 不做静态解析（本机无该 peer 的类型声明），
@@ -579,7 +826,7 @@ export async function apply(ctx, config = Config) {
                     continue;
                 if (dshTools?.defineTool) {
                     const callToolFn = async (args) => {
-                        const r = await bridge.callTool(t.name, args || {});
+                        const r = await b.callTool(t.name, args || {});
                         const text = r?.content?.map((c) => c.text || '').join('\n') || '';
                         if (r?.isError)
                             throw new Error(text || 'MCP tool error');
@@ -652,14 +899,26 @@ export async function apply(ctx, config = Config) {
                 }
             }
             ctx.logger?.info?.(`sec-cognition: 已注册 ${disposers.length} 个工具（${tools.map((t) => t.name).join(', ')}）`);
-            // 工作台（R425）：数据端点＋运行时技能——均为可选服务，缺失则告警跳过
-            // （fail-closed，不冒充就绪；与工具注册同纪律）。
-            registerWorkbenchEndpoint(ctx, bridge, tools, configuredRoot, () => lastRoot, disposers);
-            registerRuntimeSkill(ctx, disposers);
         }
         catch (e) {
-            ctx.logger?.warn?.(`sec-cognition: bridge 启动失败，工具未注册（fail-closed）：${String(e)}`);
+            bridgeFailure = String(e);
+            ctx.logger?.warn?.(`sec-cognition: bridge 启动失败，工具未注册（fail-closed）：${bridgeFailure.slice(0, 600)}`);
         }
+        // 阶段B/C：工作台数据端点＋运行时技能——与阶段A 成败解耦（各自 fail-closed
+        // 分支）。bridge 未就绪时端点返回诚实诊断（见 registerWorkbenchEndpoint R498）。
+        registerWorkbenchEndpoint(ctx, () => bridge, tools, configuredRoot, () => lastRoot, disposers, {
+            failure: () => bridgeFailure,
+            resolution: () => resolution,
+        });
+        registerRuntimeSkill(ctx, disposers);
+        // R499 首装自愈（boot 触点）：收据缺＋状态根可解析（config.root 或 rootHint）→ 后台跑
+        // 一次门禁。与请求触点互补：boot 覆盖「插件加载即自愈」，请求触点覆盖「新装首次打开
+        // 工作台、rootHint 尚未落盘」的窗口。单飞锁保证两触点不重复跑。
+        attemptSelfHeal({
+            logger: { info: (m) => ctx.logger?.info?.(m), warn: (m) => ctx.logger?.warn?.(m) },
+            resolution,
+            root: configuredRoot || readRootHint(),
+        });
     };
     await boot();
     return () => {
@@ -669,8 +928,9 @@ export async function apply(ctx, config = Config) {
             }
             catch { /* 注销幂等 */ }
         }
-        void bridge.stop();
+        if (bridge)
+            void bridge.stop();
     };
 }
-export { McpBridge };
+export { McpBridge, readGateSnapshot, readBriefSnapshot };
 //# sourceMappingURL=index.js.map

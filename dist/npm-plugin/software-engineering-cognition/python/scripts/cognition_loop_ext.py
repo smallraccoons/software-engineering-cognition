@@ -80,24 +80,13 @@ EXTRA_ACTIONS = {
 }
 
 
-def _run_ds_adapter(root=None):
-    """R382：把 DS 知识态刷新并入 execute-all 收口，门禁的 DS 检查不再依赖外部手跑。"""
-    import os
-    import subprocess
-    import sys
-    from pathlib import Path
-    here = Path(__file__).resolve().parent
-    adapter = here / "dsh_skill_adapter.py"
-    if not adapter.is_file():
-        return None
-    base = Path(root).resolve() if root else here.parent
-    env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    r = subprocess.run([sys.executable, str(adapter)], cwd=str(base),
-                       capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", timeout=180, env=env)
-    if r.returncode != 0:
-        print("ds adapter rc=%s %s" % (r.returncode, (r.stderr or r.stdout or "")[-200:]))
-    return r.returncode
+# R494：_run_ds_adapter 副作用路径退役（用户质询「怎么还有很久前的记忆」诊断确证的机制根源）。
+# 旧缺陷链：DS 刷新只作为 post_execute 末尾副作用存在——失败仅 print 进无人持久化的 stdout
+# （失败不可见）；post_execute 若在成长校验处抛错则 DS 刷新被跳过且无痕迹（今日 DS 陈旧而
+# 收据零记录的机制成因）；仓库内零记账；DS 陈旧双向阻塞轮转预检/回滚。现升格为一等动作
+# ds_refresh（acl_actions.py：--if-stale + --ledger 仓库内诚实账本，收据走既有机制），本函数
+# 连同 COGNITION_ROTATE_ACTIVE 门控一并退役。轮转侧 rotate_archive._refresh_after_move 保留
+# 为纵深（幂等正确；--if-stale 使其第二遍亚秒级）。
 
 
 def reload_receipts(path, current):
@@ -112,9 +101,10 @@ def reload_receipts(path, current):
 
 def pre_budget_refresh(root=None, execute_all=False):
     """R382：budget_refresh 是写层轮转的最后动作；它内部的 rotate 会跑全量门禁做前置校验。
-    execute-all 到此时尚无 P5 post（growth/brief/telemetry）与 DS 知识态刷新——中间态必红，
-    自动轮转永不触发。故执行 budget_refresh 前先用正规 writer/post 刷新这两项，让
-    “感知→门禁→写层轮转→派生刷新”在同一个 execute-all 内闭合。"""
+    execute-all 到此时尚无 P5 post（growth/brief/telemetry）——中间态必红，自动轮转永不触发。
+    故执行 budget_refresh 前先用正规 writer/post 刷新 P5，让“感知→门禁→写层轮转→派生刷新”
+    在同一个 execute-all 内闭合。R494：DS 知识态刷新已由一等动作 ds_refresh 承载（拓扑上先于
+    budget_refresh），本函数不再负责 DS（_run_ds_adapter 副作用路径已退役）。"""
     post_execute(root, execute_all)
 
 
@@ -145,9 +135,8 @@ def post_execute(root=None, execute_all=False):
     be, bw, _br = executive_brief.check(root)
     if be:
         raise RuntimeError("P5 post_execute brief/telemetry 无效：" + "; ".join(be)[:260])
-    import os
-    if not os.environ.get("COGNITION_ROTATE_ACTIVE"):
-        _run_ds_adapter(root)  # 外层 execute-all 收口；嵌套 execute-all 由 rotate._refresh_after_move 显式跑
+    # R494：DS 刷新不再由 post_execute 副作用承载（_run_ds_adapter 已退役）——一等动作
+    # ds_refresh 拓扑先于 budget_refresh，收据+账本可见；rotate._refresh_after_move 保留纵深。
     return {"growth_src": g.get("src_hash"), "brief_src": b.get("src_hash"),
             "gaps": (g.get("summary") or {}).get("n_gaps"), "telemetry": tele,
             "brief_errors": be, "brief_warnings": bw}

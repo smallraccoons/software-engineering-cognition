@@ -13,7 +13,12 @@
 
 本模块是协同层，不是再实现：
   registry  算子族映射入库（载体指针/前提/驱动/消费声明/诚实缺口）
-  dispatch  单一入口调用任一算子（run）或按动词链组合（chain）
+  dispatch  单一入口调用任一算子（run）或按动词链组合（chain）；
+            drive＝沿 drives 边 BFS 下游闭包真跑（R494 主动驱动，环以
+            visited 终止、环边如实报，执行收据与 active_cognition_loop 同族）；
+            weave＝多算子协同编织（R495：多种子闭包并＋依赖拓扑织序——
+            prereq/drives 同向源先于目标，环回边切割显形为飞轮回合，
+            补 drive 诚实边界「BFS 序非拓扑序」）
   audit     自反审计——载体可解析吗/消费被声明吗/前提成立吗（纯信号）
   selftest  判别力回测——负例须真开火（死算子/缺载体/无消费/前提断裂）
 
@@ -24,256 +29,35 @@
 
 audit 与 skeleton_reconciliation 面 A 同构轻量探针：载体脚本存在＋语法
 可编译；声明了消费而消费脚本缺失＝ERROR，未声明消费＝WARN（死算子风险）。
-消费契约与落地债务见 references/128 §六：selftest＝对账环判别面（即刻被
-消费）；gate 体检位＋carrier-manifest 护照登记＝声明债务（本轮写范围不含
-其文件，不冒充已机制化）。
+消费契约见 references/128 §六：selftest＝对账环判别面（即刻被消费）；
+gate 体检位 check_growth_operators＋carrier-manifest 护照登记
+growth-operators-entry-v1（R494 落地·R482 声明债务已清偿）。
 
 用法：
   python scripts/growth_operators.py status [--json]     # 族概要
   python scripts/growth_operators.py map [--json]        # 族映射（关联/模式/组合）
   python scripts/growth_operators.py run <op-id> [--flag <flag>]   # 派发到载体
   python scripts/growth_operators.py chain <chain-id>               # 动词链组合
+  python scripts/growth_operators.py drive <op-id>                  # 主动驱动：BFS 下游闭包＋收据
+  python scripts/growth_operators.py weave <seed|flywheel> [seed2 ...]  # 多算子协同编织：拓扑织序＋飞轮回合＋收据
   python scripts/growth_operators.py audit [--json]     # 自反审计（纯信号无写入）
   python scripts/growth_operators.py selftest           # 判别力回测
-退出码：0＝无 ERROR；1＝有 ERROR 或执行失败；2＝用法错误（未知算子/链）。
+退出码：0＝无 ERROR；1＝有 ERROR 或执行失败；2＝用法错误（未知算子/链/种子）。
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from growth_operators_registry import (  # R495 规模红线拆分：数据归数据模块（R414 acl_actions 先例）
+    OPERATORS, PATTERNS, COMBINATIONS)
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_ROOT = HERE.parent
-
-# ---------------------------------------------------------------------------
-# 算子注册表（registry·族映射入库）
-# 字段：ord＝任务书序号；layer＝族层；law＝母律；prereq＝前提算子 id；
-# drives＝驱动对象；pattern＝所属更深模式 id；carriers＝实现载体（check 为
-# 只读探针 flag）；consumers＝消费声明（check 为 gate 体检位名或空＝视图消费）；
-# status＝implemented/partial/proposed（诚实）；gap＝诚实缺口。
-# 注册表按依赖序排列（基底在前）；展示按 ord。
-# ---------------------------------------------------------------------------
-OPERATORS = [
-    {
-        "ord": 7, "id": "topology", "name": "拓扑生长", "layer": "基底",
-        "verb": "节点＋六类关系（ORDER/DEPEND/RECONCILE/CONTAIN/EQUIV/FEEDBACK）·纵桥 derived_by·横桥邻轮",
-        "law": "生长拓扑（references/120 §二）：认知沿时间（轮次/会话）与空间（层/族）生长，按生长补齐拓扑；饥饿触发指缺、不伪造边",
-        "prereq": [], "drives": ["lifecycle", "hunger"], "pattern": "growth-verbs",
-        "carriers": [
-            {"script": "abstraction_lattice.py", "check": "--check"},
-            {"script": "cognition_graph.py", "check": "--selftest"},
-            {"script": "cognition_topology.py", "check": "--selftest"},
-        ],
-        "consumers": [
-            {"script": "cognition_gate.py", "check": "check_abstraction_lattice"},
-        ],
-        "status": "implemented",
-        "gap": "拓扑落后生长（格陈旧实测）；认知级 FEEDBACK 回边稀少（references/120 §八：3 条）",
-    },
-    {
-        "ord": 1, "id": "lifecycle", "name": "生命周期", "layer": "状态",
-        "verb": "生→长→审→老→退（register→review→use→pin/promote→retire）",
-        "law": "M-273（R392）：生命周期是认知第一性属性，不是 references 附属功能",
-        "prereq": ["topology"], "drives": ["producer_consumer"], "pattern": "lifecycle-law",
-        "carriers": [
-            {"script": "carrier_lifecycle.py", "check": "--selftest"},
-            {"script": "ref_lifecycle.py", "check": "--selftest"},
-        ],
-        "consumers": [
-            {"script": "pattern_governance.py", "check": ""},
-        ],
-        "status": "implemented",
-        "gap": "事件协议已跨载体推广（references/criteria/docket），但台账认知条目（N/M/D/C/R）的老化/退场仍靠人工处置（obs/waived/debt/closed），无独立状态机",
-    },
-    {
-        "ord": 2, "id": "producer_consumer", "name": "生产者-消费者", "layer": "活力",
-        "verb": "无消费者＝死（hungry 检测；声明须有消费载体）",
-        "law": "essence-contract _law②＋M-278/M-279 骨架对账律：每条认知须同时有声明与消费载体，缺任一即 UNPROVEN",
-        "prereq": ["topology"], "drives": ["absorption"], "pattern": "producer-consumer-law",
-        "carriers": [
-            {"script": "skeleton_reconciliation.py", "check": "--selftest"},
-            {"script": "reflow_guard.py", "check": "--selftest"},
-        ],
-        "consumers": [
-            {"script": "cognition_gate.py", "check": "check_skeleton_reconciliation"},
-        ],
-        "status": "implemented",
-        "gap": "面 A 轻量探针＝存在＋编译，不跑完整 --check；hungry 检测散落多脚本、无统一读数",
-    },
-    {
-        "ord": 3, "id": "hunger", "name": "饥饿检测", "layer": "活力",
-        "verb": "空格/无消费/缺边＝饥饿信号（指缺、不伪造边凑全）",
-        "law": "饥饿触发指缺（references/63 §5、120 §四）：量纲缺口/孤岛/伪环是补齐目标，诚实登记不造假",
-        "prereq": ["producer_consumer", "topology"], "drives": ["capture_gap"], "pattern": "producer-consumer-law",
-        "carriers": [
-            {"script": "abstraction_lattice.py", "check": "--check"},
-            {"script": "gap_probe.py", "check": "--json"},
-        ],
-        "consumers": [
-            {"script": "cognition_gate.py", "check": "check_abstraction_lattice"},
-            {"script": "growth_loop.py", "check": "--write"},
-        ],
-        "status": "implemented",
-        "gap": "三类饥饿信号（拓扑饥饿/量纲缺口/伪环）未整合为统一「饥饿读数」；gap_probe 按需注入、非定期探测",
-    },
-    {
-        "ord": 4, "id": "reconcile", "name": "对账/比较", "layer": "验证",
-        "verb": "声明→比较→纠偏（say-do 对齐/骨架对账/轮次对账/吸收审计）",
-        "law": "reconciliation-triangle-v1 对账三角：期望声明→实际比较→偏差纠正（跨域同构：say-do/规格漂移/DbC/PDCA 之 Check）；偏差腿纪律：代理量不升格为直接量",
-        "prereq": ["lifecycle"], "drives": ["non_instance_fix"], "pattern": "reconciliation-triangle",
-        "carriers": [
-            {"script": "say_do_alignment.py", "check": "--selftest"},
-            {"script": "skeleton_reconciliation.py", "check": "--selftest"},
-            {"script": "round_alignment.py", "check": "--selftest"},
-            {"script": "absorption_audit.py", "check": "--check"},
-        ],
-        "consumers": [
-            {"script": "cognition_gate.py", "check": "check_say_do_alignment"},
-            {"script": "cognition_gate.py", "check": "check_skeleton_reconciliation"},
-        ],
-        "status": "implemented",
-        "gap": "对账三角多实例并存但无统一「对账台账」——各实例结果散落各自视图，跨实例对账（谁对了谁的账、偏差是否被纠正）无读数",
-    },
-    {
-        "ord": 5, "id": "absorption", "name": "吸收深度", "layer": "深度",
-        "verb": "引用→内化→复用（L1-L5/stage1-3：记下→比较→验证推广）",
-        "law": "吸收深度分级（references/68、125）：真吸收＝落地消费∧评价使用∧实践考好；记进台账只是「写下」≠消费",
-        "prereq": ["producer_consumer"], "drives": ["reflow"], "pattern": "growth-verbs",
-        "carriers": [
-            {"script": "absorption_depth.py", "check": "--selftest"},
-            {"script": "absorption_engagement.py", "check": "--selftest"},
-            {"script": "absorption_audit.py", "check": "--check"},
-            {"script": "deep_absorption.py", "check": "--check"},
-        ],
-        "consumers": [
-            {"script": "cognition_gate.py", "check": "check_absorption_audit"},
-            {"script": "pattern_governance.py", "check": ""},
-        ],
-        "status": "implemented",
-        "gap": "真吸收率低（references/125 实测 1.1%）——深度追踪在、真实消费稀少；四脚本口径交叠（stage/L 级/位置矩阵），统一读数＝absorption_engagement",
-    },
-    {
-        "ord": 6, "id": "reflow", "name": "回流", "layer": "运动",
-        "verb": "洞察回产生层（判据 check_*/元门禁脚本/协议文档/SOP 才算闭环）",
-        "law": "产生层回流律（R464 机制③）：认知须回流产生层才算闭环；回流带验证态、落点须被对账环检出（120 §四）",
-        "prereq": ["lifecycle"], "drives": ["topology"], "pattern": "growth-verbs",
-        "carriers": [
-            {"script": "reflow.py", "check": "--selftest"},
-            {"script": "practice_reflow.py", "check": "--selftest"},
-            {"script": "reflow_guard.py", "check": "--selftest"},
-            {"script": "dimension_reflow.py", "check": "--selftest"},
-            {"script": "reflow_transport.py", "check": "--selftest"},
-        ],
-        "consumers": [
-            {"script": "cognition_gate.py", "check": "check_dimension_reflow"},
-            {"script": "absorption_engagement.py", "check": ""},
-        ],
-        "status": "implemented",
-        "gap": "回流≠消费（R466 实测 33.3% 死回流）；回流落点真验证靠声明补正逐条打（C-348..364），无自动落点核验",
-    },
-    {
-        "ord": 8, "id": "fixed_point", "name": "不动点/幂等", "layer": "收敛",
-        "verb": "派生视图字节级幂等方收敛（拓扑序全刷＋不动点迭代）",
-        "law": "C-379：派生视图须字节级幂等方收敛，易变输出（哈希乱序/墙钟）是收敛天敌；不动点只是动态输入的安全网，非依赖图欠账的遮羞布",
-        "prereq": ["reconcile", "topology"], "drives": [], "pattern": "reconciliation-triangle",
-        "carriers": [
-            {"script": "refresh_all.py", "check": "--verify"},
-            {"script": "history_scope.py", "check": "--selftest"},
-        ],
-        "consumers": [
-            {"script": "cognition_gate.py", "check": ""},
-        ],
-        "status": "implemented",
-        "gap": "依赖图假环（解析器过近似）待根因工程；收敛判据只比 src_hash 字段，字节级幂等靠各视图自守",
-    },
-    {
-        "ord": 9, "id": "non_instance_fix", "name": "非实例修复", "layer": "元修复",
-        "verb": "修产生层非个例（改判据/机制逻辑本身，惠及所有未来轮）",
-        "law": "矛盾消融五步法③（R449）：非实例修复＝改判据逻辑本身；修复须有判别力（selftest 负例真开火，无判别力＝未修）；fail-closed",
-        "prereq": ["reconcile"], "drives": [], "pattern": "",
-        "carriers": [
-            {"script": "remediation_registry.py", "check": "--selftest"},
-        ],
-        "consumers": [
-            {"script": "say_do_alignment.py", "check": "--selftest"},
-        ],
-        "status": "partial",
-        "gap": "无独立载体脚本——是纪律（五步法）＋remediation_registry 编排（warning→类规则→动作→复验）；「修复是否真到产生层」无直接机检，靠 selftest 判别案证明",
-    },
-    {
-        "ord": 10, "id": "capture_gap", "name": "捕获缺口", "layer": "元捕获",
-        "verb": "元算子：发现「实践洞察未自动流入吸收」并捕获之",
-        "law": "捕获缺口律：实践洞察不自动流入吸收管线（捕获缺口是元缺口）；缺口驱动注入须来自「系统状态 vs 权威源」差异（A0 信息差律，gap_probe）",
-        "prereq": ["hunger"], "drives": ["reflow"], "pattern": "",
-        "carriers": [
-            {"script": "meta_gap.py", "check": "--selftest"},
-            {"script": "candidate_feed.py", "check": "--check"},
-        ],
-        "consumers": [
-            {"script": "cognition_gate.py", "check": "check_gap_injection_hard"},
-            {"script": "active_cognition_loop.py", "check": ""},
-        ],
-        "status": "partial",
-        "gap": "捕获仍是探针驱动（按需注入/定期扫描），「实践洞察自动流入吸收」未机制化；harvest 外源裁定半开（默认 dry-run）",
-    },
-]
-
-# 更深模式（同一模式的实例族）——算子不是十个孤立点，是四个模式的实例
-PATTERNS = [
-    {
-        "id": "reconciliation-triangle", "name": "对账三角",
-        "law": "reconciliation-triangle-v1：期望声明→实际比较→偏差纠正（跨域同构：say-do/规格漂移/DbC/PDCA 之 Check/outline-first）",
-        "members": ["reconcile", "fixed_point"],
-        "note": "say_do/skeleton/round/absorption_audit 均为 reconcile 实例；不动点＝重算幂等对账（字节级相同＝声明成立）",
-    },
-    {
-        "id": "producer-consumer-law", "name": "生产者-消费者律",
-        "law": "essence-contract _law②＋M-278/M-279：每条认知须有声明＋消费载体，缺任一即 UNPROVEN；无消费者＝死",
-        "members": ["producer_consumer", "hunger"],
-        "note": "死骨架检测（面 A）与饥饿检测是同一律的两面：前者判「消费不存在」，后者量「饥饿程度」",
-    },
-    {
-        "id": "lifecycle-law", "name": "生命周期律",
-        "law": "M-273（R392）：生命周期是认知第一性属性，不是 references 附属功能",
-        "members": ["lifecycle"],
-        "note": "同一事件协议跨载体推广（references/criteria/docket/mechanism/growth）",
-    },
-    {
-        "id": "growth-verbs", "name": "生长动词链",
-        "law": "认知沿拓扑生长（topology），经生命周期-state（lifecycle），被消费（producer_consumer）而深（absorption），回流产生层（reflow）成 FEEDBACK 环",
-        "members": ["topology", "lifecycle", "producer_consumer", "absorption", "reflow"],
-        "note": "「生长」的完整动词链：生→长→审→老→退 × 消费→内化→回流",
-    },
-]
-
-# 可执行组合（链）——组合即新算子（元算子），被 selftest 审计
-COMBINATIONS = [
-    {
-        "id": "growth-chain", "name": "生长动词链",
-        "desc": "基底→状态→消费→深度→回流（FEEDBACK 回边成环）",
-        "ops": ["topology", "lifecycle", "producer_consumer", "absorption", "reflow"],
-    },
-    {
-        "id": "reconcile-triangle", "name": "对账三角＋幂等＋产生层修复",
-        "desc": "对账→不动点验证→偏差非实例修复（治理机制的组合）",
-        "ops": ["reconcile", "fixed_point", "non_instance_fix"],
-    },
-    {
-        "id": "vitality-audit", "name": "活力审计",
-        "desc": "死/活判定→饥饿读数→深度读数",
-        "ops": ["producer_consumer", "hunger", "absorption"],
-    },
-    {
-        "id": "meta-repair", "name": "治理元算子",
-        "desc": "发现缺（饥饿）→捕获（缺口）→修产生层（非实例）",
-        "ops": ["hunger", "capture_gap", "non_instance_fix"],
-    },
-]
-
 
 # ---------------------------------------------------------------------------
 # 探针（与 skeleton_reconciliation 面 A 同构：存在＋语法编译，不执行）
@@ -453,6 +237,319 @@ def dispatch_chain(root, chain_id, flag=None, registry=None, timeout=180):
 
 
 # ---------------------------------------------------------------------------
+# drive（算子主动驱动·R494）
+# ---------------------------------------------------------------------------
+# 第一性：drives 边是「谁驱动谁」的声明（topology drives lifecycle/hunger…），
+# 但声明此前只存在于注册表数据里——没有动词执行它。drive＝沿 drives 边把种子
+# 算子的下游闭包真跑一遍：一个动词传播整条驱动链，而不是逐算子手跑十次。
+# drives 图有环是设计事实（FEEDBACK 回边：reflow→topology→lifecycle→…→reflow），
+# BFS 以 visited 防环终止，环边如实进 cycles（拓扑性质显形，不隐藏也不死循环）。
+RECEIPT_REL = "archive/.execution-receipts.json"
+
+
+def _eng(rel):
+    """引擎根解析（与 active_cognition_loop._eng 同构）：收据落点不随状态根漂移。"""
+    try:
+        import paths as _P
+        return Path(str(_P.eng(rel)))
+    except Exception:
+        return DEFAULT_ROOT / rel
+
+
+def drive_closure(registry, seed_id):
+    """纯函数：种子算子沿 drives 边 BFS 下游闭包。返回 (order, cycles)。
+
+    order＝[seed, …BFS 序]（含种子：drive＝执行本算子并传播到它所驱动的一切）。
+    visited 防环；环边（back edge）与未登记驱动目标如实进 cycles——环是拓扑的
+    物理性质，BFS 终止是遍历纪律，两量分开。未知种子抛 KeyError；未登记目标
+    不静默丢（进 cycles 可见）。
+    顺序边界（诚实）：BFS 序是 drives 语义传播序，非 after 依赖拓扑序——
+    闭包若含互为陈旧输入的写算子，后写者胜、中间态可能即刻陈旧；修复＝复跑
+    execute-all（拓扑序）。全量顺序安全刷新仍属 execute-all 射程，drive 不替代。"""
+    by_id = {op["id"]: op for op in registry}
+    if seed_id not in by_id:
+        raise KeyError("未知算子 id：%s（可用：%s）" % (seed_id, ", ".join(by_id)))
+    order, visited, cycles = [seed_id], {seed_id}, []
+    queue = [seed_id]
+    while queue:
+        cur = queue.pop(0)
+        for d in by_id[cur].get("drives", []):
+            if d not in by_id:
+                cycles.append({"from": cur, "to": d, "why": "未登记"})
+                continue
+            if d in visited:
+                cycles.append({"from": cur, "to": d, "why": "回边"})
+                continue
+            visited.add(d)
+            order.append(d)
+            queue.append(d)
+    return order, cycles
+
+
+def dispatch_drive(root, seed_id, registry=None, timeout=180,
+                   receipt_path=None, write_receipt=True):
+    """drive＝种子＋BFS 下游闭包，按 BFS 序派发各算子载体，写执行收据。
+
+    返回 {"order", "cycles", "results", "ok"}。死算子（无载体）成员如实报
+    （rc=None + skipped）且 ok=False——drive 不是洗白器：驱动链断在死算子上
+    就是断（fail-closed，audit 已把死算子判 ERROR，此处不重复判但如实显形）。
+    收据写入 fail-safe：失败不阻断执行结果，stderr 留痕。receipt_path 注入时
+    只写该路径不做 rollover（自证隔离，不碰真实热收据）。"""
+    registry = OPERATORS if registry is None else registry
+    root = Path(root)
+    order, cycles = drive_closure(registry, seed_id)
+    by_id = {op["id"]: op for op in registry}
+    results = []
+    for oid in order:
+        carr = by_id[oid].get("carriers", [])
+        if not carr:
+            results.append({"op": oid, "script": None, "flag": None,
+                            "rc": None, "skipped": "死算子（无载体）"})
+            continue
+        for c in carr:
+            r = _run_one(root, c.get("script", ""), c.get("check", ""), timeout)
+            results.append({"op": oid, "script": c.get("script", ""),
+                            "flag": c.get("check", ""), "rc": r["rc"],
+                            "stdout_tail": r.get("stdout_tail", ""),
+                            "stderr_tail": r.get("stderr_tail", "")})
+    executed = [r for r in results if r.get("rc") is not None]
+    dead = [r for r in results if r.get("rc") is None]
+    ok = bool(executed) and all(r["rc"] == 0 for r in executed) and not dead
+    if write_receipt:
+        try:
+            _append_receipt(seed_id, order, cycles, results, ok, receipt_path)
+        except Exception as e:
+            print("drive 收据写入失败（不阻断执行结果）：%s" % e, file=sys.stderr)
+    return {"order": order, "cycles": cycles, "results": results, "ok": ok}
+
+
+def _write_receipt(rec, receipt_path=None):
+    """收据落盘单一面（drive/weave 共享）：原子替换（同 receipt_rollover.
+    _atomic_write 纪律）；rollover 仅在真实路径时跑（注入路径＝自证隔离，
+    不碰真实热收据）。"""
+    p = Path(receipt_path) if receipt_path else _eng(RECEIPT_REL)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    d = {}
+    if p.exists():
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            d = {}
+    recs = d.get("receipts") if isinstance(d.get("receipts"), list) else []
+    recs.append(rec)
+    d["receipts"] = recs
+    if d.get("cold") is not None:
+        d["total_receipts"] = int(d.get("total_receipts") or (len(recs) - 1)) + 1
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n",
+                   encoding="utf-8")
+    os.replace(tmp, p)
+    if receipt_path is None:
+        try:
+            import receipt_rollover as _rr
+            _rr.rollover()
+        except Exception:
+            pass
+
+
+def _append_receipt(seed_id, order, cycles, results, ok, receipt_path=None):
+    """执行收据：与 active_cognition_loop 同文件同 schema 族（单一事实源，
+    不开第二套收据格式）。action=drive-<seed>；闭包/环边/逐载体 rc 进 drive
+    字段。src_hash 不填——未计算就不声称。"""
+    import hashlib
+    from datetime import datetime, timezone
+    rid = "DRV-%s-%s" % (seed_id,
+                         datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+    blob = "\n".join(str(r.get("stdout_tail") or "") for r in results)
+    _write_receipt({
+        "id": rid,
+        "action": "drive-%s" % seed_id,
+        "cmd": ["growth_operators.py", "drive", seed_id],
+        "rc": 0 if ok else 1,
+        "stdout_sha": hashlib.sha256(
+            blob.encode("utf-8", "replace")).hexdigest()[:16],
+        "stderr_tail": "",
+        "before": {},
+        "after": {},
+        "at": datetime.now(timezone.utc).isoformat(),
+        "drive": {"seed": seed_id, "order": order, "cycles": cycles,
+                  "results": [{k: r.get(k) for k in
+                               ("op", "script", "flag", "rc", "skipped")}
+                              for r in results]},
+    }, receipt_path)
+
+
+# ---------------------------------------------------------------------------
+# weave（多算子协同编织 · R495）
+# ---------------------------------------------------------------------------
+# 第一性：drive（R494）回答「单算子驱动什么」——单种子 BFS 语义传播，且自陈
+# 两条边界：①BFS 序非依赖拓扑序（互为陈旧输入的写算子→后写者胜、中间态即刻
+# 陈旧）；②单种子无法多算子协同。weave＝多种子闭包并＋依赖拓扑织序：prereq
+# 与 drives 同向（源先于目标），DFS 后序＋反转得拓扑序；环以回边切割显形为
+# feedback（飞轮回合）——不隐藏不死循环，切割边即环闭合边（数学性质：非
+# feedback 边必满足序、feedback 边必违序——selftest 判别面）。
+# flywheel 别名→growth-verbs 模式成员（数据锚；PATTERNS 缺失即 fail-closed）。
+# 边界：种子是算子 id 或 flywheel；动词链固定清单仍走 chain（首载体语义不同）；
+# 织序只覆盖节点集内边（集外 prereq 源假定已由既有状态满足）；gate 不跑重
+# 执行（与 drive 同纪律，执行证据走收据面）。
+FLYWHEEL_PATTERN = "growth-verbs"
+
+
+def _topo_weave(by_id, nodes):
+    """DFS 后序＋反转＝依赖拓扑织序；环回边（灰节点再遇）切割进 feedback。
+
+    确定性：邻接表按注册表字段声明序构建、根迭代按 nodes 输入序——同输入
+    必同输出（收据可复算）。返回 (order, feedback)。"""
+    node_set = set(nodes)
+    adj = {n: [] for n in nodes}
+    for n in nodes:
+        op = by_id[n]
+        for d in op.get("drives", []):
+            if d in node_set and d not in adj[n]:
+                adj[n].append(d)
+        for p in op.get("prereq", []):
+            if p in node_set and p != n and n not in adj[p]:
+                adj[p].append(n)
+    state = {}
+    order, feedback = [], []
+
+    def _visit(n):
+        state[n] = 1
+        for m in adj[n]:
+            st = state.get(m, 0)
+            if st == 1:
+                feedback.append({"from": n, "to": m, "why": "回边"})
+            elif st == 0:
+                _visit(m)
+        state[n] = 2
+        order.append(n)
+
+    for n in nodes:
+        if state.get(n, 0) == 0:
+            _visit(n)
+    order.reverse()
+    return order, feedback
+
+
+def weave_closure(registry, seeds, patterns=None):
+    """纯函数：多算子协同编织计划。返回 {"order","feedback","unknown","resolved"}。
+
+    order＝依赖拓扑织序（prereq/drives 同向：源先于目标）；feedback＝环回边
+    切割显形（飞轮回合——拓扑物理性质，不隐藏不死循环）；unknown＝未登记驱动
+    目标/模式成员（如实报不静默丢）；resolved＝{种子: 直接成员列}（flywheel→
+    growth-verbs 模式成员）。未知种子抛 KeyError；flywheel 别名不可解析亦抛
+    KeyError（fail-closed）。空 seeds 返回空计划（CLI 层拦用法错误，退出码 2）。"""
+    patterns = PATTERNS if patterns is None else patterns
+    by_id = {op["id"]: op for op in registry}
+    nodes, visited = [], set()
+    unknown, resolved = [], {}
+    for s in seeds:
+        if s == "flywheel":
+            pat = next((p for p in patterns
+                        if p.get("id") == FLYWHEEL_PATTERN), None)
+            if pat is None:
+                raise KeyError("flywheel 别名不可解析：patterns 无 %s"
+                               % FLYWHEEL_PATTERN)
+            members = [m for m in pat.get("members", []) if m in by_id]
+            for m in pat.get("members", []):
+                if m not in by_id:
+                    unknown.append({"from": "flywheel", "to": m,
+                                    "why": "模式成员未登记"})
+        else:
+            if s not in by_id:
+                raise KeyError("未知算子 id：%s（可用：%s）"
+                               % (s, ", ".join(by_id)))
+            members = [s]
+        resolved[s] = members
+        for m in members:
+            order_m, cycles_m = drive_closure(registry, m)
+            for oid in order_m:
+                if oid not in visited:
+                    visited.add(oid)
+                    nodes.append(oid)
+            for c in cycles_m:
+                if c.get("why") == "未登记":
+                    unknown.append(c)
+    seen_u, unk = set(), []
+    for u in unknown:
+        k = (u.get("from"), u.get("to"))
+        if k not in seen_u:
+            seen_u.add(k)
+            unk.append(u)
+    order, feedback = _topo_weave(by_id, nodes)
+    return {"order": order, "feedback": feedback, "unknown": unk,
+            "resolved": resolved}
+
+
+def dispatch_weave(root, seeds, registry=None, timeout=180,
+                   receipt_path=None, write_receipt=True):
+    """weave＝多种子闭包并，按依赖拓扑织序派发各算子全部载体，写执行收据。
+
+    返回 {"plan","results","ok"}。死算子成员如实报（rc=None + skipped）且
+    ok=False——编织不是洗白器：织中断就是断（fail-closed，与 drive 同纪律）。
+    收据写入 fail-safe：失败不阻断执行结果，stderr 留痕。receipt_path 注入时
+    只写该路径不做 rollover（自证隔离，不碰真实热收据）。"""
+    registry = OPERATORS if registry is None else registry
+    root = Path(root)
+    plan = weave_closure(registry, seeds)
+    by_id = {op["id"]: op for op in registry}
+    results = []
+    for oid in plan["order"]:
+        carr = by_id[oid].get("carriers", [])
+        if not carr:
+            results.append({"op": oid, "script": None, "flag": None,
+                            "rc": None, "skipped": "死算子（无载体）"})
+            continue
+        for c in carr:
+            r = _run_one(root, c.get("script", ""), c.get("check", ""), timeout)
+            results.append({"op": oid, "script": c.get("script", ""),
+                            "flag": c.get("check", ""), "rc": r["rc"],
+                            "stdout_tail": r.get("stdout_tail", ""),
+                            "stderr_tail": r.get("stderr_tail", "")})
+    executed = [r for r in results if r.get("rc") is not None]
+    dead = [r for r in results if r.get("rc") is None]
+    ok = bool(executed) and all(r["rc"] == 0 for r in executed) and not dead
+    if write_receipt:
+        try:
+            _append_weave_receipt(seeds, plan, results, ok, receipt_path)
+        except Exception as e:
+            print("weave 收据写入失败（不阻断执行结果）：%s" % e,
+                  file=sys.stderr)
+    return {"plan": plan, "results": results, "ok": ok}
+
+
+def _append_weave_receipt(seeds, plan, results, ok, receipt_path=None):
+    """weave 收据：与 drive 同族同文件（action=weave-<种子连写>）；织序/回合
+    切割/未登记目标/逐载体 rc 进 weave 字段。落盘走 _write_receipt 单一面。"""
+    import hashlib
+    import re as _re
+    from datetime import datetime, timezone
+    slug = _re.sub(r"[^0-9A-Za-z_-]+", "_",
+                   "+".join(str(s) for s in seeds))[:40] or "empty"
+    rid = "WEV-%s-%s" % (slug,
+                         datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+    blob = "\n".join(str(r.get("stdout_tail") or "") for r in results)
+    _write_receipt({
+        "id": rid,
+        "action": "weave-%s" % slug,
+        "cmd": ["growth_operators.py", "weave"] + [str(s) for s in seeds],
+        "rc": 0 if ok else 1,
+        "stdout_sha": hashlib.sha256(
+            blob.encode("utf-8", "replace")).hexdigest()[:16],
+        "stderr_tail": "",
+        "before": {},
+        "after": {},
+        "at": datetime.now(timezone.utc).isoformat(),
+        "weave": {"seeds": [str(s) for s in seeds],
+                  "order": plan["order"], "feedback": plan["feedback"],
+                  "unknown": plan["unknown"],
+                  "results": [{k: r.get(k) for k in
+                               ("op", "script", "flag", "rc", "skipped")}
+                              for r in results]},
+    }, receipt_path)
+
+
+# ---------------------------------------------------------------------------
 # 族映射
 # ---------------------------------------------------------------------------
 def family_map(registry=None):
@@ -592,6 +689,130 @@ def selftest():
     results, ok = dispatch_run(tmp, "x_run", registry=reg)
     rep(ok and results and results[0]["rc"] == 0, "正控9：dispatch 端到端真跑载体 rc=0")
 
+    # R494 drive 自证：环图终止（visited 防环）＋环边如实＋未知种子拒＋
+    # 死算子成员 fail-closed＋收据 schema（注入临时路径，不碰真实热收据）。
+    # 负例判别：无 visited 的 BFS 在环图上死循环——本组通过即防环生效。
+    _mk = lambda oid, drives, carr: {
+        "ord": 1, "id": oid, "name": oid, "layer": "test", "verb": "",
+        "law": "", "prereq": [], "drives": drives, "pattern": "",
+        "carriers": carr, "consumers": [], "status": "implemented", "gap": ""}
+    _probe = [{"script": "ok_probe.py", "check": ""}]
+    reg = [_mk("cyc_a", ["cyc_b"], _probe), _mk("cyc_b", ["cyc_c"], _probe),
+           _mk("cyc_c", ["cyc_a", "ghost_op"], _probe)]
+    order, cycles = drive_closure(reg, "cyc_a")
+    rep(order == ["cyc_a", "cyc_b", "cyc_c"],
+        "drive 闭包：环图 BFS 终止（visited 防环·死循环负例）")
+    rep(len(cycles) == 2 and {c["to"] for c in cycles} == {"cyc_a", "ghost_op"}
+        and {c["why"] for c in cycles} == {"回边", "未登记"},
+        "drive 闭包：回边＋未登记目标如实报（不隐藏不静默丢）")
+    try:
+        drive_closure(reg, "no_such_seed")
+        rep(False, "drive 未知种子应抛 KeyError")
+    except KeyError:
+        rep(True, "drive 未知种子被拒（KeyError·退出码 2 通道）")
+    r = dispatch_drive(tmp, "cyc_a", registry=reg,
+                       receipt_path=tmp / "receipts.json")
+    rep(r["ok"] and len(r["results"]) == 3,
+        "drive 端到端：3 算子闭包真跑载体 rc=0")
+    rd = json.loads((tmp / "receipts.json").read_text(encoding="utf-8"))
+    rec = rd["receipts"][-1]
+    rep(rec["id"].startswith("DRV-cyc_a-") and rec["action"] == "drive-cyc_a"
+        and rec["rc"] == 0
+        and rec["drive"]["order"] == ["cyc_a", "cyc_b", "cyc_c"],
+        "drive 收据 schema：id/action/rc/drive 闭包完整（acl 收据同族）")
+    reg_dead = [_mk("drv_seed", ["drv_dead"], _probe), _mk("drv_dead", [], [])]
+    r2 = dispatch_drive(tmp, "drv_seed", registry=reg_dead,
+                        receipt_path=tmp / "r2.json")
+    rep(not r2["ok"] and any(x.get("rc") is None for x in r2["results"]),
+        "drive 死算子成员→ok=False（fail-closed·驱动链断即报·不洗白）")
+    order_real, cycles_real = drive_closure(OPERATORS, "topology")
+    rep(len(order_real) >= 5 and any(c["why"] == "回边" for c in cycles_real),
+        "drive 真实注册表：topology 闭包 ≥5 算子且 FEEDBACK 回边显形（%d 算子）"
+        % len(order_real))
+
+    # R495 weave 自证：多种子并＋依赖拓扑织序（prereq/drives 同向源先于目标）
+    # ＋环回边切割显形为飞轮回合＋死算子 fail-closed＋收据 schema。
+    # 判别负例：无回边切割的 DFS 在环图上死循环（本组通过＝切割纪律生效）；
+    # 拓扑性质＝非 feedback 边必满足源先于目标、feedback 边必违序（环闭合边）
+    # ——随机序/BFS 序必在某处违反，性质断言有判别力。
+    def _weave_order_ok(plan, reg):
+        by_id_w = {o["id"]: o for o in reg}
+        idx = {oid: i for i, oid in enumerate(plan["order"])}
+        fb = {(f["from"], f["to"]) for f in plan["feedback"]}
+        nset = set(plan["order"])
+        for n in nset:
+            op = by_id_w[n]
+            for d in op.get("drives", []):
+                if d in nset and (n, d) not in fb and idx[n] > idx[d]:
+                    return False
+            for p in op.get("prereq", []):
+                if p in nset and (p, n) not in fb and idx[p] > idx[n]:
+                    return False
+        return True
+
+    reg_w = [_mk("w_a", ["w_b"], _probe), _mk("w_b", ["w_c"], _probe),
+             _mk("w_c", ["w_a", "ghost_w"], _probe)]
+    plan_w = weave_closure(reg_w, ["w_a"])
+    rep(plan_w["order"] == ["w_a", "w_b", "w_c"]
+        and plan_w["feedback"] == [{"from": "w_c", "to": "w_a", "why": "回边"}]
+        and plan_w["unknown"] == [{"from": "w_c", "to": "ghost_w",
+                                   "why": "未登记"}],
+        "weave 织序：环图 DFS 终止＋回边切割显形＋未登记如实报（无切割负例）")
+    idx_w = {o: i for i, o in enumerate(plan_w["order"])}
+    rep(_weave_order_ok(plan_w, reg_w)
+        and all(idx_w[f["from"]] > idx_w[f["to"]] for f in plan_w["feedback"])
+        and all(plan_w["order"].count(o) == 1
+                for o in ("w_a", "w_b", "w_c")),
+        "weave 拓扑纪律：非 feedback 边全满足源先于目标·feedback 边必违序·节点恰一次")
+    reg_w2 = reg_w + [_mk("w_x", ["w_y"], _probe), _mk("w_y", [], _probe)]
+    plan_m = weave_closure(reg_w2, ["w_a", "w_x"])
+    rep(sorted(plan_m["order"]) == ["w_a", "w_b", "w_c", "w_x", "w_y"]
+        and len(plan_m["order"]) == len(set(plan_m["order"]))
+        and _weave_order_ok(plan_m, reg_w2)
+        and plan_m["feedback"] == [{"from": "w_c", "to": "w_a", "why": "回边"}],
+        "weave 多种子：闭包并无重复＋拓扑纪律多种子下不变")
+    try:
+        weave_closure(reg_w, ["no_such_seed"])
+        rep(False, "weave 未知种子应抛 KeyError")
+    except KeyError:
+        rep(True, "weave 未知种子被拒（KeyError·退出码 2 通道）")
+    try:
+        weave_closure(reg_w, ["flywheel"], patterns=[])
+        rep(False, "weave flywheel 别名不可解析应抛 KeyError")
+    except KeyError:
+        rep(True, "weave flywheel 别名 fail-closed（PATTERNS 缺 growth-verbs 即拒）")
+    reg_wd = [_mk("w_seed", ["w_dead"], _probe), _mk("w_dead", [], [])]
+    r_wd = dispatch_weave(tmp, ["w_seed"], registry=reg_wd,
+                          receipt_path=tmp / "weave_dead.json")
+    rep(not r_wd["ok"] and any(x.get("rc") is None for x in r_wd["results"]),
+        "weave 死算子成员→ok=False（fail-closed·织中断即断·与 drive 同纪律）")
+    r_we = dispatch_weave(tmp, ["w_a"], registry=reg_w,
+                          receipt_path=tmp / "weave_receipts.json")
+    rep(r_we["ok"] and len(r_we["results"]) == 3,
+        "weave 端到端：3 算子织序真跑全载体 rc=0")
+    rdw = json.loads((tmp / "weave_receipts.json").read_text(encoding="utf-8"))
+    recw = rdw["receipts"][-1]
+    rep(recw["id"].startswith("WEV-w_a-") and recw["action"] == "weave-w_a"
+        and recw["rc"] == 0
+        and recw["weave"]["order"] == ["w_a", "w_b", "w_c"]
+        and recw["weave"]["feedback"] == [{"from": "w_c", "to": "w_a",
+                                           "why": "回边"}],
+        "weave 收据 schema：id/action/rc/weave 织序＋回合完整（acl 收据同族）")
+    _gw_pat = next((p for p in PATTERNS if p.get("id") == "growth-verbs"), None)
+    gw = _gw_pat.get("members", []) if _gw_pat else []
+    plan_f = weave_closure(OPERATORS, ["flywheel"])
+    rep(bool(gw) and all(m in plan_f["order"] for m in gw)
+        and plan_f["resolved"].get("flywheel") == gw
+        and len(plan_f["order"]) == len(set(plan_f["order"]))
+        and _weave_order_ok(plan_f, OPERATORS) and plan_f["feedback"],
+        "weave 真实注册表：flywheel→growth-verbs 全成员入织＋拓扑纪律＋回合显形（%d 算子·%d 切割）"
+        % (len(plan_f["order"]), len(plan_f["feedback"])))
+    plan_mr = weave_closure(OPERATORS, ["flywheel", "reconcile"])
+    rep("reconcile" in plan_mr["order"]
+        and len(plan_mr["order"]) == len(set(plan_mr["order"]))
+        and _weave_order_ok(plan_mr, OPERATORS),
+        "weave 真实注册表：flywheel+reconcile 多种子并（治理股入织）拓扑纪律不变")
+
     ok_all = all(v for _, v in rows)
     return ok_all, rows
 
@@ -619,8 +840,12 @@ def _print_audit(a, as_json):
 def main():
     ap = argparse.ArgumentParser(description="生长算子统一入口与协同层（R482）")
     ap.add_argument("command", nargs="?", default="status",
-                    choices=["status", "list", "map", "run", "chain", "audit", "selftest"])
-    ap.add_argument("target", nargs="?", help="run/chain 的算子 id 或链 id")
+                    choices=["status", "list", "map", "run", "chain", "drive",
+                             "weave", "audit", "selftest"])
+    ap.add_argument("target", nargs="?",
+                    help="run/chain/drive 的算子 id 或链 id；weave 第一种子（或 flywheel）")
+    ap.add_argument("seeds", nargs="*",
+                    help="weave 的追加种子（与 target 合并为多种子协同编织）")
     ap.add_argument("--root", default=str(DEFAULT_ROOT))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--flag", default=None, help="run/chain 时覆盖载体缺省 check flag")
@@ -697,6 +922,51 @@ def main():
                   ("rc=%d" % r["rc"]) if r else p.get("error", ""))
         print("chain %s：%s" % (args.target, "OK" if ok else "FAIL"))
         return 0 if ok else 1
+
+    if args.command == "drive":
+        if not args.target:
+            print("用法：growth_operators.py drive <op-id>", file=sys.stderr)
+            return 2
+        try:
+            r = dispatch_drive(root, args.target)
+        except KeyError as e:
+            print("ERROR", e.args[0] if e.args else e, file=sys.stderr)
+            return 2
+        for c in r["cycles"]:
+            print("环边 %s→%s（%s）——BFS 以 visited 终止；环是拓扑物理性质（FEEDBACK 回边）"
+                  % (c["from"], c["to"], c["why"]))
+        for oid in r["order"]:
+            rs = [x for x in r["results"] if x["op"] == oid]
+            print("[%s] 载体 rc=%s" % (oid, ",".join(str(x["rc"]) for x in rs) or "无载体"))
+        print("drive %s：%s（闭包 %d 算子；收据已写入 %s）"
+              % (args.target, "OK" if r["ok"] else "FAIL",
+                 len(r["order"]), RECEIPT_REL))
+        return 0 if r["ok"] else 1
+
+    if args.command == "weave":
+        seeds = ([args.target] if args.target else []) + list(args.seeds or [])
+        if not seeds:
+            print("用法：growth_operators.py weave <seed-op-id|flywheel> [seed2 ...]",
+                  file=sys.stderr)
+            return 2
+        try:
+            r = dispatch_weave(root, seeds)
+        except KeyError as e:
+            print("ERROR", e.args[0] if e.args else e, file=sys.stderr)
+            return 2
+        for f in r["plan"]["feedback"]:
+            print("飞轮回合切割 %s→%s（%s）——回边切割显形；织序以拓扑纪律终止，环不隐藏"
+                  % (f["from"], f["to"], f["why"]))
+        for u in r["plan"]["unknown"]:
+            print("未登记驱动目标 %s→%s（如实报不静默丢）" % (u["from"], u["to"]))
+        for oid in r["plan"]["order"]:
+            rs = [x for x in r["results"] if x["op"] == oid]
+            print("[%s] 载体 rc=%s" % (oid, ",".join(str(x["rc"]) for x in rs) or "无载体"))
+        print("weave %s：%s（织 %d 算子 · %d 飞轮回合切割；收据已写入 %s）"
+              % ("+".join(seeds), "OK" if r["ok"] else "FAIL",
+                 len(r["plan"]["order"]), len(r["plan"]["feedback"]),
+                 RECEIPT_REL))
+        return 0 if r["ok"] else 1
 
     if args.command == "audit":
         a = audit(root)

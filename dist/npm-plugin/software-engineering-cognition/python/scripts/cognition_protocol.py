@@ -62,6 +62,34 @@ SNAPSHOT = ROOT / "archive" / ".contribution-snapshot.json"
 LAYERS = {"L1": "mechanism", "L2": "domain-criteria", "L3": "project-content"}
 SHAREABLE = {"L1", "L2"}
 
+# R493 节点白名单（共享安全 P1·SOP 131§二）：sync-from 只吸收白名单内节点。
+# 白名单文件：archive/.node-allowlist.json（node_id＋pubkey＋授权层＋裁定人）。
+# 向后兼容：文件不存在或空→允许所有节点（现状行为）；文件存在且有条目→只允许白名单内节点。
+ALLOWLIST_REL = "archive/.node-allowlist.json"
+
+def _load_allowlist(root=None):
+    """加载节点白名单。返回 {node_id: {"pubkey": ..., "layers": [...], "adjudicator": ...}} 或 None（文件不存在/空）。"""
+    if root is None:
+        root = Path(__file__).resolve().parent.parent
+    af = Path(root) / ALLOWLIST_REL
+    if not af.is_file():
+        return None  # 文件不存在→允许所有（向后兼容）
+    try:
+        # R493：用 utf-8-sig 兼容 BOM（PowerShell Out-File 默认加 BOM）
+        data = json.loads(af.read_text(encoding="utf-8-sig"))
+        nodes = data.get("nodes", [])
+        if not nodes:
+            return None  # 空列表→允许所有
+        return {n["node_id"]: n for n in nodes if "node_id" in n}
+    except Exception:
+        return None  # 解析失败→允许所有（fail-open·不阻断共享·但日志应记录）
+
+def _is_node_allowed(node_id, allowlist):
+    """检查节点是否在白名单内。allowlist=None→允许所有（向后兼容）。"""
+    if allowlist is None:
+        return True
+    return node_id in allowlist
+
 # export 固定四件产物（顺序即清单顺序，保证确定性）。
 BUNDLE_FILES = ("manifest.json", "BRANCH.txt", "COMMIT.txt", "PR-BODY.md")
 
@@ -191,6 +219,46 @@ def _sha(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
+def _registry_fingerprint(root=None):
+    """当期判据注册表指纹：state.json objects 的 (id,state,gate_consumer) 排序哈希前16位。
+
+    单源定义——external_absorption.py 复用本函数，保证「源端 contribute 打戳」与
+    「吸收端比对」用同一指纹，防两处实现漂移（SOP 131§十 吸收半环通电前提·R493）。
+    state.json 缺/空/不可读 → None（吸收端对齐降级 stamp-present-registry-unavailable）。
+    """
+    sp = Path(root if root is not None else ROOT) / "state.json"
+    if not sp.is_file():
+        return None
+    try:
+        st = json.loads(sp.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    objs = st.get("objects") or []
+    core = sorted(
+        (o.get("id"), o.get("state"), o.get("gate_consumer"))
+        for o in objs if isinstance(o, dict)
+    )
+    if not core:
+        return None
+    return _sha(json.dumps(core, ensure_ascii=False))
+
+
+def _plugin_version():
+    """尽力读取插件版本（dist package.json 的 version 字段）；不可得 → "unknown"。
+
+    仅溯源用——吸收端对齐检只用 epoch.criteria_registry_hash，不依赖本值。
+    """
+    p = ROOT / "dist" / "npm-plugin" / "software-engineering-cognition" / "package.json"
+    if p.is_file():
+        try:
+            v = json.loads(p.read_text(encoding="utf-8")).get("version")
+            if v:
+                return str(v)
+        except (json.JSONDecodeError, OSError):
+            pass
+    return "unknown"
+
+
 def _load_jsonl(path):
     if not path.is_file():
         return []
@@ -236,6 +304,14 @@ def contribute(args, apply=False):
         "baseline": args.baseline or "unset",
         "ts": _now(),
         "status": "proposed",
+        # R493 epoch 戳（吸收半环通电前提·SOP 131§十）：源端打版本/轮次/注册表指纹，
+        # 使吸收端 external_absorption.alignment_state 能判 aligned/drifted（否则恒 unknown-epoch）。
+        # 仅溯源·不入 _entry_hash（dedup 不变）·不入 _signable（签名仍只覆盖内容身份）。
+        "epoch": {
+            "plugin_version": _plugin_version(),
+            "round": args.round or "",
+            "criteria_registry_hash": _registry_fingerprint(),
+        },
     }
     entry["hash"] = _entry_hash(entry)
     # R48：节点身份签名（有 ~/.cognition/node.key 或 --sign 时签）
@@ -564,6 +640,32 @@ def selftest():
             m = merge(argparse.Namespace(resolve=None, winner=None))
             check("冲突检出且不自动合并", m.get("conflicts") == 1 and m.get("unresolved") == 1)
 
+            # R493 epoch 戳（吸收半环通电前提·源端打戳·单源指纹）——不重置 CONTRIB·按 id 取 crit-E
+            ep = argparse.Namespace(id="crit-E", contributor="alice", round="R493",
+                                    claim="epoch 戳条目", layer="L1", evidence="manual", baseline="0.7")
+            contribute(ep, apply=True)
+            row_e = next((r for r in _load_jsonl(CONTRIB) if r.get("id") == "crit-E"), None)
+            epoch = row_e.get("epoch") if row_e else None
+            check("epoch 戳落盘（三件齐）",
+                  bool(epoch) and all(k in epoch for k in ("plugin_version", "round", "criteria_registry_hash")))
+            check("epoch.criteria_registry_hash 与单源指纹一致",
+                  bool(epoch) and epoch.get("criteria_registry_hash") == _registry_fingerprint())
+            check("epoch.round 跟随贡献轮", bool(epoch) and epoch.get("round") == "R493")
+            check("epoch 不入 _entry_hash（dedup/签名不受 epoch 影响）",
+                  bool(row_e) and _entry_hash({k: v for k, v in row_e.items() if k != "epoch"}) == row_e.get("hash"))
+            check("_registry_fingerprint 缺 state.json → None",
+                  _registry_fingerprint(Path(td) / "no-such-root") is None)
+            fake_root = Path(td) / "fp-root"
+            fake_root.mkdir(parents=True, exist_ok=True)
+            (fake_root / "state.json").write_text(
+                json.dumps({"objects": [{"id": "c1", "state": "active", "gate_consumer": "g"}]}),
+                encoding="utf-8")
+            _fp1 = _registry_fingerprint(fake_root)
+            _fp2 = _registry_fingerprint(fake_root)
+            check("_registry_fingerprint 确定性（同输入同指纹·非空）", _fp1 == _fp2 and bool(_fp1))
+            # 清理 crit-E·恢复 CONTRIB 至本块前状态（否则 crit-E 计入后续 publish 快照→破坏「败者不传播」count==1）
+            _write_jsonl(CONTRIB, [r for r in _load_jsonl(CONTRIB) if r.get("id") != "crit-E"])
+
             # E1 未裁定冲突 → export 拒绝、目录无文件。
             e1out = Path(td) / "bundle-e1"
             e1 = export(argparse.Namespace(out=str(e1out)), apply=True)
@@ -726,12 +828,18 @@ def sync_from(shared=None, apply=False):
     if not sd.is_dir():
         return {"ok": False, "error": "共享目录不存在：%s" % sd}
     nid = node_id_of()
-    found, results = [], []
+    # R493 节点白名单过滤（共享安全 P1·SOP 131§二）
+    allowlist = _load_allowlist()
+    found, results, skipped = [], [], []
     for d in sorted(sd.iterdir()):
         if not d.is_dir() or d.name == nid:
             continue
         f = d / "contrib.jsonl"
         if not f.is_file():
+            continue
+        # R493：白名单过滤（文件不存在或空→允许所有·向后兼容）
+        if not _is_node_allowed(d.name, allowlist):
+            skipped.append(d.name)
             continue
         found.append(d.name)
         # R48：用节点自己的公钥（node.json 内 pubkey）验签——不是本节点公钥
@@ -747,7 +855,8 @@ def sync_from(shared=None, apply=False):
         results.append({"node": d.name, "added": r.get("added"), "dup": r.get("skipped_dup"),
                         "verified": r.get("verified_sig"), "unsigned": r.get("unsigned")})
     return {"ok": True, "action": "written" if apply else "dry-run",
-            "shared": str(sd), "nodes_found": found, "results": results}
+            "shared": str(sd), "nodes_found": found, "results": results,
+            "skipped_not_in_allowlist": skipped if skipped else None}
 
 
 def main():

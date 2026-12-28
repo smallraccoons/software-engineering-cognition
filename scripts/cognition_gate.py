@@ -4129,6 +4129,38 @@ def check_governance_trigger(root, fresh=False):
     return errors, warnings, rows
 
 
+def check_cognition_surface(root, fresh=False):
+    """R498 认知面回流门禁：审「插件治理工作×practice-log 回流滞后」（H-0784 机制化）。
+
+    第一性：H-0784（插件自有认知宿主无关落工作区正源 practice-log/，智能体记忆
+    宿主特定且插件不得写入）2026-12-28 同日两次被违反——插件发布机制认知被智能体
+    写进灵枢（智能体记忆），工作区零留痕。H-0784 作为判据拦不住（门禁审工作区产物，
+    误写发生在智能体侧、插件不可见）；R497 载体新鲜度也拦不住（practice-log 新鲜≠
+    回流正确）。本检位审边界违反的工作区侧必然后果：治理工作须伴随 practice-log
+    回流，滞后报红（WARN>3 天 / ERROR>14 天）。诚实边界：不冒充检测「写进了灵枢」
+    （插件不可见外部记忆 store），守工作区侧必然后果；滞后是欠账上界非欠账本身
+    （round_alignment 同口径）。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import cognition_surface as _cs
+        e, w, r = _cs.check(str(root))
+        ok_s, _rows_s = _cs.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("认知面回流检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "SURFACE-ROUTE", "level": "检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("认知面回流自证未通过（判别力退化：坏样本未被抓出）")
+    return errors, warnings, rows
+
+
 def check_abstraction_lattice(root):
     """R319 抽象格体检位：审「SOP/LOOP 关系量纲×粒度×层次×主次」四控制维度。
 
@@ -7840,6 +7872,10 @@ def main():
     errors.extend(_gt_err)
     warnings.extend(_gt_warn)
     rows.extend(_gt_rows)
+    _cs_err, _cs_warn, _cs_rows = check_cognition_surface(root, fresh=_fresh)
+    errors.extend(_cs_err)
+    warnings.extend(_cs_warn)
+    rows.extend(_cs_rows)
     _al_err, _al_warn, _al_rows = check_abstraction_lattice(root)
     errors.extend(_al_err)
     warnings.extend(_al_warn)
@@ -8226,10 +8262,14 @@ def main():
         import verdict as _vd2
         # 不传 root：收据是**引擎**的属性，由 verdict 经 paths.eng() 自行定位
         # （门禁的 `root` 在 mode=target 下指向被审计项目，用它拼引擎资产会崩）。
+        # R498 state_root 单独传（不改收据位置，只扩缓存键）：收据 source_hash 只覆盖
+        # 引擎语料，安装态门禁裁定亦依赖状态侧输入；_gate_cached 键窄于对象＝缓存吃掉
+        # 修复（R210 同母规则）。旧收据缺 state_source_hash → 消费方 fail-closed 重跑一次恢复。
         _vok, _vnote = _vd2.write(
             "PASS" if exit_code == 0 else "FAIL",
             exit_code=exit_code, n_err=len(errors), n_warn=len(warnings),
             n_matrix=len(rows), elapsed_ms=int(_t_total),
+            state_root=str(root),
             # R177：除了计数，还要**清单**。只存 n_warn=82 时，"82 持平"只是
             # 基数持平，集合可以完全不同，而人只能靠记忆判断——那是在场依赖。
             errs=_vd2.warn_digest(errors), warns=_vd2.warn_digest(warnings))

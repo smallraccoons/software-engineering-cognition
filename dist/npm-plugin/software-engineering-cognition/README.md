@@ -16,7 +16,9 @@
 
 - 以 npm 官方 `@coco_water/dsh-plugin` 的 `dist-tags` 为准，版本与校验值请当场查询，本文件不写死快照数字。
 - DeepSeek Harness 内安装：`dsh plugin --profile <档名> add @coco_water/dsh-plugin`，装后调用 `selftest` 确认可调用。
-- 自证：完整协议自证 `python python/scripts/mcp_server.py --selftest`（S1–S10）；分发包自证 `node scripts/selftest.mjs`（C1–C9）。
+- **Python 开箱即用（0.3.3+）**：插件自动解析解释器（解析链：`config.python` > DSH 自带运行时 `~/.dsh/dsh-runtimes/*/dependencies/python` > 平台默认 `py -3`/`python3`），逐候选健康探测（`import sys` 须 exit 0）。新装 Windows 上 `python` 常为微软商店占位符（exit 9009）——旧版会 bridge 启动失败、工作台只显裸 HTTP 404；0.3.3+ 自动落到可用解释器，全部候选失败时工作台呈现尝试链与修复建议（不再裸 404）。
+- **安装态故障排查（0.3.3 三层修复）**：① 工作台「数据通道不可用 / HTTP 404」→ 解释器未就绪致端点未注册（0.3.2 及以前）；0.3.3+ 自动解析解释器，全部候选失败时工作台呈现尝试链与修复建议，不再裸 404。② 「状态根未定」→ 配置 `config.root` 指向状态根；状态根未初始化时运行 `python python/scripts/bootstrap.py --state <工作区>`（工作台报错文案含此指引）。③ 门禁段显「请先运行门禁」但门禁已跑过 → 收据是引擎属性（`verdict.write` 不传 root、落引擎 `archive/`），0.3.3+ 端点自动回落引擎根收据并诚实标注来源（`receipt_from`）；MCP gate 缓存读写同源＋双侧哈希键（引擎＋状态），旧收据 fail-closed、重跑一次即恢复。0.3.4+：收据真缺（首装或插件更新清空引擎根）时，插件在启动与工作台首次打开时自动后台跑一次门禁自举（单飞锁防重复运行、超 30 分钟陈旧锁自动接管），期间工作台诚实显「门禁自举运行中」、1-2 分钟后刷新即见裁定——不再需要带外手动跑门禁。简报收据相反：归属＝状态根（从项目方向契约派生），端点只读状态根、**不打引擎回落**（引擎简报是引擎自述，冒充项目简报＝假绿）；前置＝用户批准方向契约 `archive/.direction.json`（人工闸门，脚本不可代填），生成须带状态根：`executive_brief.py --write --root <状态根>`——裸 `--write` 收据落引擎根、面板永远读不到（0.3.3+ 写侧检测到该陷阱会 stderr 提示）。
+- 自证：完整协议自证 `python python/scripts/mcp_server.py --selftest`（S1–S23）；分发包自证 `node scripts/selftest.mjs`（C1–C12）。
 - 市场可见性以 catalog 实际收录为准，未收录不影响按包名直装。
 
 ---

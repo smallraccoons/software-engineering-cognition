@@ -6666,3 +6666,193 @@ R464 三主题元深挖·编号分叉修复·三机制落地（自主螺旋·改
 - falsifier: 若 borrowed_from 被证系可靠消费信号、或扫描 surfaced 出明确判据级真消费应记而被静默否决、或 N-377 真相关轮次被消费而未捕获，则本发现被证伪
 - reverse_target: scripts/borrowed_from_scan.py（诊断机制·第一性落点·只 surface 不自动记）
 - reflow_to: 未来复盘消费审查（借源扫描 surface＋逐条 SOP-125 结构化判定·不把借源当消费·真相关轮次 N-377 优先捕获）
+
+## R494 认知插件审视与优化（门禁一致性＋算子主动驱动＋刷新/内化 SOP 非实例修复·本会话）
+
+**主题**：目标＝推进认知插件审视与优化（自动运行门禁/一致性检查，消融修复/登记矛盾、错误与警告，推进算子主动驱动机制）；用户质询驱动：「刷新 SOP 统一了吗？怎么还有很久前的记忆？内化 SOP 有缺陷吗？推进第一性非实例修复。」
+
+**一、根因修复（主链 tree-6b3ccd6e518780a8）**
+
+1. 根因⑥ LF 散文锚点：landing_link.py skill: 分支由「锚文本存在」改 _anchor_resolves_to_heading 真实属性判定（与 doc: 分支同型，消同量两实现两读数）；_skill_anchor_selftest 3/3；6 条真实例（H-0165/0503/0504/0512/0514/0583）重锚到所在节真实标题（标题程序提取防转录错，存档点可回滚）；终态 landing_forms prose=0 unresolvable=0 ok=True。H-0506 由机制修复消解（17 卷真实标题）。
+2. 根因⑦ AD-1：repair_history.py entry_id/key 改内容派生（_rec_sha sha256[:8]/[:12]），头部插入不平移既有 id（判别案负例＝旧实现必平移）；selftest 6/6；addr_probe 终态未挂账命中 0（已挂账 2 处为 peer skill 展示序号，语义即位置，不属射程）。
+3. 契约②（references/128 §六声明债务清偿）：gate 增设 check_growth_operators 体检位（SR 后 RA 前接线；直调 errors=[] warnings=[]，算子 10/10 implemented/consumed，判别力自证在场）；carrier-manifest 登记 growth-operators-entry-v1（16 模式/16 声明消费/0 死骨架/0 未声明，SR 面 A 验证）；criteria-index 登记判据（CT 硬门禁 ct_hard=True 下 orphan 必判红——注册为强制项；验证 orphan/stale/consumerless 全空）。references/128 §四/§六/§七＋growth_operators docstring＋manifest why 欠账文本诚实更新（18 项自证、频率轴 drive 路径部分可测）；债务史留台账不抹除。
+4. drive 主动驱动算子：growth_operators drive_closure（沿 drives 边 BFS 闭包·visited 防环终止·回边与未登记目标如实报）＋dispatch_drive＋执行收据（archive/.execution-receipts.json，与 active_cognition_loop 同族）；selftest 18 案 PASS（含环图死循环负例、死算子 fail-closed）；顺序边界诚实声明入 docstring（BFS 语义序≠after 拓扑序，全量顺序安全刷新仍属 execute-all 射程，drive 不替代）。
+
+**二、用户质询驱动的非实例修复（SOP 树 tree-32aeeb8a73940439·双子智能体只读诊断＋本人代码核验）**
+
+A. ds_refresh 一等动作（DS 陈旧自愈触发器）：此前 DS 刷新只作为 post_execute/_run_ds_adapter 副作用——失败 print 进无人持久化的 stdout、post 抛错即被跳过且无痕迹（今日 DS 陈旧而收据零记录的机制成因）、仓库内零记账、DS 陈旧双向阻塞轮转预检/回滚（gate:983-1023 check_skill_distribution rc=2 ERROR；rotate selftest:795,808 实证非尺寸族）。三件落地：①acl_actions 增 ds_refresh 动作（after=mechanism_map_refresh——载荷含 .mechanism-map.json；args=--if-stale --ledger）；②dsh_skill_adapter 加 --ledger（仓库内诚实账本：安装事实哈希＋现算哈希＋state，两量分开陈述不合成；失败也落账本 state=failed——fail-visible 取代 print 进虚空）＋--if-stale（in-sync 秒退，消解轮转双跑第二遍）；③cognition_loop_ext _run_ds_adapter 连同 COGNITION_ROTATE_ACTIVE 门控退役（轮转侧 _refresh_after_move 保留为纵深，幂等正确）。三路实证：stale→derive（changed=6，artifact f080b53ddf7e）/absent→derive（临时目标 606 文件全量）/fail-closed（目标缺 SKILL.md rc=1）；账本 schema 实证（artifact_hash==current_artifact_hash，state=in-sync，verify_rc=0，n_files=606，external_refs=0）。
+B. 落位口径单源化（实例#1 修复）：practice_reflow.evaluate_harvest_text 弃「landing 非空＝landed」谓词（与 harvest.py:522-524 R178「pending-rule 不计入＝不用『说了要建』冒充『建了』」直接冲突；R181 :544-568 显式未决机制被绕开），改复用 harvest._landing_forms 单源（harvest.py:184-185「形态判定只保留一处实现」先例；无循环导入）；模块/函数 docstring 已固化错误口径处同步更正；selftest 案5 改判别案 9/9 PASS——负例（landing="pending-rule:fam:X@2099" 须判 pending）旧口径不开火、修后开火＝判别力实证。预期 landed 365→243、closure 44.6%→29.7%（虚高 ~15pp，此前每轮进螺旋报告 spiral_run.py:414-423）。
+C. impl 射程卫生（同族第 7 次收网）：verdict.SELF_OUTPUTS 增 .workbench-cache.json（MCP 桥运行时缓存，全仓 .py 零引用，每轮被重写——14:04 实测仍在写）＋.ds-refresh.json（ds_refresh 账本，"at" 时间戳每轮必变）；漏登记则 impl_hash 每轮变→gate check_specimens 永久红（R352/R360/R366/R413 同族教训）。诚实边界：.work-context.json 不排除——它是 R493 surfacing 认知输入（active_cognition_loop.py:111 声明）、gate 不读它、至多每轮由操作者写一次、R353 无命中沿用路径可吸收，无受害证据不动刚建机制。
+
+**三、登记欠账（非实例·附判别自证设计·不扩本轮写范围）**
+
+1. specimens 超时活锁：ACTION_TIMEOUT=900s＜全量最坏耗时（今日 rc=124 收据 EX-specimens_refresh-20261228T055810Z 在案；超时不写 state→下轮重跑同一集合）。方向：逐样本检查点，或超时与 BUDGET_FLOOR×N/并行度下界对齐（specimens.py:59-61 量已有）。
+2. specimens 枢纽耦合：20/26 样本 criterion 定义于 cognition_gate.py——改 gate 一次＝affected≈全量（今日实测 affected=21）。方向：样本 schema 增 covers 声明字段（声明优先于正则推导），或 gate 按判据族拆分。
+3. SP-WO-NOWRITER/AIRDECL criterion="write_points.audit" 不可解析→依赖集=∅→增量模式永不复跑；register()（specimens.py:84-124）不校验 criterion 可解析性。方向：登记入口校验（criterion 须解析出≥1 定义文件或显式 "*"，否则拒登记）。
+4. N4：check_skill_distribution 无任何负例样本（26 样本 criterion 无一映射）——ERROR 级门禁检查缺负例覆盖；L3「为修缺陷而生须有样本」是缺陷驱动的事后补救，对从未由缺陷而生的检查构成循环豁免。方向：注册负例（DSH_SKILLS_DIR 指临时目录＋陈旧回执→期望「DS 知识态已过期」ERROR）。
+5. churn 探测器：「每轮被重写但未入 SELF_OUTPUTS」的文件靠事后发现（已第 7 次）；方向：连续 N 轮哈希变而源未改→报「疑似缓存污染 impl 射程」。
+6. 刷新预算台账：收据间隔可算每动作耗时但无 SOP 消费；rc=124 无登记出口。方向：rc≠0 且 124→欠账登记（期限律对齐）。
+7. 轮转前 DS 有界自愈：DS 陈旧→预检拒→轮转不能跑→DS 永不刷新死锁；尺寸族已有豁免（R494 rotate_archive.py:460-474）而 DS 族无。方向：预检失败分类器把 DS 陈旧路由到「跑 ds_refresh 后有界重试一次」，仍红才拒——不豁免（DS 不是尺寸问题）。
+8. journey_review SLEEP_KEYWORDS 口径统一裁定：「DS 知识态已过期」在 gate/轮转是阻断级 ERROR，在 journey_review.py:116-119 是守夜点豁免——要么自愈（则不该是守夜点），要么挂账处置（obs/waived＋期限），不得两头解释。
+9. 内化 SOP 四非实例缺陷（双诊断②，各附判别自证）：①真吸收率三腿全自声明（reflow_to 写实存文件路径即「已回流」reflow_guard.py:362-378；reuse 记录 evidence 可选且从不校验 reuse_engagement.py:104；gv_practice 等级自报）→提案：复用记录证据可核化（不可解析证据不计、同轮同认知去重）。②S24-S28 无判别力（S26 异常分支也 PASS spiral_run.py:785-787、S28 恒真式＋ok=False 绕过 :792-796、S27 只锚七腿中两腿 :789-791）且非每轮自动（SELFTESTS 列表 :63-71 不含自身）→提案：判别化改造＋S29/S30 负例（合成 reflowed∧reuse=0 须产 landed_not_reused）＋纳入每轮 SELFTESTS 或 gate 体检位。③443 open H 条目零自动推进边（挖掘五源 active_cognition_loop.py:362-477 不含 harvest-queue；gate 无「open 存量应推进」检查）→提案：gate 体检位（check_loop_disposition :7014-7039 同构先例）或挖掘第六源。④位置矩阵纯信息（gate 全文不读，dormant∧stuck 判红无门禁出口）→提案：超阈判红＋处置三态（深挖吸收/搬运/waive 带期限）。
+10. run/chain 执行收据：drive 已接（archive/.execution-receipts.json），run/chain 腿未接（references/128 §四频率轴）。
+11. specimens 增量预算下限＋并行争用假红：增量模式（skip_idem=True）跳过 TIMEBASE→样本预算落 180s 下限（无自校准），叠加 R408 并行 8→16→CPU 争用打穿双轮预算（180s→360s）→TimeoutExpired 假红（本轮实测 15/21；对照 force-full 经 TIMEBASE 自校准 464s 则 26/26 全绿）。取证：.specimen-failures 全为 TimeoutExpired 且 13:52 修复前即有同现象（非修复窗口回归）。方向：增量模式亦以上轮 TIMEBASE 基线自校准预算，或预算下限按并行度缩放（BUDGET_FLOOR×并行度），或 skip_idem 时自动降并行（SPECIMENS_JOBS 既有旋钮但需人工干预）。
+
+**四、残红登记（用户裁定域）**
+
+references 顶层 *.md 总字节 510526＞硬线 500000（超 ~10.5KB）。可迁块已在今晨用户裁定 A+ 迁移完毕（10:01:50，整卷冷迁 82677B＋轮转节 8749B，守恒验证通过，.rotate-state.json 在案）；本轮轮转复跑（14:00，budget_refresh 触发，rc=0）无符合块可迁——残红＝锚定内容（近轮 R493/R494＋gate 唯一 token 块，rotate_archive.py 硬锚点律永不迁出）。残红处置属用户裁定域（升线/整卷冷迁/内容归并）。登记载体＝本条目＋.rotate-state.json；**禁止登 .warn-disposition.json**——该册为 WARN 专用通道，R239 脱钩检测会把未命中任何 WARN 的 debt 条目判新红＝范畴错误（warn_disposition.py:114-153 已核）。
+
+**五、本轮实证（收口验证链）**
+
+1. specimens 假红清零＋全量重裁（15:12）：force-full（SPECIMENS_JOBS=2）26/26 全绿、failed=[]、TIMEBASE 冷跑基线 116.1s→预算自校准 464s、IDEMPOTENT ✓。此前「15/21 失败」取证判为**环境争用假红**（.specimen-failures 全为 TimeoutExpired：R408 并行 8→16＋增量 skip_idem 跳过 TIMEBASE 使预算落 180s 下限，16 路争用打穿双轮预算；13:52 修复前即有同现象、单样本无争用重跑通过）——非代码回归。--only 不落盘 state（specimens.py:794），经生产者 --force-full 清零是唯一诚实路径（不手改派生层）。
+2. execute-all#3（15:20-15:29）：44 动作全 rc=0——specimens_refresh 新鲜跳过（无 900s 超时）、**ds_refresh 首次生产执行 rc=0**（新动作首实证）、budget_refresh 收尾；validation 0 err/2 warn；P5 post 正常（遥测因会话锚定保护诚实拒绝：本会话 session-b2345c≠钉住主会话 session-c94f87，不冒充主轮成本，非错误）。
+3. ds_refresh 账本生产实证（archive/.ds-refresh.json）：at=15:21:38 与收据 EX-ds_refresh-20261228T072138Z 吻合、artifact_hash==current_artifact_hash（174f8cf3 两量一致不合成）、state=in-sync、n_files=606、verify_rc=0——「陈旧检测→重派生→诚实记账」全链生效实证（「推进算子主动驱动」直接证据）。
+4. 门禁复跑（15:33，execute-all 后）：**29→23 缺口**。execute-all 刷新消除的 6 项全是修复窗口暂态（DS 过期、性能量纲/认知关系网/多元认知/自身健康清单陈旧、红形态清单陈旧）——**修复窗口（ds_refresh/口径/射程）门禁零回归实证**。
+5. 残红 23 项分诊登记（全部相对修复窗口既有／用户裁定域／登记缺口）：
+   - 用户裁定域：references 510526＞500000（＋PORT/PKA 级联）——见 §四。
+   - 既有·跨项目锚 ×4：LF H-0234/0817/0818/0819（landing=doc:ppt-craft/… 外部项目链接本仓不可解析；harvest-queue.json 未触、非本窗口）——方向：LF 检查豁免外部 doc: 引用或重锚。
+   - 既有·异常号条目 ×7：N-100000~N-100003 借肩引用/reverse_target 不存在（R493 跳号事故遗留；N-100000 为真实 formal_landing 诊断条目、号异常但内容有效）——方向：核借肩引用真伪或边界测试残留。
+   - 登记缺口：carrier 生命周期 24 未登记（含 criteria:check_growth_operators——主树 gate-debt 所加、非本窗口）、ref 129/130、golden-path 113/115——方向：carrier_lifecycle.py／ref_lifecycle.py --register（--baseline 有 review_at=R395 过期副作用，须以当前轮上下文跑，本轮不盲跑）。
+
+**六、SOP 缺口结论（回应质询）**
+
+- 「刷新 SOP 统一了吗？」——调用面已统一（execute-all 单一入口＋拓扑排序＋收据＋陈旧检查）；真缺陷＝DS 陈旧非一等动作（修复 A 本轮落地）＋specimens 射程污染/超时活锁（修复 C＋欠账 1-3）。
+- 「怎么还有很久前的记忆？」——三种记忆：执行收据 10314 条＝append-only 证据热冷分层（设计非缺陷）；派生视图陈旧＝内容寻址失效（设计，门禁时发现）；DS 知识态＝仅副作用刷新且零记账（**真缺陷**，修复 A）。
+- 「内化 SOP 有缺陷吗？」——有：四非实例（欠账 9①-④）＋实例#1 口径冲突（修复 B）。内化环的知识传播腿未接动作表触发器——ds_refresh 是该接线的第一个动作。
+
+## R495 算子协同编织（weave）与 DSH 市场版本滞后诊断 · 本会话
+
+**主题**：目标＝①推进算子机制多算子协同编织，驱动认知插件飞轮；②诊断 DSH 市场认知插件版本滞后、不显示可更新版本的原因（是否 npm 未上架或其他原因）。收尾＝门禁复跑＋台账留痕。tree-4857aeca00a94d37（diag-market／weave-design／weave-impl／weave-selftest／weave-verify 已 done；close-gate-ledger 进行中）。
+
+**一、weave 协同编织算子（growth_operators.py · R495）**
+
+1. 第一性与定位：drive（R494）＝单籽 BFS 语义传播，其自报诚实边界即编织切入点——「BFS 序是语义传播序非 after 依赖拓扑序（互为陈旧输入的写算子后写者胜、中间态即刻陈旧）」且单籽不能协同多算子。weave＝多种子闭包并＋依赖拓扑织序：prereq 与 drives 同向（源先于目标），DFS 后序＋反转得拓扑序；环以回边切割显形为 feedback（飞轮回合）——不隐藏不死循环；数学性质「非 feedback 边必满足序、feedback 边必违序」＝selftest 判别面（任意序/BFS 序必在某处违序）。flywheel 别名→growth-verbs 模式成员（数据锚，PATTERNS 缺失即 fail-closed 拒解析）。
+2. 实现：weave_closure（纯函数：order/feedback/unknown/resolved；未知种子与不可解析别名抛 KeyError fail-closed）＋dispatch_weave（按织序派发全载体；死算子 rc=None+skipped、ok=False——编织不是洗白器，织中断即断）＋_append_weave_receipt（action=weave-<籽拼接>，weave 字段 {seeds,order,feedback,unknown,results}，与 acl 收据同族）＋_write_receipt 单一面重构（drive/weave 共享原子写＋rollover 纪律；重构后 drive 收据 schema 自证续 PASS＝输出契约不变）＋CLI weave 命令（seeds 多位置参数；退出码 0/1/2）。不入 ACTION_SPECS——与 drive 同纪律：按需主动动词，执行证据走收据面（archive/.execution-receipts.json），门禁不跑重执行（check_growth_operators 只审注册表健康与判别力）。
+3. selftest 28/28 PASS（+10 组 weave 自证：环图 DFS 终止＋回边切割＋未登记如实报／拓扑纪律（非 feedback 边必满足序·feedback 边必违序·节点恰一次）／多种子闭包并／未知种子 KeyError／flywheel 别名 fail-closed／死算子 fail-closed／端到端 rc=0／收据 schema／真注册表 flywheel 7 算子 1 切割／flywheel+reconcile 治理股入织）。
+4. 真跑首跑显形两载体潜在缺陷（weave＝判别力现场显形，audit 存在＋编译探针查不出）：①carrier_lifecycle._objects 的 mechanism-map 读取经 _paths.eng 引擎根而非参数根——selftest tmp 根被真实 mechanism-map 混入→baseline 3+N≠3 假红（生产 root==引擎根同文件故从未显形）；修复＝root 相对＋孤儿 import 退役＋修复点留痕（6/6 PASS，生产行为不变）。②注册表 hunger 载体指针 gap_probe.py --json 不可执行（--project/--skill required 且 --json 带值→argparse rc=2；注册表自身 gap 文本已承认「gap_probe 按需注入非定期探测」）——指针摘除＋gap 文本留痕（声明与现实诚实对齐）。
+5. 规模红线拆分：拆前 1204 行＞SOFT=1000——循 R414 acl_actions「数据归数据模块」先例，注册表数据块（OPERATORS/PATTERNS/COMBINATIONS）迁 growth_operators_registry.py（233 行纯字面量零依赖），主模块 980 行，双软线内；carrier-manifest 护照 growth-operators-entry-v1 desc 同步（weave 动词＋拆分＋判别回测 28 项·声明＝现实·JSON 合法）。
+6. 真跑证据链（收据 append-only 三次如实保留）：weave#1 exit=1（显形①②，WEV-flywheel-20261228T080004Z rc=1 在案）；weave#2 exit=1（①修复后 lifecycle 绿；显形 AL 晶格陈旧＝编辑窗口预期暂态，WEV-flywheel-20261228T080325Z rc=1 在案）；AL --write 重建（nodes=1033 edges=2467 err=0）后 weave#3 exit=0 全绿——织 7 算子 19 载体全 rc=0，飞轮回合切割 reflow→topology（恰为 drives 图 FEEDBACK 回边，拓扑物理性质显形），WEV-flywheel-20261228T080444Z rc=0 在案。
+
+**二、DSH 市场版本滞后诊断（证据链闭合 · 非 npm 问题 · 本轮无代码改动）**
+
+1. 插件 npm：@coco_water/dsh-plugin dist-tags.latest=0.3.2（2026-12-28T02:16Z 发布）——「npm 未上架」不成立。
+2. 后端 awesome-dsh-plugin.com 插件页：「Verified npm package（v0.3.2）」——后端最新。
+3. 目录包 dsh-plugin-catalog（市场目录经 npm 分发）：npmjs.org latest=2026.1228.42286（今日重建；tarball 8.65MB 实测：plugins.json 26MB、17893 插件、本插件条目 version=0.3.2）——目录已重建且含 0.3.2。
+4. 腾讯镜像 mirrors.cloud.tencent.com/npm/dsh-plugin-catalog：latest 仍 2026.1227.41708（2026-12-27T16:16Z）——**镜像滞后＝瓶颈**。
+5. 本地 DSH（region=china 走镜像）：catalog-served 缓存 version=2026.1227.41708、插件条目 version=0.2.2；客户端 12-28 13:32（北京）已从镜像拉取目录（log.ndjson「answered in 21.3s」）仍得 12-27 构建；已装 0.3.1≥目录 0.2.2→市场不提示更新。
+6. 结论：npmjs 目录包今日已重建含 0.3.2→腾讯镜像未同步（停 12-27）→本地缓存传导陈旧（0.2.2）→市场显示旧版。镜像同步＋客户端下次自动拉取即自愈；期间可直装 npm 绕过目录（dsh plugin --profile desktop add @coco_water/dsh-plugin 读 npm dist-tags）。
+
+**三、验证与收尾链**
+
+1. growth_operators selftest 28/28 PASS（拆分后复跑仍全绿）；audit ERROR 0 · WARN 0（10 算子 implemented/consumed）。
+2. carrier_lifecycle --selftest 6/6 PASS（根泄漏修复后）。
+3. py_compile 三文件 rc=0；行数 980+233 双软线内；AL --write 重建后 --check 复查 rc=0。
+4. 收尾链（append-only：本步结果无法回填本条目，终态读数见会话报告）：R495 append→execute-all#5（刷新编辑窗口致陈旧的派生视图；预期在 budget_refresh P5 因§四.1 遥测红收敛＝已知设计缺口非回归，R494 先例同型）→门禁复跑终态（若现新增持久红则下轮登记）。
+
+**四、残红与待裁定（用户裁定域，非本轮新增）**
+
+1. 遥测豁免缺口持续（attention_telemetry.py:218 · R494 显形）：记录轮（显式取号、无工作 DSH turn 映射）不被 wb_rounds 豁免覆盖（其仅覆盖 note=writer-backfill 补录轮）→当前轮无映射即 AT 红；R495 append 后当前轮前进，同机制续红。豁免判据扩展＝设计决策待用户裁定（未伪造豁免——造假红线）。
+2. references 硬线 510526＞500000（rc-1-references 持续 blocked；tree-6b3ccd6e518780a8）。
+3. 既有登记缺口（R494 §五分诊不变：LF 跨项目锚点／借肩引用系列／carrier·ref·golden-path 登记缺口）。
+
+**声明更正·R495 §一.4① 载体修复方式（SS 红→回正）**：「root 相对」修复方式被 scope_split SS 体检位判红——R161 作用域分离纪律：archive/.mechanism-map.json ∈ ENGINE_ARCHIVE_ASSETS（paths.py:58），引擎资产必须相对引擎根解析，root 拼法＝门禁 ERROR 且无豁免（scope_split.py:130-134，AST 字面量静判）。回正方式＝机制段回 _paths.eng() 读取＋selftest 自闭（ENGINE_ROOT→tmp，机制段密闭空，baseline==3 不再被真实引擎混入）；验证：carrier_lifecycle --selftest 6/6 保持、scope_split.audit 193 文件 engine_hits=0 errors=0、weave#4 复核全绿（WEV-flywheel-20261228T081516Z rc=0，织 7 算子 19 载体全 rc=0，飞轮回合切割 reflow→topology）。原 root 相对方式在此记为撤回（append-only 不抹除；门禁缺口 26→预期回 24 基线＝23 既有＋1 注意力遥测，终态读数见会话报告）。
+
+## R497 治理触发固化机制（非实例深度修复·用户授权自动推进）
+
+固化闭环价值已立（实践→提炼→harvest→台账→判据），但「何时启动固化」一直靠智能体自觉（纪律），无常态触发器。实测本轮：智能体在外部项目连续产出认知（拓扑 SOP／插件本体分析）却未触发固化、需用户提醒方补——外部纠正频率不降＝缺陷证据，与「好实践未机制化＝会失效」「须人裁＝缺机制」同指缺机制。
+
+1. 新建 scripts/governance_trigger.py（check＋selftest）：检测固化载体 practice-log/ 在场性×新鲜度——载体缺位／停摆>14 天⇒报红，把「收工必固化」从纪律变成机检触发器。诚实边界：插件不可见智能体外部工作，本判据守插件可见真源（固化载体），不冒充能检测「外部工作发生」。
+2. 接线 cognition_gate.py 新增 check_governance_trigger（照 check_active_cognition_loop 模式）＋main() 聚合位；criteria-index 登记（LEDGER×COVER·required·born_from R497·四问全答 cell/method/neg_example/guard·mech_role=member）。
+3. 自证＋验证：selftest 3 判别案全 PASS（空载体报红／停摆报红／新鲜不误报）；py_compile rc=0；定向调用 check_governance_trigger 返回 GOV-TRIGGER OK；index_audit 0 FAIL／3 WARN（均既有 LC/DG，非本轮新增）；criteria_list total 166→167 可发现。
+4. 实践载体 dogfood：practice-log/2026-12-28.md 追加 R497 段（固化机制自身即本轮固化对象）。
+
+**声明更正·N-100002（R496）**：append-only 声明更正（BM3 覆盖式通道·专治填错），更正原条目 borrowed_from 第二引用用 SOP 简写（SOP 131§九#6·非权威源可解析标识·真对账判「假复用」）。简写所指明确——同条目首引即 references/131-R493-跨设备认知共享与回流飞轮SOP.md（同一文档），本条目正文为该 SOP §十/§九#6 落地记录。归位为全路径可解析标识（两节引用均保留），原值留痕如下·不手改原条目。
+- borrowed_from: references/131-R493-跨设备认知共享与回流飞轮SOP.md §十（源端 epoch 戳＋吸收端三态对齐设计）, references/131-R493-跨设备认知共享与回流飞轮SOP.md §九#6（吸收半环通电前提候选·本条落地）
+- borrowed_from_before: references/131-R493-跨设备认知共享与回流飞轮SOP.md §十（源端 epoch 戳＋吸收端三态对齐设计）, SOP 131§九#6（吸收半环通电前提候选·本条落地）
+
+**R496 五指令处置记录（收尾·append-only·不手改原条目）**: 本轮按「机制可处置项不推回裁定、须人裁项报而不代裁」处置用户五指令；全部验证在案，终态读数见会话报告与门禁收据。
+
+一、AT 遥测第一性审视与机制处置（指令①）: 红牌根因＝手动 round→turn 映射表（R425 后停滞）被过度适用——当前记录轮无工作 DSH turn 映射即判红，非真实成本缺口。机制处置（不伪造映射、不扩豁免）＝build()/check() 共用 derive_round_turns/_effective_round_map，由权威源 alloc 事件时间窗推导归属（轮 R 拥有 start(R) 至 start(R_next) 区间内 turn，末轮上界开放，手工映射优先合并）。selftest 13/13（含 3 推导判别例）；.direction.json 手术＝旧映射归档 telemetry_round_turns_archive_c94f87b4＋钉当前会话＋note 留痕（reload 四断言 OK）；快照重建 mapped 覆盖 R493/R494/R495；check 通过 exit=0，「当前轮未登记」误报消解。用户红线（禁伪造豁免/映射）守住。
+
+二、references 硬线机制处置（指令②）: 125/131 以 R466 式手工驱动迁移（rotate_archive 自身 plan()/apply_doc_plans()，非绕过机制）——迁出 7,127 B（125「结构化消费判定·R100」块 2,140 B＋131「版本不一致吸收对齐/自动化应核 SOP·R493 增补」两节 4,987 B），R194 守恒通过（7,127==7,127），冷存三件在案，暖层指针验证、核心节全留暖（125 迁 1/7 块、131 迁 2/11 块），备份 archive/.rollback/manual-20261228-164633。新总量 504,133 B，仍超 500,000 硬线达 4,133 B。124-R474（5,444 B）守今晨用户裁定 A+「六核心节留暖」未迁、阈值/常量未动。两线厘清：212000 为 budget_governor 政策线（RUL-005 裁 references.capacity.budget=observe_only），500000 为 gate REF 硬线（REF_HARD_BYTES）——非同一判据，非双源不一致。observe_only 只免「判红/当缺陷」不免写层轮转（R380 修正：observed_level 越线即写层尝试轮转）；轮转计划 dry-run 实证 124 为迁移目标（6 块/迁出 5,444 B/保留 0 轮）。故 execute-all 携 COGNITION_ROTATE_ACTIVE=1 轮转闸，轮转延后至用户裁定，124 不受机械轮转触及。124 处置待裁：Path A（迁出→499,826 清线）或 Path B（守裁＋RUL-031 升硬线＋改 cognition_gate.py 硬线常量）。残红处置登记载体＝本条目＋.rotate-state.json（禁登 .warn-disposition.json——WARN 专用通道，未命中 WARN 的 debt 判新红＝范畴错误）。
+
+三、登记缺口五类全闭合（指令③）: LF×4＝landing_link doc: 分支补 peer 解析（selftest 3/3，真实 unresolvable 归零）；ref×2＝129/130 登记（review_at=R506，115/115）；carrier-24＝baseline 登记 24 对象（1488/1488，errors=0）；golden-path＝pattern_governance --write-view 刷新（errors=0）；N-10000x×7＝根因实证为检查器产生层解析缺陷（被引 ID C-360/N-376/N-377/R-411/R-412 与 7 条路径全部真实存在），旧解析把全/半角括注注解与多词文档路径误判为不存在——产生层修复（剥括注＋borrowed_from 停按空格拆碎改逗号类切分＋文档路径取 §节·#锚前基路径判存在），selftest 18/18（假引用仍判红，判别力不降）消解 6/7；残 1（N-100002 散文简写「SOP 131§九#6」）走 R326 声明更正通道归位全路径（ledger_append 正门 token 鉴权，见声明更正块），cognitive_bootstrap errors 归零。
+
+四、市场不更新复查与修复（指令⑤）: 根因＝认知插件为本地目录依赖（file: 形态），市场不管理此类依赖，非更新链故障。desktop profile 插件已手动刷新 0.3.1→0.3.2（909 文件，版本校验通过，验证回退在案）。余两项属用户动作：重启 DSH 后复查市场是否显示 0.3.2＋更新提示恢复；@local/dsh-coco-compaction 悬空 Junction（目标 floating_mirror 目录 12-22 已移出）阻塞 reconcile，处置意图（重指归档位置/移除插件包/恢复原目录）须用户裁。
+
+五、指令④行为修正答复: 此前把机制可处置项推回裁定，已修正原则。本轮 AT 归属机制化、五类缺口闭合、检查器产生层修复均由机制直接完成不推回；仅涉用户意图的两项报裁（124 Path A/B、Junction 处置意图）——符合「改阈值/删机制条款属 human_veto 须人裁」边界：非事事须裁，但须人裁者不代裁。
+
+六、既有债登记（非本轮引入、本轮不代修）: check_governance_trigger（R497 治理触发固化判据·governance_trigger.py）mech_role=member 自称但无任何族 members 收录＋载体未登记生命周期——R497 登记不完整，须机制族结构补全（指称≠归属，归属只认结构字段），属独立焦点，本轮不代修仅登记。DS 知识态过期已由 execute-all 的 ds_refresh 解决（rc=0，终态门禁无 DS 错），不再欠账。check_governance_trigger 上一轮门禁收据已在，非本轮新增。
+
+【门禁终态：execute-all 后复跑＝8 错，较处置前 34 降 26——约 24 项派生视图陈旧错＋DS 知识态陈旧均由 execute-all 消解。余 8 错三类归因：①references 硬线 504133＞500000（主门禁＋PORT 镜像，待用户裁 124 Path A/B，未裁不能清）；②check_governance_trigger 簇（MA 归属结构错＋载体未登记，主门禁＋PORT＋PKA 镜像，R497 既有债须结构补全）；③PORT 隔离副本伪影「认知台账 4 条落位不可解析（H-0234→ppt-craft 跨项目锚）」——隔离副本无 peer 访问致跨项目锚显不可解析，主门禁经 landing_link peer 解析已消解，growth-ledger:6713 已登记既有跨项目锚，非本轮回归。门禁非全绿，待决两项＝用户裁 124＋check_governance_trigger 结构补全。】
+
+## R498 认知面回流门禁（H-0784 机制化·提级登记·用户指令「提级解决，落到机制上」）
+
+H-0784（插件自有记忆与智能体记忆边界：插件自有认知宿主无关、落工作区正源 practice-log/；智能体记忆宿主特定、插件不得写入）2026-12-28 同日两次被违反：插件发布机制认知（新鲜度门禁/描述治理）被智能体写进灵枢（智能体记忆，节点 mem_1798454007704_025874），工作区零留痕。当日晨间第一次违反（灵枢/认知插件身份混淆）经用户纠正，晚间第二次违反证明纪律无机制化不能自稳（AΩ：外部纠正频率不降＝缺陷证据）。既有机制拦不住：H-0784 是判据（门禁审工作区产物，误写发生在智能体侧、插件不可见）；R497 governance_trigger 审载体在场×14 天新鲜度，practice-log 新鲜即通过（误写不会让载体变陈旧）。
+
+1. 新建 scripts/cognition_surface.py（check＋selftest）：审边界违反的工作区侧必然后果——插件治理工作（scripts/docs/插件包用户可见面）须伴随认知回流落 practice-log/，回流滞后 >3 天 ⇒ WARN、>14 天 ⇒ ERROR（阈值环境变量可覆核）。诚实边界：不冒充检测「写进了灵枢」（插件不可见外部记忆 store，reflow_guard 亦不触外部 store），守工作区侧必然后果；滞后是欠账上界非欠账本身（round_alignment 同口径）。判别规则（H-0784 落地）：插件自有认知（机制/律/发布/判据）→ 工作区 practice-log/（正源）；智能体会话级学习 → 灵枢（镜像）。
+2. 接线 cognition_gate.py 新增 check_cognition_surface（照 check_governance_trigger 模式）＋main() 聚合位；criteria-index 经 registry.py 正门登记（--add-criterion LEDGER×COVER·required·applies_to=engine·--derive 自 docstring 派生 born_from/guard）。
+3. 自证：selftest 六判别案全 PASS（滞后 5 天 WARN／滞后 20 天 ERROR／同日回流不误报／正常间歇不误报／无工作不误报／无载体委托 GOV-TRIGGER 不重复判）；定向调用 check_cognition_surface 返回 SURFACE-ROUTE OK（当前滞后 0.0 天，practice-log 当日已更新）。
+4. 登记完整度（诚实登记·与 R497 既有债同形态·本轮不代修）：neg_example 未落表（.neg-forms.json 红形态未对本判据登记）；method 未落表（族未覆盖 LEDGER×COVER 格——method 派生链 cell→族→method 断在「族未覆盖此格」，族命名是本体创作不可派生，RUL-009）。四问（cell/method/neg_example/guard）全答于 scripts/cognition_surface.py docstring 四问节（自证设计单源）。
+5. 提级落点：本条即边界律的正式登记（正门：alloc_round R498＋ledger_append token 鉴权）；practice-log/2026-12-28.md「第二次边界纠偏」节指向本条。灵枢误写节点 mem_1798454007704_025874 的去留（留作镜像/forget）属智能体记忆侧，待用户裁定，不越权删。
+
+**声明补正·M-285（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from（借肩真对账：M-284 留三候选＋references/120 SOP 固化＋check_abstraction_lattice 生长即重建机制）与 reverse_target（回头重看旧实践：SR-LMA 守卫＋抽象格机制·路径磁盘实存）。循 R326/R353/R467 声明补正先例处置「新轮未声明 borrowed_from/reverse_target」警告族。
+- borrowed_from: M-284, references/120-R450-实践认知生长拓扑SOP.md, check_abstraction_lattice
+- reverse_target: scripts/skeleton_reconciliation.py, scripts/abstraction_lattice.py
+
+**声明补正·M-300（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from——自反闭环/写入口守卫借肩 ACL 与轮次对齐机制。循 R326/R353/R467 声明补正先例处置「新轮未声明 borrowed_from」警告族。
+- borrowed_from: check_active_cognition_loop, check_round_alignment
+
+**声明补正·M-301（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from——实践回流飞轮四通道借肩飞轮与 ACL 机制。循 R326/R353/R467 声明补正先例。
+- borrowed_from: check_flywheel, check_active_cognition_loop
+
+**声明补正·M-302（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from（DECISION 饥饿配额借肩 ACL 挖掘层信号）与 reverse_target（回头重看旧实践：ACL 执行器·路径磁盘实存）。循 R326/R353/R467 先例。
+- borrowed_from: check_active_cognition_loop
+- reverse_target: scripts/active_cognition_loop.py
+
+**声明补正·M-303（R458·R498 补声明）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from（产生层两派生规则扩展抽象格）与 reverse_target（回头重看旧实践：抽象格＋生长拓扑 SOP·路径磁盘实存）。循 R326/R353/R467 先例。
+- borrowed_from: check_abstraction_lattice
+- reverse_target: scripts/abstraction_lattice.py, references/120-R450-实践认知生长拓扑SOP.md
+
+**声明补正·M-304（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from（价值取舍可收束借肩决策收束判据）与 reverse_target（回头重看旧实践：decision_closure·路径磁盘实存）。循 R326/R353/R467 先例。
+- borrowed_from: check_decision_closure
+- reverse_target: scripts/decision_closure.py
+
+**声明补正·M-305（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from（CONTAIN 治理边落抽象格）与 reverse_target（回头重看旧实践：抽象格·路径磁盘实存）。循 R326/R353/R467 先例。
+- borrowed_from: check_abstraction_lattice
+- reverse_target: scripts/abstraction_lattice.py
+
+**声明补正·M-306（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from（derived_by 归因链借肩抽象格＋criteria_sv）与 reverse_target（回头重看旧实践：criteria_sv＋抽象格·路径磁盘实存）。循 R326/R353/R467 先例。
+- borrowed_from: check_abstraction_lattice, scripts/criteria_sv.py
+- reverse_target: scripts/criteria_sv.py, scripts/abstraction_lattice.py
+
+**声明补正·M-307（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from（吸收深度机制借肩吸收审计）与 reverse_target（回头重看旧实践：本轮三机制落点·路径磁盘实存）。循 R326/R353/R467 先例。
+- borrowed_from: check_absorption_audit
+- reverse_target: scripts/absorption_depth.py, scripts/cognitive_preflight.py, scripts/reflow_guard.py
+
+**声明补正·N-100000（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from——formal_landing 处置可达性诊断以被诊断条目 C-314/C-370 为分析对象（借肩真对账：台账实存 ID）。循 R326/R353/R467 先例。
+- borrowed_from: C-314, C-370
+
+**声明补正·M-287（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from（纵轴建模借肩 M-285 三候选＋抽象格机制）与 reverse_target（回头重看旧实践：抽象格＋生长拓扑 SOP·路径磁盘实存）。循 R326/R353/R467 声明补正先例处置「新轮未声明」警告族。
+- borrowed_from: M-285, check_abstraction_lattice
+- reverse_target: scripts/abstraction_lattice.py, references/120-R450-实践认知生长拓扑SOP.md
+
+**声明补正·M-298（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文）。补 borrowed_from（出身伪戳清除＋台账 DEPEND 挖掘借肩抽象格＋出处审计）与 reverse_target（回头重看旧实践：criteria_sv 停写＋抽象格＋出处审计·路径磁盘实存）。循 R326/R353/R467 先例。
+- borrowed_from: check_abstraction_lattice, scripts/derivation_audit.py
+- reverse_target: scripts/criteria_sv.py, scripts/abstraction_lattice.py, scripts/derivation_audit.py
+
+**声明补正·M-303（R498）**：append-only 声明补正（BM2 只补空字段·不手改原文；前块头部含括注复合形未被解析器归并，此块干净头部重立，旧块惰性留存）。补 borrowed_from（产生层两派生规则扩展抽象格）与 reverse_target（回头重看旧实践：抽象格＋生长拓扑 SOP·路径磁盘实存）。循 R326/R353/R467 先例。
+- borrowed_from: check_abstraction_lattice
+- reverse_target: scripts/abstraction_lattice.py, references/120-R450-实践认知生长拓扑SOP.md
+
+## R499 首装自愈：收据的生命周期层产生者（非实例修复·用户授权「按照第1性原理自行决定和自主推进」）
+
+.126 目标机实测：新装/更新后工作台门禁段恒报「收据缺失」（用户两次报告——0.3.2 旧文案与 0.3.3 新文案「三处均无」）。根因链（全部查实）：收据 .gate-verdict.json 是运行时产物、恒落引擎根（verdict.write 不传 root——R498 SS 作用域裁定：mode=target 下 root 指向被审计项目，用 root 拼引擎资产必崩，引擎资产只能经 paths.eng() 解析），不随包捆绑；插件更新整体替换 node_modules → 更新后收据必丢；且工作台是纯读视图、按纪律不触发计算（读写分离）→ 首装无首张收据的产生者，用户只能带外手动跑门禁。
+
+1. **N（新认知）**：首装自愈机制——收据的产生者是引擎，但产生时机属生命周期层：boot 与工作台首次解析出 root 时，若收据缺而状态根＋解释器可用，后台跑一次门禁（单飞：引擎根 archive/.gate-selfheal.lock O_EXCL；>30min 陈旧锁自动接管——门禁挂死不得永久死锁；stdout/stderr 直接 fd 重定向 .gate-selfheal.log，子进程 detached 存活于宿主重启）。读侧只读锁并诚实标注「门禁自举运行中」，仍不触发任何计算——读写分离纪律不变。两触点互补：boot 覆盖「插件加载即自愈」，请求触点覆盖「新装首次打开工作台、rootHint 尚未落盘」的窗口。
+2. **C（修正）**：修正「收据移状态根」候选方向——读取点依赖分析证伪：收据 source_hash 描述引擎源态，且全部读取方（journey_review DEFAULT_ROOT=HERE.parent、recurrence_sop、port_audit、_gate_cached）从引擎根解析；移落点会断所有读取方，且引擎更新后状态根的旧收据会被误读为现行。落点不动，缺的是生命周期层的产生者。falsifier：若收据移状态根后全部读取方仍可解析且不产生「旧收据被当现行」，则此修正不成立。
+3. **D（缺陷）**：现象＝新装/更新后工作台门禁段恒报「收据缺失」，须带外手动跑门禁（.126 现场实证两次）。根因＝收据落点正确（引擎根）而生命周期层无产生者。修复＝首装自愈（ts/index.ts：selfHealDecision 决策表＋attemptSelfHeal 单飞 spawn＋读侧锁标签＋boot/请求双触点）。验证＝selftest 32/32（C13×8 决策表与锁标签、C14×5 端到端单飞/收据落点/锁释放/幂等）＋.126 现场实证：重启后 boot 自举自动再生收据（FAIL/9错/103警·at=2026-12-28 20:41:27·state_source_hash 在场·锁已清理·用户确认工作台恢复）。falsifier：若新装/更新后不手动跑门禁工作台仍报「收据缺失」且无自举锁/日志出现，或更新后收据不自动再生，或 C13/C14 自证失败，则不成立。
+4. 登记完整度（诚实登记）：本修复未新增门禁判据（机制在宿主插件 TS 侧，非引擎 check_ 新判据，criteria-index 无需登记）；引擎侧 verdict.py/paths.py 未动（收据落点裁定承 R498）。references 硬线错（503055>500000）与 fresh 工作区派生件缺席错为已知待裁/预期态，非本修复引入。
+
+- borrowed_from: R498, R491, scripts/journey_review.py, dist/npm-plugin/software-engineering-cognition/python/scripts/verdict.py
+- reverse_target: dist/npm-plugin/software-engineering-cognition/ts/index.ts, dist/npm-plugin/software-engineering-cognition/scripts/selftest.mjs

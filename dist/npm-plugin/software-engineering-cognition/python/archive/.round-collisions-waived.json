@@ -1,6 +1,7 @@
 {
- "version": "R306",
+ "version": "R494",
  "_why": "人工确认豁免登记簿。仅存轮号碰撞豁免（round+file 键，R239 起）——机器能判「同号对应多个主题块」，判不了「是否同一会话续写」，这是真不可知（信息不在可机判形态）。条目号前沿缺口**不入本册**：R306 用户审视结论——缺口完全可知（根因已定位/修复已完成/终态永久），属「可判但不可消除」而非「不可知」；侧册豁免无结构无代价＝需求黑洞。条目号缺口唯一处置通道＝注册表 gap_receipt 消耗收据（root_cause/fix_reference/evidence 三要素强制，见 alloc_round.receipt_gap 与 collision_scan.compute_item_gaps），每轮报数不许静默放行。",
+ "_review_cycle": "R494 豁免生命周期（用户审视「豁免不轻易」后建立）：每条豁免带 review_at（应审轮次，周期 10 轮）；到期 gate 报「豁免复审逾期」，复审确认（keep，顺延 review_at）或撤销（删条目，信号回归每轮报数）。豁免代价结构对齐 R306：三要素（why/evidence/at）强制＋生命周期复审——豁免代价不得低于第一性解决的代价。豁免不静默：waived_n 每轮报数（R494 修复：旧实现仅碰撞=0 时报豁免列，新碰撞会吞掉旧豁免报数——违反本册自身承诺）。",
  "waivers": [
   {
    "round": "R40",
@@ -8,7 +9,8 @@
    "kind": "historical_collision",
    "why": "两个独立主题（skill 现有问题修复 / 认知为何未生效）确为两个会话各写一块而拿到同一号。append-only 不追溯改写历史，故不重编号；引用时须带主题词区分。",
    "evidence": "collision_scan 实测 topics=['skill现有问题修复+参数结构化/契约化审视','认知为何未生效：机制生效链四环/语义泛化/原子并发/授权处置']",
-   "at": "R239"
+   "at": "R239",
+   "review_at": "R504"
   },
   {
    "round": "R151",
@@ -16,7 +18,17 @@
    "kind": "same_round_segments",
    "why": "同一轮分三段写入（标题含『第二段』『第三段』），是续写不是跨会话抢号；内容前后衔接，非独立主题。",
    "evidence": "collision_scan 实测 topics 含『（第二段）』『（第三段）』标记",
-   "at": "R239"
+   "at": "R239",
+   "review_at": "R504"
+  },
+  {
+   "round": "R493",
+   "file": "growth-ledger.md",
+   "kind": "same_round_dual_thread",
+   "why": "同轮双线程登记（自动体检线程 N-378/M-308/D-260/R-409/N-100001；跨设备共享线程 N-379/N-380/R-410），均 R493 轮的 append-only 登记。第一性审视（R494）：①结构论证——三检组合使「分配层抢号」不可隐身：零取号被取号体检硬判红（G31）、多号异 token 被注册表重复分配硬判红（index_dup），故存活的碰撞 WARN ⟹ 该轮号为单条注册形态（alloc 痕迹已附信号，可复算）；②诚实边界——该条事件 note=writer-backfill（写入口兜底补录），补录机制抹去「第二线程是否轮开取号」的痕迹，协调语义（R239 真不可知边界）在注册表层面不可证伪，此即本册存在的理由；③效力论证——两块均为该轮认知登记，轮次→内容映射未失效，引用歧义由条目头主题词消解（R40 判例：引用须带主题词区分）；④append-only 不追溯重编号，豁免＝裁定登记而非信号消除。经用户 R494「自动推进」授权确认；撤销即删本条。",
+   "evidence": "collision_scan 实测 topics=['认知登记（写入器自动补标题）','认知登记（跨设备认知共享与回流飞轮·本会话）']，alloc_events_n=1、alloc_backfilled=true；注册表 round-493 alloc 事件唯一（ts 2026-12-28T09:40:10，note=writer-backfill，token 7bbd9518）；两标题块位于 growth-ledger.md 第 6567/6598 行",
+   "at": "R494",
+   "review_at": "R504"
   }
  ],
  "consumed_signal": "SIG-001",

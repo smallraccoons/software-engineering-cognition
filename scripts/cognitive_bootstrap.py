@@ -164,6 +164,34 @@ def _id_sets():
     return {"criteria": crit, "families": mm, "ledger": ids}
 
 
+# R496：台账引用的括注约定归一（产生层修复·非实例）。台账通行 ID（说明）/
+# 路径（说明）/路径 §节（说明）形态；旧解析按字面全串判存在，致真引用被误判
+# 假红（N-10000x 实测：被引 ID/路径全部真实存在）。归一只剥注解、不改判定语义：
+# 真引用可解析，假引用（ID 不在权威源/路径不存在）仍判红——判别力不降。
+_ANNOT_RE = re.compile(r"[（(][^）)]*[）)]")
+
+
+def _strip_annot(s):
+    """剥全角/半角括注（ID（说明）/路径（说明）的注解部分）。"""
+    return _ANNOT_RE.sub("", s or "").strip()
+
+
+def _borrow_ref_ok(r, all_ids):
+    """borrowed_from 单项可解析性：ID 在权威源 / 裸 R·X 号 / 斜杠·空格连写全为真 ID /
+    文档路径（取 §节·#锚前基路径）真实存在。任一形态可解析即真；全不可解析判假。"""
+    t = _strip_annot(r)
+    if not t:
+        return False
+    if t in all_ids or re.fullmatch(r"R\d+|X\d+", t):
+        return True
+    base = re.split(r"\s*§|\s*#", t)[0].strip()
+    if ("/" in base or re.search(r"\.\w+$", base)) and _eng(base).exists():
+        return True
+    parts = [x for x in re.split(r"[\s/]+", t) if x]
+    return len(parts) > 1 and all(
+        p in all_ids or re.fullmatch(r"R\d+|X\d+", p) for p in parts)
+
+
 def _declaration(text):
     """从条目文本抽结构化声明（声明载体 = 条目内的显式字段行）。
 
@@ -175,7 +203,9 @@ def _declaration(text):
         return m.group(1).strip() if m else ""
 
     braw = grab("borrowed_from")
-    refs = [x.strip() for x in re.split(r"[,，;；\s]+", braw) if x.strip()]
+    # R496：仅按逗号/顿号/分号切分（与 reverse_target 同口径）。旧含 \s 会把
+    # 「路径 §节（说明）」多词引用拆碎成伪 token（N-100002 实测）。
+    refs = [x.strip() for x in re.split(r"[,，;；]+", braw) if x.strip()]
     rraw = grab("reverse_target")
     rpaths = [x.strip() for x in re.split(r"[,，;；]+", rraw) if x.strip()]
     return {
@@ -293,9 +323,9 @@ def build(root=None):
             else:
                 decl["_amended"] = amended
         first_line = block.splitlines()[0][:160]
-        # 复用链真对账：声称的引用必须在权威源存在
-        bad_refs = [r for r in decl["borrowed_from"]
-                    if r not in all_ids and not re.fullmatch(r"R\d+|X\d+", r)]
+        # 复用链真对账：声称的引用必须在权威源存在（R496：括注/路径形态归一，
+        # 判别力不降——假引用仍判红，见 _borrow_ref_ok 自证）
+        bad_refs = [r for r in decl["borrowed_from"] if not _borrow_ref_ok(r, all_ids)]
         # 反向优化锚点真对账：路径须存在
         rev_ok = []
         for p in decl["reverse_target"]:
@@ -303,7 +333,8 @@ def build(root=None):
             # 上方自述「路径须存在」自洽）。symbol 部分是注解，不含入路径串，否则
             # 纯 # 锚点必被字面 exists() 判假断链（M-277 首例；符号存在性非本检查器
             # 射程，路径存在即锚点可达）。
-            cand = p.strip("`\"' ").split("#")[0].strip()
+            # R496：先剥括注（台账通行 path（说明）形态），再取 # 前路径。
+            cand = _strip_annot(p).strip("`\"' ").split("#")[0].strip()
             rev_ok.append({"raw": p, "exists": _eng(cand).exists()})
         items.append({
             "id": "%s-%s" % (kind, num), "kind": kind, "round": round_n,
@@ -479,6 +510,19 @@ def selftest():
     rep("M-999" not in amd, "更正块不存在ID不伪造归属")
     p = base(); p["items"][0]["amendment_noop"] = True
     rep(any("空更正" in x or "万能豁免" in x for x in validate(p)[0]), "负例 空更正块判红")
+    # R496 括注归一自证（产生层·判别力不降）：真引用可解析、假引用仍判红
+    rep(_borrow_ref_ok("N-376（反通胀纪律·判例）", {"N-376"}),
+        "R496：带括注 ID 引用解析为真")
+    rep(not _borrow_ref_ok("NOT-EXIST（说明）", {"N-376"}),
+        "R496：假 ID 引用仍判红（判别力不降）")
+    rep(_borrow_ref_ok("R-411/R-412（诊断方法同族）", {"R-411", "R-412"}),
+        "R496：斜杠连写多 ID 全真解析")
+    rep(not _borrow_ref_ok("R-411/NOT-EXIST（说明）", {"R-411"}),
+        "R496：斜杠连写含假 ID 判红")
+    rep(_borrow_ref_ok("scripts/cognitive_bootstrap.py（产生层修复）", set()),
+        "R496：带括注真实路径解析为真")
+    rep(not _borrow_ref_ok("scripts/no-such-file-xyz.py（说明）", set()),
+        "R496：不存在路径仍判红")
     return ok, rows
 
 

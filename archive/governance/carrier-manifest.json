@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "R465",
- "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。R443 元骨架 SOP 化：机制/模式/范式三层（骨架对账律/对账三角/借骨不借结论）入护照为版本化模式，各绑定真实消费载体（见各 desc），防死骨架。R450 生长拓扑 SOP 化：growth-topology-sop-v1 入护照（实践→抽象＝生长拓扑·层模型＝粒度投影防第六套·协同＝联邦式拓扑·references/120），consumer＝abstraction_lattice --check。R465 元机制 SOP 化：meta-internalization-flow-v1 入护照（实践-认知深度内化闭环：挖掘→优先级→1-2-3内化→回流→螺旋观测·consumer＝spiral_run --selftest S24-S28）·防死骨架。",
+ "why": "R396 模式治理内核：新载体只填本清单声明（对象源/owner/复审周期/使用信号/退场/备份/守夜人/gate row），默认继承生命周期契约与护栏；无需逐载体写脚本或逐项检查。R443 元骨架 SOP 化：机制/模式/范式三层（骨架对账律/对账三角/借骨不借结论）入护照为版本化模式，各绑定真实消费载体（见各 desc），防死骨架。R450 生长拓扑 SOP 化：growth-topology-sop-v1 入护照（实践→抽象＝生长拓扑·层模型＝粒度投影防第六套·协同＝联邦式拓扑·references/120），consumer＝abstraction_lattice --check。R465 元机制 SOP 化：meta-internalization-flow-v1 入护照（实践-认知深度内化闭环：挖掘→优先级→1-2-3内化→回流→螺旋观测·consumer＝spiral_run --selftest S24-S28）·防死骨架。R494 生长算子族 SOP 化：growth-operators-entry-v1 入护照（统一入口＋drive 主动驱动＋死算子防·consumer＝growth_operators selftest＋gate check_growth_operators 体检位）·防死算子。R495 生长算子协同编织：weave 动词（多籽拓扑织序＋飞轮回合显形）＋registry 数据拆分（growth_operators_registry.py·规模红线）＋载体缺陷双修（carrier_lifecycle 根泄漏/gap_probe 指针摘除）·desc 同步·判别回测 28 项。",
  "patterns": [
   {
    "id": "lifecycle-v1",
@@ -91,9 +91,15 @@
    "id": "multi-paradigm-absorption-depth-v1",
    "desc": "多范式吸收深度·元框架（范式层·multi-paradigm-absorption-depth-v1）：认知体系＝实用主义奠基的二阶控制论；多范式＝神经伸张×骨骼肌肉强化。神经伸张：一认知经多范式透镜（判据形态/自证/口径/派生/作用域/载体/在场）接入·每透镜＝一复用机会·透镜越多reuse机会越多→吸收越深。骨骼肌肉强化：跨透镜不变者＝承重核·被多范式反复检验不塌＝牢·反常不塌→L3判据/L4元门禁承重。活体判据：骨骼无神经＝雕像（landed_not_reused·落了没人用）/神经无骨骼＝blob（formal_landing·用了没固化）/两者兼具＝活体。深度分级：单范式引用L0-1浅·多范式载体/判据L2-3深·多范式元门禁+回流+复用L4-5闭环。核心命题：提吸收的不是落更多，是让已落的被用起来（神经点火＝复用）——真吸收率低的根因＝系统偏雕像。消费载体＝absorption_audit.py（真吸收率＝absorbed/total·absorbed=reflowed∧(reuse≥2∨gv_practice)·operationalize 本范式核心命题『吸收＝被消费程度』·防死骨架）。",
    "version": "v1",
-   "consumer": {"script": "absorption_audit.py", "check": "--check"}
-  }
- ],
+    "consumer": {"script": "absorption_audit.py", "check": "--check"}
+   },
+   {
+    "id": "growth-operators-entry-v1",
+    "desc": "统一入口与协同层（R482 建/R494 契约②落地·growth-operators-entry-v1）：十个生长动词收束载体碎片化为单一调用面——registry 算子族映射入库（载体指针/前提/drives/消费声明/诚实缺口），dispatch 单一入口（run/chain/drive/weave），audit 自反审计（载体可解析/消费被声明/前提成立·纯信号无写入），selftest 判别力回测（负例须真开火）。R494 drive 动词＝主动驱动：沿 drives 边把种子算子的下游闭包真跑一遍（BFS·visited 防环终止·回边与未登记目标如实报），执行收据与 active_cognition_loop 同族（archive/.execution-receipts.json）。R495 weave 动词＝多算子协同编织：多种子闭包并＋依赖拓扑织序（prereq/drives 同向源先于目标·DFS 后序＋反转），环回边切割显形为飞轮回合（flywheel 别名→growth-verbs 模式成员·PATTERNS 缺失 fail-closed），补 drive 诚实边界「BFS 序非拓扑序」；死算子如实报·织中断即断（fail-closed），收据同族（action=weave-*）。R495 规模红线拆分：registry 数据迁 growth_operators_registry.py（数据归数据模块·R414 acl_actions 先例·拆后 980+233 行双软线内）。死算子防：『有算子』≠『算子被用好』——gate check_growth_operators 体检位消费 audit+selftest（R494 落地）：audit ERROR 升格门禁红、判别力退化判 ERROR、消费未声明 WARN 如实带出。消费载体＝growth_operators.py selftest（判别回测 28 项）＋cognition_gate.py check_growth_operators（每轮门禁消费）。",
+    "version": "v1",
+    "consumer": {"script": "growth_operators.py", "check": "selftest"}
+   }
+  ],
  "carriers": [
   {
    "carrier": "references",

@@ -380,6 +380,13 @@ def selftest():
     st, _ = CL.resolve(bad_target)
     r.append(("N6 不可解析载体判BAD", st == "BAD"))
 
+    # N7 R494 防回归（D-260 产生层去伪锁定）：waive 理由不得把轮次号 R\d+ 冒充
+    # 权威裁定号 RUL-\d+（redemption_integrity 裁定外推同型）。负例判别力：若
+    # _target_for 回退到输出「R\d+裁定…」，N7 开火——修复无判别案锚定＝未修。
+    import re as _re7
+    n7 = bool(t) and not _re7.search(r"R\d{2,}", t or "")
+    r.append(("N7 waive理由无轮次号冒充裁定号", n7))
+
     for name, ok in r:
         print("%-34s %s" % (name, "PASS" if ok else "FAIL"))
     print("pending-rule 兑现执行器负例：%d/%d" % (sum(1 for _, o in r if o), len(r)))

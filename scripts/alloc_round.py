@@ -211,6 +211,12 @@ def receipt_gap(root, kind, num, root_cause, fix_reference, evidence,
     事实源），也不藏进侧册豁免（R306 用户审视：侧册豁免无结构无代价＝需求
     黑洞；缺口完全可知，属「可判但不可消除」而非「不可知」，不配豁免旗号）。
 
+    R494 扩至轮次标题：round/JR 标题级「未取号写入」（collision_scan 标题体检）
+    与条目号前沿同型同处置——台账已消耗该轮号而注册表无 alloc 事件时，唯一
+    处置＝本收据（三要素强制照旧）。收据不伪造取号历史、不推进取号前沿
+    （fresh_ids 只计 alloc 事件），消费端 collision_scan.split_unregistered
+    每轮报数不静默。
+
     代价结构相对豁免反转（豁免的代价必须高于第一性解决的代价）：
     - 收据是注册表一等公民：root_cause/fix_reference/evidence 三要素强制，缺一 raise；
     - 已 alloc 的号拒绝开收据：已注册号无需收据（防滥用）；
@@ -298,6 +304,32 @@ def selftest():
         rep(jids == {1, 2} and jw == 3, "JR 标题形态计入（## JR-nnn·width=3）")
         rep(300 not in jids and 157 not in jids, "JR 散文引用不计为已占号（旧 bug 会 max=300）")
         rep(max(jids) + 1 == 3, "JR 下一号=3（散文不抬号）")
+        # R494 轮次标题收据通道（与 R306 条目同型）：receipt_gap 不分 kind，
+        # 三要素强制/已取号拒/一号一收据/收据不推进前沿对 round 同样生效。
+        append_event(root, {"event": "alloc", "kind": "round", "num": 493})
+        try:
+            receipt_gap(root, "round", 493, "rc", "fx", "ev")
+            rep(False, "已取号轮次号开收据须拒（防收据洗号通道）")
+        except ValueError:
+            rep(True, "已取号轮次号开收据须拒（防收据洗号通道）")
+        try:
+            receipt_gap(root, "round", 496, "", "fx", "ev")
+            rep(False, "三要素不齐须拒（round 同受强制）")
+        except ValueError:
+            rep(True, "三要素不齐须拒（round 同受强制）")
+        receipt_gap(root, "round", 492, "R492 审计标题未先取号即写入",
+                    "collision_scan.split_unregistered 消费 gap_receipt（R494）",
+                    "audit-log.md 标题行＋commit f60a288 证明轮次真实发生")
+        rep(any(e.get("event") == "gap_receipt" and e.get("kind") == "round"
+                and e.get("num") == 492 for e in read_events(root)),
+            "未取号轮次号收据落注册表（R492 同型处置通道）")
+        try:
+            receipt_gap(root, "round", 492, "rc", "fx", "ev")
+            rep(False, "同轮次号重复收据须拒（一号一收据）")
+        except ValueError:
+            rep(True, "同轮次号重复收据须拒（一号一收据）")
+        ids4, _w4 = fresh_ids(root, "round", ttl=7200)
+        rep(492 not in ids4, "收据不推进取号前沿（fresh_ids 只计 alloc 事件）")
     ok = all(v for _, v in rows)
     return ok, rows
 
@@ -316,7 +348,8 @@ def main():
     ap.add_argument("--list", action="store_true", help="列出存活声明")
     ap.add_argument("--index", action="store_true", help="输出 append-only 取号注册表（领域+号码复合索引）")
     ap.add_argument("--receipt-gap", type=int, metavar="NUM",
-                    help="对指定编号开缺口消耗收据（R306：条目号前沿缺口的唯一处置通道；三要素强制）")
+                    help="对指定编号开缺口消耗收据（R306：条目号前沿缺口的唯一处置通道；"
+                         "R494 扩至轮次标题未取号写入；三要素强制）")
     ap.add_argument("--root-cause", default="", help="收据三要素①：根因（为什么会发生）")
     ap.add_argument("--fix-reference", default="", help="收据三要素②：修复引用（哪个机制变更防再犯）")
     ap.add_argument("--evidence", default="", help="收据三要素③：证据（可核查的实测/核查记录）")

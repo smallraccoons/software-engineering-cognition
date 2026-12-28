@@ -339,6 +339,60 @@ def run_gate(root, timeout=None):
     return None, "门禁未返回"
 
 
+# R494 非实例修复（轮转门禁自阻塞豁免）：gate 判红含 references 尺寸族——轮转
+# 正是此族的疗法（块迁冷存、暖层留指针、尺寸净下降、守恒式保证不丢数据）。
+# 旧实现「判红即拒/即回滚」等于用要治的病禁止治病的动作（R466 实测 42 轮
+# 无一次成功轮转）。豁免窄域：全部错误属尺寸族（含 PORT/PKA 隔离副本同源
+# 镜像与聚合）才豁免；混入任何未知形态不豁免（fail-closed 默认）。
+_SIZE_EXPLICIT_RES = re.compile(r"references 总量 \d+ > 硬线")
+_SIZE_FAMILY_RES = (
+    _SIZE_EXPLICIT_RES,                                  # 直连＋PORT 隔离副本镜像
+    re.compile(r"隔离副本另有 \d+ 项缺口"),               # PORT 聚合（副本跑同一 gate，同源红）
+    re.compile(r"初始化后仍有缺口.*references 总量"),     # PKA 镜像（首条为尺寸族）
+)
+
+
+def _size_family_only(errors):
+    """纯函数：gate 错误是否全属 references 尺寸族。空列→False（gate 通过时无需豁免）。
+
+    另须至少一条显式尺寸族错误（含「references 总量 N > 硬线 M」）：聚合计数只是
+    同源镜像，须由显式条目锚定才可整体可信，防「纯聚合列」被整体豁免。
+    """
+    if not errors:
+        return False
+    has_explicit = False
+    for e in errors:
+        s = e if isinstance(e, str) else str(e.get("m") or e.get("msg") or e.get("k") or "")
+        if not any(rx.search(s) for rx in _SIZE_FAMILY_RES):
+            return False
+        if _SIZE_EXPLICIT_RES.search(s):
+            has_explicit = True
+    return has_explicit
+
+
+def _refs_total(root):
+    """references 顶层 *.md 总字节（与 gate check_references_budget 同口径）。"""
+    try:
+        return sum(len(p.read_bytes()) for p in (Path(root) / "references").glob("*.md"))
+    except OSError:
+        return -1
+
+
+def _keep_despite_red(conserved, t_before, t_after, errors):
+    """纯函数：迁移后判红的保留条件（R494 死锁 b 修复）。
+
+    三条件全满足才保留迁移：守恒通过（不丢数据）＋ references 尺寸实降（方向
+    正确）＋ 剩余判红全为尺寸族（轮转在政策约束内无法一次治愈的残红，属用户
+    裁定域：升硬线/整卷冷迁/内容归并）。任一不满足→照旧全量回滚。
+    t<0 为不可读，一律不保留（fail-closed）。
+    """
+    if not conserved or t_before < 0 or t_after < 0:
+        return False
+    if t_after >= t_before:
+        return False
+    return _size_family_only(errors)
+
+
 def _slug(title, docnum, rnd):
     """冷存块文件名：文档号 + 轮号 + 标题去编号后的前若干字。
 
@@ -403,12 +457,26 @@ def apply(plans, root, keep, skip_pre=False):
     if code is None:
         print("迁移前 gate 未能给出裁定（{}），拒绝执行——不把「环境慢」当「通过了」。".format(out))
         return 2
+    # R494 死锁 a 修复：尺寸族全红时豁免预检（轮转即此族疗法，单调性论证见
+    # _SIZE_FAMILY_RES 注释）；豁免打印留痕；非尺寸族判红照旧拒绝。
+    size_exempt = False
     if code != 0:
-        print("迁移前 gate 已判红（EXIT={}），拒绝执行。".format(code))
-        return 2
+        try:
+            _errs = json.loads(out).get("errors") or []
+        except Exception:
+            _errs = []
+        if _size_family_only(_errs):
+            size_exempt = True
+            print("迁移前预检尺寸族豁免（R494）：gate 判红 {} 条全为 references 尺寸族——"
+                  "轮转即此族疗法，豁免继续迁移；迁移后仍全量复跑，非尺寸族判红照旧全量回滚。".format(len(_errs)))
+        else:
+            print("迁移前 gate 已判红（EXIT={}），拒绝执行（仅尺寸族全红可豁免，见 R494；"
+                  "非尺寸族缺陷须先修复，或 --skip-pre-gate 显式声明）。".format(code))
+            return 2
     if not plans:
         print("无待迁块（治理账本已外置 / 暖层仅指针），跳过归档写入。")
         return 0
+    t_before = _refs_total(root)  # R494：迁移前尺寸基线（迁移后保留条件与 gate 同口径）
     stamp = date.today().isoformat()
     # R33 七要素·分层：冷层按月归档（历史按日文件保留不动，append-only）。
     month = stamp[:7]
@@ -570,32 +638,52 @@ def apply(plans, root, keep, skip_pre=False):
             index.unlink()
         _refresh_after_move(root)  # 回滚后把派生消费者恢复到原源状态，避免半迁移残影
         return 5
+    kept_size_residual = False
+    t_after = -1
     if code2 != 0:
-        print("gate 复跑判红（EXIT={}），全量回滚。".format(code2))
-        for fname, data in backups.items():
-            (root / "references" / fname).write_bytes(data)
-        for f in doc_created:
-            try:
-                f.unlink()
-            except OSError:
-                pass
-        # R36：按 apply 前快照恢复，不得无条件删除已存在的历史冷存/索引。
-        if cold_backup is not None:
-            cold.write_bytes(cold_backup)
-        elif cold.exists():
-            cold.unlink()
-        if index_backup is not None:
-            index.write_bytes(index_backup)
-        elif index.exists():
-            index.unlink()
+        # R494 死锁 b 修复：迁移后只剩尺寸族残红（尺寸实降＋守恒已过）时，回滚
+        # ＝撤销部分治愈、让 references 继续超硬线（实测轮转只能迁政策合法块，
+        # 无法保证一次治愈）。保留仅当三条件全满足（_keep_despite_red）；非尺寸族
+        # 判红或尺寸未降→照旧全量回滚（轮转引入了新问题或无效）。
         try:
-            d = json.loads(out2)
-            for e in d.get("errors", [])[:6]:
-                print("  -", e)
+            _errs2 = json.loads(out2).get("errors") or []
         except Exception:
-            print(out2[:600])
-        _refresh_after_move(root)  # R380：回滚后重新对齐派生到恢复后的源，避免下一次门禁莫名陈旧
-        return 4
+            _errs2 = []
+        t_after = _refs_total(root)
+        if _keep_despite_red(True, t_before, t_after, _errs2):
+            kept_size_residual = True
+            print("迁移后保留（R494 尺寸族残红）：尺寸 {}→{} B（Δ{} B），守恒已通过；"
+                  "剩余判红全为尺寸族——references 仍超硬线（用户 2026-11-25 裁定阈值），"
+                  "升线/整卷冷迁/内容归并属用户裁定域，迁移保留不回滚，残红登记治理项待裁。".format(
+                      t_before, t_after, t_after - t_before))
+            for e in _errs2[:8]:
+                print("  残红 -", (e if isinstance(e, str) else str(e.get("m") or e.get("k") or ""))[:150])
+        else:
+            print("gate 复跑判红（EXIT={}），全量回滚。".format(code2))
+            for fname, data in backups.items():
+                (root / "references" / fname).write_bytes(data)
+            for f in doc_created:
+                try:
+                    f.unlink()
+                except OSError:
+                    pass
+            # R36：按 apply 前快照恢复，不得无条件删除已存在的历史冷存/索引。
+            if cold_backup is not None:
+                cold.write_bytes(cold_backup)
+            elif cold.exists():
+                cold.unlink()
+            if index_backup is not None:
+                index.write_bytes(index_backup)
+            elif index.exists():
+                index.unlink()
+            try:
+                d = json.loads(out2)
+                for e in d.get("errors", [])[:6]:
+                    print("  -", e)
+            except Exception:
+                print(out2[:600])
+            _refresh_after_move(root)  # R380：回滚后重新对齐派生到恢复后的源，避免下一次门禁莫名陈旧
+            return 4
     # R33 七要素·执行器活性 A 的可观测证据：守恒成功 + gate 复跑 0 + 实际迁出>0。
     # 写入 archive/.rotate-state.json，由 cognition_gate.capacity_metrics 消费。
     import json as _json
@@ -611,6 +699,14 @@ def apply(plans, root, keep, skip_pre=False):
         "evidence_valid": True,
         "evidence_scope": str(root),
     }
+    if kept_size_residual:
+        state["kept_despite_residual_size_red"] = True
+        state["size_before"] = t_before
+        state["size_after"] = t_after
+        state["residual_note"] = ("剩余判红全为 references 尺寸族；硬线为用户裁定阈值，"
+                                  "升线/整卷冷迁/内容归并属用户裁定域（R494 登记）")
+    if size_exempt:
+        state["pre_gate_size_exempt"] = True
     try:
         (root / "archive" / ".rotate-state.json").write_text(
             _json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -639,7 +735,11 @@ def apply(plans, root, keep, skip_pre=False):
             encoding="utf-8")
     except Exception:
         pass
-    print("gate 复跑 EXIT=0，轮转提交。备份：{}".format(rollback))
+    if kept_size_residual:
+        print("轮转提交（尺寸族残红保留路径）：迁出 {} B，尺寸 {}→{} B；"
+              "gate 剩余判红仅尺寸族，待用户裁定。".format(moved_bytes, t_before, t_after))
+    else:
+        print("gate 复跑 EXIT=0，轮转提交。备份：{}".format(rollback))
     return 0
 
 
@@ -684,6 +784,31 @@ def selftest():
     (tmp / "state.json").write_text('{"round":"R352"}', encoding="utf-8")
     plans = plan(tmp, 5)
     rep(len(plans) == 1 and plans[0]["fname"] == old.name, "R382自证：plan()按state.round只-plan旧报告、不含理论文档")
+    # R494自证：尺寸族豁免分类器（预检死锁 a）与保留条件（后检死锁 b）判别力。
+    # 负例真开火：混入非尺寸族判红→不豁免；尺寸未降→不保留；守恒失败→不保留；
+    # 纯聚合计数无显式条目→不豁免；尺寸不可读→不保留（fail-closed）。
+    _size_e = ["references 总量 509768 > 硬线 500000（AI 可读性与检索精度已失效，fail-closed）",
+               "PORT P1 隔离副本门禁未通过：references 总量 509768 > 硬线 500000（fail-closed）",
+               "PORT 隔离副本另有 89 项缺口",
+               "PKA K1 初始化后仍有缺口：rc=1 err=2（首条：references 总量 508690 > 硬线 500000（fail-closed））"]
+    rep(_size_family_only(_size_e), "R494自证：全尺寸族判红（直连+PORT镜像+聚合+PKA镜像）→豁免")
+    rep(not _size_family_only(_size_e + ["DS 知识态已过期（源前进、派生未跟）"]),
+        "R494自证：混入非尺寸族判红→不豁免（fail-closed 默认）")
+    rep(not _size_family_only([]), "R494自证：空错误列→不豁免（gate 通过时豁免无意义）")
+    rep(not _size_family_only(["取号消费体检位：1 处台账行未先取号（复合索引域+号码被绕过）"]),
+        "R494自证：取号族判红→不豁免")
+    rep(not _size_family_only(["PORT 隔离副本另有 89 项缺口"]),
+        "R494自证：纯聚合计数无显式尺寸族条目→不豁免（聚合须显式条目锚定）")
+    rep(_keep_despite_red(True, 509768, 502860, _size_e),
+        "R494自证：守恒过+尺寸下降+全尺寸族判红→保留迁移")
+    rep(not _keep_despite_red(True, 502860, 509768, _size_e),
+        "R494自证：尺寸未降反升→回滚（轮转无效或有害）")
+    rep(not _keep_despite_red(False, 509768, 502860, _size_e),
+        "R494自证：守恒失败→回滚（数据完整优先于尺寸）")
+    rep(not _keep_despite_red(True, 509768, 502860, ["DS 知识态已过期（源前进、派生未跟）"]),
+        "R494自证：非尺寸族残红→回滚（不是轮转射程内的残红）")
+    rep(not _keep_despite_red(True, -1, 502860, _size_e),
+        "R494自证：迁移前尺寸不可读→不保留（fail-closed）")
     return all(v for _, v in rows), rows
 
 
