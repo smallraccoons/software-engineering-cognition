@@ -58,7 +58,10 @@ KIND_PATTERNS = {
     "D": (r"(?m)^[ \t]*(?:[-*][ \t]*)?[*][*]D-([0-9]+)", "references/growth-ledger.md", 0),
     "C": (r"(?m)^[ \t]*(?:[-*][ \t]*)?[*][*]C-([0-9]+)", "references/growth-ledger.md", 0),
     "R": (r"(?m)^[ \t]*(?:[-*][ \t]*)?[*][*]R-([0-9]+)", "references/growth-ledger.md", 0),
-    "JR": (r"\bJR-(\d+)\b", "references/joint-reviews.md", 3),
+    # R493 JR 同族修复（完成 R-413 留尾）：JR 条目为标题形态（## JR-nnn），
+    # 旧全文词边界匹配把散文 JR 引用当已占号；改标题式只数 ## JR-nnn 身份。
+    # 实测标题 max=259 与全文 max 一致（next 不变）；加粗旧条目 156/157 低于 max 永不重发。
+    "JR": (r"(?m)^#{1,6}[ \t]*JR-([0-9]+)", "references/joint-reviews.md", 3),
 }
 
 
@@ -283,6 +286,18 @@ def selftest():
             json.dumps({"kind": "N", "num": 11, "ts": time.time()}), encoding="utf-8")
         ids3, _ = fresh_ids(root, "N", ttl=7200)
         rep(11 in ids3, "claim 文件仍计入")
+        # JR 同族（R-414）：标题形态计入，散文 JR 引用不计
+        jr = gov / "joint-reviews.md"
+        jr.write_text(NL.join([
+            "## 联合审查",
+            "## JR-001（已归档）",
+            "## JR-002（活跃）",
+            "正文提到 JR-300 不存在、JR-157 是旧加粗形态",
+        ]) + NL, encoding="utf-8")
+        jids, jw = fresh_ids(root, "JR", ttl=7200)
+        rep(jids == {1, 2} and jw == 3, "JR 标题形态计入（## JR-nnn·width=3）")
+        rep(300 not in jids and 157 not in jids, "JR 散文引用不计为已占号（旧 bug 会 max=300）")
+        rep(max(jids) + 1 == 3, "JR 下一号=3（散文不抬号）")
     ok = all(v for _, v in rows)
     return ok, rows
 

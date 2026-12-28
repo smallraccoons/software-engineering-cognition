@@ -6642,3 +6642,9 @@ R464 三主题元深挖·编号分叉修复·三机制落地（自主螺旋·改
 - falsifier: 若 header-only 漏计真条目头致撞号、或散文号仍计入、或 events/claims 失效、或 N-100000 被静默改写，则本修复被证伪
 - reverse_target: scripts/alloc_round.py（KIND_PATTERNS·产生层修复）
 - reflow_to: 未来轮取号行为审视（散文不抬号·N-100000 异常已文档化·JR 同族待核）
+
+**R-414（R493·JR 取号同族修复·完成 R-413 留尾·alloc 取号类闭合）**：**JR 条目为标题形态（## JR-nnn），旧全文词边界匹配把散文 JR 引用当已占号；改仅标题式只数 ## JR-nnn 身份**：缺陷载体＝scripts/alloc_round.py KIND_PATTERNS 的 JR 项（与 R-413 的 N/M/D/C/R 同族·全文词边界匹配）。形态核验（R-413 留尾项）——joint-reviews.md 的 JR 有三形态：标题存根 ## JR-nnn（已归档/活跃，159 条·max 259）、加粗 **JR-n**（2 条旧条目 156/157·无 alloc 事件）、散文引用（26 个号）。修复——JR 改仅标题式（行首井号＋空白＋JR-号码，与 round 类标题 pattern 同口径）；加粗旧条目 156/157 低于标题 max 259 永不重发（取号取 max+1≥260），且新条目必经 events/claims 覆盖，无撞号风险。验证——selftest 8 案全绿（N 5＋JR 3：标题计入/散文不计/下一号正确）；真台账 JR count=165 max=259 next=260（与修复前一致·散文 300 排除·真标题 259 计入）。闭合——至此 KIND_PATTERNS 全部 kind（N/M/D/C/R 条目式＋JR/round 标题式）取号均只数身份，散文引用不抬号，alloc 取号类修复完成。证伪条件——若仅标题式漏计某真 JR 条目致撞号、或散文号仍被计入、或 JR 下一号异常变动，则本修复被证伪。
+- borrowed_from: R-413（alloc 取号散文污染修复·同族同根因）, N-376（gaming 红线·不伪造）
+- falsifier: 若仅标题式漏计真 JR 条目致撞号、或散文号仍计入、或 JR 下一号异常变动，则本修复被证伪
+- reverse_target: scripts/alloc_round.py（KIND_PATTERNS JR 项·产生层修复）
+- reflow_to: 未来轮取号行为审视（JR 同族闭合·全 kind 身份计数）
