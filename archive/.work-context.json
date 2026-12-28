@@ -1,6 +1,6 @@
 {
   "round": "R493",
-  "task": "跨设备认知共享与回流飞轮·surfacing 工作上下文感知改进·首触率瓶颈产生层修复",
-  "keywords": ["共享", "回流", "飞轮", "桥接", "白名单", "surfacing", "吸收", "消费", "首触", "复用", "跨设备", "认知控制平面"],
-  "note": "R493 会话轮首写（工作上下文感知输入·_load_work_context 读取·_pick_consume_context 过滤）。轮号与当前轮不一致即过期→回退近邻序；清空 keywords 亦回退。真消费判定仍由人/智能体做（读→真应用→--record），上下文感知只解决「surface 谁」——surface 相关≠真消费，反通胀红线不变。"
+  "task": "收据自输出校准裸路径扩展（R372 同族·acl_refresh==--write 同路径证据）＋真消费落地",
+  "keywords": ["收据", "校准", "自输出", "陈旧", "重派生", "轮转", "门禁", "自觉", "主动闭环", "真消费", "吸收", "首触"],
+  "note": "R493 第二轮首写：本轮工作＝receipt_rollover.reconcile_self_output_latest（裸 --write 路径收据自输出校准）＋scan(write) 接线。决定性事实：acl_refresh args==[--write]（acl_actions.py:108）同代码路径；R372 只覆盖 execute 路径（:811），裸路径无 reconcile→源变后假「缺有效收据」。轮号与当前轮不一致即过期→回退近邻序；清空 keywords 亦回退。真消费判定仍由人/智能体做（读→真应用→--record），上下文感知只解决「surface 谁」。"
 }

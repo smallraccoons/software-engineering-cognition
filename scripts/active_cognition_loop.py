@@ -731,6 +731,16 @@ def scan(write=False, root=None):
         p = _eng(OUT_REL)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        # R493 收据自输出校准（R372 同族·裸路径扩展）：OUT_REL 被改写后，把最后一条
+        # rc=0 acl_refresh 收据的 after 定格到当前视图。acl_refresh args 即 --write
+        # （同代码路径），源变后裸 --write 使旧收据失配 → 假「缺有效收据」（实测 quirk）。
+        # fail-safe：校准失败不阻断重派生；下次 --execute acl_refresh 仍可恢复。
+        try:
+            import receipt_rollover as _rr3
+            _rr3.reconcile_self_output_latest(_receipts(), OUT_REL, _sha,
+                                              _eng(RECEIPT_REL))
+        except Exception:
+            pass
     return d
 
 
