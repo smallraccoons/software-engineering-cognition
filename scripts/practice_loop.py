@@ -27,6 +27,12 @@ DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 LEDGER_REL = "archive/governance/practice-loop.jsonl"
 VIEW_REL = "archive/.practice-loop.json"
 GROWTH_REL = "archive/governance/growth-ledger.md"
+# 条目头形态单源（R493·失败回流）：R469 修了 absorption_depth.ENTRY_RE 的列表前缀
+# 容忍，但 _ref_exists 自带 ^\*\* 形态漏列表形态条目（N-376/N-377 实测·阻断消费
+# 登记）——形态枚举双源漂移（R469/N-158 同族）。形态单源于此（与 GROWTH_REL 同
+# 居），absorption_depth.ENTRY_RE 改读本常量再导出；_ref_exists 复用 ENTRY_HEAD。
+ENTRY_HEAD = r"(?:[-*][ \t]+)?\*\*"  # 可选列表前缀 + **（R469 容忍）
+ENTRY_RE = re.compile(r"(?m)^" + ENTRY_HEAD + r"([NMDCR])-(\d+)([^）)\n]*)")
 ID_RE = re.compile(r"^PR-(\d{3})$")
 REF_RE = re.compile(r"^(N|M|D|C|R)-\d+$")
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -172,7 +178,9 @@ def _ref_exists(root, ref):
         t = _p(root, GROWTH_REL).read_text(encoding="utf-8", errors="replace")
     except OSError:
         return False
-    return bool(re.search(r"(?m)^\*\*%s[（(]?" % re.escape(ref), t))
+    # R493 修复：复用 ENTRY_HEAD（R469 列表前缀容忍·形态单源）＋编号边界（防
+    # N-377 误配 N-3770 前缀）。旧 ^\*\* 形态漏列表形态条目（N-376/N-377 实测）。
+    return bool(re.search(r"(?m)^" + ENTRY_HEAD + re.escape(ref) + r"(?![0-9])[（(]?", t))
 
 
 def _clean_list(v):

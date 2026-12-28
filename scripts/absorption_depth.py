@@ -61,7 +61,9 @@ GROWTH_REL = PL.GROWTH_REL  # archive/governance/growth-ledger.md（与 practice
 # 第3组贪婪到第一个右括号前，再在其中搜 R\d+；搜不到＝轮号 unknown（不硬报）。
 # R469 覆盖修复：容忍 `- `/`* ` 列表前缀（529 条早期列表形态条目此前不可见；
 # 「- 见 **X-nnn**」类引用行与非条目缩进仍不匹配，防过配）。
-ENTRY_RE = re.compile(r"(?m)^(?:[-*][ \t]+)?\*\*([NMDCR])-(\d+)([^）)\n]*)")
+# R493 单源化：形态常量迁 practice_loop（与 GROWTH_REL 同居·_ref_exists 共用），
+# 此处再导出——防形态枚举双源漂移（_ref_exists 旧 ^\*\* 形态漏列表条目之前科）。
+ENTRY_RE = PL.ENTRY_RE
 ROUND_IN_TAIL_RE = re.compile(r"R(\d+)")
 REF_RE = re.compile(r"^(?:N|M|D|C|R)-\d+$")
 PR_RE = re.compile(r"^PR-\d+$")
