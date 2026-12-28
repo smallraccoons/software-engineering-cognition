@@ -286,3 +286,10 @@
 > [已归档] 一、true-debt 3 条（reflow_to 空） · 3792 B → archive/cold/doc-R467-true-debt-3-条.md
 > [已归档] 二、weak 21 条（有文本但 0 可识别引用） · 23482 B → archive/cold/doc-R467-weak-21-条.md
 > [已归档] 三、汇总与验证收据 · 2231 B → archive/cold/doc-R467-汇总与验证收据.md
+> [已归档] 七、本轮落地与下一步（R474 证据·非实例修复） · 1593 B → archive/cold/123-R474-本轮落地与下一步.md
+> [已归档] 机制（scripts/reuse_engagement.py · R467 · fail-closed） · 345 B → archive/cold/125-R467-机制.md
+> [已归档] 捕获复盘控制点（R480 · capture_review.py · 主动触发） · 1507 B → archive/cold/125-R480-捕获复盘控制点.md
+> [已归档] 审核态消费复核控制点（R486 · review_queue.py · 主动复核） · 2231 B → archive/cold/125-R486-审核态消费复核控制点.md
+> [已归档] 本轮实证（R474） · 1204 B → archive/cold/125-R474-本轮实证.md
+> [已归档] 本轮实证（R482·genuine-only·不刷数） · 1251 B → archive/cold/127-R482-本轮实证.md
+> [已归档] 八、本轮实证（R482） · 618 B → archive/cold/128-R482-本轮实证.md

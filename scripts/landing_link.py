@@ -459,16 +459,32 @@ def _anchor_resolves_to_heading(text, anchor, cold_root=None):
         return True
     try:
         import payload as _PL
-        for _m in _PL._ARCH_RE.finditer(text):
-            rel = _m.group(1).strip()
-            if os.path.isabs(rel):
+        import re as _re
+
+        def _follow(rel):
+            rel = rel.strip()
+            # R492：本模块 os 以 _os 导入（顶部 import os as _os），裸 os 在此
+            # NameError 会被下方 except 吞掉——致 R475 冷存链与 R492 整卷桩跟桩
+            # 双双失效。箭头正案 selftest 靠暖层标题含锚点子串在 _in_heads 短路，
+            # 从未进此分支，故该 NameError 长期潜伏。
+            if _os.path.isabs(rel):
                 q = Path(rel)
             elif cold_root:
                 q = Path(cold_root) / rel
             else:
-                continue
-            if q.is_file() and _in_heads(
-                    q.read_text(encoding="utf-8", errors="replace")):
+                return False
+            return q.is_file() and _in_heads(
+                q.read_text(encoding="utf-8", errors="replace"))
+
+        for _m in _PL._ARCH_RE.finditer(text):
+            if _follow(_m.group(1)):
+                return True
+        # R492：整卷冷迁桩的第二载体——「全文逐字见 `archive/cold/X.md`」
+        # （无 → 箭头，_ARCH_RE 匹配不到；该形态在 archive_lookup 走 PTR_RE_CAP
+        # 存在性声称通道）。H-0575→57 整卷冷迁实测中招：锚点标题在冷存原文里，
+        # 跟桩不到即被判散文。跟桩逻辑同上，判别力不变（冷存缺失/不含标题仍 False）。
+        for _m in _re.finditer(r"(archive/cold/[^\s`]+\.md)", text):
+            if _follow(_m.group(1)):
                 return True
     except Exception:
         pass
@@ -485,11 +501,18 @@ def _anchor_cold_selftest():
         "## 16. 锚点示例（原标题）\n\n正文\n", encoding="utf-8")
     warm = ("## [已归档] 16. 锚点示例（原标题）\n\n"
             "> [已归档] 16. 锚点示例（原标题） · 30 B → archive/cold/x.md\n")
+    _NL = chr(10)
+    warm_whole = ("## [已归档] 57 · 集合量与基数" + _NL + _NL +
+                  "> [已归档] 全文逐字见 `archive/cold/x.md`。" + _NL)
     cases = (
         (_anchor_resolves_to_heading(warm, "16. 锚点示例（原标题）", tmp), True,
          "迁出节标题锚点跟冷存链可解析"),
         (_anchor_resolves_to_heading(warm, "20. 不存在的标题：伪锚点", tmp), False,
          "冷存无该标题仍判散文（不放水）"),
+        (_anchor_resolves_to_heading(warm_whole, "16. 锚点示例（原标题）", tmp), True,
+         "R492：整卷冷迁桩（无→箭头）锚点跟冷存可解析"),
+        (_anchor_resolves_to_heading(warm_whole, "20. 不存在的标题：伪锚点", tmp), False,
+         "R492：整卷冷迁桩冷存不含该标题仍判散文（不放水）"),
     )
     ok = all(c[0] == c[1] for c in cases)
     return {"ok": ok, "n": len(cases),

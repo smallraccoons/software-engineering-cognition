@@ -1,11 +1,12 @@
 {
-  "last_apply": "2026-12-25 16:40:58",
-  "moved_bytes": 127984,
+  "last_apply": "2026-12-28 10:01:50",
+  "moved_bytes": 8749,
   "conserved": true,
-  "gate_after": 0,
-  "keep": 5,
+  "gate_after": 1,
+  "keep": 0,
   "cold": "2026-12-日志轮转.md",
-  "rationale": "R33 七要素 A 活性证据；机器只迁不判，保留轮数/阈值属 R2 裁定",
+  "rationale": "R466式手工驱动＋用户裁定A+：整卷冷迁126/119/57（82677 B）＋轮次节轮转123/125/127/128（8749 B，7冷存件守恒复验通过；124六核心节留暖、无轮次节零改动）。apply post-gate 回滚契约在红基线（存量兑现完整性ERR与轮转无关）下结构性阻塞，用户裁定A+授权手工执行。诚实记手工迁移，不冒充自动轮转成功。",
   "evidence_valid": true,
-  "evidence_scope": "."
+  "evidence_scope": "D:\\pythonWorkSpace\\software-engineering-cognition",
+  "whole_cold_moved": 82677
 }

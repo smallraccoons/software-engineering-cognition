@@ -2,29 +2,29 @@
  "schema": 1,
  "role": "derived",
  "why": "R390/R391 reference生命周期：准入登记/使用证据/复审到期/冷存归属/自动再晋升/自动退役(可恢复)；append-only ledger复算",
- "at": "2026-12-27 12:18:59",
- "round": "R480",
- "src_hash": "b06321cf62deb3be",
+ "at": "2026-12-28 09:54:38",
+ "round": "R493",
+ "src_hash": "11f1097e19374855",
  "bad_lines": [],
  "summary": {
-  "docs": 113,
+  "docs": 114,
   "registered": 112,
   "retired_cold": 5,
   "promoted_blocks": 2,
   "pending_promotions": 0,
-  "unregistered": 1,
+  "unregistered": 2,
   "kinds": {
    "pointer_doc": 34,
    "round_report": 21,
-   "theory": 58
+   "theory": 59
   },
-  "warm_bytes": 564909,
-  "cold_files": 235,
-  "cold_bytes": 444753,
-  "orphan_cold": 0,
-  "unaccessed_cold": 235,
+  "warm_bytes": 488039,
+  "cold_files": 245,
+  "cold_bytes": 536179,
+  "orphan_cold": 4,
+  "unaccessed_cold": 245,
   "access_records": 1,
-  "review_due": 0,
+  "review_due": 109,
   "pinned": 1,
   "promote_requests": 1
  },
@@ -39,7 +39,7 @@
    "review_at": "R483",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -54,7 +54,7 @@
    "review_at": "R482",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -69,7 +69,7 @@
    "review_at": "R483",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -84,7 +84,7 @@
    "review_at": "R484",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -99,7 +99,7 @@
    "review_at": "R485",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -114,7 +114,7 @@
    "review_at": "R486",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -129,7 +129,7 @@
    "review_at": "R487",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": true,
    "pinned": true,
    "last_modified": "2026-12-21"
@@ -144,7 +144,7 @@
    "review_at": "R488",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -159,7 +159,7 @@
    "review_at": "R489",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -174,7 +174,7 @@
    "review_at": "R490",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -189,7 +189,7 @@
    "review_at": "R491",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -204,7 +204,7 @@
    "review_at": "R492",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -219,7 +219,7 @@
    "review_at": "R483",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -234,7 +234,7 @@
    "review_at": "R482",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -249,7 +249,7 @@
    "review_at": "R483",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -264,7 +264,7 @@
    "review_at": "R484",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -279,7 +279,7 @@
    "review_at": "R485",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -294,7 +294,7 @@
    "review_at": "R486",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -309,25 +309,25 @@
    "review_at": "R487",
    "last_reviewed": "R416",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-23"
   },
   {
    "doc": "119-闭环机制与层级图谱.md",
-   "bytes": 22849,
+   "bytes": 134,
    "kind": "theory",
-   "pointer_mentions": 0,
+   "pointer_mentions": 2,
    "registered": true,
    "owner": "assistant",
    "review_at": "R488",
-   "last_reviewed": "R464",
-   "last_verdict": "keep",
+   "last_reviewed": "R493",
+   "last_verdict": "retire",
    "review_due": false,
    "promote_request": false,
    "pinned": false,
-   "last_modified": "2026-12-23"
+   "last_modified": "2026-12-28"
   },
   {
    "doc": "120-R450-实践认知生长拓扑SOP.md",
@@ -339,7 +339,7 @@
    "review_at": "R489",
    "last_reviewed": "R474",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-25"
@@ -354,7 +354,7 @@
    "review_at": "R490",
    "last_reviewed": "R474",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-25"
@@ -369,25 +369,25 @@
    "review_at": "R491",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-25"
   },
   {
    "doc": "123-R474-自反闭环SOP.md",
-   "bytes": 11465,
+   "bytes": 10097,
    "kind": "theory",
-   "pointer_mentions": 0,
+   "pointer_mentions": 2,
    "registered": true,
    "owner": "lead",
    "review_at": "R492",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
-   "last_modified": "2026-12-26"
+   "last_modified": "2026-12-28"
   },
   {
    "doc": "124-R474-实践回流飞轮SOP.md",
@@ -399,74 +399,89 @@
    "review_at": "R483",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-26"
   },
   {
    "doc": "125-R474-真实认知消费落地SOP.md",
-   "bytes": 7383,
+   "bytes": 7429,
    "kind": "round_report",
-   "pointer_mentions": 0,
+   "pointer_mentions": 8,
    "registered": true,
    "owner": "assistant",
    "review_at": "R483",
    "last_reviewed": "",
    "last_verdict": "",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
-   "last_modified": "2026-12-27"
+   "last_modified": "2026-12-28"
   },
   {
    "doc": "126-R482-修复轨迹史.md",
-   "bytes": 41905,
+   "bytes": 125,
    "kind": "theory",
-   "pointer_mentions": 0,
+   "pointer_mentions": 2,
    "registered": true,
    "owner": "lead",
    "review_at": "R483",
-   "last_reviewed": "",
-   "last_verdict": "",
+   "last_reviewed": "R493",
+   "last_verdict": "retire",
    "review_due": false,
    "promote_request": false,
    "pinned": false,
-   "last_modified": "2026-12-27"
+   "last_modified": "2026-12-28"
   },
   {
    "doc": "127-R482-回流复用机制.md",
-   "bytes": 10408,
+   "bytes": 9336,
    "kind": "round_report",
-   "pointer_mentions": 0,
+   "pointer_mentions": 2,
    "registered": true,
    "owner": "lead",
    "review_at": "R483",
    "last_reviewed": "",
    "last_verdict": "",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
-   "last_modified": "2026-12-26"
+   "last_modified": "2026-12-28"
   },
   {
    "doc": "128-R482-生长算子统一入口.md",
-   "bytes": 14070,
+   "bytes": 13592,
    "kind": "round_report",
-   "pointer_mentions": 0,
+   "pointer_mentions": 2,
    "registered": true,
    "owner": "lead",
    "review_at": "R483",
    "last_reviewed": "",
    "last_verdict": "",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
-   "last_modified": "2026-12-26"
+   "last_modified": "2026-12-28"
   },
   {
    "doc": "129-Git提交SOP.md",
    "bytes": 6976,
+   "kind": "theory",
+   "pointer_mentions": 0,
+   "registered": false,
+   "owner": "",
+   "review_at": "",
+   "last_reviewed": "",
+   "last_verdict": "",
+   "review_due": false,
+   "promote_request": false,
+   "pinned": false,
+   "last_modified": "2026-12-27"
+  },
+  {
+   "doc": "130-逢十轮认知网络挖掘与消融SOP.md",
+   "bytes": 8278,
    "kind": "theory",
    "pointer_mentions": 0,
    "registered": false,
@@ -489,7 +504,7 @@
    "review_at": "R482",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -504,7 +519,7 @@
    "review_at": "R483",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-24"
@@ -519,7 +534,7 @@
    "review_at": "R484",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-24"
@@ -534,7 +549,7 @@
    "review_at": "R485",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-25"
@@ -549,7 +564,7 @@
    "review_at": "R486",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -564,7 +579,7 @@
    "review_at": "R487",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -579,7 +594,7 @@
    "review_at": "R488",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -594,7 +609,7 @@
    "review_at": "R489",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-26"
@@ -609,7 +624,7 @@
    "review_at": "R490",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-07"
@@ -624,7 +639,7 @@
    "review_at": "R491",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -639,7 +654,7 @@
    "review_at": "R492",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -654,7 +669,7 @@
    "review_at": "R483",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-09"
@@ -669,7 +684,7 @@
    "review_at": "R482",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-25"
@@ -684,7 +699,7 @@
    "review_at": "R483",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -699,7 +714,7 @@
    "review_at": "R484",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -714,7 +729,7 @@
    "review_at": "R485",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -729,7 +744,7 @@
    "review_at": "R486",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -744,7 +759,7 @@
    "review_at": "R487",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-28"
@@ -759,7 +774,7 @@
    "review_at": "R488",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-26"
@@ -774,7 +789,7 @@
    "review_at": "R489",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -789,7 +804,7 @@
    "review_at": "R490",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-25"
@@ -804,7 +819,7 @@
    "review_at": "R491",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -819,7 +834,7 @@
    "review_at": "R492",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-07"
@@ -834,7 +849,7 @@
    "review_at": "R483",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -849,7 +864,7 @@
    "review_at": "R482",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -864,7 +879,7 @@
    "review_at": "R483",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -879,7 +894,7 @@
    "review_at": "R484",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -894,7 +909,7 @@
    "review_at": "R485",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -909,7 +924,7 @@
    "review_at": "R486",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -924,7 +939,7 @@
    "review_at": "R487",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -939,7 +954,7 @@
    "review_at": "R488",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
@@ -954,25 +969,25 @@
    "review_at": "R489",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-08"
   },
   {
    "doc": "57-集合量与基数·读数守卫.md",
-   "bytes": 17923,
+   "bytes": 142,
    "kind": "pointer_doc",
-   "pointer_mentions": 10,
+   "pointer_mentions": 2,
    "registered": true,
    "owner": "assistant",
    "review_at": "R490",
-   "last_reviewed": "R408",
-   "last_verdict": "keep",
+   "last_reviewed": "R493",
+   "last_verdict": "retire",
    "review_due": false,
    "promote_request": false,
    "pinned": false,
-   "last_modified": "2026-12-26"
+   "last_modified": "2026-12-28"
   },
   {
    "doc": "58-算子归纳与业界同构吸收.md",
@@ -984,7 +999,7 @@
    "review_at": "R491",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-19"
@@ -999,7 +1014,7 @@
    "review_at": "R492",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-16"
@@ -1014,7 +1029,7 @@
    "review_at": "R483",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1029,7 +1044,7 @@
    "review_at": "R482",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1044,7 +1059,7 @@
    "review_at": "R483",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1059,7 +1074,7 @@
    "review_at": "R484",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-19"
@@ -1074,7 +1089,7 @@
    "review_at": "R485",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1089,7 +1104,7 @@
    "review_at": "R486",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1104,7 +1119,7 @@
    "review_at": "R487",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1119,7 +1134,7 @@
    "review_at": "R488",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1134,7 +1149,7 @@
    "review_at": "R489",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1149,7 +1164,7 @@
    "review_at": "R490",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1164,7 +1179,7 @@
    "review_at": "R491",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1179,7 +1194,7 @@
    "review_at": "R492",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1194,7 +1209,7 @@
    "review_at": "R483",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-18"
@@ -1209,7 +1224,7 @@
    "review_at": "R482",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-19"
@@ -1224,7 +1239,7 @@
    "review_at": "R483",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1239,7 +1254,7 @@
    "review_at": "R484",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-19"
@@ -1254,7 +1269,7 @@
    "review_at": "R485",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1269,7 +1284,7 @@
    "review_at": "R486",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1284,7 +1299,7 @@
    "review_at": "R487",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1299,7 +1314,7 @@
    "review_at": "R488",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1314,7 +1329,7 @@
    "review_at": "R489",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1329,7 +1344,7 @@
    "review_at": "R490",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1344,7 +1359,7 @@
    "review_at": "R491",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1359,7 +1374,7 @@
    "review_at": "R492",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1374,7 +1389,7 @@
    "review_at": "R483",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1389,7 +1404,7 @@
    "review_at": "R482",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1404,7 +1419,7 @@
    "review_at": "R483",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1419,7 +1434,7 @@
    "review_at": "R484",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1434,7 +1449,7 @@
    "review_at": "R485",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1449,7 +1464,7 @@
    "review_at": "R486",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1464,7 +1479,7 @@
    "review_at": "R487",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1479,7 +1494,7 @@
    "review_at": "R488",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1494,7 +1509,7 @@
    "review_at": "R489",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1509,7 +1524,7 @@
    "review_at": "R490",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1524,7 +1539,7 @@
    "review_at": "R491",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1539,7 +1554,7 @@
    "review_at": "R492",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1554,7 +1569,7 @@
    "review_at": "R483",
    "last_reviewed": "R480",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1569,7 +1584,7 @@
    "review_at": "R482",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1584,7 +1599,7 @@
    "review_at": "R483",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-20"
@@ -1599,7 +1614,7 @@
    "review_at": "R484",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-21"
@@ -1614,7 +1629,7 @@
    "review_at": "R485",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -1629,7 +1644,7 @@
    "review_at": "R486",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-07"
@@ -1644,7 +1659,7 @@
    "review_at": "R487",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-07"
@@ -1659,7 +1674,7 @@
    "review_at": "R488",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-07"
@@ -1674,7 +1689,7 @@
    "review_at": "R489",
    "last_reviewed": "R408",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-11-25"
@@ -1689,7 +1704,7 @@
    "review_at": "R490",
    "last_reviewed": "R474",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-25"
@@ -1704,7 +1719,7 @@
    "review_at": "R491",
    "last_reviewed": "R474",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-25"
@@ -1719,7 +1734,7 @@
    "review_at": "R492",
    "last_reviewed": "R474",
    "last_verdict": "keep",
-   "review_due": false,
+   "review_due": true,
    "promote_request": false,
    "pinned": false,
    "last_modified": "2026-12-25"
@@ -2329,6 +2344,13 @@
    "last_access": ""
   },
   {
+   "cold": "cold/119-闭环机制与层级图谱.md",
+   "bytes": 22849,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
    "cold": "cold/120-R452-生长路径纵轴-母规则顶层-上升-认知.md",
    "bytes": 3471,
    "referenced": true,
@@ -2448,6 +2470,62 @@
    "last_access": ""
   },
   {
+   "cold": "cold/123-R474-本轮落地与下一步.md",
+   "bytes": 1593,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/125-R467-机制.md",
+   "bytes": 345,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/125-R474-本轮实证.md",
+   "bytes": 1204,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/125-R480-捕获复盘控制点.md",
+   "bytes": 1507,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/125-R486-审核态消费复核控制点.md",
+   "bytes": 2231,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/126-R482-修复轨迹史.md",
+   "bytes": 41905,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/127-R482-本轮实证.md",
+   "bytes": 1251,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/128-R482-本轮实证.md",
+   "bytes": 618,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
    "cold": "cold/36-R156-容量自动处置-三量纲常驻控制器.md",
    "bytes": 4059,
    "referenced": true,
@@ -2541,34 +2619,41 @@
   {
    "cold": "cold/57-R178-七之二-读数不得进入判据的键.md",
    "bytes": 959,
-   "referenced": true,
+   "referenced": false,
    "access_count": 0,
    "last_access": ""
   },
   {
    "cold": "cold/57-R178-三态分离-None-不是-没有出口.md",
    "bytes": 1644,
-   "referenced": true,
+   "referenced": false,
    "access_count": 0,
    "last_access": ""
   },
   {
    "cold": "cold/57-R178-恒真判据-存量不得进退出码.md",
    "bytes": 798,
-   "referenced": true,
+   "referenced": false,
    "access_count": 0,
    "last_access": ""
   },
   {
    "cold": "cold/57-R179-缺的不是数据-是连接.md",
    "bytes": 1708,
-   "referenced": true,
+   "referenced": false,
    "access_count": 0,
    "last_access": ""
   },
   {
    "cold": "cold/57-R179-裁定没有载体-就会每轮重问.md",
    "bytes": 1786,
+   "referenced": true,
+   "access_count": 0,
+   "last_access": ""
+  },
+  {
+   "cold": "cold/57-集合量与基数·读数守卫.md",
+   "bytes": 17923,
    "referenced": true,
    "access_count": 0,
    "last_access": ""
@@ -3372,10 +3457,138 @@
    "last_access": ""
   }
  ],
- "orphans": [],
+ "orphans": [
+  {
+   "cold": "cold/57-R178-七之二-读数不得进入判据的键.md",
+   "bytes": 959
+  },
+  {
+   "cold": "cold/57-R178-三态分离-None-不是-没有出口.md",
+   "bytes": 1644
+  },
+  {
+   "cold": "cold/57-R178-恒真判据-存量不得进退出码.md",
+   "bytes": 798
+  },
+  {
+   "cold": "cold/57-R179-缺的不是数据-是连接.md",
+   "bytes": 1708
+  }
+ ],
  "pending_promote": [],
- "review_due": [],
+ "review_due": [
+  "100-R380预注册停止：P5试点关闭与容量治理闭环修复.md",
+  "101-R381容量治理闭环：轮次报告可轮转、跨文档重复归因与安全垫落地.md",
+  "102-R382容量闭环收尾与自证：自动轮转实跑、收据防覆盖与判据防软化.md",
+  "103-R383到期复盘：P5保持关闭、首次真实MCP只读使用与下一期维护任务.md",
+  "104-R384运转闭环审视：下一期任务执行、自动轮转超时与缺口入队.md",
+  "105-R385下一期计划：900s自动轮转验证、耦合观测入列与机制元机制SOP-LOOP辨析.md",
+  "106-R386真实实践入口与验收闭环SOP.md",
+  "107-R387实践口径对齐、PIL元机制与剩余工作状态机补齐.md",
+  "108-R388剩余机制补齐：耦合量具纠偏、剩余工作5→4与PIL跨轮复用.md",
+  "109-R389-reference增长生命周期审视与R389方向复盘.md",
+  "110-R390-reference生命周期闭环SOP与实施深度.md",
+  "111-R391自动化收束：再晋升自动回迁、orphan自动退役与生命周期推广.md",
+  "112-R392母认知：生命周期是认知第一性属性与推广闭环.md",
+  "113-R393跨载体生命周期推广：criteria+docket第二三载体与吸收深度分层.md",
+  "114-R394生命周期推广SOP与推广机制辨析：实际复审案例与推广清单.md",
+  "115-R395元SOP：好模式自动推广的模式语言、黄金路径与护栏即代码.md",
+  "116-R396模式治理评估：manifest内核、抽象度与潜在需求挖掘.md",
+  "117-R397模式治理成熟度提升：mechanism迁移、breadth0.83与manifest内核关系.md",
+  "118-R411-实践抽象控制论收束体系对照映射.md",
+  "120-R450-实践认知生长拓扑SOP.md",
+  "121-R466-历史存量深挖吸收报告.md",
+  "122-R467-真验证链闭环SOP.md",
+  "123-R474-自反闭环SOP.md",
+  "124-R474-实践回流飞轮SOP.md",
+  "125-R474-真实认知消费落地SOP.md",
+  "127-R482-回流复用机制.md",
+  "128-R482-生长算子统一入口.md",
+  "25-append-only与认知计划机制.md",
+  "26-联合审查与递归检视协议.md",
+  "27-矛盾消融四步与归因分类.md",
+  "28-通用认知律.md",
+  "29-候选原则生命周期.md",
+  "30-三条非法反向边软件域.md",
+  "31-不适用边界与域诊断.md",
+  "32-实践认知自动提取.md",
+  "32-已知缺口.md",
+  "33-定期联合审查协议.md",
+  "34-矛盾消融协议.md",
+  "35-何时使用.md",
+  "36-容量轮转SOP.md",
+  "37-同号复合索引与取号消费律.md",
+  "38-rho5跨项目回归预案.md",
+  "39-skill深审矩阵与边界.md",
+  "40-分层隔离与判据分类学.md",
+  "41-自我守护律与角色塌缩检测.md",
+  "42-认知台账三轨合一.md",
+  "43-证据级分层与引用级约定.md",
+  "44-SKILL载荷下沉存档.md",
+  "45-最小问题基J与六套定义投影表.md",
+  "46-判据归属三态与分发对账.md",
+  "47-引擎与状态分离·三作用域·来源适配.md",
+  "48-target审计与判据作用域.md",
+  "49-交付形态·可移植性与分发包.md",
+  "50-方法论注册表.md",
+  "52-方法论loop与写作逻辑链.md",
+  "53-协作层设计.md",
+  "54-三缺口机制修复.md",
+  "55-旧资产迁移与归档.md",
+  "56-缺陷反查.md",
+  "58-算子归纳与业界同构吸收.md",
+  "59-认知生长纲领与路线.md",
+  "60-多轮认知消融与联合审计制度化.md",
+  "61-认知前置审计：全射程检索与指令辩证执行制度化.md",
+  "62-主动认知闭环：执行回流与元机制主动挖掘.md",
+  "63-抽象格：SOP与LOOP的关系量纲粒度层次提炼.md",
+  "64-量纲缺口处置SOP与元SOP.md",
+  "65-复发错误分析SOP与保障元机制.md",
+  "66-新认知传递闭环与站在巨人肩膀.md",
+  "67-性能量纲与母规则复发守卫.md",
+  "68-吸收深度分级与审计.md",
+  "69-决策收束人只核查不决策.md",
+  "70-深度吸收推进机制与可回滚试错.md",
+  "71-知行合一对账：声明与执行的双向校验.md",
+  "72-横跨母题挖掘：跃迁节点寻找.md",
+  "73-名词总表-交流基础.md",
+  "74-调度与成本SOP.md",
+  "75-认知网络骨干与语义梳理.md",
+  "76-四层图与语义债第一性治理.md",
+  "77-认知插件设计缺陷补齐与R358收口.md",
+  "78-R359深度清偿记录.md",
+  "79-R360机制闭环与量纲纠偏.md",
+  "80-R361实测收据与闭环补强.md",
+  "81-R362剩余欠账清偿与多智能体审计.md",
+  "82-R363执行收据冷热分层与archive净增产生层修复.md",
+  "83-R364WARN第一性消融.md",
+  "84-认知闭环与机制协调元认知审计.md",
+  "85-R366元认知消费者闭环与L4语义反馈图.md",
+  "86-R367闭环复用实测与协调审计后续.md",
+  "87-R368复用SOP补强与v0.1.13新版本发布评估.md",
+  "88-R369-v0.2.0发布回执.md",
+  "89-R370观测与归因WARN收束.md",
+  "90-R371策略A落地与自动成长飞轮设计.md",
+  "91-R372推荐处置落地与阈值证据表.md",
+  "92-R373认知框架发展方向与编排机制设计建议.md",
+  "93-R373-P5试点落地：方向、判断案卷、总情简报与注意力编排.md",
+  "94-R374-P5试点补强：入口可达与注意力分桶校准.md",
+  "95-R375-P5全力补全：自动判域、实测遥测、校准扩展与自动刷新.md",
+  "96-R376框架审视与插件设计模式.md",
+  "97-R376严重缺陷修复与收束台账.md",
+  "98-R377到期复盘：PD-005未获真实使用、J-001复盘与转真实任务优先.md",
+  "99-R379六项审计第一性核查：机制层修复台账.md",
+  "audit-log.md",
+  "cases.md",
+  "contradictions.md",
+  "growth-ledger.md",
+  "joint-reviews.md",
+  "m3-candidates-proposal-R467.md",
+  "m3-cgmemo-diagnosis-R467.md",
+  "m3-landing-proposals-R467.md"
+ ],
  "unregistered": [
-  "129-Git提交SOP.md"
+  "129-Git提交SOP.md",
+  "130-逢十轮认知网络挖掘与消融SOP.md"
  ]
 }

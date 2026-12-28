@@ -124,7 +124,14 @@ def plan_doc(path, pol, current_round=None):
         # 已含显式轮号节的知识卷/活SOP，其无轮号节＝核心锚（定义/边界/纪律），
         # 不得回填文件名轮号——否则核心节被当旧轮整篇迁出，把活SOP打碎
         # （references/120 的一～八节险些因此全迁）。纯报告（R381）行为不变。
-        if not any(b["round"] is not None for b in blocks):
+        # R492 补该修复的洞：split_doc 跳过 [已归档] 桩块——活SOP 的轮次节一旦
+        # 全部迁出（只剩桩），在回填逻辑眼里就成了「纯报告」，核心节被当旧轮
+        # 整篇迁出（120 的一～八节含 §三 118 对照锚声明实测中招，副本试迁
+        # SR-LMA 判孤悬对照锚）。有桩＝轮次节曾存在且已迁＝非纯报告，不回填。
+        # 纯报告全有全无（所有块共享 fn_round，要么全迁要么不迁），本条件不影响
+        # R381 行为；方向 fail-closed：带桩文档永不按纯报告整篇迁。
+        if (not any(b["round"] is not None for b in blocks)
+                and "[已归档]" not in text):
             for b in blocks:
                 if b["round"] is None:
                     b["round"] = fn_round
@@ -661,6 +668,19 @@ def selftest():
     rep(bool(p_sop) and len(p_sop["move"]) == 1 and p_sop["move"][0]["round"] == 452
         and len(p_sop["anchor"]) == 3,
         "R466自证：活SOP无轮号核心节不回填不迁出（只迁早于cutoff的显式轮号节·核心与当前轮保留）")
+    # R492自证：补R466回填的洞——活SOP轮次节若已全部迁出（只剩[已归档]桩），
+    # split_doc跳过桩块→看似「纯报告」→回填逻辑会把核心节当旧轮整篇迁出
+    # （120一～八节含§三118对照锚声明实测中招）。有桩＝非纯报告＝不回填。
+    sop_stub = refs / "120-R450桩守卫.md"
+    sop_stub.write_text(_NL.join([
+        "# 120", "",
+        "## [已归档] 九、R452 追加", "",
+        "> [已归档] 九、R452 追加 · 100 B → archive/cold/x.md", "",
+        "## 一、核心定义", "", "core one", "",
+        "## 二、核心边界", "", "core two", ""]), encoding="utf-8")
+    p_stub = plan_doc(sop_stub, pol, current_round=466)
+    rep(p_stub is None,
+        "R492自证：带桩活SOP（轮次节已迁）不按纯报告回填，核心节留暖（plan_doc返None）")
     (tmp / "state.json").write_text('{"round":"R352"}', encoding="utf-8")
     plans = plan(tmp, 5)
     rep(len(plans) == 1 and plans[0]["fname"] == old.name, "R382自证：plan()按state.round只-plan旧报告、不含理论文档")
