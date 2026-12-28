@@ -6631,3 +6631,14 @@ R464 三主题元深挖·编号分叉修复·三机制落地（自主螺旋·改
 - falsifier: 若裸 --write 后 --check 仍报缺有效收据、或他动作失配被静默校准、或篡改不被 detect，则本记录被证伪
 - reverse_target: scripts/receipt_rollover.py, scripts/active_cognition_loop.py
 - reflow_to: scripts/receipt_rollover.py（reconcile_self_output_latest·产生层修复）
+
+**N-100000（R493·formal_landing 处置可达性诊断·弱落地是准确红牌非待办欠账）**：**6 条 formal_landing（C-314/M-286/C-370/M-308/C-380/R-409）经逐条诊断为真实治理工作记录·reflow 锚散文或 stale（C-314 指 cognition_gate.py#check_borrowed 实不存在）·处置机械上不可达·正确保持红牌·修正 N-376「待真引用补或退役处置」期望为「无需处置」**：诊断——①六条均为真实门禁归并/补正/验证记录（带真实 ERR 数与磁盘证据）·非假闭环·是「真实工作未锚定落点」；②reflow_guard 判 weak＝有文本但零个可解析产物引用·六条锚或为散文（M-308「后续自动体检沿用载体族归并口径」）或 stale（C-314 check_borrowed 在 cognition_gate.py 不存在）；③处置（retire/waive）三重不可达——C 护栏仅许曾 surfaced 候选（六条 surfacing 史皆无·record_disposition 拒绝）·retire 对 weak 是 no-op（weak 不入四档轮转池·从不占槽·处置无对象）·append-only 台账不可删；④真引用补需真实下游使用（六条为一次性治理记录·无持续下游引用）·fabricate 锚使 reflow_guard 通过＝gaming（率公式红线·N-376 证伪条件明禁）。结论——六条正确保持 formal_landing 红牌：红牌是「治理工作做了·落点未可核锚定」的准确记录·不污染轮转（从不 surfaced）·无需也不应处置；唯一转 reflowed 之路是真实下游使用（现缺）·不为指标 fabrication。边界——若用户裁定为审计标记弱落地开处置通道（扩 C 护栏·属裁定项非守夜人单方）·则本条「无需处置」结论被修正；check_borrowed stale 锚未修（边际价值·append-only 补正条目自身亦将是弱锚）。证伪条件——若六条中某条后来被证实有真实下游引用（补锚正当）、或用户裁定建立弱落地处置通道、或 formal_landing 计数在无真实工作下变动（gaming）、或 fabricate 锚被用作抬升手段，则本记录被证伪。- borrowed_from: N-376（formal_landing 待处置期望·本条修正之）, R-411/R-412（诊断方法同族）
+- falsifier: 若某条后证有真实下游引用、或用户裁定开弱落地处置通道、或计数无真实工作变动、或 fabricate 锚被用，则本记录被证伪
+- reverse_target: archive/governance/growth-ledger.md（N-376 期望修正）
+- reflow_to: 未来轮 formal_landing 审视（免重复诊断六条·免 fabrication 诱惑）
+
+**R-413（R493·alloc 取号散文污染致跳号·header-only 非实例修复·N-100000 事故）**：**取号器全文词边界匹配把散文边界示例当已占号·max 推高致跳号·改 header-only 只数条目头身份**：缺陷载体＝scripts/alloc_round.py KIND_PATTERNS（N/M/D/C/R 以词边界全文匹配扫台账取已占号）。现象——R-411 正文含边界测试示例「N-99999 仍 False」「N-377 不误配 N-3770」，取号器把 N-99999 当已占号，max 被推到 99999，下一 N 号被发到 100000（本会话 formal_landing 诊断登记实测撞此，条目以 N-100000 落盘）。决定性事实——取号语义是「哪些号已被身份占用」：条目身份是行首加粗头（parse_growth_entries/ENTRY_RE 同形），散文引用（含假设性/不存在的号）不是身份；旧全文匹配把两者混同，任何正文提及大数即污染号段。修复——①KIND_PATTERNS 的 N/M/D/C/R 改 header-only 形态（行首可选空白/列表符/加粗＋号码，与 canonical ENTRY_RE 精确同形；实测与 parse_growth_entries 全量一致零漏零误，列表/缩进/bullet 后 tab 形态均计入）；②events/claims 仍照计（在途号不回退，无新撞号风险）；③新增 --selftest 5 案（散文不抬号/条目头计入/事件声明仍计）。验证——selftest 5 案全绿；真台账 N 取号 next=100001（N-100000 为真头，散文 99999/3770 已排除）；M/D/C/R 取号 next 均正常无跳号（修复后核验）。N-100000 处置——append-only 不可删、有 alloc 事件、内容有效（formal_landing 诊断）；号码异常由本条记录，号段 382-99999 永久跳过（号是身份非排名，缺口无害，已文档化）。边界——JR 用 joint-reviews.md 结构不同，同族散文污染存在（header max 157 vs 全文 259）但未在本轮实证触发，留待核其条目形态后同族修复，不本轮盲改。证伪条件——若 header-only 漏计某真条目头致撞号、或散文号仍被计入、或 events/claims 不再保护在途号、或 N-100000 被静默改写，则本修复被证伪。
+- borrowed_from: R-411/R-412（失败回流族·缺陷＋决定性强事实＋修复＋验证）, N-376（gaming 红线·不伪造锚）
+- falsifier: 若 header-only 漏计真条目头致撞号、或散文号仍计入、或 events/claims 失效、或 N-100000 被静默改写，则本修复被证伪
+- reverse_target: scripts/alloc_round.py（KIND_PATTERNS·产生层修复）
+- reflow_to: 未来轮取号行为审视（散文不抬号·N-100000 异常已文档化·JR 同族待核）
