@@ -1065,3 +1065,9 @@ cogledger.STATES、映射 landed(A/B/C)/waived(D/E)/open/retired；check_error_t
 @
 
 R328 审计：吸收协议解耦(LSP/MCP)与对抗式评审两类世界知识；自查纠正 critique 错锚；dist 派生物陈旧24文件挂账待裁。
+
+## R492 审计（容量治理域 · references 硬线减法迁移＋5 修码＋载荷重建发布）
+
+**验证证据**：①减法迁移——用户裁定A+授权 R466 式手工驱动：整卷冷迁 126-R482修复轨迹史/119-闭环机制与层级图谱/57-集合量与基数·读数守卫（82677 B）＋轮次节轮转 123/125/127/128（8749 B，7 冷存件守恒复验 PASS），124 六核心节留暖（无轮次节零改动）；references 顶层 577706→488039，首次低于 50 万硬线（硬线 ERR 消除）。副本试迁曾暴露 state.json round 9:46 从陈旧值同步到 R493（cutoff=492）致 127/128 R482 节入射程（doc=3 vs doc=5 根因），回滚后白名单扩为 {123,124,125,127,128} 干净重跑。②验证链——archive_lookup 241/241 全解析 0 歧义；lifecycle review retire×3（reviewer=user-ruling-A+，119 显式覆盖 R464 keep）；gate-real-post exit1 红基线（硬线消除、127/128 轮转无新落位/孤儿红、H-0575 落位可解析）；PKA fresh 模拟冷存 241/241、投影 809/809、首接 rc=2 err=0、超期30天 err=40，唯一红＝存量寻址律 repair_history.py:406。③5 修码——paths/reduce_audit 冷存指针正则补 ·（U+00B7）字符类（57 整卷冷存名在 · 截断致 PKA K5 断链·发布阻塞）；rotate_archive plan_doc 回填条件加桩守卫（堵 R466 回填洞：带桩活SOP轮次节已迁→误判纯报告→核心节整篇迁）；landing_link 冷存链 _follow 修复——本模块 os 以 _os 导入，裸 os.path.isabs 致 NameError 被 except 吞，R475 冷存链长期死链（箭头正案靠暖层标题含锚点子串在 _in_heads 短路掩盖），改 _os.path.isabs 后冷存链自证 4/4 PASS；cogledger _hit_anchor 同构修复（其 4 FAIL 经 HEAD worktree 基线证实为存量 peer absent，我 2 整卷桩案 PASS 不增新 FAIL）。④载荷与发布——build_plugin 重建 603 文件、cold/57 等 10 冷存件入包（· 修复生效）；npm publish @coco_water/dsh-plugin@0.3.1（626 文件/2.4MB，registry latest）；git push c9d2c80（限定 add 27 件：7 references＋10 冷存＋4 账本视图＋6 scripts，execution-receipts/rule_redemption/30 漂移 json 均排除）。
+
+**诚实边界**：①迁移为手工驱动（apply post-gate 回滚契约在红基线下结构性阻塞），.rotate-state.json 诚实记 gate_after=1 红基线、不冒充 0；②存量 71 条兑现完整性 ERR（裁定外推 R174×62＋币种错配×9）须按 R40 判例交作者/用户裁定，本轮未洗白（并行 R493 会话 N-378/R-409 已在产生层去伪并标记存量待裁）；③派生视图陈旧×11＋DS 知识态过期×1 因本轮改 scripts 所致，发布前重跑派生即清，非迁移致缺陷；④governance 账本有并行 R493 自动体检会话在途登记（N-378~R-409/JR-259，JR-259 已列「references 总量硬线」为未收敛项），本条与之共存提交（append-only）；growth-ledger REF-G 闭环＋JR 的正式 N/M/D/C/R 取号登记留给认知工作流正规入口（alloc_round/collision_scan），不手动注入 token 以免与 allocations.jsonl 撞号。
