@@ -6891,6 +6891,29 @@
    "infra_by": "scripts/cognition_gate.py",
    "infra_name": "INV_SCRIPT"
   },
+  "check_growth_operators": {
+   "alias": "check_growth_operators",
+   "desc": "R494 生长算子族门禁消费：audit 自反审计（载体可解析/消费被声明/前提成立）＋selftest 判别力回测；死算子/载体缺失/前提断裂/判别力退化判 ERROR，消费未声明 WARN 如实带出",
+   "cell": [
+    "CRITERION",
+    "CONTAIN"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R160（登记时自报，judge_quantum 复检）",
+   "scope": "scripts/cognition_gate.py#check_growth_operators -> scripts/growth_operators.py#audit/selftest x scripts/growth_operators.py#REGISTRY",
+   "value": "tuple3",
+   "derived_by": "R494:生长算子族消费契约②落地（references/128 §六·CT R56 登记·非补登）",
+   "universe": {
+    "kind": "declared",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定"
+   },
+   "consumes": [],
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "infra",
+   "infra_by": "scripts/cognition_gate.py",
+   "infra_name": "INV_SCRIPT"
+  },
   "check_round_alignment": {
    "alias": "check_round_alignment",
    "desc": "R445 工作轮与台账登记轮对账：git 提交标签工作轮 vs ledger_paths.L 登记轮，偏差>0 报登记滞后（欠账上界，非必欠账）",
@@ -7134,6 +7157,40 @@
    "mech_role_by": "mechanism-map:members",
    "neg_example": "红形态: unhandled 非空（负例抽掉 N-223 一条处置→判红点名该条）",
    "neg_example_by": "neg-forms:check_loop_disposition"
+  },
+  "check_governance_trigger": {
+   "alias": "check_governance_trigger",
+   "desc": "R497 治理触发固化：固化载体（practice-log）在场性×新鲜度——把「收工必固化」从纪律变成机检触发器，防固化闭环只靠智能体自觉启动（收工不复盘穿透）",
+   "cell": [
+    "LEDGER",
+    "COVER"
+   ],
+   "quantum": "structure",
+   "quantum_by": "registry:R497（登记时自报，judge_quantum 复检）",
+   "scope": "practice-log/*.md × scripts/governance_trigger.py",
+   "value": "tuple3",
+   "derived_by": "R497",
+   "universe": {
+    "kind": "delegated",
+    "role": "required",
+    "why": "全集由 scope 声明；未声明只报缺口，不自定",
+    "delegated_by": "scope_check:R166 实测（AST 委托位）",
+    "kind_by": "measured:scope_check:R166"
+   },
+   "applies_to": [
+    "engine"
+   ],
+   "born_from": "R497",
+   "born_from_by": "docstring:cognition_gate",
+   "guard": "EXIT=1（固化载体缺位／固化停摆>14天／检位不可执行／selftest 退化）",
+   "guard_by": "gate:errors.extend（目标 _gt_rows,_gt_err）",
+   "neg_example": "红形态: 空 practice-log 必须红；固化停摆（最近记录距今>14天）必须红；新鲜固化不得误报（governance_trigger.py selftest 三判别案）",
+   "neg_example_by": "neg-forms:check_governance_trigger",
+   "origin": {
+    "defect": "固化闭环只靠智能体自觉触发、无常态触发器；智能体在外部项目连续产出认知却未触发固化、需用户提醒方补（AΩ：外部纠正频率不降＝缺陷证据；ref129 好实践未机制化＝会失效；adjudicate R52 须人裁＝缺机制）",
+    "round": "R497"
+   },
+   "mech_role": "member"
   }
  },
  "policies": {

@@ -3959,6 +3959,44 @@ def check_skeleton_reconciliation(root):
     return errors, warnings, rows
 
 
+def check_growth_operators(root):
+    """R494 生长算子体检位：审「算子被消费吗/判别力活着吗」（防死算子·契约②欠账）。
+
+    第一性：growth_operators 是算子族协同层（registry/dispatch/audit/selftest/drive），
+    但「有算子」≠「算子被用好」（references/58 协议层解耦同构）——本检位消费它：
+    audit 的 ERROR（死算子/载体缺失/前提断裂）升格为门禁 ERROR；判别力退化
+    （selftest 负例未抓出）判 ERROR，不得静默通过。WARN（消费未声明＝死算子风险）
+    如实带出。诚实边界：本检位不跑 drive（子进程风暴非体检射程）——drive 的
+    执行证据走收据面（archive/.execution-receipts.json，acl 同族 schema），
+    本检位只审注册表健康与判别力。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import growth_operators as _go
+        a = _go.audit(str(root))
+        ok_s, _rows_s = _go.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("生长算子体检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "GO", "level": "体检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(a["errors"])
+    warnings.extend(a["warnings"])
+    if not ok_s:
+        errors.append("生长算子自证未通过（判别力退化：注入坏样本未被抓出）")
+    s = a["summary"]
+    rows.append({"item": "GO", "level": "体检位",
+                 "doc": "通过" if not a["errors"] else "未通过",
+                 "guard": "死算子/载体缺失/前提断裂/判别力退化 → EXIT=1",
+                 "note": "算子 %d（implemented %d / consumed %d）｜ERROR %d · WARN %d"
+                         "｜drive 动词＝BFS 下游闭包＋收据（主动驱动·环以 visited 终止）"
+                         % (s["operators"], s["implemented"], s["consumed"],
+                            s["errors"], s["warnings"])})
+    return errors, warnings, rows
+
+
 def check_round_alignment(root):
     """R445 轮次对账体检位：审「工作轮（提交标签）与台账登记轮分叉」（登记滞后可见化·欠账上界）。
 
@@ -4058,6 +4096,36 @@ def check_active_cognition_loop(root, fresh=False):
     rows.extend(r)
     if not ok_s:
         errors.append("主动认知闭环自证未通过（判别力退化：坏样本未被抓出）")
+    return errors, warnings, rows
+
+
+def check_governance_trigger(root, fresh=False):
+    """R497 治理触发固化机制：审「固化载体（practice-log）在场性×新鲜度」。
+
+    第一性：固化闭环价值已立，但「何时启动固化」一直靠智能体自觉（纪律），
+    无常态触发器。实测 2026-12-28：智能体在外部项目连续产出认知却未触发固化，
+    需用户提醒方补——正是 AΩ 自我守护律「外部纠正频率不降＝缺陷证据」。
+    本检位把「收工必固化」从纪律变成机检触发器：载体缺位/停摆 ⇒ 报红。
+    诚实边界：插件不可见智能体外部工作，本检位守固化载体（插件可见真源
+    practice-log/），不冒充能检测「外部工作发生」。
+    """
+    errors, warnings, rows = [], [], []
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import governance_trigger as _gt
+        e, w, r = _gt.check(str(root))
+        ok_s, _rows_s = _gt.selftest()
+        sys.path.remove(str(Path(__file__).resolve().parent))
+    except Exception as _e:  # noqa: BLE001
+        errors.append("治理触发固化检位不可执行：%s" % str(_e)[:100])
+        rows.append({"item": "GOV-TRIGGER", "level": "检位", "doc": "未通过",
+                     "guard": "ERROR（不可执行）", "note": str(_e)[:100]})
+        return errors, warnings, rows
+    errors.extend(e)
+    warnings.extend(w)
+    rows.extend(r)
+    if not ok_s:
+        errors.append("治理触发固化自证未通过（判别力退化：坏样本未被抓出）")
     return errors, warnings, rows
 
 
@@ -6079,15 +6147,50 @@ def check_generalized_mechanisms(root):
         if cols:
             collision_note = "；轮次号碰撞 %d 处：%s" % (
                 len(cols), "、".join("%s(%s)" % (c["round"], c["file"]) for c in cols[:4]))
+            # R494：碰撞信号附 alloc 痕迹（抢号可见性机检化：单条注册形态 vs 多事件）。
+            _tr_cols = [c for c in cols[:2] if c.get("alloc_events_n")]
+            if _tr_cols:
+                collision_note += "（alloc 痕迹：%s）" % "、".join(
+                    "%s n=%d%s" % (c.get("round"), c.get("alloc_events_n", 0),
+                                   "·全backfill" if c.get("alloc_backfilled") else "·非全backfill")
+                    for c in _tr_cols)
             warnings.append("并发同号体检位：%d 处同号异主题（append-only 未丢行，但轮次号唯一定位失效；G31 硬门禁待 R2）"
                             % len(cols))
         else:
             collision_note = "；轮次号碰撞 0 处"
-            if _col.get("waived_n"):
-                collision_note += "（豁免 %d 处，人工确认，见 archive/.round-collisions-waived.json：%s）" % (
-                    _col["waived_n"],
-                    "、".join("%s/%s" % (w["round"], w["file"]) for w in _col.get("waived") or []))
+        # R494：豁免每轮报数——登记簿自身承诺「每轮报数、不许静默放行」，旧实现
+        # 只在碰撞=0 的 else 分支报豁免列：新碰撞出现时会吞掉旧豁免报数（违反
+        # 自身承诺）。豁免列与碰撞列分离，恒报。
+        if _col.get("waived_n"):
+            collision_note += "（豁免 %d 处，见 archive/.round-collisions-waived.json：%s）" % (
+                _col["waived_n"],
+                "、".join("%s/%s" % (w["round"], w["file"]) for w in _col.get("waived") or []))
+        # R494 豁免生命周期：复审到期每轮报数（豁免不轻易：keep 顺延或撤销，
+        # 撤销＝删条目、信号回归报数）；三要素不全单列（无结构无代价＝需求黑洞）。
+        _w_due = _col.get("waived_review_due") or []
+        if _w_due:
+            collision_note += "；豁免复审逾期 %d 处（%s）" % (
+                len(_w_due),
+                "、".join("%s/%s(应审于%s)" % (w["round"], w["file"], w.get("review_at") or "?")
+                          for w in _w_due[:4]))
+            warnings.append("豁免生命周期体检位：%d 处碰撞豁免复审逾期——豁免不轻易：复审确认（keep 顺延）或撤销（删条目），不得静默常设"
+                            % len(_w_due))
+        _w_inc = _col.get("waived_incomplete") or []
+        if _w_inc:
+            collision_note += "；豁免三要素不全 %d 处（%s）" % (
+                len(_w_inc),
+                "、".join("%s/%s缺%s" % (w["round"], w["file"], "/".join(w.get("missing") or []))
+                          for w in _w_inc[:4]))
+            warnings.append("豁免完整性体检位：%d 处碰撞豁免缺 why/evidence/at——须补全或撤销，无结构无代价＝需求黑洞"
+                            % len(_w_inc))
         collision_note += "；未取号写入 %d 处；注册表重复分配 %d 处" % (len(unreg), len(idup))
+        # R494 轮次标题收据消费（与 R306 条目前沿同型）：收据过的不判红但每轮报数，
+        # 三要素见注册表 gap_receipt 事件；未收据的仍在 unreg 受硬判红（不静默放行）。
+        _unreg_rcpt = _col.get("unreg_receipted", [])
+        if _unreg_rcpt:
+            collision_note += ("；轮次标题收据 %d 处（%s，三要素见注册表 gap_receipt 事件，每轮报数不静默）"
+                               % (len(_unreg_rcpt),
+                                  "、".join(str(u.get("round")) for u in _unreg_rcpt[:4])))
         if unreg:
             _msg = ("取号消费体检位：%d 处台账行未先取号（复合索引域+号码被绕过）" % len(unreg))
             if g31_hard_enabled(root):
@@ -7716,6 +7819,10 @@ def main():
     errors.extend(_sr_err)
     warnings.extend(_sr_warn)
     rows.extend(_sr_rows)
+    _go_err, _go_warn, _go_rows = check_growth_operators(root)
+    errors.extend(_go_err)
+    warnings.extend(_go_warn)
+    rows.extend(_go_rows)
     _ra_err, _ra_warn, _ra_rows = check_round_alignment(root)
     errors.extend(_ra_err)
     warnings.extend(_ra_warn)
@@ -7729,6 +7836,10 @@ def main():
     errors.extend(_acl_err)
     warnings.extend(_acl_warn)
     rows.extend(_acl_rows)
+    _gt_err, _gt_warn, _gt_rows = check_governance_trigger(root, fresh=_fresh)
+    errors.extend(_gt_err)
+    warnings.extend(_gt_warn)
+    rows.extend(_gt_rows)
     _al_err, _al_warn, _al_rows = check_abstraction_lattice(root)
     errors.extend(_al_err)
     warnings.extend(_al_warn)
