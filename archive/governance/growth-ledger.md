@@ -6614,3 +6614,15 @@ R464 三主题元深挖·编号分叉修复·三机制落地（自主螺旋·改
 - falsifier: 桥接视图无法显形外部认知。
 - reverse_target: scripts/external_absorption.py, archive/.contributions.jsonl
 - reflow_to: scripts/external_absorption.py（桥接视图·吸收半环显形环节·产生层修复）
+
+**N-381（R493·surfacing工作上下文感知·首触率瓶颈产生层修复）**：**新建 _pick_consume_context 工作上下文感知 surfacing——四档池相关性过滤＋诚实报零＋相关集分数降序＋防自指地板（age≥1）·首触率 1.4%→1.6% 诚实抬升**：现象——surfacing 按近邻序（吸收近远＋最旧先）选候选，surface 出时常非本轮工作用得上（N-371 投标转换器与共享飞轮工作零相关），首触率 1.4% 结构性锁定（1257 born→18 touched）。根因——surfacing 只答「谁最可吸收」不答「谁对当前工作有用」：surfacing 的存在是为了提示真消费，而与当前工作无关的候选不可能被真消费（R480 诚实判定·反通胀红线）。落地——①archive/.work-context.json 轮级上下文（轮首写·keywords＋round·过期回退近邻序·_source_hash 纳入）；②_pick_consume_context 四档池（one→land0→acc→dorm）每档内只保留关键词命中候选·命中即 surface·四档皆无→诚实报零（不强 surface 无关候选）；③相关集内分数降序先（真相关代理：实测 C-294 分数1「白名单」动作巧合命中让位 N-376 分数7 真命中）·龄降序作平手；④防自指地板 _predates_work（age≥1·同轮登记是工作产物非工作指导——实测 N-379 本轮自登记分数8 挤掉 N-376 的自指教训）；⑤_consume_pools 池源单源化（与 _pick_consume 共用·防双实现漂移）；⑥selftest 26案全绿（12新增：相关过滤/诚实报零/回退/过期/分数降序/防自指/龄unknown诚实/文本抽取）。效果——CONSUME-N-376 surfaced（工作相关·关键词命中7）→真消费登记→N-376/N-377 首触（touched 18→20·首触率 1.4%→1.6%·雕像转化率 7.6%→8.4%）。证伪条件：若上下文感知后 surfacing 候选仍与工作零相关（相关性过滤失效）、或首触率抬升经非真消费路径（gaming·率公式被改或 test 记录混入）、或防自指地板漏放同轮自登记认知，则本修复证伪。
+- borrowed_from: N-376, N-377, C-360
+- falsifier: surfacing 候选仍与工作零相关，或首触率经非真消费路径抬升。
+- reverse_target: scripts/active_cognition_loop.py, archive/.work-context.json
+- reflow_to: scripts/active_cognition_loop.py（_pick_consume_context·产生层修复本体·提交 f204b1c）
+
+**R-411（R493·失败回流：_ref_exists 形态双源漂移漏列表形态条目·阻断真消费登记）**：**_ref_exists 旧形态不容列表前缀·N-376/N-377 列表形态被拒→消费登记阻断·形态单源化修复**：缺陷载体＝scripts/practice_loop.py:_ref_exists 旧「^\*\*REF＋全角括号可选」形态——不容 `- ` 列表前缀，而 R469 已修 absorption_depth.ENTRY_RE 的列表容忍（529 条早期列表形态）；实测 N-376/N-377（列表形态）reuse_engagement --record 报 ValueError「不在 growth-ledger：不得记录不存在认知的消费」→真消费登记被阻断（fail-closed 意图正确·形态视野错）。判据测的是「行首双星开头」而认知全集实际含列表形态——载体与全集口径失配（R469/N-158 形态枚举双源同族·absorption_depth「与 _ref_exists 同源」声称当时为假）。证据载体＝reuse_engagement --record 实跑 ValueError＋修复前后对照（N-376/N-377 False→True·N-99999 仍 False·N-377 不误配 N-3770·AD.ENTRY_RE is PL.ENTRY_RE）。修复算子＝形态单源化：ENTRY_HEAD/ENTRY_RE 常量迁 practice_loop（与 GROWTH_REL 同居）·absorption_depth.ENTRY_RE 改再导出·_ref_exists 复用 ENTRY_HEAD＋编号边界防前缀误配。selftest：absorption_depth/reuse_engagement 全绿·全集 1291 条解析不变。层＝L1 产生层（消费登记入口形态判据）。提交 420626f。证伪条件：若列表形态条目仍被 _ref_exists 拒绝、或修复引入前缀误配（引用行被当条目）、或编号边界漏放前缀误配，则本回流证伪。
+- borrowed_from: R469, N-158, N-381
+- falsifier: 列表形态条目仍被拒，或修复引入前缀误配。
+- reverse_target: scripts/practice_loop.py, scripts/absorption_depth.py
+- reflow_to: scripts/practice_loop.py（_ref_exists·ENTRY_HEAD 单源·产生层修复）
