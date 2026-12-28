@@ -108,6 +108,7 @@ def _source_hash():
         "archive/.meta-survey.json",
         CONTRA_REL,
         "archive/governance/reuse-engagement.jsonl",  # R474：消费 surfacing 输入（--record 后须重派生视图才见新候选）
+        "archive/.work-context.json",  # R493：surfacing 工作上下文感知输入（上下文变须重派生视图才见新过滤）
     ):
         try:
             h.update(rel.encode("utf-8"))
@@ -154,24 +155,15 @@ def _executed(item, receipts):
     return True
 
 
-def _pick_consume(ad_rows, apos, disposition=None):
-    """纯函数（R474b·R485 首触修复）：吸收深度行 × 位置映射 → 最可吸收消费候选（不触盘）。
+def _consume_pools(ad_rows, apos, disposition=None):
+    """四档池构建（R493 抽取·判据单源）：与 _pick_consume 同纪律，返回 {档: [refs 有序]}。
 
-    返回 (ref|None, kind, (一步池, 落地需二池, 推广段池, 首触池))。分档（M-227 引用≠吸收）：
-    reflowed∧count==1（一步·再真消费一次→stage2→absorbed）→ reflowed∧count==0
-    （需 2 个不同真决策）→ 非回流 count==1（推广段·复用梯真但不计 absorbed）
-    → 休眠海洋（首触评估·见下）。同档按年龄降序（最旧优先），年龄未知排最后（诚实不假装知龄）。
-
-    R484 C 机制：disposition（retire/waive 锚点集）中的候选被排除——已处置者不再
-    占轮转槽（surfacing 卫生·只影响候选选择·不动任何率分母）。缺省 None 向后兼容。
-
-    R485 首触率非实例修复（根因·非逐条实例）：前三档只覆盖「暖」子集（reflowed 或
-    reuse≥1），休眠海洋（position==dormant·未回流∧reuse=0·占全集约 81%）从不入池→从不
-    surfacing→从不可处置（C 护栏：仅 surfaced 者可处置）→首触率 touched/born 被结构性
-    锁死在暖子集内。本档把休眠海洋纳入 surface→(真消费|retire/waive) 管道·置最低优先
-    （暖档尽才 surfacing·不挤占最可吸收者）：surfacing 是「首触评估」提示·非假装即可
-    复用——真相关→应用并 --record 首触；诚实不相关→retire/waive 处置。消除 surfacing
-    域覆盖盲区（机制级·使 dormant 可被评估/处置·率分母不动）。
+    纯函数不触盘。_pick_consume（近邻序）与 _pick_consume_context（工作上下文感知）
+    共用此池源——池逻辑单实现，防双实现漂移（本仓号源三实现前科 R-121/R-122）。
+    分档（M-227 引用≠吸收）：one=reflowed∧count==1（一步）→ land0=reflowed∧count==0
+    （需二）→ acc=非回流 count==1（推广段）→ dorm=休眠海洋（首触评估·R485）。
+    同档按年龄降序（最旧优先），年龄未知排最后（诚实不假装知龄）；disposition
+    （retire/waive 锚点集）中的候选被排除（R484 C·surfacing 卫生·不动率分母）。
     """
     disposition = disposition or set()
     adge = {r.get("ref"): r for r in ad_rows}
@@ -191,17 +183,176 @@ def _pick_consume(ad_rows, apos, disposition=None):
     warm = set(one) | set(land0) | set(acc)
     dorm = [a for a in _oldest([a for a, p in apos.items()
                                 if p.get("position") == "dormant"]) if a not in warm]
-    pools = (len(one), len(land0), len(acc), len(dorm))
+    return {"one": one, "land0": land0, "acc": acc, "dorm": dorm}
+
+
+def _pick_consume(ad_rows, apos, disposition=None):
+    """纯函数（R474b·R485 首触修复·R493 池源抽取）：吸收深度行 × 位置映射 → 最可吸收消费候选（不触盘）。
+
+    返回 (ref|None, kind, (一步池, 落地需二池, 推广段池, 首触池))。选择纪律见
+    _consume_pools docstring。R485 首触率非实例修复：休眠海洋（dormant·占全集约 81%）
+    入池置最低优先（暖档尽才 surfacing·不挤占最可吸收者）：surfacing 是「首触评估」
+    提示·非假装即可复用——真相关→应用并 --record 首触；诚实不相关→retire/waive 处置。
+    消除 surfacing 域覆盖盲区（机制级·使 dormant 可被评估/处置·率分母不动）。
+
+    R493：池构建抽取到 _consume_pools（与 _pick_consume_context 共用·判据单源）；
+    工作上下文感知见 _pick_consume_context（近邻序只答「谁最可吸收」，不答「谁对当前
+    工作有用」——首触率 1.4% 的结构性根因之一）。
+    """
+    pools = _consume_pools(ad_rows, apos, disposition)
+    one, land0, acc, dorm = pools["one"], pools["land0"], pools["acc"], pools["dorm"]
+    counts = (len(one), len(land0), len(acc), len(dorm))
     if one:
-        return one[0], "一步即吸收（reflowed∧reuse=1→再真消费一次→stage2→absorbed）", pools
+        return one[0], "一步即吸收（reflowed∧reuse=1→再真消费一次→stage2→absorbed）", counts
     if land0:
-        return land0[0], "落地需二（reflowed∧reuse=0→需 2 个不同真决策→absorbed）", pools
+        return land0[0], "落地需二（reflowed∧reuse=0→需 2 个不同真决策→absorbed）", counts
     if acc:
-        return acc[0], "推广段（reuse=1→推≥2·非回流·复用梯真）", pools
+        return acc[0], "推广段（reuse=1→推≥2·非回流·复用梯真）", counts
     if dorm:
         return dorm[0], ("首触评估（休眠海洋·未回流未复用→真评估：真相关→应用并 --record 首触；"
-                          "诚实不相关→retire/waive·不假装即可复用）"), pools
-    return None, "", pools
+                          "诚实不相关→retire/waive·不假装即可复用）"), counts
+    return None, "", counts
+
+
+# R493 工作上下文感知 surfacing（首触率瓶颈·第一性非实例修复·N-381）
+WORK_CONTEXT_REL = "archive/.work-context.json"
+
+
+def _load_work_context():
+    """读工作上下文 → (keywords, ctx_round)。
+
+    archive/.work-context.json = {"round": "R493", "task": "...", "keywords": [...]}，
+    会话轮首写（当前任务关键词）。文件缺失/解析失败/keywords 空 → ([], None)
+    （无上下文·回退近邻序·向后兼容·surfacing 不因缺上下文而死）。
+    """
+    doc = _load(WORK_CONTEXT_REL, {})
+    if not isinstance(doc, dict):
+        return [], None
+    kws = []
+    for k in (doc.get("keywords") or []):
+        k = str(k).strip()
+        if k:
+            kws.append(k)
+    rnd = None
+    m = re.search(r"([0-9]+)", str(doc.get("round") or ""))
+    if m:
+        rnd = int(m.group(1))
+    return kws, rnd
+
+
+def _extract_entry_texts(text):
+    """条目文本抽取（纯函数）：growth-ledger 文本 → {ref: 文本}。
+
+    ENTRY_RE 单源（absorption_depth·防形态枚举双实现）；条目文本＝条目头之后到
+    下一条目头之前（含 borrowed_from/falsifier 等子行·评分上下文更完整）。
+    重复编号取首次出现（与 parse_growth_entries 同纪律）。
+    """
+    import absorption_depth as AD
+    matches = list(AD.ENTRY_RE.finditer(text or ""))
+    out = {}
+    for i, m in enumerate(matches):
+        ref = "%s-%s" % (m.group(1), m.group(2))
+        if ref in out:
+            continue
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+        out[ref] = text[m.end():end]
+    return out
+
+
+def _entry_texts():
+    """growth-ledger 条目文本 {ref: 文本}（只读·上下文相关性评分输入）。
+
+    台账缺失 → {}（诚实 fail-closed·不编造）。
+    """
+    import absorption_depth as AD
+    try:
+        text = _eng(AD.GROWTH_REL).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return {}
+    return _extract_entry_texts(text)
+
+
+def _context_score(entry_text, keywords):
+    """条目文本中关键词命中数（大小写不敏感·子串匹配·纯函数）。"""
+    if not keywords or not entry_text:
+        return 0
+    t = entry_text.lower()
+    return sum(1 for kw in keywords if kw.lower() in t)
+
+
+def _current_round_int():
+    """state.json round → int|None（fail-closed·缺/坏返 None·不伪造当前轮）。"""
+    st = _load("state.json", {})
+    if not isinstance(st, dict):
+        return None
+    m = re.search(r"([0-9]+)", str(st.get("round") or ""))
+    return int(m.group(1)) if m else None
+
+
+def _predates_work(ad_row):
+    """R493.2 防自指：认知须先于它所指导的工作存在（age≥1 轮）。
+
+    同轮新登记（age=0）或未来轮异常（age<0）是工作的产物而非工作的指导——
+    surfacing 它是自指的（工作产生认知 ≠ 认知指导了工作，--record 即通胀）。
+    实测教训：N-379（本轮登记的共享 SOP·分数 8 关键词富集）挤掉 N-376（分数 7·
+    真指导本轮 surfacing 设计）。龄 unknown（None）不排除（诚实不假装知龄）；
+    龄不可解析不排除（宁多 surface 供评估·不漏）。仅上下文感知模式生效
+    （近邻序最旧先天然不选同轮新条目·无需地板）。
+    """
+    age = (ad_row or {}).get("age_rounds")
+    if age is None:
+        return True
+    try:
+        return int(age) >= 1
+    except (TypeError, ValueError):
+        return True
+
+
+def _pick_consume_context(ad_rows, apos, disposition, texts, keywords,
+                          ctx_round=None, cur_round=None):
+    """R493 工作上下文感知 surfacing（首触率瓶颈·第一性非实例修复）。
+
+    第一性：surfacing 的存在是为了提示*真消费*——与当前工作无关的候选不可能被
+    真消费（R480 诚实判定：不强行登记·反通胀红线）。近邻序（吸收近远＋最旧先）
+    只回答「谁最可吸收」，不回答「谁对当前工作有用」——这是首触率 1.4% 的
+    结构性根因之一（N-377 诊断）。
+
+    机制（非实例·建一次惠及所有未来轮）：
+    - keywords 空 → 回退 _pick_consume 近邻序（mode=no-context·向后兼容）；
+    - ctx_round≠cur_round（两者皆知）→ 上下文过期·回退近邻序（mode=stale-context·
+      防过期上下文静默杀死 surfacing——上下文是轮级信号，跨轮须重写）；
+    - 否则按优先级扫四档池（one→land0→acc→dorm），每档内只保留工作相关候选
+      （score>0·最旧先），命中即 surface 该候选；四档皆无相关 → 诚实报零
+      （mode=no-relevant·不强 surface 无关候选·不凑消费）。
+
+    返回 (ref|None, kind, counts, mode)。counts 与 _pick_consume 同口径（诚实报数）。
+    真消费判定仍由人/智能体做（读→真应用→--record）；本机制只解决「surface 谁」。
+    """
+    if not keywords:
+        ref, kind, counts = _pick_consume(ad_rows, apos, disposition)
+        return ref, kind, counts, "no-context"
+    if ctx_round is not None and cur_round is not None and ctx_round != cur_round:
+        ref, kind, counts = _pick_consume(ad_rows, apos, disposition)
+        return ref, kind, counts, "stale-context"
+    pools = _consume_pools(ad_rows, apos, disposition)
+    counts = (len(pools["one"]), len(pools["land0"]), len(pools["acc"]), len(pools["dorm"]))
+    kinds = (("one", "一步即吸收（工作相关·reflowed∧reuse=1→再真消费一次→stage2→absorbed）"),
+             ("land0", "落地需二（工作相关·reflowed∧reuse=0→需 2 个不同真决策→absorbed）"),
+             ("acc", "推广段（工作相关·reuse=1→推≥2·非回流·复用梯真）"),
+             ("dorm", "首触评估（工作相关·休眠海洋→真评估：真相关→应用并 --record 首触）"))
+    adge = {r.get("ref"): r for r in ad_rows}
+    for pname, kind in kinds:
+        relevant = [x for x in pools[pname]
+                    if _context_score(texts.get(x, ""), keywords) > 0
+                    and _predates_work(adge.get(x, {}))]
+        if relevant:
+            # R493.1 相关集内分数降序先（真相关代理：命中越多越可能真相关——实测
+            # C-294 分数 1「白名单」巧合命中应让位 N-376 分数 7 真命中），龄降序作
+            # 平手纪律（轮转公平）。真消费判定仍由人/智能体做（读→真应用→--record）。
+            relevant.sort(key=lambda x: (-_context_score(texts.get(x, ""), keywords),
+                                         -(adge.get(x, {}).get("age_rounds") or 0)))
+            return relevant[0], kind, counts, "relevant"
+    return None, "", counts, "no-relevant"
 
 
 def mine(root=None):
@@ -339,9 +490,31 @@ def mine(root=None):
         _adrows = AD.scan(_eng(".")).get("rows") or []
         _apos = {r["anchor"]: r for r in (AE.evaluate(_eng(".")).get("rows") or [])}
         _disp = AE.load_disposition(_eng("."))  # R484 C：retire/waive 处置集（fail-safe·缺省空集）
-        _cref, _ckind, _cpools = _pick_consume(_adrows, _apos, _disp)
-        if _cref:
+        # R493 工作上下文感知 surfacing（首触率瓶颈·非实例修复）：读上下文→上下文感知
+        # 选择；无上下文/过期→近邻序回退（向后兼容）；有上下文但四档池无相关→诚实报零。
+        _kws, _ctx_rnd = _load_work_context()
+        _texts = {}
+        if _kws:
+            _texts = _entry_texts()
+            _cref, _ckind, _cpools, _cmode = _pick_consume_context(
+                _adrows, _apos, _disp, _texts, _kws, _ctx_rnd, _current_round_int())
+        else:
+            _cref, _ckind, _cpools = _pick_consume(_adrows, _apos, _disp)
+            _cmode = "no-context"
+        if _cmode == "no-relevant":
+            # 诚实报零：有上下文但无工作相关候选——不强 surface 无关候选（反通胀红线）
+            print("surfacing 工作上下文过滤：四档池无工作相关候选（诚实报零·不强 surface 无关候选·"
+                  "上下文轮=%s·关键词=%d 个·更新 archive/.work-context.json 或清空可回退近邻序）"
+                  % (_ctx_rnd, len(_kws)), file=sys.stderr)
+        elif _cref:
             _pr = next((r for r in _adrows if r.get("ref") == _cref), {})
+            _ctx_note = ""
+            if _cmode == "relevant":
+                _ctx_note = ("；工作相关（关键词命中=%d·R493 上下文感知 surfacing·"
+                             "真消费仍须真应用＋--record·不凑数）"
+                             % _context_score(_texts.get(_cref, ""), _kws))
+            elif _cmode == "stale-context":
+                _ctx_note = "；上下文轮过期（ctx=%s≠当前轮）·已回退近邻序" % _ctx_rnd
             items.append({
                 "id": "CONSUME-" + _cref,
                 "source": "reuse_engagement",
@@ -359,9 +532,9 @@ def mine(root=None):
                 "outputs": [],
                 "note": ("真实消费候选（%s·SOP-125）：读→真应用于本轮决策→--record 记录；"
                          "本认知 reuse=%s·stage=%s·age=%s 轮｜池：一步=%d·落地需二=%d·推广段=%d·首触=%d "
-                         "（诚实报数·不凑数；多轮非真相关→retire/waive·不强消费）")
+                         "（诚实报数·不凑数；多轮非真相关→retire/waive·不强消费）%s")
                         % (_ckind, _pr.get("count"), _pr.get("stage"), _pr.get("age_rounds"),
-                           _cpools[0], _cpools[1], _cpools[2], _cpools[3]),
+                           _cpools[0], _cpools[1], _cpools[2], _cpools[3], _ctx_note),
             })
             # R484 B 机制：surfacing 记账（append-only·同轮去重·fail-safe 永不抛）——
             # 补上轮转指针缺失的「surfaced N 轮却从未真消费」可见性；转化读数见 AE --conversion
@@ -852,6 +1025,79 @@ def selftest():
     _r7, _k7, _p7 = _pick_consume(_fad4, _fpos4)
     rep(_r7 == "N-9" and "落地需二" in _k7 and _p7[3] == 2,
         "暖档优先（land0 非空→surfacing 暖非休眠·首触档让位）")
+    # R493 工作上下文感知 surfacing（首触率瓶颈·非实例修复·合成注入·N-381）
+    _ftexts = {"M-1": "跨设备认知共享回流飞轮桥接视图白名单",
+               "N-2": "投标转换器实例修复",
+               "C-3": "认知控制平面调度事件账本收据护栏回滚",
+               "M-4": "休眠海洋首触评估样本"}
+    _r8, _k8, _p8, _m8 = _pick_consume_context(_fad, _fpos, None, _ftexts, ["共享", "回流"])
+    rep(_r8 == "M-1" and _m8 == "relevant" and "工作相关" in _k8,
+        "上下文感知：一步池 M-1 命中共享/回流→surface（相关优先·近邻序不变时同选）")
+    _r9, _k9, _p9, _m9 = _pick_consume_context(_fad, _fpos, None, _ftexts, ["区块链"])
+    rep(_r9 is None and _m9 == "no-relevant",
+        "上下文感知：四档池无命中→诚实报零（不强 surface 无关候选·反通胀）")
+    _r10, _k10, _p10, _m10 = _pick_consume_context(_fad, _fpos, None, _ftexts, [])
+    rep(_m10 == "no-context" and _r10 == "M-1",
+        "上下文感知：空 keywords→回退近邻序（向后兼容·surfacing 不因缺上下文而死）")
+    _r11, _k11, _p11, _m11 = _pick_consume_context(_fad, _fpos, None, _ftexts,
+                                                   ["区块链"], 493, 494)
+    rep(_m11 == "stale-context" and _r11 == "M-1",
+        "上下文感知：上下文轮过期（493≠494）→回退近邻序（防过期上下文静默杀死 surfacing）")
+    # 暖档全不相关·休眠档有相关→surface 休眠（工作相关跨档优先于暖档近邻）
+    _fad5 = [{"ref": "N-2", "count": 0, "age_rounds": 30},
+             {"ref": "M-4", "count": 0, "age_rounds": 40}]
+    _fpos5 = {"N-2": {"position": "landed_not_reused", "count": 0},
+              "M-4": {"position": "dormant", "count": 0}}
+    _ftexts5 = {"N-2": "投标转换器实例", "M-4": "跨设备共享回流休眠候选"}
+    _r12, _k12, _p12, _m12 = _pick_consume_context(_fad5, _fpos5, None, _ftexts5,
+                                                   ["共享", "回流"])
+    rep(_r12 == "M-4" and _m12 == "relevant" and "首触评估" in _k12,
+        "上下文感知：暖档不相关→休眠档相关候选 surface（首触评估档·跨档相关优先）")
+    # R493.1 相关集内分数降序先：低分老候选让位高分新候选（真相关代理·实测 C-294 教训）
+    _fad6 = [{"ref": "N-5", "count": 0, "age_rounds": 200},
+             {"ref": "N-6", "count": 0, "age_rounds": 10}]
+    _fpos6 = {"N-5": {"position": "landed_not_reused", "count": 0},
+              "N-6": {"position": "landed_not_reused", "count": 0}}
+    _ftexts6 = {"N-5": "白名单漏项增补",
+                "N-6": "吸收率surfacing首触复用回流消费诊断"}
+    _r13, _k13, _p13, _m13 = _pick_consume_context(
+        _fad6, _fpos6, None, _ftexts6,
+        ["共享", "回流", "白名单", "surfacing", "吸收", "消费", "首触", "复用"])
+    rep(_r13 == "N-6" and _m13 == "relevant",
+        "相关集分数降序先：N-6 高分（6 词命中）胜 N-5 低分（1 词命中）·龄降序仅平手")
+    # R493.2 防自指地板：同轮登记（age=0）不占上下文 surfacing 槽（认知须先于工作）
+    _fad7 = [{"ref": "N-7", "count": 0, "age_rounds": 0},
+             {"ref": "N-8", "count": 0, "age_rounds": 11}]
+    _fpos7 = {"N-7": {"position": "landed_not_reused", "count": 0},
+              "N-8": {"position": "landed_not_reused", "count": 0}}
+    _ftexts7 = {"N-7": "共享回流飞轮桥接白名单吸收消费首触复用跨设备认知控制平面",
+                "N-8": "surfacing近邻序非相关序诊断"}
+    _r14, _k14, _p14, _m14 = _pick_consume_context(
+        _fad7, _fpos7, None, _ftexts7,
+        ["共享", "回流", "surfacing", "吸收", "首触", "复用"])
+    rep(_r14 == "N-8" and _m14 == "relevant",
+        "防自指：N-7 同轮登记（age=0·关键词全命中）让位 N-8 前轮真命中（认知须先于工作）")
+    # 龄 unknown 不排除（诚实不假装知龄·宁 surface 供评估）
+    _fad8 = [{"ref": "N-10", "count": 0, "age_rounds": None}]
+    _fpos8 = {"N-10": {"position": "landed_not_reused", "count": 0}}
+    _ftexts8 = {"N-10": "共享飞轮桥接白名单"}
+    _r15, _k15, _p15, _m15 = _pick_consume_context(
+        _fad8, _fpos8, None, _ftexts8, ["共享", "飞轮"])
+    rep(_r15 == "N-10" and _m15 == "relevant",
+        "防自指：龄 unknown 不排除（诚实·供评估不假装知龄）")
+    # 纯函数判别力：_context_score 命中计数＋_extract_entry_texts 条目文本抽取
+    rep(_context_score("跨设备认知共享回流", ["共享", "回流", "吸收"]) == 2,
+        "_context_score 关键词命中计数（大小写不敏感·子串·缺文本=0）")
+    _etext = ("## R493 认知登记\n\n- **N-900（R493·测试）**：共享飞轮正文\n"
+              "- borrowed_from: C-1\n- **N-901（R493·测试）**：第二条正文\n")
+    _ext = _extract_entry_texts(_etext)
+    rep("共享飞轮正文" in _ext.get("N-900", "") and "borrowed_from" in _ext.get("N-900", "")
+        and "第二条正文" in _ext.get("N-901", "") and "borrowed_from" not in _ext.get("N-901", ""),
+        "_extract_entry_texts 条目文本抽取（含子行·下一条目为界·ENTRY_RE 单源）")
+    _etext2 = "**N-900（R1）**：首次\n**N-900（R2）**：二次\n"
+    rep("首次" in _extract_entry_texts(_etext2).get("N-900", "")
+        and "二次" not in _extract_entry_texts(_etext2).get("N-900", ""),
+        "_extract_entry_texts 重复编号取首次出现（与 parse_growth_entries 同纪律）")
     rep(all(int(s.get("support", 0)) >= 1 for s in ACTION_SPECS.values()),
         "动作规格自带 support（新增动作不再触发硬编码 KeyError）")
     return ok, rows
