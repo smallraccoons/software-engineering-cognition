@@ -219,6 +219,46 @@ def _sha(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
+def _registry_fingerprint(root=None):
+    """当期判据注册表指纹：state.json objects 的 (id,state,gate_consumer) 排序哈希前16位。
+
+    单源定义——external_absorption.py 复用本函数，保证「源端 contribute 打戳」与
+    「吸收端比对」用同一指纹，防两处实现漂移（SOP 131§十 吸收半环通电前提·R493）。
+    state.json 缺/空/不可读 → None（吸收端对齐降级 stamp-present-registry-unavailable）。
+    """
+    sp = Path(root if root is not None else ROOT) / "state.json"
+    if not sp.is_file():
+        return None
+    try:
+        st = json.loads(sp.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    objs = st.get("objects") or []
+    core = sorted(
+        (o.get("id"), o.get("state"), o.get("gate_consumer"))
+        for o in objs if isinstance(o, dict)
+    )
+    if not core:
+        return None
+    return _sha(json.dumps(core, ensure_ascii=False))
+
+
+def _plugin_version():
+    """尽力读取插件版本（dist package.json 的 version 字段）；不可得 → "unknown"。
+
+    仅溯源用——吸收端对齐检只用 epoch.criteria_registry_hash，不依赖本值。
+    """
+    p = ROOT / "dist" / "npm-plugin" / "software-engineering-cognition" / "package.json"
+    if p.is_file():
+        try:
+            v = json.loads(p.read_text(encoding="utf-8")).get("version")
+            if v:
+                return str(v)
+        except (json.JSONDecodeError, OSError):
+            pass
+    return "unknown"
+
+
 def _load_jsonl(path):
     if not path.is_file():
         return []
@@ -264,6 +304,14 @@ def contribute(args, apply=False):
         "baseline": args.baseline or "unset",
         "ts": _now(),
         "status": "proposed",
+        # R493 epoch 戳（吸收半环通电前提·SOP 131§十）：源端打版本/轮次/注册表指纹，
+        # 使吸收端 external_absorption.alignment_state 能判 aligned/drifted（否则恒 unknown-epoch）。
+        # 仅溯源·不入 _entry_hash（dedup 不变）·不入 _signable（签名仍只覆盖内容身份）。
+        "epoch": {
+            "plugin_version": _plugin_version(),
+            "round": args.round or "",
+            "criteria_registry_hash": _registry_fingerprint(),
+        },
     }
     entry["hash"] = _entry_hash(entry)
     # R48：节点身份签名（有 ~/.cognition/node.key 或 --sign 时签）
@@ -591,6 +639,32 @@ def selftest():
             contribute(alt, apply=True)
             m = merge(argparse.Namespace(resolve=None, winner=None))
             check("冲突检出且不自动合并", m.get("conflicts") == 1 and m.get("unresolved") == 1)
+
+            # R493 epoch 戳（吸收半环通电前提·源端打戳·单源指纹）——不重置 CONTRIB·按 id 取 crit-E
+            ep = argparse.Namespace(id="crit-E", contributor="alice", round="R493",
+                                    claim="epoch 戳条目", layer="L1", evidence="manual", baseline="0.7")
+            contribute(ep, apply=True)
+            row_e = next((r for r in _load_jsonl(CONTRIB) if r.get("id") == "crit-E"), None)
+            epoch = row_e.get("epoch") if row_e else None
+            check("epoch 戳落盘（三件齐）",
+                  bool(epoch) and all(k in epoch for k in ("plugin_version", "round", "criteria_registry_hash")))
+            check("epoch.criteria_registry_hash 与单源指纹一致",
+                  bool(epoch) and epoch.get("criteria_registry_hash") == _registry_fingerprint())
+            check("epoch.round 跟随贡献轮", bool(epoch) and epoch.get("round") == "R493")
+            check("epoch 不入 _entry_hash（dedup/签名不受 epoch 影响）",
+                  bool(row_e) and _entry_hash({k: v for k, v in row_e.items() if k != "epoch"}) == row_e.get("hash"))
+            check("_registry_fingerprint 缺 state.json → None",
+                  _registry_fingerprint(Path(td) / "no-such-root") is None)
+            fake_root = Path(td) / "fp-root"
+            fake_root.mkdir(parents=True, exist_ok=True)
+            (fake_root / "state.json").write_text(
+                json.dumps({"objects": [{"id": "c1", "state": "active", "gate_consumer": "g"}]}),
+                encoding="utf-8")
+            _fp1 = _registry_fingerprint(fake_root)
+            _fp2 = _registry_fingerprint(fake_root)
+            check("_registry_fingerprint 确定性（同输入同指纹·非空）", _fp1 == _fp2 and bool(_fp1))
+            # 清理 crit-E·恢复 CONTRIB 至本块前状态（否则 crit-E 计入后续 publish 快照→破坏「败者不传播」count==1）
+            _write_jsonl(CONTRIB, [r for r in _load_jsonl(CONTRIB) if r.get("id") != "crit-E"])
 
             # E1 未裁定冲突 → export 拒绝、目录无文件。
             e1out = Path(td) / "bundle-e1"

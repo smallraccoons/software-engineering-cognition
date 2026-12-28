@@ -57,24 +57,9 @@ CONTRIB_REL = ("archive", ".contributions.jsonl")
 
 
 def _registry_fingerprint(root):
-    """当期判据注册表指纹：state.json objects 的 (id,state,gate_consumer) 排序哈希。
-    state.json 缺/空 → None（对齐降级 stamp-present-registry-unavailable）。"""
-    sp = Path(root) / "state.json"
-    if not sp.is_file():
-        return None
-    try:
-        st = json.loads(sp.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return None
-    objs = st.get("objects") or []
-    core = sorted(
-        (o.get("id"), o.get("state"), o.get("gate_consumer"))
-        for o in objs if isinstance(o, dict)
-    )
-    if not core:
-        return None
-    blob = json.dumps(core, ensure_ascii=False)
-    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+    """单源：复用 cognition_protocol._registry_fingerprint——源端 contribute 打戳与
+    吸收端比对用同一指纹函数，防两处实现漂移（SOP 131§十 吸收半环通电前提·R493）。"""
+    return CP._registry_fingerprint(root)
 
 
 def alignment_state(entry, current_fp):
