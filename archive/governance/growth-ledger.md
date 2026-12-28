@@ -6660,3 +6660,9 @@ R464 三主题元深挖·编号分叉修复·三机制落地（自主螺旋·改
 - falsifier: 若对端真实认知导入后 alignment_state 仍恒 unknown-epoch、或 aligned 条目被证语义已漂移、或源端戳与吸收端指纹不同源、或 epoch 入 _entry_hash 致 dedup/签名回归，则本通电被证伪
 - reverse_target: scripts/cognition_protocol.py（contribute·_registry_fingerprint·_plugin_version·selftest＋6 案）, scripts/external_absorption.py（_registry_fingerprint 委托单源）
 - reflow_to: 未来跨设备共享轮（对端 publish-node→sync-from→真实外部认知的 aligned/drifted 对齐吸收·吸收半环真通电）
+
+**N-100003（R493·复盘追加借源消费扫描·borrowed_from 是引用字段非消费信号的第一性发现）**：**borrowed_from 是「引用/建基于」字段不是消费信号·把借源当消费＝通胀·真消费捕获无干净自动信号须逐条结构化判定**：发现载体＝scripts/borrowed_from_scan.py（复盘追加机制·selftest 10/10）＋全台账首次全量扫描实测。缘起——用户关切「要从机制和控制点落点上去抓住真消费·单轮捕获非常困难则实践完追加/多轮复盘追加·形式上没有≠真的没有」。为落地此关切建借源扫描（解析台账 borrowed_from→抽条目式引用→对照 reuse-engagement 复用计数→surface 被引用但复用停滞候选）。首次全量实测——629 条借源引用·594 条被引认知复用≤1·但绝大多数是历史正常引用（M-282→C-154·C-334→C-333 之类链）。第一性发现——borrowed_from 是「此条目建基于彼认知」的引用字段，非「彼认知洞察被应用于当前决策」的消费信号；把借源当消费＝把引用当消费＝通胀（gaming 红线）。这揭示 true_absorption_rate 难动的根因：消费无干净自动信号（borrowed_from 过信号·surfacing 每轮只盯 1 条·登记靠自觉），629 引用 vs 仅 20 touched 即「重生产·轻消费」存量。落点（非实例·诊断机制）——borrowed_from_scan.py 只 surface 绝不自动 --record（裁定留人）·重定位为诊断工具（呈现引用-消费落差）而非自动消费机制。N-377 诚实结构化判定（申报＋核查）——N-100001 borrowed_from 明列 N-377（④判据级教训）且 SOP-125 固化「判据级即计」正是 N-377 ④；但 N-100001 自身已对 N-377 作结构化留池判定（distinct 消费证据薄弱·与 N-376 主题重叠有重复计数风险·留池待真相关轮次），本轮扫描发现（borrowed_from 过信号）更支持审慎→本轮 N-377 不记（不推翻结构化判定·不凑数·不迫于压力回填）。验证——borrowed_from_scan selftest 10/10（引用抽取/非条目式不计/中文逗号/全角括号/非法形态/自引用剔除/复用对照/升序/缺文件报零）；全量扫描 629/594 实跑不崩。证伪条件——若 borrowed_from 被证系可靠消费信号（引用≈消费）、或扫描 surfaced 出明确判据级真消费应记而被静默否决、或 N-377 在真相关轮次仍被消费而未捕获，则本发现/判定被证伪。
+- borrowed_from: N-377（④判据级教训·本轮结构化判定对象）, references/125-R474-真实认知消费落地SOP.md（结构化消费判定·判据来源）
+- falsifier: 若 borrowed_from 被证系可靠消费信号、或扫描 surfaced 出明确判据级真消费应记而被静默否决、或 N-377 真相关轮次被消费而未捕获，则本发现被证伪
+- reverse_target: scripts/borrowed_from_scan.py（诊断机制·第一性落点·只 surface 不自动记）
+- reflow_to: 未来复盘消费审查（借源扫描 surface＋逐条 SOP-125 结构化判定·不把借源当消费·真相关轮次 N-377 优先捕获）
