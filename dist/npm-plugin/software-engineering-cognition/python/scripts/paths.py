@@ -174,7 +174,9 @@ def _warm_cold_assets():
                 t = p.read_text(encoding="utf-8")
             except OSError:
                 continue
-            for m in re.finditer(r"archive/cold/([0-9A-Za-z\-_.\u4e00-\u9fff]+\.md)", t):
+            # R492: char class adds U+00B7 (middle dot) so whole-volume cold names with a dot are no longer truncated at the dot; they ship with the package (PKA K5 replica-verified).
+
+            for m in re.finditer(r"archive/cold/([0-9A-Za-z\-_.\u00b7\u4e00-\u9fff]+\.md)", t):
                 if (ENGINE_ROOT / "archive" / "cold" / m.group(1)).is_file():
                     names.add(m.group(1))
         return tuple("cold/" + n for n in sorted(names))

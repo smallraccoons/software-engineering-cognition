@@ -36,6 +36,15 @@ REQUIRED_E_FIELDS = ("name", "definition", "machine_checkable", "criterion")
 REQUIRED_EXTRA_FIELDS = ("id", "name", "origin", "mechanism", "existing_carrier", "status")
 
 
+def _is_fresh(root):
+    """R492：fresh 探针（懒导入 bootstrap；失败回落 False 不误降级）。"""
+    try:
+        import bootstrap as _bs
+        return _bs.is_fresh(root)
+    except Exception:
+        return False
+
+
 def _load(root: Path):
     p = Path(root) / CONTRACT_REL
     if not p.exists():
@@ -83,6 +92,11 @@ def audit(root: Path | str = ROOT):
     errs, warns, rows = [], [], []
     d, load_err = _load(root)
     if load_err:
+        # R492：契约「尚未生成」（fresh）＝观察项，不是缺陷；存在但不可解析仍硬判。
+        if not (Path(root) / CONTRACT_REL).exists() and _is_fresh(root):
+            return {"ok": False, "errs": [],
+                    "warns": warns + ["契约文件尚未生成（fresh 观察项）：%s" % CONTRACT_REL],
+                    "rows": rows}
         return {"ok": False, "errs": errs + load_err, "warns": warns, "rows": rows}
 
     # ① 角色声明

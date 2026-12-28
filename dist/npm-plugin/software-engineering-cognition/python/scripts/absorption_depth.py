@@ -18,6 +18,10 @@ cogledger.from_decisions（"at 是复用计数 3/3"）与 practice_loop.decide()
 
 本模块是**只读派生视图**：不写任何台账/视图/门禁文件，不改任何既有文件。
 
+术语域前缀：本模块凡「吸收/复用/stage」＝台账认知吸收（stage 域），与
+absorption_audit 的「世界知识吸收 L0-L5」（机理定级域）相别；「承重」指
+absorption_audit 的 bearing 旗标，非拓扑承重。
+
 判定口径（fail-closed·不伪造·反通胀）：
   - 复用计数 = decision 事件 reuse_refs 中出现该认知引用的**事件数**
     （同一事件内去重，防单事件刷数）；accepted/rejected 都算（都是真实实践接触）。
@@ -29,6 +33,8 @@ cogledger.from_decisions（"at 是复用计数 3/3"）与 practice_loop.decide()
   - 卡住 WARN（不是 ERROR——生长性维度不冒充全覆盖·反通胀）：
     stage1 且复用计数仍为 0 且年龄 ≥ STALE_ROUNDS(20) 轮。
     新近记录（<20 轮）stage1 是正常的（案例刚生，尚未到比较期），不报。
+    stuck 范围限定：年龄卡住——不论回流态（含已回流）；与 absorption_engagement
+    的 red_dormant_stuck（休眠卡住＝dormant∧年龄卡住）是更窄子集，同名不同口径。
 
 用法：
     python absorption_depth.py --view [--root DIR]   # 吸收深度总览（每认知一行＋汇总）
@@ -137,7 +143,7 @@ def compute_absorption(entries, reuse_counts, current_round, stale_rounds=STALE_
         else:
             age = current_round - entry_round
             age_state = "stale" if age >= stale_rounds else ("fresh" if age >= 0 else "future")
-        stuck = (stage == 1 and count == 0 and age_state == "stale")
+        stuck = (stage == 1 and count == 0 and age_state == "stale")  # 年龄卡住（不论回流态·含已回流）
         gv = (gv_map or {}).get(ref) or {}
         grades = gv.get("grades") or []
         rows.append({"ref": ref, "entry_round": entry_round, "count": count,
@@ -212,7 +218,7 @@ def format_view(rep):
     out.append("当前轮：%s%s" % (
         ("R%d" % s["current_round"]) if s["current_round"] is not None else "unknown（state.json 缺/坏）",
         "" if rep["growth_ledger_present"] else "  ⚠ growth-ledger 缺失→全集空"))
-    out.append("认知全集 %d 条｜有复用 %d 条｜stage1=%d stage2=%d stage3=%d｜卡住WARN=%d"
+    out.append("认知全集 %d 条｜有复用 %d 条｜stage1=%d stage2=%d stage3=%d｜年龄卡住WARN(含已回流)=%d"
                % (s["refs_total"], s["refs_with_reuse"],
                   s["stage_counts"]["1"], s["stage_counts"]["2"], s["stage_counts"]["3"],
                   s["stuck_warn"]))

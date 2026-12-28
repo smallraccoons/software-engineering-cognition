@@ -147,6 +147,11 @@ def init(state_root, with_criteria=True) -> dict:
         created.append(str(sk_p))
     else:
         skipped.append(str(sk_p))
+    # R492 实测教训（sim3 202 ERR）：状态资产（landing-map/mechanism-cases/
+    # essence-contract/carrier-manifest 等是**项目历史**）不得从引擎拷内容播种——
+    # 那等于把作者的历史搬进新工作区，造出成片悬空链接/召回回归假红。
+    # 正确形态＝R239 分流：fresh 态「尚未生成」由各检查降 WARN 观察项（见各检查
+    # 的 fresh 分支），bootstrap 只建它确知为空的派生骨架（state.json/sink-ledger）。
     # 判据索引**不在此建**（R161 修正）：bootstrap 曾顺手建一个空
     # `.criteria-index.json`，随即被 WO 判据抓出「两个入口写同一字段＝双源」。
     # 判据不是字段而是一条关系；它的写入口只能是 add_criterion（确保存在 + 追加）。
@@ -269,6 +274,19 @@ def maturity(state_root):
                     "fresh_stale": "接入已 %s 天仍无任何台账登记（观察态超期）"
                                    % age,
                     "developing": "已积累 %d 条台账登记" % rows}[stage]}
+
+
+def is_fresh(root):
+    """R492：fresh 判定公共探针（供各检查把「尚未生成」降为观察项）。
+
+    stage∈{fresh, uninitialized}＝台账尚无登记条目，状态资产是「还没长出来」
+    而不是「缺失缺陷」。调用方应懒导入本函数（避免加载顺序耦合），异常时
+    回落 False——判不了 fresh 就按硬判走，不得因探针失败误降级。
+    """
+    try:
+        return maturity(root).get("stage") in ("fresh", "uninitialized")
+    except Exception:
+        return False
 
 
 FRESH_MAX_DAYS = 14

@@ -270,7 +270,9 @@ def check_judge_quantum(root):
     """
     errors, warns = [], []
     try:
-        idx = json.loads((Path(root) / "archive/.criteria-index.json").read_text(encoding="utf-8"))
+        # SS 作用域：判据索引是引擎资产（criteria_sv/index_audit/scope_check 等
+        # 八个调用点同走 paths.eng），不用 root 拼——发布后陌生项目 state 根无索引。
+        idx = json.loads(_P.eng("archive", ".criteria-index.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return ["JQ：判据索引不可读（%s）" % exc], [], []
     dom = (idx.get("quantum_domain") or {}).get("enum")
@@ -345,7 +347,11 @@ def check_mechanism_map(root, skill_text):
     # 「不可读」与「回归失败」是两个量，不得共用 ok 标志（原实现即混用，
     # 负例一跑就 KeyError——判据自身先崩，正是量纲未对齐的表现）。
     if not rc.get("readable", True):
-        errors.append("MM 真值集不可读/缺失：%s" % rc.get("why"))
+        # R492：真值集「尚未生成」（fresh）＝观察项；不可读/损坏仍硬判。
+        if rc.get("fresh"):
+            warns.append("MM 真值集尚未生成（fresh 观察项）：%s" % rc.get("why"))
+        else:
+            errors.append("MM 真值集不可读/缺失：%s" % rc.get("why"))
     else:
         for f in rc["fail"]:
             errors.append("跨域召回回归：查「%s」应得 %s，实得 %s（来源 %s）"
@@ -1256,8 +1262,13 @@ def check_landing_link(root):
     r = ll.audit(root)
     errors, warns = [], []
     if not r.get("readable"):
-        errors.append("LL：%s" % r.get("why"))
-        row = {"item": "LL", "level": "体检位", "doc": "不可执行",
+        # R492：链接表「尚未生成」（fresh）＝观察项；在场但不可读仍硬判。
+        if r.get("fresh"):
+            warns.append("LL：%s（fresh 观察项：尚未生成）" % r.get("why"))
+        else:
+            errors.append("LL：%s" % r.get("why"))
+        row = {"item": "LL", "level": "体检位",
+               "doc": "未生成" if r.get("fresh") else "不可执行",
                "guard": "链接表缺失 → LC 回落散文匹配", "note": r.get("why")}
         return errors, [row], warns
     for d in r["dangling"]:
@@ -1303,7 +1314,11 @@ def check_cell_gap_queue(root):
     r = cs.audit(root)
     errors, warns = [], []
     if not r.get("ok") and r.get("why") and isinstance(r["why"], str):
-        errors.append("CGQ：%s" % r["why"])
+        # R492：裁定队列「尚未生成」（fresh）＝观察项；假裁定/无期限 waive 仍硬判。
+        if r.get("fresh"):
+            warns.append("CGQ：%s（fresh 观察项：尚未生成）" % r["why"])
+        else:
+            errors.append("CGQ：%s" % r["why"])
     for f in r.get("fake") or []:
         errors.append("CGQ 假裁定 %s：%s" % (f.get("cell"), f.get("why")))
     for w in r.get("open_waive") or []:
@@ -1645,7 +1660,10 @@ def check_host_sync(root):
         return (["多宿主同步判据未执行（%s）——判据不可用不得默认通过" % str(exc)[:60]],
                 [], [{"item": "HSYNC", "level": "体检位", "doc": "未执行",
                       "guard": "EXIT=1（判据不可用）", "note": "host_sync 不可导入"}])
-    r = _hs.source_closure_audit(root)
+    # SS 作用域：本判据验「源侧能否被投影」——源＝引擎（缺省 _source_root()）。
+    # 此前误传 root（状态根）：作者仓 root==eng 同源掩盖了它，发布后用户状态
+    # 无 SKILL.md 即假红「源缺 SKILL.md」（sim7 实测 SYNC-SRC）。
+    r = _hs.source_closure_audit()
     row = {"item": "HSYNC", "level": "体检位",
            "doc": "闭合" if not r["errors"] else "缺口",
            "guard": "内部引用悬空/入口脚本缺/config 源缺 ⇒ 报红",
@@ -2986,7 +3004,8 @@ def check_specimens(root):
     reg = json.loads(reg_p.read_text(encoding="utf-8"))
     sps = reg.get("specimens", [])
     covered = {x.get("criterion") for x in sps if x.get("criterion")}
-    idx_p = Path(root) / "archive" / ".criteria-index.json"
+    # SS 作用域：判据索引是引擎资产（同 JQ 与 index_audit 等八调用点），不用 root 拼。
+    idx_p = _P.eng("archive", ".criteria-index.json")
     idx = json.loads(idx_p.read_text(encoding="utf-8"))
     exempt = {k for k, v in (idx.get("criteria") or {}).items()
               if isinstance(v, dict) and (v.get("specimen_exempt"))}
@@ -4012,7 +4031,7 @@ def check_carrier_kernel(root):
     return errors, warnings, rows, evidence
 
 
-def check_active_cognition_loop(root):
+def check_active_cognition_loop(root, fresh=False):
     """R318 主动认知闭环体检位：审「执行层收据 + 执行回流 + 主动挖掘防重造」。
 
     第一性：R316 产消融计划、R317 审检索/摄入声明，二者都停在过程合规；
@@ -4026,7 +4045,7 @@ def check_active_cognition_loop(root):
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import active_cognition_loop as _acl
-        e, w, r = _acl.check(str(root))
+        e, w, r = _acl.check(str(root), fresh=fresh)
         ok_s, _rows_s = _acl.selftest()
         sys.path.remove(str(Path(__file__).resolve().parent))
     except Exception as _e:  # noqa: BLE001
@@ -6806,7 +6825,19 @@ def _host_state_evidence(ev, stores=None):
     if stores is None:
         stores = _store_roles()
     rec = (stores or {}).get(path) or {}
-    return str(rec.get("role") or "") in ("state", "ledger", "derived")
+    if str(rec.get("role") or "") in ("state", "ledger", "derived"):
+        return True
+    # R492：.stores.json 角色表未声明宿主态时，以归属 manifest 兜底——
+    # scope_of==state 即「项目流水」。harvest-queue 在角色表登记为
+    # authoritative（R166，写入器申报），但物理归属是 state 流水；WD-30
+    # 的 closed 证据指向它，角色表缺档会让作者处置记录在 fresh 安装判红
+    # （sim7 实测）。两个声明源对「是否属项目」必须一致。
+    try:
+        if _P.scope_of(path) == "state":
+            return True
+    except Exception:
+        pass
+    return False
 
 
 def _verify_closed(ev):
@@ -7540,7 +7571,9 @@ def main():
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import evolution_signal as _es
         _guard = _es.check_no_auto_formal(root)
-        _sig_script = Path(root) / "scripts" / "evolution_signal.py"
+        # SS 作用域：入口脚本是引擎资产（scope_of: scripts/→engine），按 root
+        # 拼在用户状态必落空（sim7 实测「入口缺失」假红）。
+        _sig_script = _P.eng("scripts", "evolution_signal.py")
         if _guard or not _sig_script.exists():
             errors.append("进化信号硬护栏失效：入口缺失或 AUTO→formal 穿透（R51）")
         _sig_err, _sig_warn, _sig_rows = check_signal_consumption(
@@ -7692,7 +7725,7 @@ def main():
     warnings.extend(_ck_warn)
     rows.extend(_ck_rows)
     evidence.extend(_ck_evi)
-    _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root)
+    _acl_err, _acl_warn, _acl_rows = check_active_cognition_loop(root, fresh=_fresh)
     errors.extend(_acl_err)
     warnings.extend(_acl_warn)
     rows.extend(_acl_rows)

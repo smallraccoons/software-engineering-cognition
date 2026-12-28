@@ -23,6 +23,8 @@
               内部实跑读数）| practice 实践验证（实践测量/specimens --run/真实任务
               成果）| external 外部验证（外部验收）。未分等默认 mechanism（诚实默认：
               无证据不声称更高等级）；视图只报分布数，不新增判红。
+              判别子注记（分级边界）：自测/内部自证＝mechanism；标本实验(specimens --run)/
+              真实任务测量＝practice；外部验收＝external。
 
   修正接口 --modify：修正 hypothesis/experiment/evidence 文本（R416 生命周期补全——
               误登记有合法修正路径，不逼旁路直改源）。state 不可改写：终态变更

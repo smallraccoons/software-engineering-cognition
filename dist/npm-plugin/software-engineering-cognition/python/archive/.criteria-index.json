@@ -6886,7 +6886,10 @@
     "why": "全集由 scope 声明；未声明只报缺口，不自定"
    },
    "consumes": [],
-   "consumes_by": "landing_link.render:R158"
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "infra",
+   "infra_by": "scripts/cognition_gate.py",
+   "infra_name": "INV_SCRIPT"
   },
   "check_round_alignment": {
    "alias": "check_round_alignment",
@@ -6906,7 +6909,10 @@
     "why": "全集由 scope 声明；未声明只报缺口，不自定"
    },
    "consumes": [],
-   "consumes_by": "landing_link.render:R158"
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "infra",
+   "infra_by": "scripts/cognition_gate.py",
+   "infra_name": "INV_SCRIPT"
   },
   "check_carrier_kernel": {
    "alias": "check_carrier_kernel",
@@ -6933,7 +6939,10 @@
    ],
    "consumes_by": "landing_link.render:R158",
    "method": [],
-   "method_by": "landing_link.render:R173:unmapped(?)"
+   "method_by": "landing_link.render:R173:unmapped(?)",
+   "mech_role": "infra",
+   "infra_by": "scripts/cognition_gate.py",
+   "infra_name": "INV_SCRIPT"
   },
   "carrier_kernel.py#check_carrier": {
    "alias": "carrier_kernel.py#check_carrier",
@@ -6953,7 +6962,10 @@
     "why": "全集由 scope 声明；未声明只报缺口，不自定"
    },
    "consumes": [],
-   "consumes_by": "landing_link.render:R158"
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "infra",
+   "infra_by": "scripts/carrier_kernel.py",
+   "infra_name": "INV_SCRIPT"
   },
   "skeleton_reconciliation.py#check_frame_anchor": {
    "alias": "skeleton_reconciliation.py#check_frame_anchor",
@@ -6973,7 +6985,10 @@
     "why": "全集由 scope 声明；未声明只报缺口，不自定"
    },
    "consumes": [],
-   "consumes_by": "landing_link.render:R158"
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "infra",
+   "infra_by": "scripts/skeleton_reconciliation.py",
+   "infra_name": "INV_SCRIPT"
   },
   "skeleton_reconciliation.py#check_pattern_consume": {
    "alias": "skeleton_reconciliation.py#check_pattern_consume",
@@ -6993,7 +7008,10 @@
     "why": "全集由 scope 声明；未声明只报缺口，不自定"
    },
    "consumes": [],
-   "consumes_by": "landing_link.render:R158"
+   "consumes_by": "landing_link.render:R158",
+   "mech_role": "infra",
+   "infra_by": "scripts/skeleton_reconciliation.py",
+   "infra_name": "INV_SCRIPT"
   },
   "disposition_chain.py#check_dispositions": {
    "alias": "disposition_chain.py#check_dispositions",
@@ -7013,7 +7031,10 @@
     "why": "全集由 scope 声明；未声明只报缺口，不自定"
    },
    "guard": "报数（spiral_run.disposition_chain_scan 消费 false_closures；fail-safe 不阻断螺旋；__main__ 同报）——非 gate EXIT=1",
-   "guard_by": "spiral_run.disposition_chain_scan:R466"
+   "guard_by": "spiral_run.disposition_chain_scan:R466",
+   "mech_role": "infra",
+   "infra_by": "scripts/disposition_chain.py",
+   "infra_name": "INV_SCRIPT"
   },
   "ledger_append.py#check_anchor_format": {
    "alias": "ledger_append.py#check_anchor_format",
@@ -7033,7 +7054,10 @@
     "why": "全集由 scope 声明；未声明只报缺口，不自定"
    },
    "guard": "写入口拒写（append 校验不过返回 False+REJECTED，fail-closed 写前即拒，不等门禁事后报）",
-   "guard_by": "ledger_append.append:R474（写入口消费）"
+   "guard_by": "ledger_append.append:R474（写入口消费）",
+   "mech_role": "infra",
+   "infra_by": "scripts/ledger_append.py",
+   "infra_name": "INV_SCRIPT"
   },
   "skeleton_reconciliation.py#check_layer_model_anchor": {
    "alias": "skeleton_reconciliation.py#check_layer_model_anchor",
@@ -7053,7 +7077,10 @@
     "why": "全集由 scope 声明；未声明只报缺口，不自定"
    },
    "guard": "ERROR（死锚/空心锚/孤悬锚＝声明-消费脱节）；WARN（源不可读＝不可判，非违规）",
-   "guard_by": "gate:check_skeleton_reconciliation（skeleton_reconciliation.check 聚合）"
+   "guard_by": "gate:check_skeleton_reconciliation（skeleton_reconciliation.check 聚合）",
+   "mech_role": "infra",
+   "infra_by": "scripts/skeleton_reconciliation.py",
+   "infra_name": "INV_SCRIPT"
   },
   "skeleton_reconciliation.py#check_sop_anchor": {
    "alias": "skeleton_reconciliation.py#check_sop_anchor",
@@ -7073,7 +7100,10 @@
     "why": "全集由 scope 声明；未声明只报缺口，不自定"
    },
    "guard": "ERROR（死锚/空心锚/孤悬锚＝声明-消费脱节）；WARN（源不可读＝不可判，非违规）",
-   "guard_by": "gate:check_skeleton_reconciliation（skeleton_reconciliation.check 聚合）"
+   "guard_by": "gate:check_skeleton_reconciliation（skeleton_reconciliation.check 聚合）",
+   "mech_role": "infra",
+   "infra_by": "scripts/skeleton_reconciliation.py",
+   "infra_name": "INV_SCRIPT"
   },
   "check_loop_disposition": {
    "cell": [

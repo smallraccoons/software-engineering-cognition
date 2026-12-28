@@ -270,11 +270,21 @@ def _hit_anchor(path, anchor):
     # 一跳；冷存文件不存在或原文不含锚点仍判 False，判别力不降）。
     try:
         import payload as _PL
+        import re as _re
         base = Path(path).resolve().parent.parent
-        for _m in _PL._ARCH_RE.finditer(txt):
-            rel = _m.group(1).strip()
+
+        def _follow(rel):
+            rel = rel.strip()
             q = Path(rel) if os.path.isabs(rel) else (base / rel)
-            if q.is_file() and n(anchor) in n(_read(q)):
+            return q.is_file() and n(anchor) in n(_read(q))
+
+        for _m in _PL._ARCH_RE.finditer(txt):
+            if _follow(_m.group(1)):
+                return True
+        # R492：整卷冷迁桩第二载体（无 → 箭头，「全文逐字见 `archive/cold/X.md`」），
+        # 与 R475 冷存链同族修复：H-0575→57 整卷冷迁的落位锚点跟桩到冷存原文解析。
+        for _m in _re.finditer(r"(archive/cold/[^\s`]+\.md)", txt):
+            if _follow(_m.group(1)):
                 return True
     except Exception:
         pass
@@ -1212,6 +1222,21 @@ def selftest():
             ('冷存不含锚点', _doc, '量子完备性', False),
             ('桩文字不冒充承载', _doc, '已归档', False)):
         got = _hit_anchor(doc, anchor)
+        bad += 0 if got == want else 1
+        print('  %-18s → %-9s %s' % (label, '命中' if got else '未命中',
+                                      'OK' if got == want else 'FAIL(应 %s)' % want))
+
+    # R492：整卷冷迁桩第二载体（无 → 箭头，「全文逐字见 `archive/cold/x.md`」）。
+    # 与 R475 冷存链同族修复：整卷冷迁的落位锚点跟桩到冷存原文解析。
+    _r492nl = chr(10)
+    _doc_whole = os.path.join(_sk, 'references', 'd_whole.md')
+    io.open(_doc_whole, 'w', encoding='utf-8').write(
+        '## [已归档] 57 · 集合量与基数' + _r492nl + _r492nl +
+        '> [已归档] 全文逐字见 `archive/cold/x.md`。' + _r492nl)
+    for label, anchor, want in (
+            ('整卷桩冷存命中', '16. 锚点示例', True),
+            ('整卷桩冷存不含', '量子完备性', False)):
+        got = _hit_anchor(_doc_whole, anchor)
         bad += 0 if got == want else 1
         print('  %-18s → %-9s %s' % (label, '命中' if got else '未命中',
                                       'OK' if got == want else 'FAIL(应 %s)' % want))

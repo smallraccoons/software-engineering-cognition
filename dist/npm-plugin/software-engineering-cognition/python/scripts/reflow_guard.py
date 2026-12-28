@@ -95,10 +95,18 @@ REFLOW_REQUIRED_FROM_ROUND = 321
 RECORD_KINDS = frozenset({"R", "C", "D"})
 
 # ── 条目解析 ─────────────────────────────────────────────────────────────
-# 锚点行：**X-nnn（Rnnn）** 或 **声明补正·X-nnn（Rnnn）** / 声明更正·
+# 锚点行（对齐 cognition_topology.GROWTH_RE 的标题形态＋轮次可选，消除解析覆盖缺口）：
+#   形态A：**X-nnn（Rnnn·后缀）** / **X-nnn（非R后缀）**——轮次可选
+#          （实证漏配：**D-232（补记…）**、**C-314（补正）**）；
+#   形态B：**X-nnn**（Rnnn·后缀）——粗体只包 token，轮号在括号外
+#          （实证漏配：**N-234**（R246…） 等 6 条）；
+#   声明补正/声明更正·前缀对两形态通用；轮次只认 R-前缀，缺省 round=0。
 ANCHOR_RE = re.compile(
-    r"^\*\*(?P<amend>声明补正·|声明更正·)?(?P<kind>[NMDCR])-(?P<num>\d+)"
-    r"（R(?P<round>\d+)[^）]*）\*\*")
+    r"^(?:[-*][ \t]+)?\*\*(?P<amend>声明补正·|声明更正·)?(?P<kind>[NMDCR])-(?P<num>\d+)"
+    r"（(?:R(?P<round>\d+)[^）]*)?[^）]*）\*\*")
+ANCHOR_RE_OUT = re.compile(
+    r"^(?:[-*][ \t]+)?\*\*(?P<amend>声明补正·|声明更正·)?(?P<kind>[NMDCR])-(?P<num>\d+)\*\*"
+    r"（(?:R(?P<round>\d+)[^）]*)?[^）]*）")
 REFLOW_RE = re.compile(r"^\s*[-*]?\s*\**\s*reflow_to\s*[：:]\s*(?P<val>.+?)\**\s*$")
 
 
@@ -114,15 +122,18 @@ def parse_entries(text):
     cur_amend = False
     for line in text.splitlines():
         m = ANCHOR_RE.match(line)
+        if m is None:
+            m = ANCHOR_RE_OUT.match(line)   # 形态B：粗体只包 token，轮号在括号外
         if m:
             anchor = "%s-%s" % (m.group("kind"), m.group("num"))
+            rnd = m.group("round")   # 轮次可选形态：round=None → 0
             if m.group("amend"):
                 # 修正条目：并入主条目（不另计数）
                 base = entries.get(anchor)
                 if base is None:
                     base = {"anchor": anchor, "kind": m.group("kind"),
                             "num": int(m.group("num")),
-                            "round": int(m.group("round")),
+                            "round": int(rnd) if rnd else 0,
                             "body": [], "reflow": None, "amended": True}
                     entries[anchor] = base
                     order.append(anchor)
@@ -133,7 +144,7 @@ def parse_entries(text):
                 cur_amend = True
                 continue
             cur = {"anchor": anchor, "kind": m.group("kind"),
-                   "num": int(m.group("num")), "round": int(m.group("round")),
+                   "num": int(m.group("num")), "round": int(rnd) if rnd else 0,
                    "body": [line], "reflow": None, "amended": False}
             entries[anchor] = cur
             order.append(anchor)
@@ -546,6 +557,22 @@ def selftest():
     toks_d = extract_tokens("cg contextual 节点 mem_1798040984497_c0ffe5（CCG 六要素）")
     check("⑥ 解耦：mem_ 串不产生 cgmemo token",
           all(k != "cgmemo" for _, k in toks_d))
+
+    # ⑦ F1 回归（列表前缀形态）：早期 529 条列表形态真实条目曾漏在严式锚点分母外，
+    #    致真吸收率分母偏小、率虚高。本案钉死解析器不得再悄悄漏列表形态条目。
+    #    形态B：- **X-nnn**（Rnnn）：…；形态A：- **X-nnn（Rnnn）**：…
+    l_lines = [
+        "## R900 列表形态回归",
+        "- **N-902**（R900）：列表形态B条目",
+        "- reflow_to: scripts/fake_mod.py",
+        "",
+        "- **N-903（R900）**：列表形态A条目",
+        "",
+    ]
+    l_ledger = chr(10).join(l_lines)
+    l_anchors = [e["anchor"] for e in parse_entries(l_ledger)]
+    check("⑦ F1回归-列表形态B入解析（- **N-902**（R900））", "N-902" in l_anchors)
+    check("⑦ F1回归-列表形态A入解析（- **N-903（R900）**）", "N-903" in l_anchors)
 
     print("selftest: %s（%d 案）" % ("ALL PASS" if not fails else "FAIL",
                                      ncase[0]))

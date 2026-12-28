@@ -223,7 +223,10 @@ def _target_for(entry, spec, root):
         return None, "ratified族锚点全部不可解析"
 
     if kind == "waive":
-        reason = "R174裁定unmapped不造律，转显式豁免待覆盖率提升"
+        # R40/redemption_integrity._ruling_citation：waive 理由不得把轮次号 R174
+        # 冒充权威裁定号 RUL-\d+（裁定外推）。R174 的 unmapped 方向写在本文件
+        # 契约注释与规格源，落位理由只陈述方向，不伪造裁定引用。
+        reason = "unmapped不造律，转显式豁免待覆盖率提升"
         target = "%s%s@%s" % (WAIVE, reason, spec.get("due") or UNMAPPED_DUE)
         st, why = CL.resolve(target)
         if st == "BAD":

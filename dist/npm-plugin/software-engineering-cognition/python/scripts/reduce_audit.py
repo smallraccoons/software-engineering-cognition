@@ -123,7 +123,8 @@ def knowledge(root):
             t = p.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
-        for m in re.finditer(r"archive/cold/([0-9A-Za-z\-_.\u4e00-\u9fff]+\.md)", t):
+        # R492: char class adds U+00B7 (middle dot) - same family gap as paths.py; dotted cold filenames were invisible to this observation metric.
+        for m in re.finditer(r"archive/cold/([0-9A-Za-z\-_.\u00b7\u4e00-\u9fff]+\.md)", t):
             ptrs += 1
             if (root / "archive" / "cold" / m.group(1)).is_file():
                 ok += 1

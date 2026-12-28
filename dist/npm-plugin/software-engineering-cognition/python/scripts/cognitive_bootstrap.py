@@ -218,11 +218,26 @@ def _amendment_blocks(text):
     两者都不手改原条目，保持账本 append-only；更正须在字段行附 `_before` 留痕，
     否则静默覆盖无法追溯（M1 元判据：不造假达标）。
     返回 {ID: (declaration, raw_text)}；引用不存在的 ID 不生效。
+    同 ID 多更正块跨块归并：后块显式字段覆盖前块值，未声明字段保留前块值
+    （不再后块整替前块——N-333 实证无 reflow 的更正#2 曾替掉带 reflow 的更正#1）。
     """
     out = {}
     pat = re.compile(r"(?m)^\*\*声明更正·([NMDCRO]-\d+)[（(]?R?\d*[）)]?\*\*[^\n]*\n(.*?)(?=\n\*\*|\Z)", re.S)
     for m in pat.finditer(text or ""):
-        out[m.group(1)] = (_declaration(m.group(2)), m.group(2))
+        iid = m.group(1)
+        decl = _declaration(m.group(2))
+        prev = out.get(iid)
+        if prev is None:
+            out[iid] = (decl, m.group(2))
+        else:
+            # 同 ID 多更正块：跨块归并而非后块整替前块（与 _correction_blocks 的
+            # 归并意图对称）。更正语义＝覆盖式：后块显式给出的字段覆盖前块值，
+            # 未声明字段保留前块值——后块只更正它列出的字段，不冲掉前块其余声明。
+            prev_decl, prev_raw = prev
+            for k, v in decl.items():
+                if v:
+                    prev_decl[k] = v
+            out[iid] = (prev_decl, prev_raw + "\n" + m.group(2))
     return out
 
 
@@ -236,11 +251,22 @@ def build(root=None):
 
     # 逐条目切块：从 **<K>-<num>（R<round>） 到下一个同级标题
     heads = list(re.finditer(r"(?m)^\*\*([NMDCRO])-(\d+)[（(]?R?(\d+)?[）)]?", text))
+    # 修：声明补正/声明更正标题亦为块切分边界——这两类标题不匹配上方 heads，
+    # 若不作边界，其内容（含 reflow_to 行）会落进前一条目的块，grab() 误归因
+    # （实证：D-214/R-306/R-355/R-405 被安上声明补正/更正块的 reflow，rg 对
+    # 这 4 条均正确判 None）。这些块仍由 _correction_blocks/_amendment_blocks
+    # 独立解析并按 ID 归并到正主，此处截断不丢任何声明。
+    amend_heads = sorted(m.start() for m in
+                         re.finditer(r"(?m)^\*\*声明(?:补正|更正)·[NMDCRO]-\d+", text))
     items = []
     for i, m in enumerate(heads):
         kind, num, rnd = m.group(1), m.group(2), m.group(3)
         start = m.start()
         end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        for ap in amend_heads:
+            if start < ap < end:
+                end = ap
+                break
         block = text[start:end]
         round_n = int(rnd) if rnd else 0
         decl = _declaration(block)

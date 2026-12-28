@@ -371,6 +371,24 @@ def load_contract(root):
     return json.load(io.open(p, encoding="utf-8"))
 
 
+def _src_path(root, rel):
+    """R492 SS：委托引用先按 root 解析；缺失且归属引擎资产（scope_of=engine）
+    时回落 ENG——引擎资产随包分发，用户状态按 root 拼必落空（sim7 实测
+    check_scope/check_specimens 委托全集指称落空×2）。state 类引用保持 root：
+    用户状态缺就是缺，不得拿引擎同名文件假补（假绿）。"""
+    p = os.path.join(str(root), rel)
+    if os.path.exists(p):
+        return p
+    try:
+        if paths.scope_of(rel) == "engine":
+            ep = str(paths.eng(*str(rel).replace("\\", "/").split("/")))
+            if os.path.exists(ep):
+                return ep
+    except Exception:
+        pass
+    return p
+
+
 def _resolve_src(root, ref):
     """src 必须能解析到实体：module:func / file / json ptr / doc#regex。"""
     if not ref:
@@ -378,7 +396,7 @@ def _resolve_src(root, ref):
     try:
         if ref.startswith("json:"):
             rel, _, ptr = ref[5:].partition("#")
-            p = os.path.join(root, rel)
+            p = _src_path(root, rel)
             if not os.path.exists(p):
                 return False, "JSON 文件不存在 %s" % rel
             v = json.load(io.open(p, encoding="utf-8"))
@@ -391,7 +409,7 @@ def _resolve_src(root, ref):
             return True, "JSON 路径可解析"
         if ref.startswith("module:"):
             rel, _, fname = ref[7:].partition("#")
-            p = os.path.join(root, "scripts", rel + ".py")
+            p = _src_path(root, "scripts/" + rel + ".py")
             if not os.path.exists(p):
                 return False, "模块不存在 %s" % rel
             if fname:
@@ -403,14 +421,14 @@ def _resolve_src(root, ref):
             return True, "AST 自动派生（结构上覆盖）"
         if ref.startswith("doc:"):
             rel, _, pat = ref[4:].partition("#")
-            p = os.path.join(root, rel)
+            p = _src_path(root, rel)
             if not os.path.exists(p):
                 return False, "文档不存在 %s" % rel
             txt = io.open(p, encoding="utf-8", errors="replace").read()
             n = len(re.findall(pat, txt)) if pat else 1
             return (n > 0), ("正则命中 %d 处" % n if n else "正则零命中")
         if ref.startswith("file:"):
-            return os.path.exists(os.path.join(root, ref[5:])), "文件存在性"
+            return os.path.exists(_src_path(root, ref[5:])), "文件存在性"
         return False, "未识别的 src 形式：%s" % ref[:30]
     except Exception as e:
         return False, "解析异常 %s" % str(e)[:60]

@@ -465,6 +465,16 @@ def main():
     if a.write:
         p = _eng(OUT_REL)
         p.parent.mkdir(parents=True, exist_ok=True)
+        # 幂等写出（级联刷新收敛）：src_hash 语义指纹未变时保留旧文件（含旧 at），
+        # 避免墙钟 at 每次刷新漂移输出字节、使下游 journey_review 的 src_hash 永不收敛。
+        if p.exists():
+            try:
+                _old = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(_old, dict) and _old.get("src_hash") and _old.get("src_hash") == d.get("src_hash"):
+                    print("written", p, "(src_hash 未变→幂等跳过)")
+                    return 0
+            except (OSError, ValueError):
+                pass
         p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         print("written", p)
         return 0

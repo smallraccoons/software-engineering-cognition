@@ -282,6 +282,15 @@ def synth(root):
     return {"ok": True, "n_gap_cells": len(out), **stat, "path": QUEUE_REL}
 
 
+def _is_fresh(root):
+    """R492：fresh 探针（懒导入 bootstrap；失败回落 False 不误降级）。"""
+    try:
+        import bootstrap as _bs
+        return _bs.is_fresh(root)
+    except Exception:
+        return False
+
+
 def audit(root):
     """判据量：裁定积压 + 假裁定（named 但表里没有）+ waive 无到期日。
 
@@ -291,7 +300,8 @@ def audit(root):
     root = Path(root)
     q = _load(root / QUEUE_REL, None)
     if q is None:
-        return {"ok": False, "why": "裁定队列缺失：%s（缺口只能被测量，无产出边）" % QUEUE_REL,
+        return {"ok": False, "fresh": _is_fresh(root),
+                "why": "裁定队列缺失：%s（缺口只能被测量，无产出边）" % QUEUE_REL,
                 "backlog": 0, "cells": 0, "fake": [], "open_waive": []}
     mm = _load(paths.eng("archive", ".mechanism-map.json"), {})
     fams = {e.get("family") for e in (mm.get("entries") or [])}

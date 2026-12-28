@@ -11,10 +11,10 @@ negatives 目录），它读不到"这一轮到底修了什么、犯了什么错
 
 ## 判据（缺陷物理量，不是"抽了多少条"）
 
-    H1 未落位增量条数      direction=zero   新增条目里 landing 为空且非挂账的条数
-    H2 同族提级欠账        direction=zero   同一 family 出现 ≥2 条却无任何 landing 的族数
+    H1 未落位增量条数      direction=zero   H1＝open∧normative（缺省 normative）∪ 不可解析指针；pending-rule 不算载体
+    H2 同族提级欠账        direction=zero   同族 ≥2 条规范认知却 0 提级（promoted：落 rule:/sample:）的族数（口径见 references/57）
     H3 落位指针不可解析    direction=zero   landing 指向的规则/样本/文档不存在
-    H4 判据变更未提炼      direction=zero   判定性文件被改过，但本轮没有新增任何认知条目
+    H4 判据变更未提炼      direction=zero   判定性文件变更新于上次提炼且本轮未新增条目（这批变更尚未提炼）
 
 口径要点：
 - **不自造规则**。本脚本只抽"条目 + 证据指针"，landing 必须由人或 agent 填。
@@ -25,12 +25,16 @@ negatives 目录），它读不到"这一轮到底修了什么、犯了什么错
 - **append-only**。entry 一旦生成不改文本，只改 status/landing；证据指针保留原始
   文件与行号，便于回溯。
 
-## 落位形态（四选一，必须可机检）
+## 落位形态（七形态，必须可机检）
+
+    单一权威源＝cogledger.LANDING_FORMS
+    （rule/sample/skill/doc/gate/pending-rule/waive）；其中 pending-rule 是
+    "目标已定、载体未生"（R178），不计入落位载体。常用四形态：
 
     rule:<母规则名>          规则真源里存在该键
     sample:<节点路径>        regression 样本节点存在（如 /meta_rules/空壳承诺）
     doc:<相对路径>#<小节>    文档小节存在（最弱，仅允许用于"认知条目"类）
-    waive:<理由>             显式挂账，理由不得为空
+    waive:<理由>@YYYY-MM-DD  显式挂账，理由不得为空且须含 @YYYY-MM-DD 期限
 
 用法：
     python harvest.py --project <dir> [--json]
@@ -1623,7 +1627,9 @@ def main():
     ap.add_argument('--hours', type=int, default=8, help='H4 变更集窗口（小时）')
     ap.add_argument('--land', default=None,
                     help='条目 id，如 H-0003；逗号分隔可一次落位整组')
-    ap.add_argument('--to', default=None, help='落地指针：rule:/sample:/doc:/waive:')
+    ap.add_argument('--to', default=None,
+                    help='落地指针：七形态，详见 cogledger.LANDING_FORMS'
+                         '（rule:/sample:/skill:/doc:/gate:/pending-rule:/waive:）')
     ap.add_argument('--triage', default=None, help='未归类条目 id（配合 --next）')
     ap.add_argument('--next', dest='tnext', default=None,
                     help='处置出口：%s' % '/'.join(TRIAGE_NEXT))
@@ -1772,7 +1778,7 @@ def main():
               % (len(_esc['cur']), _esc.get('deadline') or '-',
                  '、'.join(_esc['cur'])))
     if r['h4']:
-        print('H4 判定性文件已改但本轮无新增认知条目：%d 个文件（%s）'
+        print('H4 判定性文件变更新于上次提炼且本轮未新增条目（尚未提炼）：%d 个文件（%s）'
               % (r['h4'], '、'.join(r['changed'][:4])))
     h5 = r['h5']
     if h5['regressed']:

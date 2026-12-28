@@ -24,6 +24,28 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+try:
+    import paths as _paths  # SS 作用域：引擎资产经 paths.eng 解析（同 JQ/index_audit）
+except Exception:  # pragma: no cover
+    _paths = None
+
+
+def _criteria_index(root):
+    """判据索引用路径：引擎资产先走 paths.eng；paths 不可用回落 root 拼
+    （作者仓 state==eng 同源，行为不变）。"""
+    if _paths:
+        return _paths.eng("archive", ".criteria-index.json")
+    return Path(root) / "archive" / ".criteria-index.json"
+
+
+def _is_fresh(root):
+    """R492：fresh 探针（懒导入 bootstrap；失败回落 False 不误降级）。"""
+    try:
+        import bootstrap as _bs
+        return _bs.is_fresh(root)
+    except Exception:
+        return False
+
 MAP_REL = "archive/.mechanism-map.json"
 REQUIRED = ("id", "family", "cell", "aliases", "transfer", "solutions")
 
@@ -251,7 +273,7 @@ def audit(root):
     if err:
         return {"ok": False, "why": [err], "bad": [], "uncovered": []}
     try:
-        idx = json.loads((Path(root) / "archive/.criteria-index.json").read_text(encoding="utf-8"))
+        idx = json.loads(_criteria_index(root).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         idx = {}
     objs, rels = set(idx.get("objects") or []), set(idx.get("relations") or [])
@@ -374,7 +396,7 @@ def receipts_audit(root):
     补了就是造假达标。故存量只报数，不判红、不要求回填。
     """
     d, err = load(root)
-    idx_p = Path(root) / "archive/.criteria-index.json"
+    idx_p = _criteria_index(root)
     if err or not idx_p.is_file():
         return {"ok": False, "why": [err or "索引缺失"], "denom": 0,
                 "passed": [], "failed": [], "legacy": 0}
@@ -429,7 +451,7 @@ def recheck_legacy(root):
     （孤立条目点名，交人收成员/退役）。孤立≠缺陷（判据未必都有可迁移父机制，见 cell_gap），
     只报数不判红。
     """
-    idx_p = Path(root) / "archive/.criteria-index.json"
+    idx_p = _criteria_index(root)
     if not idx_p.is_file():
         return {"ok": False, "why": ["索引缺失"], "total": 0, "covered": 0,
             "orphan": [], "rate": None, "note": ""}
@@ -497,7 +519,7 @@ def recall(root):
     """
     p = Path(root) / CASES_REL
     if not p.is_file():
-        return {"ok": False, "readable": False,
+        return {"ok": False, "readable": False, "fresh": _is_fresh(root),
                 "why": "真值集缺失：%s（无 case 则召回率不可测＝自证）" % CASES_REL,
                 "total": 0, "pass": 0, "fail": [], "unproven": [], "rate": None}
     cases = (json.loads(p.read_text(encoding="utf-8")).get("cases") or [])
